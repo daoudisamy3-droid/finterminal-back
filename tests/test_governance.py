@@ -4094,6 +4094,75 @@ def test_a_number_written_in_letters_is_read():
         2: "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"}
 
 
+def _in_digits(text):
+    """Intitulés et avis, lus par une copie neuve d'edgartools comme dans la route."""
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    for step in (governance.read_every_proposal, governance.read_board_sentence,
+                 governance.read_number_in_digits, governance.read_number_in_digits):
+        step(h)
+    return {p.number: (p.description, p.board_recommendation)
+            for p in h.extract_voting_proposals(text)}
+
+
+@pytest.mark.parametrize("numbers", [
+    ("PROPOSAL I.", "PROPOSAL II.", "PROPOSAL III.", "PROPOSAL IV."),  # KMT
+    ("ITEM I\n\n", "ITEM II\n\n", "ITEM III\n\n", "ITEM IV\n\n"),  # THG
+    ("PROPOSAL NUMBER ONE -", "PROPOSAL NUMBER TWO -\n\n",  # LSTR
+     "PROPOSAL NUMBER THREE -", "PROPOSAL NUMBER FOUR -"),
+])
+def test_a_number_in_roman_figures_or_after_number_is_read(numbers):
+    """D212-5 (`docs/phase0/chiffres-romains.md`) : aucune résolution n'était servie."""
+    titles = ("ELECTION OF DIRECTORS", "RATIFICATION OF THE INDEPENDENT AUDITORS",
+              "ADVISORY VOTE ON EXECUTIVE COMPENSATION", "APPROVAL OF THE 2026 INCENTIVE PLAN")
+    text = "".join(f"\n{n} {t}{_FILL}The Board recommends a vote FOR this proposal.\n"
+                   for n, t in zip(numbers, titles, strict=True))
+    assert _in_digits(text) == {n: (t, "FOR") for n, t in enumerate(titles, start=1)}
+
+
+def test_a_line_that_names_no_subject_gives_way_to_the_title():
+    """NHI n° 3 : le renvoi « IN PROPOSAL III. » était suivi de « How We Count the Votes »."""
+    text = ("\nPROPOSAL 1\n\nELECTION OF DIRECTORS" + _FILL +
+            "The Board recommends a vote FOR the election, AS PROVIDED IN PROPOSAL 1.\n\n"
+            "How We Count the Votes\n")
+    assert _every_proposal(text) == {1: "ELECTION OF DIRECTORS"}
+    # Un titre nu n'en dit pas plus : l'intitulé servi reste.
+    text = ("\nProposal 1: Transparency and Minimization of Animal Testing\n" + _FILL)
+    assert _every_proposal(text) == {1: "Transparency and Minimization of Animal Testing"}
+
+
+def test_the_tick_of_the_summary_is_not_in_the_title():
+    text = "\nPROPOSAL 1     FOR ü\n\n\nElection of Directors\n" + _FILL  # LSTR
+    assert _every_proposal(text) == {1: "Election of Directors"}
+
+
+def test_the_board_names_its_proposals_in_roman_figures():
+    """NWFL : « FOR Proposals I, II and III » ; le « I » d'une phrase reste un pronom."""
+    text = ("\nPROPOSAL I\nELECTION OF DIRECTORS" + _FILL + "PROPOSAL II\nRATIFICATION OF AUDITORS"
+            + _FILL + "PROPOSAL III\nADVISORY VOTE ON COMPENSATION" + _FILL +
+            "The Board recommends a vote FOR Proposals I and II and AGAINST Proposal III.\n")
+    assert [advice for _, advice in _in_digits(text).values()] == ["FOR", "FOR", "AGAINST"]
+
+
+@pytest.mark.parametrize("text", [
+    "\nProposal 1: Election\nPROPOSAL I: A\nPROPOSAL II: B\n",  # déjà numérotée en chiffres
+    "\nPROPOSAL I\nELECTION OF DIRECTORS\nthe proposal I made\n",  # « II » n'est titré nulle part
+    "\nvote for Proposals X – X and for every X YEARS on Proposal X.\n",
+    "\nProposal Number      Proposal Description\n1   Election\n",
+])
+def test_figures_that_number_no_proposal_are_left_alone(text):
+    assert governance._in_digits(text) == text
+
+
+def test_only_the_word_of_the_titles_is_put_in_digits():
+    text = "\nPROPOSAL I: A\nPROPOSAL II: B\nItem V of the report, Class II directors\n"
+    assert governance._in_digits(text) == (
+        "\nPROPOSAL 1: A\nPROPOSAL 2: B\nItem V of the report, Class II directors\n")
+
+
 def test_a_list_with_a_hole_is_refused_when_nothing_was_served():
     text = ("\nPROPOSAL ONE\n\nELECTION OF DIRECTORS" + _FILL +
             "PROPOSAL THREE\n\nADVISORY VOTE ON COMPENSATION\n"
@@ -4430,11 +4499,12 @@ def test_a_sentence_or_a_contents_line_is_not_a_title(line):
 
 def test_fetch_governance_sync_reads_every_proposal_before_the_advice(monkeypatch):
     seen: list[str] = []
-    for step in ("read_every_proposal", "read_board_sentence"):
+    steps = ["read_every_proposal", "read_board_sentence", "read_number_in_digits"]
+    for step in steps:
         monkeypatch.setattr(governance, step, lambda _, step=step: seen.append(step))
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
-    assert seen == ["read_every_proposal", "read_board_sentence"]
+    assert seen == steps
 
 
 def test_fetch_governance_sync_reads_the_board_sentence(monkeypatch):

@@ -5547,6 +5547,7 @@ _PAGE_FIRST = re.compile(r"[^\w\n]*\d{1,3}\b(?!%)")  # « Proposal Three ...... 
 _TITLE_REACH = 600
 # « IF PROPOSAL 1 IS APPROVED » est la fin d'un intitulé, pas une autre résolution (PR).
 _OTHER_PROPOSAL = re.compile(r"(?<!\bif )\bproposals?\s", re.I)
+_TICKED = re.compile(r"(?:FOR|AGAINST)\s+[üþ✓✔☑]\s+(?=\w)")  # la coche du résumé (LSTR)
 _TITLE_CUT = 100  # au-delà, edgartools a pu couper lui-même au milieu d'une phrase
 
 
@@ -5782,7 +5783,10 @@ def read_every_proposal(extractor: Any) -> None:
                 or len(p.description) < _TITLE_CUT and _UNFINISHED.search(p.description)
                 and not p.description.endswith(" FOR")  # l'avis, pas une coupe (WHR)
                 or _OTHER_PROPOSAL.search(p.description)
-                and _named_proposals(p.description) - {n}) else p
+                and _named_proposals(p.description) - {n}
+                # D212-5 : « How We Count the Votes » (NHI), « FOLD HERE » : aucun sujet.
+                or not _SUBJECT_WORD.search(p.description)
+                and _SUBJECT_WORD.search(titles[n]) and _subject(titles[n])) else p
             for n, p in served.items()}
         for n, p in read.items():
             # D212-4 : jamais une phrase du mode d'emploi, l'intitulé ou rien (MPWR n° 1).
@@ -5800,6 +5804,9 @@ def read_every_proposal(extractor: Any) -> None:
         for number in sorted(titles.keys() - read.keys()):
             if (number == 1 or number - 1 in read) and (number in headed or number in advised):
                 read[number] = titled(number)
+        for n, p in read.items():
+            if p.description and (box := _TICKED.match(p.description)):
+                read[n] = replace(p, description=p.description[box.end():])
         run = next(n for n in itertools.count(1) if n not in read)
         if not served and (run in seen or any(n >= run for n in advised)):
             return []  # entière ou pas du tout
@@ -5810,6 +5817,52 @@ def read_every_proposal(extractor: Any) -> None:
 
     extractor.extract_voting_proposals = extract_voting_proposals
     extractor._reads_every_proposal = True
+
+
+# D212-5 : « PROPOSAL IV » (KMT), « ITEM II » (THG), « PROPOSAL NUMBER TWO » (LSTR).
+_ROMANS = {r: n for n, r in enumerate(
+    "I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(), start=1)}
+_ROMAN = rf"(?-i:{'|'.join(sorted(_ROMANS, key=len, reverse=True))})(?![\w’'])"
+_ROMAN_REFS = re.compile(
+    rf"\b((?:proposal|item)s?\s+(?:nos?\.?\s*)?)({_ROMAN}(?:(?:\s*,\s*(?:(?:and|or|&)\s+)?"
+    rf"|\s+(?:and|or|&|through|to)\s+|\s*[-–]\s*){_ROMAN})*)", re.I)
+_ROMAN_HEADING = re.compile(
+    rf"^[^\w\n]*(proposal|item)\s+(?:no\.?\s*)?({_ROMAN})(?=\s*[:.|\n–—-]|\s*(?-i:[A-Z“\"]))",
+    re.I | re.M)
+_NUMBER_SPELLED = re.compile(rf"\b((?:proposal|item)s?\s+)numbers?[^\S\n]+(?={_NUMBER})", re.I)
+
+
+def _in_digits(text: str) -> str:
+    """Le numéro des résolutions, en chiffres (`docs/phase0/chiffres-romains.md`).
+
+    Les chiffres romains ne sont lus que si la circulaire titre « I » et « II » ainsi, et
+    n'a aucun titre du même mot en chiffres ou en lettres : sinon ils nomment autre chose.
+    """
+    text = _NUMBER_SPELLED.sub(r"\1No. ", text)
+    titled: dict[str, set[str]] = {}
+    for m in _ROMAN_HEADING.finditer(text):
+        titled.setdefault(m.group(1).lower(), set()).add(m.group(2))
+    words = {word for word, numbers in titled.items() if {"I", "II"} <= numbers}
+    if words:
+        words -= {m.group(1).split()[0].lower() for m in _PROPOSAL_HEADING.finditer(text)}
+    if not words:
+        return text
+
+    def digits(m: re.Match[str]) -> str:
+        if m.group(1).split()[0].lower().rstrip("s") not in words:
+            return m.group(0)
+        return m.group(1) + re.sub(r"[IVX]+", lambda r: str(_ROMANS[r.group(0)]), m.group(2))
+
+    return _ROMAN_REFS.sub(digits, text)
+
+
+def read_number_in_digits(extractor: Any) -> None:
+    """D212-5 : posé APRÈS `read_board_sentence`, pour que titres et avis lisent le même texte."""
+    if getattr(extractor, "_reads_number_in_digits", False):
+        return
+    extract = extractor.extract_voting_proposals
+    extractor.extract_voting_proposals = lambda text: extract(_in_digits(text or ""))
+    extractor._reads_number_in_digits = True
 
 
 _NUMBER_OR_RANGE = re.compile(

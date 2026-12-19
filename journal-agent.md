@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 06:10 UTC — pilote local (Opus) : D212-5, les votes en chiffres romains (`#1250`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : « PROPOSAL IV », « ITEM II », « PROPOSAL NUMBER TWO » se lisent comme des chiffres ; titres en capitales coupés, continués. Cache `v102`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 324 résolutions retrouvées sur 1 535 circulaires, aucune retirée, 82 muettes ne le sont plus.
+- **Manqué, écrit** : critère des intitulés, sur les deux panels neufs (`docs/phase0/chiffres-romains.md`) ; dernier garde (bulletin vide de `GLBZ`) non jugé sur un troisième.
+- **D220-3 relue en production** : `AMSC` et `FDX` à `null`, `TMDX` 605 500 000 en 2025.
+- **À relire après déploiement** : `ticker_governance("KMT")`, `("THG")`, `("LSTR")`, trois résolutions chacune.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-10 (`TMDX` n° 3 coupé, suivi : d'abord), D210-8, D203-26, D220-4.
+
 ## 2026-12-19 05:20 UTC — pilote local (Opus) : D220-3, la mesure choisie à une échelle fausse (`#1249`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F148 dernière livrée, donc tour du back.

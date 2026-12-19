@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 532 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 533 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 560 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -868,7 +868,7 @@
     { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "LIVRÉ", "pr": "front#296", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
     { "ref": "F145", "type": "lot", "titre": "Front : montrer la paie publiée pour deux patrons ensemble", "etat": "LIVRÉ", "pr": "front#297", "note": "Une ligne à part sous les dirigeants de l'année, dans Détention, Gouvernance." },
     { "ref": "F146", "type": "lot", "titre": "Front : le nom des patrons de Gulfport, sans les mots de la colonne", "etat": "LIVRÉ", "pr": "front#298", "note": "Fiche d'une action, Détention, Gouvernance : Gulfport affiche « Cutt », « Wood » et « Reinhart » au lieu de « Summary Compensation Table Total For PEO1Cutt »." },
-    { "ref": "F147", "type": "lot", "titre": "Front : montrer les montants de paie publiés sous un nom propre à la société", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Détention, Gouvernance. Attend la mise en ligne de D208-4b." },
+    { "ref": "F147", "type": "lot", "titre": "Front : montrer les montants de paie publiés sous un nom propre à la société", "etat": "LIVRÉ", "pr": "front#299", "note": "Fiche d'une action, Détention, Gouvernance : chaque montant est sous la ligne du dirigeant, sous le nom que la société lui donne. Park National : 758 000 $ pour son patron en 2025." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },

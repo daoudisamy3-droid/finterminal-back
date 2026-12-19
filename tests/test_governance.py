@@ -7597,10 +7597,10 @@ def test_without_a_page_nothing_is_added():
 
 
 # D210-9 (`docs/phase0/administrateurs-derniers-vides.md`).
-_PAID = (["Ann Lee", "50,000", "100,000", "150,000"], ["Bo Ray", "60,000", "100,000", "160,000"],
-         ["Cy Fox", "70,000", "100,000", "170,000"])
-_PAID_ROWS = [("Ann Lee", 50000, 100000, 150000), ("Bo Ray", 60000, 100000, 160000),
-              ("Cy Fox", 70000, 100000, 170000)]
+_BOARD_PAID = (["Ann Lee", "50,000", "100,000", "150,000"], ["Bo Ray", "60,000", "100,000", "160,000"],
+               ["Cy Fox", "70,000", "100,000", "170,000"])
+_BOARD_PAID_ROWS = [("Ann Lee", 50000, 100000, 150000), ("Bo Ray", 60000, 100000, 160000),
+                    ("Cy Fox", 70000, 100000, 170000)]
 
 
 def test_a_total_taken_from_the_stock_column_is_corrected(untitled_extractor):
@@ -7626,7 +7626,7 @@ def test_a_total_taken_from_the_stock_column_is_corrected(untitled_extractor):
      "Total Compensation from the Company"],
 ])
 def test_titles_close_to_those_of_the_rule_are_read(untitled_extractor, header):
-    assert _board(untitled_extractor, _board_page(header, *_PAID)) == _PAID_ROWS
+    assert _board(untitled_extractor, _board_page(header, *_BOARD_PAID)) == _BOARD_PAID_ROWS
 
 
 def test_the_total_of_the_whole_fund_complex_is_not_the_pay(untitled_extractor):
@@ -7647,8 +7647,8 @@ def test_the_total_of_the_whole_fund_complex_is_not_the_pay(untitled_extractor):
     ("Greg Cash(3)", "Greg Cash"),  # PETV : un nom de famille
 ])
 def test_a_name_never_empties_the_table(untitled_extractor, printed, served):
-    page = _board_page(_BOARD, *_PAID, [printed, "40,000", "100,000", "140,000"])
-    assert _board(untitled_extractor, page) == [*_PAID_ROWS, (served, 40000, 100000, 140000)]
+    page = _board_page(_BOARD, *_BOARD_PAID, [printed, "40,000", "100,000", "140,000"])
+    assert _board(untitled_extractor, page) == [*_BOARD_PAID_ROWS, (served, 40000, 100000, 140000)]
 
 
 def test_a_note_in_superscript_does_not_hide_the_fees(untitled_extractor):
@@ -7660,16 +7660,16 @@ def test_a_note_in_superscript_does_not_hide_the_fees(untitled_extractor):
 
 def test_one_line_the_issuer_misadds_is_served_as_published(untitled_extractor):
     """DAR : 86 241 + 181 230 imprimés pour 267 454 ; tout le tableau était refusé."""
-    page = _board_page(_BOARD, *_PAID, ["Soren Schroder", "86,241", "181,230", "267,454"])
-    assert _board(untitled_extractor, page) == [*_PAID_ROWS, ("Soren Schroder", 86241, 181230, 267454)]
+    page = _board_page(_BOARD, *_BOARD_PAID, ["Soren Schroder", "86,241", "181,230", "267,454"])
+    assert _board(untitled_extractor, page) == [*_BOARD_PAID_ROWS, ("Soren Schroder", 86241, 181230, 267454)]
 
 
 @pytest.mark.parametrize("header, rows", [
     # Deux lignes justes pour une fausse : les colonnes ne sont pas prouvées.
-    (_BOARD, [*_PAID[:2], ["Soren Schroder", "86,241", "181,230", "267,454"]]),
+    (_BOARD, [*_BOARD_PAID[:2], ["Soren Schroder", "86,241", "181,230", "267,454"]]),
     # Un montant imprimé n'est pas servi : c'est notre lecture qui manque une colonne.
     ([*_BOARD[:3], "Matching Gifts Program", "Total ($)"],
-     [*[[*r[:3], "—", r[3]] for r in _PAID], ["Di Poe", "50,000", "100,000", "9,000", "159,000"]]),
+     [*[[*r[:3], "—", r[3]] for r in _BOARD_PAID], ["Di Poe", "50,000", "100,000", "9,000", "159,000"]]),
 ])
 def test_a_line_off_its_total_needs_proof(untitled_extractor, header, rows):
     assert _board(untitled_extractor, _board_page(header, *rows)) == []
@@ -7699,4 +7699,4 @@ def test_a_just_table_is_not_read_again(monkeypatch):
     extractor = SimpleNamespace(extract_director_compensation=lambda tree: just)
     monkeypatch.setattr(governance, "_mended_board_grid", lambda *a: pytest.fail("relu alors qu'il est juste"))
     governance.read_last_directors(extractor)
-    assert extractor.extract_director_compensation(_board_page(_BOARD, *_PAID)) is just
+    assert extractor.extract_director_compensation(_board_page(_BOARD, *_BOARD_PAID)) is just

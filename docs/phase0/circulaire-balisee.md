@@ -23,6 +23,8 @@ D203-26 laisse deux trous.
   même si le tableau de paie est cité.
 - **R3** : un texte de moins de 20 000 caractères sans tableau de paie est une *pièce* (lettre, bulletin, couverture).
   Comme une convocation, on ne la garde que si aucune annuelle n'est trouvée. Un texte vide ne dit rien.
+- **R4** (ajoutée sur 2026, avant d'ouvrir 2024) : l'en-tête masqué d'un document balisé (`ix:header`) est retiré avant
+  de compter. Chez `COHU` et `LFWD`, il occupait les 20 000 premiers caractères à la place de la couverture.
 - Le reste de D203-26 ne change pas : trois autres documents au plus, 6 s au plus, SEC muette → choix de l'index.
 
 ## Panels

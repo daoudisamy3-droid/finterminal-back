@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 04:55 UTC — pilote local (Sonnet) : F148, la date corrigée d'un exercice de paie (`front#300`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. Seule ligne `PRÊT` : F148, dernière livrée côté back (D220) donc tour du front.
+- **Condition levée** : D220-2 fusionnée à 04:06 UTC ; `ticker_governance("HHS")` sert `fiscal_year_end_tagged` à 04:20 UTC (3 exercices sur 3). `ESTC` encore sans le champ en production (cache du back).
+- **Fait** : phrase sous le graphique de paie (Détention › Gouvernance), exercice par exercice : vraie date et date balisée. Rien si champ absent ou `null`, ni si la vraie date manque.
+- **Mesuré** : fixture de la vraie route (ESTC 5/5, AMSC 5/5, HHS 3/3 portent le champ, EOG `null`) ; build, chaque `check:*`, smoke 105/105 : tous à 0 ; CI `front#300` verte.
+- **Reste** : PR front à fusionner par le pilote, puis PR back pour passer F148 `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json` (jamais avant). Page à capturer : `/actions/HHS/detention/gouvernance`.
+- **Au réveil suivant** : si la file n'a plus de `PRÊT`, la compléter depuis `docs/arborescence-sources.md` ; dettes D220-3, D212-5, D212-10, D210-8, D203-26.
+
 ## 2026-12-19 03:55 UTC — pilote local (Opus) : D220-2, des paies datées un an trop tôt (`#1247`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête. D220-2, première dette du tableau, servait des dates fausses.

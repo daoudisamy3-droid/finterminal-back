@@ -30,9 +30,12 @@ from scripts import measure_avis_conseil_numero as d212
 from scripts import measure_chiffres_romains as d2125
 from scripts import measure_numero_du_bulletin as d2127
 
-QUERIES = ("Board recommends that you vote", "Amended and Restated Equity Incentive Plan Proposal")
+QUERIES = {"neuf17": ("Board recommends that you vote",
+                      "Amended and Restated Equity Incentive Plan Proposal"),
+           "neuf18": tuple(f"Inc. Amended and Restated {year} Equity Incentive Plan"
+                           for year in (2019, 2020, 2021, 2022))}
 NEW = {"neuf17": ("2026-01-01", "2026-12-18"), "neuf18": ("2025-01-01", "2025-12-31")}
-SIZE = 120
+SIZE = {"neuf17": 120, "neuf18": 50}
 WORKERS = 7
 BEFORE = "31607fb2"
 BEFORE_FILE = d212.TEXTS.parent / "governance_avant_d21210.py"
@@ -121,11 +124,11 @@ def main() -> int:
         listing = d212.TEXTS / f"{args.fetch}.json"
         if not listing.exists():
             seen = {path.stem for path in d212.TEXTS.glob("*.txt")}
-            d2127.QUERIES = QUERIES
+            d2127.QUERIES = QUERIES[args.fetch]
             found = {who: acc for who, acc in d2127._panel(*NEW[args.fetch]).items()
                      if acc not in seen}
             # Tirage par numero de depot : ni l'ordre ni le score de la recherche.
-            panel = dict(sorted(found.items(), key=lambda f: f[1][::-1])[:SIZE])
+            panel = dict(sorted(found.items(), key=lambda f: f[1][::-1])[:SIZE[args.fetch]])
             listing.write_text(json.dumps(panel, ensure_ascii=False), encoding="utf-8")
             sys.stdout.write(f"{len(panel)} circulaires sur {len(found)}\n")
         with ThreadPoolExecutor(4) as pool:

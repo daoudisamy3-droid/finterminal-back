@@ -50,3 +50,16 @@ Compté sur les 1 538 circulaires déjà lues (5 152 résolutions) :
   moins celles déjà lues, tirées par numéro de dépôt, ouvert une fois. Un critère manqué est écrit
   ici, pas contourné. Si la règle est corrigée en le regardant, elle se juge sur `neuf18` (mêmes
   phrases, 2025), mêmes critères.
+
+## 4. Panel `neuf17`, ouvert une fois : C1 et C2 tenus, C3 sans objet
+
+120 circulaires de 2026, 420 résolutions, dont 46 sans avis.
+
+- **C1 tenu** : 9 avis gagnés (Xerox n° 1 à 4, Hilton Grand Vacations n° 1 et 3, trois autres),
+  relus avec leur phrase, tous justes ; aucun sous une proposition d'actionnaire.
+- **C2 tenu** : aucun avis perdu ni inversé, aucune résolution ajoutée ou retirée.
+- **C3 non éprouvé** : aucun intitulé de ce panel ne change. La règle n'est pas retouchée.
+
+C3 se juge donc sur `neuf18`, redéfini ici **avant** de l'ouvrir : 50 circulaires de **2025** que la
+recherche plein texte rend pour « Inc. Amended and Restated 2019 (2020, 2021, 2022) Equity Incentive
+Plan », moins celles déjà lues, tirées par numéro de dépôt, ouvert une fois. C1 et C2 y valent aussi.

@@ -2775,16 +2775,49 @@ def _with_typed_commas(cells: list[str]) -> list[str]:
     return [f"{m[1]},{m[2]}" if (m := _LONE_POINT.fullmatch(c)) else c for c in cells]
 
 
+# « (1 » puis « ) » est un appel de note : il faut trois chiffres pour un montant.
+_CUT_NEGATIVE = re.compile(r"\$?\s*\(\s*\$?\s*(\d{1,3}(?:,\d{3})+|\d{3})")
+# Collé : « 12,000 » et « - » sur deux lignes de la case sont deux exercices (GTHP).
+_DASH_AFTER = re.compile(r"(\$?\s*\d{1,3}(?:,\d{3})+)[‒-―−-]")
+
+
+def _with_mended_amounts(cells: list[str]) -> list[str]:
+    """D203-25 : « (15,949 » puis « ) » (JAKK), et « 20,000- » (DYNR), si la ligne tombe alors sur son total.
+
+    Sans cette preuve rien n'est réparé : le règlement S-K laisse hors du total une baisse de
+    retraite, et un tiret final peut dire « moins » (`docs/phase0/montants-coupes.md`).
+    """
+    mended = list(cells)
+    for i, cell in enumerate(cells):
+        if cut := _CUT_NEGATIVE.fullmatch(cell.strip()):
+            end = next((j for j in range(i + 1, len(cells)) if cells[j].strip()), i)
+            if cells[end].strip() == ")":
+                mended[i], mended[end] = f"({cut[1]})", ""
+        elif ended := _DASH_AFTER.fullmatch(cell.strip()):
+            mended[i] = ended[1]
+    if mended == cells:
+        return cells
+    amounts = []
+    for cell in mended:
+        bare = cell.replace("$", "").strip()
+        bare = bare if _WELL_FORMED.fullmatch(bare) and "," in bare else _CELL_NOTES.sub("", bare).strip()
+        if _WELL_FORMED.fullmatch(bare) and not _is_bare_year(bare):
+            amounts.append(float(bare.strip("()").replace(",", "")) * (-1 if bare.startswith("(") else 1))
+    return mended if len(amounts) > 2 and abs(sum(amounts[:-1]) - amounts[-1]) <= 2 else cells
+
+
 def read_typed_commas(extractor: Any) -> None:
     """D203-23 : un point tapé à la place de la virgule ne divise plus un montant par mille.
 
     SYBT imprime « 71.400 » pour 71 400 $ de jetons, et 71 $ étaient servis. Posé en PREMIER :
     toutes les lectures partent de cette grille (`docs/phase0/point-pour-virgule.md`).
+    D203-25 : les montants coupés en deux cases y sont réunis aussi.
     """
     if getattr(extractor, "_reads_typed_commas", False):
         return
     extract_grid = extractor._extract_table_grid
-    extractor._extract_table_grid = lambda table: [_with_typed_commas(row) for row in extract_grid(table)]
+    extractor._extract_table_grid = lambda table: [
+        _with_mended_amounts(_with_typed_commas(row)) for row in extract_grid(table)]
     extractor._reads_typed_commas = True
 
 
@@ -3798,8 +3831,11 @@ _NEAR_TITLES = (
     # FSLY « Options ($) » ; MTN : le règlement met les droits à la plus-value avec les options.
     ("option_awards", re.compile(
         # D203-20, NTRB « Option/ Awards(1)$ ».
-        # D203-24, AMTX « Option/ Warrant Awards ».
-        r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:warrants?\s*)?awards?\b|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
+        # D203-24, AMTX « Option/ Warrant Awards » ; D203-25, VENU « Option and Warrant Awards ».
+        # D203-25, EDVA « Options » seul, mais pas « Options (#) », un nombre de titres.
+        r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:warrants?\s*)?awards?\b|options?\s*(?:and|&)\s*warrants?\s*awards?\b"
+        r"|options(?:\s*(?:\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$"
+        r"|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
         re.I)),
     # D203-13, NUTX « Stock (8) ($) » : la note avant « ($) », que `_TITLE_END_NOTES` n'admet pas.
     # D203-15, SMR « RSUs ($) (2) » : D208 ne les lit que dans un tableau déjà servi.

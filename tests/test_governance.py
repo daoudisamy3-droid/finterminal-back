@@ -4474,6 +4474,38 @@ def test_a_title_written_once_in_one_go_is_whole():
     assert governance._first_column(text, "Election of Directors and Trustees", None) is None
 
 
+def test_a_title_beside_the_advice_of_the_board_is_read():
+    """D212-14, Mastercard : la n° 2 sortait sans intitulé, la n° 4 manquait."""
+    gap = " " * 6
+    said = f"{gap}The Board unanimously recommends that stockholders vote"
+    text = (f"\n  Our Way{gap}Proposal 1: Election of directors{gap}Committee members{gap}"
+            "Proposal 2: Advisory approval of our executive compensation\n"
+            f"  Proposal 3: Ratification of the appointment of the auditors for 2026{gap}"
+            f"Proposal 4: Consideration of a stockholder proposal regarding written consent\n" + _FILL
+            + f"\n  Proposal 1: Election of directors{said} FOR each nominee to serve as director.\n" + _FILL
+            + f"\n  Proposal 2: Advisory approval of our executive compensation{said} FOR the advisory"
+            " approval of our executive compensation.\n" + _FILL
+            + f"\n  Proposal 3: Ratification of the appointment of the auditors for 2026{said} FOR"
+            " ratification of the appointment.\n" + _FILL
+            + f"\n  Proposal 4: Consideration of a stockholder proposal regarding written consent{said}"
+            " AGAINST this proposal.\n" + _FILL)
+    assert {n: tuple(row) for n, row in _in_digits(text).items()} == {
+        1: ("Election of directors", "FOR"),
+        2: ("Advisory approval of our executive compensation", "FOR"),
+        3: ("Ratification of the appointment of the auditors for 2026", "FOR"),
+        4: ("Consideration of a stockholder proposal regarding written consent", "AGAINST")}
+
+
+@pytest.mark.parametrize("line", [
+    "Proposal 2: Approval of the      Our Board recommends a vote FOR",  # coupé
+    "Proposal 2: Why you should vote      The Board recommends a vote FOR",  # aucun sujet
+    "Proposal 2: Approval of the Plan The Board recommends a vote FOR",  # pas de colonne
+    "Proposals 2 and 3: Approval of the Plans      The Board recommends a vote FOR",
+])
+def test_only_a_whole_title_is_read_beside_the_advice(line):
+    assert governance._titles_beside_advice(f"\n{line}\n", str) == {}
+
+
 def test_a_title_cut_after_its_first_word_is_read_in_a_list():
     """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
     text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"

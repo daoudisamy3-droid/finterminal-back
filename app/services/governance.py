@@ -6392,12 +6392,30 @@ def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
     return found
 
 
+# D212-14 : le conseil parle dans la colonne de droite du titre (MA, « Election of directors »).
+_ADVICE_BESIDE = re.compile(
+    rf"^[^\w\n]*({_PROPOSAL_REFS.pattern})[ \xa0]*[:.|–—-][ \xa0]*(?P<title>[^\W\d][^\n]*?)[ \xa0]{{4,}}"
+    r"(?:the|our)\s+board\b[^\n]*?\brecommends?\b", re.I | re.M)
+
+
+def _titles_beside_advice(text: str, clean: Any) -> dict[int, str]:
+    """Les titres du corps dont la ligne porte aussi l'avis (`docs/phase0/titre-colle-a-l-avis.md`)."""
+    found: dict[int, str] = {}
+    for m in _ADVICE_BESIDE.finditer(text):
+        numbers, title = _named_proposals(m.group(1)), " ".join(m["title"].split())
+        if len(numbers) == 1 and not (_names_no_subject(title) or _UNFINISHED.search(title)
+                                      or _PROPOSAL_REFS.search(title)):
+            found.setdefault(*numbers, clean(title))
+    return found
+
+
 def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], set[int]]:
     """Par numéro, son intitulé recevable ; les numéros vus ; ceux d'un titre « Proposal ».
 
     « Item 7 » n'en est pas : c'est aussi le nom d'une rubrique du rapport annuel.
     « Item No. 2 » en est (IMAX).
     """
+    beside = _titles_beside_advice(text, clean)
     text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " "))
     found: list[tuple[bool, int, str]] = []
     seen: set[int] = set()
@@ -6447,7 +6465,7 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
             headed |= numbers
             for number in numbers:
                 titles.setdefault(number, clean(title))
-    return titles, seen, headed
+    return beside | titles, seen, headed
 
 
 # D212-10 : « Amendment to the TransMedics Group, Inc. » : edgartools coupe au point de « Inc. ».

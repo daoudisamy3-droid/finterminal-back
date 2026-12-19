@@ -1488,7 +1488,10 @@ class EDGARService:
     #
     # v115 (D210-11) : le nom écrit au-dessus de la fonction est servi. Un payload v114 de QTI sert
     # « Director (Class II) », 129 188 $, pour Ross Taylor.
-    _GOVERNANCE_CACHE_VERSION = "v115"
+    #
+    # v116 (D212-14) : un titre collé à l'avis du conseil est lu. Un payload v115 de MA sert la
+    # résolution n° 2 sans intitulé, et pas la n° 4.
+    _GOVERNANCE_CACHE_VERSION = "v116"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

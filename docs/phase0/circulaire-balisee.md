@@ -49,3 +49,26 @@ construction que les deux autres, aucune jamais lue. Presque rien n'y est balis�
 - **C3** : le nombre de sociétés à qui l'on lit un document de plus est compté, et le temps ajouté mesuré.
 - **Refus de R1** si elle ne corrige aucune société dans les deux panels : on ne paie pas une lecture pour rien. R2 et R3
   se jugent à part.
+
+## Résultats (2026-12-19)
+
+`circulaire-balisee.json`, textes dans `circulaire-balisee-{2026,2024,2022}.json`, chaîne dans
+`circulaire-balisee-lecture.json`. Le gel de 2024 a été lu avant R5 : `LEXX` y reste notée à tort comme une convocation.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `FLNT` passe à son annuelle. `MIR`, `PW` et `GTBIF` y étaient déjà, choisis par l'index : le constat les citait à tort. Aucun choix de D203-26 ne revient en arrière |
+| C1 | 2026 : 30 changements, 30 justes. **2024 : manqué**, 10 justes sur 11 (`LEXX`). Après R5, sur le panel 2022 jamais lu : 19 changements sur 274 sociétés, 19 justes, règle non retouchée |
+| C2 | tenu : 15 sociétés sur 15 servent des dirigeants, aucune n'en perd ni ne recule d'un exercice |
+| C3 | 258 sociétés sur 4 539 (2026) se font lire un document de plus : 0,1 à 0,3 s d'ordinaire, 3,5 s pour `FLEX`, le plus lourd (9,9 Mo) |
+| R1 | gardée : 27 des 30 changements de 2026 et 2 des 11 de 2024 lui sont dus |
+
+**Ce que ça change vraiment** : sur les 30 de 2026, 13 avaient un dernier document sans aucune paie. Les 17 autres
+convocations citent le tableau de paie ; les neuf qui sont dans la chaîne servaient déjà les mêmes exercices, recopiés. Chez
+celles-là, le gain est le document annuel et ses résolutions (`AEON` : un dirigeant et deux administrateurs de plus).
+
+## Limites
+
+- Les résolutions de la convocation écartée ne sont plus servies : `later_filing` en donne le lien, comme depuis D203-18.
+- R1 n'est jugée sur un panel neuf que par 46 circulaires balisées et deux changements (`TRNR`, `CNXC`).
+- Au-delà de 300 jours, ou sans aucune annuelle reconnue, la dernière reste servie (`BNC`, `HCTI`, `TSGB`…).

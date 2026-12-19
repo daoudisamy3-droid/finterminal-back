@@ -1471,7 +1471,7 @@ class EDGARService:
     # v109 (D210-9) : des administrateurs retrouvés (MRVL, DAR, PTC) et un total faux corrigé. Un
     # payload v108 de TTI sert 135 426 $ pour la paie de Thomas Bates, qui est de 240 426 $.
     #
-    # v110 (D203-27) : une lettre (FLNT) ou une convocation balisée (YEXT) ne cache plus l'annuelle.
+    # v110 (D203-27) : une lettre (FLNT) ou une convocation balisée (GOSS) ne cache plus l'annuelle.
     # Un payload v109 de FLNT n'a ni paie ni résolution.
     _GOVERNANCE_CACHE_VERSION = "v110"
 

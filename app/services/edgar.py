@@ -7,7 +7,6 @@ Mapping ticker → CIK chargé en lazy depuis company_tickers.json et caché.
 from __future__ import annotations
 
 import asyncio
-import itertools
 import logging
 import os
 import time
@@ -1441,7 +1440,10 @@ class EDGARService:
     #
     # v100 (D220-2) : une circulaire qui date tous ses exercices un an à côté reprend les dates
     # des rapports annuels. Un payload v99 d'ESTC date d'avril 2025 la paie de l'exercice 2026.
-    _GOVERNANCE_CACHE_VERSION = "v100"
+    #
+    # v101 (D220-3) : la mesure choisie par la société est vérifiée aussi. Un payload v100
+    # d'AMSC sert 299 milliards de chiffre d'affaires, celui de FDX 6 611 $ de résultat.
+    _GOVERNANCE_CACHE_VERSION = "v101"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -1550,24 +1552,31 @@ class EDGARService:
             )
 
         result["cik_source"] = cik_source
-        if await self._check_net_income(
+        if await self._check_against_reports(
             symbol, result, (selection or {}).get("cik") or (cik_source or {}).get("cik")
         ):
             await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
 
-    async def _check_net_income(self, symbol: str, result: dict[str, Any], cik: Any) -> bool:
-        """D220 : le bénéfice net de la circulaire, contre celui des rapports annuels.
+    async def _check_against_reports(self, symbol: str, result: dict[str, Any], cik: Any) -> bool:
+        """D220, D220-3 : bénéfice net et mesure choisie, contre les rapports annuels.
 
-        Deux petites lectures (`companyconcept`) plutôt que l'archive entière du titre,
+        De petites lectures (`companyconcept`) plutôt que l'archive entière du titre,
         jusqu'à 7,5 Mo. SEC muette : 6 % des sociétés publient une échelle fausse, donc
-        le montant non vérifié sort à `null`, `degraded_fields` le nomme, et False dit
-        de ne pas cacher cette réponse sept jours.
+        les montants non vérifiés sortent à `null`, `degraded_fields` les nomme, et False
+        dit de ne pas cacher cette réponse sept jours.
         """
         block = result.get("pay_vs_performance") or {}
         years = block.get("years") or []
-        if not any(year.get("net_income") for year in years):
+        checked = [
+            column for column in ("net_income", "company_selected_measure_value")
+            if any(year.get(column) for year in years)
+        ]
+        if not checked:
             return True
+        concepts = governance.NET_INCOME_CONCEPTS
+        if "company_selected_measure_value" in checked:
+            concepts += governance.MEASURE_CONCEPTS
 
         async def read(concept: str) -> list[dict[str, Any]]:
             url = (
@@ -1583,17 +1592,17 @@ class EDGARService:
             return (body.get("units") or {}).get("USD") or []
 
         try:
-            found = await asyncio.gather(*map(read, governance.NET_INCOME_CONCEPTS))
+            found = await asyncio.gather(*map(read, concepts))
         except (SourceUnavailableError, RateLimitError, DataIncompleteError) as e:
             logger.warning(
-                "edgar governance %s : bénéfice net non vérifié : %s: %s",
-                symbol, type(e).__name__, e,
+                "edgar governance %s : %s non vérifiés : %s: %s",
+                symbol, ", ".join(checked), type(e).__name__, e,
             )
-            block["years"] = [{**year, "net_income": None} for year in years]
-            result["counters"]["degraded_fields"].append("net_income")
+            block["years"] = [{**year, **dict.fromkeys(checked)} for year in years]
+            result["counters"]["degraded_fields"] += checked
             return False
-        reports = governance.reported_net_income(itertools.chain(*found))
-        block["years"] = governance.withhold_net_income(years, reports)
+        reports = {c: governance.reported_by_year(facts) for c, facts in zip(concepts, found)}
+        block["years"] = governance.withhold_against_reports(years, reports)
         return True
 
     # Version de FORME du bloc de votes caché. v1 = R43-1.

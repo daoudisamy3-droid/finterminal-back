@@ -47,7 +47,7 @@ def test_the_annual_report_proves_the_scale(years, reports, wrong):
 def test_only_annual_figures_of_annual_reports_are_witnesses():
     rows = [fact(38113000), fact(38113000), fact(38113000000, form="DEF 14A"), fact(5, form="10-Q"),
             fact(7, start="2023-10-01"), fact(38406000, form="10-K/A"), {"end": "2023-12-31", "val": 1, "form": "10-K"}]
-    assert governance.reported_net_income(rows) == {"2023-12-31": [38113000, 38406000]}
+    assert governance.reported_by_year(rows) == {"2023-12-31": [38113000, 38406000]}
 
 
 def _service(monkeypatch, answer, years=None):

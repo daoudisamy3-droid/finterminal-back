@@ -1272,8 +1272,8 @@ NET_INCOME_CONCEPTS = ("NetIncomeLoss", "ProfitLoss")
 _ANNUAL_REPORTS = ("10-K", "10-KT", "20-F", "40-F")
 
 
-def reported_net_income(facts: Iterable[dict[str, Any]]) -> dict[str, list[float]]:
-    """Par fin d'exercice, chaque bénéfice net ANNUEL des rapports annuels."""
+def reported_by_year(facts: Iterable[dict[str, Any]]) -> dict[str, list[float]]:
+    """Par fin d'exercice, chaque montant ANNUEL des rapports annuels, pour un concept."""
     found: dict[str, list[float]] = {}
     for fact in facts:
         if str(fact.get("form")).removesuffix("/A") not in _ANNUAL_REPORTS or not fact.get("start"):
@@ -1317,6 +1317,62 @@ def misscaled_net_income(
     return wrong
 
 
+# D220-3 : ce que les sociétés choisissent le plus souvent comme mesure, et que les rapports
+# annuels publient. Au-delà, un concept de plus n'apporte que des coïncidences.
+MEASURE_CONCEPTS = (
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "Revenues",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "OperatingIncomeLoss",
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+)
+
+
+def misscaled_measure(
+    years: dict[str, float | None],
+    reports: dict[str, dict[str, list[float]]],
+    net_powers: set[int],
+) -> set[str]:
+    """D220-3 : les exercices dont la mesure choisie par la société est à une échelle fausse.
+
+    Son unité est libre (un bénéfice par action de 1,23 est vrai) : il faut une preuve.
+    Soit un même concept des rapports annuels (`reports`) lui correspond à une puissance
+    de dix près, la même sur tous les exercices comparables, au moins deux, un seul écart
+    toléré à partir de quatre. Soit le bénéfice de la même circulaire est faux d'une
+    puissance connue (`net_powers`), et la mesure, ramenée d'autant, pèse chaque année de
+    1 % à deux fois le plus gros montant des rapports, alors que telle que publiée elle n'en
+    fait pas un centième, ou le dépasse dix fois. Sous 1 000, elle peut être un cours ou un
+    montant par action (Virgin Galactic, 267,6) : jamais jugée ainsi.
+    Mesures : `docs/phase0/mesure-choisie.md`.
+    """
+    valued = {end: abs(value) for end, value in years.items() if value}
+    proven: dict[int, str] = {}
+    for concept, reported in reports.items():
+        found = [matching_powers(v, reported[end]) for end, v in valued.items() if reported.get(end)]
+        for power in set().union(*found):
+            hits = sum(power in f for f in found)
+            if hits >= 2 and hits >= len(found) - (hits >= 3):
+                proven.setdefault(power, concept)
+    if 0 in proven:
+        return set()
+    for power, concept in proven.items():
+        if abs(power) >= 2:
+            near = {end for end, v in valued.items()
+                    if any(r and 0.1 < v / abs(r) < 10 for r in reports[concept].get(end) or ())}
+            return set(valued) - near
+    if max(valued.values(), default=0) < 1000:
+        return set()
+    size = {
+        end: max(amounts) for end in valued
+        if (amounts := [abs(v) for c in MEASURE_CONCEPTS for v in reports.get(c, {}).get(end) or () if v])
+    }
+    for power in net_powers:
+        shares = [(valued[end] / s, valued[end] / 10**power / s) for end, s in size.items()]
+        if shares and all(not 0.01 <= raw <= 10 and 0.01 <= fixed <= 2 for raw, fixed in shares):
+            return set(valued)
+    return set()
+
+
 def neighbour_end(end: str, reports: Iterable[str], sign: int) -> str | None:
     """La fin d'exercice qu'un rapport annuel publie un an après (`sign` 1) ou avant (-1)."""
     if not end:
@@ -1353,32 +1409,47 @@ def shifted_year_ends(
     return {}
 
 
-def withhold_net_income(
-    years: list[dict[str, Any]], reports: dict[str, list[float]]
+def withhold_against_reports(
+    years: list[dict[str, Any]], reports: dict[str, dict[str, list[float]]]
 ) -> list[dict[str, Any]]:
-    """D220 : ces bénéfices sortent à `null`, nommés par `scale_errors`, sans recalcul.
+    """D220, D220-3 : bénéfice et mesure choisie à une échelle fausse sortent à `null`.
+
+    `reports` : par concept, les montants annuels des rapports annuels. `scale_errors`
+    nomme ce qui sort, sans recalcul.
 
     D220-2 : d'abord, une circulaire décalée d'un an reprend les dates des rapports
     annuels, la ligne entière (paie et rendements sont décalés avec le bénéfice) ;
     `fiscal_year_end_tagged` garde celle que l'émetteur a balisée.
     """
-    moved = shifted_year_ends(
-        {(y["fiscal_year_end"] or "")[:10]: y["net_income"] for y in years}, reports
-    )
+    net: dict[str, list[float]] = {}
+    for concept in NET_INCOME_CONCEPTS:
+        for end, values in reports.get(concept, {}).items():
+            net.setdefault(end, []).extend(values)
+
+    def column(name: str) -> dict[str, float | None]:
+        return {(y["fiscal_year_end"] or "")[:10]: y.get(name) for y in years}
+
+    moved = shifted_year_ends(column("net_income"), net)
     if moved:
         years = [
             {**y, "fiscal_year_end": moved[(y["fiscal_year_end"] or "")[:10]],
              "fiscal_year_end_tagged": y["fiscal_year_end"]}
             for y in years
         ]
-    wrong = misscaled_net_income(
-        {(y["fiscal_year_end"] or "")[:10]: y["net_income"] for y in years}, reports
+    income = column("net_income")
+    wrong = {"net_income": misscaled_net_income(income, net)}
+    powers = {k for end in wrong["net_income"] for k in matching_powers(income[end], net.get(end))}
+    wrong["company_selected_measure_value"] = misscaled_measure(
+        column("company_selected_measure_value"), reports, {k for k in powers if abs(k) >= 2}
     )
-    return [
-        {**y, "net_income": None, "scale_errors": [*y["scale_errors"], "net_income"]}
-        if (y["fiscal_year_end"] or "")[:10] in wrong and y["net_income"] is not None else y
-        for y in years
-    ]
+    checked = []
+    for y in years:
+        end = (y["fiscal_year_end"] or "")[:10]
+        errors = [c for c, ends in wrong.items() if end in ends and y.get(c) is not None]
+        checked.append(
+            {**y, **dict.fromkeys(errors), "scale_errors": [*y["scale_errors"], *errors]} if errors else y
+        )
+    return checked
 
 
 _COMPENSATION_COLUMNS = (

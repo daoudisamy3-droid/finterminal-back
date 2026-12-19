@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 14:50 UTC",
-      "reveil_precedent": "D222 : les compteurs de feuilles se calculent depuis la file (173 sur 174)",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D212-13, D203-28, D210-11, puis R89.",
+      "mis_a_jour": "2026-12-19 15:50 UTC",
+      "reveil_precedent": "D212-13 : un intitulé de vote ne déborde plus sur la colonne d'à côté (TETRA, Mastercard)",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D203-28, D210-11, D212-14, puis R89.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 587 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 14:49 UTC", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 15:44 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -849,7 +849,8 @@
     { "ref": "D210-9", "type": "dette", "titre": "Gouvernance : les administrateurs encore vides ou hors de leur total", "etat": "LIVRÉ", "pr": "#1258", "note": "Marvell, Darling, PTC et six autres sociétés affichent enfin leurs administrateurs ; TETRA et une autre ont le bon total. Ni détenues ni suivies." },
     { "ref": "D210-10", "type": "dette", "titre": "Gouvernance : des administrateurs vides quand le tableau porte deux années", "etat": "LIVRÉ", "pr": "#1263", "note": "Syntec Optics et trois autres affichaient des « Director » qui n'étaient personne, avec la paie de l'année d'avant. AIM ImmunoTech, AgEagle et SCWorx retrouvent leurs administrateurs. Ni détenues ni suivies." },
     { "ref": "D210-11", "type": "dette", "titre": "Gouvernance : une fonction à la place du nom d'un administrateur (QTI, iSpecimen)", "etat": "PRÊT", "pr": "—", "note": "Les montants sont justes, les noms manquent. Ni détenues ni suivies." },
-    { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "PRÊT", "pr": "—", "note": "Le titre d'une autre section est collé au bout de l'intitulé. Ni détenue ni suivie." },
+    { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "LIVRÉ", "pr": "#1265", "note": "La colonne d'à côté du sommaire se collait à l'intitulé. 151 intitulés corrigés dans 84 documents, dont Mastercard." },
+    { "ref": "D212-14", "type": "dette", "titre": "Gouvernance : deux résolutions sur une même ligne du sommaire (Mastercard)", "etat": "PRÊT", "pr": "—", "note": "La résolution 2 n'a pas d'intitulé, la 4 manque. Ni détenue ni suivie." },
     { "ref": "D203-28", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
@@ -918,6 +919,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 15:50 UTC", "etape": "Gouvernance : des intitulés de vote qui débordent (D212-13)", "resultat": "La colonne d'à côté se collait au titre de la résolution : 151 intitulés corrigés dans 84 documents, dont TETRA et Mastercard. Tous relus, aucun faux ; aucun avis du conseil ne change.", "suite": "D203-28, D210-11, D212-14." },
     { "date": "2026-12-19 14:50 UTC", "etape": "Vue des chantiers : les feuilles comptées à la main (D222)", "resultat": "La barre disait 172 feuilles sur 176 depuis le 11 décembre. Relues une par une : 173 livrées sur 174, seul manque le logo. Le compte suit maintenant la file tout seul, et le nombre de PR ouvertes porte l'heure de son relevé.", "suite": "D212-13, D203-28, D210-11." },
     { "date": "2026-12-19 14:40 UTC", "etape": "Gouvernance : une fonction prise pour un administrateur (D210-10)", "resultat": "Chez Syntec Optics, « Chairman » et trois « Director » étaient affichés comme des personnes, avec la paie de l'année d'avant : ils sont retirés. Sept sociétés corrigées ou retrouvées, aucun montant juste ne change. Preuve encore courte : deux sociétés nouvelles seulement.", "suite": "D212-13, D203-28, D210-11." },
     { "date": "2026-12-19 13:28 UTC", "etape": "Gouvernance : une valeur que sa propre unité contredit (D220-5)", "resultat": "Quand le document écrit « en millions » au-dessus d'un nombre publié en dollars, le nombre est retiré : RadNet, Visteon, Credit Acceptance et quatre autres. Sur un échantillon neuf de 344 documents, 22 sociétés touchées, aucune erreur.", "suite": "D210-10, D212-13, D203-28." },

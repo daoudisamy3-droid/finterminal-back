@@ -1,0 +1,44 @@
+# D220-4 — une mesure qui change d'échelle au milieu d'une circulaire
+
+Sonde : `python -m scripts.measure_mesure_qui_change` (circulaires déjà lues à D220-3),
+`--fetch companyfacts.zip` puis `--panel neuf` (archive de la SEC du 2026-11-23).
+
+## 1. Ce qui est relevé
+
+Haemonetics publie son chiffre d'affaires ajusté sur cinq exercices : trois en dollars,
+2025 et 2026 en milliers (1 363 800 et 1 317 100 pour des milliards). La règle de D220-3
+compare la série entière aux rapports annuels : les trois exercices justes protègent les
+deux faux.
+
+Sur les 1 201 dernières circulaires, déjà lues, 17 séries non retirées portent un rapport
+de 90 ou plus entre deux exercices. Quatre sont fausses : Haemonetics, Alto Ingredients
+(2024 et 2025 en milliers), CarMax (635 en 2026, en millions) et Mosaic (quatre exercices
+en millions, 2025 en dollars). Les autres sont de vraies années creuses (Twilio, Expand
+Energy, TG Therapeutics) ou des pourcentages (Annaly, Hecla).
+
+## 2. Règle
+
+Chaque exercice est rapporté au plus gros montant de son rapport annuel (ventes, résultat
+d'exploitation, résultat avant impôt). Des exercices sont retirés si :
+
+1. ils sont séparés des autres d'un facteur 50 au moins (100 d'abord : Alto, à 88,
+   échappait ; changé sur les circulaires déjà lues, avant le panel neuf) ;
+2. les autres sont bien des dollars : leur plus grande part va de 1 % à 200 % ;
+3. ramenés de mille ou d'un million, ils retombent tous parmi les autres, de la moitié de
+   la plus petite part au double de la plus grande ;
+4. aucun d'eux n'est égal, à 1 % près, à un montant de son rapport annuel.
+
+## 3. Critères, écrits avant d'ouvrir le panel neuf
+
+Panel neuf : toutes les circulaires **précédentes** des mêmes sociétés. Documents jamais
+lus, mais leurs exercices recoupent en partie ceux des dernières : ce n'est pas un tirage
+de sociétés nouvelles.
+
+- **C1** — aucune mesure égale à un montant du rapport annuel du même exercice n'est retirée.
+- **C2** — chaque circulaire nouvellement touchée est relue. Au plus une erreur ; au-delà,
+  la règle n'est pas livrée.
+- **C3** — chaque série gardée malgré un facteur 50 est nommée et relue ; les fausses sont comptées.
+- **C4** — aucun exercice retiré par D220-3 ne redevient servi.
+- **C5** — au moins cinq circulaires touchées hors des quatre sociétés du §1 ; sinon la
+  preuve est dite mince.
+- **C6** — aucune lecture réseau de plus.

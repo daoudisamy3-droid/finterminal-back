@@ -1431,6 +1431,30 @@ MEASURE_CONCEPTS = (
 )
 
 
+def broken_scale(shares: dict[str, float]) -> set[str]:
+    """D220-4 : les exercices mille ou un million de fois à côté des autres de la même circulaire.
+
+    `shares` : la mesure, rapportée au plus gros montant du rapport annuel. Les exercices
+    gardés pèsent de 1 % à deux fois ce montant ; les autres en sont à cinquante fois au moins, et
+    retombent parmi eux (du double à la moitié) une fois ramenés. Une année creuse n'y
+    retombe pas : Twilio passe de 2,5 à 533 millions pour de vrai.
+    Mesures : `docs/phase0/mesure-qui-change-d-echelle.md`.
+    """
+    ordered = sorted(shares, key=shares.__getitem__)
+    for cut in range(1, len(ordered)):
+        low, high = ordered[:cut], ordered[cut:]
+        if shares[high[0]] < 50 * shares[low[-1]]:
+            continue
+        for odd, rest, sign in ((low, high, 1), (high, low, -1)):
+            least, most = shares[rest[0]], shares[rest[-1]]
+            if 0.01 <= most <= 2 and any(
+                all(least / 2 <= shares[end] * 10 ** (sign * power) <= 2 * most for end in odd)
+                for power in (3, 6)
+            ):
+                return set(odd)
+    return set()
+
+
 def misscaled_measure(
     years: dict[str, float | None],
     reports: dict[str, dict[str, list[float]]],
@@ -1446,9 +1470,21 @@ def misscaled_measure(
     1 % à deux fois le plus gros montant des rapports, alors que telle que publiée elle n'en
     fait pas un centième, ou le dépasse dix fois. Sous 1 000, elle peut être un cours ou un
     montant par action (Virgin Galactic, 267,6) : jamais jugée ainsi.
+
+    D220-4 : avant ces deux preuves, les exercices d'une même circulaire se jugent entre eux
+    (`broken_scale`). Trois exercices justes d'Haemonetics en protégeaient deux faux.
     Mesures : `docs/phase0/mesure-choisie.md`.
     """
     valued = {end: abs(value) for end, value in years.items() if value}
+    size = {
+        end: max(amounts) for end in valued
+        if (amounts := [abs(v) for c in MEASURE_CONCEPTS for v in reports.get(c, {}).get(end) or () if v])
+    }
+    broken = broken_scale({end: valued[end] / s for end, s in size.items()})
+    if broken and not any(
+        0 in matching_powers(valued[end], r.get(end)) for end in broken for r in reports.values()
+    ):
+        return broken
     proven: dict[int, str] = {}
     for concept, reported in reports.items():
         found = [matching_powers(v, reported[end]) for end, v in valued.items() if reported.get(end)]
@@ -1465,10 +1501,6 @@ def misscaled_measure(
             return set(valued) - near
     if max(valued.values(), default=0) < 1000:
         return set()
-    size = {
-        end: max(amounts) for end in valued
-        if (amounts := [abs(v) for c in MEASURE_CONCEPTS for v in reports.get(c, {}).get(end) or () if v])
-    }
     for power in net_powers:
         shares = [(valued[end] / s, valued[end] / 10**power / s) for end, s in size.items()]
         if shares and all(not 0.01 <= raw <= 10 and 0.01 <= fixed <= 2 for raw, fixed in shares):

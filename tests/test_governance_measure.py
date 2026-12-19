@@ -49,6 +49,31 @@ SALES, REVENUES, _, OPERATING, PRETAX = governance.MEASURE_CONCEPTS
     ({"2025": 723876.0}, {SALES: {"2025": [723876000]}}, set(), set()),
     ({"2025": None, "2026": 0.0}, {SALES: {"2025": [5], "2026": [5]}}, {3}, set()),
     ({"2025": 5000.0}, {}, {3}, set()),
+    # D220-4, Haemonetics : trois exercices justes ne protègent plus les deux faux.
+    ({"2022": 989900000.0, "2023": 1189500000.0, "2024": 1305300000.0, "2025": 1363800.0, "2026": 1317100.0},
+     {SALES: {"2022": [993196000], "2023": [1168660000], "2024": [1309055000], "2025": [1360824000],
+              "2026": [1334027000]}}, set(), {"2025", "2026"}),
+    # CarMax : 635 sous 1 000, mais les autres exercices disent que ce sont des dollars.
+    ({"2024": 766000000.0, "2025": 795000000.0, "2026": 635.0},
+     {REVENUES: {"2024": [26536040000], "2025": [26353420000], "2026": [25881131000]}}, set(), {"2026"}),
+    # Mosaic : un seul exercice est juste.
+    ({"2022": 6200.0, "2023": 2761.0, "2024": 2202.0, "2025": 2345000000.0},
+     {REVENUES: {"2022": [19125200000], "2023": [13696100000], "2024": [11122800000], "2025": [12052400000]}},
+     set(), {"2022", "2023", "2024"}),
+    # Alto Ingredients : en milliers depuis 2024, avec une perte au milieu.
+    ({"2021": 87799000.0, "2022": -5743000.0, "2023": 20766000.0, "2024": -8531.0, "2025": 44651.0},
+     {REVENUES: {"2021": [1207892000], "2022": [1335621000], "2023": [1222940000], "2024": [965258000],
+                 "2025": [917927000]}}, set(), {"2024", "2025"}),
+    # Le contraire : un exercice mille fois trop grand.
+    ({"2024": 50000000.0, "2025": 60000000000.0}, {REVENUES: {"2024": [500000000], "2025": [550000000]}},
+     set(), {"2025"}),
+    # Twilio : deux années creuses, réelles.
+    ({"2021": 2500000.0, "2022": -4500000.0, "2023": 533000000.0, "2024": 714400000.0, "2025": 924000000.0},
+     {SALES: {"2021": [2841839000], "2022": [3826321000], "2023": [4153945000], "2024": [4458036000],
+              "2025": [5067220000]}}, set(), set()),
+    # Une année creuse que le rapport annuel publie telle quelle n'est jamais retirée.
+    ({"2023": 12836000.0, "2024": -100000.0}, {SALES: {"2023": [975818000], "2024": [908295000]},
+                                               OPERATING: {"2023": [12836000], "2024": [-100000]}}, set(), set()),
 ])
 def test_only_a_proven_scale_is_withheld(years, reports, net_powers, wrong):
     assert governance.misscaled_measure(years, reports, net_powers) == wrong
@@ -94,6 +119,6 @@ def test_the_frozen_population():
     probe = importlib.import_module("scripts.measure_mesure_choisie")
     raw = json.loads(probe.FROZEN.read_text(encoding="utf-8"))
     dev, new = probe.analyse(raw, "dev"), probe.analyse(raw, "neuf")
-    assert (dev["withheld_firms"], new["withheld_firms"]) == (14, 12)
+    assert (dev["withheld_firms"], new["withheld_firms"]) == (16, 14)  # D220-3 : 14 et 12
     assert dev["equal_but_withheld"] == new["equal_but_withheld"] == 0
     assert {"Elastic N.V.", "AMERICAN SUPERCONDUCTOR CORP /DE/"} <= set(new["withheld"])

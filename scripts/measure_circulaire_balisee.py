@@ -2,6 +2,8 @@
 
     python -m scripts.measure_circulaire_balisee --fetch 2026   # lit la SEC, fige ce que disent les documents
     python -m scripts.measure_circulaire_balisee --fetch 2024   # le panel neuf, une fois la regle figee
+    python -m scripts.measure_circulaire_balisee --panel 2022   # le troisieme panel : l'index de 2021 et 2022
+    python -m scripts.measure_circulaire_balisee --fetch 2022   # puis ses documents
     python -m scripts.measure_circulaire_balisee                # rejoue le choix sur les gels
     python -m scripts.measure_circulaire_balisee --chain        # C2 : lit quinze circulaires en entier
 
@@ -21,10 +23,11 @@ from typing import Any
 
 from app.services import governance
 from scripts.measure_circulaire_lue import choice, index_of
-from scripts.measure_mauvaise_circulaire import RAW, ROOT, get, read_both
+from scripts.measure_mauvaise_circulaire import RAW, ROOT, fetch_panel, get, read_both
 
 OUT = ROOT / "circulaire-balisee.json"
 CHAIN = ROOT / "circulaire-balisee-lecture.json"
+INDEX_2022 = ROOT / "circulaire-balisee-panel-2022.json"
 
 
 def frozen(panel: str) -> Any:
@@ -99,11 +102,31 @@ def analyse(companies: dict[str, Any], documents: dict[str, Any]) -> dict[str, A
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", choices=("2026", "2024"))
+    parser.add_argument("--panel", choices=("2022",))
+    parser.add_argument("--fetch", choices=("2026", "2024", "2022"))
     parser.add_argument("--chain", action="store_true")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.panel:
+        if INDEX_2022.exists():
+            return 0
+        if not os.environ.get("SEC_EDGAR_USER_AGENT"):
+            sys.stdout.write("SEC_EDGAR_USER_AGENT absent : rien ecrit\n")
+            return 3
+        try:
+            tickers: dict[int, str] = {}
+            for row in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values():
+                tickers.setdefault(row["cik_str"], row["ticker"])
+            with ThreadPoolExecutor(12) as pool:
+                panel = fetch_panel((2021, 2022), tickers, pool)
+        except OSError as e:
+            sys.stdout.write(f"SEC illisible ({type(e).__name__}) : rien ecrit\n")
+            return 3
+        INDEX_2022.write_text(json.dumps(panel, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        return 0
     panels = json.loads(RAW.read_text(encoding="utf-8"))["panels"]
+    if INDEX_2022.exists():
+        panels["2022"] = json.loads(INDEX_2022.read_text(encoding="utf-8"))
     if args.fetch:
         target = frozen(args.fetch)
         if target.exists():  # un gel ne se relit pas
@@ -121,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
             ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         return 0
     result = {}
-    for panel in ("2026", "2024"):
+    for panel in ("2026", "2024", "2022"):
         if frozen(panel).exists():
             documents = json.loads(frozen(panel).read_text(encoding="utf-8"))["documents"]
             result[panel] = analyse(panels[panel]["companies"], documents)

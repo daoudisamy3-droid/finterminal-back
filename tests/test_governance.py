@@ -2143,6 +2143,8 @@ _PAY = " Summary Compensation Table "
 def test_circular_kind_reads_the_meeting_and_the_pay_table():
     assert governance.circular_kind("Notice of Annual Meeting of Stockholders" + _PAY) == "annual"
     assert governance.circular_kind("Notice of Special Meeting of Stockholders") == "special"
+    # LEXX : l'assemblée annuelle est aussi extraordinaire.
+    assert governance.circular_kind("2025 ANNUAL & SPECIAL MEETING" + _PAY) == "annual"
     # D203-27 : une convocation qui cite la paie (ATYR), une lettre (FLNT).
     assert governance.circular_kind("Special Meeting" + _PAY) == "special"
     assert governance.circular_kind("Notice of Annual Meeting") == "partial"

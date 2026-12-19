@@ -27,10 +27,17 @@ D203-26 laisse deux trous.
   de compter. Chez `COHU` et `LFWD`, il occupait les 20 000 premiers caractères à la place de la couverture.
 - Le reste de D203-26 ne change pas : trois autres documents au plus, 6 s au plus, SEC muette → choix de l'index.
 
+- **R5** (ajoutée **après** 2024, qui a montré la faute) : « annual & special meeting » compte comme « annual and special
+  meeting ». `LEXX` convoquait ainsi sa nouvelle annuelle, et la règle l'écartait. C1 est donc manqué sur 2024, et R2 se
+  rejuge sur un troisième panel.
+
 ## Panels
 
 Le gel de D203-18. **2026** met au point. **2024** est le panel neuf : ses circulaires balisées n'ont jamais été lues, et de
 ses 31 indécises seules les dates et les longueurs ont été vues. La règle ne se retouche pas après l'avoir ouvert.
+
+**2022** (ajouté après la faute de 2024, critères inchangés, écrit avant lecture) : les circulaires de 2021 et 2022, même
+construction que les deux autres, aucune jamais lue. Presque rien n'y est balisé : il juge R2, R3 et R5, pas R1.
 
 ## Critères
 

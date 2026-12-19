@@ -294,7 +294,7 @@ def _annual_circular(recent: dict[str, Any], latest: int) -> int:
 # D203-26 : en dehors de la dernière, trois circulaires lues au plus.
 _OTHER_CIRCULARS = 3
 _ANNUAL_MEETING = re.compile(
-    r"annual\s+(?:general\s+)?(?:and\s+(?:special|extraordinary)\s+(?:general\s+)?)?meeting", re.I
+    r"annual\s+(?:general\s+)?(?:(?:and|&)\s+(?:special|extraordinary)\s+(?:general\s+)?)?meeting", re.I
 )
 _SPECIAL_MEETING = re.compile(r"(?:special|extraordinary)\s+(?:general\s+)?meeting", re.I)
 _XBRL_HEADER = re.compile(r"<ix:header\b.*?</ix:header>", re.I | re.S)

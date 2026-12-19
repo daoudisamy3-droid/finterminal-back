@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 05:15 UTC — pilote local (Sonnet) : F148 passe LIVRÉ (`#1248`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; `front#300` déjà fusionnée à 04:51 UTC.
+- **Fait** : PR back `#1248` : F148 `LIVRÉ` (`front#300`) dans `chantiers.md` et `etat-chantiers.json`, compteur 533 vers 534. CI verte.
+- **Mesuré** : `ticker_governance("ESTC")` sert maintenant `fiscal_year_end_tagged` sur 5 exercices sur 5, un an avant `fiscal_year_end`.
+- **Au réveil suivant** : dettes D220-3, D212-5, D212-10, D210-8, D203-26 ; si plus aucune ligne `PRÊT`, compléter la file depuis `docs/arborescence-sources.md`.
+
 ## 2026-12-19 04:55 UTC — pilote local (Sonnet) : F148, la date corrigée d'un exercice de paie (`front#300`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. Seule ligne `PRÊT` : F148, dernière livrée côté back (D220) donc tour du front.

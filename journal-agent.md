@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 02:15 UTC — pilote local (Opus) : D208-6, les actions des dirigeants dans leur case (`#1244`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du back.
+- **Fait** : un montant de `unclassified` va dans sa case si chaque montant restant de la ligne porte en entier un intitulé du règlement et que la case est vide. `NVTS`, `BKYI`, `POCI`, `ENBP` : 19 lignes. Cache `v97`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 488 circulaires et 2 653 grilles gelées, aucun montant servi ne change ; relu par la vraie route sur six sociétés. **Aucun cas neuf** sur 480 circulaires.
+- **Reste à `null`** : trois lignes que l'émetteur additionne mal ; deux de `POCI`, versées à D203-25.
+- **Environnement** : `etat-chantiers.json` est en CRLF dans l'arbre de travail ; un remplacement qui contient un saut de ligne échoue tant que `format_etat_chantiers` n'est pas passé. Les deux tests de gouvernance connus (D106) échouent toujours en local.
+- **À relire après déploiement** : `ticker_governance("NVTS")` (Allexandre 2025 : 4 823 438 d'actions, `rows_off_total` 1).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-19 01:38 UTC — pilote local (Opus) : F147 passe à `LIVRÉ` (`#1243`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#299` fusionnée par le pilote à 01:31 UTC.

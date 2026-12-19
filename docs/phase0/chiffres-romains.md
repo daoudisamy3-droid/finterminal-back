@@ -49,3 +49,28 @@ disent la même chose autrement. Un titre réduit à « Shareholder Proposal » 
   celles déjà lues, tirées par numéro de dépôt, ouvert une fois. Un critère manqué est écrit ici,
   pas contourné. Si la règle est corrigée en le regardant, elle se juge sur `neuf16` (mêmes
   phrases, 2025), mêmes critères.
+
+## 4. Panel `neuf15`, ouvert une fois : C1 manqué
+
+80 circulaires de 2026, 37 de cette forme, dont 31 ne servaient **aucune** résolution. 118 retrouvées
+au premier passage, aucune retirée (C2 tenu), avis justes (C3 tenu). Mais :
+
+- **C1 manqué**, quatre intitulés faux : `INSE` n° 1 « C of our Annual Report » (l'« Item 1C » d'un
+  10-K), `SNNF` n° 4 « STOCKHOLDER PROPOSALS AND NOMINATIONS », `CPIX` n° 1 (une phrase de la carte de
+  vote), `IBCP` n° 4 « SUBMITTED FOR YOUR VOTE - » sans sujet ;
+- une résolution absente : l'AFL-CIO Housing Trust servait la 1 et la 3, pas la 2, coupée après
+  « TO » ;
+- des titres en capitales coupés avant la suite (« ADVISORY VOTE ON APPROVAL », `CRI`).
+
+Corrigé :
+
+4. sous un numéro qu'edgartools ne sait pas lire, le titre numéroté du corps l'emporte sur le sien,
+   qui vient d'un renvoi dans une phrase, sauf si le sien ne fait que prolonger ce titre ;
+5. un titre en capitales continue si la ligne suivante commence par « OF », « FOR », « TO »… en
+   capitales ; « ’S », « RESTATED » et « SUBMITTED FOR YOUR VOTE » en fin de ligne appellent la suite.
+   « …, as Amended and Restated » est, lui, un titre fini.
+
+La règle 5 vaut pour toutes les circulaires : sur les 1 457 textes lus, elle et la règle 3 changent
+une cinquantaine d'intitulés, presque tous coupés (« RATIFICATION OF THE APPOINTMENT »), et aucun
+numéro ni aucun avis. Corrigée en regardant ce panel, la règle se juge sur `neuf16` : mêmes phrases,
+année **2025**, mêmes critères C1 à C4, ouvert une fois.

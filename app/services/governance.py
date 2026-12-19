@@ -5494,7 +5494,7 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
     numéroté qui la précède ; loin de lui, ou s'il peut n'être que la dernière ligne
     d'un sommaire, seulement si elle en dit le sujet.
     """
-    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " ")).translate(_CP1252)
+    text = re.sub(r"[ \xa0]{2,}", " ", _in_digits(text).replace("\xa0", " ")).translate(_CP1252)
     sections = sorted(_proposal_sections(text)
                       + [s for s in _titles_before_number(text) if s[2]], key=lambda s: s[0])
     advice: dict[int, list[tuple[str, str]]] = {}
@@ -5536,8 +5536,8 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
 
 # D212-3 : un titre qui finit ainsi continue à la ligne suivante (« RATIFICATION OF »).
 _UNFINISHED = re.compile(
-    r"(?:[&,]|\b(?:of|on|the|for|and|to|in|a|an|by|our|as|with|independent|registered|public|named"
-    rf"|executive|eleven|twelve|{'|'.join(_NUMBER_WORDS)}))$", re.I)
+    r"(?:[&,]|[’']s|\b(?:submitted for your vote|of|on|the|for|and|to|in|a|an|by|our|as|with|independent|registered|public|named"
+    rf"|executive|(?<!as amended and )restated|omnibus|eleven|twelve|{'|'.join(_NUMBER_WORDS)}))$", re.I)
 _TWO_PAGES = re.compile(r"\s\d{1,3}\s.*\s\d{1,3}\b")  # « DIRECTORS 7 CORPORATE GOVERNANCE 13 »
 # Une phrase sous le titre, ou la ligne d'un résumé qui porte déjà l'avis.
 _NOT_A_TITLE = re.compile(
@@ -5547,12 +5547,18 @@ _PAGE_FIRST = re.compile(r"[^\w\n]*\d{1,3}\b(?!%)")  # « Proposal Three ...... 
 _TITLE_REACH = 600
 # « IF PROPOSAL 1 IS APPROVED » est la fin d'un intitulé, pas une autre résolution (PR).
 _OTHER_PROPOSAL = re.compile(r"(?<!\bif )\bproposals?\s", re.I)
+# « ADVISORY VOTE ON APPROVAL | OF EXECUTIVE COMPENSATION » (CRI) : la suite du titre, en capitales.
+_GOES_ON = re.compile(r"(?:OF|FOR|TO|AND|ON|BY|IN|WITH)\b(?=[^a-z]*$)")
 _TICKED = re.compile(r"(?:FOR|AGAINST)\s+[üþ✓✔☑]\s+(?=\w)")  # la coche du résumé (LSTR)
 _TITLE_CUT = 100  # au-delà, edgartools a pu couper lui-même au milieu d'une phrase
 
 
 def _too_short(title: str) -> bool:
     return sum(map(len, re.findall(r"[A-Za-z]{4,}", title))) < 10
+
+
+def _whole_title(title: str) -> bool:
+    return " " in title and not _too_short(title) and not _UNFINISHED.search(title)
 
 
 def _is_title(title: str) -> bool:
@@ -5571,6 +5577,7 @@ def _is_title(title: str) -> bool:
 _SENTENCE = re.compile(
     r"^\W*(?:if(?! necessary)|since|accordingly|therefore|otherwise|while|when|because|you|we|our"
     r"|this|these|it|there|and|any proxy"
+    r"|[a-c] of (?:our|the)"  # « Item 1C of our Annual Report » (INSE)
     r"|abstentions?|(?:a )?broker non-votes?|to vote\b.*\bpress|on the proxy card"
     r"|(?:an? )?(?:plurality|majority) of|a properly executed|as noted|that is|in the event)\b"
     r"|^\W*the board of directors\b|^\W*to (?:be elected|avoid)\b"
@@ -5720,14 +5727,19 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
             continue
         title, paged = "", listed
         # Un sommaire finit avec sa ligne ; un titre peut laisser son premier mot seul (ACFN).
-        for line in text[at:at + _TITLE_REACH].split("\n")[:1 if listed else None]:
+        lines = text[at:at + _TITLE_REACH].split("\n")
+        # Sauf coupé : « PROPOSAL II: TO | ELECT FIVE (5) CLASS I UNION TRUSTEES » (AFL-CIO).
+        cut = _UNFINISHED.search(lines[0].strip(" \t:.|–—-"))
+        for line in lines[:(2 if cut else 1) if listed else None]:
             line = line.strip(" \t:.|–—-─_")
+            if title and _whole_title(title) and not (title.isupper() and _GOES_ON.match(line)):
+                if line:
+                    break
+                continue
             if re.search(r"[A-Za-z]{2}", line):
                 whole = re.sub(r"\s*\.{3,}.*|\s+\d{1,3}$", "", line)  # la page d'un sommaire
                 paged = paged or whole != line
                 title = f"{title} {whole}".strip()
-                if " " in title and not _too_short(title) and not _UNFINISHED.search(title):
-                    break
         # Lu avant `clean`, qui coupe à 120 caractères n'importe où.
         if title and _is_title(title) and not _UNFINISHED.search(title):
             found.append((paged, number, clean(title)))
@@ -5752,6 +5764,18 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
     return titles, seen, headed
 
 
+def _prefers(title: str, served: str) -> bool:
+    """D212-5 : sous un numéro qu'edgartools ne sait pas lire, le titre du corps l'emporte.
+
+    Le sien vient d'un renvoi dans une phrase (« Item 1C of our Annual Report », INSE). Il
+    reste s'il prolonge le titre, sans guillemet d'une citation (BCML).
+    """
+    if served.casefold().startswith(title.casefold()) and not re.search(r"[\"“”]", served):
+        return served.casefold() == f"{title} page".casefold()  # la colonne d'un résumé (KRNY)
+    return bool(_ACTION.match(title)
+                or title.casefold().startswith(served.casefold().rstrip(" -–—")))
+
+
 def read_every_proposal(extractor: Any) -> None:
     """D212-3 : la liste des résolutions suit la numérotation de la circulaire.
 
@@ -5766,9 +5790,10 @@ def read_every_proposal(extractor: Any) -> None:
     extract = extractor.extract_voting_proposals
 
     def extract_voting_proposals(text: str) -> list[Any]:
-        served = {p.number: p for p in extract(text)}
         if not text:
             return []
+        written, text = text, _in_digits(text)
+        served = {p.number: p for p in extract(text)}
         titles, seen, headed = _proposal_titles(text, extractor._clean_description)
         advised = board_advice(text)
 
@@ -5804,6 +5829,9 @@ def read_every_proposal(extractor: Any) -> None:
         for number in sorted(titles.keys() - read.keys()):
             if (number == 1 or number - 1 in read) and (number in headed or number in advised):
                 read[number] = titled(number)
+        for n in (read.keys() & titles.keys()) if text != written else ():
+            if _prefers(titles[n], read[n].description or ""):
+                read[n] = titled(n)
         for n, p in read.items():
             if p.description and (box := _TICKED.match(p.description)):
                 read[n] = replace(p, description=p.description[box.end():])
@@ -5854,15 +5882,6 @@ def _in_digits(text: str) -> str:
         return m.group(1) + re.sub(r"[IVX]+", lambda r: str(_ROMANS[r.group(0)]), m.group(2))
 
     return _ROMAN_REFS.sub(digits, text)
-
-
-def read_number_in_digits(extractor: Any) -> None:
-    """D212-5 : posé APRÈS `read_board_sentence`, pour que titres et avis lisent le même texte."""
-    if getattr(extractor, "_reads_number_in_digits", False):
-        return
-    extract = extractor.extract_voting_proposals
-    extractor.extract_voting_proposals = lambda text: extract(_in_digits(text or ""))
-    extractor._reads_number_in_digits = True
 
 
 _NUMBER_OR_RANGE = re.compile(

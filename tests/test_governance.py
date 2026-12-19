@@ -4101,9 +4101,8 @@ def _in_digits(text):
     spec = importlib.util.find_spec("edgar.proxy.html_extractor")
     h = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(h)
-    for step in (governance.read_every_proposal, governance.read_board_sentence,
-                 governance.read_number_in_digits, governance.read_number_in_digits):
-        step(h)
+    governance.read_every_proposal(h)
+    governance.read_board_sentence(h)
     return {p.number: (p.description, p.board_recommendation)
             for p in h.extract_voting_proposals(text)}
 
@@ -4137,6 +4136,46 @@ def test_a_line_that_names_no_subject_gives_way_to_the_title():
 def test_the_tick_of_the_summary_is_not_in_the_title():
     text = "\nPROPOSAL 1     FOR ü\n\n\nElection of Directors\n" + _FILL  # LSTR
     assert _every_proposal(text) == {1: "Election of Directors"}
+
+
+@pytest.mark.parametrize(("title", "served", "kept"), [
+    ("ELECTION OF DIRECTORS", "C of our Annual Report", False),  # INSE
+    ("ELECTION OF DIRECTORS", "Election of Directors - Business Background,” and for Mr.", False),
+    ("Election of Directors", "Election of Directors Page", False),  # KRNY
+    ("RATIFICATION OF APPOINTMENT", "Ratification of Appointment of KPMG LLP", True),
+    ("SUBMITTED FOR YOUR VOTE ADVISORY VOTE", "SUBMITTED FOR YOUR VOTE -", False),  # IBCP
+    ("The Plan", "Approval of the 2026 Plan", True),
+])
+def test_the_title_of_the_body_wins_under_a_number_edgartools_cannot_read(title, served, kept):
+    assert governance._prefers(title, served) is not kept
+
+
+@pytest.mark.parametrize(("lines", "title"), [
+    ("ADVISORY VOTE ON APPROVAL\n\nOF EXECUTIVE COMPENSATION",  # CRI
+     "ADVISORY VOTE ON APPROVAL OF EXECUTIVE COMPENSATION"),
+    ("APPROVAL OF THE COMPANY’S\nAMENDED AND RESTATED\nEQUITY INCENTIVE PLAN",
+     "APPROVAL OF THE COMPANY’S AMENDED AND RESTATED EQUITY INCENTIVE PLAN"),
+    ("ELECTION OF DIRECTORS\nOUR NOMINEES", "ELECTION OF DIRECTORS"),
+    ("APPROVAL OF THE 2005 PLAN, AS AMENDED AND RESTATED\nBACKGROUND",  # CATY
+     "APPROVAL OF THE 2005 PLAN, AS AMENDED AND RESTATED"),
+    ("ELECTION OF DIRECTORS\n\nIn accordance with our bylaws", "ELECTION OF DIRECTORS"),
+])
+def test_a_title_in_capitals_goes_on_under_its_first_line(lines, title):
+    text = f"\nPROPOSAL I\n\n{lines}\n{_FILL}PROPOSAL II\n\nRATIFICATION OF AUDITORS\n{_FILL}"
+    assert _in_digits(text)[1][0] == title
+
+
+def test_the_item_of_the_annual_report_is_not_a_title():
+    assert governance._names_no_subject("C of our Annual Report")
+
+
+def test_a_title_cut_after_its_first_word_is_read_in_a_list():
+    """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
+    text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"
+            "ELECT FIVE CLASS I UNION TRUSTEES\n" + _FILL + "PROPOSAL III: TO RATIFY THE AUDITORS\n"
+            + _FILL)
+    assert [t for t, _ in _in_digits(text).values()] == [
+        "TO ELECT THE CHAIR", "TO ELECT FIVE CLASS I UNION TRUSTEES", "TO RATIFY THE AUDITORS"]
 
 
 def test_the_board_names_its_proposals_in_roman_figures():
@@ -4499,12 +4538,11 @@ def test_a_sentence_or_a_contents_line_is_not_a_title(line):
 
 def test_fetch_governance_sync_reads_every_proposal_before_the_advice(monkeypatch):
     seen: list[str] = []
-    steps = ["read_every_proposal", "read_board_sentence", "read_number_in_digits"]
-    for step in steps:
+    for step in ("read_every_proposal", "read_board_sentence"):
         monkeypatch.setattr(governance, step, lambda _, step=step: seen.append(step))
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
-    assert seen == steps
+    assert seen == ["read_every_proposal", "read_board_sentence"]
 
 
 def test_fetch_governance_sync_reads_the_board_sentence(monkeypatch):

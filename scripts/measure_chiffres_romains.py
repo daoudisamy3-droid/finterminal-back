@@ -6,7 +6,7 @@ Protocole et criteres : `docs/phase0/chiffres-romains.md`.
     python -m scripts.measure_chiffres_romains                 # rejoue la regle, 6 processus
     python -m scripts.measure_chiffres_romains --panel neuf15  # un panel, sans rien ecrire dans docs/
 
-« Avant » est la meme lecture sans `read_number_in_digits`. Les textes sont ceux de
+« Avant » est le `governance.py` de `BEFORE`, relu dans l'historique git. Les textes sont ceux de
 `scripts.measure_avis_conseil_numero` (`mesures/`, hors du depot). Sortie 3 sans rien ecrire si
 `EDGAR_IDENTITY` manque, si un document reste illisible, ou sans aucun texte.
 """
@@ -14,11 +14,14 @@ Protocole et criteres : `docs/phase0/chiffres-romains.md`.
 from __future__ import annotations
 
 import argparse
+import functools
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from types import ModuleType
 
 from app.services import governance
 from scripts import measure_avis_conseil_numero as d212
@@ -29,18 +32,16 @@ QUERIES = ("Proposal III", "Item III Ratification", "Proposal Number Two")
 NEW = {"neuf15": ("2026-01-01", "2026-12-18"), "neuf16": ("2025-01-01", "2025-12-31")}
 KNOWN = (*d2129.KNOWN, *d2129.NEW)
 SIZE = 80
+BEFORE = "282c8791"
+BEFORE_FILE = d212.TEXTS.parent / "governance_avant_d2125.py"
 
 
-def _read(text: str, ruled: bool) -> dict[int, list]:
-    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
-    extractor = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(extractor)
-    governance.read_every_proposal(extractor)
-    governance.read_board_sentence(extractor)
-    if ruled:
-        governance.read_number_in_digits(extractor)
-    return {p.number: [p.description, p.board_recommendation]
-            for p in extractor.extract_voting_proposals(text)}
+@functools.cache
+def _before() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("governance_avant_d2125", BEFORE_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _one(target: tuple[str, str]) -> dict | None:
@@ -52,7 +53,7 @@ def _one(target: tuple[str, str]) -> dict | None:
     if governance._in_digits(text) == text:  # meme texte, meme lecture : rien a comparer
         return {"forme": False, "avant": {}, "apres": {}}
     return {"titre": who, "depot": accession, "forme": True,
-            "avant": _read(text, False), "apres": _read(text, True)}
+            "avant": d2127._read(text, _before()), "apres": d2127._read(text, governance)}
 
 
 def _save(accession: str) -> None:
@@ -113,6 +114,9 @@ def main() -> int:
     if not names:
         sys.stderr.write("aucun texte lu\n")
         return 3
+    BEFORE_FILE.write_bytes(subprocess.run(  # noqa: S603, S607 - version figee du module
+        ["git", "show", f"{BEFORE}:app/services/governance.py"],
+        capture_output=True, check=True, cwd=d212.ROOT).stdout)
     results = {}
     for name in names:
         results[name] = report(name)

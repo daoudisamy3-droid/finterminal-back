@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 03:30 UTC",
-      "reveil_precedent": "D220 : les bénéfices publiés à une échelle fausse dans les circulaires ne sont plus servis",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D220-2, D203-26.",
+      "mis_a_jour": "2026-12-19 04:15 UTC",
+      "reveil_precedent": "D220-2 : trois sociétés dataient leurs paies un an trop tôt, les vraies dates sont servies",
+      "reveil_prochain": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 533 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 560 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 561 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -863,7 +863,9 @@
     { "ref": "D203-25", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez JAKKS Pacific, Venu et Splash Beverage", "etat": "LIVRÉ", "pr": "#1245", "note": "Six lignes de paie chacune, là où le tableau restait vide. Aucun montant déjà affiché ne change. Le reste passe à D203-26." },
     { "ref": "D203-26", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D220", "type": "dette", "titre": "Gouvernance : un bénéfice net de 38 milliards chez JAKKS, de 3 511 $ chez Arista", "etat": "LIVRÉ", "pr": "#1246", "note": "Le bénéfice est comparé à celui du rapport annuel ; 114 sociétés sur 1 851 le publiaient à une échelle fausse, il est retiré." },
-    { "ref": "D220-2", "type": "dette", "titre": "Gouvernance : un bénéfice net daté un an trop tôt", "etat": "PRÊT", "pr": "—", "note": "Elastic et American Superconductor. Ni détenues ni suivies." },
+    { "ref": "D220-2", "type": "dette", "titre": "Gouvernance : des paies et des bénéfices datés un an trop tôt", "etat": "LIVRÉ", "pr": "#1247", "note": "Elastic, American Superconductor et Harte Hanks retrouvent les vraies dates, prouvées par leurs rapports annuels. Ni détenues ni suivies." },
+    { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "PRÊT", "pr": "—", "note": "La mesure choisie par la société n'est pas encore vérifiée. Ni détenue ni suivie." },
+    { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "PRÊT", "pr": "—", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -878,6 +880,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 04:15 UTC", "etape": "Gouvernance : des paies datées un an trop tôt (D220-2)", "resultat": "Elastic, American Superconductor et Harte Hanks dataient tout leur tableau un an trop tôt : paie, rendements et bénéfice. Les rapports annuels le prouvent, les vraies dates sont servies. Trois sociétés sur 1 851, aucune détenue.", "suite": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 03:30 UTC", "etape": "Gouvernance : des bénéfices à une échelle fausse (D220)", "resultat": "Dans la circulaire de 114 sociétés sur 1 851, le bénéfice est publié mille ou un million de fois trop grand ou trop petit : 38 milliards chez JAKKS, 3 511 $ chez Arista. Il est comparé au rapport annuel et retiré quand il est faux. Aucun bénéfice juste retiré.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D220-2, D203-26." },
     { "date": "2026-12-19 03:00 UTC", "etape": "Gouvernance : des paies de dirigeants absentes (D203-25)", "resultat": "JAKKS Pacific, Venu et Splash Beverage montrent enfin la paie de leurs dirigeants, six lignes chacune. Trois lignes d'autres sociétés retombent juste. Aucun montant déjà affiché ne change, sur 5 307 tableaux et 502 documents neufs.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 02:00 UTC", "etape": "Gouvernance : la case des actions vide (D208-6)", "resultat": "Chez Navitas, BIO-key, Precision Optics et ENB Financial, dix-neuf paies de dirigeants ont maintenant leurs actions et leurs autres avantages dans la bonne case. Aucun montant déjà affiché ne change. Aucun autre cas trouvé sur 480 documents neufs.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D203-25." },

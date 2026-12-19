@@ -50,7 +50,7 @@ def test_only_annual_figures_of_annual_reports_are_witnesses():
     assert governance.reported_net_income(rows) == {"2023-12-31": [38113000, 38406000]}
 
 
-def _service(monkeypatch, answer):
+def _service(monkeypatch, answer, years=None):
     monkeypatch.setenv("EDGAR_IDENTITY", "test test@example.invalid")
     service = EDGARService("test-agent", FakeCache(), limiter=_Limiter())
     kept, asked = [], []
@@ -62,10 +62,10 @@ def _service(monkeypatch, answer):
         return None
 
     async def parsed(fn, *args):
-        years = [{"fiscal_year_end": "2023-12-31", "net_income": 38113000000.0,
-                  "peo_total_comp": 1.0, "scale_errors": ["total_shareholder_return"]},
-                 {"fiscal_year_end": None, "net_income": None, "scale_errors": []}]
-        return governance.build_payload("JAKK", proxy={}, pay_vs_performance={"years": years})
+        rows = years or [{"fiscal_year_end": "2023-12-31", "net_income": 38113000000.0,
+                          "peo_total_comp": 1.0, "scale_errors": ["total_shareholder_return"]},
+                         {"fiscal_year_end": None, "net_income": None, "scale_errors": []}]
+        return governance.build_payload("JAKK", proxy={}, pay_vs_performance={"years": rows})
 
     async def get(url, *args, **kwargs):
         asked.append(url)

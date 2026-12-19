@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 16:45 UTC — pilote local (Opus) : D203-28, l'exercice écrit en lettres (`#1266`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : « Fiscal Year 2025 » et « FY25 » sont lus comme l'exercice. Gain sur la dernière circulaire de `MIR`, `CHWY`, `AGYS`, `HTB`, `CZWI`, `STRZ`. Cache `v114`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : première règle refusée par son panel (376), corrigée, rejugée sur un second (203). Aucun montant servi ne change. Limite : ce second panel ne montre qu'un cas.
+- **Déjà justes ou rien à lire** : `FORM`, `BBLG`, `BTLN`, `WVVI` ; `ABVC` et `PGY` n'ont rien à lire.
+- **Ouvert en D203-29** : `AIRT`, `POCI`, `PW`, `PBFS`, `FKWL` et quelques autres.
+- **Relu en production** : D212-13 conforme chez `TTI` (n° 2 à 4) et `MA` (n° 1).
+- **À relire après déploiement** : `ticker_governance("MIR")` (13 lignes), `("CHWY")` (9), `("AGYS")`, `("HTB")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D210-11, D212-14, D203-29, puis R89.
+
 ## 2026-12-19 16:00 UTC — pilote local (Opus) : D212-13, des intitulés de vote qui débordent (`#1265`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

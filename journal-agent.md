@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 16:00 UTC — pilote local (Opus) : D212-13, des intitulés de vote qui débordent (`#1265`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : la cause n'était pas une autre section mais la colonne de droite du sommaire. L'intitulé s'arrête au grand blanc, ou laisse la place au titre du corps s'il est coupé. Cache `v113`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 151 intitulés dans 84 circulaires sur 2 161, tous relus, aucun faux ; panel neuf de 100 : onze, tous justes. Aucun avis ni résolution ne bouge.
+- **Tests** : suite complète sur le poste, deux échecs déjà connus de la doctrine (gouvernance, cache et proxy).
+- **Ouvert en D212-14** : Mastercard, résolution n° 2 sans intitulé et n° 4 absente (deux par ligne au sommaire).
+- **À relire après déploiement** : `ticker_governance("TTI")` (n° 2 à 4), `("MA")` (n° 1 « Election of directors »).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-28, D210-11, D212-14, puis R89 et le Parallèle.
+
 ## 2026-12-19 15:00 UTC — pilote local (Opus) : D222, les feuilles comptées à la main (`#1264`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

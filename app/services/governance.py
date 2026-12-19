@@ -3528,7 +3528,8 @@ def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> l
     found: dict[int, list[dict[str, Any]]] = {}
     for table in tree.iter("table") if short and tree is not None else ():
         text = table.text_content()
-        wanted = [i for i in short if i not in found and f"{rows[i]['total']:,}" in text]
+        # D208-4b : la route sert des décimaux, et « 2,977,449.0 » n'est écrit nulle part.
+        wanted = [i for i in short if i not in found and f"{rows[i]['total']:,}".removesuffix(".0") in text]
         if not wanted or table.find(".//table") is not None:
             continue
         grid = extractor._extract_table_grid(table)

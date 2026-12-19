@@ -6994,6 +6994,16 @@ def test_two_stock_columns_served_as_one_do_not_hide_the_rest(untitled_extractor
     assert served["unclassified"] == [{"title": "Profit Sharing", "amount": 50000}]
 
 
+def test_unclassified_amounts_survive_the_rows_of_the_route(untitled_extractor):
+    """D208-4b : la route sert des décimaux, et « 650,000.0 » n'est écrit dans aucune circulaire."""
+    page = _pay_page([_UNCLASSIFIED_HEADER], ["Ann Lee", "2025", "400,000", "200,000", "30,000", "20,000", "650,000"])
+    rows, _ = governance.build_compensation_rows([_UNCLASSIFIED_ROW])
+    assert isinstance(rows[0]["total"], float)
+    served, = governance.add_unclassified(rows, untitled_extractor, page)
+    assert served["unclassified"] == [
+        {"title": "Profit Sharing", "amount": 30000}, {"title": "Bonus Awards", "amount": 20000}]
+
+
 def test_unclassified_amounts_follow_the_unit_and_stay_out_of_the_count():
     rows = [_UNCLASSIFIED_ROW | {"total": 650, "salary": 600, "stock_awards": None,
                                  "unclassified": [{"title": "Profit Sharing", "amount": 50}]}]

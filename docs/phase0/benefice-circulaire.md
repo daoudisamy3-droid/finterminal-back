@@ -44,3 +44,44 @@ remplacé par celui du rapport annuel, déjà servi par les fondamentaux.
   au plus 1 % des exercices.
 - **C4** — la moitié « neuf » porte au moins dix sociétés touchées ; sinon la règle
   n'est pas confirmée.
+
+Commit du protocole : `cb868118`, poussé avant la lecture de la moitié « neuf ».
+
+## 5. Résultat (lecture du 2026-12-19)
+
+| | dev | neuf |
+|---|---|---|
+| sociétés | 929 | 922 |
+| exercices | 3 774 | 3 792 |
+| égaux au rapport annuel | 2 428 | 2 410 |
+| **sociétés dont un bénéfice est retiré** | **56** | **58** |
+| exercices retirés | 195 | 194 |
+| dont égaux à un rapport annuel (C1) | 0 | 0 |
+| gardés à plus d'un facteur dix (C3) | 5 | 17 (0,45 %) |
+
+Les quatre critères tiennent, règle inchangée. C2 : sur les 194 exercices neufs, 181
+ont les trois mêmes premiers chiffres que le rapport annuel ; les 13 autres, relus,
+sont un arrondi (RxSight, 66,8 pour 66 756 000) ou la règle 2 (Clarus, -15 788 pour
+-10 146 000, en milliers comme ses autres exercices).
+
+**114 sociétés sur 1 851, soit 6 %.** La plupart publient trop petit, pas trop grand :
+FedEx 4 433 $, Medtronic 4 801 $, Arista 3 511 $, PG&E 2 593 $. JAKKS n'était que la
+plus visible.
+
+Par la vraie route, depuis le poste : `JAKK`, `ANET`, `PCG`, `FDX` sortent à `null`
+sur tous leurs exercices ; `EOG` et `TMDX` ne changent pas. Le contrôle coûte 0,2 à
+0,34 s (deux lectures `companyconcept`).
+
+Quand la SEC ne répond pas à ces deux lectures, le bénéfice n'est pas vérifié : il
+sort à `null`, `degraded_fields` nomme `net_income`, et la réponse n'est pas mise en
+cache.
+
+## 6. Ce que ça ne fait pas
+
+- **Elastic et American Superconductor** balisent en plus chaque bénéfice un an trop
+  tôt (le -203 848 d'Elastic, daté 2021, est celui de 2022). L'échelle est fausse
+  aussi, mais l'exercice ne correspond plus : toujours servis. Versé à D220-2.
+- Harte Hanks, Cohu, Kelly, Treace, Ecovyst, Harmonic, EchoStar, TechTarget, Valaris
+  publient un autre montant que le bénéfice de l'exercice, Tvardi un chiffre de moins.
+  Rien n'y prouve une échelle.
+- Une société sans rapport annuel à la SEC n'a pas de témoin : son bénéfice reste servi.

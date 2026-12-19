@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 07:00 UTC — pilote local (Opus) : D212-10, les avis du conseil donnés en liste (`#1251`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : avis du conseil lus dans une liste ou au bout d'une ligne de résumé ; intitulés coupés à « Inc. » complétés. Cache `v103`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 90 avis retrouvés sur 1 693 circulaires, aucun perdu ni inversé, 96 intitulés corrigés. Deux panels neufs, critères écrits avant, règle non retouchée ; preuve mince (9 avis, 8 intitulés).
+- **Suite de tests** : seuls les deux tests de clé de cache échouent sur le poste, comme la doctrine le dit.
+- **À relire après déploiement** : `ticker_governance("TMDX")` (n° 3 entier, `FOR`), `("ABBV")` (cinq avis) ; et D212-5, non relue : `("KMT")`, `("THG")`, `("LSTR")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-11 (`RS` n° 4, suivi : d'abord), D210-8, D203-26, D220-4.
+
 ## 2026-12-19 06:10 UTC — pilote local (Opus) : D212-5, les votes en chiffres romains (`#1250`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

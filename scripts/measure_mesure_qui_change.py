@@ -4,22 +4,29 @@ Protocole et criteres : `docs/phase0/mesure-qui-change-d-echelle.md`.
 
     python -m scripts.measure_mesure_qui_change --fetch companyfacts.zip  # fige le panel neuf
     python -m scripts.measure_mesure_qui_change                 # les circulaires deja lues
-    python -m scripts.measure_mesure_qui_change --panel neuf    # les circulaires d'avant
+    python -m scripts.measure_mesure_qui_change --panel neuf    # les circulaires de 2024
 
-Panel lu : la derniere circulaire de chaque societe (gel de D220-3). Panel neuf : toutes
-ses circulaires precedentes dans la meme archive de la SEC. Sortie 3 sans rien ecrire si
-l'archive ne porte pas Haemonetics.
+Panel lu : la derniere circulaire de chaque societe (gel de D220-3). Panel neuf : celle que
+ces societes ont deposee en 2024, lue a la SEC (environ 1 200 requetes, trois minutes ; la
+variable SEC_EDGAR_USER_AGENT doit etre posee). Sortie 3 sans rien ecrire si Haemonetics
+manque ou si plus de 2 % des lectures echouent.
 """
 
 from __future__ import annotations
 
 import argparse
+import io
 import json
-import re
+import os
 import sys
+import threading
+import time
+import urllib.error
+import urllib.request
 import zipfile
-from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from xml.etree import ElementTree
 
 from app.services import governance
 from scripts import measure_mesure_choisie as d2203
@@ -27,62 +34,110 @@ from scripts import measure_mesure_choisie as d2203
 FROZEN = d2203.FROZEN.with_name("mesure-qui-change-brut.json")
 WITNESS = "313143"  # Haemonetics
 GAP = 50
+YEAR = 2024
+XBRLI = "{http://www.xbrl.org/2003/instance}"
+XBRLDI = "{http://xbrl.org/2006/xbrldi}"
+_LOCK, _NEXT = threading.Lock(), [0.0]
 
 
-def _read(path: str, names: list[str]) -> dict[str, dict]:
+def _reports(path: str, ciks: list[str]) -> dict[str, dict]:
+    """Par societe du gel, les montants annuels de ses rapports (archive de la SEC)."""
     found = {}
     with zipfile.ZipFile(path) as archive:
-        for name in names:
-            raw = archive.read(name)
-            if b'"CoSelectedMeasureAmt"' not in raw:
-                continue
-            body = json.loads(raw)
-            rows = [r for facts in body["facts"]["ecd"]["CoSelectedMeasureAmt"]["units"].values()
-                    for r in facts if r["form"].startswith("DEF 14A") or r["form"] == "DEFR14A"]
-            if not rows:
-                continue
-            last = max(rows, key=lambda r: (r["filed"], r["accn"]))["accn"]
-            gaap = {c: body["facts"].get("us-gaap", {}).get(c, {}).get("units", {}).get("USD", [])
-                    for c in d2203.CONCEPTS}
-            circulars: dict[str, dict] = {}
-            for r in rows:
-                if r["accn"] != last:
-                    circulars.setdefault(r["accn"], {"years": {}, "net": {}})["years"][r["end"]] = r["val"]
-            for r in gaap["NetIncomeLoss"]:
-                if r["accn"] in circulars:
-                    circulars[r["accn"]]["net"][r["end"]] = r["val"]
-            if not circulars:
-                continue
-            reports = {c: governance.reported_by_year(facts) for c, facts in gaap.items()}
-            years = {e for circular in circulars.values() for e in circular["years"]}
-            ends = years | {governance.neighbour_end(e, r, sign)
-                            for e in years for r in reports.values() for sign in (1, -1)}
-            found[str(body["cik"]).lstrip("0")] = {
-                "name": body["entityName"], "circulars": circulars,
-                "reports": {c: kept for c, r in reports.items()
-                            if (kept := {e: v for e, v in sorted(r.items()) if e in ends})},
-            }
+        for cik in ciks:
+            facts = json.loads(archive.read(f"CIK{cik.zfill(10)}.json"))["facts"].get("us-gaap", {})
+            found[cik] = {c: governance.reported_by_year(facts.get(c, {}).get("units", {}).get("USD", []))
+                          for c in d2203.CONCEPTS}
+    return found
+
+
+def _get(url: str) -> bytes | None:
+    """`None` si la SEC n'a pas le fichier ; huit requetes par seconde, trois essais."""
+    for attempt in range(3):
+        with _LOCK:
+            wait = _NEXT[0] - time.monotonic()
+            _NEXT[0] = max(_NEXT[0], time.monotonic()) + 1 / 8
+        time.sleep(max(0.0, wait))
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": os.environ["SEC_EDGAR_USER_AGENT"]})
+            with urllib.request.urlopen(request, timeout=30) as answer:
+                return answer.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            error = e
+        except OSError as e:
+            error = e
+        time.sleep(2 * (attempt + 1))
+    raise error
+
+
+def _circular(cik: str, accn: str) -> dict | None:
+    """Les montants balises d'une circulaire, sans dimension. `None` : pas de fichier XBRL."""
+    raw = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/{accn}-xbrl.zip")
+    if raw is None:
+        return None
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        name = next((n for n in archive.namelist() if n.endswith("_htm.xml")), None)
+        if name is None:
+            return None
+        root = ElementTree.fromstring(archive.read(name))
+    ends = {}
+    for context in root.iter(f"{XBRLI}context"):
+        end = context.find(f"{XBRLI}period/{XBRLI}endDate")
+        if end is not None and context.find(f".//{XBRLDI}explicitMember") is None:
+            ends[context.get("id")] = end.text.strip()[:10]
+    found: dict[str, dict] = {"years": {}, "net": {}}
+    for fact in root:
+        column = {"CoSelectedMeasureAmt": "years", "NetIncomeLoss": "net"}.get(fact.tag.rpartition("}")[2])
+        if column and fact.get("contextRef") in ends and (fact.text or "").strip():
+            found[column][ends[fact.get("contextRef")]] = float(fact.text)
     return found
 
 
 def fetch(path: str) -> dict | None:
-    with zipfile.ZipFile(path) as archive:
-        names = [n for n in archive.namelist() if re.fullmatch(r"CIK\d+\.json", n)]
-    chunks = [names[i::d2203.WORKERS * 8] for i in range(d2203.WORKERS * 8)]
-    firms: dict[str, dict] = {}
-    with ProcessPoolExecutor(d2203.WORKERS) as pool:
-        for part in pool.map(_read, [path] * len(chunks), chunks):
-            firms.update(part)
-    return dict(sorted(firms.items(), key=lambda f: int(f[0]))) if WITNESS in firms else None
+    ciks = list(json.loads(d2203.FROZEN.read_text(encoding="utf-8"))["firms"])
+    names = {c: f["name"] for c, f in json.loads(d2203.FROZEN.read_text(encoding="utf-8"))["firms"].items()}
+    filed: dict[str, str] = {}
+    for quarter in range(1, 5):
+        index = _get(f"https://www.sec.gov/Archives/edgar/full-index/{YEAR}/QTR{quarter}/master.idx")
+        for line in (index or b"").decode("latin-1").splitlines():
+            cells = line.split("|")
+            if len(cells) == 5 and cells[2] == "DEF 14A":  # la derniere de l'annee
+                filed[cells[0]] = cells[4].rpartition("/")[2].removesuffix(".txt")
+    wanted = {c: filed[key] for c in ciks if (key := c.lstrip("0")) in filed}
+    chunks = [ciks[i::d2203.WORKERS * 4] for i in range(d2203.WORKERS * 4)]
+    reports: dict[str, dict] = {}
+    with ThreadPoolExecutor(8) as web, ProcessPoolExecutor(d2203.WORKERS) as pool:
+        read = {c: web.submit(_circular, c.lstrip("0"), accn) for c, accn in wanted.items()}
+        for part in pool.map(_reports, [path] * len(chunks), chunks):
+            reports.update(part)
+        firms, missing = {}, {}
+        for cik, job in read.items():
+            try:
+                got = job.result()
+            except (OSError, zipfile.BadZipFile, ElementTree.ParseError) as e:
+                missing[cik] = type(e).__name__
+                continue
+            if got is None or not got["years"]:
+                missing[cik] = "no_xbrl" if got is None else "no_measure"
+                continue
+            ends = set(got["years"]) | {governance.neighbour_end(e, r, sign)
+                                        for e in got["years"] for r in reports[cik].values() for sign in (1, -1)}
+            firms[cik] = {"name": names[cik], "accn": wanted[cik], **got, "reports": {
+                c: kept for c, r in reports[cik].items()
+                if (kept := {e: v for e, v in sorted(r.items()) if e in ends})}}
+    counts = Counter(missing.values())
+    sys.stdout.write(f"{len(ciks)} societes, {len(wanted)} circulaires, {len(firms)} lues, {dict(counts)}\n")
+    failed = sum(n for reason, n in counts.items() if not reason.startswith("no_"))
+    if WITNESS not in firms or failed > len(wanted) / 50:
+        return None
+    return {"year": YEAR, "asked": len(wanted), "missing": dict(counts), "firms": firms}
 
 
 def circulars(panel: str) -> list[tuple[str, dict]]:
-    if panel == "lu":
-        firms = json.loads(d2203.FROZEN.read_text(encoding="utf-8"))["firms"]
-        return [(firm["name"], firm) for firm in firms.values()]
-    firms = json.loads(FROZEN.read_text(encoding="utf-8"))
-    return [(f"{firm['name']} {accn}", {**circular, "reports": firm["reports"]})
-            for firm in firms.values() for accn, circular in firm["circulars"].items()]
+    frozen = d2203.FROZEN if panel == "lu" else FROZEN
+    return [(firm["name"], firm) for firm in json.loads(frozen.read_text(encoding="utf-8"))["firms"].values()]
 
 
 def analyse(panel: str) -> dict:
@@ -117,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.fetch:
         raw = fetch(args.fetch)
         if raw is None:
-            sys.stdout.write("temoin absent de l'archive : rien d'ecrit\n")
+            sys.stdout.write("temoin absent ou trop de lectures en echec : rien d'ecrit\n")
             return 3
         FROZEN.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         return 0

@@ -1,7 +1,8 @@
 # D220-4 — une mesure qui change d'échelle au milieu d'une circulaire
 
 Sonde : `python -m scripts.measure_mesure_qui_change` (circulaires déjà lues à D220-3),
-`--fetch companyfacts.zip` puis `--panel neuf` (archive de la SEC du 2026-11-23).
+`--fetch companyfacts.zip` puis `--panel neuf` (rapports annuels : archive de la SEC du
+2026-11-23 ; circulaires de 2024 : lues une à une à la SEC).
 
 ## 1. Ce qui est relevé
 
@@ -30,9 +31,11 @@ d'exploitation, résultat avant impôt). Des exercices sont retirés si :
 
 ## 3. Critères, écrits avant d'ouvrir le panel neuf
 
-Panel neuf : toutes les circulaires **précédentes** des mêmes sociétés. Documents jamais
-lus, mais leurs exercices recoupent en partie ceux des dernières : ce n'est pas un tirage
-de sociétés nouvelles.
+Panel neuf : la circulaire déposée en **2024** par chacune de ces sociétés (la dernière de
+l'année). Documents jamais lus, mais leurs exercices 2021 à 2023 recoupent ceux des
+dernières : ce n'est pas un tirage de sociétés nouvelles. Prévu d'abord : toutes les
+circulaires précédentes, par l'archive. Elle ne garde que la dernière de chaque société ;
+panel redéfini avant d'en lire une.
 
 - **C1** — aucune mesure égale à un montant du rapport annuel du même exercice n'est retirée.
 - **C2** — chaque circulaire nouvellement touchée est relue. Au plus une erreur ; au-delà,

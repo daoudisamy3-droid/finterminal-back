@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 03:35 UTC — pilote local (Opus) : D220, des bénéfices à une échelle fausse (`#1246`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête. D212-5 était la première dette ; D220, relevée en relisant `JAKK`, est passée devant parce qu'elle servait un montant faux.
+- **Fait** : le bénéfice net de la circulaire est comparé à celui du rapport annuel (deux lectures SEC, 0,3 s) ; une puissance de dix d'écart et il sort à `null`, nommé par `scale_errors`. Cache `v99`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 114 sociétés sur 1 851 (FedEx, Medtronic, Arista…), 389 exercices, aucun juste retiré ; règle écrite sur une moitié, critères poussés avant de lire l'autre. Aucun titre détenu ni suivi.
+- **Reste faux** : Elastic et American Superconductor, un an de décalage en plus (D220-2).
+- **D203-25 relue en production** : `VENU`, six lignes de paie. `JAKK` lue avant la fin du déploiement, à relire. **EDVA (Splash Beverage) sert toujours 0 ligne**, contrairement à ce que D203-25 annonçait : la fiche lit la convocation extraordinaire du 2026-11-02, pas une circulaire annuelle. À joindre au point (3) de D203-26.
+- **Environnement** : la gouvernance se teste en trois parts (`mesures/suite_parallele.py`), deux minutes au lieu de dix ; `companyfacts.zip` du 23/11 est dans `mesures/`. Les deux échecs locaux connus (D106) demeurent.
+- **À relire après déploiement** : `ticker_governance("ANET")` et `("JAKK")` (`net_income` à `null`), `("EOG")` (4 980 000 000 en 2025).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-5, D212-10, D210-8, D220-2, D203-26.
+
 ## 2026-12-19 03:05 UTC — pilote local (Opus) : D203-25, la paie des dirigeants de JAKKS Pacific (`#1245`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du tableau.

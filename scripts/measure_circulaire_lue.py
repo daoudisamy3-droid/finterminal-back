@@ -49,7 +49,7 @@ def read_panel(companies: dict[str, Any]) -> dict[str, Any]:
                 "form": row["form"], "start": text[:1500]}
         return ticker, read
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(12) as pool:  # le debit reste celui de `get`, sept requetes par seconde
         return {ticker: read for ticker, read in pool.map(company, companies.items()) if read}
 
 

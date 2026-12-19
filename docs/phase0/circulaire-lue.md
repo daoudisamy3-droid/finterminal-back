@@ -21,6 +21,9 @@ texte le dit.
 - **R3, le choix** : si la dernière est une annuelle, elle est prise. Si c'est une convocation, on lit les autres (d'abord
   celle que D203-18 choisit, puis de la plus récente à la plus ancienne, trois au plus) et la première annuelle est
   prise. Dans tout autre cas, le choix de D203-18 reste.
+- **R3 bis** (ajoutée après le panel 2026, avant d'ouvrir 2024) : si la dernière est une annuelle mais que D203-18 a
+  choisi une autre annuelle, ce choix reste. `INTC`, `GT`, `MRBK` et `SUIG` déposent l'annuelle puis, au plus neuf jours
+  après, sa révision complète et balisée : la première écriture quittait la révision.
 - **R4** : un document illisible ou une SEC muette laisse le choix de D203-18.
 
 ## Panels

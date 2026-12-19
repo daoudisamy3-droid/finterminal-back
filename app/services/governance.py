@@ -350,7 +350,8 @@ def _circular_by_kind(
         return kinds.get(str(recent["accessionNumber"][index]).strip())
 
     if kind(latest) == "annual":
-        return latest
+        # INTC, GT : l'index a choisi la révision balisée de la même annuelle, plus complète.
+        return chosen if kind(chosen) == "annual" else latest
     if kind(latest) == "special":
         for index in _doubtful_circulars(recent, latest)[1:]:
             if kind(index) == "annual":

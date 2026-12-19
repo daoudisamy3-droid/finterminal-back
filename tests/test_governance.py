@@ -7721,3 +7721,59 @@ def test_a_just_table_is_not_read_again(monkeypatch):
     monkeypatch.setattr(governance, "_mended_board_grid", lambda *a: pytest.fail("relu alors qu'il est juste"))
     governance.read_last_directors(extractor)
     assert extractor.extract_director_compensation(_board_page(_BOARD, *_BOARD_PAID)) is just
+
+
+# D210-10 (`docs/phase0/administrateurs-deux-exercices.md`).
+_TWO_YEARS = ["Name", "Year", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "Total ($)"]
+
+
+def test_a_function_under_the_name_is_not_a_second_director(untitled_extractor):
+    """GRUSF : « Independent Director », 157 234 $, est la paie 2024 de Stephen Gledhill."""
+    page = _board_page(
+        _TWO_YEARS,
+        ["Stephen Gledhill", "2025", "46,000", "85,313", "131,313"],
+        ["Independent Director", "2024", "78,000", "79,234", "157,234"],
+        ["Ryan Kee", "2025", "15,289", "85,313", "100,602"],
+        ["Director(3)", "2024", "-", "45,951", "45,951"],
+    )
+    governance.read_latest_year_directors(untitled_extractor)
+    rows = untitled_extractor.extract_director_compensation(page)
+    assert [(r.name, r.fees_earned, r.stock_awards, r.total) for r in rows] == [
+        ("Stephen Gledhill", 46000, 85313, 131313), ("Ryan Kee", 15289, 85313, 100602)]
+
+
+def test_the_latest_year_takes_the_name_written_on_the_older_row():
+    grid = governance._latest_year_rows([
+        _TWO_YEARS,
+        ["Ann Lee", "2024", "50,000", "10,000", "60,000"],
+        ["Director", "2025", "55,000", "10,000", "65,000"],
+        ["Bo Ray", "2024", "40,000", "10,000", "50,000"],
+        ["", "2025", "45,000", "10,000", "55,000"],
+    ])
+    assert grid[1:] == [["Ann Lee", "", "55,000", "10,000", "65,000"], ["Bo Ray", "", "45,000", "10,000", "55,000"]]
+
+
+def test_one_year_or_the_executives_perks_are_not_reduced():
+    one = [_TWO_YEARS, ["Ann Lee", "2025", "50,000", "10,000", "60,000"], ["Bo Ray", "2025", "40,000", "-", "40,000"]]
+    assert governance._latest_year_rows(one) is None
+    perks = [["Name", "Year", "Director Fees", "Company Contributions to Retirement Plans", "Total"],  # Mercury General
+             ["George Joseph", "2022", "56,000", "20,841", "76,841"], ["", "2021", "56,000", "43,809", "99,809"]]
+    assert governance._latest_year_rows(perks) is None
+
+
+@pytest.mark.parametrize("name, function", [
+    ("Independent Director", True), ("Executive Chairman", True), ("Director(3)", True),
+    ("Thomas M. Sauve, Director", False), ("Ryan Kee", False)])
+def test_a_function_is_told_from_a_person(name, function):
+    assert governance._is_function(name) is function
+
+
+def test_a_served_person_never_changes_amount():
+    def entry(name, total):
+        return SimpleNamespace(name=name, **{**dict.fromkeys(governance._DIRECTOR_COLUMNS), "total": total})
+
+    before = [entry("Ann Lee", 60000), entry("Director", 50000)]
+    assert governance._corrects_functions(before, [entry("Ann Lee", 60000)])
+    assert not governance._corrects_functions(before, [entry("Ann Lee", 50000)])
+    assert not governance._corrects_functions(before, [entry("Bo Ray", 60000)])
+    assert not governance._corrects_functions([entry("Ann Lee", 60000)], [entry("Ann Lee", 60000)])

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 13:28 UTC",
-      "reveil_precedent": "D220-5 : une valeur que sa propre unité contredit n'est plus servie (RadNet, Visteon)",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D210-10, D212-13, D203-28.",
+      "mis_a_jour": "2026-12-19 14:40 UTC",
+      "reveil_precedent": "D210-10 : une fonction n'est plus prise pour un administrateur (Syntec Optics)",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D212-13, D203-28, D210-11.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -822,7 +822,8 @@
     { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "LIVRÉ", "pr": "#1210", "note": "Chaque tableau de paie compte ses lignes dont le détail ne fait pas le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National. Visible à l'écran depuis F141." },
     { "ref": "D210-8", "type": "dette", "titre": "Gouvernance : des administrateurs servis sans leurs montants, et des notes collées aux noms", "etat": "LIVRÉ", "pr": "#1253", "note": "90 lignes complétées chez 17 sociétés, dont Arcturus, et 209 noms nettoyés, dont dix chez Microsoft. Aucun montant déjà affiché ne change." },
     { "ref": "D210-9", "type": "dette", "titre": "Gouvernance : les administrateurs encore vides ou hors de leur total", "etat": "LIVRÉ", "pr": "#1258", "note": "Marvell, Darling, PTC et six autres sociétés affichent enfin leurs administrateurs ; TETRA et une autre ont le bon total. Ni détenues ni suivies." },
-    { "ref": "D210-10", "type": "dette", "titre": "Gouvernance : des administrateurs vides quand le tableau porte deux années", "etat": "PRÊT", "pr": "—", "note": "AIM ImmunoTech et AgEagle : aucun administrateur affiché. Ni détenues ni suivies." },
+    { "ref": "D210-10", "type": "dette", "titre": "Gouvernance : des administrateurs vides quand le tableau porte deux années", "etat": "LIVRÉ", "pr": "#1263", "note": "Syntec Optics et trois autres affichaient des « Director » qui n'étaient personne, avec la paie de l'année d'avant. AIM ImmunoTech, AgEagle et SCWorx retrouvent leurs administrateurs. Ni détenues ni suivies." },
+    { "ref": "D210-11", "type": "dette", "titre": "Gouvernance : une fonction à la place du nom d'un administrateur (QTI, iSpecimen)", "etat": "PRÊT", "pr": "—", "note": "Les montants sont justes, les noms manquent. Ni détenues ni suivies." },
     { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "PRÊT", "pr": "—", "note": "Le titre d'une autre section est collé au bout de l'intitulé. Ni détenue ni suivie." },
     { "ref": "D203-28", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
@@ -890,6 +891,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 14:40 UTC", "etape": "Gouvernance : une fonction prise pour un administrateur (D210-10)", "resultat": "Chez Syntec Optics, « Chairman » et trois « Director » étaient affichés comme des personnes, avec la paie de l'année d'avant : ils sont retirés. Sept sociétés corrigées ou retrouvées, aucun montant juste ne change. Preuve encore courte : deux sociétés nouvelles seulement.", "suite": "D212-13, D203-28, D210-11." },
     { "date": "2026-12-19 13:28 UTC", "etape": "Gouvernance : une valeur que sa propre unité contredit (D220-5)", "resultat": "Quand le document écrit « en millions » au-dessus d'un nombre publié en dollars, le nombre est retiré : RadNet, Visteon, Credit Acceptance et quatre autres. Sur un échantillon neuf de 344 documents, 22 sociétés touchées, aucune erreur.", "suite": "D210-10, D212-13, D203-28." },
     { "date": "2026-12-19 12:41 UTC", "etape": "Gouvernance : le document annuel caché par une lettre (D203-27)", "resultat": "Une simple lettre ou une convocation prenait encore la place du document annuel : 13 sociétés, dont Fluent, retrouvent la paie de leurs dirigeants, 17 autres leur vrai document. Un échantillon neuf a montré une erreur sur onze, corrigée ; sur le suivant, 19 cas sur 19 justes.", "suite": "D220-5, D210-10, D212-13, D203-28." },
     { "date": "2026-12-19 11:50 UTC", "etape": "Gouvernance : les administrateurs encore vides (D210-9)", "resultat": "Neuf sociétés, dont Marvell, n'affichaient aucun administrateur : ils y sont. TETRA et une autre ont le bon total. Aucun montant juste ne change. Sur 480 documents neufs, deux tableaux seulement bougent, tous deux justes : preuve mince.", "suite": "D203-27, D220-5, D210-10." },

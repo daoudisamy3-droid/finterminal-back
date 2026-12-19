@@ -24,6 +24,9 @@ Ils vérifient aussi la mesure choisie par la société (2 % de fausses) : `docs
 et ses exercices entre eux : `docs/phase0/mesure-qui-change-d-echelle.md`. L'unité imprimée en tête
 de sa colonne la dément aussi (`VC`, 492 en millions) : `docs/phase0/unite-en-tete.md`.
 
+**Administrateurs** : un tableau à plusieurs exercices n'en sert que le dernier, et une fonction écrite sous le
+nom n'est pas une personne (`OPTX`) : `docs/phase0/administrateurs-deux-exercices.md`.
+
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun
 « adopté » ni « rejeté », aucun seuil. Un libellé n'est repris du texte que s'il

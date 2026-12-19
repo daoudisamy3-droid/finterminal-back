@@ -1476,7 +1476,10 @@ class EDGARService:
     #
     # v111 (D220-5) : une mesure que l'en-tête de sa colonne dément sort à `null`. Un payload v110
     # de VC sert 492 $ d'EBITDA, imprimés en millions.
-    _GOVERNANCE_CACHE_VERSION = "v111"
+    #
+    # v112 (D210-10) : une fonction n'est plus servie pour un administrateur. Un payload v111 de
+    # GRUSF sert « Independent Director », 157 234 $ : la paie 2024 de Stephen Gledhill.
+    _GOVERNANCE_CACHE_VERSION = "v112"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2583,6 +2586,7 @@ def _fetch_governance_sync(
     governance.read_whole_fees(html_extractor)  # D208-5, après D210-5
     governance.read_boards_under_total(html_extractor)  # D210-6, après D208-5
     governance.read_last_directors(html_extractor)  # D210-9, après D210-6
+    governance.read_latest_year_directors(html_extractor)  # D210-10, après D210-9
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis
     governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux

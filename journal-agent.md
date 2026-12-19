@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 09:30 UTC — pilote local (Opus) : D203-26, l'annuelle cachée par une convocation (`#1255`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F149 dernière livrée, donc tour du back, première dette.
+- **Fait** : quand l'index de la SEC ne dit pas si la dernière circulaire est l'annuelle, son texte est lu et tranche. Cache `v106`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 26 sociétés retrouvent leur annuelle sur 192 lues (2026), 73 sur 351 dans le panel neuf de 2024 ; aucun des 99 documents écartés n'est une annuelle. Chaîne complète : 14 sociétés sur 15 servent des dirigeants, contre 0 avant.
+- **Retouche écrite avant le panel neuf** : Intel et Goodyear gardent la révision balisée de leur annuelle.
+- **Suite de tests** : seuls les deux tests réseau connus échouent sur le poste.
+- **À relire après déploiement** : `ticker_governance("PYXS")`, `("BENF")`, `("UPXI")` ; et D210-8, non relue : `("ARCT")`, `("SCHW")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D220-4, D212-12, D210-9, D203-27.
+
 ## 2026-12-19 08:15 UTC — pilote local (Opus) : D210-8, les administrateurs sans leurs montants (`#1253`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

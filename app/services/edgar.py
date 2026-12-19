@@ -1443,7 +1443,10 @@ class EDGARService:
     #
     # v101 (D220-3) : la mesure choisie par la société est vérifiée aussi. Un payload v100
     # d'AMSC sert 299 milliards de chiffre d'affaires, celui de FDX 6 611 $ de résultat.
-    _GOVERNANCE_CACHE_VERSION = "v101"
+    #
+    # v102 (D212-5) : une résolution numérotée « PROPOSAL IV », « ITEM II » ou « PROPOSAL NUMBER
+    # TWO » est lue. Un payload v101 de KMT, THG ou LSTR n'a aucune résolution.
+    _GOVERNANCE_CACHE_VERSION = "v102"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

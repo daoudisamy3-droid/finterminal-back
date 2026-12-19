@@ -4094,6 +4094,123 @@ def test_a_number_written_in_letters_is_read():
         2: "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"}
 
 
+def _in_digits(text):
+    """Intitulés et avis, lus par une copie neuve d'edgartools comme dans la route."""
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    governance.read_every_proposal(h)
+    governance.read_board_sentence(h)
+    return {p.number: (p.description, p.board_recommendation)
+            for p in h.extract_voting_proposals(text)}
+
+
+@pytest.mark.parametrize("numbers", [
+    ("PROPOSAL I.", "PROPOSAL II.", "PROPOSAL III.", "PROPOSAL IV."),  # KMT
+    ("ITEM I\n\n", "ITEM II\n\n", "ITEM III\n\n", "ITEM IV\n\n"),  # THG
+    ("PROPOSAL NUMBER ONE -", "PROPOSAL NUMBER TWO -\n\n",  # LSTR
+     "PROPOSAL NUMBER THREE -", "PROPOSAL NUMBER FOUR -"),
+])
+def test_a_number_in_roman_figures_or_after_number_is_read(numbers):
+    """D212-5 (`docs/phase0/chiffres-romains.md`) : aucune résolution n'était servie."""
+    titles = ("ELECTION OF DIRECTORS", "RATIFICATION OF THE INDEPENDENT AUDITORS",
+              "ADVISORY VOTE ON EXECUTIVE COMPENSATION", "APPROVAL OF THE 2026 INCENTIVE PLAN")
+    text = "".join(f"\n{n} {t}{_FILL}The Board recommends a vote FOR this proposal.\n"
+                   for n, t in zip(numbers, titles, strict=True))
+    assert _in_digits(text) == {n: (t, "FOR") for n, t in enumerate(titles, start=1)}
+
+
+def test_a_line_that_names_no_subject_gives_way_to_the_title():
+    """NHI n° 3 : le renvoi « IN PROPOSAL III. » était suivi de « How We Count the Votes »."""
+    text = ("\nPROPOSAL 1\n\nELECTION OF DIRECTORS" + _FILL +
+            "The Board recommends a vote FOR the election, AS PROVIDED IN PROPOSAL 1.\n\n"
+            "How We Count the Votes\n")
+    assert _every_proposal(text) == {1: "ELECTION OF DIRECTORS"}
+    # Un titre nu n'en dit pas plus : l'intitulé servi reste.
+    text = ("\nProposal 1: Transparency and Minimization of Animal Testing\n" + _FILL)
+    assert _every_proposal(text) == {1: "Transparency and Minimization of Animal Testing"}
+
+
+def test_the_tick_of_the_summary_is_not_in_the_title():
+    text = "\nPROPOSAL 1     FOR ü\n\n\nElection of Directors\n" + _FILL  # LSTR
+    assert _every_proposal(text) == {1: "Election of Directors"}
+
+
+@pytest.mark.parametrize(("title", "served", "kept"), [
+    ("ELECTION OF DIRECTORS", "C of our Annual Report", False),  # INSE
+    ("ELECTION OF DIRECTORS", "Election of Directors - Business Background,” and for Mr.", False),
+    ("Election of Directors", "Election of Directors Page", False),  # KRNY
+    ("RATIFICATION OF APPOINTMENT", "Ratification of Appointment of KPMG LLP", True),
+    ("SUBMITTED FOR YOUR VOTE ADVISORY VOTE", "SUBMITTED FOR YOUR VOTE -", False),  # IBCP
+    ("The Plan", "Approval of the 2026 Plan", True),
+])
+def test_the_title_of_the_body_wins_under_a_number_edgartools_cannot_read(title, served, kept):
+    assert governance._prefers(title, served) is not kept
+
+
+@pytest.mark.parametrize(("lines", "title"), [
+    ("ADVISORY VOTE ON APPROVAL\n\nOF EXECUTIVE COMPENSATION",  # CRI
+     "ADVISORY VOTE ON APPROVAL OF EXECUTIVE COMPENSATION"),
+    ("APPROVAL OF THE COMPANY’S\nAMENDED AND RESTATED\nEQUITY INCENTIVE PLAN",
+     "APPROVAL OF THE COMPANY’S AMENDED AND RESTATED EQUITY INCENTIVE PLAN"),
+    ("ELECTION OF DIRECTORS\nOUR NOMINEES", "ELECTION OF DIRECTORS"),
+    ("APPROVAL OF THE 2005 PLAN, AS AMENDED AND RESTATED\nBACKGROUND",  # CATY
+     "APPROVAL OF THE 2005 PLAN, AS AMENDED AND RESTATED"),
+    ("ELECTION OF DIRECTORS\n\nIn accordance with our bylaws", "ELECTION OF DIRECTORS"),
+])
+def test_a_title_in_capitals_goes_on_under_its_first_line(lines, title):
+    text = f"\nPROPOSAL I\n\n{lines}\n{_FILL}PROPOSAL II\n\nRATIFICATION OF AUDITORS\n{_FILL}"
+    assert _in_digits(text)[1][0] == title
+
+
+def test_the_item_of_the_annual_report_is_not_a_title():
+    assert governance._names_no_subject("C of our Annual Report")
+
+
+def test_a_title_cut_after_its_first_word_is_read_in_a_list():
+    """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
+    text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"
+            "ELECT FIVE CLASS I UNION TRUSTEES\n" + _FILL + "PROPOSAL III: TO RATIFY THE AUDITORS\n"
+            + _FILL)
+    assert [t for t, _ in _in_digits(text).values()] == [
+        "TO ELECT THE CHAIR", "TO ELECT FIVE CLASS I UNION TRUSTEES", "TO RATIFY THE AUDITORS"]
+
+
+def test_the_board_names_its_proposals_in_roman_figures():
+    """NWFL : « FOR Proposals I, II and III » ; le « I » d'une phrase reste un pronom."""
+    text = ("\nPROPOSAL I\nELECTION OF DIRECTORS" + _FILL + "PROPOSAL II\nRATIFICATION OF AUDITORS"
+            + _FILL + "PROPOSAL III\nADVISORY VOTE ON COMPENSATION" + _FILL +
+            "The Board recommends a vote FOR Proposals I and II and AGAINST Proposal III.\n")
+    assert [advice for _, advice in _in_digits(text).values()] == ["FOR", "FOR", "AGAINST"]
+
+
+@pytest.mark.parametrize("text", [
+    "\nProposal 1: Election\nPROPOSAL I: A\nPROPOSAL II: B\n",  # déjà numérotée en chiffres
+    "\nPROPOSAL I\nELECTION OF DIRECTORS\nthe proposal I made\n",  # « II » n'est titré nulle part
+    "\nvote for Proposals X – X and for every X YEARS on Proposal X.\n",
+    "\nProposal Number      Proposal Description\n1   Election\n",
+])
+def test_figures_that_number_no_proposal_are_left_alone(text):
+    assert governance._in_digits(text) == text
+
+
+def test_the_template_of_a_proxy_card_is_not_a_tenth_proposal():
+    """GLBZ : « FOR Proposals X – X » d'un bulletin jamais rempli donnait une n° 10."""
+    head = "\nPROPOSAL I: A\nPROPOSAL II: B\n"
+    card = "vote FOR Proposals X – X and for every X YEARS on Proposal X.\n"
+    assert governance._in_digits(head + card) == "\nPROPOSAL 1: A\nPROPOSAL 2: B\n" + card
+    ten = governance._in_digits(head + "PROPOSAL X: J\nvote FOR Proposal X.\n")
+    assert ten.endswith("PROPOSAL 10: J\nvote FOR Proposal 10.\n")
+
+
+def test_only_the_word_of_the_titles_is_put_in_digits():
+    text = "\nPROPOSAL I: A\nPROPOSAL II: B\nItem V of the report, Class II directors\n"
+    assert governance._in_digits(text) == (
+        "\nPROPOSAL 1: A\nPROPOSAL 2: B\nItem V of the report, Class II directors\n")
+
+
 def test_a_list_with_a_hole_is_refused_when_nothing_was_served():
     text = ("\nPROPOSAL ONE\n\nELECTION OF DIRECTORS" + _FILL +
             "PROPOSAL THREE\n\nADVISORY VOTE ON COMPENSATION\n"

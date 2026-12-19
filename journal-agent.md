@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 01:20 UTC — pilote local (Opus) : F147, les montants de paie publiés sous un nom propre à la société (`front#299`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. F147 par alternance.
+- **D208-4b relue en production** : `ticker_governance("PRK")` sert `unclassified` sur neuf lignes (Trautman 2025 : 758 000) ; encore `null` à 00:47, pendant le déploiement.
+- **Fait** : chaque montant va sous la ligne du dirigeant, sous l'intitulé publié ; l'avertissement de total ne compte plus ces lignes (PRK 9 vers 0, WOR 13 vers 0, ALLO 4 vers 2).
+- **Vérifié** : build, 132 `check:*`, smoke 105/105, 1 226 tests unitaires, rendu Chromium à 1440 et 390 px.
+- **Environnement** : Vitest lancé depuis le back avec `--root` fait échouer `shortPositionsEurope.test.jsx`, qui lit sa fixture par rapport au dossier courant. Passer par `npm --prefix ../depot-front run check:unit -- <options>`.
+- **Au réveil suivant** : après la fusion de `front#299`, passer F147 à `LIVRÉ` dans la file (PR back), puis D208-6, D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-19 00:40 UTC — pilote local (Opus) : D208-4b, D208-4 ne servait aucun montant (`#1242`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. F147 choisie (alternance), arrêtée dès sa fixture : la vraie route rendait `unclassified` à `null` partout.

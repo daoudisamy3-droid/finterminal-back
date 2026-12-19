@@ -1485,7 +1485,10 @@ class EDGARService:
     #
     # v114 (D203-28) : « Fiscal Year 2025 » est un exercice. Un payload v113 de MIR n'a aucun
     # dirigeant, et rien n'y dit que le tableau existe.
-    _GOVERNANCE_CACHE_VERSION = "v114"
+    #
+    # v115 (D210-11) : le nom écrit au-dessus de la fonction est servi. Un payload v114 de QTI sert
+    # « Director (Class II) », 129 188 $, pour Ross Taylor.
+    _GOVERNANCE_CACHE_VERSION = "v115"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

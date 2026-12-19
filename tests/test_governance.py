@@ -7820,6 +7820,52 @@ def test_a_served_person_never_changes_amount():
     assert not governance._corrects_functions([entry("Ann Lee", 60000)], [entry("Ann Lee", 60000)])
 
 
+# D210-11 (`docs/phase0/fonction-sous-le-nom.md`).
+def _served_board(extractor, *lines, header=_BOARD):
+    governance.read_latest_year_directors(extractor)
+    rows = extractor.extract_director_compensation(_board_page(header, *lines, title="Director Compensation"))
+    return [(r.name, r.fees_earned, r.stock_awards, r.total) for r in rows or []]
+
+
+def test_the_name_above_the_function_is_served(untitled_extractor):
+    """QTI servait « Director (Class II) », 129 188 $, pour Ross Taylor."""
+    assert _served_board(
+        untitled_extractor,
+        ["Dr. Avi S. Katz(2)", "", "", ""], ["Chairman of the Board", "65,000", "129,442", "194,442"],
+        ["Ross Taylor(4)", "", "", ""], ["Director (Class II)", "62,250", "66,938", "129,188"],
+        ["Ann Lee", "", "", ""], ["Former Director", "30,000", "—", "30,000"],
+    ) == [("Dr. Avi S. Katz", 65000, 129442, 194442), ("Ross Taylor", 62250, 66938, 129188), ("Ann Lee", 30000, None, 30000)]
+
+
+def _paid_director(name, **amounts):
+    return SimpleNamespace(name=name, **{**dict.fromkeys(governance._DIRECTOR_COLUMNS), **amounts})
+
+
+def test_without_a_total_only_the_names_may_change():
+    """INNID : trois « Director », et aucun total publié."""
+    before = [_paid_director("Director", stock_awards=3350), _paid_director("Director", stock_awards=3350)]
+    assert governance._only_names_change(
+        before, [_paid_director("Mark Berset", stock_awards=3350), _paid_director("John Micek III", stock_awards=3350)])
+    assert not governance._only_names_change(
+        before, [_paid_director("Mark Berset", stock_awards=3350), _paid_director("John Micek III", stock_awards=41927)])
+    assert not governance._only_names_change(before, [_paid_director("Mark Berset", stock_awards=3350)])
+    assert not governance._only_names_change([], [])
+
+
+@pytest.mark.parametrize("lines", [
+    # NL Industries : la paie d'une filiale, une partie seulement du total.
+    [["Loretta J. Feehan", "", "", ""], ["CompX Director Services", "80,000", "20,475", "100,475"]],
+    # Un barème de comités.
+    [["Audit Committee:", "", "", ""], ["Chair", "10,000", "10,000", "20,000"]],
+    # Une fonction sans nom au-dessus : on ne sait pas à qui elle est.
+    [["Ann Lee", "", "", ""], ["Director", "50,000", "10,000", "60,000"], ["Director", "40,000", "10,000", "50,000"]],
+    # Rien à rendre.
+    [["Ann Lee", "50,000", "10,000", "60,000"]],
+])
+def test_a_function_alone_takes_only_a_person_just_above(lines):
+    assert governance._names_above_functions([_BOARD, *lines]) is None
+
+
 # ── D203-28 : l'exercice écrit en toutes lettres ────────────────────
 
 _MIR_TITLES = ["Name and Principal Position", "Period", "Salary ($)", "Bonus ($)", "Stock Awards (1) ($)",

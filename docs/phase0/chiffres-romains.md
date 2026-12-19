@@ -74,3 +74,30 @@ La règle 5 vaut pour toutes les circulaires : sur les 1 457 textes lus, elle et
 une cinquantaine d'intitulés, presque tous coupés (« RATIFICATION OF THE APPOINTMENT »), et aucun
 numéro ni aucun avis. Corrigée en regardant ce panel, la règle se juge sur `neuf16` : mêmes phrases,
 année **2025**, mêmes critères C1 à C4, ouvert une fois.
+
+## 5. Panel `neuf16`, ouvert une fois : C1 manqué d'un numéro, corrigé
+
+80 circulaires de 2025, 42 de cette forme, dont 34 ne servaient aucune résolution ; plus une seule
+n'est vide. 130 résolutions ajoutées, 14 renommées.
+
+- **C0 tenu** : Kennametal, Norwood et Landstar servent leurs trois résolutions.
+- **C1 manqué** : `GLBZ` servait une n° 10 qui n'existe pas, lue dans le bulletin de vote jamais
+  rempli (« FOR Proposals X – X and for every X YEARS on Proposal X »). Les 129 autres portent le bon
+  sujet sous le bon numéro, mais pas toutes un intitulé entier : `MSBB` n° 2 « APPROVAL OF THE MERCER
+  BANCORP, INC », `SMBC` n° 2 « ADVISORY (NON-BINDING) », `XELB` n° 2 « … RESTATED 2021 » sont coupés ;
+  `NEWT` n° 1 et 3, `CXDO` n° 2 et `BANC` n° 1 débordent sur le texte voisin ; `AFBI` n° 4, un vrai
+  vote de fréquence, n'a pas d'intitulé lisible et sort à `null`.
+- **C2 tenu** : aucune résolution retirée, sur les dix-sept panels.
+- **C3 tenu** : chaque avis ajouté a sa phrase du conseil. `PTOS` n° 6 perd un « pour » qui venait de
+  la phrase de la n° 5 ; le conseil y écrit « a vote to approve », que nous ne lisons pas : `null`.
+- **C4 tenu** : les 42 sont servies sans trou.
+
+Corrigé : « X » ne vaut dix que si la circulaire titre une résolution « X ». Ce garde ne peut que
+retirer un numéro ; rejoué sur les dix-sept panels, il ne change que `GLBZ`. Il n'a pas été jugé sur
+un troisième panel neuf.
+
+## 6. Décision et limites
+
+Livré. 324 résolutions retrouvées sur les 1 535 textes, aucune retirée ; 82 circulaires muettes ne le
+sont plus. Les intitulés coupés ou qui débordent restent ouverts, sous D212-10 : le numéro, le sujet
+et l'avis y sont justes, la phrase ne l'est pas.

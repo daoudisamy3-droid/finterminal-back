@@ -5865,6 +5865,7 @@ def _in_digits(text: str) -> str:
 
     Les chiffres romains ne sont lus que si la circulaire titre « I » et « II » ainsi, et
     n'a aucun titre du même mot en chiffres ou en lettres : sinon ils nomment autre chose.
+    « X » ne vaut dix que s'il est titré : un bulletin garde « FOR Proposals X – X » (GLBZ).
     """
     text = _NUMBER_SPELLED.sub(r"\1No. ", text)
     titled: dict[str, set[str]] = {}
@@ -5877,7 +5878,9 @@ def _in_digits(text: str) -> str:
         return text
 
     def digits(m: re.Match[str]) -> str:
-        if m.group(1).split()[0].lower().rstrip("s") not in words:
+        word = m.group(1).split()[0].lower().rstrip("s")
+        if word not in words or (
+                "X" not in titled[word] and "X" in re.findall(r"[IVX]+", m.group(2))):
             return m.group(0)
         return m.group(1) + re.sub(r"[IVX]+", lambda r: str(_ROMANS[r.group(0)]), m.group(2))
 

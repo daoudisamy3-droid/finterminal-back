@@ -4196,6 +4196,15 @@ def test_figures_that_number_no_proposal_are_left_alone(text):
     assert governance._in_digits(text) == text
 
 
+def test_the_template_of_a_proxy_card_is_not_a_tenth_proposal():
+    """GLBZ : « FOR Proposals X – X » d'un bulletin jamais rempli donnait une n° 10."""
+    head = "\nPROPOSAL I: A\nPROPOSAL II: B\n"
+    card = "vote FOR Proposals X – X and for every X YEARS on Proposal X.\n"
+    assert governance._in_digits(head + card) == "\nPROPOSAL 1: A\nPROPOSAL 2: B\n" + card
+    ten = governance._in_digits(head + "PROPOSAL X: J\nvote FOR Proposal X.\n")
+    assert ten.endswith("PROPOSAL 10: J\nvote FOR Proposal 10.\n")
+
+
 def test_only_the_word_of_the_titles_is_put_in_digits():
     text = "\nPROPOSAL I: A\nPROPOSAL II: B\nItem V of the report, Class II directors\n"
     assert governance._in_digits(text) == (

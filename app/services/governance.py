@@ -5407,9 +5407,12 @@ def read_board_sentence(extractor: Any) -> None:
     def extract_voting_proposals(text: str) -> list[Any]:
         found = extract(text)
         advice = board_advice(text) if found else {}
+        listed = listed_advice(text, {p.number: p.description or "" for p in found})
         read = []
         for proposal in found:
             verdicts = {verdict for verdict, _ in advice.get(proposal.number, ())}
+            if not verdicts:
+                verdicts = {verdict for verdict, _ in listed.get(proposal.number, ())}
             if _chooses_a_frequency(proposal.description):
                 verdicts = set()
             # Deux avis contraires pour un numéro : on ne tranche pas.
@@ -5532,6 +5535,72 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
         for number, said in named.items():
             (ours if hit.by_we else advice).setdefault(number, []).append((said, hit.said + rest))
     return ours | advice  # la phrase du conseil l'emporte sur « we recommend »
+
+
+# D212-10 : « Our Board recommends that you vote: », puis une ligne par résolution (TMDX).
+_LIST_OPENS = re.compile(r"\brecommend(?:s|ed)?\b[^.?!:;]{0,160}:", re.I)
+_LISTED_ITEM = re.compile(
+    r"[^\w\"“]*(?P<said>[\"“]?(?:FOR|AGAINST)\b(?:\s+(?:ALL|EACH)\b)?[\"”]?|[\"“]?(?:ONE|1|EVERY)\s+(?:ONE\s+)?YEAR\b)"
+    r"(?!\W*(?:AGAINST|ABSTAIN|WITHH))"  # les cases du bulletin, pas un avis
+    r"(?P<body>(?:(?!\n\s*\n|\n[^\w\n]*[\"“]?(?:FOR|AGAINST|ONE YEAR)\b)[\s\S]){3,600})")
+# « Proposal 3: Say on Pay … FOR » (ABBV) : la colonne de l'avis, au bout de la ligne du résumé.
+_SAID_AFTER_TITLE = re.compile(
+    r"(?P<title>(?:(?!\n\s*\n)[\s\S]){8,300}?)\s+[üþ✓✔☑]?\s*[\"“]?(?P<said>FOR|AGAINST)[\"”]?[^\S\n]*(?=\n|\Z)"
+    r"(?!\s*[^\w\s]*\s*(?:FOR|AGAINST|ABSTAIN|WITHHOLD)\b)")
+_SAID_AT_END = re.compile(
+    r"(?:\s+\(?page:?\s*\d+\)?|\s+\d{1,3})?\s+(?:ü|þ|[^\w\s.)\"”’'])?\s*(?:FOR|AGAINST)$", re.I)
+
+
+def _without_verdict(title: str) -> str:
+    """L'intitulé sans l'avis de la colonne voisine ; « SHARES AUTHORIZED FOR », lui, est coupé."""
+    end = _SAID_AT_END.search(title)
+    if not end or title.isupper() or not re.search(r"(?:FOR|AGAINST)$", title):
+        return title
+    return title[:end.start()]
+
+
+def listed_advice(text: str, titles: dict[int, str]) -> dict[int, list[tuple[str, str]]]:
+    """Les avis que le conseil donne en liste ou au bout d'un résumé, sous la forme de `board_advice`.
+
+    Une liste sans numéro ne vaut que si elle compte autant de lignes que la circulaire de
+    résolutions, chacune disant un sujet du titre de même rang (`docs/phase0/avis-en-liste.md`).
+    """
+    text = re.sub(r"[ \xa0]{2,}", " ", _in_digits(text).replace("\xa0", " ")).translate(_CP1252)
+    said: dict[int, list[tuple[str, str]]] = {}
+    for opened in _LIST_OPENS.finditer(text):
+        before = re.split(r"[.?!:]\s|\n\s*\n", text[max(0, opened.start() - _SUBJECT_REACH):opened.start()])[-1]
+        if _NOT_SAID.search(before) or not any(
+                not _BOARD_COMMITTEE.search(before[:m.start()]) for m in _BOARD.finditer(before)):
+            continue
+        items, at = [], opened.end()
+        while item := _LISTED_ITEM.match(text, at):
+            # « FOR […] votes every ONE YEAR » choisit une fréquence, ni pour ni contre.
+            verdict = not _SECOND_VERDICT.search(item["body"]) and re.search("FOR|AGAINST", item["said"])
+            items.append((verdict and verdict.group(0), item["body"]))
+            at = item.end()
+        numbered = [(v, _named_proposals(body)) for v, body in items]
+        if any(numbers for _, numbers in numbered):
+            rows = [(v, *numbers, body) for (v, numbers), (_, body) in zip(numbered, items, strict=True)
+                    if len(numbers) == 1]
+        elif len(items) == len(titles) and all(
+                _subject(body) & _subject(title)
+                # « an adjournment […] to approve the Reverse Split » n'est pas la division.
+                and ("adjourn" in body.lower()) == ("adjourn" in title.lower())
+                for (_, body), (_, title) in zip(items, sorted(titles.items()), strict=True)):
+            rows = [(v, n, body) for (v, body), n in zip(items, sorted(titles), strict=True)]
+        else:
+            continue
+        for verdict, number, body in rows:
+            if verdict:
+                said.setdefault(number, []).append((verdict, f"{opened.group(0)} {verdict} {body}"))
+    for m in _PROPOSAL_HEADING.finditer(text):
+        numbers = _named_proposals(m.group(1))
+        line = _SAID_AFTER_TITLE.match(text, m.end())
+        if line and len(numbers) == 1:
+            title = " ".join(line["title"].split()).lstrip(" :.|–—-")
+            if title and not title.isupper() and _is_title(title) and not _SENTENCE.search(title):
+                said.setdefault(*numbers, []).append((line["said"], f"{title} {line['said']}"))
+    return said
 
 
 # D212-3 : un titre qui finit ainsi continue à la ligne suivante (« RATIFICATION OF »).
@@ -5764,6 +5833,40 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
     return titles, seen, headed
 
 
+# D212-10 : « Amendment to the TransMedics Group, Inc. » : edgartools coupe au point de « Inc. ».
+_CUT_AT_COMPANY = re.compile(
+    r"^(?!.*\b(?:ratif|appoint|issuance|accountants)).*\b(?:approv|amend|adopt)\w*\b.*"
+    r"\b(?:Inc|Corp|Co|Ltd|plc|N\.V|S\.A|L\.P)\.?$", re.I)
+_OF_THE_COMPANY = re.compile(
+    r"\.?,?\s+(?:[^\s.;:]+\s+){0,12}?(?:(?:certificate|articles|memorandum)\s+of\s+\w+|plans?(?:\s+of\s+\d{4})?"
+    r"|charter|by-?laws|agreement)\b", re.I)
+
+
+def _after_the_company(text: str, number: int, title: str) -> str | None:
+    """Le même intitulé jusqu'au document qu'il nomme, « … 2019 Stock Incentive Plan », ou rien.
+
+    Deux plans peuvent commencer pareil (QRVO n° 3 et 4) : celui écrit sous le numéro, sinon
+    le seul que le texte porte.
+    """
+    written = r"\s+".join(map(re.escape, title.rstrip(".").split()))
+    found: dict[str, str] = {}
+    for m in re.finditer(written, text):
+        goes_on = _OF_THE_COMPANY.match(text, m.end())
+        if not goes_on:
+            continue
+        added = re.sub(r"\s\d{1,3}(?=\s)", "", goes_on.group(0))  # la page, au milieu (SPLK)
+        whole = " ".join(f"{m.group(0)}{added}".split())
+        if not _is_title(whole) or _SENTENCE.search(whole):
+            continue
+        # Sans `_clean_description`, qui recoupe à ce même point ; sa borne est gardée.
+        whole = whole if len(whole) <= 120 else whole[:120].rsplit(" ", 1)[0]
+        heads = list(_PROPOSAL_REFS.finditer(text, max(0, m.start() - 40), m.start()))
+        if heads and _named_proposals(heads[-1].group(0)) == {number}:
+            return whole
+        found.setdefault(whole.casefold(), whole)
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
 def _prefers(title: str, served: str) -> bool:
     """D212-5 : sous un numéro qu'edgartools ne sait pas lire, le titre du corps l'emporte.
 
@@ -5793,7 +5896,8 @@ def read_every_proposal(extractor: Any) -> None:
         if not text:
             return []
         written, text = text, _in_digits(text)
-        served = {p.number: p for p in extract(text)}
+        served = {p.number: replace(p, description=_without_verdict(p.description or ""))
+                  for p in extract(text)}
         titles, seen, headed = _proposal_titles(text, extractor._clean_description)
         advised = board_advice(text)
 
@@ -5806,7 +5910,7 @@ def read_every_proposal(extractor: Any) -> None:
             n: titled(n) if n in titles and (
                 not re.search(r"[A-Za-z]{2}", p.description)
                 or len(p.description) < _TITLE_CUT and _UNFINISHED.search(p.description)
-                and not p.description.endswith(" FOR")  # l'avis, pas une coupe (WHR)
+                and _subject(titles[n])  # jamais par un « Shareholder Proposal » nu (TrustCo)
                 or _OTHER_PROPOSAL.search(p.description)
                 and _named_proposals(p.description) - {n}
                 # D212-5 : « How We Count the Votes » (NHI), « FOLD HERE » : aucun sujet.
@@ -5832,6 +5936,10 @@ def read_every_proposal(extractor: Any) -> None:
         for n in (read.keys() & titles.keys()) if text != written else ():
             if _prefers(titles[n], read[n].description or ""):
                 read[n] = titled(n)
+        for n, p in read.items():
+            if p.description and _CUT_AT_COMPANY.search(p.description) and (
+                    whole := _after_the_company(text, n, p.description)):
+                read[n] = replace(p, description=whole)
         for n, p in read.items():
             if p.description and (box := _TICKED.match(p.description)):
                 read[n] = replace(p, description=p.description[box.end():])

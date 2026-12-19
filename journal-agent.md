@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 03:05 UTC — pilote local (Opus) : D203-25, la paie des dirigeants de JAKKS Pacific (`#1245`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du tableau.
+- **Fait** : `JAKK`, `VENU` et `EDVA` (Splash Beverage) passent de 0 à 6 lignes de paie ; une ligne retombe sur son total chez `ATI`, `ISPR` et `FNMA`. Cache `v98`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 5 307 grilles gelées et 502 circulaires neuves, aucun montant servi ne change ; `JAKK` et `VENU` relus par la vraie route.
+- **Trouvé en route** : la première version de la règle perdait 12 000 $ de salaire chez `GTHP`, vu par le rejeu des gels et par aucun test. Resserrée, puis jugée sur un second panel.
+- **Preuve mince** : aucun gain dans le second panel.
+- **Environnement** : la suite complète se lance en tranches (`mesures/tranche_tests.py 0/8`, quatre à la fois) ; la tranche de la gouvernance dépasse dix minutes. Les deux tests connus (D106) échouent toujours en local.
+- **À relire après déploiement** : `ticker_governance("JAKK")` (Kimble 2025 : retraite −15 949, total 3 049 694).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-5, D212-10, D210-8, D203-26.
+
 ## 2026-12-19 02:15 UTC — pilote local (Opus) : D208-6, les actions des dirigeants dans leur case (`#1244`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du back.

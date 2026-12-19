@@ -5407,7 +5407,8 @@ def read_board_sentence(extractor: Any) -> None:
     def extract_voting_proposals(text: str) -> list[Any]:
         found = extract(text)
         advice = board_advice(text) if found else {}
-        listed = listed_advice(text, {p.number: p.description or "" for p in found})
+        listed = listed_advice(text, {p.number: p.description or "" for p in found}) if any(
+            p.number not in advice for p in found) else {}
         read = []
         for proposal in found:
             verdicts = {verdict for verdict, _ in advice.get(proposal.number, ())}

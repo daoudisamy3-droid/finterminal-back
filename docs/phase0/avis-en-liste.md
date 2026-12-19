@@ -63,3 +63,25 @@ Compté sur les 1 538 circulaires déjà lues (5 152 résolutions) :
 C3 se juge donc sur `neuf18`, redéfini ici **avant** de l'ouvrir : 50 circulaires de **2025** que la
 recherche plein texte rend pour « Inc. Amended and Restated 2019 (2020, 2021, 2022) Equity Incentive
 Plan », moins celles déjà lues, tirées par numéro de dépôt, ouvert une fois. C1 et C2 y valent aussi.
+
+## 5. Panel `neuf18`, ouvert une fois : C3 tenu
+
+35 circulaires de 2025 (la recherche n'en rend pas plus de neuves), 155 résolutions.
+
+- **C3 tenu** : huit intitulés changent, tous relus. Six plans retrouvent leur nom (Luminar, Dogwood
+  Therapeutics, Xos, Signing Day Sports, DatChat, Mesa Laboratories), deux titres perdent « Page 40 FOR ».
+- **C2 tenu** : aucun avis perdu ni inversé. **C1 sans objet** : aucun avis gagné ici.
+
+## 6. Décision et limites
+
+Livré, règle inchangée depuis l'ouverture du premier panel. **C0 tenu** : `TMDX` n° 3 sort « Amendment
+to the TransMedics Group, Inc. Amended and Restated 2019 Stock Incentive Plan », « pour » ; AbbVie a
+tous ses avis hors fréquence, ses propositions d'actionnaires « contre ». Sur les 1 693 circulaires
+lues, 90 avis retrouvés, aucun perdu ni inversé, 96 intitulés corrigés, aucune résolution ajoutée ou
+retirée. Coût : 0,7 s au pire, sur un texte de 2,4 millions de caractères.
+
+- Le gain est modeste : 716 résolutions restent sans avis, votes de fréquence compris.
+- La preuve sur les textes neufs est mince : 9 avis et 8 intitulés.
+- Non lus : Tenon Medical (numéros dans les phrases et au sommaire seulement), « recommends a vote to
+  approve », une liste sans numéro qui ne compte pas autant de lignes que de résolutions. Les intitulés
+  qui débordent sur le texte voisin ne changent pas. Suite : **D212-11**.

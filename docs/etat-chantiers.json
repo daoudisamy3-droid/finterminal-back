@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 04:15 UTC",
+      "mis_a_jour": "2026-12-19 03:52 UTC",
       "reveil_precedent": "D220-2 : trois sociétés dataient leurs paies un an trop tôt, les vraies dates sont servies",
       "reveil_prochain": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -880,7 +880,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
-    { "date": "2026-12-19 04:15 UTC", "etape": "Gouvernance : des paies datées un an trop tôt (D220-2)", "resultat": "Elastic, American Superconductor et Harte Hanks dataient tout leur tableau un an trop tôt : paie, rendements et bénéfice. Les rapports annuels le prouvent, les vraies dates sont servies. Trois sociétés sur 1 851, aucune détenue.", "suite": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26." },
+    { "date": "2026-12-19 03:52 UTC", "etape": "Gouvernance : des paies datées un an trop tôt (D220-2)", "resultat": "Elastic, American Superconductor et Harte Hanks dataient tout leur tableau un an trop tôt : paie, rendements et bénéfice. Les rapports annuels le prouvent, les vraies dates sont servies. Trois sociétés sur 1 851, aucune détenue.", "suite": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 03:30 UTC", "etape": "Gouvernance : des bénéfices à une échelle fausse (D220)", "resultat": "Dans la circulaire de 114 sociétés sur 1 851, le bénéfice est publié mille ou un million de fois trop grand ou trop petit : 38 milliards chez JAKKS, 3 511 $ chez Arista. Il est comparé au rapport annuel et retiré quand il est faux. Aucun bénéfice juste retiré.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D220-2, D203-26." },
     { "date": "2026-12-19 03:00 UTC", "etape": "Gouvernance : des paies de dirigeants absentes (D203-25)", "resultat": "JAKKS Pacific, Venu et Splash Beverage montrent enfin la paie de leurs dirigeants, six lignes chacune. Trois lignes d'autres sociétés retombent juste. Aucun montant déjà affiché ne change, sur 5 307 tableaux et 502 documents neufs.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 02:00 UTC", "etape": "Gouvernance : la case des actions vide (D208-6)", "resultat": "Chez Navitas, BIO-key, Precision Optics et ENB Financial, dix-neuf paies de dirigeants ont maintenant leurs actions et leurs autres avantages dans la bonne case. Aucun montant déjà affiché ne change. Aucun autre cas trouvé sur 480 documents neufs.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D203-25." },

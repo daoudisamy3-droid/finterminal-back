@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 14:15 UTC — pilote local (Opus) : D210-10, une fonction prise pour un administrateur (`#1263`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : un tableau d'administrateurs à plusieurs exercices ne sert que le dernier ; « Director » n'est plus une personne. Cache `v112`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : corrigées `OPTX`, `GRUSF`, `AERG`, Nano Nuclear ; gagnées `AIM`, AgEagle, SCWorx. Aucune personne servie ne change (2 471 grilles, 1 571 circulaires). Premier panel neuf : aucun cas ; panel ciblé de 200 : cinq tableaux justes, deux sociétés nouvelles seulement.
+- **Reste** : `QTI`, iSpecimen, `INNID`, autre forme, en D210-11. `AMN` : l'émetteur additionne mal.
+- **Relu en production** : D220-5 conforme chez `RDNT` (cinq exercices à `null`).
+- **À relire après déploiement** : `ticker_governance("OPTX")` (4 administrateurs), `("AIM")` (3).
+- **PR `#1262`, ouverte par une autre session pendant ce réveil** : en conflit avec `main` sur la file et l'état ; non touchée. Elle dit prioritaires les lots du Parallèle (`R89` à `R116`).
+- **Au réveil suivant** : lever le conflit de `#1262`, puis une ligne `F…` si une est prête, sinon D212-13, D203-28, D210-11.
+
 ## 2026-12-19 13:35 UTC — pilote local (Opus) : D220-5, une valeur que sa propre unité contredit (`#1261`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

@@ -20,7 +20,8 @@ concept. Une puissance de dix d'écart prouve une échelle fausse (6 % des soci�
 `null`, nommé par `scale_errors` : `docs/phase0/benefice-circulaire.md`. Les mêmes rapports
 prouvent qu'une circulaire date tout son tableau un an à côté (`ESTC`, `AMSC`, `HHS`) : la ligne
 reprend la vraie date, `fiscal_year_end_tagged` garde l'autre : `docs/phase0/exercice-voisin.md`.
-Ils vérifient aussi la mesure choisie par la société (2 % de fausses) : `docs/phase0/mesure-choisie.md`.
+Ils vérifient aussi la mesure choisie par la société (2 % de fausses) : `docs/phase0/mesure-choisie.md`,
+et ses exercices entre eux : `docs/phase0/mesure-qui-change-d-echelle.md`.
 
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun

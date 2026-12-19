@@ -7004,6 +7004,29 @@ def test_unclassified_amounts_survive_the_rows_of_the_route(untitled_extractor):
         {"title": "Profit Sharing", "amount": 30000}, {"title": "Bonus Awards", "amount": 20000}]
 
 
+@pytest.mark.parametrize(("titles", "cells", "filled", "left"), [
+    # NVTS, BKYI : les intitulés du règlement, notes et retours à la ligne compris.
+    (["Option Awards ($)(1)", "All Other Compensation ($)"], ["30,000", "20,000"],
+     {"option_awards": 30000, "other_compensation": 20000}, None),
+    # WOR, KLC : reconnus par edgartools, mais l'intitulé ne tranche pas.
+    (["Bonus Awards", "All Other Compensation"], ["50,000", "—"], {}, [("Bonus Awards", 50000)]),
+    # Tout ou rien : « Awards » peut être l'autre moitié de « Option Awards ».
+    (["Option Awards", "Awards"], ["30,000", "20,000"], {}, [("Option Awards", 30000), ("Awards", 20000)]),
+    # Deux montants pour une seule case.
+    (["Option Awards", "Option Awards"], ["30,000", "20,000"], {},
+     [("Option Awards", 30000), ("Option Awards", 20000)]),
+    # La case est déjà servie : le montant de plus n'y entre pas.
+    (["Stock Awards", "All Other Compensation"], ["50,000", "—"], {}, [("Stock Awards", 50000)]),
+])
+def test_an_amount_under_a_title_of_the_rule_goes_to_its_column(untitled_extractor, titles, cells, filled, left):
+    page = _pay_page([["Name", "Year", "Salary ($)", "Stock Awards ($)", *titles, "Total ($)"]],
+                     ["Ann Lee", "2025", "400,000", "200,000", *cells, "650,000"])
+    rows, _ = governance.build_compensation_rows([_UNCLASSIFIED_ROW])
+    served, = governance.add_unclassified(rows, untitled_extractor, page)
+    assert served == rows[0] | filled | {
+        "unclassified": left and [{"title": title, "amount": amount} for title, amount in left]}
+
+
 def test_unclassified_amounts_follow_the_unit_and_stay_out_of_the_count():
     rows = [_UNCLASSIFIED_ROW | {"total": 650, "salary": 600, "stock_awards": None,
                                  "unclassified": [{"title": "Profit Sharing", "amount": 50}]}]

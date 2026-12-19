@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 05:20 UTC",
-      "reveil_precedent": "D220-3 : la mesure choisie par 26 sociétés, à une échelle fausse, n'est plus servie",
-      "reveil_prochain": "D212-5, D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence.",
+      "mis_a_jour": "2026-12-19 05:58 UTC",
+      "reveil_precedent": "D212-5 : les votes numérotés en chiffres romains sont lus",
+      "reveil_prochain": "D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 561 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -795,12 +795,12 @@
     { "ref": "D212-2", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, un avis « contre » ses propres auditeurs", "etat": "LIVRÉ", "pr": "#1178", "note": "Dix avis « contre » faux retirés, dont Dominion Energy et Synopsys. TMDX retrouve trois avis sur quatre." },
     { "ref": "D212-3", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, une résolution sans titre, une absente et aucun dirigeant", "etat": "LIVRÉ", "pr": "#1185", "note": "135 résolutions retrouvées sur 422 sociétés lues, dont Newmont, qui n'en montrait aucune ; 35 fausses retirées. Monolithic Power, suivie, passe d'une à trois." },
     { "ref": "D212-4", "type": "dette", "titre": "Gouvernance : une phrase du mode d'emploi à la place du titre d'une résolution", "etat": "LIVRÉ", "pr": "#1186", "note": "114 titres faux trouvés sur 780 sociétés lues : 98 remplacés par le vrai, 16 laissés vides. Monolithic Power et Boston Scientific, suivies, sont corrigées." },
-    { "ref": "D212-5", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Coca-Cola, et des résolutions en chiffres romains", "etat": "PRÊT", "pr": "—", "note": "Les dirigeants de Coca-Cola s'affichent avec D203-10 ; restent les résolutions en chiffres romains. Ni détenus ni suivis." },
+    { "ref": "D212-5", "type": "dette", "titre": "Gouvernance : des votes numérotés en chiffres romains", "etat": "LIVRÉ", "pr": "#1250", "note": "82 circulaires sur 1 535 ne montraient aucun vote parce qu'elles les numérotent en chiffres romains ou en toutes lettres (Kennametal, Landstar, Hanover Insurance) : ils sont lus. Ni détenus ni suivis." },
     { "ref": "D212-6", "type": "dette", "titre": "Gouvernance : une seule résolution affichée quand le numéro suit le titre", "etat": "LIVRÉ", "pr": "#1187", "note": "26 résolutions retrouvées chez dix sociétés, sur 1 074 circulaires lues. Churchill Downs passe d'une à trois, Park National d'une à cinq. Aucune détenue ni suivie." },
     { "ref": "D212-7", "type": "dette", "titre": "Gouvernance : des résolutions manquantes ou sans titre chez Home Depot, Chevron et Dollar General", "etat": "LIVRÉ", "pr": "#1195", "note": "Home Depot affichait trois résolutions sur douze, Dollar General aucune, Chevron six sans titre. 40 résolutions retrouvées sur 70 documents jamais lus, aucune retirée." },
     { "ref": "D212-8", "type": "dette", "titre": "Gouvernance : un faux « pour » du conseil sur la fréquence des votes", "etat": "LIVRÉ", "pr": "#1198", "note": "36 sociétés affichaient « pour » alors que le conseil choisissait une durée. L'avis est maintenant vide. Vérifié sur 115 documents jamais lus." },
     { "ref": "D212-9", "type": "dette", "titre": "Gouvernance : des avis du conseil vides chez Park National et Home Depot", "etat": "LIVRÉ", "pr": "#1199", "note": "441 avis retrouvés sur 1 258 documents, aucun perdu. Vérifié sur 116 documents jamais lus : 35 retrouvés, tous justes." },
-    { "ref": "D212-10", "type": "dette", "titre": "Gouvernance : des avis absents chez AbbVie, aucune résolution chez Tenon Medical", "etat": "PRÊT", "pr": "—", "note": "AbbVie ne montre qu’un avis sur huit, Tenon Medical aucune résolution. Ni détenues ni suivies." },
+    { "ref": "D212-10", "type": "dette", "titre": "Gouvernance : des avis absents chez AbbVie, aucune résolution chez Tenon Medical", "etat": "PRÊT", "pr": "—", "note": "AbbVie ne montre qu’un avis sur huit, Tenon Medical aucune résolution. Chez TransMedics, que tu suis, l'intitulé du vote n° 3 est coupé." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
@@ -881,6 +881,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 05:58 UTC", "etape": "Gouvernance : des votes numérotés en chiffres romains (D212-5)", "resultat": "Kennametal, Landstar ou Hanover Insurance n'affichaient aucun vote d'assemblée : 324 votes retrouvés sur 1 535 circulaires, aucun perdu. Quelques intitulés restent coupés.", "suite": "D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:20 UTC", "etape": "Gouvernance : un chiffre d'affaires de 299 milliards (D220-3)", "resultat": "Chaque société publie, à côté de la paie de ses patrons, une mesure de son choix. Chez 26 sociétés sur 1 201, elle était mille ou un million de fois trop grande ou trop petite : 299 milliards chez American Superconductor, 6 611 $ chez FedEx. Elle est comparée aux rapports annuels et retirée quand c'est prouvé.", "suite": "D212-5, D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:10 UTC", "etape": "Front : les dates de paie corrigées à l'écran (F148)", "resultat": "Une phrase sous le graphique de paie dit quand une société avait écrit la mauvaise date de fin d'exercice, et donne la vraie. Harte Hanks, Elastic et American Superconductor sont concernées, aucune détenue ni suivie.", "suite": "D220-3, D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 03:52 UTC", "etape": "Gouvernance : des paies datées un an trop tôt (D220-2)", "resultat": "Elastic, American Superconductor et Harte Hanks dataient tout leur tableau un an trop tôt : paie, rendements et bénéfice. Les rapports annuels le prouvent, les vraies dates sont servies. Trois sociétés sur 1 851, aucune détenue.", "suite": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26." },

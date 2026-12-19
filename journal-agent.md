@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 13:35 UTC — pilote local (Opus) : D220-5, une valeur que sa propre unité contredit (`#1261`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : si l'en-tête de la colonne dit « en millions » et que la balise dit autre chose, la valeur sort à `null`, nommée. Cache `v111`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 528 circulaires servies, 8 sociétés touchées dont 7 neuves (`RDNT`, `VC`, `CACC`, `KELYA`, `LXU`, `IBEX`, `ARDT`). Panel neuf de 2025 : 22 sur 344, aucune erreur, 16 hors des huit.
+- **Encore faux, nommés** : Covenant 2023, Capital Southwest 2022, Clarus, `DNOW`, WESCO. Champ affiché nulle part.
+- **Relu en production** : D203-27 conforme chez `FLNT` (circulaire du 2026-05-06, 8 lignes) et `GOSS` (2026-04-24, 5 lignes).
+- **À relire après déploiement** : `ticker_governance("RDNT")` (cinq exercices à `null`), `("VC")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D210-10, D212-13, D203-28.
+
 ## 2026-12-19 12:50 UTC — pilote local (Opus) : D203-27, le document annuel caché par une lettre (`#1260`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

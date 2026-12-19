@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import html
 import itertools
+import math
 import re
 import threading
 import unicodedata
@@ -1264,6 +1265,70 @@ def withhold_misscaled(
                     errors.append(paid)
         checked.append({**year, **dict.fromkeys(errors), "scale_errors": errors})
     return checked
+
+
+# D220 : le bénéfice net, sous les noms que les rapports annuels lui donnent (`us-gaap`).
+NET_INCOME_CONCEPTS = ("NetIncomeLoss", "ProfitLoss")
+_ANNUAL_REPORTS = ("10-K", "10-KT", "20-F", "40-F")
+
+
+def reported_net_income(facts: Iterable[dict[str, Any]]) -> dict[str, list[float]]:
+    """Par fin d'exercice, chaque bénéfice net ANNUEL des rapports annuels."""
+    found: dict[str, list[float]] = {}
+    for fact in facts:
+        if str(fact.get("form")).removesuffix("/A") not in _ANNUAL_REPORTS or not fact.get("start"):
+            continue
+        if (date.fromisoformat(fact["end"]) - date.fromisoformat(fact["start"])).days < 300:
+            continue
+        values = found.setdefault(fact["end"], [])
+        if fact["val"] not in values:
+            values.append(fact["val"])
+    return found
+
+
+def misscaled_net_income(
+    years: dict[str, float | None], reports: dict[str, list[float]]
+) -> set[str]:
+    """D220 : les exercices dont le bénéfice vaut 100, 1 000, 1 000 000 fois celui du rapport annuel.
+
+    Dans les deux sens : JAKK sert 38 113 000 000 $ pour 38 113 000, Arista 3 511 $
+    pour 3 511 400 000. La puissance de dix se prouve à 1 % près sur un exercice ;
+    elle vaut alors pour ceux de la même circulaire du même ordre de grandeur, et
+    pour ceux sans rapport annuel si aucun exercice comparé n'est juste.
+    Mesures : `docs/phase0/benefice-circulaire.md`.
+    """
+    powers: dict[str, set[int]] = {}
+    proven: set[int] = set()
+    for end, value in years.items():
+        ratios = [abs(value / r) for r in reports.get(end) or () if r and value]
+        if not ratios:
+            continue
+        if any(0.1 < r < 10 for r in ratios):
+            powers[end] = set()
+            continue
+        powers[end] = {round(math.log10(r)) for r in ratios}
+        proven |= {
+            k for r in ratios
+            if abs(k := round(math.log10(r))) >= 2 and abs(r / 10**k - 1) <= 0.01
+        }
+    wrong = {end for end, found in powers.items() if found & proven}
+    if wrong and wrong == set(powers):
+        wrong |= {end for end, value in years.items() if value and end not in powers}
+    return wrong
+
+
+def withhold_net_income(
+    years: list[dict[str, Any]], reports: dict[str, list[float]]
+) -> list[dict[str, Any]]:
+    """D220 : ces bénéfices sortent à `null`, nommés par `scale_errors`, sans recalcul."""
+    wrong = misscaled_net_income(
+        {(y["fiscal_year_end"] or "")[:10]: y["net_income"] for y in years}, reports
+    )
+    return [
+        {**y, "net_income": None, "scale_errors": [*y["scale_errors"], "net_income"]}
+        if (y["fiscal_year_end"] or "")[:10] in wrong and y["net_income"] is not None else y
+        for y in years
+    ]
 
 
 _COMPENSATION_COLUMNS = (

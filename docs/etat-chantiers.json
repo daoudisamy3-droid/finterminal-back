@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 17:30 UTC",
-      "reveil_precedent": "D210-11 : des administrateurs affichés sous leur nom, plus sous leur fonction",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D212-14, D203-29, puis R89.",
+      "mis_a_jour": "2026-12-19 19:50 UTC",
+      "reveil_precedent": "D212-14 : un titre collé à l'avis du conseil est lu, Mastercard compris",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D203-29, puis R89.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 587 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 17:05 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -850,7 +850,7 @@
     { "ref": "D210-10", "type": "dette", "titre": "Gouvernance : des administrateurs vides quand le tableau porte deux années", "etat": "LIVRÉ", "pr": "#1263", "note": "Syntec Optics et trois autres affichaient des « Director » qui n'étaient personne, avec la paie de l'année d'avant. AIM ImmunoTech, AgEagle et SCWorx retrouvent leurs administrateurs. Ni détenues ni suivies." },
     { "ref": "D210-11", "type": "dette", "titre": "Gouvernance : une fonction à la place du nom d'un administrateur (QTI, iSpecimen)", "etat": "LIVRÉ", "pr": "#1267", "note": "QT Imaging, iSpecimen et INNID affichent le nom de leurs administrateurs, plus « Director ». Aucun montant ne change. Ni détenues ni suivies." },
     { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "LIVRÉ", "pr": "#1265", "note": "La colonne d'à côté du sommaire se collait à l'intitulé. 151 intitulés corrigés dans 84 documents, dont Mastercard." },
-    { "ref": "D212-14", "type": "dette", "titre": "Gouvernance : deux résolutions sur une même ligne du sommaire (Mastercard)", "etat": "PRÊT", "pr": "—", "note": "La résolution 2 n'a pas d'intitulé, la 4 manque. Ni détenue ni suivie." },
+    { "ref": "D212-14", "type": "dette", "titre": "Gouvernance : deux résolutions sur une même ligne du sommaire (Mastercard)", "etat": "LIVRÉ", "pr": "#1269", "note": "Le titre du corps était collé à l'avis du conseil : Mastercard sert maintenant la résolution 2 avec son intitulé et la 4. Aucun avis ne change ; hors Mastercard, aucun document n'avait cette forme parmi les nouveaux." },
     { "ref": "D203-28", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "LIVRÉ", "pr": "#1266", "note": "L'année écrite « Fiscal Year 2025 » ou « FY25 » n'était pas lue : Mirion, Chewy, Agilysys, HomeTrust et deux autres affichaient un tableau vide. Ni détenues ni suivies." },
     { "ref": "D203-29", "type": "dette", "titre": "Gouvernance : les tableaux de paie isolés qui restent", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de cas un par un, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
@@ -920,6 +920,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 19:50 UTC", "etape": "Gouvernance : un titre collé à l'avis du conseil (D212-14)", "resultat": "Chez Mastercard, une résolution n'avait pas d'intitulé et une autre manquait : les deux sont lues. Aucun avis ne change. Preuve courte : seul Mastercard avait cette forme parmi les documents nouveaux.", "suite": "D203-29, puis R89." },
     { "date": "2026-12-19 17:30 UTC", "etape": "Gouvernance : une fonction à la place d'un nom (D210-11)", "resultat": "QT Imaging, iSpecimen et INNID affichaient « Director » au lieu du nom de l'administrateur : le nom, écrit juste au-dessus, est repris. Aucun montant ne change. Preuve courte : un seul document nouveau avait cette forme.", "suite": "D212-14, D203-29, puis R89." },
     { "date": "2026-12-19 16:45 UTC", "etape": "Gouvernance : des tableaux de paie vides (D203-28)", "resultat": "Quand une société écrit « Fiscal Year 2025 » au lieu de 2025, son tableau restait vide : Mirion, Chewy, Agilysys, HomeTrust, Citizens Community et Starz sont lus. Aucun montant déjà affiché ne change. Le dernier échantillon de contrôle ne montre qu'un cas.", "suite": "D210-11, D212-14, D203-29." },
     { "date": "2026-12-19 15:50 UTC", "etape": "Gouvernance : des intitulés de vote qui débordent (D212-13)", "resultat": "La colonne d'à côté se collait au titre de la résolution : 151 intitulés corrigés dans 84 documents, dont TETRA et Mastercard. Tous relus, aucun faux ; aucun avis du conseil ne change.", "suite": "D203-28, D210-11, D212-14." },

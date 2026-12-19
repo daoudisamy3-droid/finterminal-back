@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 05:20 UTC — pilote local (Opus) : D220-3, la mesure choisie à une échelle fausse (`#1249`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F148 dernière livrée, donc tour du back.
+- **Fait** : 26 sociétés sur 1 201 publient la mesure de leur choix à une échelle prouvée fausse (`AMSC`, `ESTC`, `FDX`, `FDS`…) : `null`, nommée par `scale_errors`. Cache `v101`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : critères poussés avant la moitié neuve, les cinq tiennent ; les quinze cas indirects relus à la SEC ; dix titres par la vraie route, contrôle 0,40 à 0,65 s. Ni titre détenu ni titre suivi touché.
+- **Reste** : D220-4 (`HAE`, deux exercices mille fois trop petits ; mesures en millions sous 1 000). Champ affiché nulle part.
+- **À relire après déploiement** : `ticker_governance("AMSC")` et `("FDX")` (mesure à `null`), `("TMDX")` (605 500 000 en 2025).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-5, D212-10, D210-8, D203-26, D220-4.
+
 ## 2026-12-19 05:15 UTC — pilote local (Sonnet) : F148 passe LIVRÉ (`#1248`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; `front#300` déjà fusionnée à 04:51 UTC.

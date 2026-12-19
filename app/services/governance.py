@@ -1133,7 +1133,7 @@ def build_pvp_years(
         if not isinstance(row, dict):
             continue
         end = clean_text(row.get("fiscal_year_end"))
-        year: dict[str, Any] = {"fiscal_year_end": end}
+        year: dict[str, Any] = {"fiscal_year_end": end, "fiscal_year_end_tagged": None}
         for column in _PVP_COLUMNS:
             year[column] = coerce_money(row.get(column))
         source = totals.get(end or "", {})
@@ -1317,10 +1317,60 @@ def misscaled_net_income(
     return wrong
 
 
+def neighbour_end(end: str, reports: Iterable[str], sign: int) -> str | None:
+    """La fin d'exercice qu'un rapport annuel publie un an après (`sign` 1) ou avant (-1)."""
+    if not end:
+        return None
+    start = date.fromisoformat(end)
+    return next(
+        (e for e in reports if 350 <= (date.fromisoformat(e) - start).days * sign <= 380), None
+    )
+
+
+def matching_powers(value: float | None, reported: Iterable[float] | None) -> set[int]:
+    """Les puissances de dix qui font passer d'un bénéfice publié à `value`, à 1 % près."""
+    ratios = [abs(value / r) for r in reported or () if r and value]
+    return {k for r in ratios if abs(r / 10 ** (k := round(math.log10(r))) - 1) <= 0.01}
+
+
+def shifted_year_ends(
+    years: dict[str, float | None], reports: dict[str, list[float]]
+) -> dict[str, str | None]:
+    """D220-2 : date balisée -> vraie fin d'exercice, si TOUTE la circulaire est décalée d'un an.
+
+    Elastic date d'avril 2025 son exercice clos en avril 2026. Au moins deux bénéfices
+    doivent être ceux de l'exercice voisin, tous dans le même sens et à la même
+    échelle, et aucun celui de sa propre date. `None` : aucun rapport annuel ne donne
+    la vraie date. Mesures : `docs/phase0/exercice-voisin.md`.
+    """
+    if any(matching_powers(value, reports.get(end)) for end, value in years.items()):
+        return {}
+    for sign in (1, -1):
+        neighbours = {end: neighbour_end(end, reports, sign) for end in years}
+        powers = [matching_powers(years[e], reports[n]) for e, n in neighbours.items() if n and years[e]]
+        if len(powers) >= 2 and set.intersection(*powers):
+            return neighbours
+    return {}
+
+
 def withhold_net_income(
     years: list[dict[str, Any]], reports: dict[str, list[float]]
 ) -> list[dict[str, Any]]:
-    """D220 : ces bénéfices sortent à `null`, nommés par `scale_errors`, sans recalcul."""
+    """D220 : ces bénéfices sortent à `null`, nommés par `scale_errors`, sans recalcul.
+
+    D220-2 : d'abord, une circulaire décalée d'un an reprend les dates des rapports
+    annuels, la ligne entière (paie et rendements sont décalés avec le bénéfice) ;
+    `fiscal_year_end_tagged` garde celle que l'émetteur a balisée.
+    """
+    moved = shifted_year_ends(
+        {(y["fiscal_year_end"] or "")[:10]: y["net_income"] for y in years}, reports
+    )
+    if moved:
+        years = [
+            {**y, "fiscal_year_end": moved[(y["fiscal_year_end"] or "")[:10]],
+             "fiscal_year_end_tagged": y["fiscal_year_end"]}
+            for y in years
+        ]
     wrong = misscaled_net_income(
         {(y["fiscal_year_end"] or "")[:10]: y["net_income"] for y in years}, reports
     )

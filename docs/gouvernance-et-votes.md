@@ -17,7 +17,9 @@ petit montant seul ne prouve rien : `docs/phase0/paies-en-milliers.md`.
 
 **Bénéfice net** : comparé à celui du rapport annuel, lu à la SEC sous le même
 concept. Une puissance de dix d'écart prouve une échelle fausse (6 % des sociétés) :
-`null`, nommé par `scale_errors` : `docs/phase0/benefice-circulaire.md`.
+`null`, nommé par `scale_errors` : `docs/phase0/benefice-circulaire.md`. Les mêmes rapports
+prouvent qu'une circulaire date tout son tableau un an à côté (`ESTC`, `AMSC`, `HHS`) : la ligne
+reprend la vraie date, `fiscal_year_end_tagged` garde l'autre : `docs/phase0/exercice-voisin.md`.
 
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun

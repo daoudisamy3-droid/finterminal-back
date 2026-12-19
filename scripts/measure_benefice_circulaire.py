@@ -60,9 +60,11 @@ def _read(path: str, names: list[str]) -> dict[str, dict]:
             if circular:
                 ends = set(circular["years"])
                 reports = governance.reported_net_income(_facts(body))
+                # D220-2 : les exercices voisins aussi, une circulaire peut etre decalee d'un an.
+                ends |= {governance.neighbour_end(e, reports, sign) for e in ends for sign in (1, -1)}
                 found[str(body["cik"])] = {
                     "name": body["entityName"], **circular,
-                    "reports": {e: v for e, v in reports.items() if e in ends},
+                    "reports": {e: v for e, v in sorted(reports.items()) if e in ends},
                 }
     return found
 

@@ -1506,7 +1506,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `net_income`, quand le rapport annuel publie le même à une puissance de
         dix près (JAKK, 38 milliards pour 38 millions ; ANET, 3 511 $) : le lire
         alors dans `ticker_fundamentals`. `net_income` dans `degraded_fields` :
-        non vérifié, la SEC n'a pas répondu. Pas de proxy déposé -> 200 avec des
+        non vérifié, la SEC n'a pas répondu. `fiscal_year_end_tagged` : `null`, ou
+        la date FAUSSE que l'émetteur a balisée, un an à côté sur tout son tableau
+        (ESTC, AMSC, HHS) ; `fiscal_year_end` est alors la vraie, prouvée par les
+        bénéfices des rapports annuels. Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

@@ -1438,7 +1438,10 @@ class EDGARService:
     #
     # v99 (D220) : un bénéfice net que le rapport annuel contredit d'une puissance de dix sort
     # à `null`. Un payload v98 de JAKK en sert 38 milliards, celui d'ANET 3 511 $.
-    _GOVERNANCE_CACHE_VERSION = "v99"
+    #
+    # v100 (D220-2) : une circulaire qui date tous ses exercices un an à côté reprend les dates
+    # des rapports annuels. Un payload v99 d'ESTC date d'avril 2025 la paie de l'exercice 2026.
+    _GOVERNANCE_CACHE_VERSION = "v100"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

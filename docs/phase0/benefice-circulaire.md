@@ -53,13 +53,13 @@ Commit du protocole : `cb868118`, poussé avant la lecture de la moitié « neuf
 |---|---|---|
 | sociétés | 929 | 922 |
 | exercices | 3 774 | 3 792 |
-| égaux au rapport annuel | 2 428 | 2 410 |
+| égaux au rapport annuel | 2 362 | 2 331 |
 | **sociétés dont un bénéfice est retiré** | **56** | **58** |
 | exercices retirés | 195 | 194 |
 | dont égaux à un rapport annuel (C1) | 0 | 0 |
-| gardés à plus d'un facteur dix (C3) | 5 | 17 (0,45 %) |
+| gardés à plus d'un facteur dix (C3) | 5 | 18 (0,47 %) |
 
-Les quatre critères tiennent, règle inchangée. C2 : sur les 194 exercices neufs, 181
+Comptes refaits le 2026-12-19 (`exercice-voisin.md`, § 7). Les quatre critères tiennent, règle inchangée. C2 : sur les 194 exercices neufs, 181
 ont les trois mêmes premiers chiffres que le rapport annuel ; les 13 autres, relus,
 sont un arrondi (RxSight, 66,8 pour 66 756 000) ou la règle 2 (Clarus, -15 788 pour
 -10 146 000, en milliers comme ses autres exercices).
@@ -80,8 +80,8 @@ cache.
 
 - **Elastic et American Superconductor** balisent en plus chaque bénéfice un an trop
   tôt (le -203 848 d'Elastic, daté 2021, est celui de 2022). L'échelle est fausse
-  aussi, mais l'exercice ne correspond plus : toujours servis. Versé à D220-2.
-- Harte Hanks, Cohu, Kelly, Treace, Ecovyst, Harmonic, EchoStar, TechTarget, Valaris
+  aussi, mais l'exercice ne correspond plus. Corrigé par D220-2 (`exercice-voisin.md`).
+- Harte Hanks est décalée d'un an, elle aussi (D220-2). Cohu, MIND Technology, Kelly, Treace, Ecovyst, Harmonic, EchoStar, TechTarget, Valaris
   publient un autre montant que le bénéfice de l'exercice, Tvardi un chiffre de moins.
   Rien n'y prouve une échelle.
 - Une société sans rapport annuel à la SEC n'a pas de témoin : son bénéfice reste servi.

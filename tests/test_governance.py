@@ -6941,3 +6941,67 @@ def test_a_first_person_of_dashes_is_not_a_header(untitled_extractor):
                      ["Former Chief Operating Officer", "2024", "$", "710", "$", "710"])
     assert [(r["name"], r["year"], r["total"]) for r in _served_pay(untitled_extractor, page)] == [
         ("Chong Teo", 2025, None), ("Chong Teo", 2024, 46022), ("Henry Chai", 2025, None), ("Henry Chai", 2024, 710)]
+
+
+# ── D208-4 : un montant qu'on ne range pas, sous l'intitulé de l'émetteur ──
+
+_UNCLASSIFIED_HEADER = ["Name", "Year", "Salary ($)", "Stock Awards ($)", "Profit Sharing (1)", "BonusAwards($)", "Total ($)"]
+_UNCLASSIFIED_ROW = {"name": "Ann Lee", "year": 2025, "salary": 400000, "bonus": None, "stock_awards": 200000,
+                     "option_awards": None, "non_equity_incentive": None, "pension_change": None,
+                     "other_compensation": None, "total": 650000}
+
+
+def test_an_amount_without_a_column_keeps_its_published_title(untitled_extractor):
+    """PRK : prime ou intéressement, l'émetteur ne le dit pas ; 2023 est décalé d'une case."""
+    page = _pay_page(
+        [["Name and Principal Position", "Year", "Salary ($)", "Annual Incentive Compensation ($)(1)",
+          "Stock Awards ($)(2)", "All Other Compensation ($)", "Total ($)"]],
+        ["David L. Trautman", "2025", "770,833", "758,000", "900,036", "100,898", "2,529,767"],
+        ["Chairman and Chief Executive Officer", "2024", "750,000", "—", "766,792", "102,111", "1,618,903"],
+        ["2023", "750,000", "364,000", "552,751", "103,397", "1,770,148"])
+    rows = [_UNCLASSIFIED_ROW | dict(zip(("year", "salary", "stock_awards", "other_compensation", "total"), amounts))
+            for amounts in ((2025, 770833, 900036, 100898, 2529767), (2024, 750000, 766792, 102111, 1618903),
+                            (2023, 750000, 552751, 103397, 1770148))]
+    served = governance.add_unclassified(rows, untitled_extractor, page)
+    title = "Annual Incentive Compensation"
+    assert [r["unclassified"] for r in served] == [
+        [{"title": title, "amount": 758000}], None, [{"title": title, "amount": 364000}]]
+    assert [{k: v for k, v in r.items() if k != "unclassified"} for r in served] == rows  # rien d'autre ne bouge
+
+
+@pytest.mark.parametrize(("cells", "row", "found"), [
+    (["400,000", "200,000", "30,000", "20,000", "650,000"], {},
+     [{"title": "Profit Sharing", "amount": 30000}, {"title": "Bonus Awards", "amount": 20000}]),
+    # L'émetteur additionne mal : on ne sait pas.
+    (["400,000", "200,000", "30,000", "10,000", "650,000"], {}, None),
+    # Un montant servi que la ligne imprimée ne porte pas sous son intitulé.
+    (["200,000", "400,000", "30,000", "20,000", "650,000"], {}, None),
+    # `equity_awards` a déjà expliqué l'écart.
+    (["400,000", "200,000", "30,000", "20,000", "650,000"], {"equity_awards": 50000}, None),
+])
+def test_amounts_are_served_only_when_the_printed_row_adds_up(untitled_extractor, cells, row, found):
+    page = _pay_page([_UNCLASSIFIED_HEADER], ["Ann Lee", "2025", *cells])
+    served, = governance.add_unclassified([_UNCLASSIFIED_ROW | row], untitled_extractor, page)
+    assert served["unclassified"] == found
+
+
+def test_two_stock_columns_served_as_one_do_not_hide_the_rest(untitled_extractor):
+    """RGR : deux colonnes d'actions réunies, et « Profit Sharing » à côté."""
+    page = _pay_page([["Name", "Year", "Salary", "Profit Sharing", "Performance Based Stock Awards",
+                       "Time Based Stock Awards", "Total"]],
+                     ["Ann Lee", "2025", "400,000", "50,000", "120,000", "80,000", "650,000"])
+    served, = governance.add_unclassified([_UNCLASSIFIED_ROW], untitled_extractor, page)
+    assert served["unclassified"] == [{"title": "Profit Sharing", "amount": 50000}]
+
+
+def test_unclassified_amounts_follow_the_unit_and_stay_out_of_the_count():
+    rows = [_UNCLASSIFIED_ROW | {"total": 650, "salary": 600, "stock_awards": None,
+                                 "unclassified": [{"title": "Profit Sharing", "amount": 50}]}]
+    row, = governance.in_dollars(rows, governance._COMPENSATION_COLUMNS)
+    assert row["unclassified"] == [{"title": "Profit Sharing", "amount": 50000}]
+    # L'écran tire son avertissement de ce compte : il ne baisse pas.
+    assert governance.rows_off_total([row], governance._COMPENSATION_COLUMNS, 1000) == 1
+
+
+def test_without_a_page_nothing_is_added():
+    assert governance.add_unclassified([_UNCLASSIFIED_ROW], None, None) == [_UNCLASSIFIED_ROW | {"unclassified": None}]

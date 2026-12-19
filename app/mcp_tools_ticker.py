@@ -1467,15 +1467,20 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         un exercice) que l'émetteur publie et que nous n'avons pas lues. Au-dessus
         de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau
         existe ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
-        faute d'intitulé reconnu, la ligne étant alors sous son `total` (PRK,
-        « Annual Incentive Compensation ») ; `null` : tableau non reconnu, on ne sait pas.
+        faute d'intitulé reconnu, la ligne étant alors sous son `total` ; `null` :
+        tableau non reconnu, on ne sait pas.
+
+        `unclassified` (dirigeants) : les montants publiés que nous ne rangeons dans
+        aucune case, chacun sous l'intitulé de l'émetteur (PRK, « Annual Incentive
+        Compensation » : prime ou intéressement, il ne le dit pas). Servis seulement
+        si la ligne fait alors son total ; `null` : rien à ajouter, ou on ne sait pas.
 
         `rows_off_total` (dirigeants, administrateurs) : lignes servies dont les
         cases, `equity_awards` comprise, s'écartent du `total` publié de plus de
         2 unités publiées (2 000 $ en milliers). Il ne dit PAS qui se trompe :
         l'émetteur qui additionne mal (PODD : 1, Huffines) ou une colonne que nous
-        ne lisons pas (PRK : 9 sur 9 ; ESCA : 1, 118 000 $ de jetons
-        d'administrateur touchés par un dirigeant, sans colonne ici). Une ligne sans total n'est pas comptée.
+        ne rangeons pas (PRK : 9 sur 9, toutes expliquées par `unclassified`, qui
+        n'entre pas dans ce compte). Une ligne sans total n'est pas comptée.
 
         `other_compensation` comprend l'indemnité de départ quand l'émetteur la
         publie dans une colonne à part (IP, Roman 2025 : 1 635 000 $ sur 1 841 167).

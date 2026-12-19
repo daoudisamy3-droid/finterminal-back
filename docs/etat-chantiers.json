@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 23:19 UTC",
-      "reveil_precedent": "D203-24 : des tableaux de paie vides sont lus (Evofem, SurgePays, Biotricity)",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-25.",
+      "mis_a_jour": "2026-12-18 23:58 UTC",
+      "reveil_precedent": "D208-4 : des montants de paie manquants sont lus (Park National, Worthington)",
+      "reveil_prochain": "F147 si D208-4 est en ligne, sinon D208-6, D212-5, D212-10, D210-8, D203-25.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 532 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 559 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 560 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -787,8 +787,9 @@
     { "ref": "D208", "type": "dette", "titre": "Gouvernance : les actions manquent quand la colonne a un autre nom", "etat": "LIVRÉ", "pr": "#1170", "note": "23 tableaux corrigés ; chez huit sociétés, des honoraires payés en actions s'affichaient comme du numéraire. Aucune détenue ni suivie." },
     { "ref": "D208-2", "type": "dette", "titre": "Gouvernance : « Equity Awards », une colonne qui ne dit pas actions ou options", "etat": "LIVRÉ", "pr": "#1175", "note": "25 sociétés, dont Old Republic et Bruker : le montant manquant est lu. L'écran suit avec F136. Aucune détenue ni suivie." },
     { "ref": "D208-3", "type": "dette", "titre": "Gouvernance : les attributions d'Enterprise Products et de Rollins restent vides", "etat": "LIVRÉ", "pr": "#1206", "note": "Quinze sociétés corrigées, dont Lemonade, où les options des dirigeants manquaient. Aucun montant déjà affiché ne change. Ni détenues ni suivies." },
-    { "ref": "D208-4", "type": "dette", "titre": "Gouvernance : une colonne de paie encore vide chez Park National, Worthington et KinderCare", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux ; le nombre de lignes incomplètes est servi depuis D210-7 (9 sur 9 chez Park National). Reste à lire la colonne manquante, Worthington d'abord. Ni détenues ni suivies." },
+    { "ref": "D208-4", "type": "dette", "titre": "Gouvernance : des montants de paie manquants chez Park National, Worthington et KinderCare", "etat": "LIVRÉ", "pr": "#1241", "note": "Chaque montant que la société publie sous un nom à elle est lu et gardé sous ce nom, si la ligne fait alors son total. À l'écran avec F147. Ni détenues ni suivies." },
     { "ref": "D208-5", "type": "dette", "titre": "Gouvernance : des jetons payés en actions affichés comme payés en argent (J.B. Hunt)", "etat": "LIVRÉ", "pr": "#1207", "note": "Treize sociétés corrigées, dont Citigroup et CVS, où la plupart des jetons manquaient. Ni détenues ni suivies." },
+    { "ref": "D208-6", "type": "dette", "titre": "Gouvernance : la case des actions vide chez Navitas et BIO-key", "etat": "PRÊT", "pr": "—", "note": "Le montant est lu et nommé depuis D208-4, reste à le mettre dans sa case. Ni détenues ni suivies." },
     { "ref": "D212", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, 4,24 voix « contre » un administrateur", "etat": "LIVRÉ", "pr": "#1177", "note": "C'était un pourcentage : 135 974 332 voix contre Herb Allen. Quinze sociétés, dont IBM et PayPal, retrouvent des résolutions absentes. Aucune détenue ni suivie." },
     { "ref": "D212-2", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, un avis « contre » ses propres auditeurs", "etat": "LIVRÉ", "pr": "#1178", "note": "Dix avis « contre » faux retirés, dont Dominion Energy et Synopsys. TMDX retrouve trois avis sur quatre." },
     { "ref": "D212-3", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, une résolution sans titre, une absente et aucun dirigeant", "etat": "LIVRÉ", "pr": "#1185", "note": "135 résolutions retrouvées sur 422 sociétés lues, dont Newmont, qui n'en montrait aucune ; 35 fausses retirées. Monolithic Power, suivie, passe d'une à trois." },
@@ -866,12 +867,14 @@
     { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "LIVRÉ", "pr": "front#296", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
     { "ref": "F145", "type": "lot", "titre": "Front : montrer la paie publiée pour deux patrons ensemble", "etat": "LIVRÉ", "pr": "front#297", "note": "Une ligne à part sous les dirigeants de l'année, dans Détention, Gouvernance." },
     { "ref": "F146", "type": "lot", "titre": "Front : le nom des patrons de Gulfport, sans les mots de la colonne", "etat": "LIVRÉ", "pr": "front#298", "note": "Fiche d'une action, Détention, Gouvernance : Gulfport affiche « Cutt », « Wood » et « Reinhart » au lieu de « Summary Compensation Table Total For PEO1Cutt »." },
+    { "ref": "F147", "type": "lot", "titre": "Front : montrer les montants de paie publiés sous un nom propre à la société", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Détention, Gouvernance. Attend la mise en ligne de D208-4." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 23:58 UTC", "etape": "Gouvernance : des montants de paie manquants (D208-4)", "resultat": "Park National, Worthington, KinderCare, Sturm Ruger et huit autres sociétés montraient un total sans l'une de ses parts. Chaque montant manquant est lu et gardé sous le nom que la société lui donne, seulement si la ligne tombe alors juste. Aucun montant déjà affiché ne change. Pas encore à l'écran.", "suite": "F147 si D208-4 est en ligne, sinon D208-6, D212-5, D212-10, D210-8, D203-25." },
     { "date": "2026-12-18 23:19 UTC", "etape": "Gouvernance : des tableaux de paie encore vides (D203-24)", "resultat": "Evofem, SurgePays, Biotricity et trois autres petites sociétés n'affichaient aucun dirigeant. Leurs tableaux sont lus : la prime de fidélisation compte avec la prime, et un directeur parti plus tôt garde sa propre paie. Aucun changement sur 2 653 tableaux déjà connus ; un seul cas neuf sur 170 documents.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-25." },
     { "date": "2026-12-18 22:37 UTC", "etape": "Gouvernance : des paies divisées par mille (D203-23)", "resultat": "Quand une société tape un point au lieu d'une virgule, le bon montant est lu. Chez Avnet, une prime de 302 400 $ s'affichait 302 $. Cinq sociétés trouvées sur 5 307 tableaux et 600 documents neufs, aucune détenue.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-24." },
     { "date": "2026-12-18 21:57 UTC", "etape": "Gouvernance : des fiches lues plus vite (D203-22)", "resultat": "La lecture de la circulaire d'EDAP TMS passe de 12 à 3 secondes, celle d'EOG de 0,9 à 0,3 seconde, mesuré sur le poste. Sur 77 sociétés relues, aucune valeur affichée ne change. EDAP TMS reste sans tableau de paie : la moitié de ses totaux publiés ne tombent pas juste.", "suite": "Une ligne front si une est prête, sinon D203-23, D208-4, D212-5, D212-10, D210-8." },

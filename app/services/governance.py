@@ -3467,6 +3467,77 @@ def add_unsettled_awards(
     return served, titles if any(row["equity_awards"] for row in served) else []
 
 
+def _unclassified_in(
+    row: dict[str, Any], missing: float, grid: list[list[str]], classify: Any
+) -> list[dict[str, Any]] | None:
+    """Les montants de cette ligne qu'on ne range pas, sous leur intitulé, ou `None` sans preuve."""
+    stacked = _stacked_grid(grid, False)
+    start = next((i for i, c in enumerate(stacked[0]) if re.search(r"(?:\b|fiscal)year", c, re.I)),
+                 None) if stacked else None
+    if start is None:
+        return None
+    titles = {i: c for i, c in enumerate(stacked[0]) if i > start and c.strip()}
+    for line in stacked[1:]:
+        if not any(_is_bare_year(c) and str(row["year"]) in c for c in line):
+            continue
+        cells = _published_amounts(line) or {}
+        # Par la case, « $ » à part compris ; sinon par le rang (PRK : l'exercice suivant est décalé).
+        by_place = [max((t for t in titles if t <= i), default=None) for i in cells]
+        by_rank = list(titles) if len(titles) == len(cells) else []
+        for places in (by_place, by_rank):
+            if len(set(places)) != len(cells) or None in places:
+                continue
+            paid = [(titles[i], int(c.replace(",", "")))
+                    for i, c in zip(places, cells.values()) if c[0] in "123456789"]
+            awaited = {c: row[c] for c in _COMPENSATION_COLUMNS if row[c]}
+            # RGR : deux colonnes d'actions, servies ensemble.
+            summed = {c for c, value in awaited.items()
+                      if sum(amount for title, amount in paid if classify(title) == c) == value}
+            left = []
+            for title, amount in paid:
+                column = classify(title)
+                if column in summed:
+                    awaited.pop(column, None)
+                elif column in awaited and awaited[column] == amount:
+                    del awaited[column]
+                else:
+                    left.append({"title": _published_title(title), "amount": amount})
+            if (left and not awaited and all(re.search(r"[A-Za-z]{3}", a["title"]) for a in left)
+                    and abs(sum(a["amount"] for a in left) - missing) <= _TOTAL_TOLERANCE):
+                return left
+    return None
+
+
+def _published_title(title: str) -> str:
+    """WOR « AnnualIncentiveBonus($) (1) » : l'intitulé sans ses notes, les mots que le HTML a collés séparés."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[RP]SU)(?=award)", " ", _TITLE_NOTES.sub("", _flat_cell(title))).strip()
+
+
+def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> list[dict[str, Any]]:
+    """D208-4 : les lignes de dirigeants avec `unclassified`, les montants publiés qu'on ne range pas.
+
+    PRK publie « Annual Incentive Compensation », prime ou intéressement : le montant est servi
+    sous l'intitulé de l'émetteur, jamais rangé à sa place. Une lecture À CÔTÉ, et seulement si
+    chaque montant servi se retrouve sous son intitulé et que le reste fait l'écart au total
+    (`docs/phase0/montants-sans-case.md`). Sinon `None` : PODD additionne mal, on ne sait pas.
+    """
+    parts = [c for c in (*_COMPENSATION_COLUMNS, "equity_awards") if c != "total"]
+    short = {i: row["total"] - sum(row.get(c) or 0 for c in parts) for i, row in enumerate(rows)
+             if row["total"] and row["year"] and not row.get("equity_awards")}
+    short = {i: gap for i, gap in short.items() if gap > _TOTAL_TOLERANCE}
+    found: dict[int, list[dict[str, Any]]] = {}
+    for table in tree.iter("table") if short and tree is not None else ():
+        text = table.text_content()
+        wanted = [i for i in short if i not in found and f"{rows[i]['total']:,}" in text]
+        if not wanted or table.find(".//table") is not None:
+            continue
+        grid = extractor._extract_table_grid(table)
+        for i in wanted:
+            if amounts := _unclassified_in(rows[i], short[i], grid, extractor._classify_sct_column):
+                found[i] = amounts
+    return [{**row, "unclassified": found.get(i)} for i, row in enumerate(rows)]
+
+
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
 # D203-3, IBM : « 2025 Summary compensation table and related narrative ».
 # D203-19, PCAR « 2025 Summary Compensation », COFS, DOMH, CVGI « … Table ("SCT") » : l'intitulé ENTIER.
@@ -5577,7 +5648,10 @@ def in_dollars(
 ) -> list[dict[str, Any]]:
     """Les mêmes lignes en dollars entiers, publiées en `unit` dollars. `null` reste `null`."""
     return [
-        {**row, **{c: round(row[c] * unit) for c in columns if row[c] is not None}} for row in rows
+        {**row, **{c: round(row[c] * unit) for c in columns if row[c] is not None},
+         **({"unclassified": [{**a, "amount": round(a["amount"] * unit)} for a in row["unclassified"]]}
+            if row.get("unclassified") else {})}
+        for row in rows
     ]
 
 

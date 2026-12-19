@@ -1423,7 +1423,10 @@ class EDGARService:
     #
     # v94 (D203-24) : « Retention », « Option/ Warrant Awards » et un exercice coiffé d'un titre de
     # groupe sont lus. Un payload v93 de EVFM, SURG ou BTCY n'a aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v94"
+    #
+    # v95 (D208-4) : un montant qu'on ne range pas est servi sous son intitulé, dans
+    # `unclassified`. Un payload v94 de WOR ou PRK n'a pas le champ.
+    _GOVERNANCE_CACHE_VERSION = "v95"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2610,6 +2613,17 @@ def _fetch_governance_sync(
                 symbol, type(e).__name__, e,
             )
         rows[:], unsettled[directors] = found, titles
+    # D208-4, dans l'unité publiée aussi, après `equity_awards` : il explique une partie des écarts.
+    try:
+        comp_rows = governance.add_unclassified(comp_rows, html_extractor, tree)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("unclassified")
+        comp_rows = governance.add_unclassified(comp_rows, html_extractor, None)
+        logger.warning(
+            "edgar governance %s : montants sans case illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
     comp_thousands = governance.published_in_thousands(
         comp_rows, text, governance.tagged_peo_totals(peo_years)
     )

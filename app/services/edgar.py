@@ -1464,7 +1464,10 @@ class EDGARService:
     #
     # v107 (D220-4) : des exercices mille ou un million de fois à côté des autres de la même
     # circulaire sortent à `null`. Un payload v106 de HAE sert 1 317 100 $ de chiffre d'affaires.
-    _GOVERNANCE_CACHE_VERSION = "v107"
+    #
+    # v108 (D212-12) : « recommends a vote in favor », « a vote to approve » sont des avis. Un
+    # payload v107 de PEN sert ses résolutions 2 et 3 sans avis.
+    _GOVERNANCE_CACHE_VERSION = "v108"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

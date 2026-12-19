@@ -5495,6 +5495,19 @@ _SAYS = re.compile(
     r"|recommendation\s*:\s*)[\"“]?\s?(FOR|AGAINST|ABSTAIN)\b",
     re.I,
 )
+# D212-12 : « recommends a vote TO APPROVE », « IN FAVOR of », « that stockholders ratify ».
+_SAYS_APPROVE = re.compile(
+    r"\brecommends?\s+(?:a\s+vote|voting"
+    rf"|(?:that\s+)?(?:you|(?:[\w’'.-]+\s+){{0,4}}?{_HOLDERS}"
+    r"(?:\s+of\s+(?:[\w&’'.-]+\s+){0,5}?[\w&’'.-]+)?)(?:\s+(?:vote|cast\s+(?:your|their)\s+votes?))?)\s+"
+    r"(?:in\s+favor\b|(?:to\s+)?(?:approve|ratify|adopt|(?:re-?)?elect)\b)"
+    r"(?!\s+(?:and|or)\s+(?:against|reject|disapprove))", re.I)
+# Une obligation du contrat ou une circulaire à venir, pas un avis (ONCO : « the Board must recommend »).
+_NOT_YET_SAID = re.compile(r"\b(?:will|shall|must)\s+$|\beffect\s+that\b", re.I)
+# « in favor of annual voting for proposal four » (APLS) choisit une fréquence.
+_YEARLY = re.compile(r"\bannually\b|\bannual\s+(?:basis|(?:advisory\s+)?vot\w+)|\bfrequency\b", re.I)
+# « Proposal 11(a) – … » (CRH) n'est pas lu comme un titre : ce qui suit n'est plus à la n° 10.
+_LETTERED = re.compile(r"^[^\w\n]*(?:proposal|item)\s+(?:no\.?\s*)?\d+\s*\(?[a-z]\b", re.I | re.M)
 _BOARD = re.compile(r"\b(?:board(?:\s+of\s+(?:directors|trustees))?|directors|trustees)\b", re.I)
 _BOARD_COMMITTEE = re.compile(r"\bcommittee\s+of\s+(?:the|our|your)\s+$", re.I)
 _WE = re.compile(r"\bwe\s+(?:(?:unanimously|strongly|also|therefore)\s+)?$", re.I)
@@ -5514,13 +5527,14 @@ class _Advice(NamedTuple):
     by_we: bool
 
 
-def _board_sentences(text: str, start: int = 0, end: int | None = None) -> Iterator[_Advice]:
+def _board_sentences(text: str, start: int = 0, end: int | None = None,
+                     says: re.Pattern[str] = _SAYS) -> Iterator[_Advice]:
     """Les phrases où le CONSEIL recommande un vote (`docs/phase0/avis-tournures.md`).
 
     Le sujet est cherché dans la phrase, devant le verbe : un comité seul n'est pas le
     conseil. « WE RECOMMEND » (HD) est rendu à part : un actionnaire peut l'écrire aussi.
     """
-    for hit in _SAYS.finditer(text, start, len(text) if end is None else end):
+    for hit in says.finditer(text, start, len(text) if end is None else end):
         at, by_we = hit.start(), False
         if re.fullmatch(r"(?i:recommends?)\s+for", hit.group(0)):
             continue  # « a person it recommends for nomination » (PTSI)
@@ -5535,9 +5549,12 @@ def _board_sentences(text: str, start: int = 0, end: int | None = None) -> Itera
             by_we = bool(_WE.search(before))
             if _NOT_SAID.search(before) or not (by_we or subjects):
                 continue
+            if says is _SAYS_APPROVE and _NOT_YET_SAID.search(before):
+                continue
             if not by_we:
                 at -= len(before) - subjects[-1].start()
-        yield _Advice(at, hit.end(), hit.group(1).upper(), text[at:hit.end()], by_we)
+        verdict = hit.group(1).upper() if says is _SAYS else "FOR"
+        yield _Advice(at, hit.end(), verdict, text[at:hit.end()], by_we)
 
 
 def _chooses_a_frequency(title: str | None) -> bool:
@@ -5570,11 +5587,15 @@ def read_board_sentence(extractor: Any) -> None:
         advice = board_advice(text) if found else {}
         listed = listed_advice(text, {p.number: p.description or "" for p in found}) if any(
             p.number not in advice for p in found) else {}
+        approved = board_advice(text, _SAYS_APPROVE) if _SAYS_APPROVE.search(text) and any(
+            p.number not in advice and p.number not in listed for p in found) else {}
         read = []
         for proposal in found:
             verdicts = {verdict for verdict, _ in advice.get(proposal.number, ())}
             if not verdicts:
                 verdicts = {verdict for verdict, _ in listed.get(proposal.number, ())}
+            if not verdicts and proposal.number not in listed:
+                verdicts = {verdict for verdict, _ in approved.get(proposal.number, ())}
             if _chooses_a_frequency(proposal.description):
                 verdicts = set()
             # Deux avis contraires pour un numéro : on ne tranche pas.
@@ -5651,24 +5672,30 @@ def _proposal_sections(text: str) -> list[tuple[int, set[int], str, bool]]:
     return sections
 
 
-def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
+def board_advice(text: str, says: re.Pattern[str] = _SAYS) -> dict[int, list[tuple[str, str]]]:
     """Par numéro de résolution, les avis du conseil et la phrase de chacun.
 
     Une phrase qui nomme des résolutions ne vaut que pour elles, chacune sous le
     mot qui la précède. Une phrase qui n'en nomme aucune va au dernier titre
     numéroté qui la précède ; loin de lui, ou s'il peut n'être que la dernière ligne
-    d'un sommaire, seulement si elle en dit le sujet.
+    d'un sommaire, seulement si elle en dit le sujet. « recommends that stockholders ratify »
+    (`_SAYS_APPROVE`) le dit toujours : sous le titre voisin, c'est souvent un rappel
+    (`docs/phase0/avis-approuver.md`).
     """
     text = re.sub(r"[ \xa0]{2,}", " ", _in_digits(text).replace("\xa0", " ")).translate(_CP1252)
     sections = sorted(_proposal_sections(text)
                       + [s for s in _titles_before_number(text) if s[2]], key=lambda s: s[0])
     advice: dict[int, list[tuple[str, str]]] = {}
     ours: dict[int, list[tuple[str, str]]] = {}
-    for hit in _board_sentences(text):
+    for hit in _board_sentences(text, says=says):
         # « AGAINST”↵proposals 5 and 6 » (LUV), « AGAINST↵proposal 5 » (CBOE) : pas un titre.
         rest = re.sub(r"\A([\"”]?)\s+(?=proposals\s|(?-i:proposal)\s)", r"\1 ",
                       text[hit.end:hit.end + 400], flags=re.I)
         rest = _CARD_HEADER.sub("", _SENTENCE_END.split(rest, maxsplit=1)[0])
+        if says is _SAYS_APPROVE and (yearly := _YEARLY.search(rest)):
+            rest = rest[:yearly.start()]
+            if not _named_proposals(rest):
+                continue
         verdict, named, names = hit.verdict, {}, False
         for token in _VERDICT_OR_REFS.finditer(rest):
             if token["years"] or token["said"]:
@@ -5686,7 +5713,11 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
                 (s for s in reversed(sections) if s[0] <= hit.start), (0, set(), "", False))
             reach = _THIS_REACH if _THIS_PROPOSAL.search(rest) else _HEADING_REACH
             title = title[:hit.start - at]  # jamais la phrase elle-même
-            if (listed or hit.start - at > reach) and not _subject(rest) & _subject(title):
+            if says is _SAYS_APPROVE and _LETTERED.search(text, at, hit.start):
+                continue
+            far = listed or hit.start - at > reach or (
+                says is _SAYS_APPROVE and not _THIS_PROPOSAL.search(rest))
+            if far and not _subject(rest) & _subject(title):
                 continue
             if len(numbers) == 1 and _HOLDER_PROPOSALS.search(rest):
                 continue  # « contre les propositions d'actionnaires » sous le titre d'une autre

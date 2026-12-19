@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 10:35 UTC",
-      "reveil_precedent": "D220-4 : les exercices publiés mille fois trop petits sont retirés",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D212-12, D210-9, D203-27, D220-5.",
+      "mis_a_jour": "2026-12-19 11:20 UTC",
+      "reveil_precedent": "D212-12 : l'avis du conseil écrit « pour approuver » est lu",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D210-9, D203-27, D220-5.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 535 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 562 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -802,7 +802,7 @@
     { "ref": "D212-9", "type": "dette", "titre": "Gouvernance : des avis du conseil vides chez Park National et Home Depot", "etat": "LIVRÉ", "pr": "#1199", "note": "441 avis retrouvés sur 1 258 documents, aucun perdu. Vérifié sur 116 documents jamais lus : 35 retrouvés, tous justes." },
     { "ref": "D212-10", "type": "dette", "titre": "Gouvernance : des avis du conseil absents chez TransMedics et AbbVie", "etat": "LIVRÉ", "pr": "#1251", "note": "90 avis retrouvés sur 1 693 documents, aucun perdu. Chez TransMedics, le vote n° 3 nomme enfin le plan d'actions et porte l'avis du conseil, pour." },
     { "ref": "D212-11", "type": "dette", "titre": "Gouvernance : des intitulés de votes coupés ou qui débordent", "etat": "LIVRÉ", "pr": "#1252", "note": "185 intitulés corrigés sur 1 814 documents, aucun vote perdu. Chez Reliance, que tu suis, le vote n° 4 se lit enfin en entier." },
-    { "ref": "D212-12", "type": "dette", "titre": "Gouvernance : aucun vote affiché chez Tenon Medical, des avis écrits autrement", "etat": "PRÊT", "pr": "—", "note": "Tenon Medical n'affiche aucun vote, et treize sociétés donnent l'avis du conseil dans une tournure que nous ne lisons pas. Aucune n'est suivie." },
+    { "ref": "D212-12", "type": "dette", "titre": "Gouvernance : l'avis du conseil écrit « pour approuver »", "etat": "LIVRÉ", "pr": "#1257", "note": "L'avis du conseil est lu quand il écrit « en faveur de » ou « pour approuver » : 105 avis retrouvés, dont deux chez Penumbra. Tenon Medical reste sans vote affiché. Aucune société suivie n'est touchée." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },

@@ -5881,6 +5881,64 @@ def _prefers(title: str, served: str) -> bool:
                 or title.casefold().startswith(served.casefold().rstrip(" -–—")))
 
 
+# D212-11 : la suite d'un intitulé coupé (« Stockholder Proposal Requiring », RS), ou sa fin.
+_GOES_ON_WITH = re.compile(
+    r"(?:of|to|on|and|that|requesting|requiring|regarding|firm|compensation|votes?|frequency|stock"
+    r"|as (?:the|our|independent)|for the (?:\w+\s+)?(?:fiscal\s+)?year)\b", re.I)
+_LEFT_OPEN = re.compile(
+    r"\b(?:requiring|requesting|regarding|concerning|relating|accounting|officer|authorized|special"
+    r"|advisory|common|future|amended|approve|extend|provide|effect|the 20\d\d)$", re.I)
+_BARE_HOLDER = re.compile(rf"\W*{_HOLDERS}\s+proposal\W*$", re.I)
+# Ce qui n'est pas l'intitulé : la colonne voisine du résumé, la page, la fin d'une citation.
+_RUNS_OVER = re.compile(
+    r"(?:(?<!\ba)\W+(?:Page\s+)?(?:\d{1,3}\s+)?(?:The\s+affirmative\s+votes?|The\s+plurality"
+    r"|Majority|Plurality|Affirmative\s+votes?)\s+of\s+(?:the\s+|a\s+|all\s+)*(?:holders|votes?|shares|majority|plurality)\b.*"
+    r"|\s*\((?i:item|proposal|page)\s[^)]*\)"
+    r"|\s+(?:see\s+)?pages?:?(?:\s+\d{1,3}(?:\s*[-–]\s*\d{1,3})?)?)$", re.S)
+_EACH_NOMINEE = re.compile(
+    r"\W+(?:Vote\s+)?(?:(?:(?:See\s+)?[Pp]ages?\s+)?\d{1,3}(?:\s*(?:[-–]|to)\s*\d{1,3})?\W+)?"
+    r"(?:FOR|For)\s+(?i:(?:each|all)\b[^.;]*\bnominees?(?:\s+page)?)$")
+_END_OF_QUOTE = re.compile(
+    r"^([^“\"(]{12,}?|[^“\"(]*\([^)“\"]*\)[^“\"(]*?)[,.]?(?:”|\"(?=\s+[a-z])).*$", re.S)
+
+
+def _without_overflow(title: str, body: str | None) -> str:
+    """L'intitulé sans ce qui le suit dans la page ; tel quel si le reste n'en est plus un.
+
+    « Election of Directors 7 Stock Ownership Guidelines » joint deux colonnes d'un sommaire :
+    un nombre peut être du titre (« Phillips 66 »), il faut donc que le corps finisse avant lui.
+    """
+    # « PROPOSAL NO. 2 - ADVISORY VOTE » (RS) : le tiret sépare, il n'ouvre pas l'intitulé.
+    title, body = title.lstrip(" \u2009–—-") or title, (body or "").lstrip(" \u2009–—-")
+    kept = _END_OF_QUOTE.sub(r"\1", title)
+    kept = _RUNS_OVER.sub("", kept)
+    if re.search(r"\belect", kept, re.I) and not _HOLDER_PROPOSAL.search(kept):
+        kept = _EACH_NOMINEE.sub("", kept)
+    if body and re.match(r"\s+\d{1,3}\s+[A-Z]", kept[len(body):]) and (
+            kept.casefold().startswith(body.casefold())):
+        kept = kept[:len(body)]
+    if kept == title:
+        return title
+    kept = kept.rstrip(" ,;–—-")
+    return kept if _is_title(kept) and not _names_no_subject(kept) else title
+
+
+def _continued(title: str, body: str | None) -> str | None:
+    """Le titre du corps quand il prolonge l'intitulé servi, lu à la ligne coupée d'un sommaire."""
+    if not body or title.endswith("."):
+        return None
+    title = title.lstrip(" \u2009–—-")
+    words, whole = title.casefold().split(), _without_overflow(body, None).split()
+    if len(whole) <= len(words) or [w.casefold() for w in whole[:len(words)]] != words:
+        return None
+    added = " ".join(whole[len(words):])
+    if _UNFINISHED.search(added) and len(body) < _TITLE_CUT:
+        return None
+    goes_on = (_BARE_HOLDER.match(title) or _GOES_ON_WITH.match(added)
+               or _LEFT_OPEN.search(title) and added[0].isalpha())
+    return " ".join(whole) if goes_on else None
+
+
 def read_every_proposal(extractor: Any) -> None:
     """D212-3 : la liste des résolutions suit la numérotation de la circulaire.
 
@@ -5939,12 +5997,18 @@ def read_every_proposal(extractor: Any) -> None:
             if _prefers(titles[n], read[n].description or ""):
                 read[n] = titled(n)
         for n, p in read.items():
+            if p.description and (whole := _continued(p.description, titles.get(n))):
+                read[n] = replace(titled(n), description=whole)
+        for n, p in read.items():
             if p.description and _CUT_AT_COMPANY.search(p.description) and (
                     whole := _after_the_company(text, n, p.description)):
                 read[n] = replace(p, description=whole)
         for n, p in read.items():
             if p.description and (box := _TICKED.match(p.description)):
                 read[n] = replace(p, description=p.description[box.end():])
+        for n, p in read.items():
+            if p.description:
+                read[n] = replace(p, description=_without_overflow(p.description, titles.get(n)))
         run = next(n for n in itertools.count(1) if n not in read)
         if not served and (run in seen or any(n >= run for n in advised)):
             return []  # entière ou pas du tout

@@ -45,3 +45,27 @@ panel redéfini avant d'en lire une.
 - **C5** — au moins cinq circulaires touchées hors des quatre sociétés du §1 ; sinon la
   preuve est dite mince.
 - **C6** — aucune lecture réseau de plus.
+
+## 4. Premier panel neuf : 2024, une erreur sur deux
+
+1 148 circulaires demandées, 1 024 lues (100 sans fichier de données, 24 sans mesure). Deux
+touchées, relues dans leur texte :
+
+- **NWPX Infrastructure** : juste. Résultat avant impôt « in thousands », 25 634 et 15 158
+  balisés en dollars, les deux exercices suivants à la bonne échelle.
+- **BioCryst** : **erreur**. Les ventes d'Orladeyo en 2020, « 133 » en milliers, valent bien
+  133 000 $ : le médicament est sorti en décembre.
+
+C2 tolérait une erreur. Une sur deux n'est pas livrable : la règle change.
+
+5. Un montant rond au millier est déjà en dollars ; les exercices ne sont retirés que si l'un
+   d'eux au moins ne l'est pas (1 363 800, 25 634, 635).
+
+Le sens contraire (des exercices mille fois trop **grands**), jamais observé, est retiré de la
+règle. Les quatre sociétés du §1 et NWPX restent touchées.
+
+## 5. Second panel neuf, défini avant lecture
+
+La circulaire déposée en **2023** par les mêmes sociétés (`--panel neuf2`), exercices 2020 à
+2022. Mêmes critères, C2 durci : **aucune** erreur. Une erreur, et rien n'est livré. C5 se
+compte sur les deux panels neufs ensemble.

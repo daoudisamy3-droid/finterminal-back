@@ -1432,10 +1432,10 @@ MEASURE_CONCEPTS = (
 
 
 def broken_scale(shares: dict[str, float]) -> set[str]:
-    """D220-4 : les exercices mille ou un million de fois à côté des autres de la même circulaire.
+    """D220-4 : les exercices mille ou un million de fois sous les autres de la même circulaire.
 
     `shares` : la mesure, rapportée au plus gros montant du rapport annuel. Les exercices
-    gardés pèsent de 1 % à deux fois ce montant ; les autres en sont à cinquante fois au moins, et
+    gardés pèsent de 1 % à deux fois ce montant ; les autres sont cinquante fois dessous au moins, et
     retombent parmi eux (du double à la moitié) une fois ramenés. Une année creuse n'y
     retombe pas : Twilio passe de 2,5 à 533 millions pour de vrai.
     Mesures : `docs/phase0/mesure-qui-change-d-echelle.md`.
@@ -1445,13 +1445,11 @@ def broken_scale(shares: dict[str, float]) -> set[str]:
         low, high = ordered[:cut], ordered[cut:]
         if shares[high[0]] < 50 * shares[low[-1]]:
             continue
-        for odd, rest, sign in ((low, high, 1), (high, low, -1)):
-            least, most = shares[rest[0]], shares[rest[-1]]
-            if 0.01 <= most <= 2 and any(
-                all(least / 2 <= shares[end] * 10 ** (sign * power) <= 2 * most for end in odd)
-                for power in (3, 6)
-            ):
-                return set(odd)
+        least, most = shares[high[0]], shares[high[-1]]
+        if 0.01 <= most <= 2 and any(
+            all(least / 2 <= shares[end] * 10**power <= 2 * most for end in low) for power in (3, 6)
+        ):
+            return set(low)
     return set()
 
 
@@ -1481,7 +1479,8 @@ def misscaled_measure(
         if (amounts := [abs(v) for c in MEASURE_CONCEPTS for v in reports.get(c, {}).get(end) or () if v])
     }
     broken = broken_scale({end: valued[end] / s for end, s in size.items()})
-    if broken and not any(
+    # Un montant rond au millier est déjà en dollars : BioCryst a vendu pour 133 000 $ en 2020.
+    if any(valued[end] % 1000 for end in broken) and not any(
         0 in matching_powers(valued[end], r.get(end)) for end in broken for r in reports.values()
     ):
         return broken

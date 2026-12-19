@@ -2,12 +2,13 @@
 
 Protocole et criteres : `docs/phase0/mesure-qui-change-d-echelle.md`.
 
-    python -m scripts.measure_mesure_qui_change --fetch companyfacts.zip  # fige le panel neuf
+    python -m scripts.measure_mesure_qui_change --panel neuf --fetch companyfacts.zip  # fige
     python -m scripts.measure_mesure_qui_change                 # les circulaires deja lues
     python -m scripts.measure_mesure_qui_change --panel neuf    # les circulaires de 2024
+    python -m scripts.measure_mesure_qui_change --panel neuf2   # celles de 2023
 
-Panel lu : la derniere circulaire de chaque societe (gel de D220-3). Panel neuf : celle que
-ces societes ont deposee en 2024, lue a la SEC (environ 1 200 requetes, trois minutes ; la
+Panel lu : la derniere circulaire de chaque societe (gel de D220-3). Panels neufs : celle que
+ces societes ont deposee dans l'annee, lue a la SEC (environ 2 400 requetes, cinq minutes a froid ; la
 variable SEC_EDGAR_USER_AGENT doit etre posee). Sortie 3 sans rien ecrire si Haemonetics
 manque ou si plus de 2 % des lectures echouent.
 """
@@ -15,7 +16,7 @@ manque ou si plus de 2 % des lectures echouent.
 from __future__ import annotations
 
 import argparse
-import io
+import gzip
 import json
 import os
 import sys
@@ -26,15 +27,22 @@ import urllib.request
 import zipfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
 from xml.etree import ElementTree
 
 from app.services import governance
 from scripts import measure_mesure_choisie as d2203
 
-FROZEN = d2203.FROZEN.with_name("mesure-qui-change-brut.json")
 WITNESS = "313143"  # Haemonetics
 GAP = 50
-YEAR = 2024
+YEARS = {"neuf": 2024, "neuf2": 2023}
+
+
+def frozen(panel: str) -> Path:
+    name = {"lu": d2203.FROZEN.name, "neuf": "mesure-qui-change-brut.json"}
+    return d2203.FROZEN.with_name(name.get(panel, f"mesure-qui-change-{panel}-brut.json"))
+
+
 XBRLI = "{http://www.xbrl.org/2003/instance}"
 XBRLDI = "{http://xbrl.org/2006/xbrldi}"
 _LOCK, _NEXT = threading.Lock(), [0.0]
@@ -59,9 +67,11 @@ def _get(url: str) -> bytes | None:
             _NEXT[0] = max(_NEXT[0], time.monotonic()) + 1 / 8
         time.sleep(max(0.0, wait))
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": os.environ["SEC_EDGAR_USER_AGENT"]})
+            request = urllib.request.Request(url, headers={
+                "User-Agent": os.environ["SEC_EDGAR_USER_AGENT"], "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(request, timeout=30) as answer:
-                return answer.read()
+                body = answer.read()
+                return gzip.decompress(body) if answer.headers.get("Content-Encoding") == "gzip" else body
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -72,16 +82,25 @@ def _get(url: str) -> bytes | None:
     raise error
 
 
-def _circular(cik: str, accn: str) -> dict | None:
-    """Les montants balises d'une circulaire, sans dimension. `None` : pas de fichier XBRL."""
-    raw = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/{accn}-xbrl.zip")
-    if raw is None:
-        return None
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        name = next((n for n in archive.namelist() if n.endswith("_htm.xml")), None)
-        if name is None:
-            return None
-        root = ElementTree.fromstring(archive.read(name))
+def _circular(cik: str, accn: str, kept: Path) -> dict | None:
+    """Les montants balises d'une circulaire, sans dimension. `None` : pas de fichier XBRL.
+
+    Le fichier des montants seul : l'archive `-xbrl.zip` porte aussi les images (19 Mo chez
+    Weatherford). Chaque reponse est gardee dans `kept`, une lecture coupee reprend.
+    """
+    file = kept / f"{accn}.json"
+    if file.exists():
+        return json.loads(file.read_text(encoding="utf-8"))
+    folder = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}"
+    listing = json.loads(_get(f"{folder}/index.json") or b'{"directory": {"item": []}}')
+    name = next((i["name"] for i in listing["directory"]["item"] if i["name"].endswith("_htm.xml")), None)
+    raw = _get(f"{folder}/{name}") if name else None
+    found = _amounts(ElementTree.fromstring(raw)) if raw else None
+    file.write_text(json.dumps(found), encoding="utf-8")
+    return found
+
+
+def _amounts(root: ElementTree.Element) -> dict:
     ends = {}
     for context in root.iter(f"{XBRLI}context"):
         end = context.find(f"{XBRLI}period/{XBRLI}endDate")
@@ -95,12 +114,14 @@ def _circular(cik: str, accn: str) -> dict | None:
     return found
 
 
-def fetch(path: str) -> dict | None:
+def fetch(path: str, year: int) -> dict | None:
+    kept_in = Path(path).with_name(f"circulaires-{year}")
+    kept_in.mkdir(exist_ok=True)
     ciks = list(json.loads(d2203.FROZEN.read_text(encoding="utf-8"))["firms"])
     names = {c: f["name"] for c, f in json.loads(d2203.FROZEN.read_text(encoding="utf-8"))["firms"].items()}
     filed: dict[str, str] = {}
     for quarter in range(1, 5):
-        index = _get(f"https://www.sec.gov/Archives/edgar/full-index/{YEAR}/QTR{quarter}/master.idx")
+        index = _get(f"https://www.sec.gov/Archives/edgar/full-index/{year}/QTR{quarter}/master.idx")
         for line in (index or b"").decode("latin-1").splitlines():
             cells = line.split("|")
             if len(cells) == 5 and cells[2] == "DEF 14A":  # la derniere de l'annee
@@ -109,14 +130,14 @@ def fetch(path: str) -> dict | None:
     chunks = [ciks[i::d2203.WORKERS * 4] for i in range(d2203.WORKERS * 4)]
     reports: dict[str, dict] = {}
     with ThreadPoolExecutor(8) as web, ProcessPoolExecutor(d2203.WORKERS) as pool:
-        read = {c: web.submit(_circular, c.lstrip("0"), accn) for c, accn in wanted.items()}
+        read = {c: web.submit(_circular, c.lstrip("0"), accn, kept_in) for c, accn in wanted.items()}
         for part in pool.map(_reports, [path] * len(chunks), chunks):
             reports.update(part)
         firms, missing = {}, {}
         for cik, job in read.items():
             try:
                 got = job.result()
-            except (OSError, zipfile.BadZipFile, ElementTree.ParseError) as e:
+            except (OSError, ValueError, ElementTree.ParseError) as e:
                 missing[cik] = type(e).__name__
                 continue
             if got is None or not got["years"]:
@@ -132,12 +153,11 @@ def fetch(path: str) -> dict | None:
     failed = sum(n for reason, n in counts.items() if not reason.startswith("no_"))
     if WITNESS not in firms or failed > len(wanted) / 50:
         return None
-    return {"year": YEAR, "asked": len(wanted), "missing": dict(counts), "firms": firms}
+    return {"year": year, "asked": len(wanted), "missing": dict(counts), "firms": firms}
 
 
 def circulars(panel: str) -> list[tuple[str, dict]]:
-    frozen = d2203.FROZEN if panel == "lu" else FROZEN
-    return [(firm["name"], firm) for firm in json.loads(frozen.read_text(encoding="utf-8"))["firms"].values()]
+    return [(firm["name"], firm) for firm in json.loads(frozen(panel).read_text(encoding="utf-8"))["firms"].values()]
 
 
 def analyse(panel: str) -> dict:
@@ -167,16 +187,16 @@ def analyse(panel: str) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", metavar="ARCHIVE")
-    parser.add_argument("--panel", choices=("lu", "neuf"), default="lu")
+    parser.add_argument("--panel", choices=("lu", *YEARS), default="lu")
     args = parser.parse_args(argv)
     if args.fetch:
-        raw = fetch(args.fetch)
+        raw = fetch(args.fetch, YEARS[args.panel])
         if raw is None:
             sys.stdout.write("temoin absent ou trop de lectures en echec : rien d'ecrit\n")
             return 3
-        FROZEN.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        frozen(args.panel).write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         return 0
-    if args.panel == "neuf" and not FROZEN.exists():
+    if not frozen(args.panel).exists():
         sys.stdout.write("aucun gel\n")
         return 3
     for key, value in analyse(args.panel).items():

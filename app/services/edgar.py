@@ -1461,7 +1461,10 @@ class EDGARService:
     #
     # v106 (D203-26) : l'annuelle cachée par une convocation se trouve en lisant le document quand
     # l'index ne suffit pas. Un payload v105 de BENF, PYXS ou UPXI n'a aucune paie.
-    _GOVERNANCE_CACHE_VERSION = "v106"
+    #
+    # v107 (D220-4) : des exercices mille ou un million de fois à côté des autres de la même
+    # circulaire sortent à `null`. Un payload v106 de HAE sert 1 317 100 $ de chiffre d'affaires.
+    _GOVERNANCE_CACHE_VERSION = "v107"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

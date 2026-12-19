@@ -1446,7 +1446,10 @@ class EDGARService:
     #
     # v102 (D212-5) : une résolution numérotée « PROPOSAL IV », « ITEM II » ou « PROPOSAL NUMBER
     # TWO » est lue. Un payload v101 de KMT, THG ou LSTR n'a aucune résolution.
-    _GOVERNANCE_CACHE_VERSION = "v102"
+    #
+    # v103 (D212-10) : les avis donnés en liste, et le nom du plan après « Inc. ». Un payload v102
+    # de TMDX sert « Amendment to the TransMedics Group, Inc. », sans avis.
+    _GOVERNANCE_CACHE_VERSION = "v103"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

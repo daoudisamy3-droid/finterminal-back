@@ -5,7 +5,7 @@
       "chantier": "—",
       "mis_a_jour": "2026-12-19 19:50 UTC",
       "reveil_precedent": "D212-14 : un titre collé à l'avis du conseil est lu, Mastercard compris",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D203-29, puis R89.",
+      "reveil_prochain": "D223, puis D224 à D232 : les corrections de l'audit des données.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 587 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 19 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 17:05 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -902,6 +902,17 @@
     { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "LIVRÉ", "pr": "#1249", "note": "La mesure que chaque société choisit est comparée à ses rapports annuels : 26 sociétés sur 1 201 la publiaient mille ou un million de fois trop grande ou trop petite, elle n'est plus servie. Aucune détenue ni suivie." },
     { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "LIVRÉ", "pr": "#1256", "note": "Les exercices d'une même circulaire sont comparés entre eux : Haemonetics, CarMax, Mosaic et Alto Ingredients ne servent plus de montant mille ou un million de fois trop petit. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "D220-5", "type": "dette", "titre": "Gouvernance : des mesures en millions que rien ne prouve (Visteon, DNOW, Hertz)", "etat": "LIVRÉ", "pr": "#1261", "note": "Quand la circulaire dit son unité au-dessus du nombre et que la valeur publiée la contredit, la valeur est retirée : Visteon, Credit Acceptance, RadNet et quatre autres. Pas affiché à l'écran. Ni détenues ni suivies." },
+    { "ref": "D223", "type": "dette", "titre": "Filtre d'actions : le rendement du dividende est multiplié après une division d'actions", "etat": "PRÊT", "pr": "—", "note": "Dans le filtre d'actions, certains dividendes sont affichés plusieurs fois trop grands." },
+    { "ref": "D224", "type": "dette", "titre": "Dette : mauvais poste lu, ou part courante comptée deux fois", "etat": "PRÊT", "pr": "—", "note": "La dette de quelques sociétés est fausse : Domino's paraît presque sans dette alors qu'elle en a beaucoup." },
+    { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "PRÊT", "pr": "—", "note": "Pour quelques sociétés étrangères, les prévisions sont étiquetées dans la mauvaise monnaie." },
+    { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés qui clôturent début janvier, une année entière disparaît des comptes." },
+    { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "PRÊT", "pr": "—", "note": "Le bénéfice de Booking manque depuis 2015, donc son PER aussi." },
+    { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "BLOQUÉ", "pr": "—", "note": "Les ratios du filtre datent de septembre. La mise à jour se lance à la main, après les corrections et avec ton accord." },
+    { "ref": "D228", "type": "dette", "titre": "Valorisation relative : le multiple « courant » est celui du dernier exercice clos", "etat": "PRÊT", "pr": "—", "note": "Le PER affiché comme actuel utilise la dernière année publiée, pas les 12 derniers mois." },
+    { "ref": "D229", "type": "dette", "titre": "Ratios : le « flux libre » de Yahoo n'est pas exploitation moins investissements", "etat": "PRÊT", "pr": "—", "note": "Le flux de trésorerie libre affiché n'a pas la définition habituelle et peut être très différent." },
+    { "ref": "D230", "type": "dette", "titre": "Marchés : « depuis le 1er janvier » part de la première séance et non de la dernière clôture de l'année d'avant", "etat": "PRÊT", "pr": "—", "note": "Les performances depuis janvier partent du mauvais jour : le CAC 40 paraît en baisse alors qu'il est en légère hausse." },
+    { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "PRÊT", "pr": "—", "note": "Les variations sur un an du bilan de la Fed et d'autres séries comptent une semaine de trop." },
+    { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "PRÊT", "pr": "—", "note": "Pour les titres très échangés, l'écart entre prix d'achat et de vente estimé n'est pas fiable." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },

@@ -1,0 +1,34 @@
+{
+ "count": {
+  "circulaires": 2161,
+  "de_cette_forme": 7,
+  "touchees": 1,
+  "ajoutees": 1,
+  "retirees": 0,
+  "renommees": 1,
+  "avis_changes": 0
+ },
+ "lignes": [
+  {
+   "depot": "0001141391-26-000021",
+   "numero": 2,
+   "avant": [
+    null,
+    "FOR"
+   ],
+   "apres": [
+    "Advisory approval of Mastercard’s executive compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001141391-26-000021",
+   "numero": 4,
+   "avant": null,
+   "apres": [
+    "Consideration of a stockholder proposal regarding shareholder right to act by written consent",
+    "AGAINST"
+   ]
+  }
+ ]
+}

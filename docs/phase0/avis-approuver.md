@@ -1,0 +1,42 @@
+# D212-12 — l'avis du conseil sans « FOR » : « recommends a vote to approve »
+
+Sonde : `python -m scripts.measure_avis_approuver` (rejoue la règle sur les textes gardés dans
+`mesures/avis-conseil/`, hors dépôt) ; `--fetch neuf21` lit la SEC, une fois.
+Sections 1 à 3 écrites le 2026-12-19, **avant** la lecture du panel `neuf21`.
+
+## 1. Ce qui est relevé
+
+La dette nommait « recommends a vote to approve » (`PTOS` n° 6 et douze autres circulaires). Compté
+sur les 1 814 circulaires déjà lues, la tournure est une parmi trois, et pas la plus fréquente :
+
+- « recommends a vote **in favor** of Proposal 2 », « that you vote in favor » ;
+- « recommends that stockholders **approve** / **ratify** » ;
+- « recommends a vote **to approve** ».
+
+485 circulaires en portent une. La plupart écrivent aussi « FOR » ailleurs, et leur avis est déjà lu.
+
+## 2. Règle
+
+Ces tournures valent « pour », et seulement pour une résolution restée sans avis : un « FOR » ou un
+« AGAINST » écrit, en phrase ou en liste, l'emporte toujours. Les gardes de D212-9 valent (un comité
+seul, une question, l'actionnaire qui défend sa proposition). En plus :
+
+1. sans numéro de résolution ni « this proposal », la phrase doit dire le sujet du titre qui la
+   précède, même tout près : c'est souvent le rappel d'une autre ;
+2. « the Board **must** (will, shall) recommend », « to the **effect that** the Board recommends » :
+   une obligation de contrat ou une circulaire à venir, pas un avis ;
+3. « in favor of **annual voting** for proposal four », « … annually » : une fréquence choisie.
+   Garde ajoutée en relisant les 90 premiers gains : deux étaient faux pour cette raison.
+
+## 3. Critères
+
+- **C0** : `PTOS` n° 6 sort « pour ».
+- **C1** : chaque avis gagné sur le panel neuf est relu avec sa phrase ; au plus 1 % de faux, et
+  aucun « pour » faux sur une proposition d'actionnaire. Moins de vingt gains : la preuve est dite
+  mince.
+- **C2** : aucun avis perdu ni inversé, aucune résolution ajoutée, retirée ou renommée, sur le panel
+  neuf comme sur les textes d'avant.
+- Panel `neuf21` : 120 circulaires `DEF 14A` de **2025 et 2026** que la recherche plein texte de la
+  SEC rend pour les quatre phrases de `QUERIES`, moins celles déjà lues, tirées par numéro de dépôt,
+  ouvert une fois. Un critère manqué est écrit ici, pas contourné. Si la règle est corrigée en le
+  regardant, elle se juge sur `neuf22` (mêmes phrases, 2023 et 2024), mêmes critères.

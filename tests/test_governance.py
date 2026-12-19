@@ -4646,6 +4646,56 @@ def test_whoever_is_not_the_board_recommends_nothing(said):
     assert _board_sentence(text) == {1: None}
 
 
+@pytest.mark.parametrize("said", [
+    "The Board of Directors recommends a vote to approve the appointment of KPMG LLP",  # PTOS
+    "The Board unanimously recommends that stockholders ratify the appointment of KPMG LLP",
+    "OUR BOARD UNANIMOUSLY RECOMMENDS A VOTE IN FAVOR OF THE RATIFICATION",
+    "The Trustees recommend that you vote in favor of this proposal",
+    "The Board of Directors recommends a vote in favor of Proposal No. 1",
+])
+def test_the_board_recommends_to_approve(said):
+    """D212-12 (`docs/phase0/avis-approuver.md`) : aucun « FOR » écrit, l'avis sortait vide."""
+    text = f"Proposal 1: Ratification of the appointment of KPMG LLP.\n{said}.\n"
+    assert _board_sentence(text) == {1: "FOR"}
+
+
+@pytest.mark.parametrize("said", [
+    "The Board recommends that stockholders approve the 2026 Equity Incentive Plan",  # un rappel
+    "The Audit Committee recommends that stockholders ratify the appointment of KPMG LLP",
+    "The Board must recommend that stockholders vote in favor of this proposal",
+    "a statement to the effect that the Board recommends a vote to approve this proposal",
+    "The Board recommends a vote to approve or disapprove this proposal",
+    "The Board considers candidates that stockholders recommend for election",
+])
+def test_what_is_not_an_advice_to_approve(said):
+    text = f"Proposal 1: Ratification of the appointment of KPMG LLP.\n{said}.\n"
+    assert _board_sentence(text) == {1: None}
+
+
+def test_a_written_verdict_wins_over_an_advice_to_approve():
+    text = ("Proposal 1: Stockholder proposal on a report on lobbying.\n"
+            "The Board recommends a vote in favor of this proposal. "
+            "The Board recommends a vote AGAINST this proposal.\n")
+    assert _board_sentence(text) == {1: "AGAINST"}
+
+
+def test_a_frequency_in_favor_of_one_year_is_not_an_approval():
+    """PEN : « A VOTE IN FAVOR OF ONE YEAR ON PROPOSAL NO. 4 »."""
+    text = ("Proposal 1: Advisory vote on executive compensation.\n"
+            "The Board recommends a vote in favor of one year on Proposal No. 1.\n")
+    assert _board_sentence(text) == {1: None}
+
+
+def test_an_annual_vote_is_chosen_not_approved():
+    """APLS : « in favor of proposals two and three, and in favor of annual voting for proposal four »."""
+    text = ("The Board recommends that you vote in favor of proposals one and two, and in favor of annual "
+            "voting for proposal three.\nProposal 1: Election of three directors.\n" + "x " * 200
+            + "\nProposal 2: Ratification of the appointment of KPMG LLP.\n" + "x " * 200
+            + "\nProposal 3: Advisory vote on executive compensation.\nOur Board recommends that "
+            "stockholders vote in favor of conducting the vote on compensation annually.\n")
+    assert _board_sentence(text) == {1: "FOR", 2: "FOR", 3: None}
+
+
 def test_a_nomination_is_not_a_vote():
     """PTSI : « a person it recommends for nomination as a director »."""
     text = ("Proposal 1: Election of five directors to serve one year.\n"

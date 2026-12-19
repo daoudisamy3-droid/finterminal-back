@@ -7818,3 +7818,70 @@ def test_a_served_person_never_changes_amount():
     assert not governance._corrects_functions(before, [entry("Ann Lee", 50000)])
     assert not governance._corrects_functions(before, [entry("Bo Ray", 60000)])
     assert not governance._corrects_functions([entry("Ann Lee", 60000)], [entry("Ann Lee", 60000)])
+
+
+# ── D203-28 : l'exercice écrit en toutes lettres ────────────────────
+
+_MIR_TITLES = ["Name and Principal Position", "Period", "Salary ($)", "Bonus ($)", "Stock Awards (1) ($)",
+               "Non-Equity Incentive Plan Compensation (2) ($)", "All Other Compensation (4) ($)", "Total ($)"]
+
+
+def _mir(first, second, title="Period"):
+    header = [title if c == "Period" else c for c in _MIR_TITLES]
+    return _pay_page([header],
+                     ["Brian SchopferChief Financial Officer", first, "535,000", "250,000 (5)", "1,549,987",
+                      "439,575", "15,303", "2,789,865"],
+                     ["", second, "515,000", "250,000 (5)", "1,199,981", "389,139", "18,337", "2,372,457"])
+
+
+@pytest.mark.parametrize(("first", "second", "title"), [
+    ("Fiscal Year 2025", "Fiscal Year 2024", "Period"),  # MIR
+    ("FY 2025", "FY 2024", "Period"),  # HTB, CZWI
+    ("FY25", "FY24(3)", "Year"),  # AGYS, CHWY
+])
+def test_a_year_in_words_is_the_year(untitled_extractor, first, second, title):
+    page = _mir(first, second, title)
+    rows = _served_pay(untitled_extractor, page)
+    assert [(r["name"], r["year"], r["salary"], r["bonus"], r["stock_awards"], r["total"]) for r in rows] == [
+        ("Brian Schopfer", 2025, 535000, 250000, 1549987, 2789865),
+        ("Brian Schopfer", 2024, 515000, 250000, 1199981, 2372457)]
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_a_closing_date_is_not_turned_into_a_year(untitled_extractor):
+    """PBFS publie deux clôtures, et « 1/31/2026 » est l'exercice 2025 d'un distributeur."""
+    for first, second in (("December 31, 2025", "June 30, 2025"), ("1/31/2026", "1/31/2025")):
+        assert _served_pay(untitled_extractor, _mir(first, second)) == []
+
+
+def test_bare_years_leave_the_grid_alone():
+    grid = [["Name", "Period", "Salary", "Total"], ["Ann Lee", "2025", "100,000", "100,000"],
+            ["", "FY 2024", "90,000", "90,000"]]
+    assert governance._with_lettered_years(grid) is grid
+
+
+def test_a_table_with_years_in_words_still_refused_is_counted(untitled_extractor):
+    """Un total qui n'est pas la somme : rien n'est servi, et le compte le dit au lieu de se taire."""
+    page = _pay_page([_MIR_TITLES], ["Ann Lee", "FY 2025", "100,000", "—", "—", "—", "—", "900,000"],
+                     ["", "FY 2024", "90,000", "—", "—", "—", "—", "800,000"])
+    assert _served_pay(untitled_extractor, page) == []
+    assert governance.unread_pay_rows([], untitled_extractor, page) == 2
+
+
+def test_a_partial_year_beside_the_whole_one_converts_nothing(untitled_extractor):
+    """MIR en 2023 : deux lignes 2021 par personne, avant et après son rachat."""
+    page = _pay_page([_MIR_TITLES],
+                     ["Thomas LoganChief Executive Officer", "Fiscal Year 2022", "700,000", "—", "2,901,854", "377,163", "96,082", "4,075,099"],
+                     ["", "Partial Fiscal Year 2021", "325,763", "—", "100,000", "—", "—", "425,763"],
+                     ["", "Fiscal Year 2021", "632,262", "—", "100,000", "—", "—", "732,262"])
+    assert _served_pay(untitled_extractor, page) == []
+
+
+def test_a_title_cut_after_the_is_not_a_person(untitled_extractor):
+    """HTB en 2023 : « Company and the Bank » sortait avec la paie 2022 de Stonestreet."""
+    page = _pay_page([_PLAIN], ["Dana L. Stonestreet,", "TP", "171,231", "—", "171,231"],
+                     ["Former Chairman of the", "2023", "449,130", "—", "449,130"],
+                     ["Company and the Bank(1)", "2022", "558,485", "—", "558,485"],
+                     ["", "2021", "542,207", "—", "542,207"])
+    assert [(r["name"], r["year"]) for r in _served_pay(untitled_extractor, page)] == [
+        ("Dana L. Stonestreet", 2023), ("Dana L. Stonestreet", 2022), ("Dana L. Stonestreet", 2021)]

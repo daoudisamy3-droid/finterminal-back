@@ -1482,7 +1482,10 @@ class EDGARService:
     #
     # v113 (D212-13) : un intitulé ne déborde plus sur la colonne d'à côté. Un payload v112 de TTI
     # sert « Advisory Vote to Approve Executive AUDIT COMMITTEE REPORT ».
-    _GOVERNANCE_CACHE_VERSION = "v113"
+    #
+    # v114 (D203-28) : « Fiscal Year 2025 » est un exercice. Un payload v113 de MIR n'a aucun
+    # dirigeant, et rien n'y dit que le tableau existe.
+    _GOVERNANCE_CACHE_VERSION = "v114"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2554,6 +2557,7 @@ def _fetch_governance_sync(
     from edgar import Company, Filing  # import local : pas d'edgartools au boot.
     from edgar.proxy import html_extractor
 
+    governance.read_lettered_years(html_extractor)  # D203-28, sous toutes les autres
     governance.read_typed_commas(html_extractor)  # D203-23, avant toutes les autres
     governance.relax_proxy_headers(html_extractor)  # D172
     governance.read_people_names(html_extractor)  # D174

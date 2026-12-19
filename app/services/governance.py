@@ -2046,8 +2046,8 @@ _FUNCTION_WORD = re.compile(  # D203-20 : REKR « Strategic Advisor »
 # sans être la fin de l'intitulé au-dessus : une initiale dit une personne.
 _INITIALLED_NAME = re.compile(r"[A-Z][a-zà-ÿ]+ [A-Z]\. [A-ZÀ-Þ]")
 _WHOLE_NAME = re.compile(r"[A-ZÀ-Þ][\w’'-]+(?: [A-Z]\.)?(?: [A-ZÀ-Þ][\w’'-]+){1,2}")
-# D187, D197 : un intitulé ainsi coupé continue sur la ligne suivante.
-_TITLE_GOES_ON = re.compile(r"(?:,|\b(?:and|of)|&)$")
+# D187, D197, D203-28 (HTB) : un intitulé ainsi coupé continue sur la ligne suivante.
+_TITLE_GOES_ON = re.compile(r"(?:,|\b(?:and|of|the)|&)$")
 
 
 def _flat_cell(cell: str) -> str:
@@ -3233,6 +3233,49 @@ def read_typed_commas(extractor: Any) -> None:
     extractor._extract_table_grid = lambda table: [
         _with_mended_amounts(_with_typed_commas(row)) for row in extract_grid(table)]
     extractor._reads_typed_commas = True
+
+
+# D203-28 : « FY 2025 », « FY25 », « Fiscal Year 2025 » seuls dans leur case.
+_LETTERED_YEAR = re.compile(r"(?:fiscal\s*year|fy)\s*['’]?\s*(?:20)?(\d\d)(?:\s*\(\w{1,2}\))*", re.I)
+_PARTIAL_YEAR = re.compile(r"(?:partial|stub|short|transition)\b.*\d\d", re.I)
+_PERIOD_TITLE = re.compile(r"period(?:\s*\(\w{1,2}\))*", re.I)
+
+
+def _with_lettered_years(grid: list[list[str]]) -> list[list[str]]:
+    """L'exercice écrit en toutes lettres redevient une année, et « Period » sa colonne (MIR).
+
+    Seulement dans un tableau de paie dont aucune ligne payée ne porte d'année nue. Une date de
+    clôture reste telle quelle : « 1/31/2026 » est l'exercice 2025 d'un distributeur. « Partial
+    Fiscal Year 2021 » à côté de « Fiscal Year 2021 » (MIR en 2023) : rien n'est converti.
+    """
+    paid = [i for i, row in enumerate(grid) if len(_amount_cells(row)) > 1]
+    if not paid or any(_is_bare_year(c) for i in paid for c in grid[i]):
+        return grid
+    if not re.search(r"salary", " ".join(c for row in grid[:paid[0]] for c in row), re.I) or not any(
+            _LETTERED_YEAR.fullmatch(_flat_cell(c)) for i in paid for c in grid[i]):
+        return grid
+    if any(_PARTIAL_YEAR.match(_flat_cell(c)) for row in grid for c in row):
+        return grid
+    return [["Year" if i < paid[0] and _PERIOD_TITLE.fullmatch(_flat_cell(c))
+             else f"20{year[1]}" if i >= paid[0] and (year := _LETTERED_YEAR.fullmatch(_flat_cell(c)))
+             else c for c in row] for i, row in enumerate(grid)]
+
+
+def read_lettered_years(extractor: Any) -> None:
+    """D203-28 : les grilles passent par `_with_lettered_years`. Posé en PREMIER, sous les autres.
+
+    Mirion écrit « Fiscal Year 2025 » sous « Period » : ses cinq dirigeants n'étaient ni servis
+    ni comptés comme non lus (`docs/phase0/exercice-en-lettres.md`).
+    """
+    if getattr(extractor, "_reads_lettered_years", False):
+        return
+    extract_grid = extractor._extract_table_grid
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        return _with_lettered_years(extract_grid(table))
+
+    extractor._extract_table_grid = extract_table_grid
+    extractor._reads_lettered_years = True
 
 
 _DASHES = re.compile(r"[‒-―−-]+")

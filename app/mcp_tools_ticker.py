@@ -713,6 +713,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         déposée dans `value_filed`). `nine_month_check` recoupe chaque
         trimestre par son neuf-mois (`concordant`, `divergent`, `scale`).
 
+        DURÉE : `days`, bornes comprises. `long_quarter: true` = premier
+        trimestre de 16 semaines (KR, ACI, CAVA) : ne pas le comparer à un
+        trimestre de 12, seulement au même trimestre d'une autre année.
+
         LE CHIFFRE D'AFFAIRES 10-Q N'EST PAS TOUJOURS CELUI DE YAHOO : chez les
         pétrolières (EOG, XOM), les banques et les services publics, il
         comprend d'autres revenus ; le `tag` le dit. LIRE `cik_source` : XOM

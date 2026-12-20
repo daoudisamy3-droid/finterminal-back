@@ -674,7 +674,8 @@ class EDGARService:
         return parsed
 
     # Version de FORME du témoin trimestriel 10-Q (R2-2). v1 : première forme.
-    _QUARTERS_10Q_CACHE_VERSION = "v1"
+    # v2 : trimestres de 16 semaines, `days` et `long_quarter` (D235).
+    _QUARTERS_10Q_CACHE_VERSION = "v2"
 
     async def get_quarters_10q(self, symbol: str) -> dict[str, Any]:
         """Témoin trimestriel 10-Q, historique ENTIER, depuis les companyfacts.

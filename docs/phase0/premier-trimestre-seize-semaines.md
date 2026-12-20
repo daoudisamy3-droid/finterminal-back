@@ -131,3 +131,35 @@ lus. Deux témoins, aucun n'est Yahoo :
 
 Les quatre tiennent : la règle est codée. Sinon aucune valeur neuve n'est servie,
 et c'est la dernière lecture de l'archive pour cette question.
+
+## 9. Résultats du troisième protocole (lus le 2026-12-20)
+
+| critère | mesuré | verdict |
+|---|---|---|
+| J1 | 97,46 % de 276 triplets neufs, 12 émetteurs, contre 95,46 % déjà recoupés | passe |
+| J2 | 98 trimestres sur 101 égaux au rapport annuel, 97,03 %, 9 émetteurs | passe |
+| J3 | aucun, sur 20 609 fichiers | passe |
+| J4 | aucune | passe |
+
+Les trois écarts (CIK 39047 deux fois, 1,3 % ; CIK 877422, 2 %) viennent de trimestres
+dont le rapport annuel donne un autre montant ; leur cause n'est pas cherchée.
+**Décision : la règle est codée.**
+
+**Le module livré, comparé à l'ancien** sur les 40 émetteurs concernés : 795 valeurs
+neuves (toutes des trimestres de 16 semaines), aucune valeur servie qui change ou
+disparaît, 3 107 valeurs déjà servies maintenant recoupées par leur cumul (3 011
+concordantes, 96 divergentes, donc marquées). Sur 243 témoins : une seule ligne de
+plus, sans valeur. Réponse la plus lourde à 80 trimestres : 108 Ko, `days` et
+`long_quarter` compris.
+
+## 10. Ce que ça ne fait pas
+
+- Un trimestre de 16 semaines **ailleurs qu'en début d'année** (`ESCA`, deuxième
+  trimestre ; `CRAI` en 2010) reste absent : la règle exige une clôture juste avant.
+- Un premier trimestre de 17 semaines (118 jours) n'a pas été observé et resterait absent.
+- Le quatrième trimestre de `COST` et de `PEP`, long lui aussi, reste nommé sans
+  valeur : aucun 10-Q ne le porte.
+- L'écran apparie Yahoo à 3 jours près : il ne trouve pas de colonne en face de
+  Kroger, que Yahoo range à une autre fin de mois (F159).
+- `measure_trimestres_neuf_mois` et `measure_trimestres_pont` lisent les fourchettes du
+  module : rejouées aujourd'hui, elles ne redonnent plus leurs nombres de novembre.

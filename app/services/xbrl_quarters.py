@@ -9,6 +9,13 @@ Ce que les deux mesures ont tranché
 `docs/phase0/trimestriels-10q.md` (R2-0, 5 997 émetteurs) et
 `docs/phase0/trimestriels-10q-apparies.md` (R2-0b, panel disjoint de douze) :
 
+- **Seize semaines (D235).** Kroger, Albertsons ou CAVA coupent leur année en
+  16, 12, 12 et 12 semaines : 111 jours exactement, au lendemain d'une clôture
+  annuelle, 98 trimestres sur 101 égaux à celui du rapport annuel. Toute autre
+  durée au-delà de 100 jours est une société née en cours d'année ou une
+  transition. Chaque point dit sa durée (`days`, `long_quarter`) : un
+  trimestre de 16 semaines ne se compare pas à un de 12.
+  `docs/phase0/premier-trimestre-seize-semaines.md`.
 - **Déclaré seulement.** Un trimestre 10-Q strict (`10-Q`, `10-Q/A`, 80 à 100
   jours) est servi : 139 concordants sur 142 avec Yahoo, postes appariés (A1),
   0 à une échelle de mille (A3).
@@ -58,10 +65,12 @@ QUARTER_CONCEPTS: tuple[str, ...] = (
 )
 
 STRICT_FORMS = frozenset({"10-Q", "10-Q/A"})
-#: Durées en jours (R2-0 §2).
+#: Durées en jours (R2-0 §2) ; six et neuf mois descendent à 24 et 36 semaines
+#: (PepsiCo, Domino's : 167 et 251 jours, D235).
 QUARTER = (80, 100)
-HALF = (170, 195)
-NINE = (260, 285)
+LONG_QUARTER = (111, 111)
+HALF = (160, 200)
+NINE = (245, 285)
 YEAR = (xbrl_facts._ANNUAL_MIN_DAYS, xbrl_facts._ANNUAL_MAX_DAYS)
 #: Deux dates « de même jour » : 3 jours au plus (exercices de 52/53 semaines).
 SAME_DAY = 3
@@ -170,6 +179,22 @@ def _strict(rows: list[dict[str, Any]], band: tuple[int, int]) -> list[dict[str,
 # ---------------------------------------------------------------------------
 
 
+def _long_quarters(
+    rows: list[dict[str, Any]], quarters: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Premiers trimestres de 16 semaines, au lendemain d'un exercice déposé.
+
+    À fin égale, un trimestre court garde sa place.
+    """
+    taken = {str(q["end"])[:10] for q in quarters}
+    closes = [str(y["end"])[:10] for y in _fiscal_years(rows)]
+    return [
+        r for r in _strict(rows, LONG_QUARTER)
+        if str(r["end"])[:10] not in taken
+        and any(_follows(close, r["start"]) for close in closes)
+    ]
+
+
 def _nine_month_checks(
     quarters: list[dict[str, Any]], nines: list[dict[str, Any]]
 ) -> dict[str, dict[str, Any]]:
@@ -209,6 +234,7 @@ def _nine_month_checks(
 def _tag_quarters(rows: list[dict[str, Any]], tag: str) -> dict[str, dict[str, Any]]:
     """Par fin de trimestre, ce qu'UN tag en dit : déclaré, refusé, ou dérivable."""
     quarters = _strict(rows, QUARTER)
+    quarters += _long_quarters(rows, quarters)
     halves = _strict(rows, HALF)
     nines = _strict(rows, NINE)
     checks = _nine_month_checks(quarters, nines)
@@ -219,6 +245,8 @@ def _tag_quarters(rows: list[dict[str, Any]], tag: str) -> dict[str, dict[str, A
         point = {
             "end": end,
             "start": str(row["start"])[:10],
+            "days": _days(row) + 1,  # bornes comprises : 84, 91, 112
+            "long_quarter": _in(_days(row), LONG_QUARTER),
             "tag": tag,
             "form": row.get("form"),
             "filed": row.get("filed"),

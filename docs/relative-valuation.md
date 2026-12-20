@@ -351,6 +351,13 @@ Trois conséquences pour ce bloc, aucune formule touchée :
   raison. Un `null` nommé plutôt qu'un nombre bâti sur des émetteurs 100 000
   fois plus petits.
 
+**Depuis D228-2, une seconde comparaison sur douze mois, dans `peers.ttm`.** La cible
+et chaque pair y sont sur les douze derniers mois déposés ; `peers.multiples` reste sur
+le dernier exercice clos (`multiples_basis`). Les deux bases ne se mélangent jamais : un
+pair sans fenêtre prouvée sort de la médiane et `peers_left_out` dit pourquoi. `EOG` :
+prime d'EV/EBITDA de +25,0 % sur l'exercice, +1,1 % sur douze mois. Pas de P/B, qui n'a
+pas de flux. Mesures : `docs/phase0/pairs-douze-mois.md`.
+
 ### 6.2 Secteur — trois métriques SANS PRIX, et c'est `frames` qui l'impose
 
 L'API SEC `frames` rend un concept XBRL pour toutes les sociétés d'une période.

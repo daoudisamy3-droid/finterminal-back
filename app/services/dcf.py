@@ -176,7 +176,9 @@ logger = logging.getLogger(__name__)
 # `v7` (D224) : la dette de Boeing, Marriott ou Domino's change de poste, et un
 # coût de la dette au-dessus de 50 % devient `null` avec sa raison (Domino's :
 # 1 328,6 % servis `computed`).
-DCF_SHAPE_VERSION = "v7"
+# `v8` (D226) : l'exercice d'une clôture du 1er au 7 janvier est l'année d'avant,
+# et la croissance se lit sur le bon nombre d'années.
+DCF_SHAPE_VERSION = "v8"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la

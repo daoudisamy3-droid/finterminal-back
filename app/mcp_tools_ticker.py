@@ -561,6 +561,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `coverage.instants_off_fiscal_year_end`. Une année sans clôture connue
         garde l'ancien choix.
 
+        `year` EST L'EXERCICE, PAS TOUJOURS L'ANNÉE CIVILE DE `end` : une
+        clôture du 1er au 7 janvier (calendrier de 52 ou 53 semaines : `SNA`
+        close le 2026-01-03) appartient à l'année d'avant. Toute autre clôture
+        garde son année civile. Dater un chiffre par `end`.
+
         ÉCHÉANCIER DE LA DETTE : `debt_maturities`, à côté de `concepts`. Le
         principal de la dette long terme à rembourser, `tranches` =
         `next_12_months`, `year_2` à `year_5`, `after_year_5`, comptés depuis

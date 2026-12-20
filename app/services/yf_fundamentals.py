@@ -97,7 +97,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.services.xbrl_facts import CONCEPTS, debt_maturity_block, unit_for
+from app.services.xbrl_facts import CONCEPTS, debt_maturity_block, fiscal_year_of, unit_for
 
 #: Étiquette de taxonomie servie par ce chemin. Ni `us-gaap` ni `ifrs-full` :
 #: les états de Yahoo sont une NORMALISATION d'états publiés sous l'un ou
@@ -257,12 +257,6 @@ def _to_float(value: Any) -> float | None:
     return out
 
 
-def _year_of(end: str) -> int | None:
-    """L'année vient de la date de FIN de période, comme côté XBRL."""
-    head = str(end)[:4]
-    return int(head) if head.isdigit() else None
-
-
 def _series_for(
     statements: dict[str, dict[str, Any]], line: YfLine, tally: _Tally, name: str
 ) -> tuple[list[dict[str, Any]], str | None]:
@@ -290,7 +284,7 @@ def _series_for(
 
     out: list[dict[str, Any]] = []
     for when, value in values.items():
-        year = _year_of(when)
+        year = fiscal_year_of(when)
         if year is None:
             continue
         if line.flip:

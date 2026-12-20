@@ -147,7 +147,7 @@ def test_c6_the_block_stays_under_2000_bytes(symbol: str) -> None:
 def test_the_payload_serves_the_block_and_its_identities_hold() -> None:
     """C4 : PB(0) × B₀ = V_RI et PE(g) × BPA₁ = la grille de Gordon servie."""
     got = _payload("KO")
-    assert got["shape_version"] == "v2"
+    assert got["shape_version"] == "v3"
     jm = got["justified_multiples"]
     ri, ddm = got["residual_income"], got["ddm"]
     assert jm["status"] == "computed"

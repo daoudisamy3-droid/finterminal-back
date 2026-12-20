@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 13:15 UTC — pilote local (Opus) : D232, l'écart achat-vente estimé ne sort plus du bruit (`#1290`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F156), donc le tour du back.
+- **Fait** : un écart n'est servi que si son carré signé dépasse 2,6 erreurs types ; `measurement_floor` est celui du titre. Non fusionnée (mode pilote).
+- **Mesuré**, trois protocoles commités avant lecture : plancher fixe refusé (il monterait à 1,79 %) ; 2,2 erreurs types refusé (6,8 % de nombres faux pour 5) ; 2,6 passe sur données neuves (4,0 %). Titres très échangés : 3,5 % des fenêtres servies, contre 76 %. Les critères du deuxième ont été réécrits après l'échec du premier.
+- **Prix** : `EOG`, `RIO`, `AIXA.DE`, `TMDX`, `CRWD` n'ont plus de nombre. Jamais jugé entre 63 et 251 séances.
+- **Au réveil suivant** : relire `portfolio_order_ticket(symbol="EOG")` au MCP (`shape_version` 5), puis F157 (tour du front) ; ensuite D234, F158. R72-1 attend le 28/12.
+
 ## 2026-12-20 12:56 UTC — pilote local (Opus) : F156 passée `LIVRÉ` (`#1289`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#308` fusionnée à 12:48 UTC (`06ed27a`) : restait la file.

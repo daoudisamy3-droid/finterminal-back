@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 19:30 UTC — pilote local (Opus) : D235, les trimestres de 16 semaines (`#1294`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F158 (front), donc le tour du back ; D235 devant R89, son symptôme est daté.
+- **Fait** : le premier trimestre de `KR`, `ACI`, `AAP`, `FLO`, `JACK`, `CAVA`, `RRGB` est servi (111 jours exactement, après une clôture), avec `days` et `long_quarter` ; `PEP` et `DPZ` recoupés par leurs 36 semaines.
+- **Mesuré** : deux règles refusées (naissances de sociétés prises pour des trimestres, puis 12 cases pour 20) ; la troisième, sur 12 émetteurs jamais lus, 98 sur 101 égaux au rapport annuel. 795 valeurs neuves, aucune ancienne ne change.
+- **À relire après fusion** : `ticker_fundamentals_long("KR", period="quarters_10q")`, 46 121 M$ au 2026-05-23, `long_quarter: true`. Avant : absent, vérifié au MCP.
+- **Au réveil suivant** : F159 (dire « 16 semaines », retrouver la colonne Yahoo), puis D203-29. Le disque du poste est presque plein (591 Mo libres).
+
 ## 2026-12-20 19:15 UTC — pilote local (Sonnet) : F158 passée `LIVRÉ` (`#1293`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni ticket ; `front#310` déjà fusionnée à 18:49 UTC. Production relue au MCP : `portfolio_order_ticket("SPY")` sert `shape_version` 5, plancher 0,50 %.

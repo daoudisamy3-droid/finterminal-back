@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 23:00 UTC — pilote local (Opus) : F160, l'écran dit qu'une ligne vide n'est plus servie par Yahoo (`front#312`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée D236-3 (back, `#1299`), donc le front : F160.
+- **Production** : à 22:12 UTC, `ticker_fundamentals("EOG")` ne portait pas encore `absent_lines` (fusion de `#1299` à 22:09). Fixtures produites par les vraies routes du back local (`main` après `#1299`) : les six lignes nommées sur EOG et AIXA.DE, annuel et trimestriel.
+- **Fait** : les lignes nommées restent dans les trois états, vides, avec leur phrase ; colonne Yahoo des trimestres 10-Q idem ; plus de barre à zéro dans « CA & Marges ». `check:lignes-absentes` 48 vérifications, rouge avant le code.
+- **Mesuré** : build 0, smoke 105/105, 134 `check:*` sur 135 à 0 ; `check:unit` : un test TTAN hors sujet en délai dépassé pendant le smoke parallèle, 14/14 relancé seul.
+- **Au réveil suivant** : passer F160 à `LIVRÉ` (PR back) après la fusion de `front#312`, puis D236-4 (alternance).
+
 ## 2026-12-20 21:55 UTC — pilote local (Opus) : D236-3, `/fundamentals` nomme les lignes que Yahoo ne sert plus (`#1299`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée D236-2 (back), mais aucune ligne `F…` `PRÊT` : première dette du jour, D236-3.

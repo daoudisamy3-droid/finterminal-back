@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 02:30 UTC — pilote local (Sonnet) : D225, la devise du consensus (`#1273`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1272` (F150 LIVRÉ, `front#302` déjà fusionnée) ouverte et verte, aucun ticket ; dernière ligne livrée = front, donc première ligne back `PRÊT` : D225.
+- **Mesuré** : 16 titres, 3 en écart entre devise du consensus et devise des comptes (VALE3.SA BRL/USD, INFY.NS USD/INR, TSM TWD/USD), contrôle AAPL propre (`docs/phase0/estimate-currency.md`).
+- **Fait** : `earningsCurrency` / `revenueCurrency` servies telles que Yahoo les donne, `null` si absente, `reportedCurrency` = `earningsCurrency` (le front la lit déjà) ; cache `analyst_estimates` en v2 ; fixtures réelles des trois titres.
+- **État** : `#1273` ouverte, inclut `#1272` (à fusionner d'abord ou ensemble). Prod relue avant correction : INFY.NS sert `reportedCurrency` USD pour des montants en INR.
+- **Au réveil suivant** : relire INFY.NS et VALE3.SA au MCP après déploiement ; puis D226 (exercices de 52/53 semaines) ; F151 (postes absents du WACC) reste à ajouter à la file.
+
 ## 2026-12-20 01:20 UTC — pilote local (Opus) : F150, dire pourquoi le coût de la dette manque (`front#302`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D224 (back) livrée en dernier, donc F150.

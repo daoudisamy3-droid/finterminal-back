@@ -341,7 +341,7 @@ def test_fundamentals_long_cache_version_was_bumped():
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v19"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v20"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

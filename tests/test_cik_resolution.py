@@ -599,4 +599,4 @@ def test_the_cache_version_was_bumped_for_this_change():
     (`current_portion_removed`) et v17 par D226 (exercices de 52 ou
     53 semaines, `exercice-53-semaines.md`), v19 par D228
     (`trailing_twelve_months`)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v19"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v20"

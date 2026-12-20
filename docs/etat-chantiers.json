@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 13:14 UTC",
-      "reveil_precedent": "D232 : l'écart achat-vente estimé n'est plus affiché quand ce n'est que du bruit",
-      "reveil_prochain": "F157, puis D234, F158.",
+      "mis_a_jour": "2026-12-20 17:40 UTC",
+      "reveil_precedent": "D234 : les douze derniers mois de PepsiCo vont jusqu'à septembre",
+      "reveil_prochain": "F158, puis D235, D203-29.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -917,7 +917,8 @@
     { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "LIVRÉ", "pr": "#1280", "note": "Sur les séries hebdomadaires, « 1 an » compte 52 semaines : le bilan de la Fed passe de +3,22 % à +2,94 %. La date de référence est servie à côté de chaque variation." },
     { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "LIVRÉ", "pr": "#1290", "note": "La fiche d'ordre n'affiche plus un écart entre prix d'achat et de vente quand ce n'est que du bruit. EOG : 0,39 % annoncé avant, « non mesurable » maintenant. Le plancher dépend du titre." },
     { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "LIVRÉ", "pr": "#1284", "note": "Quand une société publie une partie de sa dette, le coût de la dette nomme le poste qui manque au lieu de dire « aucune dette publiée » : 841 sociétés sur 1 728 concernées, dont Navan (124,8 M$ de dette à long terme, dette courante absente). Le libellé à l'écran suit en ligne F." },
-    { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "PRÊT", "pr": "—", "note": "PepsiCo découpe son année en trimestres de douze semaines : ses douze derniers mois manquent." },
+    { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "LIVRÉ", "pr": "#1292", "note": "PepsiCo et Domino's découpent leur année en trimestres de 12 semaines : leurs douze derniers mois s'arrêtaient en mars, ils vont maintenant à septembre. PepsiCo se paie 17,6 fois ses bénéfices sur douze mois, pas 23,2." },
+    { "ref": "D235", "type": "dette", "titre": "Trimestres des 10-Q : un premier trimestre de 16 semaines n'est pas servi (Kroger)", "etat": "PRÊT", "pr": "—", "note": "Le premier trimestre de Kroger dure 16 semaines : il manque dans la liste des trimestres." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
@@ -945,6 +946,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 17:40 UTC", "etape": "Trimestres de douze semaines (D234)", "resultat": "PepsiCo et Domino's n'avaient pas de multiple sur douze mois : leurs trimestres durent 12 semaines. Deux contrôles contre Yahoo étaient trop courts pour conclure ; le troisième, sur 22 autres sociétés, donne 177 chiffres justes sur 181.", "suite": "F158, D235, D203-29." },
     { "date": "2026-12-20 13:14 UTC", "etape": "Écart achat-vente estimé (D232)", "resultat": "Sur des titres très échangés, la fiche d'ordre affichait un écart 76 fois sur 100 alors qu'il est presque nul : 3,5 fois maintenant. Deux réglages refusés par la mesure, le troisième passe. Le prix : EOG, RIO, TMDX et CrowdStrike n'ont plus de chiffre.", "suite": "F157, D234, F158." },
     { "date": "2026-12-20 12:30 UTC", "etape": "Flux de trésorerie libre (D229)", "resultat": "Le chiffre affiché suivait une formule propre à Yahoo. EOG : 7,9 Md$ d'après ses comptes, pas 5,6 ; Coca-Cola : 14,3, pas 4,3. Une première façon de le recalculer a été refusée par la mesure, une autre, déjà prouvée, est retenue.", "suite": "F156, D232, D234." },
     { "date": "2026-12-20 10:27 UTC", "etape": "Bénéfice gonflé hors activité (D228-3)", "resultat": "Alphabet gagne 235,7 Md$ pour 157,0 Md$ tirés de son activité : c'est maintenant signalé. Sur 11 218 exercices, un tel bénéfice chute l'année suivante 56 fois sur 100, contre 24 sinon. Banques et assureurs : pas jugeable, et c'est dit.", "suite": "F155, D229, D232, D234." },

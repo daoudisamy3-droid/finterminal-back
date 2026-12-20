@@ -1,0 +1,3490 @@
+[
+ {
+  "cik": 14177,
+  "entity": "BRIDGFORD FOODS CORPORATION",
+  "end": "2026-04-17",
+  "filed": "2026-06-01",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": -13359000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": -18755000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": -5692000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 3597000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 6382000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "DepreciationAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-01-23",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -13089000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -13359000.0,
+     "year_to_date": -843000.0,
+     "prior_year_to_date": -1113000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "operating_cash_flow": {
+     "value": 3181000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -5692000.0,
+     "year_to_date": 4269000.0,
+     "prior_year_to_date": -4604000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "capex": {
+     "value": null,
+     "end": "2026-01-23",
+     "basis": null,
+     "reason": "latest_interim_not_published_under_same_tag",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-10-31"
+    },
+    "operating_income": {
+     "value": -17976000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -18755000.0,
+     "year_to_date": -1233000.0,
+     "prior_year_to_date": -2012000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "depreciation_amortization": {
+     "value": 6306000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 6382000.0,
+     "year_to_date": 1446000.0,
+     "prior_year_to_date": 1522000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-04-17",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -14153000.0,
+     "end": "2026-04-17",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -13359000.0,
+     "year_to_date": -5767000.0,
+     "prior_year_to_date": -4973000.0,
+     "filed": "2026-06-01",
+     "accn": "0001493152-26-026675"
+    },
+    "operating_cash_flow": {
+     "value": -2079000.0,
+     "end": "2026-04-17",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -5692000.0,
+     "year_to_date": -1813000.0,
+     "prior_year_to_date": -5426000.0,
+     "filed": "2026-06-01",
+     "accn": "0001493152-26-026675"
+    },
+    "capex": {
+     "value": 2497000.0,
+     "end": "2026-04-17",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 3597000.0,
+     "year_to_date": 476000.0,
+     "prior_year_to_date": 1576000.0,
+     "filed": "2026-06-01",
+     "accn": "0001493152-26-026675"
+    },
+    "operating_income": {
+     "value": -20635000.0,
+     "end": "2026-04-17",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -18755000.0,
+     "year_to_date": -7078000.0,
+     "prior_year_to_date": -5198000.0,
+     "filed": "2026-06-01",
+     "accn": "0001493152-26-026675"
+    },
+    "depreciation_amortization": {
+     "value": 6213000.0,
+     "end": "2026-04-17",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 6382000.0,
+     "year_to_date": 2935000.0,
+     "prior_year_to_date": 3104000.0,
+     "filed": "2026-06-01",
+     "accn": "0001493152-26-026675"
+    }
+   }
+  },
+  "symbol": "BRID",
+  "already_seen": false
+ },
+ {
+  "cik": 14177,
+  "entity": "BRIDGFORD FOODS CORPORATION",
+  "end": "2026-07-10",
+  "filed": "2026-08-24",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": -13359000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": -18755000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": -5692000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 3597000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 6382000.0,
+    "end": "2025-10-31",
+    "filed": "2026-01-28",
+    "form": "10-K",
+    "tag_used": "DepreciationAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-01-23",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -13089000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -13359000.0,
+     "year_to_date": -843000.0,
+     "prior_year_to_date": -1113000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "operating_cash_flow": {
+     "value": 3181000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -5692000.0,
+     "year_to_date": 4269000.0,
+     "prior_year_to_date": -4604000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "capex": {
+     "value": null,
+     "end": "2026-01-23",
+     "basis": null,
+     "reason": "latest_interim_not_published_under_same_tag",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-10-31"
+    },
+    "operating_income": {
+     "value": -17976000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -18755000.0,
+     "year_to_date": -1233000.0,
+     "prior_year_to_date": -2012000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    },
+    "depreciation_amortization": {
+     "value": 6306000.0,
+     "end": "2026-01-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 6382000.0,
+     "year_to_date": 1446000.0,
+     "prior_year_to_date": 1522000.0,
+     "filed": "2026-03-06",
+     "accn": "0001493152-26-009188"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-07-10",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -14524000.0,
+     "end": "2026-07-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -13359000.0,
+     "year_to_date": -7775000.0,
+     "prior_year_to_date": -6610000.0,
+     "filed": "2026-08-24",
+     "accn": "0001493152-26-039892"
+    },
+    "operating_cash_flow": {
+     "value": -4097000.0,
+     "end": "2026-07-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -5692000.0,
+     "year_to_date": -3973000.0,
+     "prior_year_to_date": -5568000.0,
+     "filed": "2026-08-24",
+     "accn": "0001493152-26-039892"
+    },
+    "capex": {
+     "value": 2383000.0,
+     "end": "2026-07-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 3597000.0,
+     "year_to_date": 668000.0,
+     "prior_year_to_date": 1882000.0,
+     "filed": "2026-08-24",
+     "accn": "0001493152-26-039892"
+    },
+    "operating_income": {
+     "value": -20087000.0,
+     "end": "2026-07-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": -18755000.0,
+     "year_to_date": -10386000.0,
+     "prior_year_to_date": -9054000.0,
+     "filed": "2026-08-24",
+     "accn": "0001493152-26-039892"
+    },
+    "depreciation_amortization": {
+     "value": 6168000.0,
+     "end": "2026-07-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-10-31",
+     "fiscal_year_value": 6382000.0,
+     "year_to_date": 4245000.0,
+     "prior_year_to_date": 4459000.0,
+     "filed": "2026-08-24",
+     "accn": "0001493152-26-039892"
+    }
+   }
+  },
+  "symbol": "BRID",
+  "already_seen": true
+ },
+ {
+  "cik": 56873,
+  "entity": "KROGER CO",
+  "end": "2026-05-23",
+  "filed": "2026-06-26",
+  "annual": {
+   "net_income": {
+    "year": 2026,
+    "value": 1016000000.0,
+    "end": "2026-01-31",
+    "filed": "2026-03-31",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2026,
+    "value": 1890000000.0,
+    "end": "2026-01-31",
+    "filed": "2026-03-31",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2026,
+    "value": 7311000000.0,
+    "end": "2026-01-31",
+    "filed": "2026-03-31",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2026,
+    "value": 3855000000.0,
+    "end": "2026-01-31",
+    "filed": "2026-03-31",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2026,
+    "value": 3332000000.0,
+    "end": "2026-01-31",
+    "filed": "2026-03-31",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-01-31",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 1016000000.0,
+     "end": "2026-01-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-31"
+    },
+    "operating_cash_flow": {
+     "value": 7311000000.0,
+     "end": "2026-01-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-31"
+    },
+    "capex": {
+     "value": 3855000000.0,
+     "end": "2026-01-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-01-31"
+    },
+    "operating_income": {
+     "value": 1890000000.0,
+     "end": "2026-01-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-31"
+    },
+    "depreciation_amortization": {
+     "value": 3332000000.0,
+     "end": "2026-01-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-31"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-05-23",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 1053000000.0,
+     "end": "2026-05-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-31",
+     "fiscal_year_value": 1016000000.0,
+     "year_to_date": 903000000.0,
+     "prior_year_to_date": 866000000.0,
+     "filed": "2026-06-26",
+     "accn": "0001104659-26-078236"
+    },
+    "operating_cash_flow": {
+     "value": 6936000000.0,
+     "end": "2026-05-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-31",
+     "fiscal_year_value": 7311000000.0,
+     "year_to_date": 1774000000.0,
+     "prior_year_to_date": 2149000000.0,
+     "filed": "2026-06-26",
+     "accn": "0001104659-26-078236"
+    },
+    "capex": {
+     "value": 4104000000.0,
+     "end": "2026-05-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-01-31",
+     "fiscal_year_value": 3855000000.0,
+     "year_to_date": 1293000000.0,
+     "prior_year_to_date": 1044000000.0,
+     "filed": "2026-06-26",
+     "accn": "0001104659-26-078236"
+    },
+    "operating_income": {
+     "value": 1975000000.0,
+     "end": "2026-05-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-31",
+     "fiscal_year_value": 1890000000.0,
+     "year_to_date": 1407000000.0,
+     "prior_year_to_date": 1322000000.0,
+     "filed": "2026-06-26",
+     "accn": "0001104659-26-078236"
+    },
+    "depreciation_amortization": {
+     "value": 3270000000.0,
+     "end": "2026-05-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-31",
+     "fiscal_year_value": 3332000000.0,
+     "year_to_date": 989000000.0,
+     "prior_year_to_date": 1051000000.0,
+     "filed": "2026-06-26",
+     "accn": "0001104659-26-078236"
+    }
+   }
+  },
+  "symbol": "KR",
+  "already_seen": false
+ },
+ {
+  "cik": 77476,
+  "entity": "PEPSICO INC",
+  "end": "2026-06-13",
+  "filed": "2026-07-09",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 8240000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 11498000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 12087000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 4415000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 3451000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-03-21",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8733000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 8240000000.0,
+     "year_to_date": 2327000000.0,
+     "prior_year_to_date": 1834000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "operating_cash_flow": {
+     "value": 13101000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 12087000000.0,
+     "year_to_date": 41000000.0,
+     "prior_year_to_date": -973000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "capex": {
+     "value": 4259000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 4415000000.0,
+     "year_to_date": 447000000.0,
+     "prior_year_to_date": 603000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "operating_income": {
+     "value": 12128000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 11498000000.0,
+     "year_to_date": 3213000000.0,
+     "prior_year_to_date": 2583000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "depreciation_amortization": {
+     "value": 3509000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 3451000000.0,
+     "year_to_date": 742000000.0,
+     "prior_year_to_date": 684000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-06-13",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 10451000000.0,
+     "end": "2026-06-13",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 8240000000.0,
+     "year_to_date": 5308000000.0,
+     "prior_year_to_date": 3097000000.0,
+     "filed": "2026-07-09",
+     "accn": "0000077476-26-000035"
+    },
+    "operating_cash_flow": {
+     "value": 13456000000.0,
+     "end": "2026-06-13",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 12087000000.0,
+     "year_to_date": 2365000000.0,
+     "prior_year_to_date": 996000000.0,
+     "filed": "2026-07-09",
+     "accn": "0000077476-26-000035"
+    },
+    "capex": {
+     "value": 4174000000.0,
+     "end": "2026-06-13",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 4415000000.0,
+     "year_to_date": 1266000000.0,
+     "prior_year_to_date": 1507000000.0,
+     "filed": "2026-07-09",
+     "accn": "0000077476-26-000035"
+    },
+    "operating_income": {
+     "value": 14362000000.0,
+     "end": "2026-06-13",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 11498000000.0,
+     "year_to_date": 7236000000.0,
+     "prior_year_to_date": 4372000000.0,
+     "filed": "2026-07-09",
+     "accn": "0000077476-26-000035"
+    },
+    "depreciation_amortization": {
+     "value": 3599000000.0,
+     "end": "2026-06-13",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 3451000000.0,
+     "year_to_date": 1639000000.0,
+     "prior_year_to_date": 1491000000.0,
+     "filed": "2026-07-09",
+     "accn": "0000077476-26-000035"
+    }
+   }
+  },
+  "symbol": "PEP",
+  "already_seen": false
+ },
+ {
+  "cik": 77476,
+  "entity": "PEPSICO INC",
+  "end": "2026-09-05",
+  "filed": "2026-10-08",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 8240000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 11498000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 12087000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 4415000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 3451000000.0,
+    "end": "2025-12-27",
+    "filed": "2026-02-03",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-03-21",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8733000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 8240000000.0,
+     "year_to_date": 2327000000.0,
+     "prior_year_to_date": 1834000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "operating_cash_flow": {
+     "value": 13101000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 12087000000.0,
+     "year_to_date": 41000000.0,
+     "prior_year_to_date": -973000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "capex": {
+     "value": 4259000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 4415000000.0,
+     "year_to_date": 447000000.0,
+     "prior_year_to_date": 603000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "operating_income": {
+     "value": 12128000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 11498000000.0,
+     "year_to_date": 3213000000.0,
+     "prior_year_to_date": 2583000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    },
+    "depreciation_amortization": {
+     "value": 3509000000.0,
+     "end": "2026-03-21",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 3451000000.0,
+     "year_to_date": 742000000.0,
+     "prior_year_to_date": 684000000.0,
+     "filed": "2026-04-16",
+     "accn": "0000077476-26-000017"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-09-05",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 10896000000.0,
+     "end": "2026-09-05",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 8240000000.0,
+     "year_to_date": 8356000000.0,
+     "prior_year_to_date": 5700000000.0,
+     "filed": "2026-10-08",
+     "accn": "0000077476-26-000048"
+    },
+    "operating_cash_flow": {
+     "value": 14569000000.0,
+     "end": "2026-09-05",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 12087000000.0,
+     "year_to_date": 7950000000.0,
+     "prior_year_to_date": 5468000000.0,
+     "filed": "2026-10-08",
+     "accn": "0000077476-26-000048"
+    },
+    "capex": {
+     "value": 4098000000.0,
+     "end": "2026-09-05",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 4415000000.0,
+     "year_to_date": 2182000000.0,
+     "prior_year_to_date": 2499000000.0,
+     "filed": "2026-10-08",
+     "accn": "0000077476-26-000048"
+    },
+    "operating_income": {
+     "value": 15053000000.0,
+     "end": "2026-09-05",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 11498000000.0,
+     "year_to_date": 11496000000.0,
+     "prior_year_to_date": 7941000000.0,
+     "filed": "2026-10-08",
+     "accn": "0000077476-26-000048"
+    },
+    "depreciation_amortization": {
+     "value": 3667000000.0,
+     "end": "2026-09-05",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-27",
+     "fiscal_year_value": 3451000000.0,
+     "year_to_date": 2531000000.0,
+     "prior_year_to_date": 2315000000.0,
+     "filed": "2026-10-08",
+     "accn": "0000077476-26-000048"
+    }
+   }
+  },
+  "symbol": "PEP",
+  "already_seen": true
+ },
+ {
+  "cik": 807882,
+  "entity": "JACK IN THE BOX INC.",
+  "end": "2026-01-18",
+  "filed": "2026-02-18",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": -80719000.0,
+    "end": "2025-09-28",
+    "filed": "2025-11-19",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": -18070000.0,
+    "end": "2025-09-28",
+    "filed": "2025-11-19",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 162358000.0,
+    "end": "2025-09-28",
+    "filed": "2025-11-19",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 88223000.0,
+    "end": "2025-09-28",
+    "filed": "2025-11-19",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 58314000.0,
+    "end": "2025-09-28",
+    "filed": "2025-11-19",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-09-28",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -80719000.0,
+     "end": "2025-09-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "operating_cash_flow": {
+     "value": 162358000.0,
+     "end": "2025-09-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "capex": {
+     "value": 88223000.0,
+     "end": "2025-09-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "operating_income": {
+     "value": -18070000.0,
+     "end": "2025-09-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "depreciation_amortization": {
+     "value": 58314000.0,
+     "end": "2025-09-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-09-28"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-01-18",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -116863000.0,
+     "end": "2026-01-18",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-09-28",
+     "fiscal_year_value": -80719000.0,
+     "year_to_date": -2458000.0,
+     "prior_year_to_date": 33686000.0,
+     "filed": "2026-02-18",
+     "accn": "0000807882-26-000042"
+    },
+    "operating_cash_flow": {
+     "value": null,
+     "end": "2026-01-18",
+     "basis": null,
+     "reason": "latest_interim_not_published_under_same_tag",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "capex": {
+     "value": null,
+     "end": "2026-01-18",
+     "basis": null,
+     "reason": "prior_year_to_date_restated",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "operating_income": {
+     "value": null,
+     "end": "2026-01-18",
+     "basis": null,
+     "reason": "prior_year_to_date_restated",
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-09-28"
+    },
+    "depreciation_amortization": {
+     "value": null,
+     "end": "2026-01-18",
+     "basis": null,
+     "reason": "prior_year_to_date_restated",
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-09-28"
+    }
+   }
+  },
+  "symbol": "JACK",
+  "already_seen": false
+ },
+ {
+  "cik": 866787,
+  "entity": "AutoZone, Inc.",
+  "end": "2026-02-14",
+  "filed": "2026-03-20",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 2498247000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 3610156000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 3117337000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 1327257000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 613199000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-11-22",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 2464137000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 2498247000.0,
+     "year_to_date": 530823000.0,
+     "prior_year_to_date": 564933000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "operating_cash_flow": {
+     "value": 3249705000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3117337000.0,
+     "year_to_date": 944171000.0,
+     "prior_year_to_date": 811803000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "capex": {
+     "value": 1394395000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 1327257000.0,
+     "year_to_date": 314173000.0,
+     "prior_year_to_date": 247035000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "operating_income": {
+     "value": 3553212000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3610156000.0,
+     "year_to_date": 784205000.0,
+     "prior_year_to_date": 841149000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "depreciation_amortization": {
+     "value": 628220000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 613199000.0,
+     "year_to_date": 148194000.0,
+     "prior_year_to_date": 133173000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-02-14",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 2445074000.0,
+     "end": "2026-02-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 2498247000.0,
+     "year_to_date": 999683000.0,
+     "prior_year_to_date": 1052856000.0,
+     "filed": "2026-03-20",
+     "accn": "0001104659-26-032757"
+    },
+    "operating_cash_flow": {
+     "value": 3039385000.0,
+     "end": "2026-02-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3117337000.0,
+     "year_to_date": 1317600000.0,
+     "prior_year_to_date": 1395552000.0,
+     "filed": "2026-03-20",
+     "accn": "0001104659-26-032757"
+    },
+    "capex": {
+     "value": 1439497000.0,
+     "end": "2026-02-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 1327257000.0,
+     "year_to_date": 651977000.0,
+     "prior_year_to_date": 539737000.0,
+     "filed": "2026-03-20",
+     "accn": "0001104659-26-032757"
+    },
+    "operating_income": {
+     "value": 3544901000.0,
+     "end": "2026-02-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3610156000.0,
+     "year_to_date": 1482661000.0,
+     "prior_year_to_date": 1547916000.0,
+     "filed": "2026-03-20",
+     "accn": "0001104659-26-032757"
+    },
+    "depreciation_amortization": {
+     "value": 645942000.0,
+     "end": "2026-02-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 613199000.0,
+     "year_to_date": 303834000.0,
+     "prior_year_to_date": 271091000.0,
+     "filed": "2026-03-20",
+     "accn": "0001104659-26-032757"
+    }
+   }
+  },
+  "symbol": "AZO",
+  "already_seen": false
+ },
+ {
+  "cik": 866787,
+  "entity": "AutoZone, Inc.",
+  "end": "2026-05-09",
+  "filed": "2026-06-12",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 2498247000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 3610156000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 3117337000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 1327257000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 613199000.0,
+    "end": "2025-08-30",
+    "filed": "2025-10-27",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-11-22",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 2464137000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 2498247000.0,
+     "year_to_date": 530823000.0,
+     "prior_year_to_date": 564933000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "operating_cash_flow": {
+     "value": 3249705000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3117337000.0,
+     "year_to_date": 944171000.0,
+     "prior_year_to_date": 811803000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "capex": {
+     "value": 1394395000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 1327257000.0,
+     "year_to_date": 314173000.0,
+     "prior_year_to_date": 247035000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "operating_income": {
+     "value": 3553212000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3610156000.0,
+     "year_to_date": 784205000.0,
+     "prior_year_to_date": 841149000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    },
+    "depreciation_amortization": {
+     "value": 628220000.0,
+     "end": "2025-11-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 613199000.0,
+     "year_to_date": 148194000.0,
+     "prior_year_to_date": 133173000.0,
+     "filed": "2025-12-19",
+     "accn": "0001104659-25-123222"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-05-09",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 2478124000.0,
+     "end": "2026-05-09",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 2498247000.0,
+     "year_to_date": 1641174000.0,
+     "prior_year_to_date": 1661297000.0,
+     "filed": "2026-06-12",
+     "accn": "0001104659-26-073525"
+    },
+    "operating_cash_flow": {
+     "value": 3072342000.0,
+     "end": "2026-05-09",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3117337000.0,
+     "year_to_date": 2119587000.0,
+     "prior_year_to_date": 2164582000.0,
+     "filed": "2026-06-12",
+     "accn": "0001104659-26-073525"
+    },
+    "capex": {
+     "value": 1439120000.0,
+     "end": "2026-05-09",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 1327257000.0,
+     "year_to_date": 997486000.0,
+     "prior_year_to_date": 885623000.0,
+     "filed": "2026-06-12",
+     "accn": "0001104659-26-073525"
+    },
+    "operating_income": {
+     "value": 3602447000.0,
+     "end": "2026-05-09",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 3610156000.0,
+     "year_to_date": 2406381000.0,
+     "prior_year_to_date": 2414090000.0,
+     "filed": "2026-06-12",
+     "accn": "0001104659-26-073525"
+    },
+    "depreciation_amortization": {
+     "value": 661538000.0,
+     "end": "2026-05-09",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-30",
+     "fiscal_year_value": 613199000.0,
+     "year_to_date": 464126000.0,
+     "prior_year_to_date": 415787000.0,
+     "filed": "2026-06-12",
+     "accn": "0001104659-26-073525"
+    }
+   }
+  },
+  "symbol": "AZO",
+  "already_seen": false
+ },
+ {
+  "cik": 909832,
+  "entity": "COSTCO WHOLESALE CORP /NEW",
+  "end": "2026-02-15",
+  "filed": "2026-03-11",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 8099000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 10383000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 13335000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 5498000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 2426000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-11-23",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8302000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 8099000000.0,
+     "year_to_date": 2001000000.0,
+     "prior_year_to_date": 1798000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "operating_cash_flow": {
+     "value": 14763000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 13335000000.0,
+     "year_to_date": 4688000000.0,
+     "prior_year_to_date": 3260000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "capex": {
+     "value": 5760000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 5498000000.0,
+     "year_to_date": 1526000000.0,
+     "prior_year_to_date": 1264000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "operating_income": {
+     "value": 10650000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 10383000000.0,
+     "year_to_date": 2463000000.0,
+     "prior_year_to_date": 2196000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "depreciation_amortization": {
+     "value": 2475000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 2426000000.0,
+     "year_to_date": 597000000.0,
+     "prior_year_to_date": 548000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-02-15",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8549000000.0,
+     "end": "2026-02-15",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 8099000000.0,
+     "year_to_date": 4036000000.0,
+     "prior_year_to_date": 3586000000.0,
+     "filed": "2026-03-11",
+     "accn": "0000909832-26-000029"
+    },
+    "operating_cash_flow": {
+     "value": 15011000000.0,
+     "end": "2026-02-15",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 13335000000.0,
+     "year_to_date": 7684000000.0,
+     "prior_year_to_date": 6008000000.0,
+     "filed": "2026-03-11",
+     "accn": "0000909832-26-000029"
+    },
+    "capex": {
+     "value": 5912000000.0,
+     "end": "2026-02-15",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 5498000000.0,
+     "year_to_date": 2815000000.0,
+     "prior_year_to_date": 2401000000.0,
+     "filed": "2026-03-11",
+     "accn": "0000909832-26-000029"
+    },
+    "operating_income": {
+     "value": 10940000000.0,
+     "end": "2026-02-15",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 10383000000.0,
+     "year_to_date": 5069000000.0,
+     "prior_year_to_date": 4512000000.0,
+     "filed": "2026-03-11",
+     "accn": "0000909832-26-000029"
+    },
+    "depreciation_amortization": {
+     "value": 2520000000.0,
+     "end": "2026-02-15",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 2426000000.0,
+     "year_to_date": 1194000000.0,
+     "prior_year_to_date": 1100000000.0,
+     "filed": "2026-03-11",
+     "accn": "0000909832-26-000029"
+    }
+   }
+  },
+  "symbol": "COST",
+  "already_seen": false
+ },
+ {
+  "cik": 909832,
+  "entity": "COSTCO WHOLESALE CORP /NEW",
+  "end": "2026-05-10",
+  "filed": "2026-06-03",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 8099000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 10383000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 13335000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 5498000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 2426000000.0,
+    "end": "2025-08-31",
+    "filed": "2025-10-08",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-11-23",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8302000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 8099000000.0,
+     "year_to_date": 2001000000.0,
+     "prior_year_to_date": 1798000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "operating_cash_flow": {
+     "value": 14763000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 13335000000.0,
+     "year_to_date": 4688000000.0,
+     "prior_year_to_date": 3260000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "capex": {
+     "value": 5760000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 5498000000.0,
+     "year_to_date": 1526000000.0,
+     "prior_year_to_date": 1264000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "operating_income": {
+     "value": 10650000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 10383000000.0,
+     "year_to_date": 2463000000.0,
+     "prior_year_to_date": 2196000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    },
+    "depreciation_amortization": {
+     "value": 2475000000.0,
+     "end": "2025-11-23",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 2426000000.0,
+     "year_to_date": 597000000.0,
+     "prior_year_to_date": 548000000.0,
+     "filed": "2025-12-17",
+     "accn": "0000909832-25-000169"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-05-10",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8838000000.0,
+     "end": "2026-05-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 8099000000.0,
+     "year_to_date": 6228000000.0,
+     "prior_year_to_date": 5489000000.0,
+     "filed": "2026-06-03",
+     "accn": "0000909832-26-000051"
+    },
+    "operating_cash_flow": {
+     "value": 15000000000.0,
+     "end": "2026-05-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 13335000000.0,
+     "year_to_date": 11133000000.0,
+     "prior_year_to_date": 9468000000.0,
+     "filed": "2026-06-03",
+     "accn": "0000909832-26-000051"
+    },
+    "capex": {
+     "value": 6194000000.0,
+     "end": "2026-05-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 5498000000.0,
+     "year_to_date": 4228000000.0,
+     "prior_year_to_date": 3532000000.0,
+     "filed": "2026-06-03",
+     "accn": "0000909832-26-000051"
+    },
+    "operating_income": {
+     "value": 11225000000.0,
+     "end": "2026-05-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 10383000000.0,
+     "year_to_date": 7884000000.0,
+     "prior_year_to_date": 7042000000.0,
+     "filed": "2026-06-03",
+     "accn": "0000909832-26-000051"
+    },
+    "depreciation_amortization": {
+     "value": 2565000000.0,
+     "end": "2026-05-10",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-08-31",
+     "fiscal_year_value": 2426000000.0,
+     "year_to_date": 1791000000.0,
+     "prior_year_to_date": 1652000000.0,
+     "filed": "2026-06-03",
+     "accn": "0000909832-26-000051"
+    }
+   }
+  },
+  "symbol": "COST",
+  "already_seen": false
+ },
+ {
+  "cik": 1048911,
+  "entity": "FedEx Corporation",
+  "end": "2026-09-30",
+  "filed": "2026-10-28",
+  "annual": {
+   "net_income": {
+    "year": 2026,
+    "value": 4433000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-07-20",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2026,
+    "value": 5463000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-07-20",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2026,
+    "value": 8925000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-07-20",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2026,
+    "value": 3809000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-07-20",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2026,
+    "value": 4369000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-07-20",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-05-31",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 4433000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "operating_cash_flow": {
+     "value": 8925000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "capex": {
+     "value": 3809000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "operating_income": {
+     "value": 5463000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "depreciation_amortization": {
+     "value": 4369000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-05-31"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-09-30",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 8627000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 4433000000.0,
+     "year_to_date": 5331000000.0,
+     "prior_year_to_date": 1137000000.0,
+     "filed": "2026-10-28",
+     "accn": "0001048911-26-000131"
+    },
+    "operating_cash_flow": {
+     "value": 8933000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 8925000000.0,
+     "year_to_date": 2496000000.0,
+     "prior_year_to_date": 2488000000.0,
+     "filed": "2026-10-28",
+     "accn": "0001048911-26-000131"
+    },
+    "capex": {
+     "value": 4029000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 3809000000.0,
+     "year_to_date": 1035000000.0,
+     "prior_year_to_date": 815000000.0,
+     "filed": "2026-10-28",
+     "accn": "0001048911-26-000131"
+    },
+    "operating_income": {
+     "value": 5945000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 5463000000.0,
+     "year_to_date": 1611000000.0,
+     "prior_year_to_date": 1129000000.0,
+     "filed": "2026-10-28",
+     "accn": "0001048911-26-000131"
+    },
+    "depreciation_amortization": {
+     "value": 4357000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 4369000000.0,
+     "year_to_date": 1290000000.0,
+     "prior_year_to_date": 1302000000.0,
+     "filed": "2026-10-28",
+     "accn": "0001048911-26-000131"
+    }
+   }
+  },
+  "symbol": "FDX",
+  "already_seen": true
+ },
+ {
+  "cik": 1128928,
+  "entity": "FLOWERS FOODS, INC",
+  "end": "2026-04-25",
+  "filed": "2026-05-21",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 83825000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 173981000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 446203000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 127113000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 167427000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-01-03",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 83825000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "operating_cash_flow": {
+     "value": 446203000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "capex": {
+     "value": 127113000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "operating_income": {
+     "value": 173981000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "depreciation_amortization": {
+     "value": 167427000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-03"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-04-25",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 72882000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 83825000.0,
+     "year_to_date": 42055000.0,
+     "prior_year_to_date": 52998000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234437"
+    },
+    "operating_cash_flow": {
+     "value": 418426000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 446203000.0,
+     "year_to_date": 107857000.0,
+     "prior_year_to_date": 135634000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234437"
+    },
+    "capex": {
+     "value": 122180000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 127113000.0,
+     "year_to_date": 20623000.0,
+     "prior_year_to_date": 25556000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234437"
+    },
+    "operating_income": {
+     "value": 168660000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 173981000.0,
+     "year_to_date": 79812000.0,
+     "prior_year_to_date": 85133000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234437"
+    },
+    "depreciation_amortization": {
+     "value": 169949000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 167427000.0,
+     "year_to_date": 51790000.0,
+     "prior_year_to_date": 49268000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234437"
+    }
+   }
+  },
+  "symbol": "FLO",
+  "already_seen": false
+ },
+ {
+  "cik": 1158449,
+  "entity": "ADVANCE AUTO PARTS, INC.",
+  "end": "2026-04-25",
+  "filed": "2026-05-21",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 44000000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-13",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": -43000000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-13",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": -46000000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-13",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 252000000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-13",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 272000000.0,
+    "end": "2026-01-03",
+    "filed": "2026-02-13",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-01-03",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 44000000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "operating_cash_flow": {
+     "value": -46000000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "capex": {
+     "value": 252000000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "operating_income": {
+     "value": -43000000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-03"
+    },
+    "depreciation_amortization": {
+     "value": 272000000.0,
+     "end": "2026-01-03",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-03"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-04-25",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 44000000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 44000000.0,
+     "year_to_date": 24000000.0,
+     "prior_year_to_date": 24000000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234388"
+    },
+    "operating_cash_flow": {
+     "value": 91000000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": -46000000.0,
+     "year_to_date": -19000000.0,
+     "prior_year_to_date": -156000000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234388"
+    },
+    "capex": {
+     "value": 266000000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 252000000.0,
+     "year_to_date": 56000000.0,
+     "prior_year_to_date": 42000000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234388"
+    },
+    "operating_income": {
+     "value": 157000000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": -43000000.0,
+     "year_to_date": 69000000.0,
+     "prior_year_to_date": -131000000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234388"
+    },
+    "depreciation_amortization": {
+     "value": 257000000.0,
+     "end": "2026-04-25",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-01-03",
+     "fiscal_year_value": 272000000.0,
+     "year_to_date": 74000000.0,
+     "prior_year_to_date": 89000000.0,
+     "filed": "2026-05-21",
+     "accn": "0001193125-26-234388"
+    }
+   }
+  },
+  "symbol": "AAP",
+  "already_seen": false
+ },
+ {
+  "cik": 1171759,
+  "entity": "RED ROBIN GOURMET BURGERS, INC.",
+  "end": "2026-04-19",
+  "filed": "2026-05-19",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": -23284000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 2790000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 37008000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 30784000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 51120000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-12-28",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -23284000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "operating_cash_flow": {
+     "value": 37008000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "capex": {
+     "value": 30784000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "operating_income": {
+     "value": 2790000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "depreciation_amortization": {
+     "value": 51120000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-28"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-04-19",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": -26711000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": -23284000.0,
+     "year_to_date": -2178000.0,
+     "prior_year_to_date": 1249000.0,
+     "filed": "2026-05-19",
+     "accn": "0001628280-26-036501"
+    },
+    "operating_cash_flow": {
+     "value": 24409000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 37008000.0,
+     "year_to_date": 6975000.0,
+     "prior_year_to_date": 19574000.0,
+     "filed": "2026-05-19",
+     "accn": "0001628280-26-036501"
+    },
+    "capex": {
+     "value": 25519000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 30784000.0,
+     "year_to_date": 6707000.0,
+     "prior_year_to_date": 11972000.0,
+     "filed": "2026-05-19",
+     "accn": "0001628280-26-036501"
+    },
+    "operating_income": {
+     "value": -784000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 2790000.0,
+     "year_to_date": 5487000.0,
+     "prior_year_to_date": 9061000.0,
+     "filed": "2026-05-19",
+     "accn": "0001628280-26-036501"
+    },
+    "depreciation_amortization": {
+     "value": 50949000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 51120000.0,
+     "year_to_date": 15263000.0,
+     "prior_year_to_date": 15434000.0,
+     "filed": "2026-05-19",
+     "accn": "0001628280-26-036501"
+    }
+   }
+  },
+  "symbol": "RRGB",
+  "already_seen": false
+ },
+ {
+  "cik": 1286681,
+  "entity": "Domino’s Pizza, Inc.",
+  "end": "2026-06-14",
+  "filed": "2026-07-20",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 601704000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 953974000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 792062000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 120558000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 88827000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "DepreciationAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-03-22",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 591864000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 601704000.0,
+     "year_to_date": 139811000.0,
+     "prior_year_to_date": 149651000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "operating_cash_flow": {
+     "value": 774941000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 792062000.0,
+     "year_to_date": 161955000.0,
+     "prior_year_to_date": 179076000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "capex": {
+     "value": 120856000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 120558000.0,
+     "year_to_date": 15043000.0,
+     "prior_year_to_date": 14745000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "operating_income": {
+     "value": 974236000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 953974000.0,
+     "year_to_date": 230357000.0,
+     "prior_year_to_date": 210095000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "depreciation_amortization": {
+     "value": 88899000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 88827000.0,
+     "year_to_date": 20434000.0,
+     "prior_year_to_date": 20362000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-06-14",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 596523000.0,
+     "end": "2026-06-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 601704000.0,
+     "year_to_date": 275561000.0,
+     "prior_year_to_date": 280742000.0,
+     "filed": "2026-07-20",
+     "accn": "0001286681-26-000035"
+    },
+    "operating_cash_flow": {
+     "value": 777805000.0,
+     "end": "2026-06-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 792062000.0,
+     "year_to_date": 352603000.0,
+     "prior_year_to_date": 366860000.0,
+     "filed": "2026-07-20",
+     "accn": "0001286681-26-000035"
+    },
+    "capex": {
+     "value": 124335000.0,
+     "end": "2026-06-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 120558000.0,
+     "year_to_date": 39008000.0,
+     "prior_year_to_date": 35231000.0,
+     "filed": "2026-07-20",
+     "accn": "0001286681-26-000035"
+    },
+    "operating_income": {
+     "value": 981231000.0,
+     "end": "2026-06-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 953974000.0,
+     "year_to_date": 462396000.0,
+     "prior_year_to_date": 435139000.0,
+     "filed": "2026-07-20",
+     "accn": "0001286681-26-000035"
+    },
+    "depreciation_amortization": {
+     "value": 88895000.0,
+     "end": "2026-06-14",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 88827000.0,
+     "year_to_date": 40781000.0,
+     "prior_year_to_date": 40713000.0,
+     "filed": "2026-07-20",
+     "accn": "0001286681-26-000035"
+    }
+   }
+  },
+  "symbol": "DPZ",
+  "already_seen": false
+ },
+ {
+  "cik": 1286681,
+  "entity": "Domino’s Pizza, Inc.",
+  "end": "2026-09-06",
+  "filed": "2026-10-13",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 601704000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 953974000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 792062000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 120558000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 88827000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-23",
+    "form": "10-K",
+    "tag_used": "DepreciationAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-03-22",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 591864000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 601704000.0,
+     "year_to_date": 139811000.0,
+     "prior_year_to_date": 149651000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "operating_cash_flow": {
+     "value": 774941000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 792062000.0,
+     "year_to_date": 161955000.0,
+     "prior_year_to_date": 179076000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "capex": {
+     "value": 120856000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 120558000.0,
+     "year_to_date": 15043000.0,
+     "prior_year_to_date": 14745000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "operating_income": {
+     "value": 974236000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 953974000.0,
+     "year_to_date": 230357000.0,
+     "prior_year_to_date": 210095000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    },
+    "depreciation_amortization": {
+     "value": 88899000.0,
+     "end": "2026-03-22",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 88827000.0,
+     "year_to_date": 20434000.0,
+     "prior_year_to_date": 20362000.0,
+     "filed": "2026-04-27",
+     "accn": "0001286681-26-000025"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-09-06",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 609383000.0,
+     "end": "2026-09-06",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 601704000.0,
+     "year_to_date": 427740000.0,
+     "prior_year_to_date": 420061000.0,
+     "filed": "2026-10-13",
+     "accn": "0001286681-26-000040"
+    },
+    "operating_cash_flow": {
+     "value": 760407000.0,
+     "end": "2026-09-06",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 792062000.0,
+     "year_to_date": 520601000.0,
+     "prior_year_to_date": 552256000.0,
+     "filed": "2026-10-13",
+     "accn": "0001286681-26-000040"
+    },
+    "capex": {
+     "value": 124720000.0,
+     "end": "2026-09-06",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 120558000.0,
+     "year_to_date": 60829000.0,
+     "prior_year_to_date": 56667000.0,
+     "filed": "2026-10-13",
+     "accn": "0001286681-26-000040"
+    },
+    "operating_income": {
+     "value": 999836000.0,
+     "end": "2026-09-06",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 953974000.0,
+     "year_to_date": 704169000.0,
+     "prior_year_to_date": 658307000.0,
+     "filed": "2026-10-13",
+     "accn": "0001286681-26-000040"
+    },
+    "depreciation_amortization": {
+     "value": 89200000.0,
+     "end": "2026-09-06",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 88827000.0,
+     "year_to_date": 61501000.0,
+     "prior_year_to_date": 61128000.0,
+     "filed": "2026-10-13",
+     "accn": "0001286681-26-000040"
+    }
+   }
+  },
+  "symbol": "DPZ",
+  "already_seen": true
+ },
+ {
+  "cik": 1639438,
+  "entity": "CAVA Group, Inc.",
+  "end": "2026-04-19",
+  "filed": "2026-05-20",
+  "annual": {
+   "net_income": {
+    "year": 2025,
+    "value": 63743000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2025,
+    "value": 55285000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2025,
+    "value": 184840000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2025,
+    "value": 158699000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2025,
+    "value": 73661000.0,
+    "end": "2025-12-28",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2025-12-28",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 63743000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "operating_cash_flow": {
+     "value": 184840000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "capex": {
+     "value": 158699000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "operating_income": {
+     "value": 55285000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28"
+    },
+    "depreciation_amortization": {
+     "value": 73661000.0,
+     "end": "2025-12-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-28"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-04-19",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 61602000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 63743000.0,
+     "year_to_date": 23566000.0,
+     "prior_year_to_date": 25707000.0,
+     "filed": "2026-05-20",
+     "accn": "0001628280-26-036625"
+    },
+    "operating_cash_flow": {
+     "value": 210328000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 184840000.0,
+     "year_to_date": 64065000.0,
+     "prior_year_to_date": 38577000.0,
+     "filed": "2026-05-20",
+     "accn": "0001628280-26-036625"
+    },
+    "capex": {
+     "value": 171405000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 158699000.0,
+     "year_to_date": 48581000.0,
+     "prior_year_to_date": 35875000.0,
+     "filed": "2026-05-20",
+     "accn": "0001628280-26-036625"
+    },
+    "operating_income": {
+     "value": 64832000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 55285000.0,
+     "year_to_date": 25257000.0,
+     "prior_year_to_date": 15710000.0,
+     "filed": "2026-05-20",
+     "accn": "0001628280-26-036625"
+    },
+    "depreciation_amortization": {
+     "value": 78316000.0,
+     "end": "2026-04-19",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2025-12-28",
+     "fiscal_year_value": 73661000.0,
+     "year_to_date": 25466000.0,
+     "prior_year_to_date": 20811000.0,
+     "filed": "2026-05-20",
+     "accn": "0001628280-26-036625"
+    }
+   }
+  },
+  "symbol": "CAVA",
+  "already_seen": false
+ },
+ {
+  "cik": 1646972,
+  "entity": "Albertsons Companies, Inc.",
+  "end": "2026-06-20",
+  "filed": "2026-07-28",
+  "annual": {
+   "net_income": {
+    "year": 2026,
+    "value": 217400000.0,
+    "end": "2026-02-28",
+    "filed": "2026-04-27",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2026,
+    "value": 727600000.0,
+    "end": "2026-02-28",
+    "filed": "2026-04-27",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2026,
+    "value": 2366700000.0,
+    "end": "2026-02-28",
+    "filed": "2026-04-27",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2026,
+    "value": 1839400000.0,
+    "end": "2026-02-28",
+    "filed": "2026-04-27",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2026,
+    "value": 1913700000.0,
+    "end": "2026-02-28",
+    "filed": "2026-04-27",
+    "form": "10-K",
+    "tag_used": "DepreciationAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-02-28",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 217400000.0,
+     "end": "2026-02-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-02-28"
+    },
+    "operating_cash_flow": {
+     "value": 2366700000.0,
+     "end": "2026-02-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-02-28"
+    },
+    "capex": {
+     "value": 1839400000.0,
+     "end": "2026-02-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-02-28"
+    },
+    "operating_income": {
+     "value": 727600000.0,
+     "end": "2026-02-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-02-28"
+    },
+    "depreciation_amortization": {
+     "value": 1913700000.0,
+     "end": "2026-02-28",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2026-02-28"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-06-20",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 65700000.0,
+     "end": "2026-06-20",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-02-28",
+     "fiscal_year_value": 217400000.0,
+     "year_to_date": 84700000.0,
+     "prior_year_to_date": 236400000.0,
+     "filed": "2026-07-28",
+     "accn": "0001646972-26-000046"
+    },
+    "operating_cash_flow": {
+     "value": 2341200000.0,
+     "end": "2026-06-20",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-02-28",
+     "fiscal_year_value": 2366700000.0,
+     "year_to_date": 728900000.0,
+     "prior_year_to_date": 754400000.0,
+     "filed": "2026-07-28",
+     "accn": "0001646972-26-000046"
+    },
+    "capex": {
+     "value": 1776900000.0,
+     "end": "2026-06-20",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-02-28",
+     "fiscal_year_value": 1839400000.0,
+     "year_to_date": 522100000.0,
+     "prior_year_to_date": 584600000.0,
+     "filed": "2026-07-28",
+     "accn": "0001646972-26-000046"
+    },
+    "operating_income": {
+     "value": 541900000.0,
+     "end": "2026-06-20",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-02-28",
+     "fiscal_year_value": 727600000.0,
+     "year_to_date": 263600000.0,
+     "prior_year_to_date": 449300000.0,
+     "filed": "2026-07-28",
+     "accn": "0001646972-26-000046"
+    },
+    "depreciation_amortization": {
+     "value": 1932000000.0,
+     "end": "2026-06-20",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationAndAmortization",
+     "fiscal_year_end": "2026-02-28",
+     "fiscal_year_value": 1913700000.0,
+     "year_to_date": 591000000.0,
+     "prior_year_to_date": 572700000.0,
+     "filed": "2026-07-28",
+     "accn": "0001646972-26-000046"
+    }
+   }
+  },
+  "symbol": "ACI",
+  "already_seen": false
+ },
+ {
+  "cik": 2082247,
+  "entity": "FedEx Freight Holding Company, Inc.",
+  "end": "2026-09-30",
+  "filed": "2026-10-29",
+  "annual": {
+   "net_income": {
+    "year": 2026,
+    "value": 655000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-08-05",
+    "form": "10-K",
+    "tag_used": "NetIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_income": {
+    "year": 2026,
+    "value": 540000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-08-05",
+    "form": "10-K",
+    "tag_used": "OperatingIncomeLoss",
+    "taxonomy": "us-gaap"
+   },
+   "operating_cash_flow": {
+    "year": 2026,
+    "value": 167000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-08-05",
+    "form": "10-K",
+    "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+    "taxonomy": "us-gaap"
+   },
+   "capex": {
+    "year": 2026,
+    "value": 379000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-08-05",
+    "form": "10-K",
+    "tag_used": "PaymentsToAcquireProductiveAssets",
+    "taxonomy": "us-gaap"
+   },
+   "depreciation_amortization": {
+    "year": 2026,
+    "value": 512000000.0,
+    "end": "2026-05-31",
+    "filed": "2026-08-05",
+    "form": "10-K",
+    "tag_used": "DepreciationDepletionAndAmortization",
+    "taxonomy": "us-gaap"
+   }
+  },
+  "before": {
+   "end": "2026-05-31",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 655000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "operating_cash_flow": {
+     "value": 167000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "capex": {
+     "value": 379000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "operating_income": {
+     "value": 540000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-05-31"
+    },
+    "depreciation_amortization": {
+     "value": 512000000.0,
+     "end": "2026-05-31",
+     "basis": "fiscal_year_is_the_latest_report",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-05-31"
+    }
+   }
+  },
+  "after": {
+   "end": "2026-09-30",
+   "reason": null,
+   "concepts": {
+    "net_income": {
+     "value": 481000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetIncomeLoss",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 655000000.0,
+     "year_to_date": 230000000.0,
+     "prior_year_to_date": 404000000.0,
+     "filed": "2026-10-29",
+     "accn": "0001628280-26-068246"
+    },
+    "operating_cash_flow": {
+     "value": -528000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 167000000.0,
+     "year_to_date": 390000000.0,
+     "prior_year_to_date": 1085000000.0,
+     "filed": "2026-10-29",
+     "accn": "0001628280-26-068246"
+    },
+    "capex": {
+     "value": 475000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 379000000.0,
+     "year_to_date": 151000000.0,
+     "prior_year_to_date": 55000000.0,
+     "filed": "2026-10-29",
+     "accn": "0001628280-26-068246"
+    },
+    "operating_income": {
+     "value": 515000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "OperatingIncomeLoss",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 540000000.0,
+     "year_to_date": 383000000.0,
+     "prior_year_to_date": 408000000.0,
+     "filed": "2026-10-29",
+     "accn": "0001628280-26-068246"
+    },
+    "depreciation_amortization": {
+     "value": 496000000.0,
+     "end": "2026-09-30",
+     "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+     "reason": null,
+     "tag": "DepreciationDepletionAndAmortization",
+     "fiscal_year_end": "2026-05-31",
+     "fiscal_year_value": 512000000.0,
+     "year_to_date": 152000000.0,
+     "prior_year_to_date": 168000000.0,
+     "filed": "2026-10-29",
+     "accn": "0001628280-26-068246"
+    }
+   }
+  },
+  "symbol": "FDXF",
+  "already_seen": true
+ }
+]

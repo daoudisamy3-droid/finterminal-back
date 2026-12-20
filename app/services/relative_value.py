@@ -91,7 +91,8 @@ logger = logging.getLogger(__name__)
 # `v14` : les fondamentaux lus passent en v18 (D224-2), la dette entre dans l'EV.
 # `v15` : le multiple sur douze mois et son percentile entrent (D228).
 # `v16` : `earnings_check` entre sur l'exercice et sur douze mois (D228-3).
-RELATIVE_VALUATION_CACHE_VERSION = "v16"
+# `v17` : les fondamentaux lus passent en v20 (D234), PepsiCo a ses douze mois.
+RELATIVE_VALUATION_CACHE_VERSION = "v17"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -115,7 +116,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v16"
 # `v12` : même raison que `v14` ci-dessus, pour la cible et pour chaque pair (D224-2).
 # `v13` : la comparaison sur douze mois entre, dans `ttm` (D228-2).
 # `v14` : `ttm.earnings_checks` entre, cible et pairs (D228-3).
-PEERS_CACHE_VERSION = "v14"
+# `v15` : même raison que `v17` ci-dessus, pour la cible et pour chaque pair (D234).
+PEERS_CACHE_VERSION = "v15"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante

@@ -557,7 +557,10 @@ class EDGARService:
     #
     # v19 (D228) : bloc `trailing_twelve_months`. Sans bump, `/valuation-bands`
     # restait 7 jours sans multiple sur douze mois.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v19"
+    #
+    # v20 (D234) : les cumuls de 12 à 36 semaines sont lus. Sans bump, PepsiCo
+    # gardait 7 jours ses douze mois arrêtés en mars.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v20"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

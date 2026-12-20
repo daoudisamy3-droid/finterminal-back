@@ -145,3 +145,51 @@ def test_a_stale_window_is_refused(facts):
     assert out["bands"]["pe"]["ttm"] is None
     assert out["bands"]["pe"]["ttm_reason"] == rv.TTM_TOO_OLD
     assert out["bands"]["pe"]["current"] is not None
+
+
+# --- D234 : les trimestres de 12 et 16 semaines (`PEP.json`, même archive). ---
+
+
+@pytest.fixture
+def pepsi() -> dict[str, Any]:
+    return json.loads(FIXTURE.with_name("PEP.json").read_text(encoding="utf-8"))
+
+
+def keep_rows(facts: dict[str, Any], wanted: Any) -> dict[str, Any]:
+    for node in facts["facts"]["us-gaap"].values():
+        for unit, kept in node["units"].items():
+            node["units"][unit] = [r for r in kept if wanted(r)]
+    return facts
+
+
+def test_a_36_week_year_to_date_is_read(pepsi):
+    """252 jours, sous les 260 des neuf mois : la fenêtre s'arrêtait en mars."""
+    cell = net_income(pepsi)
+    assert (cell["value"], cell["end"]) == (10_896_000_000, "2026-09-05")
+
+
+def test_a_24_week_year_to_date_replaces_the_march_window(pepsi):
+    """Fin juillet, la fenêtre de mars était encore servie comme la dernière."""
+    cell = net_income(keep_rows(pepsi, lambda r: r["filed"] <= "2026-08-31"))
+    assert (cell["end"], cell["basis"]) == ("2026-06-13", xbrl_ttm.ROLLED)
+
+
+def test_a_16_week_first_quarter_is_not_taken_for_a_silent_year(facts):
+    """Sans lui, l'exercice clos sortait « dernier rapport déposé »."""
+    keep_rows(facts, lambda r: r["end"] <= "2025-12-31")
+    source = next(r for r in rows(facts) if r["form"] == "10-K" and r["end"] == "2025-12-31")
+    for year, val in ((2026, 50e9), (2025, 40e9)):
+        rows(facts).append({
+            **source, "start": f"{year}-01-01", "end": f"{year}-04-22", "val": val,
+            "form": "10-Q", "accn": "x", "filed": "2026-05-20",
+        })
+    cell = net_income(facts)
+    assert (cell["value"], cell["basis"]) == (142_170_000_000, xbrl_ttm.ROLLED)
+
+
+def test_an_unproven_newer_year_to_date_refuses_the_older_window(pepsi):
+    accns = {r["accn"] for r in rows(pepsi) if r["end"] == "2026-09-05"}
+    rows(pepsi)[:] = [r for r in rows(pepsi)
+                      if r["accn"] not in accns or r["end"] >= "2026-01-01"]
+    cell = net_income(pepsi)
+    assert (cell["value"], cell["reason"]) == (None, xbrl_ttm.COMPARATIVE_MISSING)

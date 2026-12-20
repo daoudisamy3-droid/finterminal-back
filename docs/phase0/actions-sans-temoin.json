@@ -1,0 +1,431 @@
+{
+ "protocol": "docs/phase0/actions-sans-temoin.md",
+ "source": "query2.finance.yahoo.com fundamentals-timeseries, annuel, sans cache",
+ "read_at_utc": "2026-12-20T20:17:37Z",
+ "symbols": [
+  {
+   "symbol": "8035.T",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 2341813665.0,
+     "2024-03-31": 2314847430.0,
+     "2025-03-31": 2290552255.0,
+     "2026-03-31": 2274248460.0
+    }
+   }
+  },
+  {
+   "symbol": "6857.T",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 736856156.0,
+     "2024-03-31": 738411581.0,
+     "2025-03-31": 733719025.0,
+     "2026-03-31": 725515776.0
+    }
+   }
+  },
+  {
+   "symbol": "6758.T",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 6172487800.0,
+     "2024-03-31": 6107244430.0,
+     "2025-03-31": 6025003795.0,
+     "2026-03-31": 5907667254.0
+    }
+   }
+  },
+  {
+   "symbol": "9983.T",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-08-31": 306569049.0,
+     "2023-08-31": 306668268.0,
+     "2024-08-31": 306739187.0,
+     "2025-08-31": 306819179.0
+    }
+   }
+  },
+  {
+   "symbol": "4063.T",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 2017546765.0,
+     "2024-03-31": 1996054197.0,
+     "2025-03-31": 1960126401.0,
+     "2026-03-31": 1856712376.0
+    }
+   }
+  },
+  {
+   "symbol": "SHOP.TO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 1275128566.0,
+     "2023-12-31": 1286570293.0,
+     "2024-12-31": 1294580139.0,
+     "2025-12-31": 1303904300.0
+    }
+   }
+  },
+  {
+   "symbol": "CNQ.TO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 2205272000.0,
+     "2023-12-31": 2144816000.0,
+     "2024-12-31": 2102996000.0,
+     "2025-12-31": 2081578000.0
+    }
+   }
+  },
+  {
+   "symbol": "BBD-B.TO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 94574953.0,
+     "2023-12-31": 97656998.0,
+     "2024-12-31": 98646873.0,
+     "2025-12-31": 186068555.0
+    }
+   }
+  },
+  {
+   "symbol": "RELIANCE.NS",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 13531182838.0,
+     "2024-03-31": 13531383192.0,
+     "2025-03-31": 13532871488.0,
+     "2026-03-31": 13532472634.0
+    }
+   }
+  },
+  {
+   "symbol": "SHEL.L",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 7003503393.0,
+     "2023-12-31": 6486309049.0,
+     "2024-12-31": 6084231158.0,
+     "2025-12-31": 5689891670.0
+    }
+   }
+  },
+  {
+   "symbol": "ULVR.L",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 2247996108.0,
+     "2023-12-31": 2221349183.0,
+     "2024-12-31": 2200552980.0,
+     "2025-12-31": 2179482192.0
+    }
+   }
+  },
+  {
+   "symbol": "LSEG.L",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 554446680.0,
+     "2023-12-31": 540030026.0,
+     "2024-12-31": 529846727.0,
+     "2025-12-31": 509009651.0
+    }
+   }
+  },
+  {
+   "symbol": "BHP.AX",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-06-30": 5064408782.0,
+     "2024-06-30": 5070273143.0,
+     "2025-06-30": 5075290713.0,
+     "2026-06-30": 5080163098.0
+    }
+   }
+  },
+  {
+   "symbol": "STLAM.MI",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 3132618655.0,
+     "2023-12-31": 3023099039.0,
+     "2024-12-31": 2880492279.0,
+     "2025-12-31": 2897483196.0
+    }
+   }
+  },
+  {
+   "symbol": "PRX.AS",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 4042802560.0,
+     "2024-03-31": 2494180996.0,
+     "2025-03-31": 2280205366.0,
+     "2026-03-31": 2138335355.0
+    }
+   }
+  },
+  {
+   "symbol": "HLN.L",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 9234573831.0,
+     "2023-12-31": 9234573831.0,
+     "2024-12-31": 9121901104.0,
+     "2025-12-31": 8905305590.0
+    }
+   }
+  },
+  {
+   "symbol": "GLEN.L",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 12820503000.0,
+     "2023-12-31": 12173411708.0,
+     "2024-12-31": 12157254648.0,
+     "2025-12-31": 11705047064.0
+    }
+   }
+  },
+  {
+   "symbol": "ATCO-A.ST",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 4868356965.0,
+     "2023-12-31": 4870559283.0,
+     "2024-12-31": 4870613982.0,
+     "2025-12-31": 4870587525.0
+    }
+   }
+  },
+  {
+   "symbol": "ATCO-B.ST",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 4868356965.0,
+     "2023-12-31": 4870559283.0,
+     "2024-12-31": 4870613982.0,
+     "2025-12-31": 4870587525.0
+    }
+   }
+  },
+  {
+   "symbol": "INVE-B.ST",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 3063045776.0,
+     "2023-12-31": 3062900305.0,
+     "2024-12-31": 3063031333.0,
+     "2025-12-31": 3063309055.0
+    }
+   }
+  },
+  {
+   "symbol": "HM-B.ST",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-11-30": 1629686837.0,
+     "2023-11-30": 1622548047.0,
+     "2024-11-30": 1604491375.0,
+     "2025-11-30": 1602438375.0
+    }
+   }
+  },
+  {
+   "symbol": "CARL-B.CO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 137341421.0,
+     "2023-12-31": 134114316.0,
+     "2024-12-31": 132078587.0,
+     "2025-12-31": 132172074.0
+    }
+   }
+  },
+  {
+   "symbol": "MAERSK-B.CO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 17617887.0,
+     "2023-12-31": 15983959.0,
+     "2024-12-31": 15708635.0,
+     "2025-12-31": 14667528.0
+    }
+   }
+  },
+  {
+   "symbol": "VOW3.DE",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 501295263.0,
+     "2023-12-31": 501295263.0,
+     "2024-12-31": 501295263.0,
+     "2025-12-31": 501295263.0
+    }
+   }
+  },
+  {
+   "symbol": "ROG.SW",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {}
+   }
+  },
+  {
+   "symbol": "TECK-B.TO",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 513719103.0,
+     "2023-12-31": 517322246.0,
+     "2024-12-31": 506342973.0,
+     "2025-12-31": 488476203.0
+    }
+   }
+  },
+  {
+   "symbol": "005935.KS",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 5969782550.0,
+     "2023-12-31": 5969782550.0,
+     "2024-12-31": 5940082550.0,
+     "2025-12-31": 6630180138.0
+    }
+   }
+  },
+  {
+   "symbol": "MC.PA",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 501076940.0,
+     "2023-12-31": 499513306.0,
+     "2024-12-31": 499372818.0,
+     "2025-12-31": 496391012.0
+    }
+   }
+  },
+  {
+   "symbol": "2330.TW",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 25930380458.0,
+     "2023-12-31": 25932070992.0,
+     "2024-12-31": 25932733242.0,
+     "2025-12-31": 25932524521.0
+    }
+   }
+  },
+  {
+   "symbol": "0700.HK",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2022-12-31": 9568738935.0,
+     "2023-12-31": 9391209351.0,
+     "2024-12-31": 9142175160.0,
+     "2025-12-31": 9032821385.0
+    }
+   }
+  },
+  {
+   "symbol": "9988.HK",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-03-31": 20526017712.0,
+     "2024-03-31": 19469126956.0,
+     "2025-03-31": 18997077324.0,
+     "2026-03-31": 18580374278.0
+    }
+   }
+  },
+  {
+   "symbol": "CBA.AX",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-06-30": 1674519391.0,
+     "2024-06-30": 1672070030.0,
+     "2025-06-30": 1671842146.0,
+     "2026-06-30": 1671830607.0
+    }
+   }
+  },
+  {
+   "symbol": "SIE.DE",
+   "lines": {
+    "DilutedAverageShares": {},
+    "BasicAverageShares": {},
+    "OrdinarySharesNumber": {
+     "2023-09-30": 789920082.0,
+     "2024-09-30": 784869164.0,
+     "2025-09-30": 780264198.0,
+     "2026-09-30": 764935450.0
+    }
+   }
+  }
+ ]
+}

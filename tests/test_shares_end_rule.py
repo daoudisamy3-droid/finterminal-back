@@ -43,16 +43,24 @@ def _concepts(entry: dict) -> dict:
             yf.SHARES_AVG: block("shares_outstanding_diluted")}
 
 
-def _withheld(file: str) -> set[str]:
+# D236-1 : quatre actions PRÉFÉRENTIELLES du gel de D20-0 n'avaient déjà aucune
+# moyenne diluée en novembre ; leur nombre de fin d'exercice est celui des
+# ordinaires, une autre classe que la cotée. Servies sans contrôle avant D236-1,
+# retirées depuis (`unverifiable`).
+EXPECTED_D20_0_UNVERIFIABLE = {"DCOM-P", "ETI-P", "TFIN-P", "TY-P"}
+
+
+def _withheld(file: str, status: str = "withheld") -> set[str]:
     out = set()
     for entry in _symbols(file):
         if entry.get("http_status") != 200:
             continue
         concepts = _concepts(entry)
         check = yf.withhold_shares_end(concepts)
-        if check and check["status"] == "withheld":
+        if check and check["status"] in ("withheld", "unverifiable"):
             assert concepts[yf.SHARES_END]["series"] == []
-            out.add(entry["symbol"])
+            if check["status"] == status:
+                out.add(entry["symbol"])
         elif check:
             assert concepts[yf.SHARES_END]["series"]  # série saine intacte
     return out
@@ -62,8 +70,14 @@ def test_replay_of_the_42_listings_of_d20_0_withholds_exactly_the_eight():
     assert _withheld("actions-fin-exercice-brut.json") == EXPECTED_D20_0
 
 
+def test_replay_of_d20_0_marks_the_four_preferred_shares_unverifiable():
+    assert (_withheld("actions-fin-exercice-brut.json", "unverifiable")
+            == EXPECTED_D20_0_UNVERIFIABLE)
+
+
 def test_replay_of_the_32_new_listings_of_d20_1_withholds_exactly_the_three():
     assert _withheld("actions-fin-exercice-regle-brut.json") == EXPECTED_D20_1
+    assert _withheld("actions-fin-exercice-regle-brut.json", "unverifiable") == set()
 
 
 def test_the_withheld_block_serves_every_value_yahoo_gave_and_never_redresses():
@@ -81,13 +95,77 @@ def test_the_withheld_block_serves_every_value_yahoo_gave_and_never_redresses():
     assert concepts[yf.SHARES_AVG]["series"]
 
 
-def test_a_year_without_an_average_is_not_checked_and_removes_nothing():
+def test_a_year_without_an_average_is_not_checked_when_another_year_is():
+    concepts = {
+        yf.SHARES_END: {"series": [
+            {"year": 2025, "end": "2025-12-31", "value": 1_000.0},
+            {"year": 2024, "end": "2024-12-31", "value": 990.0},
+        ]},
+        yf.SHARES_AVG: {"series": [{"year": 2024, "end": "2024-12-31", "value": 985.0}]},
+    }
+    check = yf.withhold_shares_end(concepts)
+    assert check["status"] == "served"
+    assert [r["year"] for r in check["rows"]] == [2024]
+    assert len(concepts[yf.SHARES_END]["series"]) == 2
+
+
+def test_no_checkable_year_withholds_the_series_and_says_so():
+    """D236-1 : ce cas rendait `None` et servait la série (test réécrit).
+
+    Écrit quand Yahoo servait la moyenne diluée sur 48/48 cotations ; le
+    2026-12-20 il ne la sert plus sur aucune (`actions-sans-temoin.md`), et le
+    silence laissait passer les séries que la règle retirait.
+    """
     concepts = {
         yf.SHARES_END: {"series": [{"year": 2025, "end": "2025-12-31", "value": 1_000.0}]},
         yf.SHARES_AVG: {"series": []},
     }
+    check = yf.withhold_shares_end(concepts)
+    assert check["status"] == "unverifiable"
+    assert concepts[yf.SHARES_END]["series"] == []
+    assert check["withheld_values"] == [
+        {"year": 2025, "end": "2025-12-31", "shares_outstanding_end": 1_000.0}
+    ]
+    assert check["rows"] == []
+
+
+def test_no_end_series_returns_none():
+    concepts = {yf.SHARES_END: {"series": []}, yf.SHARES_AVG: {"series": []}}
     assert yf.withhold_shares_end(concepts) is None
-    assert concepts[yf.SHARES_END]["series"]
+
+
+def test_replay_of_the_frozen_outage_serves_no_unchecked_series():
+    """Gel du 2026-12-20 (D236-1) : 0 moyenne diluée sur 33 cotations."""
+    gel = json.loads((PHASE0 / "actions-sans-temoin.json").read_text(encoding="utf-8"))
+    statuses = {}
+    for row in gel["symbols"]:
+        lines = row["lines"]
+        assert lines["DilutedAverageShares"] == {}
+        out = yf.build_fundamentals_long(
+            {"Diluted Average Shares": lines["DilutedAverageShares"]},
+            {"Ordinary Shares Number": lines["OrdinarySharesNumber"]},
+            {},
+            {},
+        )
+        assert out["concepts"][yf.SHARES_END]["series"] == []
+        check = out["coverage"]["shares_end_check"]
+        statuses[row["symbol"]] = None if check is None else check["status"]
+    assert set(EXPECTED_D20_1) <= {s for s, v in statuses.items() if v == "unverifiable"}
+    assert sum(v == "unverifiable" for v in statuses.values()) == 32
+    assert statuses["ROG.SW"] is None  # aucune série de fin d'exercice servie
+
+
+def test_bbd_b_frozen_2025_value_is_named_not_served():
+    gel = json.loads((PHASE0 / "actions-sans-temoin.json").read_text(encoding="utf-8"))
+    lines = next(r for r in gel["symbols"] if r["symbol"] == "BBD-B.TO")["lines"]
+    out = yf.build_fundamentals_long(
+        {}, {"Ordinary Shares Number": lines["OrdinarySharesNumber"]}, {}, {}
+    )
+    check = out["coverage"]["shares_end_check"]
+    assert check["status"] == "unverifiable"
+    assert any(v["year"] == 2025 and v["shares_outstanding_end"] == 186_068_555
+               for v in check["withheld_values"])
+    assert any("aucune moyenne diluée" in n for n in out["coverage"]["notes"])
 
 
 def test_the_band_is_closed_at_both_ends():

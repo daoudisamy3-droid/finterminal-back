@@ -110,7 +110,7 @@ YF_TAXONOMY = "yfinance-normalised"
 #: sienne), donc il n'y a rien à invalider. On la bumpe pour dater un changement
 #: de contrat, comme `SUMMARY_SHAPE_VERSION` côté portefeuille — et pas pour
 #: faire semblant d'invalider quelque chose.
-SHAPE_VERSION = "v2"  # v2 : `coverage.shares_end_check` et la série de fin d'exercice retirable (D20-2)
+SHAPE_VERSION = "v3"  # v3 : `shares_end_check.status` « unverifiable » (D236-1) ; v2 : le bloc (D20-2)
 
 #: Nature de la source, relayée dans le payload. Même franchise que
 #: `yahoo_discovery.SOURCE_KIND` : ces états viennent d'un fournisseur qui
@@ -368,10 +368,17 @@ def withhold_shares_end(concepts: dict[str, Any]) -> dict[str, Any] | None:
     des deux côtés d'une borne) : **un seul rapport hors de la bande retire
     toute la série**, jamais redressée, jamais remplacée par la moyenne.
 
-    Un exercice sans moyenne diluée n'est pas contrôlé et ne retire rien. Rend
-    `None` quand aucun exercice n'est comparable ; sinon le bloc
-    `coverage.shares_end_check`, qui porte toutes les valeurs servies par Yahoo
-    pour qu'on puisse le contester. Prix assumé : une émission de plus de 10 %
+    Un exercice sans moyenne diluée n'est pas contrôlé et ne retire rien, tant
+    qu'un autre exercice l'est. **Quand AUCUN ne l'est, la série est retirée
+    aussi** (`status: "unverifiable"`) : mesuré le 2026-12-20 (D236-1,
+    `docs/phase0/actions-sans-temoin.md`), Yahoo ne sert plus la moyenne diluée
+    sur 0 des 33 cotations du panel de D20-1, et la règle laissait passer sans
+    rien dire les trois qu'elle retirait (`BBD-B.TO` servait +88,6 % d'actions
+    en 2025 au Piotroski). Rend `None` seulement quand il n'y a pas de série de
+    fin d'exercice ; sinon le bloc `coverage.shares_end_check`, qui porte
+    toutes les valeurs servies par Yahoo pour qu'on puisse le contester. Prix
+    assumé : tant que la moyenne manque, aucune cotation hors US n'a de nombre
+    d'actions de fin d'exercice. Prix assumé aussi : une émission de plus de 10 %
     tard dans l'exercice serait retirée à tort l'année même (aucune sur 32
     cotations) ; `BBD-B.TO` 2025 (0,54, sans exercice suivant pour trancher) est
     retiré sans preuve que ce soit un changement de base.
@@ -396,7 +403,24 @@ def withhold_shares_end(concepts: dict[str, Any]) -> dict[str, Any] | None:
             }
         )
     if not rows:
-        return None
+        if not end:
+            return None
+        concepts[SHARES_END]["series"] = []
+        return {
+            "status": "unverifiable",
+            "band": [low, high],
+            "ratio_definition": "shares_outstanding_diluted / shares_outstanding_end",
+            "rows": [],
+            "withheld_values": [
+                {"year": y, "end": end[y]["end"], "shares_outstanding_end": end[y]["value"]}
+                for y in sorted(end, reverse=True)
+            ],
+            "reason": (
+                "aucun exercice n'a de moyenne diluée pour vérifier que le nombre "
+                "de fin d'exercice est dans la base de la cotation : la série est "
+                "retirée, jamais servie sans contrôle"
+            ),
+        }
     withheld = any(r["outside_band"] for r in rows)
     if withheld:
         concepts[SHARES_END]["series"] = []
@@ -478,12 +502,16 @@ def build_fundamentals_long(
             + ", ".join(sorted(no_yahoo_equivalent))
             + " — composantes que le dépôt interdit de reconstruire par somme."
         )
-    if shares_end_check and shares_end_check["status"] == "withheld":
+    if shares_end_check and shares_end_check["status"] in ("withheld", "unverifiable"):
+        why = (
+            "il ne rejoint pas la moyenne diluée de la cotation"
+            if shares_end_check["status"] == "withheld"
+            else "la source ne sert aucune moyenne diluée pour le vérifier"
+        )
         notes.append(
             "Le nombre d'actions de fin d'exercice (`shares_outstanding_end`) est "
-            "retiré : il ne rejoint pas la moyenne diluée de la cotation (voir "
-            "`shares_end_check`). Le critère Piotroski « n'a pas émis d'actions » "
-            "ne peut pas être évalué sur ce titre."
+            f"retiré : {why} (voir `shares_end_check`). Le critère Piotroski "
+            "« n'a pas émis d'actions » ne peut pas être évalué sur ce titre."
         )
     depth = (max(years) - min(years) + 1) if years else 0
     if depth and depth <= 6:

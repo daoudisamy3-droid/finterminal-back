@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 23:35 UTC — pilote local (Opus) : D236-4, la règle de la surveillance Yahoo mesurée avant d'être écrite (`#1302`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F160 (front), aucune ligne `F…` `PRÊT` : première dette, D236-4.
+- **Mesuré** (critères poussés avant lecture, `c6e712fa`) : 11 titres (positions + suivis), 69 libellés lus par le dépôt. « Absente partout » signale les six de D236 en annuel et trimestriel, 0 des 57 autres ; aucune ligne à un seul porteur ; 12 s de lecture. La panne dure à 23:13 UTC. `RIO` sans trimestres chez Yahoo.
+- **Découpé** : le code devient D236-5 (seconde étape d'`estimates`, bloc `/health`, watchdog sur disparition nouvelle seulement).
+- **Au réveil suivant** : aucune ligne `F…` `PRÊT` ; D236-5, puis D237 et D203-29.
+
 ## 2026-12-20 23:00 UTC — pilote local (Opus) : F160, l'écran dit qu'une ligne vide n'est plus servie par Yahoo (`front#312`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée D236-3 (back, `#1299`), donc le front : F160.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 01:20 UTC — pilote local (Opus) : F150, dire pourquoi le coût de la dette manque (`front#302`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D224 (back) livrée en dernier, donc F150.
+- **Fait** : Valorisation › Intrinsèque écrit la raison et le quotient écarté (`ESLT` 143,99 %, `RKLB` 91,64 %). `TTAN` (détenu, dette à zéro) avait le même « non défini » muet : sa phrase est ajoutée.
+- **État** : `front#302`, CI verte, non fusionnée (le pilote s'en charge). Build, tous les `check:*` et smoke à 0 sur le poste.
+- **Relu en production** : D224 conforme sur le coût du capital, `DPZ` à 4,00 % et 4,817 Md$ de dette, `RKLB` refusé avec `rejected_rate`. `ticker_quality` de `DPZ` et `BA` non relu.
+- **À ouvrir en F151** : sous le WACC, « Postes absents du dépôt » montre des codes bruts (`cost_of_debt`, `tax_rate`) et dit « absents » pour un coût refusé ; le bêta de `NAVN` (285 séances pour 378) manque sans raison (`insufficient_history` sans libellé).
+- **Au réveil suivant** : une fois `front#302` fusionnée, passer F150 `LIVRÉ` et ajouter F151 à la file dans une PR back, puis D225.
+
 ## 2026-12-20 00:45 UTC — pilote local (Opus) : D224, la dette lue au mauvais poste (`#1271`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D224, seul constat critique de l'audit.

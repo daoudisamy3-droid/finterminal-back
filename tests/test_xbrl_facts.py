@@ -483,3 +483,27 @@ def test_foreign_annual_reports_are_accepted():
     assert "20-F" in xbrl_facts.ANNUAL_REPORT_FORMS
     assert "40-F" in xbrl_facts.ANNUAL_REPORT_FORMS
     assert "DEF 14A" not in xbrl_facts.ANNUAL_REPORT_FORMS
+
+
+def test_net_income_falls_back_to_common_stockholders_after_the_primary_tags():
+    """D226-2 : Booking dépose NetIncomeLoss jusqu'en 2015 puis seulement
+    `...AvailableToCommonStockholdersBasic` (5 404 M$ en 2025). Le repli comble
+    les années que les deux tags de tête ne couvrent pas, et ne remplace
+    JAMAIS une année qu'ils couvrent (la balise de repli est nette des
+    dividendes préférentiels)."""
+    fallback = "NetIncomeLossAvailableToCommonStockholdersBasic"
+    gaap = {
+        "NetIncomeLoss": _node("USD", [
+            _fact(1_000, "2015-12-31", "2016-02-20", start="2015-01-01"),
+        ]),
+        fallback: _node("USD", [
+            _fact(900, "2015-12-31", "2016-02-20", start="2015-01-01"),
+            _fact(5_404, "2025-12-31", "2026-02-20", start="2025-01-01"),
+        ]),
+    }
+    series, _ = build_concept(gaap, CONCEPTS["net_income"])
+    by_year = {row["year"]: row for row in series}
+    assert by_year[2015]["value"] == 1_000.0
+    assert by_year[2015]["tag_used"] == "NetIncomeLoss"
+    assert by_year[2025]["value"] == 5_404.0
+    assert by_year[2025]["tag_used"] == fallback

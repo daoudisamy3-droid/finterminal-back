@@ -167,8 +167,15 @@ CONCEPTS: dict[str, Concept] = {
     # Part du groupe d'abord, résultat consolidé (minoritaires compris) en
     # repli — même hiérarchie dans les deux taxonomies. RIO 2021 : 21 115 M$
     # contre 22 597 M$.
+    # D226-2 : en dernier rang, le résultat revenant aux actionnaires ordinaires.
+    # Booking ne dépose plus NetIncomeLoss depuis 2015 (5 404 M$ en 2025 sous
+    # cette balise), Trupanion depuis 2014, Wisconsin Electric depuis 2018 :
+    # 143 déposants sur 20 609 (bulk SEC du 23/11/2026), 4 encore vivants
+    # (`docs/phase0/resultat-net-repli.json`). Cette balise est NETTE des
+    # dividendes préférentiels : elle ne vient qu'en repli, jamais devant, et
+    # `tag_used` la nomme.
     "net_income": Concept(MONETARY, DURATION,
-        ("NetIncomeLoss", "ProfitLoss"),
+        ("NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"),
         ("ProfitLossAttributableToOwnersOfParent", "ProfitLoss"),
     ),
     "assets": Concept(MONETARY, INSTANT, ("Assets",), ("Assets",)),

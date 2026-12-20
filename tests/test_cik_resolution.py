@@ -594,6 +594,6 @@ def test_the_cache_version_was_bumped_for_this_change():
     la dette D72 (actions redéposées en milliers, `actions-echelle.md`), puis
     v11 par la dette D73 (bilan trimestriel pris pour la clôture,
     `fin-exercice.md`), v12 par R65 (bloc `debt_maturities`), v13 par R66
-    (échéancier éteint), v14 par D160 (actions émises retirées) et v15 par
-    D166 (`stopped_shares_check`)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v15"
+    (échéancier éteint), v14 par D160 (actions émises retirées), v15 par
+    D166 (`stopped_shares_check`) et v16 par D224 (`long_term_debt_check`)."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v16"

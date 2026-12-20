@@ -56,7 +56,9 @@ logger = logging.getLogger(__name__)
 # v9 : les fondamentaux lus passent en v14 (D160) : l'Altman Z de Boeing prenait
 # ses actions émises, 219,8 Md$ de capitalisation fin 2025 pour 170,5.
 # v10 : un 10-K sans nombre de clôture ne reçoit plus la raison des 20-F (D169).
-QUALITY_CACHE_VERSION = "v10"
+# v11 : les fondamentaux lus passent en v16 (D224) : Domino's était servi à −0,1
+# fois l'EBITDA de dette nette pour 4,5 déposé.
+QUALITY_CACHE_VERSION = "v11"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

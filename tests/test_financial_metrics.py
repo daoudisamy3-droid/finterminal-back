@@ -330,10 +330,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     retirées — sans lui, Boeing gardait 1 012 M d'actions pour 785 M 7 jours.
     v15 = D166 : `stopped_shares_check` — sans lui, BSX restait sans multiple
     7 jours de plus.
+    v16 = D224 : la dette à long terme change de poste — sans lui, Marriott
+    gardait 23 M$ de dette pour 14 995 pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v15"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v16"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

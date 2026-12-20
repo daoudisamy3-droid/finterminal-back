@@ -540,7 +540,12 @@ class EDGARService:
     #
     # v15 (D166) : `coverage.stopped_shares_check` entre. Sans bump, BSX restait
     # sans multiple 7 jours de plus.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v15"
+    #
+    # v16 (D224) : `LongTermDebt` cède la place à la ligne de bilan avec
+    # locations quand elle le couvre, nommé dans `coverage.long_term_debt_check`.
+    # Sans bump, Marriott gardait 7 jours 23 M$ de dette pour 14 995.
+    # `docs/phase0/dette-postes.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v16"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

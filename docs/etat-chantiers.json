@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 17:40 UTC",
-      "reveil_precedent": "D234 : les douze derniers mois de PepsiCo vont jusqu'à septembre",
-      "reveil_prochain": "F158, puis D235, D203-29.",
+      "mis_a_jour": "2026-12-20 19:10 UTC",
+      "reveil_precedent": "F158 : l'écart achat-vente absent dit pourquoi, avec le seuil du titre",
+      "reveil_prochain": "D235, puis D203-29.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 542 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 543 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 596 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
@@ -931,7 +931,7 @@
     { "ref": "F155", "type": "lot", "titre": "Front : dire quand le bénéfice du P/E ne vient pas tout de l'exploitation", "etat": "LIVRÉ", "pr": "front#307", "note": "Fiche d'une action, Valorisation, Bandes et Pairs : une phrase sous le P/E, avec les deux montants. Cas : TMDX (144,5 M$ de bénéfice sur douze mois pour 86,4 M$ tirés de son activité)." },
     { "ref": "F156", "type": "lot", "titre": "Front : nommer les deux flux de trésorerie libre", "etat": "LIVRÉ", "pr": "front#308", "note": "Fiche d'une action, Valorisation, Montants des comptes : le flux tiré des comptes et celui de Yahoo sur deux lignes, chacun sous son nom. Cas : EOG (7,9 Md$ d'après ses comptes, 5,6 selon Yahoo)." },
     { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "LIVRÉ", "pr": "front#309", "note": "Les traits fins entre les lignes de 25 écrans (fiche d'une action, portefeuille) prennent la couleur discrète du thème au lieu d'un gris presque blanc en thème sombre. Cas : EOG, Valorisation, Montants des comptes." },
-    { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "PRÊT", "pr": "—", "note": "Portefeuille, Fiche d'ordre : la phrase dira que l'écart se perd dans le bruit du cours, pas qu'il est nul." },
+    { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -946,6 +946,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 19:10 UTC", "etape": "Écart achat-vente absent (F158)", "resultat": "Quand FinTerminal ne peut pas estimer l'écart achat-vente, la Fiche d'ordre dit pourquoi et que ce n'est pas un écart nul : seuil de 0,70 % sur EOG, 0,50 % sur SPY.", "suite": "D235, D203-29." },
     { "date": "2026-12-20 17:40 UTC", "etape": "Trimestres de douze semaines (D234)", "resultat": "PepsiCo et Domino's n'avaient pas de multiple sur douze mois : leurs trimestres durent 12 semaines. Deux contrôles contre Yahoo étaient trop courts pour conclure ; le troisième, sur 22 autres sociétés, donne 177 chiffres justes sur 181.", "suite": "F158, D235, D203-29." },
     { "date": "2026-12-20 13:14 UTC", "etape": "Écart achat-vente estimé (D232)", "resultat": "Sur des titres très échangés, la fiche d'ordre affichait un écart 76 fois sur 100 alors qu'il est presque nul : 3,5 fois maintenant. Deux réglages refusés par la mesure, le troisième passe. Le prix : EOG, RIO, TMDX et CrowdStrike n'ont plus de chiffre.", "suite": "F157, D234, F158." },
     { "date": "2026-12-20 12:30 UTC", "etape": "Flux de trésorerie libre (D229)", "resultat": "Le chiffre affiché suivait une formule propre à Yahoo. EOG : 7,9 Md$ d'après ses comptes, pas 5,6 ; Coca-Cola : 14,3, pas 4,3. Une première façon de le recalculer a été refusée par la mesure, une autre, déjà prouvée, est retenue.", "suite": "F156, D232, D234." },

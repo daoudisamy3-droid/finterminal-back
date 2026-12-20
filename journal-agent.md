@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 05:15 UTC — pilote local (Opus) : F152, les postes manquants en français (`front#304`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = back (D224-2), donc F152.
+- **Fait** : une seule traduction (`utils/missingInputs.js`) pour Qualité, Solidité, bandes, rendement et synthèse, infobulles comprises. Qualité dit « Postes manquants », plus « absents du dépôt ». Le bêta absent de la synthèse a sa phrase.
+- **Vérifié** : 1 270 tests, 131 `check:*`, ladle, build, smoke, et quatre écrans dans un vrai navigateur. Non fusionnée (le pilote s'en charge).
+- **Piège** : smoke, checks et deux moitiés de vitest lancés ensemble saturent le poste (13 délais dépassés, faux rouges). Lancer vitest seul, depuis le dossier du front.
+- **À relire après déploiement** (laissé par D224-2) : `ticker_quality("CPAY", years=1)` (3,18), `ticker_fundamentals_long("BKNG")` (résultat net 2025).
+- **Au réveil suivant** : passer F152 `LIVRÉ` (PR back) une fois `front#304` fusionnée, puis D228 à D233.
+
 ## 2026-12-20 04:45 UTC — pilote local (Opus) : D224-2, la dette comptée deux fois (`#1277`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = front, donc première dette back : D224-2.

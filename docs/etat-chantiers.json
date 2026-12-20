@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 535 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 589 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 16 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 15 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 02:23 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -907,7 +907,7 @@
     { "ref": "D224-2", "type": "dette", "titre": "Dette : un même poste veut dire deux choses selon la société", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés (Corpay, Exelon), une partie de la dette est encore comptée deux fois. Aucune règle sûre pour l'instant." },
     { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "LIVRÉ", "pr": "#1273", "note": "3 sociétés sur 16 mesurées avaient leurs prévisions étiquetées dans la monnaie des comptes (VALE3.SA, INFY.NS, TSM) ; la monnaie des prévisions est maintenant celle que la source donne, ou vide." },
     { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "LIVRÉ", "pr": "#1274", "note": "228 sociétés qui clôturent début janvier retrouvent leurs années de comptes : Snap-on 2025, Johnson & Johnson 2022. Aucune autre ne bouge. Le filtre d'actions suivra à sa mise à jour manuelle." },
-    { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "PRÊT", "pr": "—", "note": "Le bénéfice de Booking manque depuis 2015, donc son PER aussi." },
+    { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "LIVRÉ", "pr": "#1276", "note": "Le bénéfice de Booking est de nouveau lu (5,4 Md$ en 2025) ; 4 sociétés encore cotées étaient dans ce cas sur 20 609. Le filtre d'actions suivra à sa mise à jour manuelle." },
     { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "BLOQUÉ", "pr": "—", "note": "Les ratios du filtre datent de septembre. La mise à jour se lance à la main, après les corrections et avec ton accord." },
     { "ref": "D228", "type": "dette", "titre": "Valorisation relative : le multiple « courant » est celui du dernier exercice clos", "etat": "PRÊT", "pr": "—", "note": "Le PER affiché comme actuel utilise la dernière année publiée, pas les 12 derniers mois." },
     { "ref": "D229", "type": "dette", "titre": "Ratios : le « flux libre » de Yahoo n'est pas exploitation moins investissements", "etat": "PRÊT", "pr": "—", "note": "Le flux de trésorerie libre affiché n'a pas la définition habituelle et peut être très différent." },

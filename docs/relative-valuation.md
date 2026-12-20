@@ -281,6 +281,13 @@ Dette et trésorerie restent celles du dernier exercice (`balance_sheet_year`).
 Les éléments exceptionnels ne sont retirés d'aucun des deux. Règle et mesure :
 `docs/phase0/multiple-douze-mois.md`, `app/services/xbrl_ttm.py`.
 
+**Depuis D228-3, `earnings_check` dit si le bénéfice du P/E dépasse le résultat
+d'exploitation**, sur l'exercice, sur douze mois, et dans `peers.ttm.earnings_checks`
+pour la cible et chaque pair. C'est une identité comptable, sans seuil : aucun seuil
+publié n'a pu être lu. Le multiple n'est jamais corrigé. `null` (banques, assureurs :
+pas de résultat d'exploitation) porte sa raison et ne vaut pas « rien à signaler ».
+Mesure : `docs/phase0/benefice-hors-exploitation.md`.
+
 ### Le percentile — définition SERVIE, parce qu'il en existe plusieurs
 
 `current_percentile` = **part des clôtures d'exercice dont le multiple est

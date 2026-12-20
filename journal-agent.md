@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 03:25 UTC — pilote local (Opus) : F151, ce qui manque au coût du capital (`front#303`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = back (D226), donc F151.
+- **Fait** : Valorisation › Intrinsèque nomme en français chaque terme manquant. Un poste absent du dépôt (`XOM`, résultat opérationnel) n'est plus confondu avec un terme calculé puis écarté (`RKLB`, coût de la dette) ; le bêta de `NAVN` dit 285 séances pour 378.
+- **État** : `front#303` ouverte, non fusionnée (le pilote s'en charge). Build, 133 `check:*` et smoke (105 pages) à 0 sur le poste.
+- **Relu en production** : D226 conforme, `SNA` sert 2025 et 2024, Piotroski sur 7 critères.
+- **Vu, à ouvrir (back)** : `NAVN` publie 124,8 M$ de dette à long terme, et le coût de la dette dit `debt_not_reported` (« Aucune dette publiée ») ; seule la part courante manque.
+- **Vu, à ouvrir (front)** : bandes historiques, rendement pour l'actionnaire et Qualité montrent encore des codes bruts (`capex (2025)`).
+- **Au réveil suivant** : passer F151 `LIVRÉ` avec ces deux lignes à la file, dans une PR back, puis D224-2, D226-2.
+
 ## 2026-12-20 02:45 UTC — pilote local (Opus) : D226, les exercices de 52 ou 53 semaines (`#1274`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D226, désignée par le réveil précédent.

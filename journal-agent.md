@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 21:50 UTC — pilote local (Opus) : D236-2, `Operating Revenue` n'est plus servi comme chiffre d'affaires (`#1298`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F159 (front), donc le back : D236-2, devant D203-29 et R89.
+- **Mesuré** (critères commités avant lecture) : `Total Revenue` sur 0 titre sur 60 ; `Operating Revenue` contre la SEC, 189/223 = 84,75 % pour 95. Visa +29 %, Philip Morris +131 %, Amgen −4 % ; en novembre déjà 9 cellules sur 132 différaient (`RS`, `OXY`).
+- **Fait** : le repli silencieux de `yf_fundamentals` retiré, `revenues` vide et nommé hors US, forme `v4`. Prix : AIXA.DE perd DuPont et Beneish, Piotroski sur 6 critères au lieu de 8.
+- **Inscrit** : D236-3 (états bruts, BPA, EBITDA, surveillance), D237 (American Express : la SEC n'en sert que 41,3 Md$ sur 72,2).
+- **Au réveil suivant** : un lot front (alternance), puis D236-3. La suite locale passe à 14 % en 10 min, la CI tranche.
+
 ## 2026-12-20 21:05 UTC — pilote local (Sonnet) : F159 passée à `LIVRÉ` (`#1297`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni ticket, aucune PR back ouverte. `front#311` déjà fusionnée à 20:40 UTC ; il ne manquait que la PR back de la file.

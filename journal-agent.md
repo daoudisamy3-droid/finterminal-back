@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 10:15 UTC — pilote local (Sonnet) : D233, le coût de la dette nomme la jambe absente (`#1284`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. `front#306` (F154) déjà ouverte, CI en cours : laissée au pilote ; D233 prise en attendant (dette, ligne back).
+- **Mesuré** : sur l'archive SEC (5 911 émetteurs), 1 728 coûts de la dette vides faute de dette connue ; **841 (48,7 %)** publient une jambe (423 courante absente dont `NAVN`, 230 composantes sans total, 188 long terme absent) ; 887 n'en publient aucune. C1 et C3 passent.
+- **Fait** : `_no_debt_reason` dans `dcf.py` : la raison est celle de `total_debt` dès qu'une jambe est publiée, `debt_not_reported` sinon ; le taux reste `null`. Sonde `scripts/measure_cout_dette_raison.py`, Phase 0 `docs/phase0/cout-dette-raison.md`.
+- **CI** : `pytest` et `etat` verts sur `#1284`, prête à fusionner (pas fusionnée : mode pilote).
+- **Suite** : libellé d'écran des trois codes en ligne F ; F154 `LIVRÉ` dans `chantiers.md` après la fusion de `front#306`. Puis D228-3, D229, D232, D234.
+- **Piège** : une commande Bash avec `<(…)` ou `$(…)` est refusée en bloc, le commit qui la précédait aussi ; vérifier `git log -1` après un `&&`.
+
 ## 2026-12-20 10:30 UTC — pilote local (Sonnet) : F154, les pairs sur douze mois à l'écran (`front#306`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; seule ligne `PRÊT` : F154. `peers.ttm` d'`EOG` relu au MCP après le déploiement de D228-2 (fusionnée 08:17, servi à 08:23).

@@ -1,0 +1,56 @@
+{
+ "read_at": "2026-12-20T09:44:10+00:00",
+ "archive": "mesures\\companyfacts.zip",
+ "counts": {
+  "files": 20609,
+  "population": 5911,
+  "outside_population": 14698
+ },
+ "reasons_served": {
+  "interest_expense_not_reported": 2719,
+  "None": 1404,
+  "debt_not_reported": 887,
+  "current_debt_not_reported": 423,
+  "current_debt_components_without_total": 230,
+  "long_term_debt_not_reported": 188,
+  "cost_of_debt_above_ceiling": 46,
+  "no_interest_bearing_debt_reported": 14
+ },
+ "empty_for_missing_debt": 1728,
+ "empty_no_leg_published": 887,
+ "empty_a_leg_published": 841,
+ "by_reason_with_leg": {
+  "current_debt_not_reported": 423,
+  "current_debt_components_without_total": 230,
+  "long_term_debt_not_reported": 188
+ },
+ "C1": {
+  "named_line": {
+   "cik": 1639723,
+   "entity": "NAVAN, INC.",
+   "taxonomy": "us-gaap",
+   "year": 2026,
+   "value_known": false,
+   "reason": "current_debt_not_reported",
+   "leg_published": true,
+   "ends": [
+    {
+     "year": 2026,
+     "long_term_debt": 124795000.0,
+     "current": false
+    },
+    {
+     "year": 2025,
+     "long_term_debt": 617938000.0,
+     "current": false
+    }
+   ]
+  },
+  "passes": true
+ },
+ "C3": {
+  "exceptions": 0,
+  "passes": true
+ },
+ "seconds": 871
+}

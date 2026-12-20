@@ -506,6 +506,27 @@ def test_apple_stopped_tagging_its_interest_expense_and_the_year_used_is_served(
     assert "2023" in kd["note"]
 
 
+def test_an_empty_cost_of_debt_names_the_missing_leg_when_the_other_is_published():
+    """D233 — NAVN publie 124,8 M$ de dette à long terme, sans part courante :
+    « aucune dette publiée » était faux. La raison nomme le poste absent, le taux
+    reste `null` (on ne devine pas une jambe). Rien n'est publié du tout : la
+    raison d'avant reste vraie (`docs/phase0/cout-dette-raison.md`)."""
+    cases = {
+        (("long_term_debt", 124.8),): "current_debt_not_reported",
+        (("debt_current", 80.0),): "long_term_debt_not_reported",
+        (("long_term_debt", 1000.0), ("long_term_debt_current", 60.0),
+         ("short_term_borrowings", 40.0)): "current_debt_components_without_total",
+        (("long_term_debt_current", 60.0), ("short_term_borrowings", 40.0)):
+            "current_debt_components_without_total",
+        (): "debt_not_reported",
+    }
+    for legs, reason in cases.items():
+        payload = _one_year(interest_expense=10.0, **dict(legs))
+        out = dcf.cost_of_debt_effective(_series_of(payload), 2025)
+        assert out["value"] is None, legs
+        assert out["reason"] == reason, legs
+
+
 def test_the_lookback_is_bounded_and_says_so():
     """Au-delà de trois exercices, le taux a traversé un cycle de taux entier
     (0 → 5 % entre 2021 et 2023) : `null`, jamais un taux fossile."""

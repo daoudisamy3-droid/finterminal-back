@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 538 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 592 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 14 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 07:58 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -916,7 +916,7 @@
     { "ref": "D230", "type": "dette", "titre": "Marchés : « depuis le 1er janvier » part de la première séance et non de la dernière clôture de l'année d'avant", "etat": "LIVRÉ", "pr": "#1279", "note": "Les performances depuis janvier partent de la dernière clôture de l'année d'avant : le CAC 40 passe de −0,50 % à +0,06 %. Sans clôture de l'année d'avant, la valeur est absente plutôt que fausse." },
     { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "LIVRÉ", "pr": "#1280", "note": "Sur les séries hebdomadaires, « 1 an » compte 52 semaines : le bilan de la Fed passe de +3,22 % à +2,94 %. La date de référence est servie à côté de chaque variation." },
     { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "PRÊT", "pr": "—", "note": "Pour les titres très échangés, l'écart entre prix d'achat et de vente estimé n'est pas fiable." },
-    { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "PRÊT", "pr": "—", "note": "Cas : Navan, suivie, 124,8 M$ de dette à long terme." },
+    { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "LIVRÉ", "pr": "#1284", "note": "Quand une société publie une partie de sa dette, le coût de la dette nomme le poste qui manque au lieu de dire « aucune dette publiée » : 841 sociétés sur 1 728 concernées, dont Navan (124,8 M$ de dette à long terme, dette courante absente). Le libellé à l'écran suit en ligne F." },
     { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "PRÊT", "pr": "—", "note": "PepsiCo découpe son année en trimestres de douze semaines : ses douze derniers mois manquent." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },

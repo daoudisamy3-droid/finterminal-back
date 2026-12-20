@@ -1022,6 +1022,20 @@ def cost_of_equity(
 COST_OF_DEBT_CEILING = 0.50
 
 
+def _no_debt_reason(detail_end: dict[str, Any], detail_begin: dict[str, Any]) -> str:
+    """Pourquoi la dette est inconnue aux deux bouts : `debt_not_reported` n'est
+    vrai que si AUCUNE jambe n'est publiée. Dès qu'une l'est (NAVN : 124,8 M$ de
+    long terme, la part courante absente), la raison nomme le poste qui manque,
+    comme le bloc « dette au bilan » du même payload (`docs/phase0/cout-dette-raison.md`).
+    Le taux reste `null` : on ne devine pas une jambe."""
+    for detail in (detail_end, detail_begin):
+        if detail["long_term_debt"] is not None or detail["current_debt"] is not None:
+            return detail["current_debt_reason"] or REASON_NO_DEBT
+        if detail["current_debt_reason"] == "current_debt_components_without_total":
+            return detail["current_debt_reason"]
+    return REASON_NO_DEBT
+
+
 def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
     """Le taux effectif d'UN exercice précis.
 
@@ -1034,7 +1048,7 @@ def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
     """
     interest = _f(series.value("interest_expense", year))
     debt_end, detail_end = total_debt(series, year)
-    debt_begin, _ = total_debt(series, year - 1)
+    debt_begin, detail_begin = total_debt(series, year - 1)
     extra = {
         "interest_expense": interest,
         "debt_end": debt_end,
@@ -1047,7 +1061,7 @@ def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
     if interest is None:
         return term(None, reason=REASON_NO_INTEREST, **extra)
     if debt_end is None and debt_begin is None:
-        return term(None, reason=REASON_NO_DEBT, **extra)
+        return term(None, reason=_no_debt_reason(detail_end, detail_begin), **extra)
     if debt_begin is None or debt_end is None:
         average = debt_end if debt_end is not None else debt_begin
         basis = "closing_balance_only"

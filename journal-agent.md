@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 12:56 UTC — pilote local (Opus) : F156 passée `LIVRÉ` (`#1289`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#308` fusionnée à 12:48 UTC (`06ed27a`) : restait la file.
+- **Mesuré** au MCP `ticker_ratios` : `EOG` 7,912 Md$ déposés et 5,560 selon Yahoo ; `RIO` absent (`not_us_gaap_usd`) et 3,596. L'écran en ligne n'a pas été relu (test navigateur du pilote).
+- **Fait** : `chantiers.md` et `etat-chantiers.json` (lots 541/595) dans `#1289`, docs seules, non fusionnée (mode pilote).
+- **F157 ajoutée** : séparateurs sans couleur, 33 endroits dans 25 fichiers du front ; le relevé précédent (21 dans 17) ne comptait pas `divide-border/40`.
+- **Au réveil suivant** : le tour est au back, D232 (l'écart achat-vente estimé de la fiche d'ordre) ; puis F157, D234. R72-1 attend le 28/12.
+
 ## 2026-12-20 12:48 UTC — pilote local (Opus) : F156, les deux flux de trésorerie libre ont chacun leur ligne (`front#308`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée une back (D229), donc le tour du front. Porte de F156 ouverte : `freeCashflow_window_end` servi pour `EOG` au MCP.

@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 537 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 590 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 14 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 04:13 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -912,7 +912,7 @@
     { "ref": "D228", "type": "dette", "titre": "Valorisation relative : le multiple « courant » est celui du dernier exercice clos", "etat": "PRÊT", "pr": "—", "note": "Le PER affiché comme actuel utilise la dernière année publiée, pas les 12 derniers mois." },
     { "ref": "D229", "type": "dette", "titre": "Ratios : le « flux libre » de Yahoo n'est pas exploitation moins investissements", "etat": "PRÊT", "pr": "—", "note": "Le flux de trésorerie libre affiché n'a pas la définition habituelle et peut être très différent." },
     { "ref": "D230", "type": "dette", "titre": "Marchés : « depuis le 1er janvier » part de la première séance et non de la dernière clôture de l'année d'avant", "etat": "LIVRÉ", "pr": "#1279", "note": "Les performances depuis janvier partent de la dernière clôture de l'année d'avant : le CAC 40 passe de −0,50 % à +0,06 %. Sans clôture de l'année d'avant, la valeur est absente plutôt que fausse." },
-    { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "PRÊT", "pr": "—", "note": "Les variations sur un an du bilan de la Fed et d'autres séries comptent une semaine de trop." },
+    { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "LIVRÉ", "pr": "#1280", "note": "Sur les séries hebdomadaires, « 1 an » compte 52 semaines : le bilan de la Fed passe de +3,22 % à +2,94 %. La date de référence est servie à côté de chaque variation." },
     { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "PRÊT", "pr": "—", "note": "Pour les titres très échangés, l'écart entre prix d'achat et de vente estimé n'est pas fiable." },
     { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "PRÊT", "pr": "—", "note": "Cas : Navan, suivie, 124,8 M$ de dette à long terme." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },

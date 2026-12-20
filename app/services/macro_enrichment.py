@@ -11,7 +11,7 @@ Fournit pour chaque indicateur :
 from __future__ import annotations
 
 import calendar
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Iterable
 
 
@@ -90,6 +90,32 @@ def find_value_at_or_before(
     return best
 
 
+def is_weekly(items: list[tuple[date, float]]) -> bool:
+    """Série hebdomadaire : les huit derniers écarts valent tous 6 à 8 jours.
+
+    Un quotidien ouvré a des écarts de 1 à 3 jours, un mensuel de 28 à 31 : aucun
+    ne passe ce critère (D231, mesuré sur FRED le 2026-12-20).
+    """
+    gaps = [(b[0] - a[0]).days for a, b in zip(items[-9:], items[-8:])]
+    return len(gaps) == 8 and all(6 <= g <= 8 for g in gaps)
+
+
+def find_reference(
+    items: list[tuple[date, float]], target: date, weekly: bool
+) -> tuple[date, float] | None:
+    """Observation de référence : à ou avant la cible, sauf série hebdomadaire.
+
+    Hebdomadaire, la cible tombe presque toujours entre deux mercredis : « à ou
+    avant » prenait la semaine d'avant, soit 371 jours pour « 1 an » (D231).
+    On prend l'observation la plus proche, la plus ancienne en cas d'égalité.
+    """
+    if not weekly:
+        return find_value_at_or_before(items, target)
+    if not items or target < items[0][0] - timedelta(days=3):
+        return None
+    return min(items, key=lambda p: (abs((p[0] - target).days), p[0]))
+
+
 def build_enriched_indicator(
     history: Iterable[tuple[date, float]],
     is_rate_like: bool,
@@ -104,10 +130,12 @@ def build_enriched_indicator(
         return None
     last_date, last_val = items[-1]
     out: dict = {"value": last_val, "date": last_date.isoformat()}
+    weekly = is_weekly(items)
 
     for label, months in (("3mo", 3), ("6mo", 6), ("1y", 12)):
         target = shift_months(last_date, months)
-        ref = find_value_at_or_before(items, target)
+        ref = find_reference(items, target, weekly)
+        out[f"ref_date_{label}"] = ref[0].isoformat() if ref else None
         if ref is None:
             out[f"value_{label}_ago"] = None
             out[f"change_{label}_abs"] = None

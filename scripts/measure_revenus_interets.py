@@ -85,6 +85,18 @@ async def _fetch(symbols: list[str]) -> dict:
         for symbol in symbols:
             try:
                 facts = await service.get_company_facts(symbol)
+                # TROISIEME PORTE DU SERVICE, que ma premiere sonde sautait,
+                # et qui a fait echouer mon propre temoin : quand le CIK de la
+                # table ne publie aucun compte, le service cherche le CIK
+                # DECLARANT (docstring de get_fundamentals_long, gate 3).
+                # `XOM` pointe sur une holding de 2115436 sans aucun 10-K ;
+                # le vrai Exxon est 34088 et sert 17 exercices. Court-circuiter
+                # la resolution, c'est mesurer un AUTRE emetteur.
+                if not _points(facts):
+                    res = await service.resolve_reporting_cik(symbol, facts)
+                    if res and res.get("cik"):
+                        facts = await service.get_company_facts_by_cik(res["cik"])
+                        print(f"  {symbol}: CIK substitue -> {res['cik']}", flush=True)
             except Exception as e:  # noqa: BLE001
                 out[symbol] = {"erreur": f"{type(e).__name__}: {e}"}
                 print(f"  {symbol}: erreur {type(e).__name__}", flush=True)
@@ -94,6 +106,20 @@ async def _fetch(symbols: list[str]) -> dict:
     finally:
         await service.close()
     return out
+
+
+def _points(facts: dict) -> int:
+    """Combien d'exercices ANNUELS la chaine des revenus rend sur ces faits.
+
+    La gate 3 du service ne regarde pas si le TAG existe : elle regarde si le
+    parse rend une serie. `XOM` porte bien `Revenues`, avec 8 faits TOUS en
+    10-Q -- le tag est la, la serie annuelle est vide.
+    """
+    from app.services.xbrl_facts import CONCEPTS, build_concept
+
+    serie, _ = build_concept(
+        {"facts": {"us-gaap": _trim(facts)["us-gaap"]}}, CONCEPTS["revenues"], "USD")
+    return len(serie)
 
 
 def _trim(facts: dict) -> dict:

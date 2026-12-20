@@ -51,25 +51,40 @@ pas les intérêts, qui sont l'essentiel du revenu d'un émetteur de cartes.
 - Panel : 13 émetteurs à intérêts, 5 non financiers. Lecture par
   `EDGARService.get_company_facts`, donc par `SEC_LIMITER`.
 
-## 3. Mon témoin a échoué, et c'est mon panel qui était faux
+## 3. Mon témoin a échoué, et c'est ma SONDE qui était fausse
 
-`XOM` sort **`non_mesurable`**, pas `aligne`. La cause est déjà écrite dans
-`CLAUDE.md` : le ticker `XOM` pointe désormais sur **ExxonMobil Holdings
-Corporation** (CIK 2115436), une holding née d'une réorganisation. Son
-`Revenues` porte **8 faits, tous en 10-Q, aucun 10-K** — le refus est donc
-*correct*, c'est `ANNUAL_REPORT_FORMS` qui fait exactement son travail.
+Au premier passage, `XOM` est sorti **`non_mesurable`** au lieu de `aligne`. Mes
+critères disent qu'alors aucune conclusion ne se tire. J'ai d'abord cru que mon
+panel était mal choisi et j'ai commencé à écrire que le refus était correct.
+**C'était faux, et c'est la sonde qu'il fallait corriger, pas le texte.**
 
-J'ai choisi un témoin qui n'a jamais déposé de rapport annuel sous ce CIK. La
-substitution a donc été décidée **après** la lecture, ce qui l'affaiblit, et il
-faut le dire : la conclusion repose sur les **quatre autres non-financiers** du
-panel (`AAPL`, `KO`, `MSFT`, `CAT`), tous `aligne` et tous **identiques au point
-près** après correctif. Un témoin désigné d'avance et mesurable aurait été
-meilleur ; le prochain panel en prendra un qui dépose un 10-K.
+Ma sonde appelait `get_company_facts(symbol)`, qui résout le CIK par la table
+SEC. Le ticker `XOM` y pointe sur **ExxonMobil Holdings Corporation**
+(CIK 2115436), dont `Revenues` porte 8 faits **tous en 10-Q**. Mais le service,
+lui, a une **troisième porte** que sa propre docstring décrit : quand le CIK de
+la table ne publie aucun compte, il cherche le **CIK déclarant**
+(`resolve_reporting_cik`) — `XOM` → **0000034088**, le vrai Exxon, qui sert
+**17 exercices**. Vérifié par le chemin du service :
+`get_fundamentals_long("XOM")` rend `cik_source.substituted: true` et 17 points
+de `revenues`.
 
-Au passage, un constat qui n'est pas D237 : **`XOM` ne sert aujourd'hui aucun
-exercice annuel** sur `/fundamentals/long`, pour cette même raison de CIK.
-`CLAUDE.md` documente la conséquence côté gouvernance (« aucun proxy »), pas
-celle-ci. Non corrigé ici, nommé.
+Court-circuiter la résolution, c'est **mesurer un autre émetteur**. La sonde
+rejoue désormais la porte à l'identique — elle parse, et ne cherche le CIK
+déclarant que si la série annuelle est vide, exactement comme le service (le tag
+peut exister sans aucun fait annuel, c'est le cas d'`XOM`). Après correction :
+**témoin `XOM` = `aligne`**, et les critères sont satisfaits **tels qu'écrits**,
+sans substitution décidée après la lecture.
+
+La leçon, qui vaut au-delà de ce chantier : **une sonde qui n'emprunte pas le
+chemin du service ne mesure pas le service.** Ici elle a failli produire deux
+affirmations fausses — « le panel était mal choisi » et « `XOM` ne sert aucun
+exercice annuel » — dont la seconde aurait contredit `back #126`, qui a
+précisément réparé ce CIK.
+
+`SYF` reste `non_mesurable` **après** la résolution : `resolve_reporting_cik` ne
+retient aucun candidat défendable, ce qui est l'étiquette
+`entity_without_xbrl_facts` du service. La cause est au §5, et ce n'est pas un
+défaut.
 
 ## 4. Ce que la lecture a donné
 
@@ -96,10 +111,10 @@ exception aurait suffi à refuser la règle.
 
 ### Et la non-régression
 
-**243 points comparés, 17 changent, tous chez `AXP` (10) et `SOFI` (7).** Les
+**260 points comparés, 17 changent, tous chez `AXP` (10) et `SOFI` (7).** Les
 quinze autres émetteurs sortent **identiques au point près** : `COF` 18 points,
 `ALLY` 17, `BFH` 18, `JPM` 19, `BAC` 19, `C` 19, `WFC` 10, `GS` 15, `MS` 19,
-`AAPL` 20, `KO` 10, `MSFT` 19, `CAT` 19.
+`AAPL` 20, `KO` 10, `MSFT` 19, `CAT` 19, `XOM` 17.
 
 ## 5. Synchrony : le `null` est juste, et on n'y touche pas
 

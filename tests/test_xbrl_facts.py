@@ -560,8 +560,8 @@ def test_a_plain_revenues_total_still_comes_first():
 def test_an_issuer_without_any_interest_tag_is_untouched():
     """Un non-financier ne porte aucun NIR : sa valeur ne peut pas bouger.
 
-    Mesure : sur 243 points du panel, 17 changent, **tous AXP et SOFI** ;
-    AAPL, KO, MSFT et CAT sortent identiques au point pres.
+    Mesure : sur 260 points du panel, 17 changent, **tous AXP et SOFI** ;
+    AAPL, KO, MSFT, CAT et XOM sortent identiques au point pres.
     """
     gaap = {
         "RevenueFromContractWithCustomerExcludingAssessedTax": _node("USD", [

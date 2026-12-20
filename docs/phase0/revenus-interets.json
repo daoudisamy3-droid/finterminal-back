@@ -1,6 +1,6 @@
 {
  "seuil": 0.1,
- "temoin": "non_mesurable",
+ "temoin": "aligne",
  "verdicts": {
   "AXP": "ecart_nir",
   "COF": "aligne",
@@ -15,7 +15,7 @@
   "WFC": "aligne",
   "GS": "aligne",
   "MS": "aligne",
-  "XOM": "non_mesurable",
+  "XOM": "aligne",
   "AAPL": "aligne",
   "KO": "aligne",
   "MSFT": "aligne",
@@ -23,7 +23,7 @@
  },
  "coexistences": 21,
  "exceptions": 0,
- "points": 243,
+ "points": 260,
  "changent": 17,
  "detail": [
   {

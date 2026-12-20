@@ -162,7 +162,7 @@ CONCEPTS: dict[str, Concept] = {
         # coexistent, NIR >= contrats **21 fois sur 21, zero exception**.
         # En queue de chaine, AXP sortait a 41,3 Md$ en 2025 pour 72,2 Md$
         # publies (+74,9 %) et SOFI a 619 M$ pour 3 613 M$ (+483,4 %).
-        # Rejoue sur 243 points : **17 changent, tous AXP et SOFI** ; COF,
+        # Rejoue sur 260 points : **17 changent, tous AXP et SOFI** ; COF,
         # ALLY, BFH, JPM, BAC, C, WFC, GS, MS et les non-financiers sont
         # IDENTIQUES. `docs/phase0/revenus-interets.md`.
         "RevenuesNetOfInterestExpense",

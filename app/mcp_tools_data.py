@@ -767,8 +767,9 @@ def register(server: FastMCP) -> None:
         L'ÉCART ESTIMÉ (`spread`), avec `symbol` : l'écart acheteur-vendeur du
         titre, ESTIMÉ par l'estimateur EDGE sur les **252 dernières séances**,
         jamais coté — aucune source du dépôt ne sert de bid ni d'ask. Toujours
-        lire `simulation_band` à côté du nombre : à 0,50 % la bande p10-p90 de
-        l'estimateur fait ±19 % du nombre, à 1,00 % ±10 %.
+        lire `simulation_band` à côté du nombre : ce que l'estimateur rend
+        (p10-p90) pour un écart vrai et une volatilité proches. À 2 % de
+        volatilité par jour et 1,00 % d'écart vrai : 0,90 à 1,18 %.
 
         **Aucune séance n'est écartée**, pas même celle d'un saut : EDGE ne lit
         que des relations entre séances consécutives, donc retirer une séance
@@ -778,8 +779,10 @@ def register(server: FastMCP) -> None:
 
         `spread_estimate` est `null` avec sa raison dans quatre cas :
         `insufficient_sessions` (moins de 63 séances), `below_measurement_floor`
-        (sous 0,20 %, où l'estimation ne se distingue plus de son biais),
-        `estimator_undefined` et `source_unavailable` (série muette).
+        (l'estimation ne se distingue pas du bruit : `measurement_floor` est
+        le plancher de CE titre, qui monte avec sa volatilité ; c'est le cas
+        attendu d'un titre très échangé, et cela ne dit pas que l'écart est
+        nul), `estimator_undefined` et `source_unavailable` (série muette).
         **AUCUN verdict de liquidité** n'est servi : ni « étroit », ni « large ».
         L'écart n'entre pas dans `limit_exceeded`, qui porte sur le frais.
         """

@@ -4,7 +4,7 @@ Fichiers : `app/services/order_ticket.py`, `app/services/fee_schedule.py`,
 `app/services/market_session.py`, `app/services/spread_edge.py`. Route
 `GET /api/v1/portfolio/order-ticket`, outil MCP `portfolio_order_ticket`.
 Mesures : `docs/phase0/fiche-ordre.md`, `docs/phase0/cout-complet-ordre.md`,
-`docs/phase0/edge-fenetre.md`.
+`docs/phase0/edge-fenetre.md`, `docs/phase0/edge-plancher.md`.
 
 **Décision** : un constat, jamais un conseil. La fiche ne dit pas s'il faut
 passer l'ordre.
@@ -30,6 +30,8 @@ passer l'ordre.
   nommé, jamais « fermé ».
 - L'écart acheteur-vendeur est **estimé** (EDGE, 252 séances, aucune séance
   écartée), servi avec sa bande, le pire saut de la fenêtre, et aucun mot comme
-  « liquide ». Sous le plancher de mesure, `null`.
+  « liquide ». Le plancher de mesure est celui du titre (2,6 erreurs types du
+  carré estimé, D232) ; en dessous, `null`. C'est le cas courant d'un titre très
+  échangé, et cela ne dit pas que son écart est nul.
 - L'écart n'entre pas dans le verdict de frais : son bruit ferait franchir ou
   non le seuil.

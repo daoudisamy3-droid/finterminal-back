@@ -43,7 +43,7 @@ from app.services.portfolio_engine import _fx_for
 
 # v4 (lot 8c-1) : le barème publié, sous `published_schedule`, et le montant
 # d'équilibre corrigé de la conversion. v3 était l'écart estimé, v2 la séance.
-ORDER_TICKET_SHAPE_VERSION = 4
+ORDER_TICKET_SHAPE_VERSION = 5
 
 # Le seuil de la cellule du lot 8 : « blocage frais > 1 % ».
 FEE_LIMIT_RATIO = 0.01

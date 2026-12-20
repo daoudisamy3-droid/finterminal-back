@@ -338,10 +338,16 @@ def test_fundamentals_long_cache_version_was_bumped():
     Wolfspeed gardait 13 076 M$ de dette pour 6 538 pendant 7 jours.
     v19 = D228 : bloc `trailing_twelve_months` — sans lui, aucun multiple sur
     douze mois pendant 7 jours.
+    v20 = D234 (`#1292`) : les douze derniers mois de PepsiCo et de Domino's
+    lus jusqu'en septembre.
+    v21 = D237 : `RevenuesNetOfInterestExpense` passe AVANT les deux tags de
+    contrats clients — sans lui, American Express gardait 41,3 Md$ de chiffre
+    d'affaires 2025 pour 72,2 Md$ publiés, et SoFi 619 M$ pour 3 613 M$,
+    pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v20"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v21"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

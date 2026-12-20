@@ -13,6 +13,7 @@ Lecture par le chemin du depot (`EDGARService.get_company_facts`), donc par
 `SEC_LIMITER`. Aucun `httpx.get` direct vers sec.gov.
 """
 import argparse
+import os
 import asyncio
 import json
 import sys
@@ -74,11 +75,11 @@ NIR = "RevenuesNetOfInterestExpense"
 
 
 async def _fetch(symbols: list[str]) -> dict:
-    from app.services.cache import Cache
+    from app.cache import Cache
     from app.services.edgar import EDGARService
 
-    cache = Cache(None)
-    service = EDGARService(cache)
+    cache = Cache()
+    service = EDGARService(os.environ["SEC_EDGAR_USER_AGENT"], cache)
     out: dict = {}
     try:
         for symbol in symbols:
@@ -106,6 +107,76 @@ def _trim(facts: dict) -> dict:
     }
 
 
+def juger(brut: dict) -> dict:
+    """Applique les criteres figes plus haut. Ne lit RIEN au reseau."""
+    from dataclasses import replace
+    from app.services.xbrl_facts import CONCEPTS, build_concept, series_for_tag
+
+    avant = replace(CONCEPTS["revenues"], usgaap=(
+        "Revenues", "SalesRevenueNet", "OperatingRevenue", *CONTRATS, NIR))
+    apres = replace(CONCEPTS["revenues"], usgaap=(
+        "Revenues", "SalesRevenueNet", "OperatingRevenue", NIR, *CONTRATS))
+
+    verdicts: dict[str, str] = {}
+    coex = exceptions = points = changent = 0
+    detail: list[dict] = []
+
+    for sym, f in brut.items():
+        if "erreur" in f:
+            verdicts[sym] = f"erreur : {f['erreur']}"
+            continue
+        gaap = f["us-gaap"]
+        facts = {"facts": {"us-gaap": gaap}}
+
+        # 1. le verdict du dernier exercice, sous la chaine D'AVANT
+        serie, _ = build_concept(facts, avant, "USD")
+        if not serie:
+            verdicts[sym] = "non_mesurable"
+        else:
+            d = max(serie, key=lambda p: p["year"])
+            nirs, _ = series_for_tag(gaap, NIR, avant.period_type, "USD",
+                                     kind=avant.kind)
+            nir = (nirs.get(d["year"]) or {}).get("value")
+            if nir is None:
+                verdicts[sym] = "aligne"
+            else:
+                ecart = (nir - d["value"]) / abs(d["value"]) if d["value"] else 0.0
+                verdicts[sym] = ("ecart_nir" if ecart > SEUIL else "aligne")
+                detail.append({"symbole": sym, "exercice": d["year"],
+                               "tag_retenu": d["tag_used"], "retenu": d["value"],
+                               "nir": nir, "ecart": ecart})
+
+        # 2. la regle candidate : NIR >= contrats PARTOUT ou les deux existent
+        nirs, _ = series_for_tag(gaap, NIR, avant.period_type, "USD", kind=avant.kind)
+        for ctag in CONTRATS:
+            cs, _ = series_for_tag(gaap, ctag, avant.period_type, "USD",
+                                   kind=avant.kind)
+            for an in set(nirs) & set(cs):
+                coex += 1
+                if nirs[an]["value"] < cs[an]["value"]:
+                    exceptions += 1
+
+        # 3. la non-regression : combien de points changent
+        a, _ = build_concept(facts, avant, "USD")
+        b, _ = build_concept(facts, apres, "USD")
+        da = {p["year"]: p["value"] for p in a}
+        db = {p["year"]: p["value"] for p in b}
+        annees = set(da) | set(db)
+        points += len(annees)
+        changent += sum(1 for an in annees if da.get(an) != db.get(an))
+
+    return {
+        "seuil": SEUIL,
+        "temoin": verdicts.get(TEMOIN, "absent"),
+        "verdicts": verdicts,
+        "coexistences": coex,
+        "exceptions": exceptions,
+        "points": points,
+        "changent": changent,
+        "detail": detail,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
@@ -121,7 +192,17 @@ def main(argv: list[str] | None = None) -> int:
     if not BRUT.exists():
         print("panel non gele -- lancer avec --fetch depuis le poste", file=sys.stderr)
         return 3
-    print("relecture du gel : le juge vit dans scripts/judge_revenus_interets.py")
+
+    brut = json.loads(BRUT.read_text(encoding="utf-8"))
+    OUT.write_text(json.dumps(juger(brut), indent=1, ensure_ascii=False),
+                   encoding="utf-8")
+    rapport = juger(brut)
+    print(f"temoin {TEMOIN} : {rapport['temoin']}")
+    print(f"coexistences NIR/contrats : {rapport['coexistences']}, "
+          f"exceptions : {rapport['exceptions']}")
+    print(f"points compares : {rapport['points']}, changent : {rapport['changent']}")
+    for sym, v in sorted(rapport["verdicts"].items()):
+        print(f"  {sym:6} {v}")
     return 0
 
 

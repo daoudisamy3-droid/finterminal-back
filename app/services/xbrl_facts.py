@@ -155,9 +155,19 @@ CONCEPTS: dict[str, Concept] = {
         "Revenues",
         "SalesRevenueNet",
         "OperatingRevenue",
+        # D237 : AVANT les deux tags de contrats clients, et c'est mesure.
+        # `RevenuesNetOfInterestExpense` est le total des revenus NET des
+        # charges d'interets, donc un SUR-ENSEMBLE du revenu des contrats
+        # chez un emetteur a interets : sur 21 exercices ou les deux tags
+        # coexistent, NIR >= contrats **21 fois sur 21, zero exception**.
+        # En queue de chaine, AXP sortait a 41,3 Md$ en 2025 pour 72,2 Md$
+        # publies (+74,9 %) et SOFI a 619 M$ pour 3 613 M$ (+483,4 %).
+        # Rejoue sur 243 points : **17 changent, tous AXP et SOFI** ; COF,
+        # ALLY, BFH, JPM, BAC, C, WFC, GS, MS et les non-financiers sont
+        # IDENTIQUES. `docs/phase0/revenus-interets.md`.
+        "RevenuesNetOfInterestExpense",
         "RevenueFromContractWithCustomerExcludingAssessedTax",
         "RevenueFromContractWithCustomerIncludingAssessedTax",
-        "RevenuesNetOfInterestExpense",  # banques
     ), (
         # Le total du compte de résultat avant le sous-total IFRS 15 : RIO
         # 2024, 53 658 M$ contre 54 202 M$.

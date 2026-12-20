@@ -507,3 +507,68 @@ def test_net_income_falls_back_to_common_stockholders_after_the_primary_tags():
     assert by_year[2015]["tag_used"] == "NetIncomeLoss"
     assert by_year[2025]["value"] == 5_404.0
     assert by_year[2025]["tag_used"] == fallback
+
+
+# ---------------------------------------------------------------------------
+# D237 : le chiffre d'affaires des emetteurs a interets
+# ---------------------------------------------------------------------------
+
+
+def test_revenues_net_of_interest_expense_beats_the_contract_tags():
+    """Chez un emetteur a interets, le tag des contrats clients ne couvre pas
+    les interets : il est un SOUS-ENSEMBLE du haut de compte publie.
+
+    Mesure (`docs/phase0/revenus-interets.md`) : American Express sortait a
+    41,3 Md$ en 2025 pour 72,2 Md$ publies, SoFi a 619 M$ pour 3 613 M$, parce
+    que `RevenuesNetOfInterestExpense` etait en QUEUE de chaine. Sur les 21
+    exercices du panel ou les deux tags coexistent, NIR >= contrats 21 fois
+    sur 21, sans une seule exception.
+    """
+    gaap = {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": _node("USD", [
+            _fact(41_304, "2025-12-31", "2026-02-06", start="2025-01-01"),
+        ]),
+        "RevenuesNetOfInterestExpense": _node("USD", [
+            _fact(72_229, "2025-12-31", "2026-02-06", start="2025-01-01"),
+        ]),
+    }
+    series, _ = build_concept(gaap, xbrl_facts.CONCEPTS["revenues"])
+    assert len(series) == 1
+    assert series[0]["tag_used"] == "RevenuesNetOfInterestExpense"
+    assert series[0]["value"] == 72_229.0
+
+
+def test_a_plain_revenues_total_still_comes_first():
+    """Le reordonnancement ne demonte pas la tete de chaine.
+
+    `Revenues` reste prioritaire : chez JPM les deux tags portent la meme
+    valeur (182 447 M$ en 2025), et chez les 8 autres banques du panel le
+    point servi est IDENTIQUE avant et apres le correctif.
+    """
+    gaap = {
+        "Revenues": _node("USD", [
+            _fact(182_447, "2025-12-31", "2026-02-13", start="2025-01-01"),
+        ]),
+        "RevenuesNetOfInterestExpense": _node("USD", [
+            _fact(182_447, "2025-12-31", "2026-02-13", start="2025-01-01"),
+        ]),
+    }
+    series, _ = build_concept(gaap, xbrl_facts.CONCEPTS["revenues"])
+    assert series[0]["tag_used"] == "Revenues"
+
+
+def test_an_issuer_without_any_interest_tag_is_untouched():
+    """Un non-financier ne porte aucun NIR : sa valeur ne peut pas bouger.
+
+    Mesure : sur 243 points du panel, 17 changent, **tous AXP et SOFI** ;
+    AAPL, KO, MSFT et CAT sortent identiques au point pres.
+    """
+    gaap = {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": _node("USD", [
+            _fact(478_834, "2026-09-26", "2026-10-30", start="2025-09-28"),
+        ]),
+    }
+    series, _ = build_concept(gaap, xbrl_facts.CONCEPTS["revenues"])
+    assert series[0]["tag_used"] == (
+        "RevenueFromContractWithCustomerExcludingAssessedTax")
+    assert series[0]["value"] == 478_834.0

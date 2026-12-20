@@ -488,6 +488,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         n'est redressé. Faux positif possible : une émission de plus de 10 %
         tard dans l'exercice (BBD-B.TO 2025, sans exercice suivant pour
         trancher). Le critère Piotroski « pas d'émission » devient `null`.
+        Sans AUCUN exercice comparable (pas de moyenne diluée), la série est
+        retirée aussi, status `unverifiable`, les nombres dans
+        `withheld_values` : depuis décembre 2026 Yahoo ne sert plus la
+        moyenne diluée (0 cotation sur 33), donc aucune cotation hors US n'a
+        de nombre d'actions de fin d'exercice tant que ça dure.
 
         QUATRE À CINQ EXERCICES INTERDISENT UN PERCENTILE. La profondeur est
         dans `coverage.depth` et `coverage.notes` le répète : de quoi calculer

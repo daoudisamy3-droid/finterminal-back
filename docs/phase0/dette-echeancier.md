@@ -6,6 +6,7 @@ Rejouable, archive SEC hors réseau, Yahoo pour le seul témoin :
     python -m scripts.extract_dette_echeancier --archive mesures/companyfacts.zip
     python -m scripts.measure_dette_echeancier --panel vu
     python -m scripts.measure_dette_echeancier --panel neuf
+    python -m scripts.measure_dette_echeancier --panel sec
 
 Résultats figés : `docs/phase0/dette-echeancier.json`. Suite de `dette-postes.md`.
 
@@ -58,3 +59,43 @@ Donné sans seuil : les « non courants », où rien ne change.
 Le groupe déjà lu, pour mémoire : 26 sur 26 (dont 11 sur 11 à l'échéancier), 2
 erreurs aggravées sur 28 (`FTHM`, `CURR`), 19 réduites. La règle et les seuils ont
 été écrits en le voyant : il ne prouve rien.
+
+## Premier verdict, panel neuf : la règle est REFUSÉE
+
+| critère | mesuré | verdict |
+|---|---|---|
+| Q1 | « total » chez 22 sur 23, **95,7 %** (raté : `MGYR`) | passe |
+| Q2 | 4 sur 4, pour 8 jugés requis | **tombe**, trop peu de cas |
+| Q3 | 7 erreurs aggravées sur 28, **25 %** pour 10 % (18 réduites) | **tombe** |
+
+Les sept (`GPUS`, `IQST`, `SSII`, `UXIN`, `ABTC`, `VSEE`, `BIYA`) : Yahoo n'y lit
+jamais T comme non courant ; il compte une autre dette, absente des balises lues, et le
+double comptage la compensait par hasard. Q3 mesurait donc le périmètre de Yahoo
+autant que la règle. Le critère n'est pas réécrit : le verdict reste un refus. Et
+`MGYR` condamne l'égalité avec `DebtCurrent`, qui n'est pas la part courante de T.
+
+## Le second protocole, écrit AVANT de lire son panel
+
+**Le témoin devient l'émetteur lui-même.** Les déposants qui publient à la même
+clôture T, sa part non courante (NC) et sa part courante (C, au moins 5 % de T)
+disent si leur T est un total (NC = T − C) ou la part non courante (NC = T), à 2 %
+de T près. Un exercice par déposant, le plus récent depuis 2019 ; aucun n'est dans les
+deux premiers panels, aucun n'a été lu. Réserve : qui publie NC emploie peut-être T plus
+souvent comme total. D'où un critère sur les seuls T non courants, qui n'en
+dépend pas.
+
+**Trois preuves, jugées séparément** :
+
+- **égalité** : T = C (`LongTermDebtCurrent` ou sa variante avec locations) ;
+- **échéancier** : sa somme tombe sur T, comme plus haut ;
+- **plafond**, neuve, tirée de la comptabilité et non des données : une dette non
+  courante ne dépasse jamais le passif non courant. T plus grand que lui de plus de 1 %
+  contient donc de la dette courante. Sans `Liabilities`, actif moins capitaux propres
+  moins passif courant le majore. Vu avant ce protocole, sur les cas sans NC : 2
+  contradictions avec 56 échéanciers « non courants ».
+
+Une preuve est codée si, sur au moins 15 « total » jugés et au moins 40 T non
+courants dans le panel :
+
+- **S1** — elle se trompe chez **au plus 5 %** des cas où elle dit « total » ;
+- **S2** — elle dit « total » chez **au plus 5 %** des T non courants.

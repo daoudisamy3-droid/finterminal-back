@@ -4,6 +4,7 @@ total ? Protocole et critères : `docs/phase0/dette-echeancier.md`.
     python -m scripts.extract_dette_echeancier --archive mesures/companyfacts.zip
     python -m scripts.measure_dette_echeancier --panel vu
     python -m scripts.measure_dette_echeancier --panel neuf
+    python -m scripts.measure_dette_echeancier --panel sec      (sans reseau)
 
 Réseau : Yahoo, témoin seulement. Yahoo muet partout : sortie 3, rien d'écrit.
 """
@@ -50,6 +51,48 @@ def own_verdict(r: Row) -> str:
     return "no_proof"
 
 
+def ceiling(r: Row) -> float | None:
+    """Le passif non courant, ou ce qui le majore quand `Liabilities` manque :
+    actif moins capitaux propres compte aussi les minoritaires."""
+    sheet = r["sheet"]
+    current = sheet.get("LiabilitiesCurrent")
+    if current is None:
+        return None
+    if sheet.get("Liabilities") is not None:
+        return sheet["Liabilities"] - current
+    if sheet.get("Assets") is None or sheet.get("StockholdersEquity") is None:
+        return None
+    return sheet["Assets"] - sheet["StockholdersEquity"] - current
+
+
+def exceeds(r: Row) -> bool:
+    """Une ligne non courante ne dépasse jamais le passif non courant."""
+    top, cur = ceiling(r), part(r)
+    return top is not None and bool(cur) and cur <= r["T"] and r["T"] > (1 + NEAR) * top
+
+
+def sec_panel(rows: list[Row]) -> dict[str, Any]:
+    """Second protocole : la part non courante déposée par l'émetteur est le témoin."""
+    told = []
+    for r in rows:
+        cur = part(r)
+        gaps = {"total": abs(r["NC"] - (r["T"] - cur)), "noncurrent": abs(r["NC"] - r["T"])}
+        best = min(gaps, key=gaps.__getitem__)
+        if gaps[best] <= SAME * r["T"]:
+            told.append((r, best))
+    inside = sum(truth == "noncurrent" for _, truth in told)
+    out: dict[str, Any] = {"rows": len(rows), "judged": len(told), "truth_noncurrent": inside}
+    proofs = {"equality": lambda r: r["T"] in (r["C"], r["CLC"]),
+              "schedule": lambda r: own_verdict(r) == "total", "ceiling": exceeds}
+    for name, proof in proofs.items():
+        hits = [(r, truth) for r, truth in told if proof(r)]
+        wrong = [r["symbol"] or r["entity"] for r, truth in hits if truth != "total"]
+        out[name] = {"told_total": len(hits), "wrong": wrong,
+                     "passes": len(hits) >= 15 and len(wrong) <= 0.05 * len(hits)
+                     and inside >= 40 and len(wrong) <= 0.05 * inside}
+    return out
+
+
 def witness(r: Row, y: dict[str, float | None]) -> str:
     """La lecture de Yahoo. Sans part courante chez lui, sa ligne longue est le
     total ; a plus de 2 % des deux lectures, il compte une autre dette."""
@@ -88,9 +131,17 @@ def sheets(symbol: str) -> dict[str, dict[str, float | None]] | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--panel", choices=("vu", "neuf"), required=True)
+    parser.add_argument("--panel", choices=("vu", "neuf", "sec"), required=True)
     panel = parser.parse_args().panel
     rows = json.loads(EXTRACT.read_text(encoding="utf-8"))
+    if panel == "sec":
+        out = sec_panel([r for r in rows if r["NC"] is not None])
+        done = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        done[panel] = out
+        OUT_JSON.write_text(json.dumps(done, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sys.stdout.write(json.dumps(out, indent=1) + "\n")
+        return 0
+    rows = [r for r in rows if r["NC"] is None]
     for r in rows:
         r["verdict"] = own_verdict(r)
     # Un exercice par émetteur, le plus récent : deux clôtures d'une même société

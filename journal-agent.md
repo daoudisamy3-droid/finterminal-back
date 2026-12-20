@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 21:15 UTC — pilote local (Opus) : F159, un trimestre de 16 semaines le dit (`front#311`) ; D236 inscrite (`#1295`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. D235 fusionnée à 19:34 UTC, relue au MCP : `KR` au 2026-05-23, 46 121 M$, 112 jours, `long_quarter: true`.
+- **Fait** : « 16 semaines » sous la date, une phrase qui dit de ne pas comparer, la colonne Yahoo la plus proche (35 jours au plus) avec sa date.
+- **Mesuré** sur 16 titres : bonne colonne à 25 jours au plus, voisine à 66 au moins, aucun montant différent sous 35 jours. `CSCO` et une partie d'`AAPL` avaient aussi une colonne vide.
+- **Trouvé** : Yahoo renvoie des listes vides pour le chiffre d'affaires, l'EBITDA, les BPA et les nombres moyens d'actions (`EOG`, `RIO`, `AIXA.DE`). Inscrit en D236, devant D203-29 et R89 ; vérifier d'abord le contrôle du nombre d'actions hors US, qui s'appuie sur la moyenne diluée.
+- **Vérifié** : build 0, 133 `check:*` sur 134 à 0, smoke 105/105 ; `check:unit` 1 331/1 332 seul (un délai de 5 s hors lot, rejoué 42/42). `#1295` verte (docs seules), non fusionnée (mode pilote).
+- **Au réveil suivant** : après la fusion du front, la PR back qui passe F159 à `LIVRÉ`, puis D236. Disque du poste : 508 Mo libres.
+- **Outil** : `mesures/checks_paralleles.py <clone front>` lance les `check:*` cinq à la fois, `check:unit` et `check:ladle` seuls à la fin.
+
 ## 2026-12-20 19:30 UTC — pilote local (Opus) : D235, les trimestres de 16 semaines (`#1294`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F158 (front), donc le tour du back ; D235 devant R89, son symptôme est daté.

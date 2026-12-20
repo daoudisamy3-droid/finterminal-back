@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 00:45 UTC — pilote local (Opus) : D224, la dette lue au mauvais poste (`#1271`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D224, seul constat critique de l'audit.
+- **Fait** : la ligne de bilan avec locations remplace `LongTermDebt` quand, part courante ajoutée, elle le couvre ; un coût de la dette au-dessus de 50 % devient `null`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : la correction proposée par l'audit est refusée par son panel (4 totaux dégradés sur 29) ; la règle plus étroite passe sur un panel neuf (22 sur 23, 1 dégradé sur 30). 99 déposants changent au dernier exercice.
+- **Reste faux** : `LongTermDebt` seul à côté d'une part courante (Corpay, Exelon), ouvert en D224-2. Libellé manquant à l'écran : F150.
+- **Outil** : `scripts/extract_dette_postes.py` relit l'archive SEC en 132 s sur cinq processus ; les règles se rejugent ensuite sans la relire.
+- **Tests** : tests touchés verts sur le poste (environ 1 Go de mémoire libre) ; la suite complète est celle de la CI.
+- **À relire après déploiement** : `ticker_quality("DPZ")` (4,50), `("BA")` (6,93), `ticker_cost_of_capital("DPZ")` (coût de la dette 4,0 %).
+- **Au réveil suivant** : F150 une fois D224 en ligne, puis D225, D224-2.
+
 ## 2026-12-20 00:25 UTC — pilote local (Sonnet) : D223, le rendement du dividende après une division (`#1270`)
 
 - **Entrée** : pas de `PAUSE`, verrou périmé (posé 19:17 la veille), aucune PR ni ticket ouverts, aucune ligne `F…` prête : D223, première des dettes de l'audit.

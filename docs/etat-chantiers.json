@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 19:10 UTC",
-      "reveil_precedent": "F158 : l'écart achat-vente absent dit pourquoi, avec le seuil du titre",
-      "reveil_prochain": "D235, puis D203-29.",
+      "mis_a_jour": "2026-12-20 20:00 UTC",
+      "reveil_precedent": "D235 : le premier trimestre de 16 semaines de Kroger est servi, avec sa durée",
+      "reveil_prochain": "F159, puis D203-29.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 543 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 596 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 597 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -918,7 +918,7 @@
     { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "LIVRÉ", "pr": "#1290", "note": "La fiche d'ordre n'affiche plus un écart entre prix d'achat et de vente quand ce n'est que du bruit. EOG : 0,39 % annoncé avant, « non mesurable » maintenant. Le plancher dépend du titre." },
     { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "LIVRÉ", "pr": "#1284", "note": "Quand une société publie une partie de sa dette, le coût de la dette nomme le poste qui manque au lieu de dire « aucune dette publiée » : 841 sociétés sur 1 728 concernées, dont Navan (124,8 M$ de dette à long terme, dette courante absente). Le libellé à l'écran suit en ligne F." },
     { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "LIVRÉ", "pr": "#1292", "note": "PepsiCo et Domino's découpent leur année en trimestres de 12 semaines : leurs douze derniers mois s'arrêtaient en mars, ils vont maintenant à septembre. PepsiCo se paie 17,6 fois ses bénéfices sur douze mois, pas 23,2." },
-    { "ref": "D235", "type": "dette", "titre": "Trimestres des 10-Q : un premier trimestre de 16 semaines n'est pas servi (Kroger)", "etat": "PRÊT", "pr": "—", "note": "Le premier trimestre de Kroger dure 16 semaines : il manque dans la liste des trimestres." },
+    { "ref": "D235", "type": "dette", "titre": "Trimestres des 10-Q : un premier trimestre de 16 semaines n'est pas servi (Kroger)", "etat": "LIVRÉ", "pr": "#1294", "note": "Le premier trimestre de Kroger dure 16 semaines et manquait : il est là, 46,1 Md$ de ventes au 23 mai 2026, avec sa durée, pour ne pas le comparer à un trimestre de 12 semaines." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
@@ -932,6 +932,7 @@
     { "ref": "F156", "type": "lot", "titre": "Front : nommer les deux flux de trésorerie libre", "etat": "LIVRÉ", "pr": "front#308", "note": "Fiche d'une action, Valorisation, Montants des comptes : le flux tiré des comptes et celui de Yahoo sur deux lignes, chacun sous son nom. Cas : EOG (7,9 Md$ d'après ses comptes, 5,6 selon Yahoo)." },
     { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "LIVRÉ", "pr": "front#309", "note": "Les traits fins entre les lignes de 25 écrans (fiche d'une action, portefeuille) prennent la couleur discrète du thème au lieu d'un gris presque blanc en thème sombre. Cas : EOG, Valorisation, Montants des comptes." },
     { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
+    { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger portera « 16 semaines », et le chiffre de Yahoo sera retrouvé en face." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -946,6 +947,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 20:00 UTC", "etape": "Trimestres de seize semaines (D235)", "resultat": "Le premier trimestre de Kroger, Albertsons ou CAVA dure 16 semaines et manquait dans la liste. Deux règles refusées par la mesure ; la troisième, jugée sur 12 sociétés jamais lues, donne 98 trimestres sur 101 égaux au rapport annuel. Aucun chiffre déjà affiché ne change.", "suite": "F159, D203-29." },
     { "date": "2026-12-20 19:10 UTC", "etape": "Écart achat-vente absent (F158)", "resultat": "Quand FinTerminal ne peut pas estimer l'écart achat-vente, la Fiche d'ordre dit pourquoi et que ce n'est pas un écart nul : seuil de 0,70 % sur EOG, 0,50 % sur SPY.", "suite": "D235, D203-29." },
     { "date": "2026-12-20 17:40 UTC", "etape": "Trimestres de douze semaines (D234)", "resultat": "PepsiCo et Domino's n'avaient pas de multiple sur douze mois : leurs trimestres durent 12 semaines. Deux contrôles contre Yahoo étaient trop courts pour conclure ; le troisième, sur 22 autres sociétés, donne 177 chiffres justes sur 181.", "suite": "F158, D235, D203-29." },
     { "date": "2026-12-20 13:14 UTC", "etape": "Écart achat-vente estimé (D232)", "resultat": "Sur des titres très échangés, la fiche d'ordre affichait un écart 76 fois sur 100 alors qu'il est presque nul : 3,5 fois maintenant. Deux réglages refusés par la mesure, le troisième passe. Le prix : EOG, RIO, TMDX et CrowdStrike n'ont plus de chiffre.", "suite": "F157, D234, F158." },

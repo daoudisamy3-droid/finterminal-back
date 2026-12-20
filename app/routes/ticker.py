@@ -3840,6 +3840,10 @@ async def get_fundamentals_quarters(
     milliers, la valeur déposée est servie dans `value_filed`). **Donc aucun
     TTM ne se somme ici.**
 
+    `days` est la durée du trimestre, bornes comprises. `long_quarter: true` :
+    premier trimestre de 16 semaines (Kroger, Albertsons, CAVA), à ne pas
+    comparer aux trois autres, de 12.
+
     Le chiffre d'affaires 10-Q d'une pétrolière, d'une banque ou d'un service
     public n'est pas celui de Yahoo (autres revenus compris) : le tag le dit.
 

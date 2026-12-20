@@ -127,6 +127,65 @@ def test_trimestre_hors_10q_ignore():
     assert "2025-12-31" not in q
 
 
+KR = json.loads((PANEL.parent / "KR.json").read_text(encoding="utf-8"))
+
+
+def test_premier_trimestre_de_16_semaines_servi_et_dit():
+    """D235 : Kroger coupe son année en 16, 12, 12 et 12 semaines."""
+    q = _by_end(KR)
+    first, third = q["2026-05-23"], q["2025-11-08"]
+    assert first["value"] == 46_121_000_000.0
+    assert (first["start"], first["days"], first["long_quarter"]) == ("2026-02-01", 112, True)
+    assert (third["days"], third["long_quarter"]) == (84, False)
+    # Le premier trimestre 2025 étant lu, le neuf-mois recoupe enfin les trois.
+    for end in ("2025-05-24", "2025-08-16", "2025-11-08"):
+        assert q[end]["nine_month_check"]["status"] == xq.CHECK_CONCORDANT
+        assert q[end]["nine_month_check"]["nine_months_value"] == 112_917_000_000.0
+
+
+def test_flux_de_tresorerie_de_kroger_le_premier_trimestre_seul():
+    q = _by_end(KR, "operating_cash_flow")
+    assert q["2026-05-23"]["value"] == 1_774_000_000.0
+    assert q["2025-08-16"]["value"] is None
+    assert q["2025-08-16"]["reason"] == xq.DERIVED_NOT_VALIDATED
+
+
+def test_112_jours_sans_cloture_annuelle_avant_n_est_pas_un_trimestre():
+    """Société née en cours d'année : sa première période n'est pas un trimestre."""
+    stub = _row("2025-02-02", "2025-05-24", 100)
+    assert "2025-05-24" not in _by_end(_facts({"Revenues": [stub]}))
+    year = _row("2024-02-04", "2025-02-01", 900, form="10-K", filed="2025-04-01")
+    assert _by_end(_facts({"Revenues": [stub, year]}))["2025-05-24"]["value"] == 100.0
+
+
+def test_quatre_mois_de_transition_ne_sont_pas_un_trimestre():
+    transition = _row("2025-01-01", "2025-04-30", 100)
+    assert "2025-04-30" not in _by_end(_facts({"Revenues": [FY24, transition]}))
+
+
+def test_trimestre_court_garde_sa_fin_devant_un_long():
+    year = _row("2024-02-04", "2025-02-01", 900, form="10-K", filed="2025-04-01")
+    long = _row("2025-02-02", "2025-05-24", 160)
+    court = _row("2025-03-02", "2025-05-24", 120)
+    q = _by_end(_facts({"Revenues": [year, court, long]}))
+    assert (q["2025-05-24"]["value"], q["2025-05-24"]["long_quarter"]) == (120.0, False)
+
+
+def test_36_semaines_recoupent_trois_trimestres_de_12():
+    """PepsiCo, Domino's : 252 jours, sous l'ancienne borne de 260."""
+    rows = [_row("2024-12-29", "2025-03-22", 100), _row("2025-03-23", "2025-06-14", 200),
+            _row("2025-06-15", "2025-09-06", 300), _row("2024-12-29", "2025-09-06", 600)]
+    q = _by_end(_facts({"Revenues": rows}))
+    assert q["2025-09-06"]["nine_month_check"]["status"] == xq.CHECK_CONCORDANT
+
+
+def test_24_semaines_sans_trimestre_isole_nommees_jamais_servies():
+    rows = [_row("2024-12-29", "2025-03-22", 100), _row("2024-12-29", "2025-06-14", 300)]
+    q = _by_end(_facts({"Revenues": rows}))
+    assert q["2025-06-14"]["value"] is None
+    assert q["2025-06-14"]["reason"] == xq.DERIVED_NOT_VALIDATED
+
+
 def test_emetteur_non_us_gaap_rien_servi():
     facts = {"cik": 2, "entityName": "IFRS SA",
              "facts": {"ifrs-full": {"Revenue": {"units": {"EUR": [

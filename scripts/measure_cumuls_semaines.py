@@ -38,8 +38,8 @@ YAHOO = Path("docs/phase0/cumuls-douze-semaines-yahoo.json")
 WORKERS = 6
 CLOSE_DAYS = 20
 PEP = 77476
-OLD = (xq.QUARTER, xq.HALF, xq.NINE)
-NEW = ((xq.QUARTER[0], xq.NINE[1]),)
+OLD = ((80, 100), (170, 195), (260, 285))
+NEW = ((80, 285),)
 TAGS = tuple({
     tag for name in (*xbrl_ttm.TTM_CONCEPTS, "revenues", "pretax_income")
     for tag in xf.CONCEPTS[name].usgaap

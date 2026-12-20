@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 12:53 UTC",
-      "reveil_precedent": "F156 : la fiche montre les deux flux de trésorerie libre, chacun sous son nom",
-      "reveil_prochain": "D232, puis F157, D234.",
+      "mis_a_jour": "2026-12-20 13:14 UTC",
+      "reveil_precedent": "D232 : l'écart achat-vente estimé n'est plus affiché quand ce n'est que du bruit",
+      "reveil_prochain": "F157, puis D234, F158.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 541 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 595 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 12:53 UTC", "valeur": 1 }
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 596 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -915,7 +915,7 @@
     { "ref": "D229", "type": "dette", "titre": "Ratios : le « flux libre » de Yahoo n'est pas exploitation moins investissements", "etat": "LIVRÉ", "pr": "#1288", "note": "Le flux de trésorerie libre est maintenant ce que l'activité rapporte moins les investissements, d'après les comptes déposés. EOG : 7,9 Md$ et non 5,6. Celui de Yahoo reste, sous son vrai nom. Sociétés hors États-Unis : absent, et c'est dit." },
     { "ref": "D230", "type": "dette", "titre": "Marchés : « depuis le 1er janvier » part de la première séance et non de la dernière clôture de l'année d'avant", "etat": "LIVRÉ", "pr": "#1279", "note": "Les performances depuis janvier partent de la dernière clôture de l'année d'avant : le CAC 40 passe de −0,50 % à +0,06 %. Sans clôture de l'année d'avant, la valeur est absente plutôt que fausse." },
     { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "LIVRÉ", "pr": "#1280", "note": "Sur les séries hebdomadaires, « 1 an » compte 52 semaines : le bilan de la Fed passe de +3,22 % à +2,94 %. La date de référence est servie à côté de chaque variation." },
-    { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "PRÊT", "pr": "—", "note": "Pour les titres très échangés, l'écart entre prix d'achat et de vente estimé n'est pas fiable." },
+    { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "LIVRÉ", "pr": "#1290", "note": "La fiche d'ordre n'affiche plus un écart entre prix d'achat et de vente quand ce n'est que du bruit. EOG : 0,39 % annoncé avant, « non mesurable » maintenant. Le plancher dépend du titre." },
     { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "LIVRÉ", "pr": "#1284", "note": "Quand une société publie une partie de sa dette, le coût de la dette nomme le poste qui manque au lieu de dire « aucune dette publiée » : 841 sociétés sur 1 728 concernées, dont Navan (124,8 M$ de dette à long terme, dette courante absente). Le libellé à l'écran suit en ligne F." },
     { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "PRÊT", "pr": "—", "note": "PepsiCo découpe son année en trimestres de douze semaines : ses douze derniers mois manquent." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
@@ -930,6 +930,7 @@
     { "ref": "F155", "type": "lot", "titre": "Front : dire quand le bénéfice du P/E ne vient pas tout de l'exploitation", "etat": "LIVRÉ", "pr": "front#307", "note": "Fiche d'une action, Valorisation, Bandes et Pairs : une phrase sous le P/E, avec les deux montants. Cas : TMDX (144,5 M$ de bénéfice sur douze mois pour 86,4 M$ tirés de son activité)." },
     { "ref": "F156", "type": "lot", "titre": "Front : nommer les deux flux de trésorerie libre", "etat": "LIVRÉ", "pr": "front#308", "note": "Fiche d'une action, Valorisation, Montants des comptes : le flux tiré des comptes et celui de Yahoo sur deux lignes, chacun sous son nom. Cas : EOG (7,9 Md$ d'après ses comptes, 5,6 selon Yahoo)." },
     { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "PRÊT", "pr": "—", "note": "Des traits fins entre les lignes sortent en blanc vif en thème sombre, à 33 endroits de la fiche et du portefeuille. Ils reprendront la couleur discrète prévue." },
+    { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "PRÊT", "pr": "—", "note": "Portefeuille, Fiche d'ordre : la phrase dira que l'écart se perd dans le bruit du cours, pas qu'il est nul." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -944,6 +945,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 13:14 UTC", "etape": "Écart achat-vente estimé (D232)", "resultat": "Sur des titres très échangés, la fiche d'ordre affichait un écart 76 fois sur 100 alors qu'il est presque nul : 3,5 fois maintenant. Deux réglages refusés par la mesure, le troisième passe. Le prix : EOG, RIO, TMDX et CrowdStrike n'ont plus de chiffre.", "suite": "F157, D234, F158." },
     { "date": "2026-12-20 12:30 UTC", "etape": "Flux de trésorerie libre (D229)", "resultat": "Le chiffre affiché suivait une formule propre à Yahoo. EOG : 7,9 Md$ d'après ses comptes, pas 5,6 ; Coca-Cola : 14,3, pas 4,3. Une première façon de le recalculer a été refusée par la mesure, une autre, déjà prouvée, est retenue.", "suite": "F156, D232, D234." },
     { "date": "2026-12-20 10:27 UTC", "etape": "Bénéfice gonflé hors activité (D228-3)", "resultat": "Alphabet gagne 235,7 Md$ pour 157,0 Md$ tirés de son activité : c'est maintenant signalé. Sur 11 218 exercices, un tel bénéfice chute l'année suivante 56 fois sur 100, contre 24 sinon. Banques et assureurs : pas jugeable, et c'est dit.", "suite": "F155, D229, D232, D234." },
     { "date": "2026-12-20 07:58 UTC", "etape": "Comparer aux voisines sur douze mois (D228-2)", "resultat": "EOG paraissait 25 % plus chère que ses voisines sur 2025 ; sur douze mois, 1 %. Sur douze titres mesurés, l'écart change de 13 points en médiane. PepsiCo manque encore, à cause de ses trimestres de douze semaines.", "suite": "F154, D228-3, D229." },

@@ -545,7 +545,11 @@ class EDGARService:
     # locations quand elle le couvre, nommé dans `coverage.long_term_debt_check`.
     # Sans bump, Marriott gardait 7 jours 23 M$ de dette pour 14 995.
     # `docs/phase0/dette-postes.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v16"
+    #
+    # v17 (D226) : une clôture du 1er au 7 janvier appartient à l'exercice qui
+    # vient de finir. Sans bump, Snap-on gardait 7 jours un 2025 vide et un 2026
+    # qui n'est pas fini. `docs/phase0/exercice-53-semaines.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v17"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

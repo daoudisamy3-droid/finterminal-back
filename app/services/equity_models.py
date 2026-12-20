@@ -37,10 +37,12 @@ from app.services.quality_scores import (
     MISSING_INPUTS,
     UNDEFINED,
 )
+from app.services.xbrl_facts import fiscal_year_of
 
 # Forme du payload, dans la clé de cache (`valuation.build_cache_key`).
 # v2 (R38-1) : bloc `justified_multiples`.
-SHAPE_VERSION = "v2"
+# v3 (D226) : `book_fiscal_year` d'une clôture du 1er au 7 janvier est l'année d'avant.
+SHAPE_VERSION = "v3"
 
 PHASE0_DOC = "docs/phase0/ddm-residual-income.md"
 
@@ -474,7 +476,7 @@ def residual_income_block(
     )
     eps_row = next(
         (row for row in rows
-         if str(row["date"])[:4].isdigit() and int(str(row["date"])[:4]) > t
+         if (fiscal_year_of(row["date"]) or t) > t
          and _f(row.get("eps_avg")) is not None),
         None,
     )

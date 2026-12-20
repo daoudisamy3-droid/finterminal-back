@@ -87,7 +87,8 @@ logger = logging.getLogger(__name__)
 # `v10` : les fondamentaux lus passent en v15 (D166) : `BSX` a ses multiples.
 # `v11` : les deux ratios ne nomment plus que les postes qu'ils lisent (D168).
 # `v12` : les fondamentaux lus passent en v16 (D224), la dette entre dans l'EV.
-RELATIVE_VALUATION_CACHE_VERSION = "v12"
+# `v13` : les fondamentaux lus passent en v17 (D226), des exercices effacés reviennent.
+RELATIVE_VALUATION_CACHE_VERSION = "v13"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -107,7 +108,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v12"
 # `v8` : `market_cap_checks` entre (D163).
 # `v9` : même raison que `v10` ci-dessus, pour la cible et pour chaque pair (D166).
 # `v10` : même raison que `v12` ci-dessus, pour la cible et pour chaque pair (D224).
-PEERS_CACHE_VERSION = "v10"
+# `v11` : même raison que `v13` ci-dessus, pour la cible et pour chaque pair (D226).
+PEERS_CACHE_VERSION = "v11"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante

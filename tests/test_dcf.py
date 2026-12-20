@@ -2651,10 +2651,12 @@ def test_the_shape_version_is_BUMPED_because_the_payload_shape_CHANGED():
 
     `v7` (D224) : la dette change de poste et un coût de la dette au-dessus de
     50 % devient `null` avec sa raison.
+
+    `v8` (D226) : l'exercice d'une clôture du 1er au 7 janvier change.
     """
-    assert dcf.DCF_SHAPE_VERSION == "v7"
-    assert cost_block("AAPL")["shape_version"] == "v7"
-    assert dcf_block("AAPL")["shape_version"] == "v7"
+    assert dcf.DCF_SHAPE_VERSION == "v8"
+    assert cost_block("AAPL")["shape_version"] == "v8"
+    assert dcf_block("AAPL")["shape_version"] == "v8"
 
 
 def test_every_roic_wacc_spread_figure_SERVED_has_its_MEASUREMENT():

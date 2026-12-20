@@ -332,10 +332,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     7 jours de plus.
     v16 = D224 : la dette à long terme change de poste — sans lui, Marriott
     gardait 23 M$ de dette pour 14 995 pendant 7 jours.
+    v17 = D226 : une clôture du 1er au 7 janvier change d'exercice — sans lui,
+    Snap-on gardait un 2025 vide pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v16"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v17"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

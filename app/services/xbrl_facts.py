@@ -87,6 +87,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -615,22 +616,57 @@ def fiscal_year_ends(facts: dict[str, Any] | None) -> frozenset[str]:
     return frozenset(ends)
 
 
-def _off_closing(row: dict[str, Any], closings: frozenset[str] | None, years: set[str]) -> bool:
+# Une clôture « au samedi le plus proche du 31 décembre » tombe tantôt fin
+# décembre, tantôt du 1er au 7 janvier : rangés par année civile, deux exercices
+# partagent alors une année, le plus récent dépôt efface l'autre et l'année
+# voisine reste vide (Snap-on 2025, Johnson & Johnson 2022). Mesuré sur toute
+# l'archive de la SEC : `docs/phase0/exercice-53-semaines.md` (D226).
+JANUARY_SPILL_DAYS = 7
+
+
+def fiscal_year_of(end: Any) -> int | None:
+    """Exercice d'une clôture : son année civile, sauf du 1er au 7 janvier, où
+    c'est l'année qui vient de finir. Seule règle d'exercice des comptes : le
+    chemin Yahoo et les prévisions comparées à un exercice la partagent."""
+    text = str(end)
+    try:
+        year = int(text[:4])
+    except ValueError:
+        return None
+    spills = text[4:8] == "-01-" and text[8:10] <= f"{JANUARY_SPILL_DAYS:02d}"
+    return year - 1 if spills else year
+
+
+def _off_closing(
+    row: dict[str, Any], closings: frozenset[str] | None, years: set[int | None]
+) -> bool:
     """Vrai si l'instant est daté hors clôture d'une année qui EN A une connue.
     Une année sans clôture connue (exercice transitoire, comparatif ancien)
     garde l'ancien choix."""
     if not closings:
         return False
     end = str(row.get("end"))
-    return end not in closings and end[:4] in years
+    return end not in closings and _year_of(row, closings) in years
 
 
-def _year_of(row: dict[str, Any]) -> int | None:
-    end = row.get("end")
-    try:
-        return int(str(end)[:4])
-    except (TypeError, ValueError):
+@lru_cache(maxsize=64)
+def _closes_in_early_january(closings: frozenset[str]) -> bool:
+    return any(fiscal_year_of(c) != int(c[:4]) for c in closings)
+
+
+def _year_of(row: dict[str, Any], closings: frozenset[str] | None) -> int | None:
+    """La règle ne vaut que chez un émetteur qui clôt parfois début janvier :
+    ailleurs, un instant du 1er janvier est un bilan d'ouverture et garde son
+    année civile. Sans cette condition, 118 déposants bougeaient à tort ;
+    exiger que l'instant soit lui-même une clôture connue perdait les bilans
+    d'avant le XBRL (2009-01-03)."""
+    end = str(row.get("end"))
+    if not end[:4].isdigit():
         return None
+    year = fiscal_year_of(end)
+    if year != int(end[:4]) and not _closes_in_early_january(closings or frozenset()):
+        return int(end[:4])
+    return year
 
 
 # Formulaires dont un fait annuel est recevable : les RAPPORTS FINANCIERS
@@ -880,7 +916,7 @@ def series_for_tag(
     node = tax_facts.get(tag)
     if not node:
         return {}, skipped
-    closing_years = {c[:4] for c in closings or ()}
+    closing_years = {fiscal_year_of(c) for c in closings or ()}
 
     expected_currency = _currency_of_unit(expected_unit) if expected_unit else None
     if kind is None:
@@ -915,7 +951,7 @@ def series_for_tag(
             if period_type == INSTANT and _off_closing(row, closings, closing_years):
                 skipped.off_closing += 1
                 continue
-            year = _year_of(row)
+            year = _year_of(row, closings)
             value = _to_float(row.get("val"))
             filed = row.get("filed")
             if year is None or value is None or not filed:
@@ -1153,7 +1189,7 @@ def _earlier_filings(
     déduplication."""
     node = (_facts_of(facts).get(point["taxonomy"]) or {}).get(point["tag_used"]) or {}
     keep = _is_annual_duration if period_type == DURATION else _is_annual_instant
-    closing_years = {c[:4] for c in closings or ()}
+    closing_years = {fiscal_year_of(c) for c in closings or ()}
     out = []
     for row in (node.get("units") or {}).get(unit) or ():
         value = _to_float(row.get("val"))
@@ -1161,7 +1197,7 @@ def _earlier_filings(
         if (
             value is None or not filed or filed >= point["filed"]
             or not _is_annual_report(row) or not keep(row)
-            or _year_of(row) != point["year"]
+            or _year_of(row, closings) != point["year"]
             or (period_type == INSTANT and _off_closing(row, closings, closing_years))
         ):
             continue
@@ -1509,7 +1545,7 @@ def debt_maturities(
     à trois exercices, qui n'existe dans aucun bilan. Aucune somme.
     """
     gaap = _facts_of(facts).get(USGAAP) or {}
-    years = {end[:4] for end in closings}
+    years = {fiscal_year_of(end) for end in closings}
     found: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
     for family, suffixes in _MATURITY_FAMILIES.items():
         for tranche, suffix in zip(MATURITY_TRANCHES, suffixes):

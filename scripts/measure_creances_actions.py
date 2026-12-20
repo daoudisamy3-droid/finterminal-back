@@ -36,7 +36,7 @@ I2_MIN_PAIRS = 10
 
 def points(gaap: dict[str, Any], tag: str, unit: str, closings: frozenset[str]) -> dict[tuple[str, str], float]:
     """{(clôture, dépôt): valeur} des rapports annuels, hors clôture écarté."""
-    years = {c[:4] for c in closings}
+    years = {xf.fiscal_year_of(c) for c in closings}
     out: dict[tuple[str, str], float] = {}
     for row in ((gaap.get(tag) or {}).get("units") or {}).get(unit) or ():
         if (row.get("start") or not xf._is_annual_report(row) or row.get("val") is None

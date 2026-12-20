@@ -58,7 +58,9 @@ logger = logging.getLogger(__name__)
 # v10 : un 10-K sans nombre de clôture ne reçoit plus la raison des 20-F (D169).
 # v11 : les fondamentaux lus passent en v16 (D224) : Domino's était servi à −0,1
 # fois l'EBITDA de dette nette pour 4,5 déposé.
-QUALITY_CACHE_VERSION = "v11"
+# v12 : les fondamentaux lus passent en v17 (D226) : Snap-on n'avait aucun
+# critère de Piotroski, son exercice 2025 étant rangé en 2026.
+QUALITY_CACHE_VERSION = "v12"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 00:30 UTC",
-      "reveil_precedent": "D224 : la dette est lue au bon poste, Domino's et Boeing compris",
-      "reveil_prochain": "F150, puis D225 à D232 : les corrections de l'audit des données.",
+      "mis_a_jour": "2026-12-20 02:23 UTC",
+      "reveil_precedent": "D226 : les années de comptes perdues des sociétés qui clôturent début janvier sont retrouvées",
+      "reveil_prochain": "F151, puis D224-2, D226-2, D228 à D232 : les corrections de l'audit des données.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 535 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 588 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 17 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 00:28 UTC", "valeur": 1 }
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 589 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 16 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 02:23 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -906,7 +906,7 @@
     { "ref": "D224", "type": "dette", "titre": "Dette : mauvais poste lu, ou part courante comptée deux fois", "etat": "LIVRÉ", "pr": "#1271", "note": "La dette de 99 sociétés est lue au bon poste : Domino's passe de presque rien à 4,5 fois son bénéfice brut d'exploitation, Boeing de 62 à 54 milliards." },
     { "ref": "D224-2", "type": "dette", "titre": "Dette : un même poste veut dire deux choses selon la société", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés (Corpay, Exelon), une partie de la dette est encore comptée deux fois. Aucune règle sûre pour l'instant." },
     { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "LIVRÉ", "pr": "#1273", "note": "3 sociétés sur 16 mesurées avaient leurs prévisions étiquetées dans la monnaie des comptes (VALE3.SA, INFY.NS, TSM) ; la monnaie des prévisions est maintenant celle que la source donne, ou vide." },
-    { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés qui clôturent début janvier, une année entière disparaît des comptes." },
+    { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "LIVRÉ", "pr": "#1274", "note": "228 sociétés qui clôturent début janvier retrouvent leurs années de comptes : Snap-on 2025, Johnson & Johnson 2022. Aucune autre ne bouge. Le filtre d'actions suivra à sa mise à jour manuelle." },
     { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "PRÊT", "pr": "—", "note": "Le bénéfice de Booking manque depuis 2015, donc son PER aussi." },
     { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "BLOQUÉ", "pr": "—", "note": "Les ratios du filtre datent de septembre. La mise à jour se lance à la main, après les corrections et avec ton accord." },
     { "ref": "D228", "type": "dette", "titre": "Valorisation relative : le multiple « courant » est celui du dernier exercice clos", "etat": "PRÊT", "pr": "—", "note": "Le PER affiché comme actuel utilise la dernière année publiée, pas les 12 derniers mois." },
@@ -919,6 +919,7 @@
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
     { "ref": "F149", "type": "lot", "titre": "Front : montrer les montants d'administrateurs publiés sous un nom propre à la société", "etat": "LIVRÉ", "pr": "front#301", "note": "Comme pour les dirigeants : chaque montant sous la ligne de l'administrateur. Cas : Femasys, Natural Alternatives." },
     { "ref": "F150", "type": "lot", "titre": "Front : dire pourquoi un coût de la dette est refusé", "etat": "LIVRÉ", "pr": "front#302", "note": "Fiche d'une action, Valorisation : l'écran dit pourquoi le coût de la dette n'est pas défini et montre le quotient écarté. Cas : Rocket Lab (91,64 %), Elbit Systems." },
+    { "ref": "F151", "type": "lot", "titre": "Front : nommer en français ce qui manque au coût du capital", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Valorisation : l'écran montre des codes techniques et dit « absent » d'un chiffre refusé. Cas : Rocket Lab, Navan." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -933,6 +934,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 02:23 UTC", "etape": "Années de comptes perdues (D226)", "resultat": "Chez 228 sociétés qui clôturent début janvier, une année en effaçait une autre. Johnson & Johnson : le bénéfice croît de 14,3 % par an sur trois ans, pas 8,7 %. Snap-on retrouve 2025. 4 266 sociétés témoins : aucune ne bouge. Une première règle, trop large, a été refusée par la mesure.", "suite": "F151, D224-2, D226-2." },
     { "date": "2026-12-20 00:30 UTC", "etape": "Dette lue au mauvais poste (D224)", "resultat": "99 sociétés changent de dette au dernier exercice, 40 de plus de 5 %. Domino's paraissait sans dette, elle en porte 4,8 milliards. La correction proposée par l'audit a été refusée par la mesure, une plus étroite est retenue. Échantillon de contrôle court : 30 sociétés.", "suite": "F150, D225, D224-2." },
     { "date": "2026-12-19 19:50 UTC", "etape": "Gouvernance : un titre collé à l'avis du conseil (D212-14)", "resultat": "Chez Mastercard, une résolution n'avait pas d'intitulé et une autre manquait : les deux sont lues. Aucun avis ne change. Preuve courte : seul Mastercard avait cette forme parmi les documents nouveaux.", "suite": "D203-29, puis R89." },
     { "date": "2026-12-19 17:30 UTC", "etape": "Gouvernance : une fonction à la place d'un nom (D210-11)", "resultat": "QT Imaging, iSpecimen et INNID affichaient « Director » au lieu du nom de l'administrateur : le nom, écrit juste au-dessus, est repris. Aucun montant ne change. Preuve courte : un seul document nouveau avait cette forme.", "suite": "D212-14, D203-29, puis R89." },

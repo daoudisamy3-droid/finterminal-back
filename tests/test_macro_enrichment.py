@@ -1,6 +1,6 @@
 """Tests des helpers purs d'enrichissement macro (FRED / ECB)."""
 
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -188,3 +188,54 @@ def test_momentum_on_retail_sales_says_current_dollars():
 
 def test_momentum_is_reserved_to_the_three_measured_series():
     assert MOMENTUM_SERIES == frozenset({"PAYEMS", "INDPRO", "RSAFS"})
+
+
+# D231 : « 1 an » d'une série hebdomadaire remontait à 53 semaines (371 jours),
+# l'observation « à ou avant » la cible tombant toujours la semaine d'avant.
+def _weekly(start: date, n: int, base: float = 100.0):
+    return [(start + timedelta(days=7 * k), base + k) for k in range(n)]
+
+
+def test_weekly_one_year_is_52_weeks_not_53():
+    # Mercredis du 2025-12-10 au 2026-12-16 (WALCL) : 2026-12-16 -> 2025-12-17.
+    items = _weekly(date(2025, 12, 10), 54)
+    out = build_enriched_indicator(items, is_rate_like=False)
+    assert items[-1][0] == date(2026, 12, 16)
+    assert out["ref_date_1y"] == "2025-12-17"
+    assert out["value_1y_ago"] == pytest.approx(101.0)
+
+
+def test_weekly_six_months_is_nearest_week():
+    items = _weekly(date(2025, 12, 10), 54)
+    out = build_enriched_indicator(items, is_rate_like=False)
+    # cible 2026-06-16 : le mercredi le plus proche est le 2026-06-17.
+    assert out["ref_date_6mo"] == "2026-06-17"
+
+
+def test_daily_series_keeps_the_at_or_before_rule():
+    # Quotidien ouvré : cible un dimanche -> le vendredi d'avant, pas le lundi.
+    days, d = [], date(2025, 11, 1)
+    while d <= date(2026, 12, 20):
+        if d.weekday() < 5:
+            days.append((d, 1.0 + len(days) * 0.001))
+        d += timedelta(days=1)
+    out = build_enriched_indicator(days, is_rate_like=False)
+    assert days[-1][0] == date(2026, 12, 18)  # vendredi ; cible 2025-12-18 (jeudi)
+    assert out["ref_date_1y"] == "2025-12-18"
+    out2 = build_enriched_indicator(days[:-1], is_rate_like=False)  # jeudi 17 -> 2025-12-17
+    assert out2["ref_date_1y"] == "2025-12-17"
+    sunday_target = [p for p in days if p[0] <= date(2026, 12, 14)]  # lundi 14 -> 2025-12-14, dimanche
+    out3 = build_enriched_indicator(sunday_target, is_rate_like=False)
+    assert out3["ref_date_1y"] == "2025-12-12"
+
+
+def test_monthly_series_is_unchanged_and_names_its_reference():
+    items = [(date(2025 + (m // 12), m % 12 + 1, 1), float(m)) for m in range(13)]
+    out = build_enriched_indicator(items, is_rate_like=False)
+    assert out["ref_date_1y"] == "2025-01-01"
+    assert out["value_1y_ago"] == 0.0
+
+
+def test_missing_reference_has_no_ref_date():
+    out = build_enriched_indicator([(date(2026, 5, 1), 1.0)], is_rate_like=False)
+    assert out["ref_date_1y"] is None

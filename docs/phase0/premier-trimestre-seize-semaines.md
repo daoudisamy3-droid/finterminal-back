@@ -3,9 +3,10 @@
 Protocole écrit et commité **avant** la lecture de l'archive et de Yahoo (§1 à
 §4) ; les résultats sont ajoutés après, sans toucher aux seuils.
 
-    python -m scripts.measure_trimestre_seize_semaines --extract   # archive SEC
-    python -m scripts.measure_trimestre_seize_semaines --fetch     # trimestres Yahoo
-    python -m scripts.measure_trimestre_seize_semaines             # relit et juge
+    python -m scripts.measure_trimestre_seize_semaines --protocol 3 --extract   # archive SEC
+    python -m scripts.measure_trimestre_seize_semaines --protocol 3             # relit et juge
+
+`--protocol 1` et `2` rejouent les deux premiers, refusés.
 
 ## 1. Le défaut
 
@@ -57,7 +58,7 @@ tombe : rien n'est servi de neuf, seule l'absence est nommée. Les retraits pour
 
 ## 5. Premier protocole : refusé (lu le 2026-12-20)
 
-    python -m scripts.measure_trimestre_seize_semaines --first
+    python -m scripts.measure_trimestre_seize_semaines --protocol 1
 
 | critère | mesuré | verdict |
 |---|---|---|
@@ -95,3 +96,38 @@ titres, cinq postes), d'où H4.
 
 Les cinq tiennent : la règle est codée. Sinon aucune valeur neuve n'est servie,
 l'absence seule est nommée, et il n'y a pas de troisième protocole sur ces titres.
+
+## 7. Second protocole : refusé (lu le 2026-12-20)
+
+| critère | mesuré | verdict |
+|---|---|---|
+| H1 | 920 triplets neufs concordants sur 941, 97,77 %, contre 96,75 % ; 18 émetteurs | passe |
+| H2 | `MC`, 110 jours en 2014 : l'exercice est coupé par l'introduction en bourse | **échoue** |
+| H3 | 12 sur 12 | passe |
+| H4 | 12 cases pour 20 : Yahoo n'a pas de colonne assez proche pour 51 autres | **échoue** |
+| H5 | aucune | passe |
+
+Conformément au §6, rien n'est codé sur cette lecture, et ces titres ne jugent plus.
+`ESCA` sort de la règle à raison : c'est son **deuxième** trimestre qui dure 16 semaines.
+
+## 8. Troisième protocole, écrit et commité avant sa lecture
+
+Seize semaines pleines font **exactement 111 jours** entre les deux bornes ; les sept
+émetteurs du §5 n'ont jamais une autre durée, et la période de `MC` en fait 110. La
+règle devient : 111 jours, au lendemain d'une clôture annuelle de la même balise.
+Elle est jugée sur **d'autres émetteurs** : toute l'archive, moins les 5 804 déjà
+lus. Deux témoins, aucun n'est Yahoo :
+
+- le cumul de neuf mois, pour les seuls émetteurs à trimestre de 16 semaines ;
+- le **rapport annuel** : jusqu'en 2020 il republiait les trimestres. Même balise,
+  mêmes bornes, valeur du 10-K contre valeur du 10-Q. Ce témoin n'a jamais été lu.
+
+| critère | quoi | seuil |
+|---|---|---|
+| J1 | triplets neufs concordants | au plus 2 points sous les déjà recoupés, ≥ 30 triplets, ≥ 5 émetteurs |
+| J2 | trimestres de 16 semaines égaux à celui du rapport annuel (1 %) | ≥ 95 %, ≥ 30 cases, ≥ 5 émetteurs |
+| J3 | trimestre long servi sans aucun triplet concordant chez l'émetteur, archive entière | 0 |
+| J4 | valeur déjà servie qui change, archive entière | 0 |
+
+Les quatre tiennent : la règle est codée. Sinon aucune valeur neuve n'est servie,
+et c'est la dernière lecture de l'archive pour cette question.

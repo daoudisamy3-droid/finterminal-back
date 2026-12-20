@@ -1,10 +1,10 @@
 """D235 : le premier trimestre de 16 semaines, et les cumuls de 24 et 36 semaines.
 
-    python -m scripts.measure_trimestre_seize_semaines --extract
-    python -m scripts.measure_trimestre_seize_semaines --fetch
-    python -m scripts.measure_trimestre_seize_semaines
+    python -m scripts.measure_trimestre_seize_semaines --protocol 3 --extract
+    python -m scripts.measure_trimestre_seize_semaines --protocol 3
 
-`--first` rejoue le premier protocole, refuse (§5).
+`--protocol 1` et `2` rejouent les deux premiers, refusés ; `--fetch` regèle Yahoo,
+que le troisième ne lit pas.
 
 Protocole et critères : `docs/phase0/premier-trimestre-seize-semaines.md`. Les deux
 règles sont posées ICI, pour que la mesure se rejoue une fois le module corrigé.
@@ -30,16 +30,22 @@ from scripts.measure_cumuls_semaines import ARCHIVE, KNOWN, TICKERS, WORKERS  # 
 from scripts.measure_cumuls_semaines_depots import rows_of  # noqa: E402
 from scripts.measure_douze_mois import frame  # noqa: E402
 
-OUT = Path("docs/phase0/premier-trimestre-seize-semaines.json")
-OUT_FIRST = Path("docs/phase0/premier-trimestre-seize-semaines-refuse.json")
+OUTS = {
+    1: Path("docs/phase0/premier-trimestre-seize-semaines-refuse.json"),
+    2: Path("docs/phase0/premier-trimestre-seize-semaines.json"),
+    3: Path("docs/phase0/premier-trimestre-seize-semaines-autres.json"),
+}
 YAHOO = Path("docs/phase0/premier-trimestre-seize-semaines-yahoo.json")
 SINCE = "2025-03-01"
 NEAREST_DAYS = 35
 #: Trimestre, six mois, neuf mois, puis le trimestre long et s'il doit commencer
 #: au lendemain d'une clôture annuelle de la même balise.
 OLD = ((80, 100), (170, 195), (260, 285), None, False)
-FIRST = ((80, 100), (160, 200), (245, 285), (105, 120), False)
-NEW = ((80, 100), (160, 200), (245, 285), (108, 114), True)
+RULES = {
+    1: ((80, 100), (160, 200), (245, 285), (105, 120), False),
+    2: ((80, 100), (160, 200), (245, 285), (108, 114), True),
+    3: ((80, 100), (160, 200), (245, 285), (111, 111), True),
+}
 #: Trimestre lu par le premier protocole : juste ou faux, il ne juge plus rien.
 READ_ALREADY = ("JACK", "2026-01-18")
 LABELS = {
@@ -89,6 +95,15 @@ def quarters(tags: dict[str, list[dict[str, Any]]], rule: Any) -> dict[str, dict
     return merged
 
 
+def republished(rows: list[dict[str, Any]], rule: Any) -> list[list[Any]]:
+    """Trimestres longs que le rapport annuel republie : [fin, 10-Q, 10-K]."""
+    annual = xq._dedupe([r for r in rows if xq._form(r) in xf.ANNUAL_REPORT_FORMS])
+    there = {(str(r["start"])[:10], str(r["end"])[:10]): float(r["val"]) for r in annual}
+    return [[key[1], float(r["val"]), there[key]] for r in singles(rows, rule)
+            if xq._in(xq._days(r), rule[3])
+            and (key := (str(r["start"])[:10], str(r["end"])[:10])) in there]
+
+
 def odd(rows: list[dict[str, Any]], rule: Any) -> bool:
     """Un fait que seule la règle candidate lit."""
     def seen(r: Any) -> int:
@@ -105,7 +120,7 @@ def read_slice(ciks: list[int], rule: Any) -> tuple[Counter[str], list[dict[str,
             if b'"10-Q"' not in body:
                 continue
             line: dict[str, Any] = {"cik": cik, "triplets": [], "long": [], "changed": [],
-                                    "removed": [], "served": {}}
+                                    "removed": [], "served": {}, "republished": []}
             for name in xq.QUARTER_CONCEPTS:
                 tags = {t: rows for t in xf.CONCEPTS[name].usgaap if (rows := rows_of(body, t))}
                 for tag, rows in tags.items():
@@ -114,6 +129,7 @@ def read_slice(ciks: list[int], rule: Any) -> tuple[Counter[str], list[dict[str,
                     if odd(rows, rule):
                         line["triplets"] += [[tag, end, s] for end, s in
                                              triplets(rows, rule).items() if end not in before]
+                        line["republished"] += [[tag, *x] for x in republished(rows, rule)]
                 if not any(odd(rows, rule) for rows in tags.values()):
                     continue
                 old, new = quarters(tags, OLD), quarters(tags, rule)
@@ -131,9 +147,14 @@ def read_slice(ciks: list[int], rule: Any) -> tuple[Counter[str], list[dict[str,
     return control, out
 
 
-def extract(rule: Any, target: Path) -> int:
+def extract(protocol: int) -> int:
+    rule = RULES[protocol]
     started = time.time()
     ciks = [r["cik"] for r in json.loads(KNOWN.read_text(encoding="utf-8"))["issuers"]]
+    known = set(ciks)
+    if protocol == 3:  # toute l'archive ; seuls les émetteurs jamais lus jugent
+        with zipfile.ZipFile(ARCHIVE) as zf:
+            ciks = sorted(int(Path(n).stem[3:13]) for n in zf.namelist() if n.startswith("CIK"))
     control: Counter[str] = Counter()
     lines = []
     with ProcessPoolExecutor(WORKERS) as pool:
@@ -149,9 +170,10 @@ def extract(rule: Any, target: Path) -> int:
             symbols.setdefault(int(row[at["cik"]]), row[at["ticker"]])
     for r in lines:
         r["symbol"] = symbols.get(r["cik"])
+        r["read_already"] = r["cik"] in known
     lines.sort(key=lambda r: r["cik"])
-    target.write_text(json.dumps({"issuers_read": len(ciks), "control": control,
-                                  "issuers": lines}), encoding="utf-8")
+    OUTS[protocol].write_text(json.dumps({"issuers_read": len(ciks), "control": control,
+                                          "issuers": lines}), encoding="utf-8")
     sys.stdout.write(f"{len(lines)} / {len(ciks)} en {time.time() - started:.0f}s\n")
     return 0
 
@@ -170,7 +192,7 @@ def fetch() -> int:
         except Exception as e:  # noqa: BLE001
             return {"error": f"{type(e).__name__}: {e}"}
 
-    issuers = json.loads(OUT.read_text(encoding="utf-8"))["issuers"]
+    issuers = json.loads(OUTS[2].read_text(encoding="utf-8"))["issuers"]
     symbols = [r["symbol"] for r in issuers if r["symbol"] and recent(r)]
     with ThreadPoolExecutor(4) as pool:
         out = dict(zip(symbols, pool.map(read, symbols)))
@@ -192,8 +214,9 @@ def column_of(cells: dict[str, float], end: str, first: bool) -> float | None:
     return cells[best] if near else None
 
 
-def judge(source: Path, first: bool) -> int:
-    data = json.loads(source.read_text(encoding="utf-8"))
+def judge(protocol: int) -> int:
+    first = protocol == 1
+    data = json.loads(OUTS[protocol].read_text(encoding="utf-8"))
     yahoo = json.loads(YAHOO.read_text(encoding="utf-8"))
     issuers = data["issuers"]
     new = [(r["cik"], *t) for r in issuers for t in r["triplets"]]
@@ -240,16 +263,43 @@ def judge(source: Path, first: bool) -> int:
     return 0
 
 
+def judge_others() -> int:
+    """Troisième protocole : les émetteurs jamais lus, et le témoin du rapport annuel."""
+    data = json.loads(OUTS[3].read_text(encoding="utf-8"))
+    issuers, control = data["issuers"], data["control"]
+    fresh = [r for r in issuers if not r["read_already"]]
+    long_ones = [r for r in fresh if r["long"]]
+    new = [(r["cik"], t[2]) for r in long_ones for t in r["triplets"]]
+    ok = sum(status == xq.CHECK_CONCORDANT for _, status in new)
+    pairs = [(r["cik"], *x) for r in fresh for x in r["republished"]]
+    wrong = [x for x in pairs if not xq.concordant(x[3], x[4])]
+    sys.stdout.write(json.dumps({
+        "issuers_read": data["issuers_read"], "fresh_with_long_quarter": len(long_ones),
+        "J1_new_pct": round(100 * ok / len(new), 2) if new else None,
+        "J1_control_pct": round(100 * control["concordant"] / sum(control.values()), 2),
+        "J1_size": [len(new), len({c for c, _ in new})],
+        "J2_agree_pct": round(100 * (1 - len(wrong) / len(pairs)), 2) if pairs else None,
+        "J2_size": [len(pairs), len({x[0] for x in pairs})], "J2_disagreements": wrong,
+        "J3_long_without_a_concordant_triplet": [
+            [r["cik"], r["symbol"], r["long"]] for r in issuers if r["long"]
+            and not any(t[2] == xq.CHECK_CONCORDANT for t in r["triplets"])],
+        "J4_changed": [[r["cik"], *x] for r in issuers for x in r["changed"]],
+        "removed_for_scale": [[r["cik"], *x] for r in issuers for x in r["removed"]],
+    }) + "\n")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--extract", action="store_true")
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--first", action="store_true")
+    parser.add_argument("--protocol", type=int, choices=(1, 2, 3), default=3)
     args = parser.parse_args()
-    target = OUT_FIRST if args.first else OUT
     if args.extract:
-        return extract(FIRST if args.first else NEW, target)
-    return fetch() if args.fetch else judge(target, args.first)
+        return extract(args.protocol)
+    if args.fetch:
+        return fetch()
+    return judge_others() if args.protocol == 3 else judge(args.protocol)
 
 
 if __name__ == "__main__":

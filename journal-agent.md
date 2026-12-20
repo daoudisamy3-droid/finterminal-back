@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 06:50 UTC — pilote local (Sonnet) : D231, « 1 an » des séries hebdomadaires (`#1280`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D230 livrée (back), aucune ligne `F…` `PRÊT`, donc première dette back à la portée de Sonnet : D231 (D228 et D229 demandent de la conception, laissées).
+- **Mesuré** : bilan de la Fed (WALCL) au 2026-12-16, référence 2025-12-10 (371 j) +3,22 % contre 2025-12-17 (364 j) +2,94 % (`docs/phase0/variation-hebdo-gel.json`, `scripts/measure_variation_hebdo.py`).
+- **Fait** : une série hebdomadaire (huit derniers écarts de 6 à 8 jours) prend l'observation la plus proche ; les autres cadences gardent « à ou avant » ; `ref_date_3mo/6mo/1y` servis.
+- **État** : `#1280` ouverte, CI verte ; non fusionnée (le pilote s'en charge).
+- **Piège** : `pytest -m "not network"` à la racine ramasse `mesures/fix_test.py`, qui réécrit `tests/test_governance.py` ; lancer sur `tests` et revoir `git status`. Le poste met plus de dix minutes sur la suite entière : laisser la CI trancher.
+- **À relire après déploiement** : un indicateur hebdomadaire (`ref_date_1y` à 364 jours de sa date).
+- **Au réveil suivant** : D232, D233, D203-29 ; D228 et D229 en Opus.
+
 ## 2026-12-20 06:10 UTC — pilote local (Sonnet) : D230, le « depuis le 1er janvier » (`#1279`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F152 déjà `LIVRÉ` (front#304 fusionnée), donc première dette back `PRÊT` à la portée de Sonnet : D230 (D228 demande de la conception, laissée).

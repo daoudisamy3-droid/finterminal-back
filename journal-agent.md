@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 07:00 UTC — pilote local (Opus) : D228, le multiple sur douze mois (`#1281`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D228, première dette back.
+- **Fait** : `ticker_valuation_bands` sert le multiple des douze derniers mois déposés à côté de celui de l'exercice, chacun avec son percentile. Non fusionnée (le pilote s'en charge).
+- **Mesuré** (critères commités avant lecture) : panel neuf contre Yahoo, 168 cellules sur 173 ; résultat net prouvé chez 96,7 % des 2 572 émetteurs d'au moins 1 Md$ ; `GOOGL` exact.
+- **Reste** : les pairs et l'élément exceptionnel (D228-2) ; l'écran (F153, après déploiement) ; cinq écarts du panel neuf non expliqués.
+- **Tests** : 12 neufs et les voisins sur le poste ; la suite entière est celle de la CI.
+- **Pièges** : le pilote refuse `VAR=x commande` et un heredoc avec accolades (passer par Write).
+- **À relire après déploiement** : `ticker_valuation_bands("GOOGL", years=1)` (14,5, percentile 0), `("EOG", years=1)` (environ 9,4).
+- **Au réveil suivant** : F153 une fois D228 en ligne, puis D229 (réemploie `app/services/xbrl_ttm.py`), D232, D233.
+
 ## 2026-12-20 06:50 UTC — pilote local (Sonnet) : D231, « 1 an » des séries hebdomadaires (`#1280`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D230 livrée (back), aucune ligne `F…` `PRÊT`, donc première dette back à la portée de Sonnet : D231 (D228 et D229 demandent de la conception, laissées).

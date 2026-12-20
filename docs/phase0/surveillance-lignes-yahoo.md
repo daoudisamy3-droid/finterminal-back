@@ -88,6 +88,50 @@ portent (une ligne y est « attendue » si au moins un d'eux la sert).
 
 Aucun critère ne se réécrit après lecture sans le dire.
 
+## Résultat — lu le 2026-12-20 à 23:13 UTC, critères inchangés
+
+Gel : `docs/phase0/surveillance-lignes-yahoo.json` (11 titres, 69 libellés sur
+quatre cadres). Protocole commité et poussé avant la lecture (`c6e712fa`,
+premier commit de la branche `dette/d236-4-surveillance-yahoo`).
+
+| critère | mesuré | seuil | verdict |
+|---|---|---|---|
+| C1 — les six de D236 signalées | 6 / 6 en annuel, 6 / 6 en trimestriel, chacune servie sur 0 titre sur 11 | toutes | **passe** |
+| C2 — aucune autre ligne attendue signalée | 0 sur 57 (annuel : 11 + 21 + 14 ; trimestriel : 11) | 0 | **passe** |
+| C3 — lignes attendues à un seul porteur | 0 ; le moins porté : `Depreciation` et `Common Stock Dividend Paid` (4 / 11), `Income Tax Payable` (5 / 11) | ≤ 3 | **passe** |
+| C4 — durée de lecture du panel | 12,0 s (0,6 à 0,9 s par titre, 4,6 s pour le premier) | < 120 s | **passe** |
+
+**Lu en plus, et qui compte pour la suite.**
+
+- La panne dure au 2026-12-20 à 23:13 UTC : les six lignes, sur les 11 titres,
+  en annuel comme en trimestriel. Toutes les autres lignes lues par le dépôt
+  sont servies.
+- `RIO` n'a aucun compte de résultat trimestriel chez Yahoo (Rio Tinto publie
+  par semestre) : 10 titres lus en trimestriel, sans erreur. Une surveillance
+  trimestrielle compte donc sur 10 titres, au-dessus du minimum de 5.
+- Le panel de 11 titres est celui du jour : un titre ajouté ou retiré de la
+  liste suivie le change. Le minimum de 5 titres lus est ce qui garde la
+  règle d'un panel trop mince ; le bloc servi doit dire combien de titres ont
+  été lus.
+
+## Décision appliquée (celle écrite avant : les quatre critères passent)
+
+La surveillance s'écrit en D236-5, comme une seconde étape du job `estimates`,
+avec la règle mesurée ici : une ligne est « absente partout » quand aucun des
+titres lus (au moins 5) ne la sert ; elle « a disparu » quand elle était servie
+au passage précédent. Le bloc de `/health` nomme les deux, avec le nombre de
+titres lus et la date du passage ; `cron-watchdog` ne sort en 1 que sur une
+disparition nouvelle.
+
+**Le premier passage ne verra pas la panne de décembre comme une
+« disparition »** : sans passage précédent, rien n'a disparu. Il la verra comme
+six lignes « absentes partout », ce qui est exact. D236-5 décide s'il faut
+amorcer la référence avec les fixtures d'avant la panne ; cette mesure montre
+que ce serait juste (les 69 libellés y sont servis par au moins un titre, et
+aucune ligne hors des six n'est signalée aujourd'hui).
+
+Ce que ça ne fait pas : aucune ligne de code dans `app/`, aucun job planifié.
+
 Rejouer : `python -m scripts.measure_surveillance_lignes_yahoo --fetch`
 (réseau : Yahoo, depuis le poste) puis
 `python -m scripts.measure_surveillance_lignes_yahoo` (relit le gel

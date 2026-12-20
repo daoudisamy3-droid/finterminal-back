@@ -1,0 +1,954 @@
+{
+ "vu": {
+  "judged": {
+   "total": 19,
+   "equal": 16,
+   "noncurrent": 9
+  },
+  "unjudged": {
+   "no_column_at_end": 4
+  },
+  "Q1": {
+   "judged": 26,
+   "right": 26,
+   "missed": [],
+   "other_perimeter": [
+    "LNC",
+    "LCUT",
+    "SSD",
+    "PTON",
+    "METC",
+    "DDC",
+    "CURR",
+    "CETI",
+    "FLYE"
+   ],
+   "passes": true
+  },
+  "Q2": {
+   "judged": 11,
+   "right": 11,
+   "missed": [],
+   "other_perimeter": [
+    "LNC",
+    "LCUT",
+    "SSD",
+    "PTON",
+    "METC",
+    "DDC",
+    "CETI",
+    "FLYE"
+   ],
+   "passes": true
+  },
+  "Q3": {
+   "judged": 28,
+   "better": 19,
+   "worse": [
+    "FTHM",
+    "CURR"
+   ],
+   "passes": true
+  },
+  "noncurrent": {
+   "judged": 6,
+   "right": 5,
+   "missed": [
+    "CBL"
+   ],
+   "other_perimeter": [
+    "DRI",
+    "SCOR",
+    "ESGH"
+   ]
+  },
+  "all_rows": {
+   "no_proof": 260,
+   "total": 105,
+   "equal": 100,
+   "noncurrent": 56
+  },
+  "lines": [
+   {
+    "symbol": "DIOD",
+    "cik": 29002,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 25666000.0,
+    "C": 1442000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 24224000.0,
+     "current": 31706000.0
+    },
+    "witness": "total",
+    "served": 24224000.0,
+    "error_before": 0.5153227248346147,
+    "error_after": 0.5411049526193457
+   },
+   {
+    "symbol": "LNC",
+    "cik": 59558,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 6262000000.0,
+    "C": 400000000.0,
+    "CLC": null,
+    "DC": 400000000.0,
+    "ST": null,
+    "yahoo": {
+     "long": 6031000000.0,
+     "current": 400000000.0
+    },
+    "witness": "other_perimeter",
+    "served": 5862000000.0,
+    "error_before": 0.03591976364484528,
+    "error_after": 0.026278961281293735
+   },
+   {
+    "symbol": "EACO",
+    "cik": 784539,
+    "year": 2026,
+    "end": "2026-08-31",
+    "verdict": "equal",
+    "T": 4079000.0,
+    "C": 4079000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 4079000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "NC",
+    "cik": 789933,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 100838000.0,
+    "C": null,
+    "CLC": 9080000.0,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 91815000.0,
+     "current": 9080000.0
+    },
+    "witness": "total",
+    "served": 91758000.0,
+    "error_before": 0.08942960503493731,
+    "error_after": 0.0005649437534070073
+   },
+   {
+    "symbol": "LCUT",
+    "cik": 874396,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 135000000.0,
+    "C": 5022000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 180032000.0,
+     "current": 5022000.0
+    },
+    "witness": "other_perimeter",
+    "served": 129978000.0,
+    "error_before": 0.24334518572957084,
+    "error_after": 0.2704832103061809
+   },
+   {
+    "symbol": "CBL",
+    "cik": 910612,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 2170785000.0,
+    "C": 2235582.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 2170785000.0,
+     "current": null
+    },
+    "witness": "total",
+    "served": 2170785000.0,
+    "error_before": 0.0010298495705470601,
+    "error_after": 0.0010298495705470601
+   },
+   {
+    "symbol": "SSD",
+    "cik": 920371,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 300000000.0,
+    "C": 15000000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 355509000.0,
+     "current": 15000000.0
+    },
+    "witness": "other_perimeter",
+    "served": 285000000.0,
+    "error_before": 0.14981822303911646,
+    "error_after": 0.1903030695610633
+   },
+   {
+    "symbol": "AEIS",
+    "cik": 927003,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 567500000.0,
+    "C": 567500000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 567500000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "DRI",
+    "cik": 940944,
+    "year": 2026,
+    "end": "2026-05-31",
+    "verdict": "noncurrent",
+    "T": 1637700000.0,
+    "C": 693600000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 1673700000.0,
+     "current": 693600000.0
+    },
+    "witness": "other_perimeter",
+    "served": 1637700000.0,
+    "error_before": 0.01520719807375491,
+    "error_after": 0.01520719807375491
+   },
+   {
+    "symbol": "CEPL",
+    "cik": 1009759,
+    "year": 2026,
+    "end": "2026-03-31",
+    "verdict": "equal",
+    "T": 25320000.0,
+    "C": 25320000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 25320000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "INIS",
+    "cik": 1038277,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 1931696.0,
+    "C": 162715.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 1768981.0,
+     "current": 162715.0
+    },
+    "witness": "total",
+    "served": 1768981.0,
+    "error_before": 0.08423426874622093,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "WKSP",
+    "cik": 1096275,
+    "year": 2023,
+    "end": "2023-12-31",
+    "verdict": "equal",
+    "T": 5300000.0,
+    "C": 5300000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 5302192.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 0.9991731721521967,
+    "error_after": 0.0004134139239016618
+   },
+   {
+    "symbol": "EXC",
+    "cik": 1109357,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 49428000000.0,
+    "C": 1665000000.0,
+    "CLC": 1665000000.0,
+    "DC": null,
+    "ST": 612000000.0,
+    "yahoo": {
+     "long": 47803000000.0,
+     "current": 2277000000.0
+    },
+    "witness": "total",
+    "served": 47763000000.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "SCOR",
+    "cik": 1158172,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 41547000.0,
+    "C": 2300000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 39297000.0,
+     "current": null
+    },
+    "witness": "other_perimeter",
+    "served": 41547000.0,
+    "error_before": 0.11578491996844543,
+    "error_after": 0.11578491996844543
+   },
+   {
+    "symbol": "CPAY",
+    "cik": 1175454,
+    "year": 2022,
+    "end": "2022-12-31",
+    "verdict": "total",
+    "T": 7036894000.0,
+    "C": 2314056000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 4722838000.0,
+     "current": 2314056000.0
+    },
+    "witness": "total",
+    "served": 4722838000.0,
+    "error_before": 0.328846221074241,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "SONM",
+    "cik": 1178697,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 5065000.0,
+    "C": 5065000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 5065000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "BGDE",
+    "cik": 1218683,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 25184363.0,
+    "C": 25184363.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 25184363.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "PLOW",
+    "cik": 1287213,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 144018000.0,
+    "C": 7416000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 5000000.0,
+    "yahoo": {
+     "long": 135162000.0,
+     "current": 16600000.0
+    },
+    "witness": "total",
+    "served": 136602000.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "DBI",
+    "cik": 1319947,
+    "year": 2026,
+    "end": "2026-01-31",
+    "verdict": "noncurrent",
+    "T": 428206000.0,
+    "C": 6750000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 428206000.0,
+     "current": 6750000.0
+    },
+    "witness": "noncurrent",
+    "served": 428206000.0,
+    "error_before": 0.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "IRDM",
+    "cik": 1418819,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 1757124000.0,
+    "C": 3402000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 3402000.0,
+    "yahoo": {
+     "long": 1757124000.0,
+     "current": 3402000.0
+    },
+    "witness": "noncurrent",
+    "served": 1757124000.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "QRHC",
+    "cik": 1442236,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 63999000.0,
+    "C": 1015000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 63999000.0,
+     "current": 1015000.0
+    },
+    "witness": "noncurrent",
+    "served": 63999000.0,
+    "error_before": 0.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "IZEA",
+    "cik": 1495231,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 9106.0,
+    "C": 9106.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 9106.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "CBDY",
+    "cik": 1586554,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 7604276.0,
+    "C": 7604276.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 986.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 15423.494929006085,
+    "error_after": 7711.2474645030425
+   },
+   {
+    "symbol": "PTON",
+    "cik": 1639825,
+    "year": 2026,
+    "end": "2026-06-30",
+    "verdict": "total",
+    "T": 1330000000.0,
+    "C": 10000000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 1289100000.0,
+     "current": 10000000.0
+    },
+    "witness": "other_perimeter",
+    "served": 1320000000.0,
+    "error_before": 0.031483334616272805,
+    "error_after": 0.023785697790778233
+   },
+   {
+    "symbol": "DBGI",
+    "cik": 1668010,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 6124749.0,
+    "C": 6124749.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 6124749.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "METC",
+    "cik": 1687187,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 467556000.0,
+    "C": 56000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 451361000.0,
+     "current": 56000.0
+    },
+    "witness": "other_perimeter",
+    "served": 467500000.0,
+    "error_before": 0.035875919604268336,
+    "error_after": 0.035751865791496557
+   },
+   {
+    "symbol": "GHG",
+    "cik": 1724755,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 256200000.0,
+    "C": 56800000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 199400000.0,
+     "current": 56800000.0
+    },
+    "witness": "total",
+    "served": 199400000.0,
+    "error_before": 0.22170179547228727,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "FTHM",
+    "cik": 1753162,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 5586000.0,
+    "C": 5506000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 80000.0,
+     "current": 20612000.0
+    },
+    "witness": "total",
+    "served": 80000.0,
+    "error_before": 0.4639474192924802,
+    "error_after": 0.7300405953991881
+   },
+   {
+    "symbol": "XRX",
+    "cik": 1770450,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 4016000000.0,
+    "C": 231000000.0,
+    "CLC": null,
+    "DC": 231000000.0,
+    "ST": null,
+    "yahoo": {
+     "long": 4016000000.0,
+     "current": 231000000.0
+    },
+    "witness": "noncurrent",
+    "served": 4016000000.0,
+    "error_before": 0.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "PINE",
+    "cik": 1786117,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 377739000.0,
+    "C": 100000000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 377739000.0,
+     "current": null
+    },
+    "witness": "total",
+    "served": 277739000.0,
+    "error_before": 0.2647330564225563,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "DDC",
+    "cik": 1808110,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 4425930.0,
+    "C": 549012.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 37430000.0,
+    "yahoo": {
+     "long": 157862151.0,
+     "current": 452387866.0
+    },
+    "witness": "other_perimeter",
+    "served": 3876918.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "CLDI",
+    "cik": 1855485,
+    "year": 2023,
+    "end": "2023-12-31",
+    "verdict": "noncurrent",
+    "T": 2060000.0,
+    "C": 807000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 2060000.0,
+     "current": 807000.0
+    },
+    "witness": "noncurrent",
+    "served": 2060000.0,
+    "error_before": 0.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "CURR",
+    "cik": 1862935,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 1150386.0,
+    "C": 1150386.0,
+    "CLC": null,
+    "DC": 4599488.0,
+    "ST": 7549296.0,
+    "yahoo": {
+     "long": 4599488.0,
+     "current": 12188401.0
+    },
+    "witness": "other_perimeter",
+    "served": 0.0,
+    "error_before": 0.6574986884890649,
+    "error_after": 0.7260234446391681
+   },
+   {
+    "symbol": "ESGH",
+    "cik": 1883835,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "noncurrent",
+    "T": 1139629.0,
+    "C": 178793.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 6421809.0
+    },
+    "witness": "other_perimeter",
+    "served": 1139629.0,
+    "error_before": 0.794696167388348,
+    "error_after": 0.794696167388348
+   },
+   {
+    "symbol": "NCI",
+    "cik": 1916331,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 4756671.0,
+    "C": 4756671.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 4756671.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "CETI",
+    "cik": 1935092,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 2949481.0,
+    "C": 904315.0,
+    "CLC": null,
+    "DC": 3486916.0,
+    "ST": null,
+    "yahoo": {
+     "long": 1390065.0,
+     "current": 1559416.0
+    },
+    "witness": "other_perimeter",
+    "served": 2045166.0,
+    "error_before": 1.1822134131394642,
+    "error_after": 0.8756120144527122
+   },
+   {
+    "symbol": "ZYBT",
+    "cik": 1975641,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "total",
+    "T": 9550000.0,
+    "C": 700000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 65100000.0,
+    "yahoo": {
+     "long": 8850000.0,
+     "current": 65800000.0
+    },
+    "witness": "total",
+    "served": 8850000.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "FLYE",
+    "cik": 1975940,
+    "year": 2026,
+    "end": "2026-03-31",
+    "verdict": "total",
+    "T": 5975480.0,
+    "C": 93980.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 1945442.0,
+     "current": 4030038.0
+    },
+    "witness": "other_perimeter",
+    "served": 5881500.0,
+    "error_before": 0.015727606819870538,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "TLIH",
+    "cik": 1982012,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 16953000.0,
+    "C": 16953000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 16953000.0,
+    "yahoo": {
+     "long": null,
+     "current": 16953000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "FATN",
+    "cik": 1993400,
+    "year": 2026,
+    "end": "2026-03-31",
+    "verdict": "total",
+    "T": 4624283.0,
+    "C": 391397.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": 4232886.0,
+     "current": 391397.0
+    },
+    "witness": "total",
+    "served": 4232886.0,
+    "error_before": 0.08463949978839963,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "FUSE",
+    "cik": 2033383,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 300000.0,
+    "C": 300000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 342000.0,
+    "yahoo": {
+     "long": null,
+     "current": 642000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "HCHL",
+    "cik": 2046656,
+    "year": 2025,
+    "end": "2025-08-31",
+    "verdict": "equal",
+    "T": 3159319.0,
+    "C": 3159319.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 3159319.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   },
+   {
+    "symbol": "AGCC",
+    "cik": 2060016,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 18498.0,
+    "C": 18498.0,
+    "CLC": null,
+    "DC": null,
+    "ST": 12470000.0,
+    "yahoo": {
+     "long": null,
+     "current": 12488498.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": null,
+    "error_after": null
+   },
+   {
+    "symbol": "LLYVA",
+    "cik": 2078416,
+    "year": 2025,
+    "end": "2025-12-31",
+    "verdict": "equal",
+    "T": 1666546000.0,
+    "C": 1666546000.0,
+    "CLC": null,
+    "DC": null,
+    "ST": null,
+    "yahoo": {
+     "long": null,
+     "current": 1666546000.0
+    },
+    "witness": "total",
+    "served": 0.0,
+    "error_before": 1.0,
+    "error_after": 0.0
+   }
+  ]
+ }
+}

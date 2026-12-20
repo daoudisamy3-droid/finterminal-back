@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 08:20 UTC — pilote local (Opus) : D228-2, les pairs comparés sur douze mois (`#1283`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front, donc la première dette back : D228-2, partie (1).
+- **Fait** : `ticker_relative_valuation` sert dans `peers.ttm` la cible et ses pairs tous sur douze mois. Un pair sans fenêtre prouvée sort, nommé. Non fusionnée (le pilote s'en charge).
+- **Mesuré** (critères commités avant lecture) : douze titres, 29 médianes sur 32 gardées, 88,4 % des pairs, deux signes inversés. `EOG` : EV/EBITDA +25,0 % sur l'exercice, +1,1 % sur douze mois.
+- **Découpé** : D228-3 (bénéfice exceptionnel), D234 (trimestres de douze semaines, `PEP` refusé), F154 (l'écran).
+- **Non reproduit** : le `missing_inputs` relevé à F153 sur `RIO` ; la production sert `not_us_gaap_usd`, et `GMED` `no_period_end_share_count`.
+- **Piège** : `PYTHONPATH=. python …` est refusé par le pilote ; `python -m mesures.<script>` passe.
+- **Au réveil suivant** : relire `peers.ttm` d'`EOG` au MCP, puis F154 (tour du front).
+
 ## 2026-12-20 07:55 UTC — pilote local (Sonnet) : F153 passée `LIVRÉ` dans la file (PR back `#1282`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; `front#305` (F153) déjà fusionnée à 07:43 UTC, la file disait encore `PRÊT`.

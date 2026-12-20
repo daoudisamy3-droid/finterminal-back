@@ -122,3 +122,36 @@ Jugée sur la graine 20261223 et un panel neuf :
 
 Refusée, on s'arrête là : pas de quatrième essai, la dette reste ouverte avec ces
 nombres.
+
+## 6. Troisième protocole : la règle passe, et entre dans `app/`
+
+Trace : `docs/phase0/edge-plancher-mesure-3.md`. Constante réglée : **z = 2,6**.
+
+| critère | demandé | mesuré |
+|---|---:|---:|
+| G1, nombres faux, pire case | 5 % au plus | 4,0 % |
+| G2, fenêtres réelles neuves servies | 10 % au plus | 3,5 % (76 % avec l'ancienne règle) |
+| G3, servies quand l'écart vaut σ | 90 % au moins | 100 % et 100 % |
+
+Effet par le code servi, séances jusqu'au 18/12/2026 :
+
+| titre | avant | après | plancher du titre |
+|---|---:|---|---:|
+| `SPY` | 0,28 % | `null` | 0,50 % |
+| `EOG` | 0,39 % | `null` | 0,70 % |
+| `RIO` | 0,54 % | `null` | 0,74 % |
+| `AIXA.DE` | 0,72 % | `null` | 1,72 % |
+| `CRWD` | 1,03 % | `null` | 1,61 % |
+| `TMDX` | 0,80 % | `null` | 1,46 % |
+| `PRT` | 1,54 % | 1,54 % | 1,29 % |
+| `KOSS` | 1,91 % | 1,91 % | 1,34 % |
+
+**Le prix.** Aucun des titres du portefeuille relevés ici ne garde son nombre : un
+an de bougies quotidiennes ne mesure pas un écart de cet ordre. « Sous le
+plancher » ne veut pas dire « écart nul » : à σ 2 %, un écart vrai de 0,5 % n'est
+servi qu'une fois sur sept.
+
+**Ce que la mesure ne dit pas.** Les critères G1 à G3 ont été écrits après l'échec
+du premier protocole. La constante n'est jugée que sur 252 séances ; entre 63 et
+251, la règle s'applique sans l'avoir été. Aucun écart coté n'a servi de témoin
+pour `PRT` ni `KOSS`.

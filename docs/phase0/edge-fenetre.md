@@ -25,6 +25,10 @@ serait servir du bruit.
 | 63 | **40 %** | 0,50 % | 20 % |
 | **252** | **19 %** | 0,50 % | 10 % |
 
+> **Le plancher de 0,20 % et la bande ci-dessous sont remplacés** par D232
+> (`docs/phase0/edge-plancher.md`) : ils supposaient une volatilité constante.
+> La fenêtre de 252 séances et le refus d'écarter les sauts restent.
+
 200 tirages par case, même schéma que le lot 8a (prix efficace en marche
 aléatoire, σ quotidien 2 %, 390 transactions par séance, chaque transaction au
 bid ou à l'ask).

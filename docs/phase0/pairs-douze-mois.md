@@ -36,3 +36,42 @@ SEC du 2026-11-23, clôtures Yahoo du jour de la lecture.
 
 C1 et C3 tiennent : codé. C2 tombe seul : codé aussi, la perte est écrite. C1
 tombe : la comparaison sur douze mois n'est pas servie.
+
+## 4. Résultats (lus le 2026-12-20, règle inchangée)
+
+Gel : `pairs-douze-mois.json` (la réponse du vrai `load_peer_block`, douze titres).
+
+| critère | mesuré | verdict |
+|---|---|---|
+| C1 | 29 médianes sur 32, **90,6 %** | passe |
+| C2 | 190 pairs sur 215, **88,4 %** | passe |
+| C3 | `multiples` identique avec et sans fenêtre (test `test_the_fiscal_year_comparison_does_not_move`) | passe |
+
+**Effet** : sur les 25 primes calculables des deux côtés, l'écart médian est de 12,9
+points, et deux changent de signe.
+
+| titre | multiple | exercice | douze mois |
+|---|---|---|---|
+| `EOG` | EV/EBITDA | +25,0 % | +1,1 % |
+| `EOG` | P/E | +6,5 % | +14,2 % |
+| `GOOGL` | P/E | +1,3 % | −27,2 % |
+| `PODD` | P/FCF | −40,0 % | +46,8 % |
+| `PFE` | P/E | −17,7 % | −4,8 % |
+
+`PODD`, relu dans les faits déposés : son flux libre passe de 377,7 M$ (exercice 2025)
+à 260,0 M$ sur douze mois (exploitation 509,0, investissements 249,0). Une part de la
+bascule vient aussi de la LISTE : `BAX` et `TFX` sortent, `GKOS` entre, et la médiane
+des pairs tombe de 42,8 à 25,4. C'est pourquoi `peers_left_out` et `peers_used` sont
+servis avec la prime.
+
+## 5. Ce que ça ne fait pas
+
+- `PEP` est refusé (`trailing_window_too_old`) : ses cumuls durent 24 et 36 semaines
+  (168 et 252 jours), hors des fourchettes de `xbrl_quarters` (170 à 195, 260 à 285).
+  Sa dernière fenêtre lue s'arrête en mars. `KO`, à trois pairs, perd donc sa médiane.
+  Nombre d'émetteurs touchés non mesuré : D234.
+- Les fenêtres ne finissent pas toutes le même jour (`ADBE` le 28/08, ses pairs du
+  31/07 au 31/10) : `window_ends` les date, rien n'est recalé.
+- L'archive a un mois : `NVDA` et `MPWR` n'ont pas ici la prime sur l'exercice que sert
+  la production, des pairs ayant publié un exercice depuis.
+- Un élément exceptionnel reste dans le chiffre (`GOOGL`) : D228-3.

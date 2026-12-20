@@ -112,7 +112,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v15"
 # `v10` : même raison que `v12` ci-dessus, pour la cible et pour chaque pair (D224).
 # `v11` : même raison que `v13` ci-dessus, pour la cible et pour chaque pair (D226).
 # `v12` : même raison que `v14` ci-dessus, pour la cible et pour chaque pair (D224-2).
-PEERS_CACHE_VERSION = "v12"
+# `v13` : la comparaison sur douze mois entre, dans `ttm` (D228-2).
+PEERS_CACHE_VERSION = "v13"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -241,9 +242,10 @@ async def get_valuation_bands(
 
 async def _current_blocks(
     symbol: str, edgar: Any, yfsvc: Any
-) -> tuple[dict[str, dict[str, Any]], int, dict[str, Any]]:
-    """Multiples courants d'un émetteur, la durée de cache qu'ils autorisent, et sa
-    capitalisation confrontée à celle de la cotation (D163).
+) -> tuple[dict[str, dict[str, Any]], int, dict[str, Any], tuple[dict[str, Any], str | None]]:
+    """Multiples courants d'un émetteur, la durée de cache qu'ils autorisent, sa
+    capitalisation confrontée à celle de la cotation (D163), et ses multiples sur
+    douze mois avec la fin de leur fenêtre (D228-2).
 
     Ne lève jamais : quatre `null` sur échec. Un émetteur sans comptes XBRL
     (`CBRS`) l'est encore demain et garde 24 h ; une SEC muette, dix minutes.
@@ -254,17 +256,50 @@ async def _current_blocks(
     except Exception as e:  # noqa: BLE001
         logger.info("Pair %s non chargeable : %s", symbol, e)
         lasting = isinstance(e, (OutOfCoverageError, TickerNotFoundError))
-        return {
-            name: {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
-            for name in relative_valuation.MULTIPLE_DEFINITIONS
-        }, CACHE_TTL[
-            family if lasting else "input_unavailable"
-        ], relative_valuation.current_market_cap_check({}, None)
+        missing = {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
+        return (
+            {name: missing for name in relative_valuation.MULTIPLE_DEFINITIONS},
+            CACHE_TTL[family if lasting else "input_unavailable"],
+            relative_valuation.current_market_cap_check({}, None),
+            ({name: missing for name in relative_valuation.TTM_INPUTS}, None),
+        )
     return (
         relative_valuation.current_multiple_blocks(fundamentals, market),
         quality.market_ttl(market, family),
         relative_valuation.current_market_cap_check(fundamentals, market),
+        relative_valuation.current_ttm_blocks(fundamentals, market),
     )
+
+
+def _ttm_comparison(
+    selected: list[str], loaded: list[tuple[dict[str, Any], str | None]],
+    fiscal: list[dict[str, dict[str, Any]]],
+) -> dict[str, Any]:
+    """La même comparaison, cible ET pairs sur douze mois (D228-2).
+
+    `peers_left_out` nomme les pairs présents dans la médiane de l'exercice et
+    absents de celle-ci : les deux médianes ne portent pas toujours sur la même liste.
+    """
+    (target, target_end), peers = loaded[0], dict(zip(selected, loaded[1:]))
+    return {
+        "window_ends": {"target": target_end, "peers": {s: end for s, (_, end) in peers.items()}},
+        "multiples": {
+            name: {
+                **block,
+                "peers_left_out": {
+                    s: peers[s][0][name]["reason"]
+                    for s, year in zip(selected, fiscal[1:])
+                    if year[name]["value"] is not None and peers[s][0][name]["value"] is None
+                },
+            }
+            for name, block in relative_valuation.peer_comparison(
+                {name: b["value"] for name, b in target.items()},
+                {s: {name: b["value"] for name, b in r.items()} for s, (r, _) in peers.items()},
+                {name: b["reason"] for name, b in target.items()},
+                relative_valuation.TTM_INPUTS,
+            ).items()
+        },
+    }
 
 
 async def load_peer_block(
@@ -298,7 +333,7 @@ async def load_peer_block(
     loaded = await asyncio.gather(
         *(_current_blocks(s, edgar, yfsvc) for s in (symbol, *selected))
     )
-    results = [blocks for blocks, _, _ in loaded]
+    results = [blocks for blocks, _, _, _ in loaded]
     values = [{name: b["value"] for name, b in r.items()} for r in results]
     target, peer_values = values[0], dict(zip(selected, values[1:]))
 
@@ -306,7 +341,7 @@ async def load_peer_block(
         target, peer_values, {name: b["reason"] for name, b in results[0].items()}
     )
     served = sum(1 for b in comparison.values() if b["peer_median"] is not None)
-    peer_checks = {s: check for s, (_, _, check) in zip(selected, loaded[1:])}
+    peer_checks = {s: check for s, (_, _, check, _) in zip(selected, loaded[1:])}
     block = {
         "status": (
             relative_valuation.COMPUTED if served == len(comparison)
@@ -333,8 +368,10 @@ async def load_peer_block(
         },
         "selection": selection,
         "multiples": comparison,
+        "multiples_basis": relative_valuation.LAST_FISCAL_YEAR,
+        "ttm": _ttm_comparison(selected, [ttm for _, _, _, ttm in loaded], results),
     }
-    await cache.set(key, block, min(ttl for _, ttl, _ in loaded))
+    await cache.set(key, block, min(ttl for _, ttl, _, _ in loaded))
     return block
 
 

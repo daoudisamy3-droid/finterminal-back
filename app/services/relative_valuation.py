@@ -98,6 +98,7 @@ from __future__ import annotations
 import copy
 import logging
 from bisect import bisect_right
+from collections.abc import Iterable
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Any
@@ -1240,10 +1241,42 @@ def current_multiple_blocks(
     }
 
 
+def current_ttm_blocks(
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
+) -> tuple[dict[str, dict[str, Any]], str | None]:
+    """Les mêmes sur douze mois PROUVÉS, et le jour où la fenêtre s'arrête (D228-2).
+
+    Un émetteur sans fenêtre prouvée rend `null` et sa raison, jamais son
+    exercice : une médiane ne mélange pas deux bases.
+    """
+    market = normalise_market(market)
+    bound = price_cutoff() if until is None else until
+    basis = price_basis(fundamentals, market, bound)
+    series, year, spot, reason = _current_market_value(fundamentals, market, bound)
+    if not basis["usable"] or year is None:
+        absent = basis["reason"] or MISSING_INPUTS
+        return {name: {"value": None, "reason": absent} for name in TTM_INPUTS}, None
+    trailing = trailing_multiples(
+        series, year, fundamentals.get("trailing_twelve_months"),
+        Decimal(str(spot["value"])) if spot else None, reason, bound,
+    )
+    return {
+        name: {
+            "value": block["value"],
+            "reason": None if block["value"] is not None
+            else block["reason"] or block["status"],
+        }
+        for name, block in trailing["multiples"].items()
+    }, trailing["window_end"]
+
+
 def peer_comparison(
     target: dict[str, float | None],
     peers: dict[str, dict[str, float | None]],
     target_reasons: dict[str, str | None] | None = None,
+    names: Iterable[str] = MULTIPLE_DEFINITIONS,
 ) -> dict[str, Any]:
     """Médiane des pairs par multiple, et prime ou décote de la cible en %.
 
@@ -1253,7 +1286,7 @@ def peer_comparison(
     une moyenne déguisée.
     """
     out: dict[str, Any] = {}
-    for name in MULTIPLE_DEFINITIONS:
+    for name in names:
         values = sorted(v for v in (p.get(name) for p in peers.values()) if v is not None)
         used = [s for s, p in sorted(peers.items()) if p.get(name) is not None]
         median = _quantile(values, 0.5) if len(values) >= 3 else None

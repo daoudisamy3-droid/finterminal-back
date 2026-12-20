@@ -2650,6 +2650,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         exemple). Un multiple dont moins de trois pairs sont calculables n'est
         pas servi.
 
+        DEUX BASES, JAMAIS MÉLANGÉES : `peers.multiples` met cible et pairs sur
+        leur dernier EXERCICE clos ; `peers.ttm.multiples` les met tous sur les
+        douze derniers mois déposés (P/E, P/FCF, EV/EBITDA ; pas de P/B).
+        `peers_left_out` nomme les pairs sans douze mois prouvés : les deux
+        médianes ne portent alors pas sur la même liste. `window_ends` date
+        chaque fenêtre.
+
         `target` VIDE : LIRE `target_reason` (la cible), distinct de `reason`
         (les pairs) — `non_positive_earnings`, `non_positive_free_cash_flow`,
         `non_positive_equity`, `non_positive_ebitda`,
@@ -2711,7 +2718,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         n'entre dans aucune médiane. AUCUNE CONVERSION nulle part.
 
         Rendements et taux en fraction, `shares_change_pct` et `premium_pct` en
-        pourcentage. Payload mesuré à 3 Ko.
+        pourcentage. Payload d'environ 7 Ko.
 
         US uniquement -> 404 `out_of_coverage` sinon. Symbole absent de
         l'univers : la réponse vit, `peers` sort simplement sans pair.

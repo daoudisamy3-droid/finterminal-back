@@ -660,3 +660,41 @@ def test_the_valuation_families_stay_closed_and_say_WHY_without_blaming_the_sec(
         detail = body["detail"]
         assert "couverture SEC limitée" not in detail, path
         assert ("exercices" in detail) or ("us-gaap" in detail), path
+
+
+# ---------------------------------------------------------------------------
+# D236-2 : `Operating Revenue` n'est pas le chiffre d'affaires publié
+# ---------------------------------------------------------------------------
+
+
+def _without_total_revenue(symbol: str) -> dict[str, Any]:
+    """Les états de la fixture tels que Yahoo les sert depuis décembre 2026."""
+    d = raw(symbol)
+    income = {k: v for k, v in d["income"].items() if k != "Total Revenue"}
+    return yf_fundamentals.build_fundamentals_long(
+        income, d["balance"], d["cashflow"], d["info"]
+    )
+
+
+def test_operating_revenue_is_never_served_as_the_revenue():
+    """Mesuré le 2026-12-20 (`docs/phase0/chiffre-affaires-operating-revenue.md`).
+
+    Contre le chiffre d'affaires déposé à la SEC, `Operating Revenue` ne
+    concorde à 1 % que sur 189 exercices sur 223 (84,75 %, seuil 95 %) :
+    Visa +29 % (avant remises aux clients), Philip Morris +131 % (accises
+    comprises), Amgen −4 % (hors autres revenus). Le repli servait ce chiffre
+    sous le nom `revenues` à toute cotation hors US depuis que Yahoo ne sert
+    plus `Total Revenue`. Vide, et dit, plutôt qu'une autre grandeur.
+    """
+    payload = _without_total_revenue("AIXA.DE")
+    assert raw("AIXA.DE")["income"]["Operating Revenue"]["2025-12-31"] == 556_552_000.0
+    assert series(payload, "revenues") == []
+    assert "revenues" in payload["coverage"]["missing_concepts"]
+    assert any("Operating Revenue" in note for note in payload["coverage"]["notes"])
+
+
+def test_total_revenue_is_still_served_when_the_source_has_it():
+    payload = built("AIXA.DE")
+    assert value(payload, "revenues", 2025) == pytest.approx(556_552_000.0, rel=REL)
+    assert {row["tag_used"] for row in series(payload, "revenues")} == {"Total Revenue"}
+    assert not any("Operating Revenue" in note for note in payload["coverage"]["notes"])

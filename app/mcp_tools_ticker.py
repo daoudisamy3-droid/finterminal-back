@@ -634,6 +634,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `long_term_debt_current` et `short_term_borrowings` y sont TOUJOURS
         vides : Yahoo ne publie pas la décomposition de la dette courante, et
         le dépôt interdit de la reconstruire par somme.
+        `revenues` y est VIDE tant que Yahoo ne sert plus `Total Revenue`
+        (depuis décembre 2026) : `Operating Revenue`, qu'il sert encore,
+        n'est pas le chiffre publié (84,75 % de concordance sur 223
+        exercices contre la SEC ; Visa +29 %, Philip Morris +131 %), et une
+        note de `coverage.notes` le dit. Marges, rotation de l'actif et
+        Beneish de `ticker_quality` hors US manquent d'autant.
 
         DEUX REFUS, ET ILS NE SE CONFONDENT PAS. Chemin SEC : un émetteur qui
         ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds, SPAC) sort en 404

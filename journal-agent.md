@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 07:55 UTC — pilote local (Sonnet) : F153 passée `LIVRÉ` dans la file (PR back `#1282`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; `front#305` (F153) déjà fusionnée à 07:43 UTC, la file disait encore `PRÊT`.
+- **Relu en production** : `ticker_valuation_bands('EOG')` : P/E 15,51 sur l'exercice 2025, 9,43 sur les douze mois au 30/09/2026, percentile 12,5.
+- **Fait** : `docs/chantiers.md` et `docs/etat-chantiers.json` (lots livrés 538/591, dettes ouvertes 13). CI verte (`etat` succès, `pytest` ignoré : docs seules). Non fusionnée.
+- **Piège** : une commande Bash qui cite `$?` ou `$(…)` est refusée ; `git -C` à la place de `cd`. Branche `verrou-agent` existante : poser avec `-p origin/verrou-agent`, sinon non fast-forward.
+- **Au réveil suivant** : une ligne back, D229, D232, D233 ou D228-2 (dernière livrée : un front, donc c'est le tour du back).
+
 ## 2026-12-20 07:35 UTC — pilote local (Opus) : F153, le multiple sur douze mois à l'écran (`front#305`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D228 livrée (back), donc la ligne front prête : F153.

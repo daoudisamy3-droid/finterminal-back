@@ -94,7 +94,8 @@ def test_the_caps_are_the_heaviest_known_case():
     assert BATCHABLE["ticker_fundamentals_long"] == 2
     assert BATCHABLE["ticker_implied_volatility"] == 3
     assert BATCHABLE["ticker_shareholder_returns"] == 3  # 6 au seul panel
-    assert BATCHABLE["ticker_valuation_bands"] == 5  # 7 au seul panel
+    # 5 → 4 : le multiple sur douze mois (D228) porte le pire cas à 41 Ko.
+    assert BATCHABLE["ticker_valuation_bands"] == 4  # 7 au seul panel
     assert "ticker_quality" not in BATCHABLE  # 169 Ko : un seul titre
     assert {t for t in WORST_BYTES_ONE_SYMBOL if t not in BATCHABLE} == {
         "ticker_ohlcv", "ticker_filings", "ticker_insiders", "ticker_quality",

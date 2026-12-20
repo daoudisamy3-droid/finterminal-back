@@ -270,6 +270,17 @@ donne la date du cours.
 `history` = un point par exercice, à la clôture la plus proche de la fin
 d'exercice (tolérance 7 jours, la même constante que l'Altman Z).
 
+**Depuis D228, un second point au même cours : les douze derniers mois.**
+`current` reste assis sur l'exercice clos (`current_basis`), et `bands.*.ttm`
+divise la même capitalisation par les flux des douze derniers mois DÉPOSÉS :
+exercice + cumul de l'année en cours − même cumul un an plus tôt. Chacun porte
+son percentile (`current_percentile`, `ttm_percentile`). `GOOGL` au 2026-12-18 :
+percentile 50 sur l'exercice, 0 sur douze mois. La fenêtre est prouvée ou refusée
+avec sa raison (`ttm_reason`) ; le P/B n'a pas de flux, donc pas de douze mois.
+Dette et trésorerie restent celles du dernier exercice (`balance_sheet_year`).
+Les éléments exceptionnels ne sont retirés d'aucun des deux. Règle et mesure :
+`docs/phase0/multiple-douze-mois.md`, `app/services/xbrl_ttm.py`.
+
 ### Le percentile — définition SERVIE, parce qu'il en existe plusieurs
 
 `current_percentile` = **part des clôtures d'exercice dont le multiple est

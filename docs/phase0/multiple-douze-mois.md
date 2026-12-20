@@ -59,3 +59,42 @@ Sans 10-Q depuis la clôture, les douze mois SONT l'exercice. Tout le reste sort
 
 C1, C2 et C4 tiennent : la règle est codée. C3 tombe seul : codée aussi, la
 couverture est écrite. C1 ou C4 tombe : rien n'est codé.
+
+## 5. Résultats (lus le 2026-12-20, règle inchangée entre A et B)
+
+Archive SEC du 2026-11-23 : 20 609 fichiers, 5 804 émetteurs us-gaap en dollars
+dont l'exercice 2025 au moins est déposé. Synthèse : `multiple-douze-mois.json` ;
+gels Yahoo : `multiple-douze-mois-yahoo-A.json` et `-B.json`.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| C1 (B) | 168 cellules concordantes sur 173, **97,11 %** | passe |
+| C2 (B) | 173 cellules comparables | passe |
+| C3 | résultat net prouvé chez **96,7 %** des 2 572 émetteurs d'au moins 1 Md$ | passe |
+| C4 | `GOOGL` 235 694 M$, exact | passe |
+
+Panel A : 188 sur 190 (98,95 %). Décision : la règle est codée telle quelle.
+
+Couverture à partir d'un milliard d'actif, par poste : résultat net 96,7 %, flux
+d'exploitation 96,6 %, résultat opérationnel 88,2 %, investissements 85,5 %,
+dotations 83,2 %. La plupart des trous sont des postes que l'émetteur ne publie
+pas sur l'exercice non plus.
+
+Les écarts : les deux de A sont relus dans les faits déposés. `ESBA` publie un
+résultat opérationnel de −73 M$ sur neuf mois, que Yahoo lit autrement ; `ULCC` un
+cumul de dotations de 177 M$ pour 65 un an plus tôt. Les cinq de B (`ONDS`, `AHT`,
+`GSBC`, `LXU`, `QUBT`) ne sont pas relus : leur cause n'est pas connue.
+
+**Effet** : sur 1 864 émetteurs bénéficiaires d'au moins 1 Md$, le P/E bouge de plus
+de 25 % chez 654 (35 %), écart médian 15 %. Mesure indépendante de l'audit (40
+titres sur 103, médiane 17 %), et du même ordre.
+
+## 6. Ce que ça ne fait pas
+
+- `CRWD` n'a pas de P/E sur douze mois : son comparatif a été retraité
+  (`prior_year_to_date_restated`).
+- Les pairs (`/relative-valuation`) comparent encore des exercices clos : D228-2.
+- Un élément exceptionnel reste dans le chiffre (`GOOGL` : 235,7 Md$ de résultat
+  net pour 157,0 de résultat opérationnel) : D228-2 le signalera.
+- 131 cellules de A et B ne sont pas jugées, faute d'une même définition chez Yahoo
+  (81) ou d'un même arrêté (50).

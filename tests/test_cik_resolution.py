@@ -597,5 +597,6 @@ def test_the_cache_version_was_bumped_for_this_change():
     (échéancier éteint), v14 par D160 (actions émises retirées), v15 par
     D166 (`stopped_shares_check`) v16 par D224 (`long_term_debt_check`), v18 par D224-2
     (`current_portion_removed`) et v17 par D226 (exercices de 52 ou
-    53 semaines, `exercice-53-semaines.md`)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v18"
+    53 semaines, `exercice-53-semaines.md`), v19 par D228
+    (`trailing_twelve_months`)."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v19"

@@ -95,6 +95,7 @@ n'ont pas de sens. `null`, statut `undefined`, et la raison nommée.
 
 from __future__ import annotations
 
+import copy
 import logging
 from bisect import bisect_right
 from datetime import date, datetime, timezone
@@ -128,6 +129,7 @@ from app.services.quality_scores import (
 # `price_cutoff` ci-dessous). Le sens de la dépendance est tenu : un module de
 # logique pure lit une horloge, il n'appelle aucun orchestrateur.
 from app.services.risk import last_closed_session_date
+from app.services.xbrl_ttm import FISCAL_YEAR
 
 logger = logging.getLogger(__name__)
 
@@ -177,6 +179,23 @@ MULTIPLE_DEFINITIONS: dict[str, str] = {
         "(résultat opérationnel + dotations aux amortissements)"
     ),
 }
+
+# Les deux bases du point courant (D228) : l'exercice clos, et douze mois
+# glissants. Chacune porte SON percentile, nommé.
+LAST_FISCAL_YEAR = "last_fiscal_year"
+TTM_INPUTS: dict[str, tuple[str, ...]] = {
+    "pe": ("net_income",),
+    "pfcf": ("operating_cash_flow", "capex"),
+    "ev_ebitda": ("operating_income", "depreciation_amortization"),
+}
+TTM_NOT_LOADED = "trailing_window_not_available"
+TTM_TOO_OLD = "trailing_window_too_old"
+TTM_BALANCE_SHEET = "balance_sheet_multiple_has_no_trailing_window"
+# Au-delà, un rapport plus récent aurait dû paraître : 136 jours d'une clôture au
+# premier 10-Q (91 + 45), 182 du troisième trimestre au 10-K (92 + 90), plus les
+# quinze jours de retard que la SEC accorde.
+TTM_MAX_AGE_FISCAL_YEAR = 150
+TTM_MAX_AGE_ROLLED = 200
 
 # Seuil d'un historique « long » au sens du chantier. En dessous, la
 # distribution est servie quand même mais `long_history` est faux : dix points
@@ -871,6 +890,54 @@ def _multiples_for(
     return out
 
 
+def trailing_multiples(
+    series: _Series,
+    year: int,
+    trailing: dict[str, Any] | None,
+    market_value: Decimal | None,
+    market_reason: str | None,
+    until: date,
+) -> dict[str, Any]:
+    """P/E, P/FCF et EV/EBITDA sur douze mois PROUVÉS (`xbrl_ttm`), même formules.
+
+    Seuls les flux changent : la capitalisation, la dette et la trésorerie restent
+    celles du point courant (`balance_sheet_year`). Le P/B n'a pas de flux, donc
+    pas de version sur douze mois.
+    """
+    cells = (trailing or {}).get("concepts") or {}
+    end = (trailing or {}).get("end")
+    reason = None if cells else (trailing or {}).get("reason") or TTM_NOT_LOADED
+    if reason is None:
+        at_close = any(c["basis"] == FISCAL_YEAR for c in cells.values())
+        limit = TTM_MAX_AGE_FISCAL_YEAR if at_close else TTM_MAX_AGE_ROLLED
+        if (until - date.fromisoformat(end)).days > limit:
+            reason = TTM_TOO_OLD
+    out: dict[str, Any] = {
+        "window_end": end, "reason": reason, "balance_sheet_year": year,
+        "inputs": {name: cell["value"] for name, cell in cells.items()},
+    }
+    if reason is not None:
+        out["multiples"] = {
+            name: _block(None, None, MULTIPLE_DEFINITIONS[name], status=MISSING_INPUTS,
+                         reason=reason)
+            for name in TTM_INPUTS
+        }
+        return out
+    rolled = copy.copy(series)
+    rolled.values = {**series.values, **{
+        name: {} if cell["value"] is None else {year: Decimal(str(cell["value"]))}
+        for name, cell in cells.items()
+    }}
+    blocks = _multiples_for(rolled, year, market_value, market_reason)
+    for name, inputs in TTM_INPUTS.items():
+        if blocks[name]["status"] == MISSING_INPUTS:
+            blocks[name]["reason"] = next(
+                (cells[i]["reason"] for i in inputs if cells[i]["reason"]), None
+            )
+    out["multiples"] = {name: blocks[name] for name in TTM_INPUTS}
+    return out
+
+
 def _quantile(sorted_values: list[float], q: float) -> float | None:
     """Quantile par interpolation linéaire — la définition de `numpy.percentile`.
 
@@ -906,7 +973,7 @@ def percentile_of(sorted_values: list[float], value: float | None) -> float | No
 
 
 def _distribution(history: list[dict[str, Any]], name: str,
-                  current: float | None) -> dict[str, Any]:
+                  current: float | None, ttm: float | None) -> dict[str, Any]:
     values = sorted(
         row["multiples"][name]["value"]
         for row in history
@@ -921,6 +988,7 @@ def _distribution(history: list[dict[str, Any]], name: str,
         "q3": _quantile(values, 0.75),
         "max": values[-1] if values else None,
         "current_percentile": percentile_of(values, current),
+        "ttm_percentile": percentile_of(values, ttm),
     }
 
 
@@ -992,16 +1060,34 @@ def compute_valuation_bands(
         current["market_value_of_equity"], quoted_market_cap(market.get("quote")), currency
     )
 
-    bands = {
-        name: {
-            "definition": MULTIPLE_DEFINITIONS[name],
-            "current": (current["multiples"].get(name) or {}).get("value"),
-            "distribution": _distribution(
-                history, name, (current["multiples"].get(name) or {}).get("value")
-            ),
-        }
-        for name in MULTIPLE_DEFINITIONS
+    current_ttm: dict[str, Any] = {
+        "window_end": None, "reason": MISSING_INPUTS, "balance_sheet_year": None,
+        "inputs": {}, "multiples": {},
     }
+    if years:
+        spot = current["market_value_of_equity"]
+        current_ttm = trailing_multiples(
+            series, years[0], fundamentals.get("trailing_twelve_months"),
+            Decimal(str(spot["value"])) if spot else None, current["reason"], bound,
+        )
+
+    bands = {}
+    for name in MULTIPLE_DEFINITIONS:
+        value = (current["multiples"].get(name) or {}).get("value")
+        rolled = current_ttm["multiples"].get(name) or {}
+        ttm, ttm_reason = rolled.get("value"), None
+        if name not in TTM_INPUTS:
+            ttm_reason = TTM_BALANCE_SHEET
+        elif ttm is None:
+            ttm_reason = rolled.get("reason") or rolled.get("status") or current_ttm["reason"]
+        bands[name] = {
+            "definition": MULTIPLE_DEFINITIONS[name],
+            "current": value,
+            "current_basis": LAST_FISCAL_YEAR,
+            "ttm": ttm,
+            "ttm_reason": ttm_reason,
+            "distribution": _distribution(history, name, value, ttm),
+        }
 
     served = sum(1 for b in bands.values() if b["distribution"]["n"])
     if not basis["usable"]:
@@ -1023,6 +1109,7 @@ def compute_valuation_bands(
         "as_of": (current.get("market_value_of_equity") or {}).get("price_date"),
         "bands": bands,
         "current": current,
+        "current_ttm": current_ttm,
         "history": history,
         "coverage": {
             "years_served": len(history),
@@ -1046,8 +1133,14 @@ def compute_valuation_bands(
             **MULTIPLE_DEFINITIONS,
             "current_percentile": (
                 "part des clôtures d'exercice dont le multiple est inférieur ou "
-                "égal au multiple courant, en pourcentage"
+                "égal au multiple courant, en pourcentage ; le multiple courant "
+                "divise le dernier cours par les comptes du dernier exercice clos"
             ),
+            "ttm": (
+                "même formule, les flux étant ceux des douze derniers mois déposés "
+                "(exercice + cumul de l'année en cours − même cumul un an plus tôt)"
+            ),
+            "ttm_percentile": "même rang, pour le multiple sur douze mois",
             "source": FORMULA_DOC,
         },
     }

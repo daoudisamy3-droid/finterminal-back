@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 00:25 UTC — pilote local (Sonnet) : D223, le rendement du dividende après une division (`#1270`)
+
+- **Entrée** : pas de `PAUSE`, verrou périmé (posé 19:17 la veille), aucune PR ni ticket ouverts, aucune ligne `F…` prête : D223, première des dettes de l'audit.
+- **Fait** : `dividends_ttm` somme les coupons tels que Yahoo les sert, le multiplicateur par les divisions est retiré. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : rapport après/avant la division 1,0 pour BKNG et KLAC (`scripts/measure_dividende_ajuste.py`) ; PIPR 0,14 vient d'un coupon spécial de 1,425 $.
+- **À relire après déploiement** : `screener` BKNG ≈ 1,10 % après le passage de `discovery_market` ; GMEX non reproduit.
+- **Au réveil suivant** : D224 (dette mal lue, critique mais rare), puis D225, D226.
+
 ## 2026-12-19 17:30 UTC — pilote local (Opus) : D210-11, une fonction à la place d'un nom (`#1267`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D210-11, la seule dette prête qui sert un nom faux.

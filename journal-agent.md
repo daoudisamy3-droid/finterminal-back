@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 15:10 UTC — pilote local (Sonnet) : F157, les traits à opacité du front (`front#309`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée D232 (back), donc le tour du front. Le clone back était resté sur la branche D232 déjà fusionnée (arbre identique à `main`) : remis sur `main`.
+- **Mesuré** en navigateur, couleur calculée : `border-border/50` et `divide-border/40` sortaient `rgb(229, 231, 235)` dans les deux thèmes ; après, `rgba(31, 38, 50, 0.5)` sombre et `rgba(217, 217, 224, 0.5)` clair. Le trait plein ne bouge pas.
+- **Fait** : jetons `--ft-border-rgb` et `--ft-border-hover-rgb`, `check:opacite-jetons` (28 échecs sur l'ancienne config, 697/697 après). Aucun des 33 fichiers touché.
+- **Vérifié** : build 0, 133 `check:*` à 0 ; `check:unit` a eu 3 délais de 5 s sous charge (passent seuls, 20/20) ; smoke 105/105 ; CI front verte. Non fusionnée (mode pilote).
+- **Au réveil suivant** : après la fusion de `front#309`, la PR back qui passe F157 à `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`) ; puis le tour du back (D234), F158.
+
 ## 2026-12-20 13:15 UTC — pilote local (Opus) : D232, l'écart achat-vente estimé ne sort plus du bruit (`#1290`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F156), donc le tour du back.

@@ -315,11 +315,9 @@ def fetch_prices(symbols: list[str]) -> dict[str, dict[str, Any]]:
                     paid = series.dropna()
                     paid = paid[paid > 0]
                     if not paid.empty:
-                        # Les coupons sont gardés AVEC leur date, pas sommés
-                        # ici : chacun doit être ramené dans la base d'actions
-                        # d'aujourd'hui par les splits qui l'ont suivi. Sommer
-                        # d'abord perdrait l'information qui permet de le faire
-                        # — c'est ce qui donnait 13 340 % de rendement à GMEX.
+                        # Les coupons sont gardés AVEC leur date et servis tels quels :
+                        # Yahoo les livre déjà dans la base d'actions d'aujourd'hui
+                        # (D223, `dm.dividends_ttm`).
                         record["dividends"] = [
                             (when.date(), float(value)) for when, value in paid.items()
                         ]
@@ -393,7 +391,6 @@ def build_market_rows(
         "avec_capitalisation": 0,
         "splits_appliques": 0,
         "avec_dividende": 0,
-        "dividendes_recales_par_split": 0,
         "forme_empruntee_au_predecesseur": 0,
         "forme_non_empruntee": 0,
     }
@@ -461,9 +458,7 @@ def build_market_rows(
         counters[f"statut_{status}"] = counters.get(f"statut_{status}", 0) + 1
 
         dividends = quote.get("dividends")
-        coupon = dm.dividends_in_current_basis(dividends, splits)
-        if dividends and splits:
-            counters["dividendes_recales_par_split"] += 1
+        coupon = dm.dividends_ttm(dividends)
         coupon_value = float(coupon) if coupon is not None else None
         yield_pct = dm.dividend_yield(coupon_value, close)
         if yield_pct is not None:

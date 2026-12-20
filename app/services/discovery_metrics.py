@@ -552,45 +552,37 @@ def market_capitalization(
         return None
 
 
-def dividends_in_current_basis(
-    dividends: Sequence[tuple[Any, Any]] | None,
-    splits: Sequence[tuple[Any, Any]] | None,
-) -> Decimal | None:
-    """Somme des coupons de la fenêtre, TOUS ramenés dans la base d'aujourd'hui.
+def dividends_ttm(dividends: Sequence[tuple[Any, Any]] | None) -> Decimal | None:
+    """Somme des coupons de la fenêtre, tels que Yahoo les sert, ou `None`.
 
-    **Le piège des splits, quatrième instance, et il se voit dans le chiffre.**
-    Mesuré le 2026-09-18 sur les 6 985 émetteurs du périmètre : GMEX sortait à
-    un rendement de **13 340 %** — 50,40 $ de coupons sur douze mois pour un
-    cours de 0,38 $. La société a subi un regroupement de 1 pour 8 064 dans la
-    fenêtre : les coupons versés avant valent, par action d'aujourd'hui,
-    8 064 fois moins. Chaque coupon est donc multiplié par le produit des
-    splits POSTÉRIEURS à son détachement, exactement comme la clôture l'est
-    déjà par Yahoo.
+    **Yahoo livre des coupons DÉJÀ ramenés dans la base d'aujourd'hui** : après
+    la division 25 pour 1 de BKNG (2026-04-06), le coupon de 10,50 $ de
+    décembre 2025 est servi à 0,384 $. Mesuré le 2026-12-19 et rejoué par
+    `scripts/measure_dividende_ajuste.py` : rapport entre le premier coupon
+    d'après une division et le dernier d'avant, 1,0 pour BKNG et KLAC. Ce module
+    multipliait chaque coupon par les divisions postérieures (jusqu'au
+    2026-12-19), donc comptait la division deux fois : BKNG sortait à 7,68 %
+    contre 1,10 %, PIPR à 11,45 % contre 3,68 % (18 payeurs sur 1 001). Les
+    scissions codées comme divisions (CTVA, DD) étaient pires encore.
 
-    C'est la même règle que `total_return.py` applique aux séries de
-    rendement : on ne compare jamais deux montants par action de deux bases
-    différentes. Ce module ne recopie pas `total_return_factors` — il applique
-    la règle à une somme de coupons, pas à une série de clôtures — mais il en
-    partage la doctrine, et il l'écrit ici pour que le lecteur la retrouve.
+    L'explication d'origine (GMEX à 13 340 %, coupons « à ramener ») ne tient
+    pas : l'audit lit 8 618,4 = 50,4 × 171, deux regroupements que Yahoo avait
+    déjà appliqués. GMEX se relit au MCP après le prochain passage du jeu.
 
-    **Ce qui reste APRÈS correction n'est pas écrêté**, et c'est délibéré :
-    les douze autres rendements au-dessus de 50 % mesurés le même jour sont
-    RÉELS (ELME 894 %, NLOP 183 %, AIV 226 % : des distributions de
-    liquidation de foncières). Même doctrine que le ROE de 649 % de HALO —
-    `max_dividend_yield` est le levier offert à l'appelant, pas un écrêtage
-    imposé.
+    **Ce qui reste n'est pas écrêté**, et c'est délibéré : ELME 894 %, NLOP
+    183 %, AIV 226 % sont des distributions de liquidation RÉELLES, sans
+    division. `max_dividend_yield` est le levier offert à l'appelant.
     """
     if not dividends:
         return None
     total = Decimal(0)
     seen = False
     for when, amount in dividends:
-        day = _as_date(when)
         coupon = _dec(amount)
-        if day is None or coupon is None or coupon <= 0:
+        if _as_date(when) is None or coupon is None or coupon <= 0:
             continue
         seen = True
-        total += coupon * split_factor_since(splits, day)
+        total += coupon
     return total if seen else None
 
 

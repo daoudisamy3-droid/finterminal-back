@@ -99,3 +99,46 @@ courants dans le panel :
 
 - **S1** — elle se trompe chez **au plus 5 %** des cas où elle dit « total » ;
 - **S2** — elle dit « total » chez **au plus 5 %** des T non courants.
+
+## Second verdict : les trois preuves sont RETENUES
+
+1 085 déposants, 956 jugés, dont 63 T non courants.
+
+| preuve | dit « total » | se trompe (S1) | sur les 63 non courants (S2) | verdict |
+|---|---:|---|---|---|
+| égalité | 58 | 1, **1,7 %** (`MSEX`) | 1,6 % | passe |
+| échéancier | 421 | 3, **0,7 %** (`TVE`, `BJ`, `CVNA`) | 4,8 % | passe, de justesse sur S2 |
+| plafond | 220 | **0** | 0 % | passe |
+
+Un raté de plus sur les T non courants aurait fait tomber l'échéancier.
+
+## Ce qui est codé
+
+`xbrl_facts._check_long_term_debt` : sans ligne non courante ni ligne avec
+locations, une des trois preuves retire la part courante. Le montant déposé, la part
+retirée et la preuve sont dans `coverage.long_term_debt_check.current_portion_removed` ;
+sans preuve, T reste et l'exercice est dans `undetermined`. L'égalité avec
+`DebtCurrent` n'est pas une preuve (`MGYR`).
+
+Le code servi, rejoué sur les 268 déposants de la population, tous exercices
+(`--panel effet`) : 126 changent, 258 exercices, aucun montant négatif. Au dernier
+exercice, 44 :
+
+| | dette à long terme avant | après | preuve |
+|---|---:|---:|---|
+| Corpay | 10 001,7 M$ | 6 656,2 M$ | plafond |
+| Wolfspeed | 6 538 M$ | 0 (tout est courant) | égalité |
+| Liberty Live | 1 666,5 M$ | 0 (tout est courant) | égalité |
+| Exelon | 49 428 M$ | 47 763 M$ | échéancier |
+
+Corpay retombe sur les 6 656 M$ relevés à D224, sans échéancier déposé.
+Sa dette nette passe de 4,58 à 3,18 fois l'EBITDA (10 939 puis 7 594 M$, pour 2 387).
+
+## Ce qui reste
+
+- **51 déposants au dernier exercice restent sans preuve**, nommés : Tesla, Xerox,
+  CarMax, où T est juste, et d'autres où rien ne tranche.
+- Chez de petites sociétés, retirer le double comptage éloigne le total de celui de
+  Yahoo : une autre dette n'est pas lue, et les deux erreurs se compensaient.
+- Chez Simpson ou Lifetime Brands, T n'est qu'un emprunt parmi d'autres : la dette
+  reste sous-estimée, et baisse encore de la part courante.

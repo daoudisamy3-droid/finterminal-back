@@ -1045,11 +1045,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         SOURCE, MAIS PAS LA MÊME PROFONDEUR : `source: "fmp"` rend jusqu'à 10
         exercices avec EBITDA, EBIT, résultat net et SG&A prévisionnels ;
         `source: "yfinance"` rend DEUX exercices (en cours et suivant), ces
-        quatre familles à `null` (la source ne les publie pas), et cinq clés
+        quatre familles à `null` (la source ne les publie pas), et sept clés
         en plus : `periodLabel` (`0y`/`+1y`), `sourcePeriodEnd`,
-        `yearAgoEps`, `yearAgoRevenue`, `reportedCurrency`. Lire les montants
-        dans `reportedCurrency`, PAS dans la devise de cotation : RIO.L cote
-        en pence et prévoit en dollars. Chez yfinance, `date` est la fin
+        `yearAgoEps`, `yearAgoRevenue`, `reportedCurrency`, `earningsCurrency`,
+        `revenueCurrency`. Lire les BPA dans `earningsCurrency` (=
+        `reportedCurrency`) et le chiffre d'affaires dans `revenueCurrency`,
+        PAS dans la devise de cotation ni dans celle des comptes : RIO.L cote
+        en pence et prévoit en dollars, VALE3.SA a des comptes en BRL et un
+        consensus en USD, INFY.NS l'inverse. `null` = Yahoo ne donne pas la
+        devise du consensus : ne pas en supposer une. Chez yfinance, `date` est la fin
         d'exercice résolue ; pour l'exercice suivant c'est l'anniversaire,
         à quelques jours près chez un émetteur à exercice de 52/53 semaines.
 

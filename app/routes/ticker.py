@@ -977,9 +977,11 @@ async def get_analyst_estimates(
     **Deux profondeurs, un contrat.** FMP sert jusqu'à 10 exercices avec
     EBITDA, EBIT, résultat net et SG&A prévisionnels. yfinance sert DEUX
     exercices (`0y`, `+1y`) et met ces quatre familles à `null` — absence de
-    concept, pas de donnée. Le chemin yfinance ajoute cinq clés
-    (`normalize.YF_ESTIMATE_EXTRA_KEYS`), dont `reportedCurrency` : RIO.L
-    cote en pence et prévoit en dollars.
+    concept, pas de donnée. Le chemin yfinance ajoute sept clés
+    (`normalize.YF_ESTIMATE_EXTRA_KEYS`), dont `earningsCurrency` et
+    `revenueCurrency`, la devise du CONSENSUS (`reportedCurrency` = celle du
+    BPA) : RIO.L cote en pence et prévoit en dollars, VALE3.SA a des comptes
+    en BRL et un consensus en USD. `null` quand Yahoo se tait.
 
     **Ce repli n'est pas celui qui a été retiré.** L'ancien servait
     `.recommendations`, un COMPTAGE D'AVIS, sous cette famille ; il vit

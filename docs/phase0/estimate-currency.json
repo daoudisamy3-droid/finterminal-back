@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "symbol": "AAPL",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "VALE3.SA",
+      "financialCurrency": "BRL",
+      "quoteCurrency": "BRL",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "INFY.NS",
+      "financialCurrency": "USD",
+      "quoteCurrency": "INR",
+      "periods": {
+        "0y": {
+          "earnings": "INR",
+          "revenue": "INR"
+        },
+        "+1y": {
+          "earnings": "INR",
+          "revenue": "INR"
+        }
+      }
+    },
+    {
+      "symbol": "RIO",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "RIO.L",
+      "financialCurrency": "USD",
+      "quoteCurrency": "GBp",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "AIXA.DE",
+      "financialCurrency": "EUR",
+      "quoteCurrency": "EUR",
+      "periods": {
+        "0y": {
+          "earnings": "EUR",
+          "revenue": "EUR"
+        },
+        "+1y": {
+          "earnings": "EUR",
+          "revenue": "EUR"
+        }
+      }
+    },
+    {
+      "symbol": "EOG",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "TMDX",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "6525.T",
+      "financialCurrency": "JPY",
+      "quoteCurrency": "JPY",
+      "periods": {
+        "0y": {
+          "earnings": "JPY",
+          "revenue": "JPY"
+        },
+        "+1y": {
+          "earnings": "JPY",
+          "revenue": "JPY"
+        }
+      }
+    },
+    {
+      "symbol": "RS",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "MPWR",
+      "financialCurrency": "USD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "USD"
+        }
+      }
+    },
+    {
+      "symbol": "NVO",
+      "financialCurrency": "DKK",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "DKK",
+          "revenue": "DKK"
+        },
+        "+1y": {
+          "earnings": "DKK",
+          "revenue": "DKK"
+        }
+      }
+    },
+    {
+      "symbol": "7203.T",
+      "financialCurrency": "JPY",
+      "quoteCurrency": "JPY",
+      "periods": {
+        "0y": {
+          "earnings": "JPY",
+          "revenue": "JPY"
+        },
+        "+1y": {
+          "earnings": "JPY",
+          "revenue": "JPY"
+        }
+      }
+    },
+    {
+      "symbol": "SAP.DE",
+      "financialCurrency": "EUR",
+      "quoteCurrency": "EUR",
+      "periods": {
+        "0y": {
+          "earnings": "EUR",
+          "revenue": "EUR"
+        },
+        "+1y": {
+          "earnings": "EUR",
+          "revenue": "EUR"
+        }
+      }
+    },
+    {
+      "symbol": "TSM",
+      "financialCurrency": "TWD",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "USD",
+          "revenue": "TWD"
+        },
+        "+1y": {
+          "earnings": "USD",
+          "revenue": "TWD"
+        }
+      }
+    },
+    {
+      "symbol": "BABA",
+      "financialCurrency": "CNY",
+      "quoteCurrency": "USD",
+      "periods": {
+        "0y": {
+          "earnings": "CNY",
+          "revenue": "CNY"
+        },
+        "+1y": {
+          "earnings": "CNY",
+          "revenue": "CNY"
+        }
+      }
+    }
+  ],
+  "errors": {}
+}

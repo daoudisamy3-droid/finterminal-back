@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 02:45 UTC — pilote local (Opus) : D226, les exercices de 52 ou 53 semaines (`#1274`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D226, désignée par le réveil précédent.
+- **Fait** : une clôture du 1er au 7 janvier est rangée dans l'année d'avant, chez un émetteur qui clôt parfois début janvier. Non fusionnée (le pilote s'en charge).
+- **Mesuré** (archive SEC entière) : 228 déposants, 10 042 points retrouvés, 176 perdus et classés, 0 changement sur 4 266 témoins. La règle simple en bougeait 118 à tort.
+- **Reste faux** : Altera Infrastructure 2018 ; une société qui change de date de clôture garde deux exercices pour une année (L3Harris 2019, Leidos 2015).
+- **Relu en production** : D225 conforme, `INFY.NS` en INR et `VALE3.SA` en USD.
+- **À relire après déploiement** : `ticker_quality("SNA", years=2)` : exercices 2025 et 2024, Piotroski sur 7 critères.
+- **Au réveil suivant** : F151 (ajoutée à la file), puis D224-2, D226-2.
+
 ## 2026-12-20 02:30 UTC — pilote local (Sonnet) : D225, la devise du consensus (`#1273`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1272` (F150 LIVRÉ, `front#302` déjà fusionnée) ouverte et verte, aucun ticket ; dernière ligne livrée = front, donc première ligne back `PRÊT` : D225.

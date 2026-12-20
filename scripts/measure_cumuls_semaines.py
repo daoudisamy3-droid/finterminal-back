@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 import zipfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,23 @@ def odd_lengths(raw: dict[str, Any], year_end: str) -> list[int]:
     return sorted(found)
 
 
+def may_have_odd(body: bytes, year_end: str) -> bool:
+    """Lu sur les octets : un cumul de durée inhabituelle part-il de la clôture ?
+
+    Un tri large (toute balise, tout formulaire) qui évite de décoder 99 % des
+    fichiers ; `odd_lengths` tranche ensuite.
+    """
+    close = date.fromisoformat(year_end)
+    for shift in range(xq.SAME_DAY + 1):
+        start = close + timedelta(days=shift)
+        pattern = rb'"start":\s*"%s",\s*"end":\s*"([0-9-]{10})"' % str(start).encode()
+        for end in set(re.findall(pattern, body)):
+            days = (date.fromisoformat(end.decode()) - start).days
+            if xq._in(days, NEW[0]) and not any(xq._in(days, b) for b in OLD):
+                return True
+    return False
+
+
 def trailing(raw: dict[str, Any], concepts: dict[str, Any], bands: Any) -> dict[str, Any]:
     xbrl_ttm._year_to_date = reader(bands)
     return xbrl_ttm.extract_trailing(raw, xf.USGAAP, "USD", concepts)
@@ -76,7 +94,10 @@ def read_slice(job: list[tuple[int, str]]) -> list[dict[str, Any]]:
     out = []
     with zipfile.ZipFile(ARCHIVE) as zf:
         for cik, year_end in job:
-            raw = json.loads(zf.read(f"CIK{cik:010d}.json"))
+            body = zf.read(f"CIK{cik:010d}.json")
+            if not may_have_odd(body, year_end):
+                continue
+            raw = json.loads(body)
             lengths = odd_lengths(raw, year_end)
             if not lengths:
                 continue

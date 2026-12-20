@@ -54,3 +54,33 @@ retenu est le plus proche, à 20 jours au plus.
 C1, C2, C3 et C4 tiennent : la règle est codée. C5 tombe seul : codée, la
 couverture est écrite. C1, C3 ou C4 tombe : rien n'est codé. C2 tombe seul :
 non tranché, rien n'est codé.
+
+## 5. Premier protocole : non tranché (lu le 2026-12-20)
+
+13 émetteurs sur 5 804 ont un tel cumul, 6 changent : `PEP`, `DPZ`, `BRID`, `FDX`,
+`FDXF`, `QVCG`. C2 échoue (3 cases comparables pour 30) et C3 aussi
+(`not_same_close`). La cause est dans mon protocole : Yahoo range le 5 septembre
+au 30, soit 25 jours pour 20 admis. Les valeurs, elles, sont déjà vues (`PEP`
+10 896 M$ des deux côtés) : elles ne peuvent plus servir à juger.
+
+## 6. Second protocole, écrit et commité avant sa lecture
+
+    python -m scripts.measure_cumuls_semaines_rejeu --replay   # archive SEC
+    python -m scripts.measure_cumuls_semaines_rejeu --fetch    # trimestres Yahoo
+    python -m scripts.measure_cumuls_semaines_rejeu            # relit et juge
+
+La règle candidate du §2 ne change pas. On rejoue le passé : pour chaque 10-Q dont
+un cumul est hors des fourchettes et finit depuis décembre 2025, on ne garde que
+les faits déposés ce jour-là au plus tard, et on calcule les cinq postes. Les
+arrêtés déjà lus au §5 sont **exclus**. Témoin : la somme des quatre trimestres de
+Yahoo qui finissent au même mois (la règle de D228). Une case n'est jugée que si
+l'exercice concorde déjà, comme avant.
+
+| critère | quoi | seuil |
+|---|---|---|
+| E1 | cases neuves, comparables, concordantes | ≥ 95 % |
+| E2 | nombre de ces cases | ≥ 30 |
+| E3 | cases servies avant et refusées après sans 10-Q plus récent, rejeu compris | 0 |
+
+Les trois tiennent : la règle est codée. Sinon rien n'est codé, et il n'y aura pas
+de troisième protocole sur ces mêmes titres.

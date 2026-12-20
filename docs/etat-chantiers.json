@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 545 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 598 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 599 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -779,6 +779,7 @@
     { "ref": "R114", "type": "lot", "titre": "P10-2 — la trésorerie absente du livre fictif, et le capital qui se contredit", "etat": "PRÊT", "pr": "#1160", "note": "**PRÊT** — **capital tranché par Daoudi le 2026-12-15 (ticket `#1160`) : 10 000 €**, l'artefact Parallèle est corrigé (cette PR) ; reste la trésorerie du livre, à concevoir (Phase 0 d'abord, DDL à la main, le script refuse d'écrire sans lui, sortie 2). Histori" },
     { "ref": "R115", "type": "lot", "titre": "S3-1 — la décomposition du P&L du fonds fictif, et son résidu nul par construction", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R116", "type": "lot", "titre": "S10-1 — la vérification indépendante des clôtures du fonds fictif, par une SECONDE source", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
+    { "ref": "R117", "type": "lot", "titre": "Gouvernance : dire POURQUOI un tableau de paie est vide, au lieu de le servir vide en silence", "etat": "PRÊT", "pr": "", "note": "sorti de D203-29 : `PGY` et `LOGC` renvoient au 10-K/A, `ABVC` imprime « - » pour total — la raison n’est pas servie" },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
@@ -852,7 +853,7 @@
     { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "LIVRÉ", "pr": "#1265", "note": "La colonne d'à côté du sommaire se collait à l'intitulé. 151 intitulés corrigés dans 84 documents, dont Mastercard." },
     { "ref": "D212-14", "type": "dette", "titre": "Gouvernance : deux résolutions sur une même ligne du sommaire (Mastercard)", "etat": "LIVRÉ", "pr": "#1269", "note": "Le titre du corps était collé à l'avis du conseil : Mastercard sert maintenant la résolution 2 avec son intitulé et la 4. Aucun avis ne change ; hors Mastercard, aucun document n'avait cette forme parmi les nouveaux." },
     { "ref": "D203-28", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "LIVRÉ", "pr": "#1266", "note": "L'année écrite « Fiscal Year 2025 » ou « FY25 » n'était pas lue : Mirion, Chewy, Agilysys, HomeTrust et deux autres affichaient un tableau vide. Ni détenues ni suivies." },
-    { "ref": "D203-29", "type": "dette", "titre": "Gouvernance : les tableaux de paie isolés qui restent", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de cas un par un, aucun montant faux connu. Ni détenues ni suivies." },
+    { "ref": "D203-29", "type": "dette", "titre": "Gouvernance : les tableaux de paie isolés qui restent", "etat": "LIVRÉ", "pr": "—", "note": "close sans code le 21/12 par la règle d’arrêt (bras B) : aucun chiffre faux servi (tout à `null`, compté par `rows_not_read`), et aucun des douze titres n’est détenu ni suivi. Ce qui gardait de la valeur part en R117." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },

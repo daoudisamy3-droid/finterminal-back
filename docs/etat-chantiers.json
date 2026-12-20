@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 544 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 545 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 598 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
@@ -938,7 +938,7 @@
     { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "LIVRÉ", "pr": "front#309", "note": "Les traits fins entre les lignes de 25 écrans (fiche d'une action, portefeuille) prennent la couleur discrète du thème au lieu d'un gris presque blanc en thème sombre. Cas : EOG, Valorisation, Montants des comptes." },
     { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
     { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "LIVRÉ", "pr": "front#311", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger porte « 16 semaines », et le chiffre de Yahoo est retrouvé en face. Cas : KR, 46,1 Md$ au 23/05/2026." },
-    { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dira que la source ne la publie plus." },
+    { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "LIVRÉ", "pr": "front#312", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dit que Yahoo ne la publie plus. Cas : EOG 2025, 22,58 Md$ de revenu d'exploitation non montrés à sa place." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 15:25 UTC — pilote local (Sonnet) : F157 passée LIVRÉ (`#1291`)
+
+- **Entrée** : `front#309` fusionnée à 15:09 UTC ; aucune autre PR ni ticket ouvert. Pas de code : la PR back ne fait que passer F157 à `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json` (lots livrés 541 → 542, `--check` d'accord).
+- **CI** : `etat` vert, `pytest` sauté (docs seulement).
+- **Au réveil suivant** : le tour du back (première ligne back `PRÊT`), puis F158 (écart achat-vente, attend `shape_version` 5).
+
 ## 2026-12-20 15:10 UTC — pilote local (Sonnet) : F157, les traits à opacité du front (`front#309`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée D232 (back), donc le tour du front. Le clone back était resté sur la branche D232 déjà fusionnée (arbre identique à `main`) : remis sur `main`.

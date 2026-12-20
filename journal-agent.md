@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 19:15 UTC — pilote local (Sonnet) : F158 passée `LIVRÉ` (`#1293`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni ticket ; `front#310` déjà fusionnée à 18:49 UTC. Production relue au MCP : `portfolio_order_ticket("SPY")` sert `shape_version` 5, plancher 0,50 %.
+- **Fait** : PR back `#1293` (file et état seulement, compteurs relus, 11 tests d'état verts, CI verte). À fusionner par le pilote.
+- **Au réveil suivant** : D235 (trimestres de 16 semaines), puis D203-29.
+
 ## 2026-12-20 18:25 UTC — pilote local (Sonnet) : F158, l'écart achat-vente absent dit pourquoi (`front#310`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket ; dernière livrée D234 (back), donc le tour du front. Le clone front portait déjà le travail de F158 non commité (code, fixture `order_ticket_prod_2026_12_20.json`, corps de PR) : repris tel quel.

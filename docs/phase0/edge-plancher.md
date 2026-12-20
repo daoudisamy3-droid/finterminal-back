@@ -102,3 +102,23 @@ Graine 20261222, 1 000 tirages par case, `S1`, `S2` et un schéma neuf `S3` (com
 Les trois tenus, la règle entre dans `app/` ; sinon rien ne change. La bande servie
 à côté du nombre est alors celle de `S1` au σ le plus proche du titre, sur les
 seuls nombres servis, cases d'au moins 100 nombres.
+
+## 4. Second protocole : refusé, de peu
+
+Trace : `docs/phase0/edge-plancher-mesure-2.md`. G2 tient (9,7 % des fenêtres
+réelles servies, contre 83 % avec la règle d'aujourd'hui) et G3 aussi (100 %).
+**G1 tombe** : 6,8 % de nombres faux dans la pire case (`S2`, σ 2 %, écart vrai de
+0,5 %), pour 5 % tolérés. z = 2,2 avait été réglée sur les seules cases sans écart.
+
+## 5. Troisième protocole, écrit avant la lecture suivante
+
+**Les critères G1, G2 et G3 ne bougent pas.** Seule la constante est réglée de
+nouveau, cette fois sur ce que G1 regarde : la plus petite valeur de z (grille de
+0,05) qui laisse au plus 4 % de nombres faux dans chaque case du tirage 20261222,
+et au plus 8 % de fenêtres servies sur les 432 fenêtres réelles déjà lues.
+
+Jugée sur la graine 20261223 et un panel neuf :
+`PEP TMO ABT LIN HON AMGN IBM GE AXP GS MS VZ SCHW DE XLE XLV`.
+
+Refusée, on s'arrête là : pas de quatrième essai, la dette reste ouverte avec ces
+nombres.

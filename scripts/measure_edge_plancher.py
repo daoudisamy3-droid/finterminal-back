@@ -2,7 +2,8 @@
 
     python -m scripts.measure_edge_plancher --fetch     # relit Yahoo, fige les fenêtres
     python -m scripts.measure_edge_plancher             # premier protocole (5 min)
-    python -m scripts.measure_edge_plancher --second    # second protocole (1 min)
+    python -m scripts.measure_edge_plancher --second    # second protocole
+    python -m scripts.measure_edge_plancher --third     # troisième, celui qui tranche
 
 **LECTURE SEULE** : yfinance et une simulation, aucune base. Le protocole, les
 trois règles et les critères sont dans `docs/phase0/edge-plancher.md`, commités
@@ -29,10 +30,12 @@ logger = logging.getLogger("measure_edge_plancher")
 GEL = "docs/phase0/edge-plancher-gel.json"
 TRACE = "docs/phase0/edge-plancher-mesure.md"
 TRACE_2 = "docs/phase0/edge-plancher-mesure-2.md"
+TRACE_3 = "docs/phase0/edge-plancher-mesure-3.md"
 
 SEED_TUNE = 20261220
 SEED_JUDGE = 20261221
 SEED_SECOND = 20261222
+SEED_THIRD = 20261223
 DRAWS = 1000
 DAYS = 252
 TICKS = 390
@@ -45,6 +48,7 @@ NULL_SPREADS = (0.0, 0.0002)
 PANEL_TUNE = ("SPY QQQ IWM AAPL MSFT NVDA AMZN GOOGL JPM XOM JNJ PG KO BAC WMT INTC").split()
 PANEL_JUDGE = ("IVV VOO DIA TLT GLD META TSLA V MA HD UNH PFE CSCO MRK CVX DIS").split()
 PANEL_SECOND = ("AVGO LLY COST NFLX AMD CRM ORCL ABBV MCD TXN QCOM CAT LOW UNP XLK XLF").split()
+PANEL_THIRD = ("PEP TMO ABT LIN HON AMGN IBM GE AXP GS MS VZ SCHW DE XLE XLV").split()
 
 #: Second protocole : la constante est figée, pas réglée de nouveau.
 Z_SECOND = 2.2
@@ -224,9 +228,9 @@ def band_rows(sim, rule: str, k: float) -> list[str]:
     return out
 
 
-def _cell(job: tuple[int, str, float, int]) -> tuple[str, float, dict[float, np.ndarray]]:
-    index, scheme, sigma, draws = job
-    rng = np.random.default_rng([SEED_SECOND, index])
+def _cell(job: tuple[int, int, str, float, int]) -> tuple[str, float, dict[float, np.ndarray]]:
+    seed, index, scheme, sigma, draws = job
+    rng = np.random.default_rng([seed, index])
     cells: dict[float, list] = {s: [] for s in SPREADS}
     for _ in range(draws):
         price, side = simulate(scheme, sigma, rng)
@@ -236,32 +240,57 @@ def _cell(job: tuple[int, str, float, int]) -> tuple[str, float, dict[float, np.
     return scheme, sigma, {s: np.asarray(v) for s, v in cells.items()}
 
 
-def second(gel: dict[str, Any], draws: int) -> int:
-    """Le second protocole : une règle figée, trois critères, des données neuves."""
+def simulate_parallel(seed: int, draws: int) -> dict[tuple[str, float, float], np.ndarray]:
     from concurrent.futures import ProcessPoolExecutor
 
-    real = windows_of(gel, PANEL_SECOND)
-    if not len(real):
-        logger.error("panel reel vide")
-        return EXIT_NO_DATA
-    jobs = [(i, sc, sg, draws) for i, (sc, sg) in
+    jobs = [(seed, i, sc, sg, draws) for i, (sc, sg) in
             enumerate((sc, sg) for sc in SCHEMES_SECOND for sg in SIGMAS)]
     sim: dict[tuple[str, float, float], np.ndarray] = {}
     with ProcessPoolExecutor(max_workers=4) as pool:
         for scheme, sigma, cells in pool.map(_cell, jobs):
             for s, arr in cells.items():
                 sim[(scheme, sigma, s)] = arr
+    return sim
 
-    def wrong(arr, s):
-        mask = served("C", Z_SECOND, arr)
-        if s in NULL_SPREADS:
-            return float(mask.mean())
-        est = np.sqrt(np.maximum(arr[:, 0], 0.0))
-        return float((mask & (np.abs(est / s - 1.0) > 0.5)).mean())
 
-    lines = ["# Mesure — le plancher de l'écart estimé, second protocole (D232)", "",
-             "Écrit par `python -m scripts.measure_edge_plancher --second` ; protocole et "
-             f"lecture : `docs/phase0/edge-plancher.md`. Règle C, z = {Z_SECOND}, {draws} tirages "
+def wrong(arr: np.ndarray, s: float, z: float) -> float:
+    """Part des fenêtres qui reçoivent un nombre faux (défini au § 3)."""
+    mask = served("C", z, arr)
+    if s in NULL_SPREADS:
+        return float(mask.mean())
+    est = np.sqrt(np.maximum(arr[:, 0], 0.0))
+    return float((mask & (np.abs(est / s - 1.0) > 0.5)).mean())
+
+
+def second(gel: dict[str, Any], draws: int) -> int:
+    """Le second protocole : une règle figée, trois critères, des données neuves."""
+    return verdict(simulate_parallel(SEED_SECOND, draws), windows_of(gel, PANEL_SECOND),
+                   Z_SECOND, draws, "second", TRACE_2)
+
+
+def third(gel: dict[str, Any], draws: int) -> int:
+    """Mêmes critères, constante réglée sur ce qui est déjà lu, données neuves."""
+    sim = simulate_parallel(SEED_SECOND, draws)
+    read = windows_of(gel, PANEL_TUNE + PANEL_JUDGE + PANEL_SECOND)
+    for z in GRIDS["C"]:
+        if max(wrong(arr, key[2], z) for key, arr in sim.items()) <= 0.04 \
+                and served("C", z, read).mean() <= 0.08:
+            break
+    else:
+        logger.error("aucune constante de la grille ne tient")
+        return EXIT_OK
+    logger.info("constante reglee : %s", z)
+    return verdict(simulate_parallel(SEED_THIRD, draws), windows_of(gel, PANEL_THIRD),
+                   float(z), draws, "troisième", TRACE_3)
+
+
+def verdict(sim, real: np.ndarray, z: float, draws: int, name: str, trace: str) -> int:
+    if not len(real):
+        logger.error("panel reel vide")
+        return EXIT_NO_DATA
+    lines = ["# Mesure — le plancher de l'écart estimé, " + name + " protocole (D232)", "",
+             "Écrit par `scripts/measure_edge_plancher.py` ; protocole et "
+             f"lecture : `docs/phase0/edge-plancher.md`. Règle C, z = {z}, {draws} tirages "
              f"par case, {len(real)} fenêtres réelles.", "",
              "Par case : part servie, puis part qui reçoit un nombre FAUX.", "",
              "| schéma | σ | " + " | ".join(f"{s:.2%}" for s in SPREADS) + " |",
@@ -272,12 +301,12 @@ def second(gel: dict[str, Any], draws: int) -> int:
             row = []
             for s in SPREADS:
                 arr = sim[(sc, sg, s)]
-                w = wrong(arr, s)
+                w = wrong(arr, s, z)
                 worst = max(worst, w)
-                row.append(f"{served('C', Z_SECOND, arr).mean():.0%}, {w:.1%}")
+                row.append(f"{served('C', z, arr).mean():.0%}, {w:.1%}")
             lines.append(f"| {sc} | {sg:.0%} | " + " | ".join(row) + " |")
-    g2 = float(served("C", Z_SECOND, real).mean())
-    g3 = [float(served("C", Z_SECOND, sim[("S1", x, x)]).mean()) for x in (0.01, 0.02)]
+    g2 = float(served("C", z, real).mean())
+    g3 = [float(served("C", z, sim[("S1", x, x)]).mean()) for x in (0.01, 0.02)]
     old = float((np.sqrt(np.abs(real[:, 0])) >= 0.002).mean())
     ok = worst <= 0.05 and g2 <= 0.10 and min(g3) >= 0.90
     lines += ["", f"- G1, pire case : {worst:.1%} (5 % au plus) ;",
@@ -290,11 +319,11 @@ def second(gel: dict[str, Any], draws: int) -> int:
     for sg in SIGMAS:
         for s in SPREADS[2:]:
             arr = sim[("S1", sg, s)]
-            est = np.sqrt(arr[served("C", Z_SECOND, arr), 0])
+            est = np.sqrt(arr[served("C", z, arr), 0])
             if est.size >= 100:
                 p10, p50, p90 = np.percentile(est, (10, 50, 90))
                 lines.append(f"| {sg:.0%} | {s:.2%} | {est.size} | {p50:.4f} | {p10:.4f} | {p90:.4f} |")
-    with io.open(TRACE_2, "w", encoding="utf-8", newline="\n") as fh:
+    with io.open(trace, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
     logger.info("G1 %.3f G2 %.3f G3 %s : %s", worst, g2, g3, "passe" if ok else "refuse")
     return EXIT_OK
@@ -306,16 +335,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--second", action="store_true")
+    parser.add_argument("--third", action="store_true")
     parser.add_argument("--draws", type=int, default=DRAWS)
     args = parser.parse_args(argv)
 
     gel: dict[str, Any] = {}
     if args.fetch:
         # Chaque protocole ne lit QUE ses titres ; ceux de l'autre restent au gel.
-        if args.second:
+        if args.second or args.third:
             with io.open(GEL, encoding="utf-8") as fh:
                 gel = json.load(fh)
-        gel.update(fetch(PANEL_SECOND if args.second else PANEL_TUNE + PANEL_JUDGE))
+        gel.update(fetch(PANEL_THIRD if args.third else PANEL_SECOND if args.second
+                         else PANEL_TUNE + PANEL_JUDGE))
         with io.open(GEL, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(gel, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
@@ -323,6 +354,8 @@ def main(argv: list[str] | None = None) -> int:
         gel = json.load(fh)
     if args.second:
         return second(gel, args.draws)
+    if args.third:
+        return third(gel, args.draws)
     real_tune, real_judge = windows_of(gel, PANEL_TUNE), windows_of(gel, PANEL_JUDGE)
     if not len(real_tune) or not len(real_judge):
         logger.error("panel reel vide")

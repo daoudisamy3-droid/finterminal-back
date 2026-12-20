@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 12:48 UTC — pilote local (Opus) : F156, les deux flux de trésorerie libre ont chacun leur ligne (`front#308`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée une back (D229), donc le tour du front. Porte de F156 ouverte : `freeCashflow_window_end` servi pour `EOG` au MCP.
+- **Fait** : « Montants des comptes » montre le flux déposé à la SEC (définition, date) et celui de Yahoo ; l'absence du premier dit sa raison. La note du bloc, devenue fausse, est corrigée. Non fusionnée (mode pilote). CI verte.
+- **Mesuré** au MCP, identique à la fixture : `EOG` 7,912 et 5,560 Md$ ; `KO` 14,282 et 4,349 ; `RIO` et `JPM` absents avec leur raison.
+- **Vérifié** : build, 131 `check:*`, ladle, smoke 105/105, capture ; unitaires 1 322 sur 1 325, trois délais de 5 s dépassés sur un poste chargé, verts rejoués seuls.
+- **Piège** : deux moitiés de la suite unitaire à 3 ouvriers ont pris 11 min 30 ce jour-là, au-delà des 10 min d'une commande : lancer en arrière-plan. `CLAUDE.md` du front a des fins de ligne mixtes : l'éditer en octets.
+- **Vu, pas corrigé** : `border-border/50` ne rend aucune couleur (jeton sans canal d'opacité), donc des séparateurs BLANCS en thème sombre, 21 endroits dans 17 fichiers du front. À mettre dans la file (F157).
+- **Au réveil suivant** : après la fusion de `front#308`, PR back qui passe F156 `LIVRÉ` et ajoute F157 ; ensuite le tour est au back.
+
 ## 2026-12-20 12:55 UTC — pilote local (Opus) : D229, le flux libre vient des comptes déposés (`#1288`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F155), donc la première dette back : D229.

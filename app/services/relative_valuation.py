@@ -891,6 +891,29 @@ def _multiples_for(
     return out
 
 
+def earnings_check(
+    net: Any, operating: Any, reason: str | None = None
+) -> dict[str, Any]:
+    """Le bénéfice que divise le P/E dépasse-t-il le résultat d'exploitation (D228-3) ?
+
+    L'impôt et les intérêts se retranchent entre les deux lignes : au-dessus, le
+    bénéfice contient autre chose (titres, cession, crédit d'impôt). Aucun seuil,
+    aucun publié n'ayant été lu. Sur 11 218 exercices, un bénéfice signalé perd au
+    moins 25 % l'année suivante 56 fois sur 100, contre 24 pour les autres.
+    `None` n'est pas « rien à signaler » : `reason` dit pourquoi on ne sait pas.
+    """
+    if net is None or operating is None:
+        reason = reason or MISSING_INPUTS
+    elif net <= 0:
+        reason = "non_positive_earnings"
+    return {
+        "net_income": None if net is None else float(net),
+        "operating_income": None if operating is None else float(operating),
+        "net_exceeds_operating": None if reason else bool(net > operating),
+        "reason": reason,
+    }
+
+
 def trailing_multiples(
     series: _Series,
     year: int,
@@ -923,7 +946,12 @@ def trailing_multiples(
                          reason=reason)
             for name in TTM_INPUTS
         }
+        out["earnings_check"] = earnings_check(None, None, reason)
         return out
+    net, operating = cells["net_income"], cells["operating_income"]
+    out["earnings_check"] = earnings_check(
+        net["value"], operating["value"], net["reason"] or operating["reason"]
+    )
     rolled = copy.copy(series)
     rolled.values = {**series.values, **{
         name: {} if cell["value"] is None else {year: Decimal(str(cell["value"]))}
@@ -1057,13 +1085,17 @@ def compute_valuation_bands(
             "reason": reason,
             "multiples": _multiples_for(series, years[0], value, reason),
         }
+    current["earnings_check"] = earnings_check(
+        *(series.value(name, years[0]) if years else None
+          for name in ("net_income", "operating_income"))
+    )
     current["market_cap_check"] = market_cap_check(
         current["market_value_of_equity"], quoted_market_cap(market.get("quote")), currency
     )
 
     current_ttm: dict[str, Any] = {
         "window_end": None, "reason": MISSING_INPUTS, "balance_sheet_year": None,
-        "inputs": {}, "multiples": {},
+        "inputs": {}, "multiples": {}, "earnings_check": earnings_check(None, None),
     }
     if years:
         spot = current["market_value_of_equity"]
@@ -1142,6 +1174,10 @@ def compute_valuation_bands(
                 "(exercice + cumul de l'année en cours − même cumul un an plus tôt)"
             ),
             "ttm_percentile": "même rang, pour le multiple sur douze mois",
+            "net_exceeds_operating": (
+                "bénéfice net supérieur au résultat d'exploitation : une part vient "
+                "d'ailleurs que de l'exploitation ; le multiple n'en est pas corrigé"
+            ),
             "source": FORMULA_DOC,
         },
     }
@@ -1245,8 +1281,9 @@ def current_ttm_blocks(
     fundamentals: dict[str, Any],
     market: dict[str, Any] | None,
     until: date | None = None,
-) -> tuple[dict[str, dict[str, Any]], str | None]:
-    """Les mêmes sur douze mois PROUVÉS, et le jour où la fenêtre s'arrête (D228-2).
+) -> tuple[dict[str, dict[str, Any]], str | None, dict[str, Any]]:
+    """Les mêmes sur douze mois PROUVÉS, le jour où la fenêtre s'arrête (D228-2) et
+    le contrôle du bénéfice (`earnings_check`, D228-3).
 
     Un émetteur sans fenêtre prouvée rend `null` et sa raison, jamais son
     exercice : une médiane ne mélange pas deux bases.
@@ -1257,7 +1294,11 @@ def current_ttm_blocks(
     series, year, spot, reason = _current_market_value(fundamentals, market, bound)
     if not basis["usable"] or year is None:
         absent = basis["reason"] or MISSING_INPUTS
-        return {name: {"value": None, "reason": absent} for name in TTM_INPUTS}, None
+        return (
+            {name: {"value": None, "reason": absent} for name in TTM_INPUTS},
+            None,
+            earnings_check(None, None, absent),
+        )
     trailing = trailing_multiples(
         series, year, fundamentals.get("trailing_twelve_months"),
         Decimal(str(spot["value"])) if spot else None, reason, bound,
@@ -1269,7 +1310,7 @@ def current_ttm_blocks(
             else block["reason"] or block["status"],
         }
         for name, block in trailing["multiples"].items()
-    }, trailing["window_end"]
+    }, trailing["window_end"], trailing["earnings_check"]
 
 
 def peer_comparison(

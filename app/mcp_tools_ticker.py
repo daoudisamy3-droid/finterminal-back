@@ -2579,6 +2579,16 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `ttm: null` a sa `ttm_reason` ; un P/B n'en a jamais. Un élément
         exceptionnel (plus-value latente, cession) reste dans les deux.
 
+        AVANT DE CITER UN P/E, LIRE `earnings_check` (sous `current` et sous
+        `current_ttm`). `net_exceeds_operating: true` : le bénéfice net
+        dépasse le résultat d'exploitation, donc une part vient d'ailleurs
+        (titres, cession, crédit d'impôt) et le P/E en est abaissé, sans être
+        corrigé. Le DIRE avec les deux montants : `GOOGL`, 235,7 Md$ pour
+        157,0. Mesuré sur 11 218 exercices : ce bénéfice perd au moins 25 %
+        l'année suivante 56 fois sur 100, contre 24 sinon ; ce n'est pas une
+        prévision. `null` n'est PAS « rien à signaler » : lire `reason` (une
+        banque ne publie pas de résultat d'exploitation).
+
         AUCUNE CONVERSION DE CHANGE, et c'est le refus le plus fréquent. Un
         multiple croise un PRIX (devise de cotation) et un MONTANT (devise de
         présentation) : quand les deux diffèrent, le multiple n'est pas servi.
@@ -2655,7 +2665,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         douze derniers mois déposés (P/E, P/FCF, EV/EBITDA ; pas de P/B).
         `peers_left_out` nomme les pairs sans douze mois prouvés : les deux
         médianes ne portent alors pas sur la même liste. `window_ends` date
-        chaque fenêtre.
+        chaque fenêtre. `ttm.earnings_checks` : `net_exceeds_operating: true`
+        quand le bénéfice net dépasse le résultat d'exploitation, donc un P/E
+        abaissé par autre chose que l'activité, pour la cible comme pour un
+        pair (il reste dans la médiane). `null` a sa `reason` et ne rassure pas.
 
         `target` VIDE : LIRE `target_reason` (la cible), distinct de `reason`
         (les pairs) — `non_positive_earnings`, `non_positive_free_cash_flow`,

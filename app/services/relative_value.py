@@ -90,7 +90,8 @@ logger = logging.getLogger(__name__)
 # `v13` : les fondamentaux lus passent en v17 (D226), des exercices effacés reviennent.
 # `v14` : les fondamentaux lus passent en v18 (D224-2), la dette entre dans l'EV.
 # `v15` : le multiple sur douze mois et son percentile entrent (D228).
-RELATIVE_VALUATION_CACHE_VERSION = "v15"
+# `v16` : `earnings_check` entre sur l'exercice et sur douze mois (D228-3).
+RELATIVE_VALUATION_CACHE_VERSION = "v16"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -113,7 +114,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v15"
 # `v11` : même raison que `v13` ci-dessus, pour la cible et pour chaque pair (D226).
 # `v12` : même raison que `v14` ci-dessus, pour la cible et pour chaque pair (D224-2).
 # `v13` : la comparaison sur douze mois entre, dans `ttm` (D228-2).
-PEERS_CACHE_VERSION = "v13"
+# `v14` : `ttm.earnings_checks` entre, cible et pairs (D228-3).
+PEERS_CACHE_VERSION = "v14"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -242,10 +244,13 @@ async def get_valuation_bands(
 
 async def _current_blocks(
     symbol: str, edgar: Any, yfsvc: Any
-) -> tuple[dict[str, dict[str, Any]], int, dict[str, Any], tuple[dict[str, Any], str | None]]:
+) -> tuple[
+    dict[str, dict[str, Any]], int, dict[str, Any],
+    tuple[dict[str, Any], str | None, dict[str, Any]],
+]:
     """Multiples courants d'un émetteur, la durée de cache qu'ils autorisent, sa
     capitalisation confrontée à celle de la cotation (D163), et ses multiples sur
-    douze mois avec la fin de leur fenêtre (D228-2).
+    douze mois avec la fin de leur fenêtre (D228-2) et le contrôle du bénéfice (D228-3).
 
     Ne lève jamais : quatre `null` sur échec. Un émetteur sans comptes XBRL
     (`CBRS`) l'est encore demain et garde 24 h ; une SEC muette, dix minutes.
@@ -261,7 +266,11 @@ async def _current_blocks(
             {name: missing for name in relative_valuation.MULTIPLE_DEFINITIONS},
             CACHE_TTL[family if lasting else "input_unavailable"],
             relative_valuation.current_market_cap_check({}, None),
-            ({name: missing for name in relative_valuation.TTM_INPUTS}, None),
+            (
+                {name: missing for name in relative_valuation.TTM_INPUTS},
+                None,
+                relative_valuation.earnings_check(None, None, missing["reason"]),
+            ),
         )
     return (
         relative_valuation.current_multiple_blocks(fundamentals, market),
@@ -272,7 +281,7 @@ async def _current_blocks(
 
 
 def _ttm_comparison(
-    selected: list[str], loaded: list[tuple[dict[str, Any], str | None]],
+    selected: list[str], loaded: list[tuple[dict[str, Any], str | None, dict[str, Any]]],
     fiscal: list[dict[str, dict[str, Any]]],
 ) -> dict[str, Any]:
     """La même comparaison, cible ET pairs sur douze mois (D228-2).
@@ -280,9 +289,17 @@ def _ttm_comparison(
     `peers_left_out` nomme les pairs présents dans la médiane de l'exercice et
     absents de celle-ci : les deux médianes ne portent pas toujours sur la même liste.
     """
-    (target, target_end), peers = loaded[0], dict(zip(selected, loaded[1:]))
+    (target, target_end, target_check), peers = loaded[0], dict(zip(selected, loaded[1:]))
     return {
-        "window_ends": {"target": target_end, "peers": {s: end for s, (_, end) in peers.items()}},
+        "window_ends": {"target": target_end, "peers": {s: end for s, (_, end, _) in peers.items()}},
+        # Un P/E flatté l'est aussi dans la médiane : le drapeau suit chaque pair (D228-3).
+        "earnings_checks": {
+            "target": target_check,
+            "peers": {
+                s: {k: check[k] for k in ("net_exceeds_operating", "reason")}
+                for s, (_, _, check) in peers.items()
+            },
+        },
         "multiples": {
             name: {
                 **block,
@@ -294,7 +311,7 @@ def _ttm_comparison(
             }
             for name, block in relative_valuation.peer_comparison(
                 {name: b["value"] for name, b in target.items()},
-                {s: {name: b["value"] for name, b in r.items()} for s, (r, _) in peers.items()},
+                {s: {name: b["value"] for name, b in r.items()} for s, (r, _, _) in peers.items()},
                 {name: b["reason"] for name, b in target.items()},
                 relative_valuation.TTM_INPUTS,
             ).items()

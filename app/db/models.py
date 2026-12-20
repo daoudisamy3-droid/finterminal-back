@@ -2896,3 +2896,62 @@ class TenKSection(Base):
     items = Column(Text, nullable=True)
     # `TypeError: …` tel que levé, 300 caractères au plus ; nul quand le 10-K est lu.
     error = Column(String, nullable=True)
+
+
+class YahooLineWatch(Base):
+    """Les lignes que Yahoo sert, ou ne sert plus, chez tous les titres (D236-5).
+
+    Écrite chaque soir par `scripts/watch_yahoo_lines.py`, seconde étape du job
+    `estimates` — même panel, même cadence, **aucun service Railway neuf**. La
+    règle vit dans `app/services/yahoo_line_watch.py` et a été mesurée avant
+    d'être écrite (`docs/phase0/surveillance-lignes-yahoo.md`, quatre critères,
+    tous passés).
+
+    Une ligne par (jour, état, fréquence, libellé), réécrite en place si le job
+    est relancé le même jour. 69 lignes par passage, soit ~25 000 par an : la
+    table est un journal, pas un instantané, parce que c'est la COMPARAISON de
+    deux passages qui dit qu'une ligne a disparu. Sans l'historique, la
+    surveillance ne saurait dire que « c'est absent », jamais « ça vient de
+    disparaître » — et c'est la seconde qui réveille.
+
+    **`symbols_read` est par CADRE, jamais global.** `RIO` n'a pas de compte de
+    résultat trimestriel chez Yahoo (Rio Tinto publie par semestre) : il est lu
+    en annuel et absent du trimestriel sans avoir levé. Un compte global aurait
+    mis 11 là où la lecture en a vu 10.
+
+    **`absent_everywhere` peut être nul, et ce n'est pas un défaut** : sous
+    `MIN_SYMBOLS_READ` titres lus, aucun verdict n'est rendu
+    (`unavailable_reason = "panel_insuffisant"`). `null` et non `false` — « on
+    n'a pas pu juger » n'est pas « tout va bien ».
+    """
+
+    __tablename__ = "yahoo_line_watch"
+    __table_args__ = (
+        UniqueConstraint(
+            "checked_on",
+            "statement",
+            "frequency",
+            "label",
+            name="uq_yahoo_line_watch_day_line",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # LE JOUR DE LA LECTURE, et c'est la colonne que lisent le bloc `freshness`
+    # de `/api/v1/health` et le planificateur. Même décision que
+    # `macro_regime_stress.computed_on` : ce qui vieillit est notre passage, pas
+    # une date publiée par Yahoo — les états n'en portent aucune.
+    checked_on = Column(Date, nullable=False, index=True)
+    checked_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    statement = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    label = Column(String, nullable=False)
+    symbols_read = Column(Integer, nullable=False)
+    symbols_serving = Column(Integer, nullable=False)
+    absent_everywhere = Column(Boolean, nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    # JSON sérialisé en texte, comme `macro_regime_stress.variances` : la même
+    # table doit vivre sous Postgres et sous le SQLite des tests. Les symboles
+    # dont la lecture a LEVÉ, nommés — sans eux, une panne de réseau sur trois
+    # titres se relirait plus tard comme trois lignes perdues chez Yahoo.
+    read_errors = Column(Text, nullable=False, default="[]")

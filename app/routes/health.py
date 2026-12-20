@@ -143,6 +143,7 @@ d'annoncer une planification qui n'existe pas.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from datetime import date, datetime, timezone
@@ -173,6 +174,7 @@ from app.db.models import (
     ThirteenFBreadth,
     Transaction,
     Universe,
+    YahooLineWatch,
 )
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
@@ -182,6 +184,7 @@ from app.models.universe import (
     upstream_reference_select,
     withdrawn_from_upstream_clause,
 )
+from app.services import yahoo_line_watch
 from app.services.exclusion_sources import SOURCE_KEYS
 from app.services.exclusions import not_reverified
 from app.services.fred import FredClient
@@ -270,6 +273,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # sur elle mesurerait le calendrier de la Fed de Chicago, pas notre cron.
     # Entré EN MÊME TEMPS que la table, comme le veut la règle du dépôt.
     "macro_regime_stress": MacroRegimeStress.computed_on,
+    # Lignes Yahoo surveillées (D236-5) : le jour de la LECTURE, jamais une
+    # date publiée par Yahoo — ses états n'en portent aucune. Entré EN MÊME
+    # TEMPS que la table et son étape de job, comme le veut la règle 3.
+    "yahoo_line_watch": YahooLineWatch.checked_on,
     # États tels que présentés (R34-1a) : le jour de la VÉRIFICATION, jamais
     # le dépôt — un 10-K a jusqu'à douze mois quand tout va bien. Entré EN
     # MÊME TEMPS que la table et son job.
@@ -1362,6 +1369,102 @@ async def _watchdog(
     return view
 
 
+async def _yahoo_lines() -> dict[str, Any]:
+    """Les lignes que Yahoo ne sert plus, et celles qui viennent de tomber (D236-5).
+
+    Bloc À PART de `freshness`, qui ne dit que l'ÂGE du passage. Un passage
+    d'hier peut être parfaitement frais et porter six lignes perdues : l'âge ne
+    répond pas à « qu'a-t-on vu ? », et c'est cette question-là qui a manqué en
+    décembre 2026, quand la panne a été trouvée par hasard pendant F159.
+
+    **Deux listes, et elles ne disent pas la même chose.**
+
+    - `absent_everywhere` : aucun titre lu ne sert cette ligne, AUJOURD'HUI.
+      C'est un ÉTAT, et il dure tant que dure la panne.
+    - `disappeared` : elle était servie au passage PRÉCÉDENT. C'est un
+      ÉVÉNEMENT, et c'est le seul qui mérite de réveiller quelqu'un —
+      `check_schedules` ne sort en 1 que sur lui. Une panne de plusieurs
+      semaines laisserait sinon le surveillant rouge chaque matin et noierait
+      ses autres alertes, piège déjà payé au lot 26-2a.
+
+    `symbols_read` est servi À CÔTÉ du verdict, et PAR CADRE : le panel est une
+    règle (positions et titres suivis), donc il bouge, et « 0 titre sur 11 » ne
+    se lit pas comme « 0 titre sur 5 ». Sous le minimum, aucun verdict n'est
+    rendu et les lignes comptent dans `not_judged`, jamais dans
+    `absent_everywhere`.
+
+    Base absente ou table illisible ⇒ tout à `null`, jamais une liste vide
+    fabriquée : « on n'a pas pu lire » n'est pas « rien à signaler ».
+    """
+    out: dict[str, Any] = {
+        "checked_on": None,
+        "previous_checked_on": None,
+        "symbols_read": None,
+        "read_errors": None,
+        "lines_watched": None,
+        "absent_everywhere": None,
+        "disappeared": None,
+        "not_judged": None,
+        "max_age_days": config.FRESHNESS_MAX_AGE_DAYS["yahoo_line_watch"],
+    }
+    if engine is None:
+        return out
+    try:
+        async with engine.connect() as conn:
+            days = list(
+                (
+                    await conn.execute(
+                        select(YahooLineWatch.checked_on)
+                        .distinct()
+                        .order_by(YahooLineWatch.checked_on.desc())
+                        .limit(2)
+                    )
+                ).scalars()
+            )
+            if not days:
+                return out
+            latest = days[0]
+            previous = days[1] if len(days) > 1 else None
+            wanted = [d for d in (latest, previous) if d is not None]
+            rows = list(
+                (
+                    await conn.execute(
+                        select(YahooLineWatch).where(
+                            YahooLineWatch.checked_on.in_(wanted)
+                        )
+                    )
+                ).all()
+            )
+    except Exception as e:  # noqa: BLE001
+        logger.info("health lignes Yahoo : base injoignable (%s)", e)
+        return out
+
+    now = [r for r in rows if r.checked_on == latest]
+    before = [r for r in rows if previous is not None and r.checked_on == previous]
+
+    def _name(row: Any) -> str:
+        return f"{row.statement}/{row.frequency}/{row.label}"
+
+    ordered = sorted(now, key=lambda r: (r.statement, r.frequency, r.label))
+    out["checked_on"] = latest.isoformat()
+    out["previous_checked_on"] = previous.isoformat() if previous else None
+    out["lines_watched"] = len(now)
+    out["symbols_read"] = {
+        f"{r.statement}/{r.frequency}": r.symbols_read
+        for r in sorted(now, key=lambda r: (r.statement, r.frequency))
+    }
+    try:
+        out["read_errors"] = json.loads(now[0].read_errors or "[]") if now else []
+    except (TypeError, ValueError):
+        out["read_errors"] = []
+    out["absent_everywhere"] = [_name(r) for r in ordered if r.absent_everywhere]
+    out["not_judged"] = [_name(r) for r in ordered if r.absent_everywhere is None]
+    out["disappeared"] = [
+        "/".join(key) for key in sorted(yahoo_line_watch.disappeared(before, now))
+    ]
+    return out
+
+
 async def _postgres_connected() -> bool:
     if engine is None:
         return False
@@ -1456,6 +1559,9 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         # `_watchdog`.
         "watchdog": await _watchdog(),
         "watchdog_witness": await _watchdog(job=WITNESS),
+        # Ce que la surveillance des lignes Yahoo a VU, à côté de son âge :
+        # `freshness` dit si le passage est frais, jamais ce qu'il a trouvé.
+        "yahoo_lines": await _yahoo_lines(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 

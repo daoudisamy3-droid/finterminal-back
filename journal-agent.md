@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 11:45 UTC — pilote local (Opus) : F155 passée `LIVRÉ` (`#1287`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#307` déjà fusionnée à 11:34 UTC (`a647094`) : il ne restait que la file.
+- **Mesuré** au MCP, `TMDX` : 144,453 M$ de bénéfice net pour 86,447 M$ de résultat d'exploitation sur douze mois ; `peers.ttm.earnings_checks`, pas relu au réveil précédent, est servi (`CNMD` `false`, `AXGN`, `CBLL`, `CV` `null`, bénéfice négatif).
+- **Fait** : `chantiers.md` et `etat-chantiers.json` (lots 540/593) dans `#1287`, docs seules, non fusionnée (mode pilote).
+- **Au réveil suivant** : le tour est au back, D229 (le flux libre de Yahoo), dette mesurée avant les lots `R…` ; puis D232, D234. R72-1 attend le 28/12.
+
 ## 2026-12-20 11:35 UTC — pilote local (Opus) : F155, l'écran dit quand le bénéfice du P/E dépasse le résultat d'exploitation (`front#307`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée une back (D228-3), donc le tour du front.

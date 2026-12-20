@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 18:25 UTC — pilote local (Sonnet) : F158, l'écart achat-vente absent dit pourquoi (`front#310`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket ; dernière livrée D234 (back), donc le tour du front. Le clone front portait déjà le travail de F158 non commité (code, fixture `order_ticket_prod_2026_12_20.json`, corps de PR) : repris tel quel.
+- **Obstacle** : disque plein (498 Mo libres) ; `check:unit` était tombé en `ENOSPC` (7 échecs, aucun lié au code). Relancé : 140 fichiers, 1331 tests verts. Build vert, 134 `check:*` à 0 (unit repris), smoke 105/105.
+- **Fait** : la phrase de l'écart absent dit que ce n'est pas un écart nul et cite le plancher du titre (`EOG` 0,70 %, `SPY` 0,50 %) ; la bande de `KOSS` nomme la volatilité simulée.
+- **Au réveil suivant** : après la fusion de `front#310`, la PR back qui passe F158 à `LIVRÉ`, puis D235 ou D203-29. Libérer du disque sur le poste (les `mesures-*.log` du clone front).
+
 ## 2026-12-20 17:25 UTC — pilote local (Opus) : D234, les trimestres de 12 et 16 semaines (`#1292`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F157 (front), donc le tour du back ; D234 devant R89, son symptôme est daté.

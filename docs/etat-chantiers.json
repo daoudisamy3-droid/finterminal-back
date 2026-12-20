@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 12:30 UTC",
-      "reveil_precedent": "D229 : le flux de trésorerie libre vient des comptes déposés",
-      "reveil_prochain": "F156, puis D232, D234.",
+      "mis_a_jour": "2026-12-20 12:53 UTC",
+      "reveil_precedent": "F156 : la fiche montre les deux flux de trésorerie libre, chacun sous son nom",
+      "reveil_prochain": "D232, puis F157, D234.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 540 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 594 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 541 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 595 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 11:49 UTC", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 12:53 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -928,7 +928,8 @@
     { "ref": "F153", "type": "lot", "titre": "Front : montrer le multiple sur douze mois à côté de celui de l'exercice", "etat": "LIVRÉ", "pr": "front#305", "note": "Fiche d'une action, Valorisation, bandes : le multiple des douze derniers mois à côté de celui du dernier exercice, chacun avec sa date. Cas : EOG (15,5 sur 2025, 9,4 sur douze mois)." },
     { "ref": "F154", "type": "lot", "titre": "Front : comparer aux sociétés voisines sur douze mois", "etat": "LIVRÉ", "pr": "front#306", "note": "Fiche d'une action, Valorisation, Pairs : un second tableau compare la société à ses voisines sur les douze derniers mois. Cas : EOG (+1,1 % en valeur d'entreprise sur résultat brut, et non +25 %)." },
     { "ref": "F155", "type": "lot", "titre": "Front : dire quand le bénéfice du P/E ne vient pas tout de l'exploitation", "etat": "LIVRÉ", "pr": "front#307", "note": "Fiche d'une action, Valorisation, Bandes et Pairs : une phrase sous le P/E, avec les deux montants. Cas : TMDX (144,5 M$ de bénéfice sur douze mois pour 86,4 M$ tirés de son activité)." },
-    { "ref": "F156", "type": "lot", "titre": "Front : nommer les deux flux de trésorerie libre", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Valorisation, Montants des comptes : le flux tiré des comptes et celui de Yahoo sur deux lignes, chacun sous son nom." },
+    { "ref": "F156", "type": "lot", "titre": "Front : nommer les deux flux de trésorerie libre", "etat": "LIVRÉ", "pr": "front#308", "note": "Fiche d'une action, Valorisation, Montants des comptes : le flux tiré des comptes et celui de Yahoo sur deux lignes, chacun sous son nom. Cas : EOG (7,9 Md$ d'après ses comptes, 5,6 selon Yahoo)." },
+    { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "PRÊT", "pr": "—", "note": "Des traits fins entre les lignes sortent en blanc vif en thème sombre, à 33 endroits de la fiche et du portefeuille. Ils reprendront la couleur discrète prévue." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

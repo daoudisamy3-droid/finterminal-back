@@ -43,7 +43,14 @@ def compute_perf_n_back(closes: Sequence[float], n: int) -> float | None:
 
 
 def compute_perf_ytd(closes: list[tuple[str, float]]) -> float | None:
-    """closes : list (date_iso, value) triés ASC. Variation depuis 1er jan année courante."""
+    """closes : list (date_iso, value) triés ASC. Variation depuis la DERNIÈRE
+    clôture de l'année d'avant (D230).
+
+    Partir de la première séance de l'année perdait le gain de cette séance :
+    CAC 40 −0,50 % servi contre +0,06 % (22 séries sur 22, écart médian
+    0,36 point ; docs/phase0/ytd-base.json). Sans clôture de l'année d'avant
+    dans les lignes, la base n'existe pas : `None`, jamais la première séance.
+    """
     if not closes:
         return None
     last_date_str, last_val = closes[-1]
@@ -52,9 +59,9 @@ def compute_perf_ytd(closes: list[tuple[str, float]]) -> float | None:
         return None
     base: float | None = None
     for d, v in closes:
-        if _year_of(d) == last_year:
+        year = _year_of(d)
+        if year is not None and year < last_year:
             base = v
-            break
     if not base:
         return None
     return (last_val - base) / base * 100.0

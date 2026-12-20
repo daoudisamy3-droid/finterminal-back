@@ -36,21 +36,34 @@ def test_compute_perf_n_back_zero_base():
     assert compute_perf_n_back([0.0, 100.0], 1) is None
 
 
-def test_compute_perf_ytd_finds_first_obs_of_year():
+def test_compute_perf_ytd_starts_from_last_close_of_previous_year():
     closes = [
         ("2025-06-15", 90.0),
         ("2025-12-31", 95.0),
-        ("2026-01-02", 100.0),  # 1er close de 2026
+        ("2026-01-02", 100.0),  # 1er close de 2026 : n'est PAS la base (D230)
         ("2026-06-15", 110.0),
         ("2026-12-30", 120.0),  # close courant
     ]
-    # YTD = (120 - 100) / 100 * 100 = 20.0
-    assert compute_perf_ytd(closes) == pytest.approx(20.0, abs=1e-9)
+    # Base = dernier close de 2025 (95) : (120 - 95) / 95, et non (120 - 100) / 100.
+    assert compute_perf_ytd(closes) == pytest.approx((120 - 95) / 95 * 100.0, abs=1e-9)
 
 
 def test_compute_perf_ytd_single_obs_in_year():
     closes = [("2025-12-31", 95.0), ("2026-01-02", 100.0)]
-    assert compute_perf_ytd(closes) == pytest.approx(0.0, abs=1e-9)
+    # Le gain de la première séance compte : 5,26 % et non 0.
+    assert compute_perf_ytd(closes) == pytest.approx((100 - 95) / 95 * 100.0, abs=1e-9)
+
+
+def test_compute_perf_ytd_without_previous_year_close_is_none():
+    # Aucune clôture de l'année d'avant : la base n'existe pas, `None` et non
+    # la première séance de l'année.
+    assert compute_perf_ytd([("2026-01-02", 100.0), ("2026-06-15", 110.0)]) is None
+
+
+def test_compute_perf_ytd_cac40_2026_12_18():
+    # Mesuré au MCP le 2026-12-18 (docs/phase0/ytd-base.json) : +0,06 %, pas -0,50 %.
+    closes = [("2025-12-30", 8168.15), ("2025-12-31", 8149.5), ("2026-01-02", 8195.21), ("2026-12-18", 8154.31)]
+    assert compute_perf_ytd(closes) == pytest.approx(0.0590, abs=1e-3)
 
 
 def test_compute_perf_ytd_empty():
@@ -85,8 +98,8 @@ def test_build_enriched_quote_full():
     assert out["position_in_52w_pct"] == pytest.approx(100.0)
     assert out["currency"] == "USD"
     assert len(out["sparkline_30d"]) == 12  # tout l'historique car < 30
-    # YTD : base = première obs 2026 = 101 ; perf = (112-101)/101 = ~10.89
-    assert out["perf_ytd_pct"] == pytest.approx((112 - 101) / 101 * 100.0)
+    # YTD : aucune clôture de 2025 dans ces lignes, donc pas de base (D230).
+    assert out["perf_ytd_pct"] is None
 
 
 def test_build_enriched_quote_empty():

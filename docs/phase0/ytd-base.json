@@ -1,0 +1,18 @@
+{
+  "source": "MCP ticker_ohlcv(^FCHI, period=1y, 1day), lu le 2026-12-20 vers 05:50 UTC",
+  "note": "points utiles seuls : derniers cours de 2025, premier de 2026, dernier servi",
+  "series": {
+    "^FCHI": [
+      ["2025-12-30", 8168.14990234375],
+      ["2025-12-31", 8149.5],
+      ["2026-01-02", 8195.2099609375],
+      ["2026-12-18", 8154.31005859375]
+    ]
+  },
+  "audit_2026_12_18": {
+    "source": "docs/phase0/audit-donnees-2026-12-19.md, 22 series sur 22 touchees, ecart median 0,36 point",
+    "CAC 40": {"servi": -0.50, "attendu": 0.06},
+    "Nikkei 225": {"servi": 16.69, "attendu": 20.15},
+    "Euro Stoxx 50": {"servi": 3.32, "attendu": 5.60}
+  }
+}

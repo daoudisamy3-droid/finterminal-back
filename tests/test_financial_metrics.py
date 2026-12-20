@@ -334,10 +334,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     gardait 23 M$ de dette pour 14 995 pendant 7 jours.
     v17 = D226 : une clôture du 1er au 7 janvier change d'exercice — sans lui,
     Snap-on gardait un 2025 vide pendant 7 jours.
+    v18 = D224-2 : la part courante sort de la dette à long terme — sans lui,
+    Wolfspeed gardait 13 076 M$ de dette pour 6 538 pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v17"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v18"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

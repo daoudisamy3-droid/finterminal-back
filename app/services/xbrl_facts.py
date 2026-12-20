@@ -1025,6 +1025,14 @@ _LTD_LEASES_TAG = "LongTermDebtAndCapitalLeaseObligations"
 _LTD_LEASES_CURRENT_TAG = "LongTermDebtAndCapitalLeaseObligationsCurrent"
 LTD_COVERS = 0.95
 
+# `LongTermDebt` seul à côté d'une part courante (D224-2,
+# `docs/phase0/dette-echeancier.md`) : la part courante y est retranchée quand
+# l'exercice prouve qu'elle y est comprise. Jugé sur 956 déposants qui publient
+# aussi leur part non courante : égalité 57 sur 58, échéancier 418 sur 421,
+# plafond 220 sur 220. `DebtCurrent` n'est pas la part courante de la ligne
+# (Magyar Bancorp 2023 : égale, et la ligne est non courante).
+LTD_NEAR = 0.01
+
 
 def _check_long_term_debt(
     facts: dict[str, Any] | None, concepts: dict[str, Any], currency: str | None,
@@ -1033,7 +1041,8 @@ def _check_long_term_debt(
     """Sert la ligne de bilan avec locations à la place de `LongTermDebt` là où
     elle le couvre, et nomme le chiffre écarté. La part courante suit le même
     périmètre : Domino's 2024 porte 0,1 M$ sous `LongTermDebtCurrent` et 1 149,7
-    au bilan. `LongTermDebt` seul reste servi tel quel, sans règle qui tienne."""
+    au bilan. `LongTermDebt` seul perd sa part courante si une preuve dit qu'il
+    la contient ; sans preuve il reste, et l'exercice est dans `undetermined`."""
     gaap = _facts_of(facts).get(USGAAP) or {}
 
     def leases(tag: str) -> dict[int, dict[str, Any]]:
@@ -1050,10 +1059,54 @@ def _check_long_term_debt(
     suspects = [r for r in concepts["long_term_debt"]["series"] if r["tag_used"] == _LTD_TAG]
     lines = leases(_LTD_LEASES_TAG) if suspects else {}
     currents = leases(_LTD_LEASES_CURRENT_TAG) if lines else {}
+    plans = _maturity_rows(gaap, currency, closings or frozenset()) if suspects else {}
+    removed: list[dict[str, Any]] = []
+    undetermined: list[dict[str, Any]] = []
+
+    def proof(total: float, part: float, year: int, end: str) -> str | None:
+        if part == total:
+            return "equals_current_portion"
+        current, liabilities, assets, equity = (
+            row["value"] if (row := at(name, year, end)) else None
+            for name in ("liabilities_current", "liabilities", "assets", "stockholders_equity"))
+        # Sans total des passifs, actif moins capitaux propres le majore : les
+        # minoritaires y restent. Un plafond trop haut ne prouve rien de faux.
+        if liabilities is None and assets is not None and equity is not None:
+            liabilities = assets - equity
+        if (liabilities is not None and current is not None
+                and total > (1 + LTD_NEAR) * (liabilities - current)):
+            return "exceeds_noncurrent_liabilities"
+        for family in _MATURITY_FAMILIES:
+            plan = plans.get((family, end), {})
+            if MATURITY_TRANCHES[0] in plan:
+                gap = sum(float(r["val"]) for r in plan.values()) - total
+                near = abs(gap) <= LTD_NEAR * total and abs(gap) < abs(gap - part)
+                return "schedule_sums_to_line" if near else None
+        return None
+
+    def check_alone(row: dict[str, Any]) -> None:
+        year, end, total = row["year"], row["end"], row["value"]
+        part, debt = at("long_term_debt_current", year, end), at("debt_current", year, end)
+        if not total or not any(r and r["value"] for r in (part, debt)):
+            return
+        amount = part["value"] if part else 0.0
+        # La ligne avec locations à côté : hors des cas jugés, jamais retranché.
+        beside = year in lines and lines[year]["end"] == end
+        why = None if beside or not 0 < amount <= total else proof(total, amount, year, end)
+        if why is None:
+            undetermined.append({"year": year, "end": end})
+            return
+        put("long_term_debt", {**row, "value": total - amount})
+        removed.append({"year": year, "end": end, "value_filed": total, "current_portion": amount,
+                        "value_served": total - amount, "proof": why})
+
     for row in suspects:
         year, end = row["year"], row["end"]
         line = lines.get(year)
-        if line is None or line["end"] != end or line["value"] == row["value"]:
+        if line is None or line["end"] != end:
+            check_alone(row)
+            continue
+        if line["value"] == row["value"]:
             continue
         part = at("long_term_debt_current", year, end)
         wider = currents.get(year)
@@ -1065,6 +1118,7 @@ def _check_long_term_debt(
         current = total or (None if part and short else part or short)
         amount = current["value"] if current else None
         if line["value"] + (amount or 0.0) < LTD_COVERS * row["value"]:
+            check_alone(row)
             continue
         put("long_term_debt", line)
         if part is not None:
@@ -1072,7 +1126,7 @@ def _check_long_term_debt(
         replaced.append({"year": year, "end": end, "value_filed": row["value"],
                          "value_served": line["value"], "current_debt": amount})
     return {"rule": "lease_inclusive_line_covers_long_term_debt", "covers": LTD_COVERS,
-            "replaced": replaced}
+            "replaced": replaced, "current_portion_removed": removed, "undetermined": undetermined}
 
 
 # Rapport BPA servi / (résultat net / actions diluées) qui signe un BPA déposé
@@ -1538,20 +1592,10 @@ def _no_debt_left(concepts: dict[str, Any], end: str) -> bool:
     return at.pop("long_term_debt") == 0 and not any(at.values())
 
 
-def debt_maturities(
-    facts: dict[str, Any] | None,
-    taxonomy: str | None,
-    currency: str | None,
-    closings: frozenset[str],
-    concepts: dict[str, Any],
-) -> dict[str, Any]:
-    """Les six tranches d'UN SEUL exercice, le plus récent qui en porte une.
-
-    Une tranche que cet exercice ne porte pas reste `None`, jamais reprise d'un
-    autre : « la dernière valeur de chaque tag » rendait sur EOG un échéancier
-    à trois exercices, qui n'existe dans aucun bilan. Aucune somme.
-    """
-    gaap = _facts_of(facts).get(USGAAP) or {}
+def _maturity_rows(
+    gaap: dict[str, Any], currency: str | None, closings: frozenset[str]
+) -> dict[tuple[str, str], dict[str, dict[str, Any]]]:
+    """Par (famille, clôture), la dernière version déposée de chaque tranche."""
     years = {fiscal_year_of(end) for end in closings}
     found: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
     for family, suffixes in _MATURITY_FAMILIES.items():
@@ -1568,7 +1612,23 @@ def debt_maturities(
                 rows = found.setdefault((family, str(row["end"])), {})
                 if tranche not in rows or str(row.get("filed") or "") >= str(rows[tranche].get("filed") or ""):
                     rows[tranche] = row
+    return found
 
+
+def debt_maturities(
+    facts: dict[str, Any] | None,
+    taxonomy: str | None,
+    currency: str | None,
+    closings: frozenset[str],
+    concepts: dict[str, Any],
+) -> dict[str, Any]:
+    """Les six tranches d'UN SEUL exercice, le plus récent qui en porte une.
+
+    Une tranche que cet exercice ne porte pas reste `None`, jamais reprise d'un
+    autre : « la dernière valeur de chaque tag » rendait sur EOG un échéancier
+    à trois exercices, qui n'existe dans aucun bilan. Aucune somme.
+    """
+    found = _maturity_rows(_facts_of(facts).get(USGAAP) or {}, currency, closings)
     latest = max(closings) if closings else None
     if not found:
         reason = "ifrs_schedule_not_read" if taxonomy == IFRS else "no_schedule_filed"

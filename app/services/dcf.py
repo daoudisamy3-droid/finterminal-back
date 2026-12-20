@@ -178,7 +178,8 @@ logger = logging.getLogger(__name__)
 # 1 328,6 % servis `computed`).
 # `v8` (D226) : l'exercice d'une clôture du 1er au 7 janvier est l'année d'avant,
 # et la croissance se lit sur le bon nombre d'années.
-DCF_SHAPE_VERSION = "v8"
+# `v9` (D224-2) : une dette à long terme comptée avec sa part courante change.
+DCF_SHAPE_VERSION = "v9"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la

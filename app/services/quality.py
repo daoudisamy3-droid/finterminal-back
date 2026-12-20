@@ -60,7 +60,9 @@ logger = logging.getLogger(__name__)
 # fois l'EBITDA de dette nette pour 4,5 déposé.
 # v12 : les fondamentaux lus passent en v17 (D226) : Snap-on n'avait aucun
 # critère de Piotroski, son exercice 2025 étant rangé en 2026.
-QUALITY_CACHE_VERSION = "v12"
+# v13 : les fondamentaux lus passent en v18 (D224-2) : la dette de Wolfspeed était
+# comptée deux fois.
+QUALITY_CACHE_VERSION = "v13"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

@@ -23,6 +23,9 @@ TAGS = {
     "DC": "DebtCurrent",
     "ST": "ShortTermBorrowings",
     "INT": "InterestExpense",
+    "A": "Assets", "L": "Liabilities", "LC": "LiabilitiesCurrent", "SE": "StockholdersEquity",
+    **{f"M{i + 1}": "LongTermDebtMaturitiesRepaymentsOfPrincipal" + suffix for i, suffix in enumerate(
+        ("InNextTwelveMonths", "InYearTwo", "InYearThree", "InYearFour", "InYearFive", "AfterYearFive"))},
 }
 
 
@@ -86,6 +89,63 @@ def test_the_discarded_figure_is_named():
     assert check["replaced"] == [{
         "year": 2025, "end": "2025-12-31", "value_filed": 23.0, "value_served": 14_995.0,
         "current_debt": 1_209.0}]
+
+
+# --- D224-2 : `LongTermDebt` seul à côté d'une part courante ------------------
+
+
+def _removed(**values: float) -> list[tuple[float, float, str]]:
+    check = _data({2025: values})["coverage"]["long_term_debt_check"]
+    return [(r["value_served"], r["current_portion"], r["proof"]) for r in check["current_portion_removed"]]
+
+
+def test_a_debt_that_is_all_current_is_not_counted_twice():
+    """Wolfspeed 2025 : 6 538 M$ sous les deux balises, 13 076 servis."""
+    assert _served(T=6_538, C=6_538) == (0, TAGS["T"], 6_538)
+    assert _removed(T=6_538, C=6_538) == [(0, 6_538, "equals_current_portion")]
+
+
+def test_a_schedule_that_sums_to_the_line_proves_a_total():
+    """Exelon 2025 (49 428, dont 1 665 courants), sans ses emprunts courts."""
+    plan = {"M1": 1_665, "M2": 7_763, "M6": 40_000}
+    assert _served(T=49_428, C=1_665, **plan) == (47_763, TAGS["T"], 49_428)
+    assert _removed(T=49_428, C=1_665, **plan)[0][2] == "schedule_sums_to_line"
+
+
+def test_a_line_above_the_noncurrent_liabilities_proves_a_total():
+    """Une dette non courante ne dépasse pas le passif non courant."""
+    assert _removed(T=100, C=40, L=180, LC=100) == [(60, 40, "exceeds_noncurrent_liabilities")]
+
+
+def test_the_ceiling_is_read_from_the_balance_sheet_when_liabilities_are_not_filed():
+    """Sans `Liabilities` : actif moins capitaux propres moins passif courant."""
+    assert _removed(T=100, C=40, A=300, SE=120, LC=100) == [(60, 40, "exceeds_noncurrent_liabilities")]
+
+
+@pytest.mark.parametrize("values", [
+    {"T": 6_584, "DC": 1_569, "L": 54_941, "LC": 31_714},                     # Tesla
+    {"T": 4_016, "C": 231, "M1": 236, "M2": 4_110, "L": 9_150, "LC": 3_222},  # Xerox : somme à T + C
+    {"T": 1_000, "C": 100, "M2": 400, "M3": 600},                             # sans première année
+    {"T": 29.5, "DC": 29.5},                                                  # Magyar : DebtCurrent
+    {"T": 100, "C": 140, "L": 180, "LC": 150},                                # part courante plus grande
+])
+def test_without_proof_the_line_stays_and_the_doubt_is_named(values):
+    data = _data({2025: values})
+    point = data["concepts"]["long_term_debt"]["series"][0]
+    check = data["coverage"]["long_term_debt_check"]
+    assert (point["value"], check["current_portion_removed"]) == (values["T"], [])
+    assert check["undetermined"] == [{"year": 2025, "end": "2025-12-31"}]
+
+
+@pytest.mark.parametrize("values", [
+    {"NC": 900, "T": 1_000, "C": 100},  # la part non courante est déposée
+    {"T": 1_000},                       # rien à compter deux fois
+    {"T": 1_000, "C": 0},
+    {"T": 1_000, "CL": 1_000, "C": 100},  # la ligne du bilan dit la même chose
+])
+def test_no_doubt_is_raised_where_nothing_can_be_counted_twice(values):
+    check = _data({2025: values})["coverage"]["long_term_debt_check"]
+    assert (check["current_portion_removed"], check["undetermined"]) == ([], [])
 
 
 def test_a_rate_no_lender_charges_is_refused_and_named():

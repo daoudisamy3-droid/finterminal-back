@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 21:55 UTC — pilote local (Opus) : D236-3, `/fundamentals` nomme les lignes que Yahoo ne sert plus (`#1299`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée D236-2 (back), mais aucune ligne `F…` `PRÊT` : première dette du jour, D236-3.
+- **Relu au MCP** : `EOG` (annuel) et `AIXA.DE` (trimestriel), les six lignes absentes ; `Operating Revenue` et `Normalized EBITDA` servis.
+- **Fait (point a)** : `absent_lines.income` sur `/fundamentals` quand Yahoo répond, raison `not_in_source_response`, rien mis à la place ; FMP : `null`, `source_is_not_yahoo`.
+- **Inscrit** : D236-4 (la surveillance, point b) et F160 (l'écran le dit).
+- **Au réveil suivant** : F160 après la fusion de `#1299` (alternance), puis D236-4.
+
 ## 2026-12-20 21:50 UTC — pilote local (Opus) : D236-2, `Operating Revenue` n'est plus servi comme chiffre d'affaires (`#1298`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F159 (front), donc le back : D236-2, devant D203-29 et R89.

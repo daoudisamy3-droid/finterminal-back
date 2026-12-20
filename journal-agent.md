@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 17:25 UTC — pilote local (Opus) : D234, les trimestres de 12 et 16 semaines (`#1292`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F157 (front), donc le tour du back ; D234 devant R89, son symptôme est daté.
+- **Fait** : `xbrl_ttm` lit un cumul dès qu'il dure de 80 à 285 jours depuis la clôture. `PEP` et `DPZ` vont à septembre au lieu de mars ; `KR` et six autres sortaient une partie de l'année sur leur exercice clos, présenté comme le dernier rapport.
+- **Mesuré** : trois protocoles commités avant lecture. Les deux premiers, contre Yahoo, manquaient de cases (3, puis 22 pour 30) ; le troisième, sur 22 autres émetteurs et sans Yahoo, donne 177 sur 181 (97,79 %).
+- **À relire après déploiement** : `ticker_valuation_bands("PEP", years=1)`, fenêtre au 2026-09-05, P/E sur douze mois autour de 17,6.
+- **Vu au passage** : D232 est en ligne (`EOG` : `shape_version` 5, plancher 0,007048), donc la condition de F158 est remplie.
+- **Au réveil suivant** : le tour du front, F158 ; puis D235 (neuve : le trimestre isolé de 16 semaines) ou D203-29.
+
 ## 2026-12-20 15:25 UTC — pilote local (Sonnet) : F157 passée LIVRÉ (`#1291`)
 
 - **Entrée** : `front#309` fusionnée à 15:09 UTC ; aucune autre PR ni ticket ouvert. Pas de code : la PR back ne fait que passer F157 à `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json` (lots livrés 541 → 542, `--check` d'accord).

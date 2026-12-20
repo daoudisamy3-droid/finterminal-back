@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 20:50 UTC — pilote local (Opus) : D236-1, le nombre d'actions hors US sans son témoin (`#1296`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni ticket, aucune PR back ; `front#311` (F159) ouverte, CI en cours. Dernière livrée F158 (front), donc le tour du back : D236.
+- **Mesuré** : la panne Yahoo dure à 20:17 UTC (0 moyenne diluée sur 33 cotations, et sur 8 autres titres). Le contrôle des actions d'une autre classe se taisait : `BBD-B.TO` passait au Piotroski 2025 +88,6 % d'actions dans la mauvaise base, en production.
+- **Fait** : sans aucun exercice comparable, la série est retirée (`unverifiable`), nombres nommés. Quatre préférentielles servies ainsi avant la panne (`DCOM-P`…), retirées aussi. Test qui figeait le silence réécrit, en disant pourquoi.
+- **Prix** : plus de nombre d'actions de fin d'exercice hors US tant que la moyenne manque.
+- **Au réveil suivant** : après la fusion de `front#311`, la PR back qui passe F159 à `LIVRÉ`, puis D236-2 (`Operating Revenue` contre la SEC, BPA et EBITDA nommés).
+
 ## 2026-12-20 21:15 UTC — pilote local (Opus) : F159, un trimestre de 16 semaines le dit (`front#311`) ; D236 inscrite (`#1295`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. D235 fusionnée à 19:34 UTC, relue au MCP : `KR` au 2026-05-23, 46 121 M$, 112 jours, `long_quarter: true`.

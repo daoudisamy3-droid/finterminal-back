@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 10:30 UTC — pilote local (Sonnet) : F154, les pairs sur douze mois à l'écran (`front#306`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; seule ligne `PRÊT` : F154. `peers.ttm` d'`EOG` relu au MCP après le déploiement de D228-2 (fusionnée 08:17, servi à 08:23).
+- **Fait** : fiche, Valorisation, Pairs : second tableau « douze derniers mois déposés » sous celui de l'exercice, fenêtre dite, pairs sortis de la médiane nommés avec leur raison, médiane perdue expliquée (`KO`), rien pour le P/B. PR front `#306`, non fusionnée (le pilote s'en charge).
+- **Mesuré** : fixture de la vraie route (`EOG`, `PODD`, `KO`, `RIO`), chiffres identiques au MCP de production : `EOG` EV/EBITDA +1,1 % (+25 % sur l'exercice), `PODD` P/FCF −40,0 % puis +46,8 %.
+- **Vérifié** : build, tous les `check:*` et smoke à 0 ; 14 tests neufs. `check:unit` : 4 tests sans rapport sortent en « délai de 5 s dépassé » quand la suite entière tourne (650 s sur ce poste), et passent seuls en 24 s.
+- **Piège** : le garde-fou de vocabulaire (`check:valuation`, `check:peers`) refuse le mot « cible » même dans un commentaire de composant.
+- **Au réveil suivant** : fusion de `front#306` par le pilote, puis PR back : F154 `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json`.
+
 ## 2026-12-20 08:20 UTC — pilote local (Opus) : D228-2, les pairs comparés sur douze mois (`#1283`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front, donc la première dette back : D228-2, partie (1).

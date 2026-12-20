@@ -1,0 +1,106 @@
+{
+ "_meta": {
+  "symbol": "VALE3.SA",
+  "captured_at": "2026-12-20T01:34:54+00:00",
+  "how": "YFinanceService.get_analyst_estimates('VALE3.SA'), cache no-op"
+ },
+ "payload": {
+  "info": {
+   "symbol": "VALE3.SA",
+   "nextFiscalYearEnd": 1798675200,
+   "financialCurrency": "BRL"
+  },
+  "earnings_estimate": {
+   "0q": {
+    "avg": -0.0483,
+    "low": -0.0483,
+    "high": -0.0483,
+    "yearAgoEps": -0.9,
+    "numberOfAnalysts": 1.0,
+    "growth": 0.94629997
+   },
+   "+1q": {
+    "avg": null,
+    "low": null,
+    "high": null,
+    "yearAgoEps": null,
+    "numberOfAnalysts": null,
+    "growth": null
+   },
+   "0y": {
+    "avg": 1.0318,
+    "low": 1.0136,
+    "high": 1.05,
+    "yearAgoEps": 0.55,
+    "numberOfAnalysts": 2.0,
+    "growth": 0.876
+   },
+   "+1y": {
+    "avg": 1.14959,
+    "low": 1.05,
+    "high": 1.2104,
+    "yearAgoEps": 1.0318,
+    "numberOfAnalysts": 3.0,
+    "growth": 0.1142
+   }
+  },
+  "revenue_estimate": {
+   "0q": {
+    "avg": 10262697550,
+    "low": 9586000000,
+    "high": 11241000000,
+    "numberOfAnalysts": 5,
+    "yearAgoRevenue": 11060000000,
+    "growth": -0.0721
+   },
+   "+1q": {
+    "avg": 8786326130,
+    "low": 8393000000,
+    "high": 9112000000,
+    "numberOfAnalysts": 3,
+    "yearAgoRevenue": 9258000000,
+    "growth": -0.0509
+   },
+   "0y": {
+    "avg": 40626508280,
+    "low": 39360500000,
+    "high": 41599000000,
+    "numberOfAnalysts": 22,
+    "yearAgoRevenue": 38403000000,
+    "growth": 0.0579
+   },
+   "+1y": {
+    "avg": 39562992040,
+    "low": 34731000000,
+    "high": 41928000000,
+    "numberOfAnalysts": 22,
+    "yearAgoRevenue": 40626508280,
+    "growth": -0.026199998
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-12-31",
+   "+1q": "2027-03-31",
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  },
+  "estimate_currencies": {
+   "0q": {
+    "earnings": "USD",
+    "revenue": "USD"
+   },
+   "+1q": {
+    "earnings": null,
+    "revenue": "USD"
+   },
+   "0y": {
+    "earnings": "USD",
+    "revenue": "USD"
+   },
+   "+1y": {
+    "earnings": "USD",
+    "revenue": "USD"
+   }
+  }
+ }
+}

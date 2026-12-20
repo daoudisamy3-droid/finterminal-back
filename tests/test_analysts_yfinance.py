@@ -108,16 +108,65 @@ def test_only_the_two_annual_periods_are_served_never_the_quarters():
 
 
 def test_rio_l_forecasts_in_dollars_while_it_trades_in_pence():
-    """`reportedCurrency` = `financialCurrency`. RIO.L 8,43 contre ADR 8,65 : des dollars."""
+    """RIO.L 8,43 contre ADR 8,65 : des dollars, pas des pence.
+
+    Les fixtures `estimates_rio*` datent d'avant D225 : leur payload n'a pas
+    `estimate_currencies`, donc le consensus y est SANS devise (`null`) et
+    jamais la `financialCurrency` des comptes. Les chiffres, eux, restent
+    comparables d'une ligne à l'autre du groupe.
+    """
     rio_l = normalize.yfinance_estimates_to_fmp(_payload("estimates_rio_l"), "RIO.L", CAPTURE_DAY)
     rio = normalize.yfinance_estimates_to_fmp(_payload("estimates_rio"), "RIO", CAPTURE_DAY)
 
-    assert {r["reportedCurrency"] for r in rio_l} == {"USD"}
+    assert {r["reportedCurrency"] for r in rio_l} == {None}
     assert rio_l[1]["epsAvg"] == pytest.approx(rio[1]["epsAvg"], rel=0.05)
     # Deux panels différents sur deux lignes du même groupe : 19 contre 6.
     assert (rio_l[1]["numAnalystsEps"], rio[1]["numAnalystsEps"]) == (19, 6)
     aixa = normalize.yfinance_estimates_to_fmp(_payload("estimates_aixa_de"), "AIXA.DE", CAPTURE_DAY)
-    assert {r["reportedCurrency"] for r in aixa} == {"EUR"}
+    assert {r["reportedCurrency"] for r in aixa} == {None}
+
+
+# --- D225 : la devise du CONSENSUS, pas celle des comptes ---------------------
+
+CURRENCY_DAY = date(2026, 12, 20)
+
+
+@pytest.mark.parametrize(
+    ("name", "symbol", "accounts", "eps", "revenue"),
+    [
+        ("estimates_vale3_sa", "VALE3.SA", "BRL", "USD", "USD"),
+        ("estimates_infy_ns", "INFY.NS", "USD", "INR", "INR"),
+        ("estimates_tsm", "TSM", "TWD", "USD", "TWD"),
+    ],
+)
+def test_the_consensus_currency_is_yahoos_own_not_the_accounts_currency(
+    name, symbol, accounts, eps, revenue
+):
+    """Mesuré le 2026-12-20 (D225-0) : VALE3.SA servait 40,6 Md « BRL » qui sont des USD."""
+    payload = _payload(name)
+    assert payload["info"]["financialCurrency"] == accounts
+
+    rows = normalize.yfinance_estimates_to_fmp(payload, symbol, CURRENCY_DAY)
+
+    assert rows
+    for row in rows:
+        assert row["earningsCurrency"] == eps
+        assert row["reportedCurrency"] == eps
+        assert row["earningsCurrency"] != accounts
+        assert row["revenueCurrency"] == revenue
+
+
+def test_a_missing_consensus_currency_is_null_never_the_accounts_currency():
+    payload = copy.deepcopy(_payload("estimates_vale3_sa"))
+    payload["estimate_currencies"] = {}
+
+    rows = normalize.yfinance_estimates_to_fmp(payload, "VALE3.SA", CURRENCY_DAY)
+
+    assert payload["info"]["financialCurrency"] == "BRL"
+    for row in rows:
+        assert row["earningsCurrency"] is None
+        assert row["revenueCurrency"] is None
+        assert row["reportedCurrency"] is None
 
 
 def test_a_period_without_any_analyst_is_not_a_forecast():
@@ -568,8 +617,12 @@ def test_the_estimates_fetcher_crosses_the_pandas_border_cleanly(monkeypatch):
         revenue_estimate = revenue
         info = {"symbol": "RIO", "nextFiscalYearEnd": 1798675200, "financialCurrency": "USD",
                 "longName": "ignored"}
-        _analysis = _FakeAnalysis([{"period": "0q", "endDate": None},
-                                   {"period": "0y", "endDate": "2026-12-31"}])
+        _analysis = _FakeAnalysis([
+            {"period": "0q", "endDate": None},
+            {"period": "0y", "endDate": "2026-12-31",
+             "earningsEstimate": {"earningsCurrency": "USD"},
+             "revenueEstimate": {"revenueCurrency": ""}},
+        ])
 
     import asyncio
 
@@ -579,9 +632,14 @@ def test_the_estimates_fetcher_crosses_the_pandas_border_cleanly(monkeypatch):
     assert payload["earnings_estimate"]["0q"]["avg"] is None
     assert type(payload["revenue_estimate"]["0y"]["avg"]) is int
     assert payload["period_end_dates"] == {"0q": None, "0y": "2026-12-31"}
+    # D225 : la devise du consensus, une chaîne vide valant « Yahoo se tait ».
+    assert payload["estimate_currencies"] == {
+        "0q": {"earnings": None, "revenue": None},
+        "0y": {"earnings": "USD", "revenue": None},
+    }
     assert payload["info"] == {"symbol": "RIO", "nextFiscalYearEnd": 1798675200,
                                "financialCurrency": "USD"}
-    assert cache.keys == [("yfinance:ANALYST_ESTIMATES_V1:RIO", 43200)]
+    assert cache.keys == [("yfinance:ANALYST_ESTIMATES_V2:RIO", 43200)]
 
 
 def test_the_estimates_fetcher_skips_info_when_nothing_is_served(monkeypatch):

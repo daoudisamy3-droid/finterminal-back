@@ -40,6 +40,9 @@ FIXTURES_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "ana
 SYMBOLS = ("AAPL", "RIO.L", "AIXA.DE", "EOG", "RIO")
 HEAD_ROWS = 300
 LOSS_BASE_SYMBOLS = ("NAVN", "ARDX")
+# D225 : consensus dans une autre devise que les comptes (mesure du 2026-12-20,
+# `scripts/measure_estimate_currency.py`).
+CURRENCY_SYMBOLS = ("VALE3.SA", "INFY.NS", "TSM")
 
 
 def _slug(symbol: str) -> str:
@@ -111,5 +114,24 @@ async def extract_loss_base() -> None:
         await service.close()
 
 
+async def extract_currency() -> None:
+    """D225 : les estimations de trois titres dont le consensus n'est pas dans la devise des comptes."""
+    stamp = datetime.now(tz=timezone.utc).isoformat(timespec="seconds")
+    service = YFinanceService(cache=Cache())
+    try:
+        for symbol in CURRENCY_SYMBOLS:
+            meta = {
+                "symbol": symbol,
+                "captured_at": stamp,
+                "how": f"YFinanceService.get_analyst_estimates('{symbol}'), cache no-op",
+            }
+            _write(f"estimates_{_slug(symbol)}", meta, await service.get_analyst_estimates(symbol))
+    finally:
+        await service.close()
+
+
 if __name__ == "__main__":
-    asyncio.run(extract_loss_base() if "--base-perte" in sys.argv else extract())
+    if "--devise" in sys.argv:
+        asyncio.run(extract_currency())
+    else:
+        asyncio.run(extract_loss_base() if "--base-perte" in sys.argv else extract())

@@ -599,12 +599,20 @@ FMP_ESTIMATE_KEYS = (
 #   que la source le rattache à la période. AAPL `0y` -> 7,46, égal au BPA
 #   dilué FY2025 du compte de résultat : c'est le recoupement qui prouve que
 #   `0y` est bien FY2026.
-# - `reportedCurrency` : `financialCurrency`. Mesuré : RIO.L cote en pence
-#   (`GBp`) mais ses prévisions sont en USD (BPA `0y` 8,43, à comparer aux
-#   8,65 de l'ADR RIO). Formater ces chiffres dans la devise de cotation
-#   serait faux d'un facteur 100 et d'une devise.
+# - `earningsCurrency` / `revenueCurrency` : la devise que Yahoo donne au
+#   CONSENSUS (`earningsEstimate.earningsCurrency`, `revenueEstimate.revenueCurrency`),
+#   `null` quand il se tait. Mesuré (D225-0, 2026-12-20, 16 titres) : elle
+#   diffère de `financialCurrency`, celle des comptes, sur VALE3.SA (comptes
+#   BRL, consensus USD), INFY.NS (comptes USD, consensus INR) et TSM (BPA USD,
+#   comptes TWD). RIO.L cote en pence (`GBp`) mais son consensus est en USD :
+#   formater ces chiffres dans la devise de cotation serait faux d'un facteur
+#   100 et d'une devise.
+# - `reportedCurrency` : la devise du BPA (`earningsCurrency`), gardée pour les
+#   lecteurs existants. Elle ne reprend JAMAIS `financialCurrency` : un BPA
+#   sans devise du consensus reste `null`, pas une devise des comptes.
 YF_ESTIMATE_EXTRA_KEYS = (
     "periodLabel", "sourcePeriodEnd", "yearAgoEps", "yearAgoRevenue", "reportedCurrency",
+    "earningsCurrency", "revenueCurrency",
 )
 
 # Tolérance entre la fin d'exercice exacte (`nextFiscalYearEnd`) et l'`endDate`
@@ -710,6 +718,7 @@ def yfinance_estimates_to_fmp(
         return []
     info = payload.get("info") or {}
     end_dates = payload.get("period_end_dates") or {}
+    currencies = payload.get("estimate_currencies") or {}
 
     rows: list[dict] = []
     for label in ("+1y", "0y"):
@@ -724,6 +733,7 @@ def yfinance_estimates_to_fmp(
         period_end = period_end_for_label(label, anchor)
         if period_end is None:
             continue
+        period_currencies = currencies.get(label) or {}
         row: dict = {key: None for key in FMP_ESTIMATE_KEYS}
         row.update(
             {
@@ -741,7 +751,9 @@ def yfinance_estimates_to_fmp(
                 "sourcePeriodEnd": end_dates.get(label),
                 "yearAgoEps": coerce_estimate(eps.get("yearAgoEps"), n_eps_raw),
                 "yearAgoRevenue": coerce_estimate(rev.get("yearAgoRevenue"), n_rev_raw),
-                "reportedCurrency": info.get("financialCurrency"),
+                "reportedCurrency": period_currencies.get("earnings"),
+                "earningsCurrency": period_currencies.get("earnings"),
+                "revenueCurrency": period_currencies.get("revenue"),
             }
         )
         rows.append(row)

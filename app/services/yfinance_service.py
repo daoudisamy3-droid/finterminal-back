@@ -321,6 +321,35 @@ def _trend_end_dates(ticker: Any) -> dict[str, str | None]:
     return out
 
 
+def _trend_currencies(ticker: Any) -> dict[str, dict[str, str | None]]:
+    """`{période: {earnings, revenue}}` : la devise que Yahoo donne au CONSENSUS.
+
+    Lue dans le même brut privé que `_trend_end_dates`
+    (`earningsEstimate.earningsCurrency`, `revenueEstimate.revenueCurrency`).
+    Distincte de `info.financialCurrency`, celle des COMPTES : mesuré le
+    2026-12-20 (D225-0) sur 16 titres, VALE3.SA a des comptes en BRL et un
+    consensus en USD, INFY.NS l'inverse, TSM un BPA en USD pour des comptes en
+    TWD. Attribut absent ou de forme inattendue -> `{}`, jamais une devise
+    reprise des comptes.
+    """
+    try:
+        trend = ticker._analysis._earnings_trend  # noqa: SLF001
+    except AttributeError:
+        return {}
+    if not isinstance(trend, list):
+        return {}
+    out: dict[str, dict[str, str | None]] = {}
+    for item in trend:
+        if isinstance(item, dict) and item.get("period"):
+            earnings = (item.get("earningsEstimate") or {}).get("earningsCurrency")
+            revenue = (item.get("revenueEstimate") or {}).get("revenueCurrency")
+            out[str(item["period"])] = {
+                "earnings": earnings if isinstance(earnings, str) and earnings else None,
+                "revenue": revenue if isinstance(revenue, str) and revenue else None,
+            }
+    return out
+
+
 def _eps_bases(ticker: Any) -> dict[str, dict[str, Any]]:
     """`{période: {base, estimate, currency}}` d'`earnings_estimate`.
 
@@ -359,7 +388,9 @@ class YFinanceService:
     # à quatre clés, il devient `analyst_price_targets` (médiane comprise) plus
     # le compte d'analystes. Les entrées v1 meurent avec leur TTL de 7 jours.
     _PRICE_TARGET_CACHE_VERSION = "v2"
-    _ANALYST_ESTIMATES_CACHE_VERSION = "v1"
+    # `analyst_estimates` passe à v2 : le payload porte `estimate_currencies`
+    # (D225), sans quoi une entrée v1 servirait jusqu'à 12 h un consensus sans devise.
+    _ANALYST_ESTIMATES_CACHE_VERSION = "v2"
     _ANALYST_ACTIONS_CACHE_VERSION = "v1"
     # Série ajustée des dividendes (`get_history(auto_adjust=True)`).
     # v2 : rendement total RECONSTRUIT sur les lignes cotées en sous-unité
@@ -1588,7 +1619,8 @@ class YFinanceService:
 
         Payload caché : `{"info": {symbol, nextFiscalYearEnd, financialCurrency},
         "earnings_estimate": {période: {...}}, "revenue_estimate": {...},
-        "period_end_dates": {période: endDate brut}}`. La traduction vers la
+        "period_end_dates": {période: endDate brut},
+        "estimate_currencies": {période: {earnings, revenue}}}`. La traduction vers la
         forme FMP (`normalize.yfinance_estimates_to_fmp`) se fait APRÈS le
         cache : une règle d'ancrage corrigée s'applique aux entrées chaudes.
 
@@ -1606,6 +1638,7 @@ class YFinanceService:
                 "earnings_estimate": earnings,
                 "revenue_estimate": revenue,
                 "period_end_dates": _trend_end_dates(ticker),
+                "estimate_currencies": _trend_currencies(ticker),
             }
             if earnings or revenue:
                 info = ticker.info or {}

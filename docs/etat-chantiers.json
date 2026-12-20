@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 535 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 588 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 18 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 17 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 00:28 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -905,7 +905,7 @@
     { "ref": "D223", "type": "dette", "titre": "Filtre d'actions : le rendement du dividende est multiplié après une division d'actions", "etat": "LIVRÉ", "pr": "#1270", "note": "Le rendement du dividende du filtre d'actions n'est plus gonflé après une division d'actions." },
     { "ref": "D224", "type": "dette", "titre": "Dette : mauvais poste lu, ou part courante comptée deux fois", "etat": "LIVRÉ", "pr": "#1271", "note": "La dette de 99 sociétés est lue au bon poste : Domino's passe de presque rien à 4,5 fois son bénéfice brut d'exploitation, Boeing de 62 à 54 milliards." },
     { "ref": "D224-2", "type": "dette", "titre": "Dette : un même poste veut dire deux choses selon la société", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés (Corpay, Exelon), une partie de la dette est encore comptée deux fois. Aucune règle sûre pour l'instant." },
-    { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "PRÊT", "pr": "—", "note": "Pour quelques sociétés étrangères, les prévisions sont étiquetées dans la mauvaise monnaie." },
+    { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "LIVRÉ", "pr": "#1273", "note": "3 sociétés sur 16 mesurées avaient leurs prévisions étiquetées dans la monnaie des comptes (VALE3.SA, INFY.NS, TSM) ; la monnaie des prévisions est maintenant celle que la source donne, ou vide." },
     { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés qui clôturent début janvier, une année entière disparaît des comptes." },
     { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "PRÊT", "pr": "—", "note": "Le bénéfice de Booking manque depuis 2015, donc son PER aussi." },
     { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "BLOQUÉ", "pr": "—", "note": "Les ratios du filtre datent de septembre. La mise à jour se lance à la main, après les corrections et avec ton accord." },

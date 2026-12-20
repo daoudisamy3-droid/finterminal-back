@@ -458,6 +458,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         source peut aussi répondre vide en 200, y compris sur un symbole
         inexistant (`source: "yfinance"` mesuré) : ce vide ne prouve pas que
         la société n'a rien, vérifier le ticker par `ticker_profile`.
+
+        Servi par Yahoo, les états sont relayés TELS QUELS, et `absent_lines`
+        nomme les lignes surveillées du compte de résultat qui n'y sont pas
+        (`Total Revenue`, `EBITDA`, `Basic EPS`, `Diluted EPS`, les deux
+        moyennes d'actions) : le 2026-12-20, Yahoo n'en servait aucune, sur
+        aucun titre relu (D236). `Operating Revenue` et `Normalized EBITDA`
+        sont d'autres grandeurs, jamais à lire à leur place. Autre source :
+        `absent_lines` `null`, `absent_lines_unavailable_reason`
+        `source_is_not_yahoo`.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/fundamentals", {"period": period}

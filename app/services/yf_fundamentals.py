@@ -454,6 +454,35 @@ def _has_values(line: Any) -> bool:
     )
 
 
+#: Lignes du compte de résultat que Yahoo rend VIDES depuis décembre 2026 (D236 :
+#: les six sur `EOG`, `RIO`, `AIXA.DE`, aucune moyenne diluée sur 33 cotations ;
+#: `Total Revenue` sur 0 titre sur 60 à D236-2), alors qu'elles étaient servies
+#: en novembre (`Total Revenue` 12 titres sur 12 au gel du 2026-11-23).
+#: `/fundamentals` relaie les états tels quels : sans ce nom, l'écran affichait
+#: une ligne vide sans raison (D236-3).
+WATCHED_INCOME_LINES = (
+    "Total Revenue",
+    "EBITDA",
+    "Basic EPS",
+    "Diluted EPS",
+    "Basic Average Shares",
+    "Diluted Average Shares",
+)
+
+ABSENT_LINES_NOTE = (
+    "Lignes absentes de la réponse de Yahoo, ou nulles sur toutes les périodes. "
+    "Le 2026-12-20, Yahoo ne servait ces six lignes sur aucun titre relu (D236). "
+    "`Operating Revenue` et `Normalized EBITDA`, quand ils sont servis, sont "
+    "d'autres grandeurs et ne les remplacent pas (D236-2)."
+)
+
+
+def absent_income_lines(income: dict[str, Any] | None) -> list[str]:
+    """Les lignes surveillées sans aucune valeur ; un `0` est une valeur."""
+    income = income if isinstance(income, dict) else {}
+    return [line for line in WATCHED_INCOME_LINES if not _has_values(income.get(line))]
+
+
 def build_fundamentals_long(
     income: dict[str, Any] | None,
     balance: dict[str, Any] | None,

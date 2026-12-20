@@ -84,6 +84,7 @@ from app.services import (
     valuation,
     xbrl_quarters,
     yahoo_discovery,
+    yf_fundamentals,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.ohlcv_intervals import (
@@ -780,13 +781,29 @@ async def get_fundamentals(
         )
         return {"income": income, "balance_sheet": balance, "cashflow": cashflow}
 
-    return await _route(
+    payload = await _route(
         symbol,
         "fundamentals",
         fmp_func=_fmp_composite,
         edgar_func=None,
         yf_func=_yf_composite,
     )
+    # D236-3 : Yahoo rend vides le chiffre d'affaires, l'EBITDA, les BPA et les
+    # moyennes d'actions sur tous les titres relus le 2026-12-20. Les états
+    # restent servis tels quels ; le bloc NOMME ce qui manque, rien n'est mis à
+    # la place. Les libellés de FMP sont autres : pas jugés.
+    data = payload.get("data")
+    if payload.get("source") == "yfinance" and isinstance(data, dict):
+        payload["absent_lines"] = {
+            "income": yf_fundamentals.absent_income_lines(data.get("income")),
+            "reason": "not_in_source_response",
+            "note": yf_fundamentals.ABSENT_LINES_NOTE,
+        }
+        payload["absent_lines_unavailable_reason"] = None
+    else:
+        payload["absent_lines"] = None
+        payload["absent_lines_unavailable_reason"] = "source_is_not_yahoo"
+    return payload
 
 
 @router.get("/{symbol}/fundamentals/long")

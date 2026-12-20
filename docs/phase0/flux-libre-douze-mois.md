@@ -45,3 +45,46 @@ que les déposants us-gaap en dollars, et le bloc sert toutes les cotations.
 C1, C2 et C4 tiennent : la règle est codée. C3 tombe seul : codée aussi, et la
 couverture est écrite. C1 tombe : la candidate n'est pas servie, seul le nom de
 la valeur de Yahoo est corrigé. Les désaccords sont nommés un par un.
+
+## 5. Résultats (lus le 2026-12-20, 80 titres)
+
+| critère | mesuré | verdict |
+|---|---|---|
+| C1 | 25 concordants sur 32, **78,1 %** | **échoue** |
+| C2 | 32 titres comparables | passe |
+| C3 | 44 servis sur 47 dont Yahoo publie les deux postes, 93,6 % | passe |
+| C4 | `freeCashflow` à plus de 25 % chez 20 titres sur 35, 57,1 % | passe |
+
+**La candidate n'est pas servie**, comme écrit d'avance. Cause relue sur les sept
+désaccords (`HALO`, `RDW`, `VEL`, `UPST`, `CNDT`, `MNR`, `FRSH`) : le flux
+d'exploitation est identique, ce sont les investissements qui diffèrent. Yahoo y
+ajoute licences, logiciels et incorporels (`HALO` : 300 M$ pour 12 M$ de
+corporel). Hors US : 13 servis sur 20, sans juge.
+
+**Ce que Yahoo sert sous `freeCashflow`** : sa page Statistics le nomme « Levered
+Free Cash Flow (ttm) » (lu le 2026-12-20 sur `KO`, 4,35 Md$, et `EOG`, 5,56).
+
+## 6. Décision, prise APRÈS la lecture
+
+Le protocole ne prévoyait que le renommage. La source SEC, jugée à D228 sur ses
+propres critères (97,1 % sur un panel neuf) et qui alimente déjà le P/FCF, est
+retenue à la place de la candidate : deux écrans ne se contredisent plus.
+
+- `amounts.freeCashflow` = exploitation − investissements corporels, douze mois
+  prouvés (`xbrl_ttm`), même âge limite que le P/FCF, avec l'arrêté et la raison
+  d'une absence ;
+- `amounts.leveredFreeCashflow` = la valeur de Yahoo, sous le nom qu'elle porte.
+
+Sur le panel US : 40 titres servis sur 60 ; 19 refus `no_fiscal_year_value`
+(aucun investissement lu sur l'exercice : `AFL`, `PEB`, `GLD`…) et 1 comparatif
+retraité (`MPB`). Le flux d'exploitation SEC égale celui de Yahoo chez 51 titres sur 51.
+Valeur de Yahoo à plus de 25 % chez 19 titres sur 33.
+
+## 7. Le prix
+
+- Une lecture SEC de plus sur `/ratios`, à froid seulement : 0,27 à 0,8 s mesurés
+  sur huit titres, puis 7 jours de cache. Bornée à 8 s : au-delà, les ratios
+  partent sans ce chiffre, raison `source_unavailable`.
+- Hors comptes us-gaap en dollars (`RIO`, `NVO`, `AIXA.DE`), `freeCashflow` est
+  `null` et nommé ; la valeur de Yahoo reste.
+- Les logiciels et incorporels présentés à part ne sont pas retranchés.

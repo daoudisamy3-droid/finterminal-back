@@ -1,0 +1,593 @@
+{
+ "cashflow_seconds_median": 0.64,
+ "criteria": {
+  "c1": false,
+  "c2": true,
+  "c3": true,
+  "c4": true
+ },
+ "outside_us": {
+  "compared_with_yahoo": 13,
+  "detail": {
+   "6758.T": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 1614348000000.0,
+    "yahoo_free_cashflow": 2302711955456
+   },
+   "7203.T": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -1181270000000.0,
+    "yahoo_free_cashflow": -3042246393856
+   },
+   "ABBN.SW": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 4913000000.0,
+    "yahoo_free_cashflow": 2043624960
+   },
+   "AIR.PA": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 3766000000.0,
+    "yahoo_free_cashflow": 978875008
+   },
+   "AIXA.DE": {
+    "end": "2026-09-30",
+    "issue": "interim_aggregate_diverges_from_ttm",
+    "ours": null,
+    "yahoo_free_cashflow": 323850624
+   },
+   "ASML.AS": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 20999400000.0,
+    "yahoo_free_cashflow": 10374124544
+   },
+   "AZN.L": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 6097000000.0,
+    "yahoo_free_cashflow": 5628000256
+   },
+   "BHP.AX": {
+    "end": "2026-06-30",
+    "issue": "no_interim_statement_available",
+    "ours": null,
+    "yahoo_free_cashflow": 9592375296
+   },
+   "MC.PA": {
+    "end": "2026-06-30",
+    "issue": "no_interim_statement_available",
+    "ours": null,
+    "yahoo_free_cashflow": 11537125376
+   },
+   "NESN.SW": {
+    "end": "2026-06-30",
+    "issue": "no_interim_statement_available",
+    "ours": null,
+    "yahoo_free_cashflow": 4374249984
+   },
+   "NOVO-B.CO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 44969000000.0,
+    "yahoo_free_cashflow": 32748875776
+   },
+   "NVO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 44969000000.0,
+    "yahoo_free_cashflow": 32748875776
+   },
+   "RIO": {
+    "end": "2026-06-30",
+    "issue": "no_interim_statement_available",
+    "ours": null,
+    "yahoo_free_cashflow": 3595500032
+   },
+   "RIO.L": {
+    "end": "2026-06-30",
+    "issue": "no_interim_statement_available",
+    "ours": null,
+    "yahoo_free_cashflow": 3595500032
+   },
+   "SAN.PA": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 8273750016
+   },
+   "SAP.DE": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 9182000000.0,
+    "yahoo_free_cashflow": 10038750208
+   },
+   "SHEL.L": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 37361000000.0,
+    "yahoo_free_cashflow": 29048250368
+   },
+   "SIE.DE": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 12096000000.0,
+    "yahoo_free_cashflow": 5279875072
+   },
+   "TSM": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 1457584283000.0,
+    "yahoo_free_cashflow": 1042594725888
+   },
+   "VOLV-B.ST": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 25390000000.0,
+    "yahoo_free_cashflow": 24308750336
+   }
+  },
+  "issues": {
+   "concept_absent_from_ttm_frame": 1,
+   "interim_aggregate_diverges_from_ttm": 1,
+   "no_interim_statement_available": 5,
+   "served": 13
+  },
+  "served_of_published_pct": 68.4,
+  "titles": 20,
+  "yahoo_beyond_25_pct": 9,
+  "yahoo_beyond_25_share": 69.2,
+  "yahoo_lower": 11
+ },
+ "sec": {
+  "agree": 25,
+  "agree_pct": 78.1,
+  "compared": 32,
+  "disagreements": [
+   {
+    "ours": 598104000.0,
+    "sec": 885875000.0,
+    "sec_capex": 12391000.0,
+    "sec_ocf": 898266000.0,
+    "symbol": "HALO"
+   },
+   {
+    "ours": -144512000.0,
+    "sec": -136685000.0,
+    "sec_capex": 17231000.0,
+    "sec_ocf": -119454000.0,
+    "symbol": "RDW"
+   },
+   {
+    "ours": -3333000.0,
+    "sec": -1145000.0,
+    "sec_capex": 257000.0,
+    "sec_ocf": -888000.0,
+    "symbol": "VEL"
+   },
+   {
+    "ours": -203723000.0,
+    "sec": -186958000.0,
+    "sec_capex": 5829000.0,
+    "sec_ocf": -181129000.0,
+    "symbol": "UPST"
+   },
+   {
+    "ours": -130000000.0,
+    "sec": -107000000.0,
+    "sec_capex": 38000000.0,
+    "sec_ocf": -69000000.0,
+    "symbol": "CNDT"
+   },
+   {
+    "ours": 224069000.0,
+    "sec": 240849000.0,
+    "sec_capex": 346751000.0,
+    "sec_ocf": 587600000.0,
+    "symbol": "MNR"
+   },
+   {
+    "ours": 236096000.0,
+    "sec": 246938000.0,
+    "sec_capex": 14009000.0,
+    "sec_ocf": 260947000.0,
+    "symbol": "FRSH"
+   }
+  ],
+  "untested": {
+   "not_same_close": 5,
+   "sec_not_proven": 7
+  }
+ },
+ "sec_source": {
+  "compared_with_yahoo_free_cashflow": 33,
+  "operating_cash_flow_agree": 51,
+  "operating_cash_flow_compared_with_yahoo": 51,
+  "reasons": {
+   "no_fiscal_year_value": 19,
+   "prior_year_to_date_restated": 1
+  },
+  "served": 40,
+  "yahoo_beyond_25_pct": 19
+ },
+ "us": {
+  "compared_with_yahoo": 35,
+  "detail": {
+   "AFL": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 3794500096
+   },
+   "AHRT": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 166821632
+   },
+   "AMD": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 7056000000.0,
+    "yahoo_free_cashflow": 7357125120
+   },
+   "ARL": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 4955625
+   },
+   "ATI": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 421100000.0,
+    "yahoo_free_cashflow": 229487504
+   },
+   "AVNT": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 239000000.0,
+    "yahoo_free_cashflow": 391324992
+   },
+   "AZZ": {
+    "end": "2026-08-31",
+    "issue": "served",
+    "ours": 214449000.0,
+    "yahoo_free_cashflow": 160806496
+   },
+   "BBDC": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 230354368
+   },
+   "BWFG": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 36802000.0,
+    "yahoo_free_cashflow": null
+   },
+   "BWXT": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 372321000.0,
+    "yahoo_free_cashflow": 289066624
+   },
+   "CNDT": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -130000000.0,
+    "yahoo_free_cashflow": 32125000
+   },
+   "CNMD": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 132692000.0,
+    "yahoo_free_cashflow": 107014128
+   },
+   "COF": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 26254000000.0,
+    "yahoo_free_cashflow": null
+   },
+   "CRTO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 131775000.0,
+    "yahoo_free_cashflow": 147216880
+   },
+   "CTVA": {
+    "end": "2026-09-30",
+    "issue": "interim_period_missing_from_window",
+    "ours": null,
+    "yahoo_free_cashflow": null
+   },
+   "CWBC": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 53093000.0,
+    "yahoo_free_cashflow": null
+   },
+   "DAN": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 87000000.0,
+    "yahoo_free_cashflow": 621000000
+   },
+   "DBC": {
+    "end": null,
+    "issue": "ttm_cashflow_frame_empty",
+    "ours": null,
+    "yahoo_free_cashflow": null
+   },
+   "EPD": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 4807000000.0,
+    "yahoo_free_cashflow": 2253499904
+   },
+   "FCCO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 23717000.0,
+    "yahoo_free_cashflow": null
+   },
+   "FPH": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": -87871128
+   },
+   "FRSH": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 236096000.0,
+    "yahoo_free_cashflow": 255436992
+   },
+   "FSV": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 298443000.0,
+    "yahoo_free_cashflow": 263569744
+   },
+   "GEN": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 1764000000.0,
+    "yahoo_free_cashflow": 1811250048
+   },
+   "GLD": {
+    "end": null,
+    "issue": "ttm_cashflow_frame_empty",
+    "ours": null,
+    "yahoo_free_cashflow": null
+   },
+   "GNW": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 2409999872
+   },
+   "HALO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 598104000.0,
+    "yahoo_free_cashflow": 427846496
+   },
+   "ISRG": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 3598000000.0,
+    "yahoo_free_cashflow": 3434800128
+   },
+   "KREF": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 9495000.0,
+    "yahoo_free_cashflow": null
+   },
+   "LAND": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 31975000.0,
+    "yahoo_free_cashflow": 49640248
+   },
+   "LECO": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 511891000.0,
+    "yahoo_free_cashflow": 399572736
+   },
+   "LPG": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 263492418.0,
+    "yahoo_free_cashflow": 34017552
+   },
+   "MNR": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 224069000.0,
+    "yahoo_free_cashflow": 211620000
+   },
+   "MPB": {
+    "end": "2026-09-30",
+    "issue": "interim_aggregate_diverges_from_ttm",
+    "ours": null,
+    "yahoo_free_cashflow": null
+   },
+   "NXRT": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 72711000
+   },
+   "PAYX": {
+    "end": "2026-08-31",
+    "issue": "served",
+    "ours": 2016700000.0,
+    "yahoo_free_cashflow": 1887112448
+   },
+   "PBF": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 2624900000.0,
+    "yahoo_free_cashflow": 1743037440
+   },
+   "PEB": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 316601504
+   },
+   "PNW": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -931926000.0,
+    "yahoo_free_cashflow": -997653888
+   },
+   "POR": {
+    "end": "2026-09-30",
+    "issue": "interim_period_missing_from_window",
+    "ours": null,
+    "yahoo_free_cashflow": -667124992
+   },
+   "RDW": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -144512000.0,
+    "yahoo_free_cashflow": -67604248
+   },
+   "RMBI": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 16694560.0,
+    "yahoo_free_cashflow": null
+   },
+   "SAFE": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": -377682880
+   },
+   "SANM": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 540402000.0,
+    "yahoo_free_cashflow": -285216000
+   },
+   "SCM": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 23467636
+   },
+   "SEB": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -10000000.0,
+    "yahoo_free_cashflow": -279750016
+   },
+   "SFBS": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 403214000.0,
+    "yahoo_free_cashflow": null
+   },
+   "SHAK": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -22389000.0,
+    "yahoo_free_cashflow": -69014128
+   },
+   "SNUS-PH": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 3458856000.0,
+    "yahoo_free_cashflow": null
+   },
+   "STRL": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 471299000.0,
+    "yahoo_free_cashflow": 352616640
+   },
+   "SVC": {
+    "end": null,
+    "issue": "concept_absent_from_ttm_frame",
+    "ours": null,
+    "yahoo_free_cashflow": 675155008
+   },
+   "TSN": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 1663000000.0,
+    "yahoo_free_cashflow": 1432749952
+   },
+   "UNM": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 1625200000.0,
+    "yahoo_free_cashflow": 2109849984
+   },
+   "UPBD": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 433557000.0,
+    "yahoo_free_cashflow": 1699710080
+   },
+   "UPST": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -203723000.0,
+    "yahoo_free_cashflow": 115277376
+   },
+   "VEL": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": -3333000.0,
+    "yahoo_free_cashflow": null
+   },
+   "WK": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 222802000.0,
+    "yahoo_free_cashflow": 201489872
+   },
+   "WLTH": {
+    "end": "2026-07-31",
+    "issue": "served",
+    "ours": 143017000.0,
+    "yahoo_free_cashflow": 188757120
+   },
+   "WM": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 3740000000.0,
+    "yahoo_free_cashflow": 2479124992
+   },
+   "XHR": {
+    "end": "2026-09-30",
+    "issue": "served",
+    "ours": 125458000.0,
+    "yahoo_free_cashflow": 98015128
+   }
+  },
+  "issues": {
+   "concept_absent_from_ttm_frame": 11,
+   "interim_aggregate_diverges_from_ttm": 1,
+   "interim_period_missing_from_window": 2,
+   "served": 44,
+   "ttm_cashflow_frame_empty": 2
+  },
+  "served_of_published_pct": 93.6,
+  "titles": 60,
+  "yahoo_beyond_25_pct": 20,
+  "yahoo_beyond_25_share": 57.1,
+  "yahoo_lower": 22
+ }
+}

@@ -245,12 +245,21 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         sortent `null` : la source y mêle deux devises. `currency_check` nomme
         les clés retirées et la raison ; aucune conversion.
 
-        `amounts` (source yfinance seulement) : EBITDA, flux libre, dette et
-        trésorerie dans la devise des COMPTES (`amounts.currency`) ; l'EV
-        tel que Yahoo le sert, `null` quand cotation et comptes diffèrent
-        (il additionne alors les deux devises) ; `floatShares` en nombre
-        brut d'actions, aucune part flottante ; `mostRecentQuarter` et
-        `lastFiscalYearEnd` en dates.
+        `amounts` (source yfinance seulement) : EBITDA, dette et trésorerie
+        dans la devise des COMPTES (`amounts.currency`) ; l'EV tel que Yahoo
+        le sert, `null` quand cotation et comptes diffèrent (il additionne
+        alors les deux devises) ; `floatShares` en nombre brut d'actions,
+        aucune part flottante ; `mostRecentQuarter` et `lastFiscalYearEnd` en
+        dates.
+
+        `amounts.freeCashflow` : flux d'exploitation moins investissements
+        corporels sur les douze mois déposés à la SEC et arrêtés à
+        `freeCashflow_window_end`. `null` avec
+        `freeCashflow_unavailable_reason` hors comptes us-gaap en dollars, ou
+        si un poste manque. `amounts.leveredFreeCashflow` est AUTRE CHOSE : le
+        « Levered Free Cash Flow » de Yahoo, après charges financières selon sa
+        propre formule (KO : 4,3 Md$ contre 14,3). Ne pas remplacer l'un par
+        l'autre.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/ratios")
 

@@ -99,7 +99,7 @@ from app.services.edgar import EDGARService
 from app.services.finra import FinraService
 from app.services.fmp import FMPService
 from app.services.holders import get_holders as fetch_holders
-from app.services.info_amounts import info_amounts
+from app.services.info_amounts import info_amounts, read_free_cash_flow
 from app.services.ratio_currency import withhold_mixed_currency_ratios
 from app.services.yfinance_service import YFinanceService
 from app.utils.ticker_classifier import is_us_ticker as is_us_listed
@@ -917,7 +917,7 @@ async def get_ratios(
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Ratios financiers."""
-    fmp, _, yfsvc = services
+    fmp, edgar, yfsvc = services
 
     async def _yf_ratios(s: str) -> dict[str, Any]:
         # Cotation et non profil : la moitié de ces ratios se calcule à partir
@@ -953,6 +953,10 @@ async def get_ratios(
         # R9-1 : les montants d'où ces ratios dérivent, dans la devise des
         # comptes ; l'EV seulement là où une seule devise le compose.
         out["amounts"] = info_amounts(info)
+        # D229 : le flux libre vient des comptes déposés, pas de `.info`.
+        out["amounts"] |= await read_free_cash_flow(
+            s.upper(), info.get("financialCurrency"), edgar
+        )
         return out
 
     return await _route(

@@ -99,6 +99,33 @@ def candidate(row: dict[str, Any]) -> tuple[float | None, str | None, str]:
     return cells[0]["value"] - cells[1]["value"], cells[0]["end"], "served"
 
 
+def sec_source(frozen: dict[str, Any]) -> dict[str, Any]:
+    """Lu APRÈS l'échec de C1 : la fenêtre SEC de D228 comme source, pas comme juge."""
+    ocf_same = ocf_compared = served = both = far = 0
+    reasons: Counter[str] = Counter()
+    for symbol in frozen["us"]:
+        cells = [frozen["sec"][symbol][n] for n in POSTES]
+        row = frozen["rows"][symbol]
+        theirs = build_ttm({}, row["ttm"], {}, {}, {}, {}, row["info"])["concepts"][POSTES[0]]
+        if (cells[0]["value"] is not None and theirs["value"] is not None
+                and cells[0]["end"][:7] == theirs["end"][:7]):
+            ocf_compared += 1
+            ocf_same += d228.agree(cells[0]["value"], theirs["value"])
+        reason = cells[0]["reason"] or cells[1]["reason"]
+        if reason:
+            reasons[reason] += 1
+            continue
+        served += 1
+        yahoo, value = row["info"]["freeCashflow"], cells[0]["value"] - cells[1]["value"]
+        if yahoo is not None:
+            both += 1
+            far += abs(yahoo - value) > 0.25 * abs(value)
+    return {"served": served, "reasons": dict(reasons.most_common()),
+            "operating_cash_flow_compared_with_yahoo": ocf_compared,
+            "operating_cash_flow_agree": ocf_same,
+            "compared_with_yahoo_free_cashflow": both, "yahoo_beyond_25_pct": far}
+
+
 def summarise(frozen: dict[str, Any]) -> dict[str, Any]:
     rows, out = frozen["rows"], {}
     for panel in ("us", "outside_us"):
@@ -140,6 +167,7 @@ def summarise(frozen: dict[str, Any]) -> dict[str, Any]:
     out["sec"] = {"compared": compared, "agree": agree,
                   "agree_pct": round(100 * agree / compared, 1) if compared else None,
                   "untested": dict(untested), "disagreements": wrong}
+    out["sec_source"] = sec_source(frozen)
     seconds = sorted(r["cashflow_seconds"] for r in rows.values() if "cashflow_seconds" in r)
     out["cashflow_seconds_median"] = seconds[len(seconds) // 2]
     out["criteria"] = {

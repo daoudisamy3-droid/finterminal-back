@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 10:27 UTC",
-      "reveil_precedent": "D228-3 : signaler un bénéfice qui ne vient pas tout de l'activité",
-      "reveil_prochain": "F155 (l'écran) quand D228-3 est en ligne, puis D229, D232, D234.",
+      "mis_a_jour": "2026-12-20 11:42 UTC",
+      "reveil_precedent": "F155 : l'écran dit quand un bénéfice ne vient pas tout de l'activité",
+      "reveil_prochain": "D229, puis D232, D234.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 539 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 540 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 593 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 10:27 UTC", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 11:39 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -927,7 +927,7 @@
     { "ref": "F152", "type": "lot", "titre": "Front : les derniers codes bruts de la fiche, Valorisation et Qualité", "etat": "LIVRÉ", "pr": "front#304", "note": "Fiche d'une action : quand un score ne peut pas être calculé, l'écran nomme en français la ligne de comptes qui manque. Cas : Navan (frais généraux et administratifs), JPM (investissement)." },
     { "ref": "F153", "type": "lot", "titre": "Front : montrer le multiple sur douze mois à côté de celui de l'exercice", "etat": "LIVRÉ", "pr": "front#305", "note": "Fiche d'une action, Valorisation, bandes : le multiple des douze derniers mois à côté de celui du dernier exercice, chacun avec sa date. Cas : EOG (15,5 sur 2025, 9,4 sur douze mois)." },
     { "ref": "F154", "type": "lot", "titre": "Front : comparer aux sociétés voisines sur douze mois", "etat": "LIVRÉ", "pr": "front#306", "note": "Fiche d'une action, Valorisation, Pairs : un second tableau compare la société à ses voisines sur les douze derniers mois. Cas : EOG (+1,1 % en valeur d'entreprise sur résultat brut, et non +25 %)." },
-    { "ref": "F155", "type": "lot", "titre": "Front : dire quand le bénéfice du P/E ne vient pas tout de l'exploitation", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Valorisation : une phrase sous le P/E. Cas : Alphabet." },
+    { "ref": "F155", "type": "lot", "titre": "Front : dire quand le bénéfice du P/E ne vient pas tout de l'exploitation", "etat": "LIVRÉ", "pr": "front#307", "note": "Fiche d'une action, Valorisation, Bandes et Pairs : une phrase sous le P/E, avec les deux montants. Cas : TMDX (144,5 M$ de bénéfice sur douze mois pour 86,4 M$ tirés de son activité)." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

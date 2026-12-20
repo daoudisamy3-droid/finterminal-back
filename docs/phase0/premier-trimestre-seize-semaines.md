@@ -54,3 +54,44 @@ Les six tiennent : la règle est codée. G4 tombe seul : G1 et G2 suffisent si G
 tient sur ce qui existe, et le petit nombre est écrit. G1, G2, G3, G5 ou G6
 tombe : rien n'est servi de neuf, seule l'absence est nommée. Les retraits pour
 échelle sont listés un par un.
+
+## 5. Premier protocole : refusé (lu le 2026-12-20)
+
+    python -m scripts.measure_trimestre_seize_semaines --first
+
+| critère | mesuré | verdict |
+|---|---|---|
+| G1 | 973 triplets neufs concordants sur 997, 97,59 %, contre 96,77 % déjà recoupés | passe |
+| G2 | 997 triplets, 19 émetteurs | passe |
+| G3, G4 | 2 cases sur 3 ; 68 sans colonne du même mois | **échoue** |
+| G5 | `PRMB`, flux d'exploitation du 2024-09-30 : 261,6 M$ remplacés par 0 | **échoue** |
+| G6 | aucune | passe |
+
+Deux causes. **La règle était trop large** : sur 83 émetteurs à « trimestre long »,
+huit seulement coupent vraiment leur année en 16 semaines (`KR`, `ACI`, `AAP`,
+`FLO`, `JACK`, `CAVA`, `RRGB`, `ESCA`), et les leurs durent tous 111 jours. Presque
+tous les autres n'en ont qu'un : une société née en cours d'année, ou quatre mois de
+transition (`VAL`, `IHRT`). **L'appariement était faux** : Yahoo range le 23 mai de
+Kroger au 30 avril.
+
+## 6. Second protocole, écrit et commité avant sa lecture
+
+Règle resserrée : le trimestre long dure **108 à 114 jours** et commence au
+lendemain d'une **clôture annuelle déposée sous la même balise**. Les cumuls gardent
+les fourchettes du §2. Yahoo : la colonne la plus proche, à **35 jours** au plus,
+pour le trimestre jugé comme pour les autres trimestres du titre. Les valeurs Yahoo
+sont gelées depuis le §5 mais pas lues, sauf trois cases de `JACK` et `NINE` : le
+trimestre de `JACK` ne juge donc plus rien, **justes comme fausses**. Yahoo ne garde
+que cinq trimestres, donc un seul de 16 semaines par titre : 30 cases au mieux (six
+titres, cinq postes), d'où H4.
+
+| critère | quoi | seuil |
+|---|---|---|
+| H1 | triplets neufs concordants (déjà lu au §5, à une règle près) | au plus 2 points sous les déjà recoupés, ≥ 30 triplets, ≥ 5 émetteurs |
+| H2 | trimestre long servi chez un émetteur sans aucun triplet concordant | 0 |
+| H3 | trimestres de 16 semaines concordants avec Yahoo | ≥ 95 % |
+| H4 | nombre de ces trimestres | ≥ 20 |
+| H5 | valeur déjà servie qui change, ou retirée autrement que pour l'échelle | 0 |
+
+Les cinq tiennent : la règle est codée. Sinon aucune valeur neuve n'est servie,
+l'absence seule est nommée, et il n'y a pas de troisième protocole sur ces titres.

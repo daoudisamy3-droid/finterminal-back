@@ -17,7 +17,7 @@ import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from scripts.extract_dette_postes import OUT as EXTRACT
 
@@ -35,6 +35,7 @@ C, CLC, DC, ST = (
 )
 OLD, NEW = (NC, T, CL, LB), (NC, CL, T, LB)
 KD_CAP = 0.50
+COVERS = 0.95
 Line = dict[str, Any]
 
 
@@ -55,7 +56,16 @@ def current(r: Line, year: int | None = None) -> float | None:
     return ltc if stb is None else stb if ltc is None else None
 
 
-def cost_of_debt(r: Line, order: tuple[str, ...]) -> float | None:
+def covered(r: Line, year: int | None = None) -> float | None:
+    """La dette à long terme sous la seconde règle : CL remplace T si, avec la
+    part courante résolue, elle couvre T."""
+    nc, t, cl = (value(r, tag, year) for tag in (NC, T, CL))
+    if nc is None and t is not None and cl is not None:
+        return cl if cl + (current(r, year) or 0.0) >= COVERS * t else t
+    return first(r, OLD, year)
+
+
+def cost_of_debt(r: Line, read: Callable[[Line, int], float | None]) -> float | None:
     """`dcf.cost_of_debt_effective`, sans le plafond."""
     for year in range(r["year"], r["year"] - 4, -1):
         interest = r["concepts"]["interest_expense"].get(str(year))
@@ -63,7 +73,7 @@ def cost_of_debt(r: Line, order: tuple[str, ...]) -> float | None:
             continue
         debts = []
         for y in (year, year - 1):
-            ltd, cur = first(r, order, y), current(r, y)
+            ltd, cur = read(r, y), current(r, y)
             if ltd is not None and cur is not None:
                 debts.append(ltd + cur)
         if debts and sum(debts) > 0:
@@ -111,7 +121,7 @@ def witnessed(rows: list[Line]) -> tuple[list[Line], list[Line]]:
                "classified": r["classified"],
                **{n: value(r, t) for n, t in (("NC", NC), ("T", T), ("CL", CL), ("C", C),
                                               ("CLC", CLC), ("DC", DC), ("ST", ST))},
-               "yahoo": y}
+               "current": current(r), "rule": covered(r), "yahoo": y}
         (judged if isinstance(y, dict) and y["long"] is not None else left).append(out)
     return judged, left
 
@@ -127,29 +137,27 @@ def main() -> int:
     audited = [r for r in lines if r["symbol"] in AUDITED]
     fresh = [r for r in lines if r["cik"] % 2 == 1 and r["symbol"] not in AUDITED]
 
-    k12 = [r for r in fresh if value(r, NC) is None and value(r, T) is not None
-           and value(r, CL) is not None and differ(value(r, T), value(r, CL))]
+    def both(rows: list[Line]) -> list[Line]:
+        return [r for r in rows if value(r, NC) is None and value(r, T) is not None
+                and value(r, CL) is not None and differ(value(r, T), value(r, CL))]
+
+    even = [r for r in lines if r["cik"] % 2 == 0 and r["symbol"] not in AUDITED]
     k3 = [r for r in fresh if value(r, NC) is not None and value(r, CL) is not None
           and differ(value(r, NC), value(r, CL))]
     alone = [r for r in fresh if value(r, NC) is None and value(r, CL) is None
              and value(r, T) and (value(r, C) or value(r, CLC) or value(r, DC))]
-    (j12, l12), (j3, l3), (ja, la) = witnessed(k12), witnessed(k3), witnessed(alone)
-    if not j12 and not j3:
+    (j1, l1), (j2, l2), (j3, l3), (ja, la) = map(witnessed, (both(fresh), both(even), k3, alone))
+    if not j1 and not j2:
         sys.stdout.write("reseau: Yahoo muet -- sortie 3, rien d'ecrit\n")
         return 3
 
-    worse = []
-    for j in j12:
-        j["cl_closer"] = abs(j["CL"] - j["yahoo"]["long"]) < abs(j["T"] - j["yahoo"]["long"])
-        cur = j["DC"]
-        if cur is None:
-            ltc = j["C"] if j["C"] is not None else j["CLC"]
-            cur = 0.0 if ltc is not None and j["ST"] is not None else (ltc or j["ST"] or 0.0)
-        truth = j["yahoo"]["long"] + (j["yahoo"]["current"] or 0.0)
-        j["old_error"] = abs(j["T"] + cur - truth) / truth if truth else None
-        j["new_error"] = abs(j["CL"] + cur - truth) / truth if truth else None
-        if truth and j["new_error"] > j["old_error"] + 0.05:
-            worse.append(j["symbol"])
+    for j in j1 + j2:
+        long = j["yahoo"]["long"]
+        truth = long + (j["yahoo"]["current"] or 0.0)
+        cur = j["current"] or 0.0
+        j["cl_closer"] = abs(j["CL"] - long) < abs(j["T"] - long)
+        for name, debt in (("T", j["T"]), ("CL", j["CL"]), ("rule", j["rule"])):
+            j["error_" + name] = abs(debt + cur - truth) / truth if truth else None
     for j in j3:
         a, b = (abs(j[k] - j["yahoo"]["long"]) for k in ("NC", "CL"))
         j["closer"] = "NC" if a < b else "CL" if b < a else "tie"
@@ -158,39 +166,52 @@ def main() -> int:
         j["reads_as"] = ("total" if abs(j["T"] - c - j["yahoo"]["long"]) < abs(j["T"] - j["yahoo"]["long"])
                          else "noncurrent")
 
-    kd = [k for r in fresh if r["classified"] and (k := cost_of_debt(r, NEW)) is not None]
+    def k1(rows: list[Line]) -> dict[str, Any]:
+        share = sum(j["cl_closer"] for j in rows) / len(rows) if rows else None
+        return {"judged": len(rows), "cl_closer": share, "passes": len(rows) >= 15 and share >= 0.90}
+
+    def k2(rows: list[Line], name: str) -> dict[str, Any]:
+        worse = [j["symbol"] for j in rows
+                 if j["error_T"] is not None and j["error_" + name] > j["error_T"] + 0.05]
+        return {"judged": len(rows), "worse": worse, "passes": len(worse) <= 0.05 * len(rows)}
+
+    kd = [k for r in fresh if r["classified"] and (k := cost_of_debt(r, covered)) is not None]
     above = sum(k > KD_CAP for k in kd)
-    share1 = sum(j["cl_closer"] for j in j12) / len(j12)
     nc, cl = (sum(j["closer"] == k for j in j3) for k in ("NC", "CL"))
-    changed = [(first(r, OLD), first(r, NEW), r) for r in lines if first(r, OLD) != first(r, NEW)]
+
+    def old(r: Line, year: int | None = None) -> float | None:
+        return first(r, OLD, year)
+
+    changed = [(old(r), covered(r), r) for r in lines if old(r) != covered(r)]
+    moves = sorted((abs(n - o) / o for o, n, r in changed if o and r["classified"]), reverse=True)
     out = {
-        "archive": data["archive"], "counts": data["counts"], "fresh": len(fresh),
-        "K1": {"judged": len(j12), "unwitnessed": len(l12), "cl_closer": share1,
-               "passes": len(j12) >= 15 and share1 >= 0.90},
-        "K2": {"judged": len(j12), "worse": worse, "passes": len(worse) <= 0.05 * len(j12)},
-        "K3": {"judged": len(j3), "unwitnessed": len(l3), "nc_closer": nc, "cl_closer": cl,
-               "passes": nc >= cl},
+        "archive": data["archive"], "counts": data["counts"], "fresh": len(fresh), "even": len(even),
+        "K1": k1(j1), "K2": k2(j1, "CL"),
+        "K3": {"judged": len(j3), "nc_closer": nc, "cl_closer": cl, "passes": nc >= cl},
         "K4": {"computed": len(kd), "above_cap": above, "cap": KD_CAP,
                "passes": above <= 0.05 * len(kd)},
+        "K1bis": k1([j for j in j2 if j["rule"] == j["CL"]]), "K2bis": k2(j2, "rule"),
+        "K2bis_on_odd": k2(j1, "rule"),
         "changed": {
-            "issuers": len(changed),
-            "classified": sum(r["classified"] for _, _, r in changed),
-            "old_over_twice_new": sum(bool(n) and o > 2 * n for o, n, _ in changed),
-            "old_under_half_new": sum(o < n / 2 for o, n, _ in changed),
-            "falls_to_zero": [r["symbol"] or r["entity"] for o, n, r in changed if o and not n],
-        },
+            "issuers": len(changed), "classified": len(moves),
+            "moved_over_5pct": sum(m > 0.05 for m in moves),
+            "old_under_half_new": [r["symbol"] or r["entity"] for o, n, r in changed if o < n / 2],
+            "old_over_twice_new": [r["symbol"] or r["entity"] for o, n, r in changed if o > 2 * n]},
+        "T_kept_beside_CL": sum(value(r, NC) is None and value(r, T) is not None
+                                and value(r, CL) is not None and covered(r) != value(r, CL)
+                                for r in lines),
         "T_alone_with_current": {
             "issuers": len(alone), "judged": len(ja),
             "total": sum(j["reads_as"] == "total" for j in ja),
             "noncurrent": sum(j["reads_as"] == "noncurrent" for j in ja)},
-        "audited": [{"symbol": r["symbol"], "year": r["year"], "old": first(r, OLD),
-                     "new": first(r, NEW), "current": current(r),
-                     "cost_of_debt_old": cost_of_debt(r, OLD), "cost_of_debt_new": cost_of_debt(r, NEW)}
-                    for r in audited],
-        "lines": {"K1_K2": j12 + l12, "K3": j3 + l3, "T_alone": ja + la},
+        "audited": [{"symbol": r["symbol"], "year": r["year"], "old": old(r), "new": covered(r),
+                     "current": current(r), "cost_of_debt_old": cost_of_debt(r, old),
+                     "cost_of_debt_new": cost_of_debt(r, covered)} for r in audited],
+        "lines": {"odd": j1 + l1, "even": j2 + l2, "K3": j3 + l3, "T_alone": ja + la},
     }
     OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for key in ("K1", "K2", "K3", "K4", "changed", "T_alone_with_current"):
+    for key in ("K1", "K2", "K3", "K4", "K1bis", "K2bis", "K2bis_on_odd", "changed",
+                "T_kept_beside_CL", "T_alone_with_current"):
         sys.stdout.write(f"{key} {json.dumps(out[key])}\n")
     return 0
 

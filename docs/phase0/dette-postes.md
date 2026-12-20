@@ -63,3 +63,39 @@ hors critère, relevés à part. **Témoin** : bilan annuel de Yahoo à la même
 K1, K2 et K3 passent → l'ordre est changé. K4 passe → le plafond est posé.
 Donnés sans seuil : le nombre de déposants dont la dette servie change et de
 combien, les titres de l'audit, les T seuls avec une part courante.
+
+## Premier verdict, CIK impairs : la règle simple est REFUSÉE
+
+Lu le 2026-12-20, 1,4 minute de lecture Yahoo comprise, après le protocole.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| K1 | CL plus proche chez 24 sur 29, **82,8 %** pour 90 % requis | **tombe** |
+| K2 | 4 totaux dégradés sur 29 (`CRD-A`, `AQST`, `VST`, `SEAT`) | **tombe** |
+| K3 | NC 13, CL 3 | passe |
+| K4 | 23 coûts de la dette sur 781 au-dessus de 50 %, **2,9 %** | passe |
+
+Les ratés se lisent un par un. CL inclut des locations chez American Airlines,
+CVR et Weatherford (+2 à 3 %). `SEAT` : CL n'est qu'une ligne de 16,5 M$ pour un T
+de 383,4. Et surtout `CRD-A`, `VST`, `AQST` : la part courante n'est pas résolue
+(deux composantes sans total, ou rien), donc passer de T à CL **retire** de la
+dette que T contenait.
+
+## La seconde règle, et ses critères, écrits AVANT de lire le témoin des pairs
+
+Une propriété les départage sans témoin extérieur : T (total, non courant ou
+reste) ne dépasse jamais le total. CL est donc la bonne lecture quand, ajoutée à
+la part courante, elle **couvre** T.
+
+**Règle** : NC absent, T et CL publiés à la même clôture ; CL remplace T si
+`CL + part courante résolue (0 si elle ne l'est pas) ≥ 95 % de T`. Sinon T reste.
+
+**Panel** : CIK pairs, mêmes exclusions. Leurs montants déposés ont été vus à
+l'exploration, **leur témoin Yahoo jamais** sur ce groupe ; la règle vient des impairs.
+
+- **K1 bis** — là où CL remplace T et où l'écart passe 1 % : CL plus proche que T
+  du `Long Term Debt` de Yahoo chez **au moins 90 %**, sur au moins 15 jugés.
+- **K2 bis** — sur tout le groupe T et CL : dette totale dégradée de plus de
+  5 points chez **au plus 5 %** des jugés.
+
+Les deux passent → la règle est codée. Sinon `BLOQUÉ`, rien dans `app/` que le plafond.

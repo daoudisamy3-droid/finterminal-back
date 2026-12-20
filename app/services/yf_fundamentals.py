@@ -94,6 +94,7 @@ un montant converti ressemble trait pour trait à un montant publié.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -110,7 +111,7 @@ YF_TAXONOMY = "yfinance-normalised"
 #: sienne), donc il n'y a rien à invalider. On la bumpe pour dater un changement
 #: de contrat, comme `SUMMARY_SHAPE_VERSION` côté portefeuille — et pas pour
 #: faire semblant d'invalider quelque chose.
-SHAPE_VERSION = "v3"  # v3 : `shares_end_check.status` « unverifiable » (D236-1) ; v2 : le bloc (D20-2)
+SHAPE_VERSION = "v4"  # v4 : plus de repli `Operating Revenue` (D236-2) ; v3 : `shares_end_check.status` « unverifiable » (D236-1) ; v2 : le bloc (D20-2)
 
 #: Nature de la source, relayée dans le payload. Même franchise que
 #: `yahoo_discovery.SOURCE_KIND` : ces états viennent d'un fournisseur qui
@@ -143,7 +144,10 @@ class YfLine:
 #: RETENU — jamais qu'on n'a pas cherché.
 YF_LINES: dict[str, YfLine] = {
     # --- compte de résultat -------------------------------------------------
-    "revenues": YfLine(INCOME, ("Total Revenue", "Operating Revenue")),  # 48/48
+    # 48/48 en septembre ; 0 sur 60 le 2026-12-20 (D236). `Operating Revenue`
+    # n'est PAS un repli : 84,75 % de concordance avec le chiffre déposé à la
+    # SEC sur 223 exercices (Visa +29 %, Philip Morris +131 %, D236-2).
+    "revenues": YfLine(INCOME, ("Total Revenue",)),
     # Part du groupe d'abord, consolidé en repli : même hiérarchie que
     # `xbrl_facts` (`ProfitLossAttributableToOwnersOfParent` avant `ProfitLoss`).
     "net_income": YfLine(
@@ -439,6 +443,17 @@ def withhold_shares_end(concepts: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+#: Ligne de Yahoo qui ressemble au chiffre d'affaires sans l'être (D236-2) :
+#: seulement nommée dans la note quand `revenues` est vide.
+OPERATING_REVENUE = "Operating Revenue"
+
+
+def _has_values(line: Any) -> bool:
+    return isinstance(line, dict) and any(
+        v is not None and not (isinstance(v, float) and math.isnan(v)) for v in line.values()
+    )
+
+
 def build_fundamentals_long(
     income: dict[str, Any] | None,
     balance: dict[str, Any] | None,
@@ -501,6 +516,14 @@ def build_fundamentals_long(
             "Aucun équivalent retenu chez Yahoo pour "
             + ", ".join(sorted(no_yahoo_equivalent))
             + " — composantes que le dépôt interdit de reconstruire par somme."
+        )
+    if not concepts["revenues"]["series"] and _has_values(statements[INCOME].get(OPERATING_REVENUE)):
+        notes.append(
+            "Le chiffre d'affaires (`revenues`) est vide : la source ne sert pas "
+            "`Total Revenue`, et `Operating Revenue`, qu'elle sert, n'est pas le "
+            "chiffre publié (84,75 % de concordance avec les comptes déposés à la "
+            "SEC sur 223 exercices ; Visa +29 %, Philip Morris +131 %). Il n'est "
+            "jamais servi à sa place."
         )
     if shares_end_check and shares_end_check["status"] in ("withheld", "unverifiable"):
         why = (

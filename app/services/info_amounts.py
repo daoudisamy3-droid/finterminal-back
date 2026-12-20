@@ -16,18 +16,48 @@ sociétés à deux cotations) :
   plc seule contre groupe) : le nombre brut seul, aucune part flottante.
 
 Aucune conversion (arbitrage `#266`).
+
+D229 : le `freeCashflow` de Yahoo est son « Levered Free Cash Flow » (libellé de
+sa page Statistics), pas exploitation moins investissements : `KO` 4,3 Md$ pour
+14,3. Il sort sous `leveredFreeCashflow`, et `freeCashflow` est la différence des
+deux postes déposés à la SEC, sur la fenêtre prouvée de D228. Les états de Yahoo
+n'y servent pas : ses investissements ajoutent licences et logiciels, 78 % de
+concordance pour 95 exigés (`docs/phase0/flux-libre-douze-mois.md`).
 """
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import math
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
+from app.exceptions import (
+    EntityWithoutXBRLFactsError,
+    OutOfCoverageError,
+    TickerNotFoundError,
+)
+from app.routing import may_have_sec_cik
 from app.services.ratio_currency import quote_unit
+from app.services.relative_valuation import trailing_reason
+from app.services.sec_entity import REASON_OUT_OF_COVERAGE, REASON_SOURCE_UNAVAILABLE
+from app.services.xbrl_ttm import NOT_US_GAAP_USD
 
-#: §5.2 — montants dans la devise des comptes sur les deux cotations des paires.
-ACCOUNT_AMOUNTS: tuple[str, ...] = ("ebitda", "freeCashflow", "totalDebt", "totalCash")
+logger = logging.getLogger(__name__)
+
+#: §5.2 — montants dans la devise des comptes sur les deux cotations des paires :
+#: clé servie, clé de `.info`.
+ACCOUNT_AMOUNTS: dict[str, str] = {
+    "ebitda": "ebitda",
+    "leveredFreeCashflow": "freeCashflow",
+    "totalDebt": "totalDebt",
+    "totalCash": "totalCash",
+}
+
+FREE_CASH_FLOW_BASIS = "sec_operating_cash_flow_minus_capex_ttm"
+#: Lecture à froid mesurée : 0,3 à 0,8 s. Une SEC lente ne retient pas les ratios.
+SEC_TIMEOUT_SECONDS = 8.0
 
 
 def _number(value: Any) -> float | int | None:
@@ -68,12 +98,12 @@ def info_amounts(info: dict[str, Any]) -> dict[str, Any]:
         out["enterpriseValue"] = None
         withheld.append("enterpriseValue")
 
-    for k in ACCOUNT_AMOUNTS:
+    for k, source in ACCOUNT_AMOUNTS.items():
         if financial is None:
             out[k] = None
             withheld.append(k)
         else:
-            out[k] = _number(info.get(k))
+            out[k] = _number(info.get(source))
 
     floating = _number(info.get("floatShares"))
     shares = _number(info.get("sharesOutstanding"))
@@ -88,3 +118,51 @@ def info_amounts(info: dict[str, Any]) -> dict[str, Any]:
     out["basis"] = "as_served_by_yahoo"
     out["measured_in"] = "docs/phase0/info-normalisees.md"
     return out
+
+
+def trailing_free_cash_flow(
+    trailing: dict[str, Any] | None, until: date
+) -> dict[str, Any]:
+    """Exploitation moins investissements sur douze mois PROUVÉS (`xbrl_ttm`), en USD.
+
+    Même définition et même âge limite que le P/FCF de `/valuation-bands`. Un
+    poste absent rend `null` et sa raison : sans investissements publiés, le flux
+    d'exploitation seul n'est pas un flux libre.
+    """
+    reason = trailing_reason(trailing, until)
+    cells = (trailing or {}).get("concepts") or {}
+    operating, capex = (cells.get(n) or {} for n in ("operating_cash_flow", "capex"))
+    reason = reason or operating.get("reason") or capex.get("reason")
+    value = None if reason else operating["value"] - capex["value"]
+    return {
+        "freeCashflow": value,
+        "freeCashflow_window_end": (trailing or {}).get("end"),
+        "freeCashflow_basis": FREE_CASH_FLOW_BASIS,
+        "freeCashflow_unavailable_reason": reason,
+    }
+
+
+async def read_free_cash_flow(
+    symbol: str, financial_currency: Any, edgar: Any
+) -> dict[str, Any]:
+    """Les quatre clés `freeCashflow*`. Ne lève jamais : les ratios restent servis."""
+    until = datetime.now(UTC).date()
+
+    def absent(reason: str) -> dict[str, Any]:
+        return trailing_free_cash_flow({"reason": reason}, until)
+
+    if financial_currency != "USD":
+        return absent(NOT_US_GAAP_USD)
+    if edgar is None or not may_have_sec_cik(symbol):
+        return absent(REASON_OUT_OF_COVERAGE)
+    try:
+        async with asyncio.timeout(SEC_TIMEOUT_SECONDS):
+            fundamentals = await edgar.get_fundamentals_long(symbol)
+    except EntityWithoutXBRLFactsError:
+        return absent("entity_without_xbrl_facts")
+    except (OutOfCoverageError, TickerNotFoundError):
+        return absent(REASON_OUT_OF_COVERAGE)
+    except Exception as e:  # noqa: BLE001 — nommée dans le bloc, jamais muette
+        logger.warning("flux libre %s : comptes SEC illisibles (%r)", symbol, e)
+        return absent(REASON_SOURCE_UNAVAILABLE)
+    return trailing_free_cash_flow(fundamentals.get("trailing_twelve_months"), until)

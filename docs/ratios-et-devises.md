@@ -13,8 +13,13 @@ Fichiers : `app/services/ratio_currency.py` (les ratios de `/ratios`) et
   et taux de distribution. Les marges, ROA, ROE, dette, liquidité, PEG et bêta
   restent servis. Prix nommé : le PER de NVO disparaît alors qu'il n'était faux
   que de quelques pour cent.
-- EBITDA, flux libre, dette et trésorerie sont dans la **devise des comptes** et
-  servis avec elle. La valeur d'entreprise n'est servie que si les deux devises
+- Le **flux libre** (`freeCashflow`) ne vient pas de `.info` (D229) : c'est le flux
+  d'exploitation moins les investissements des comptes déposés à la SEC, sur douze
+  mois prouvés, en dollars. Le `freeCashflow` de Yahoo, son « Levered Free Cash
+  Flow », est servi à côté sous `leveredFreeCashflow`.
+  `docs/phase0/flux-libre-douze-mois.md`.
+- EBITDA, flux libre de Yahoo, dette et trésorerie sont dans la **devise des
+  comptes** et servis avec elle. La valeur d'entreprise n'est servie que si les deux devises
   coïncident : sinon Yahoo additionne les deux sans convertir.
 - Le flottant est servi en nombre d'actions seul, **sans part flottante** : sur
   RIO il dépasse le nombre d'actions que Yahoo compte.

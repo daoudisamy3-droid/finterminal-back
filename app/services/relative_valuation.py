@@ -914,6 +914,18 @@ def earnings_check(
     }
 
 
+def trailing_reason(trailing: dict[str, Any] | None, until: date) -> str | None:
+    """Pourquoi la fenêtre de douze mois n'est pas servie ; `None` si elle l'est."""
+    cells = (trailing or {}).get("concepts") or {}
+    if not cells:
+        return (trailing or {}).get("reason") or TTM_NOT_LOADED
+    at_close = any(c["basis"] == FISCAL_YEAR for c in cells.values())
+    limit = TTM_MAX_AGE_FISCAL_YEAR if at_close else TTM_MAX_AGE_ROLLED
+    if (until - date.fromisoformat(trailing["end"])).days > limit:
+        return TTM_TOO_OLD
+    return None
+
+
 def trailing_multiples(
     series: _Series,
     year: int,
@@ -930,12 +942,7 @@ def trailing_multiples(
     """
     cells = (trailing or {}).get("concepts") or {}
     end = (trailing or {}).get("end")
-    reason = None if cells else (trailing or {}).get("reason") or TTM_NOT_LOADED
-    if reason is None:
-        at_close = any(c["basis"] == FISCAL_YEAR for c in cells.values())
-        limit = TTM_MAX_AGE_FISCAL_YEAR if at_close else TTM_MAX_AGE_ROLLED
-        if (until - date.fromisoformat(end)).days > limit:
-            reason = TTM_TOO_OLD
+    reason = trailing_reason(trailing, until)
     out: dict[str, Any] = {
         "window_end": end, "reason": reason, "balance_sheet_year": year,
         "inputs": {name: cell["value"] for name, cell in cells.items()},

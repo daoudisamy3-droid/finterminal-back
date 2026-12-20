@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 21:05 UTC — pilote local (Sonnet) : F159 passée à `LIVRÉ` (`#1297`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni ticket, aucune PR back ouverte. `front#311` déjà fusionnée à 20:40 UTC ; il ne manquait que la PR back de la file.
+- **Fait** : F159 `LIVRÉ` `front#311` dans `chantiers.md` et `etat-chantiers.json` (lots 544/597). Condition relue au MCP : `KR` 2026-05-23, 46 121 M$, `long_quarter: true`.
+- **CI** : `etat` vert, `pytest` sauté (docs seules).
+- **Au réveil suivant** : D236-2 (`Operating Revenue` contre les comptes SEC sur un panel neuf, BPA et EBITDA nommés, surveillance), puis un lot front.
+
 ## 2026-12-20 20:50 UTC — pilote local (Opus) : D236-1, le nombre d'actions hors US sans son témoin (`#1296`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni ticket, aucune PR back ; `front#311` (F159) ouverte, CI en cours. Dernière livrée F158 (front), donc le tour du back : D236.

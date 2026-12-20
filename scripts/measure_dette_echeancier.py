@@ -5,6 +5,7 @@ total ? Protocole et critères : `docs/phase0/dette-echeancier.md`.
     python -m scripts.measure_dette_echeancier --panel vu
     python -m scripts.measure_dette_echeancier --panel neuf
     python -m scripts.measure_dette_echeancier --panel sec      (sans reseau)
+    python -m scripts.measure_dette_echeancier --panel effet    (sans reseau)
 
 Réseau : Yahoo, témoin seulement. Yahoo muet partout : sortie 3, rien d'écrit.
 """
@@ -16,14 +17,17 @@ import json
 import sys
 import time
 import warnings
+import zipfile
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from app.services.xbrl_facts import extract_fundamentals
 from scripts.extract_dette_echeancier import OUT as EXTRACT
 
 OUT_JSON = Path("docs/phase0/dette-echeancier.json")
+ARCHIVE = Path("mesures/companyfacts.zip")
 NEAR = 0.01
 SAME = 0.02
 WITNESS_FROM = 2022
@@ -93,6 +97,37 @@ def sec_panel(rows: list[Row]) -> dict[str, Any]:
     return out
 
 
+def serve(ciks: list[int]) -> list[dict[str, Any]]:
+    """Le code SERVI, rejoué sur l'archive."""
+    out = []
+    with zipfile.ZipFile(ARCHIVE) as zf:
+        for cik in ciks:
+            data = extract_fundamentals(json.loads(zf.read(f"CIK{cik:010d}.json")))
+            latest = max(p["year"] for p in data["concepts"]["net_income"]["series"])
+            check = data["coverage"]["long_term_debt_check"]
+            out.append({"cik": cik, "entity": data["entity_name"], "latest": latest,
+                        "removed": check["current_portion_removed"],
+                        "undetermined": [u["year"] for u in check["undetermined"]]})
+    return out
+
+
+def effect(ciks: list[int]) -> dict[str, Any]:
+    with ProcessPoolExecutor(4) as pool:
+        lines = [x for part_ in pool.map(serve, [ciks[i::4] for i in range(4)]) for x in part_]
+    now = [(x["entity"], r) for x in lines for r in x["removed"] if r["year"] == x["latest"]]
+    return {
+        "issuers": len(lines), "issuers_changed": sum(bool(x["removed"]) for x in lines),
+        "years_changed": sum(len(x["removed"]) for x in lines),
+        "proofs": dict(Counter(r["proof"] for x in lines for r in x["removed"])),
+        "negative": sum(r["value_served"] < 0 for x in lines for r in x["removed"]),
+        "undetermined_years": sum(len(x["undetermined"]) for x in lines),
+        "latest_year_changed": len(now),
+        "latest_year_undetermined": [x["entity"] for x in lines if x["latest"] in x["undetermined"]],
+        "latest_year": [{"entity": e, **r} for e, r in
+                        sorted(now, key=lambda p: -p[1]["current_portion"])],
+    }
+
+
 def witness(r: Row, y: dict[str, float | None]) -> str:
     """La lecture de Yahoo. Sans part courante chez lui, sa ligne longue est le
     total ; a plus de 2 % des deux lectures, il compte une autre dette."""
@@ -131,11 +166,14 @@ def sheets(symbol: str) -> dict[str, dict[str, float | None]] | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--panel", choices=("vu", "neuf", "sec"), required=True)
+    parser.add_argument("--panel", choices=("vu", "neuf", "sec", "effet"), required=True)
     panel = parser.parse_args().panel
     rows = json.loads(EXTRACT.read_text(encoding="utf-8"))
-    if panel == "sec":
+    if panel == "effet":
+        out = effect(sorted({r["cik"] for r in rows if r["NC"] is None}))
+    elif panel == "sec":
         out = sec_panel([r for r in rows if r["NC"] is not None])
+    if panel in ("sec", "effet"):
         done = json.loads(OUT_JSON.read_text(encoding="utf-8"))
         done[panel] = out
         OUT_JSON.write_text(json.dumps(done, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

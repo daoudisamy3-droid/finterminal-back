@@ -549,7 +549,11 @@ class EDGARService:
     # v17 (D226) : une clôture du 1er au 7 janvier appartient à l'exercice qui
     # vient de finir. Sans bump, Snap-on gardait 7 jours un 2025 vide et un 2026
     # qui n'est pas fini. `docs/phase0/exercice-53-semaines.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v17"
+    #
+    # v18 (D224-2) : la part courante sort de `LongTermDebt` quand l'exercice
+    # prouve qu'elle y est. Sans bump, Wolfspeed gardait 7 jours sa dette comptée
+    # deux fois. Le résultat net de Booking (D226-2) arrive avec.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v18"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

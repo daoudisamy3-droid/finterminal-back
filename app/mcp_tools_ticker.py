@@ -550,8 +550,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `LongTermDebt` est un total chez Boeing, un reste de 23 M$ chez
         Marriott : la ligne de bilan avec locations le remplace quand, part
         courante ajoutée, elle le couvre ; le chiffre écarté est nommé dans
-        `coverage.long_term_debt_check.replaced`. `tag_used` = `LongTermDebt`
-        signale les cas restants, où la part courante est peut-être comprise.
+        `coverage.long_term_debt_check.replaced`. `LongTermDebt` seul perd sa
+        part courante quand l'exercice prouve qu'elle y est comprise (Wolfspeed :
+        tout est courant, 0 servi) : `current_portion_removed` donne le montant
+        déposé et la preuve. Sans preuve il est servi tel quel, et l'exercice est
+        dans `undetermined` : la part courante y est PEUT-ÊTRE comptée deux fois.
 
         UN POSTE DE BILAN EST CELUI DE LA CLÔTURE, JAMAIS D'UN TRIMESTRE.
         Un rapport annuel porte parfois des bilans trimestriels ou d'ouverture

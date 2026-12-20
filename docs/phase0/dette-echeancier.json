@@ -1829,5 +1829,495 @@
     "error_after": 0.0
    }
   ]
+ },
+ "sec": {
+  "rows": 1085,
+  "judged": 956,
+  "truth_noncurrent": 63,
+  "equality": {
+   "told_total": 58,
+   "wrong": [
+    "MSEX"
+   ],
+   "passes": true
+  },
+  "schedule": {
+   "told_total": 421,
+   "wrong": [
+    "TVE",
+    "BJ",
+    "CVNA"
+   ],
+   "passes": true
+  },
+  "ceiling": {
+   "told_total": 220,
+   "wrong": [],
+   "passes": true
+  }
+ },
+ "effet": {
+  "issuers": 268,
+  "issuers_changed": 126,
+  "years_changed": 258,
+  "proofs": {
+   "exceeds_noncurrent_liabilities": 54,
+   "schedule_sums_to_line": 106,
+   "equals_current_portion": 98
+  },
+  "negative": 0,
+  "undetermined_years": 374,
+  "latest_year_changed": 44,
+  "latest_year_undetermined": [
+   "HAWAIIAN ELECTRIC INDUSTRIES, INC.",
+   "PATHWARD FINANCIAL, INC.",
+   "CARMAX, INC.",
+   "DESIGNER BRANDS INC.",
+   "Baidu, Inc.",
+   "Taoping Inc.",
+   "INOZYME PHARMA, INC.",
+   "Everything Blockchain, Inc.",
+   "THE PENNANT GROUP, INC.",
+   "PARTNERS GROUP LENDING FUND, LLC",
+   "Fermi Inc.",
+   "TOMI ENVIRONMENTAL SOLUTIONS, INC.",
+   "QUANTUM CORP /DE/",
+   "LAKELAND INDUSTRIES, INC.",
+   "NAM TAI PROPERTY INC.",
+   "CBL & ASSOCIATES PROPERTIES, INC.",
+   "LIFECORE BIOMEDICAL, INC.",
+   "United Natural Foods, Inc.",
+   "SurgePays, Inc.",
+   "NETCAPITAL INC.",
+   "Xerox Holdings Corp",
+   "QUHUO Ltd",
+   "AMTD Digital Inc.",
+   "ONEMEDNET CORPORATION",
+   "1606 Corp.",
+   "Visionary Holdings Inc.",
+   "GreenVector Holdings Limited",
+   "XCEL ENERGY INC",
+   "ASPEN AEROGELS INC",
+   "MYOMO, INC.",
+   "Iridium Communications Inc.",
+   "Quest Resource Holding Corporation",
+   "AVANOS MEDICAL, INC.",
+   "Atai Beckley N.V.",
+   "Calidi Biotherapeutics, Inc.",
+   "Amaze Holdings, Inc.",
+   "SBC Medical Group Holdings Incorporated",
+   "Intercont (Cayman) Limited",
+   "Village Super Market, Inc.",
+   "READING INTERNATIONAL, INC.",
+   "PTC Inc.",
+   "DARDEN RESTAURANTS, INC.",
+   "COMSCORE, INC.",
+   "Tesla, Inc.",
+   "OTTER TAIL CORPORATION",
+   "Knight-Swift Transportation Holdings Inc.",
+   "VNET Group, Inc.",
+   "JD.com, Inc.",
+   "Allied Corp.",
+   "ESG INC.",
+   "XCF Global, Inc."
+  ],
+  "latest_year": [
+   {
+    "entity": "WOLFSPEED, INC.",
+    "year": 2025,
+    "end": "2025-06-29",
+    "value_filed": 6538000000.0,
+    "current_portion": 6538000000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Corpay, Inc",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 10001687000.0,
+    "current_portion": 3345530000.0,
+    "value_served": 6656157000.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "CIM GROUP, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 3093039000.0,
+    "current_portion": 1700000000.0,
+    "value_served": 1393039000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Liberty Live Holdings, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 1666546000.0,
+    "current_portion": 1666546000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "EXELON CORPORATION",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 49428000000.0,
+    "current_portion": 1665000000.0,
+    "value_served": 47763000000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "ADVANCED ENERGY INDUSTRIES, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 567500000.0,
+    "current_portion": 567500000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "LINCOLN NATIONAL CORPORATION",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 6262000000.0,
+    "current_portion": 400000000.0,
+    "value_served": 5862000000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "ALPINE INCOME PROPERTY TRUST, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 377739000.0,
+    "current_portion": 100000000.0,
+    "value_served": 277739000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Seneca Foods Corporation",
+    "year": 2025,
+    "end": "2025-03-31",
+    "value_filed": 369878000.0,
+    "current_portion": 96000000.0,
+    "value_served": 273878000.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "GreenTree Hospitality Group Ltd.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 256200000.0,
+    "current_portion": 56800000.0,
+    "value_served": 199400000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Capstone Energy Plus, Inc.",
+    "year": 2026,
+    "end": "2026-03-31",
+    "value_filed": 25320000.0,
+    "current_portion": 25320000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Big Digital Energy, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 25184363.0,
+    "current_portion": 25184363.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Ten-League International Holdings Limited",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 16953000.0,
+    "current_portion": 16953000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Simpson Manufacturing Co., Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 300000000.0,
+    "current_portion": 15000000.0,
+    "value_served": 285000000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Peloton Interactive, Inc.",
+    "year": 2026,
+    "end": "2026-06-30",
+    "value_filed": 1330000000.0,
+    "current_portion": 10000000.0,
+    "value_served": 1320000000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "NACCO INDUSTRIES, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 100838000.0,
+    "current_portion": 9080000.0,
+    "value_served": 91758000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "TARGET GROUP INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 7604276.0,
+    "current_portion": 7604276.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "DOUGLAS DYNAMICS, INC",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 144018000.0,
+    "current_portion": 7416000.0,
+    "value_served": 136602000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "DIGITAL BRANDS GROUP, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 6124749.0,
+    "current_portion": 6124749.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Fathom Holdings Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 5586000.0,
+    "current_portion": 5506000.0,
+    "value_served": 80000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "DNA X, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 5065000.0,
+    "current_portion": 5065000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "LIFETIME BRANDS, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 135000000.0,
+    "current_portion": 5022000.0,
+    "value_served": 129978000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "LAVA Therapeutics NV",
+    "year": 2024,
+    "end": "2024-12-31",
+    "value_filed": 4886000.0,
+    "current_portion": 4886000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Neo-Concept International Group Holdings Limited",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 4756671.0,
+    "current_portion": 4756671.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "EACO CORPORATION",
+    "year": 2026,
+    "end": "2026-08-31",
+    "value_filed": 4079000.0,
+    "current_portion": 4079000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Happy City Holdings Limited",
+    "year": 2025,
+    "end": "2025-08-31",
+    "value_filed": 3159319.0,
+    "current_portion": 3159319.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "SOUTH 8 ENERGY, LLC",
+    "year": 2024,
+    "end": "2024-09-30",
+    "value_filed": 20181072.0,
+    "current_portion": 2126544.0,
+    "value_served": 18054528.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "MOBIQUITY TECHNOLOGIES, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 2767443.0,
+    "current_portion": 2056389.0,
+    "value_served": 711054.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "Worksport Ltd",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 2675158.0,
+    "current_portion": 1686809.0,
+    "value_served": 988349.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "DIODES INC /DEL/",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 25666000.0,
+    "current_portion": 1442000.0,
+    "value_served": 24224000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Lazydays Holdings, Inc.",
+    "year": 2024,
+    "end": "2024-12-31",
+    "value_filed": 101338000.0,
+    "current_portion": 1168000.0,
+    "value_served": 100170000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "CURRENC GROUP INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 1150386.0,
+    "current_portion": 1150386.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Cyber Enviro-Tech, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 2949481.0,
+    "current_portion": 904315.0,
+    "value_served": 2045166.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "Zhengye Biotechnology Holding Limited",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 9550000.0,
+    "current_portion": 700000.0,
+    "value_served": 8850000.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "DDC Enterprise Limited",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 4425930.0,
+    "current_portion": 549012.0,
+    "value_served": 3876918.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "DEEP GREEN WASTE & RECYCLING, INC.",
+    "year": 2024,
+    "end": "2024-12-31",
+    "value_filed": 467062.0,
+    "current_portion": 467062.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "Fatpipe Inc/UT",
+    "year": 2026,
+    "end": "2026-03-31",
+    "value_filed": 4624283.0,
+    "current_portion": 391397.0,
+    "value_served": 4232886.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "Fusemachines Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 300000.0,
+    "current_portion": 300000.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "RADNOSTIX INC",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 1931696.0,
+    "current_portion": 162715.0,
+    "value_served": 1768981.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "FLY-E GROUP, INC.",
+    "year": 2026,
+    "end": "2026-03-31",
+    "value_filed": 5975480.0,
+    "current_portion": 93980.0,
+    "value_served": 5881500.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "Ramaco Resources, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 467556000.0,
+    "current_portion": 56000.0,
+    "value_served": 467500000.0,
+    "proof": "schedule_sums_to_line"
+   },
+   {
+    "entity": "AGENCIA COMERCIAL SPIRITS LTD",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 18498.0,
+    "current_portion": 18498.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   },
+   {
+    "entity": "ARVANA INC.",
+    "year": 2024,
+    "end": "2024-12-31",
+    "value_filed": 1237928.0,
+    "current_portion": 12515.0,
+    "value_served": 1225413.0,
+    "proof": "exceeds_noncurrent_liabilities"
+   },
+   {
+    "entity": "IZEA WORLDWIDE, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "value_filed": 9106.0,
+    "current_portion": 9106.0,
+    "value_served": 0.0,
+    "proof": "equals_current_portion"
+   }
+  ]
  }
 }

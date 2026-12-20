@@ -84,3 +84,33 @@ l'exercice concorde déjà, comme avant.
 
 Les trois tiennent : la règle est codée. Sinon rien n'est codé, et il n'y aura pas
 de troisième protocole sur ces mêmes titres.
+
+## 7. Second protocole : trop peu de cases (lu le 2026-12-20)
+
+E1 passe (21 cases sur 22, 95,45 %) et E3 aussi (aucune case perdue). **E2 échoue** :
+22 cases pour 30. Yahoo ne garde que quelques trimestres, donc 42 cases n'ont pas
+quatre trimestres en face. Le seul écart est le résultat opérationnel de `DPZ`
+(981 M$ contre 969). Conformément au §6, rien n'est codé sur cette lecture, et ces
+titres ne jugent plus rien.
+
+## 8. Troisième protocole, écrit et commité avant sa lecture
+
+    python -m scripts.measure_cumuls_semaines_depots
+
+Ce qui manque est le nombre, pas la concordance. Il se prend sur **d'autres
+émetteurs** (tous ceux des §5 et §7 sont exclus) et sans Yahoo : jusqu'en 2020 les
+10-K publiaient le quatrième trimestre isolé, donc quatre trimestres isolés
+contigus et publiés donnent les douze mois sans aucun cumul. Toute l'archive,
+toutes les années, résultat net et résultat opérationnel (un flux de trésorerie
+n'est jamais publié par trimestre isolé). La règle est celle du §2, rejouée avec les
+seuls faits déposés au jour du 10-Q. Concordance : 1 %, sans tolérance en dollars.
+
+| critère | quoi | seuil |
+|---|---|---|
+| F1 | cases concordantes | ≥ 95 % |
+| F2 | nombre de cases | ≥ 30 |
+| F3 | nombre d'émetteurs | ≥ 5 |
+
+Les trois tiennent, avec E1 et E3 déjà passés : la règle est codée. Sinon, seul le
+refus est codé : un 10-Q plus récent dont le cumul n'est pas lu rend `null`,
+jamais l'ancienne fenêtre.

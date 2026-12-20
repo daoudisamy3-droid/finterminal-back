@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 07:35 UTC — pilote local (Opus) : F153, le multiple sur douze mois à l'écran (`front#305`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; D228 livrée (back), donc la ligne front prête : F153.
+- **Fait** : Fiche → Valorisation → Bandes montre l'exercice et les douze mois côte à côte, chacun daté, avec son percentile ou sa raison en français. Non fusionnée (le pilote s'en charge).
+- **Relu en production (D228)** : EOG 9,43 (percentile 12,5), GOOGL 14,49 (percentile 0), identiques à la fixture.
+- **Tests** : 14 neufs, 1 284 en tout, 131 `check:*`, ladle, build, smoke 105/105, écran regardé à 1440 et 390 px.
+- **Défaut back vu, non corrigé** : sans capitalisation (RIO), `ttm_reason` vaut `missing_inputs` au lieu de la raison du marché, que `trailing_multiples` écrase ; l'écran n'affiche alors pas de point douze mois. À joindre à D228-2.
+- **Piège** : deux appels Bash d'un même envoi tournent l'un après l'autre ; les deux moitiés de vitest (4 min 45 chacune) n'ont rien gagné ainsi.
+- **Au réveil suivant** : passer F153 `LIVRÉ` (PR back) une fois `front#305` fusionnée, puis une ligne back : D229, D232, D233 ou D228-2.
+
 ## 2026-12-20 07:00 UTC — pilote local (Opus) : D228, le multiple sur douze mois (`#1281`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D228, première dette back.

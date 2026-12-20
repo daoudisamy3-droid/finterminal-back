@@ -68,20 +68,21 @@ def odd_lengths(raw: dict[str, Any], year_end: str) -> list[int]:
     return sorted(found)
 
 
-def may_have_odd(body: bytes, year_end: str) -> bool:
-    """Lu sur les octets : un cumul de durée inhabituelle part-il de la clôture ?
+def may_have_odd(body: bytes, *year_ends: str) -> bool:
+    """Lu sur les octets : un cumul de durée inhabituelle part-il d'une de ces clôtures ?
 
-    Un tri large (toute balise, tout formulaire) qui évite de décoder 99 % des
-    fichiers ; `odd_lengths` tranche ensuite.
+    Un tri large (toute balise, tout formulaire), en UNE lecture, qui évite de
+    décoder 99 % des fichiers ; `odd_lengths` tranche ensuite.
     """
-    close = date.fromisoformat(year_end)
-    for shift in range(xq.SAME_DAY + 1):
-        start = close + timedelta(days=shift)
-        pattern = rb'"start":\s*"%s",\s*"end":\s*"([0-9-]{10})"' % str(start).encode()
-        for end in set(re.findall(pattern, body)):
-            days = (date.fromisoformat(end.decode()) - start).days
-            if xq._in(days, NEW[0]) and not any(xq._in(days, b) for b in OLD):
-                return True
+    starts = sorted({
+        str(date.fromisoformat(close) + timedelta(days=shift)).encode()
+        for close in year_ends for shift in range(xq.SAME_DAY + 1)
+    })
+    pattern = rb'"start":\s*"(' + b"|".join(starts) + rb')",\s*"end":\s*"([0-9-]{10})"'
+    for start, end in set(re.findall(pattern, body)):
+        days = (date.fromisoformat(end.decode()) - date.fromisoformat(start.decode())).days
+        if xq._in(days, NEW[0]) and not any(xq._in(days, band) for band in OLD):
+            return True
     return False
 
 

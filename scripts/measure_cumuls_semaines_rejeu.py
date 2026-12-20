@@ -76,7 +76,7 @@ def replay_slice(job: list[tuple[int, str]]) -> list[dict[str, Any]]:
             close = date.fromisoformat(year_end)
             # Le dernier exercice, ou un jour où le précédent a pu finir.
             closes = [close] + [close - timedelta(days=d) for d in range(361, 373, 3)]
-            if not any(may_have_odd(body, str(c)) for c in closes):
+            if not may_have_odd(body, *map(str, closes)):
                 continue
             raw = json.loads(body)
             for end, filed in odd_filings(raw):

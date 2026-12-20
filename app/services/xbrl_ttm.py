@@ -19,7 +19,6 @@ from typing import Any
 
 from app.services import xbrl_facts
 from app.services.xbrl_quarters import (
-    HALF,
     NINE,
     QUARTER,
     STRICT_FORMS,
@@ -43,6 +42,11 @@ TTM_CONCEPTS: tuple[str, ...] = (
     "depreciation_amortization",
 )
 
+#: Durée d'un cumul depuis la clôture, sans trou entre trois, six et neuf mois :
+#: 12, 16, 24 et 36 semaines chez PepsiCo, Domino's ou Kroger (D234). Les
+#: fourchettes de `xbrl_quarters` les sautaient, et la fenêtre d'avant passait
+#: pour la dernière. `docs/phase0/cumuls-douze-semaines.md`.
+YEAR_TO_DATE = (QUARTER[0], NINE[1])
 #: Écart de durée toléré entre les deux cumuls (exercices de 52/53 semaines).
 SAME_LENGTH_DAYS = 10
 
@@ -64,7 +68,7 @@ def _year_to_date(rows: list[dict[str, Any]], year_end: str) -> list[dict[str, A
     return [
         r for r in rows
         if _form(r) in STRICT_FORMS
-        and any(_in(_days(r), band) for band in (QUARTER, HALF, NINE))
+        and _in(_days(r), YEAR_TO_DATE)
         and _follows(year_end, r["start"])
     ]
 

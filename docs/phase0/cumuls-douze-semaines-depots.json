@@ -1,0 +1,2061 @@
+{
+ "F1_agree_pct": 97.79,
+ "F2_compared": 181,
+ "F3_issuers": 22,
+ "refused": {
+  "prior_year_to_date_restated": 9,
+  "prior_year_to_date_not_in_same_filing": 1
+ },
+ "lengths": {
+  "111": 44,
+  "165": 1,
+  "166": 1,
+  "167": 73,
+  "250": 1,
+  "251": 61
+ },
+ "per_issuer": {
+  "16099": [
+   7,
+   7
+  ],
+  "18169": [
+   1,
+   1
+  ],
+  "39047": [
+   4,
+   4
+  ],
+  "68145": [
+   4,
+   4
+  ],
+  "69671": [
+   2,
+   2
+  ],
+  "86144": [
+   12,
+   12
+  ],
+  "95521": [
+   1,
+   1
+  ],
+  "110471": [
+   12,
+   12
+  ],
+  "865436": [
+   13,
+   13
+  ],
+  "877422": [
+   7,
+   7
+  ],
+  "1041061": [
+   24,
+   24
+  ],
+  "1041379": [
+   4,
+   4
+  ],
+  "1298946": [
+   2,
+   2
+  ],
+  "1403431": [
+   32,
+   32
+  ],
+  "1411488": [
+   12,
+   12
+  ],
+  "1415301": [
+   16,
+   16
+  ],
+  "1563407": [
+   7,
+   8
+  ],
+  "1577095": [
+   2,
+   2
+  ],
+  "1584701": [
+   3,
+   4
+  ],
+  "1585583": [
+   4,
+   4
+  ],
+  "1594879": [
+   8,
+   8
+  ],
+  "1852633": [
+   0,
+   2
+  ]
+ },
+ "disagreements": [
+  {
+   "cik": 1563407,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-19",
+   "days": 167,
+   "ours": 28509000.0,
+   "reason": null,
+   "published": 28129000.0,
+   "agree": false
+  },
+  {
+   "cik": 1584701,
+   "tag": "NetIncomeLoss",
+   "end": "2017-04-22",
+   "days": 111,
+   "ours": -52253000.0,
+   "reason": null,
+   "published": -46509000.0,
+   "agree": false
+  },
+  {
+   "cik": 1852633,
+   "tag": "NetIncomeLoss",
+   "end": "2024-10-13",
+   "days": 167,
+   "ours": -15776000.0,
+   "reason": null,
+   "published": -13857000.0,
+   "agree": false
+  },
+  {
+   "cik": 1852633,
+   "tag": "NetIncomeLoss",
+   "end": "2025-01-05",
+   "days": 251,
+   "ours": -36103000.0,
+   "reason": null,
+   "published": -34184000.0,
+   "agree": false
+  }
+ ],
+ "cells": [
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2013-02-13",
+   "days": 165,
+   "ours": 5895000.0,
+   "reason": null,
+   "published": 5896000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2013-05-08",
+   "days": 251,
+   "ours": 5966000.0,
+   "reason": null,
+   "published": 5966000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2015-02-11",
+   "days": 167,
+   "ours": -4096000.0,
+   "reason": null,
+   "published": -4095000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2015-05-06",
+   "days": 251,
+   "ours": -3472000.0,
+   "reason": null,
+   "published": -3472000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2016-12-21",
+   "days": 111,
+   "ours": -14121000.0,
+   "reason": null,
+   "published": -14121000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2017-12-20",
+   "days": 111,
+   "ours": -22578000.0,
+   "reason": null,
+   "published": -22578000.0,
+   "agree": true
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2018-12-19",
+   "days": 111,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": -35520000.0,
+   "agree": null
+  },
+  {
+   "cik": 16099,
+   "tag": "NetIncomeLoss",
+   "end": "2019-12-18",
+   "days": 111,
+   "ours": -16075000.0,
+   "reason": null,
+   "published": -16076000.0,
+   "agree": true
+  },
+  {
+   "cik": 18169,
+   "tag": "NetIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": -57600000.0,
+   "reason": null,
+   "published": -57600000.0,
+   "agree": true
+  },
+  {
+   "cik": 39047,
+   "tag": "NetIncomeLoss",
+   "end": "2013-09-17",
+   "days": 111,
+   "ours": 7928396.0,
+   "reason": null,
+   "published": 7928000.0,
+   "agree": true
+  },
+  {
+   "cik": 39047,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-23",
+   "days": 111,
+   "ours": 10144000.0,
+   "reason": null,
+   "published": 10144000.0,
+   "agree": true
+  },
+  {
+   "cik": 39047,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-09-17",
+   "days": 111,
+   "ours": 11668876.0,
+   "reason": null,
+   "published": 11669000.0,
+   "agree": true
+  },
+  {
+   "cik": 39047,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-09-23",
+   "days": 111,
+   "ours": 11755000.0,
+   "reason": null,
+   "published": 11755000.0,
+   "agree": true
+  },
+  {
+   "cik": 68145,
+   "tag": "NetIncomeLoss",
+   "end": "2013-08-18",
+   "days": 167,
+   "ours": -553000.0,
+   "reason": null,
+   "published": -553000.0,
+   "agree": true
+  },
+  {
+   "cik": 68145,
+   "tag": "NetIncomeLoss",
+   "end": "2013-11-10",
+   "days": 251,
+   "ours": -985000.0,
+   "reason": null,
+   "published": -985000.0,
+   "agree": true
+  },
+  {
+   "cik": 68145,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-08-18",
+   "days": 167,
+   "ours": 2620000.0,
+   "reason": null,
+   "published": 2620000.0,
+   "agree": true
+  },
+  {
+   "cik": 68145,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-11-10",
+   "days": 251,
+   "ours": 2586000.0,
+   "reason": null,
+   "published": 2586000.0,
+   "agree": true
+  },
+  {
+   "cik": 69671,
+   "tag": "NetIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": -3369000.0,
+   "reason": null,
+   "published": -3369000.0,
+   "agree": true
+  },
+  {
+   "cik": 69671,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 94000.0,
+   "reason": null,
+   "published": 94000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2011-06-18",
+   "days": 167,
+   "ours": 523500000.0,
+   "reason": null,
+   "published": 523300000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2011-09-10",
+   "days": 251,
+   "ours": 530800000.0,
+   "reason": null,
+   "published": 530700000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2012-06-16",
+   "days": 167,
+   "ours": 541300000.0,
+   "reason": null,
+   "published": 541400000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2012-09-08",
+   "days": 251,
+   "ours": 568100000.0,
+   "reason": null,
+   "published": 568200000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 528200000.0,
+   "reason": null,
+   "published": 528300000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": 437100000.0,
+   "reason": null,
+   "published": 437100000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 3378100000.0,
+   "reason": null,
+   "published": 3378100000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 3321800000.0,
+   "reason": null,
+   "published": 3321800000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2011-06-18",
+   "days": 167,
+   "ours": 1155900000.0,
+   "reason": null,
+   "published": 1155700000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2011-09-10",
+   "days": 251,
+   "ours": 1161800000.0,
+   "reason": null,
+   "published": 1161600000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-06-16",
+   "days": 167,
+   "ours": 1075400000.0,
+   "reason": null,
+   "published": 1075400000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-09-08",
+   "days": 251,
+   "ours": 1045400000.0,
+   "reason": null,
+   "published": 1045400000.0,
+   "agree": true
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 985000000.0,
+   "agree": null
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 848000000.0,
+   "agree": null
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 482500000.0,
+   "agree": null
+  },
+  {
+   "cik": 86144,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 488800000.0,
+   "agree": null
+  },
+  {
+   "cik": 95521,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-14",
+   "days": 111,
+   "ours": 140000000.0,
+   "reason": null,
+   "published": 140000000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2012-06-16",
+   "days": 167,
+   "ours": 115122000.0,
+   "reason": null,
+   "published": 115137000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2012-09-08",
+   "days": 251,
+   "ours": 107416000.0,
+   "reason": null,
+   "published": 107429000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 76686000.0,
+   "reason": null,
+   "published": 76700000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": 98386000.0,
+   "reason": null,
+   "published": 98400000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 117300000.0,
+   "reason": null,
+   "published": 117300000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 120700000.0,
+   "reason": null,
+   "published": 120700000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-20",
+   "days": 167,
+   "ours": 133900000.0,
+   "reason": null,
+   "published": 133900000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2015-09-12",
+   "days": 251,
+   "ours": 121900000.0,
+   "reason": null,
+   "published": 121900000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 98800000.0,
+   "reason": null,
+   "published": 98800000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "NetIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": 101200000.0,
+   "reason": null,
+   "published": 101200000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 165700000.0,
+   "reason": null,
+   "published": 165700000.0,
+   "agree": true
+  },
+  {
+   "cik": 110471,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": 158800000.0,
+   "reason": null,
+   "published": 158800000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2012-01-15",
+   "days": 111,
+   "ours": 372209000.0,
+   "reason": null,
+   "published": 372209000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2013-01-20",
+   "days": 111,
+   "ours": 493573000.0,
+   "reason": null,
+   "published": 493246000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2014-01-19",
+   "days": 111,
+   "ours": 563000000.0,
+   "reason": null,
+   "published": 563000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2015-01-18",
+   "days": 111,
+   "ours": 588000000.0,
+   "reason": null,
+   "published": 588000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2016-01-17",
+   "days": 111,
+   "ours": 526000000.0,
+   "reason": null,
+   "published": 525000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "NetIncomeLoss",
+   "end": "2017-01-15",
+   "days": 111,
+   "ours": 445000000.0,
+   "reason": null,
+   "published": 445000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2011-01-16",
+   "days": 111,
+   "ours": 483281000.0,
+   "reason": null,
+   "published": 483281000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-01-15",
+   "days": 111,
+   "ours": 590399000.0,
+   "reason": null,
+   "published": 590399000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-01-20",
+   "days": 111,
+   "ours": 788506000.0,
+   "reason": null,
+   "published": 788168000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-01-19",
+   "days": 111,
+   "ours": 903000000.0,
+   "reason": null,
+   "published": 903000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-01-18",
+   "days": 111,
+   "ours": 950000000.0,
+   "reason": null,
+   "published": 950000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-01-17",
+   "days": 111,
+   "ours": 842000000.0,
+   "reason": null,
+   "published": 842000000.0,
+   "agree": true
+  },
+  {
+   "cik": 865436,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-01-15",
+   "days": 111,
+   "ours": 776000000.0,
+   "reason": null,
+   "published": 776000000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2013-09-14",
+   "days": 167,
+   "ours": null,
+   "reason": "prior_year_to_date_not_in_same_filing",
+   "published": 25835000.0,
+   "agree": null
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2015-04-25",
+   "days": 111,
+   "ours": 56613000.0,
+   "reason": null,
+   "published": 56613000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2016-04-23",
+   "days": 111,
+   "ours": 62234000.0,
+   "reason": null,
+   "published": 62234000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2017-04-22",
+   "days": 111,
+   "ours": 62002000.0,
+   "reason": null,
+   "published": 62002000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2018-04-21",
+   "days": 111,
+   "ours": -55527000.0,
+   "reason": null,
+   "published": -55527000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2019-04-20",
+   "days": 111,
+   "ours": 28698000.0,
+   "reason": null,
+   "published": 28698000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2020-04-18",
+   "days": 111,
+   "ours": 13675000.0,
+   "reason": null,
+   "published": 13675000.0,
+   "agree": true
+  },
+  {
+   "cik": 877422,
+   "tag": "NetIncomeLoss",
+   "end": "2021-04-24",
+   "days": 111,
+   "ours": 80028000.0,
+   "reason": null,
+   "published": 80028000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2011-06-11",
+   "days": 167,
+   "ours": 1211000000.0,
+   "reason": null,
+   "published": 1211000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2011-09-03",
+   "days": 251,
+   "ours": 1237000000.0,
+   "reason": null,
+   "published": 1237000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2012-06-16",
+   "days": 167,
+   "ours": 1528000000.0,
+   "reason": null,
+   "published": 1528000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2012-09-08",
+   "days": 251,
+   "ours": 1616000000.0,
+   "reason": null,
+   "published": 1616000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 1426000000.0,
+   "reason": null,
+   "published": 1426000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": 1107000000.0,
+   "reason": null,
+   "published": 1107000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 1206000000.0,
+   "reason": null,
+   "published": 1206000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 1458000000.0,
+   "reason": null,
+   "published": 1458000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-13",
+   "days": 167,
+   "ours": 915000000.0,
+   "reason": null,
+   "published": 915000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2015-09-05",
+   "days": 251,
+   "ours": 932000000.0,
+   "reason": null,
+   "published": 932000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-11",
+   "days": 167,
+   "ours": 1426000000.0,
+   "reason": null,
+   "published": 1426000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "NetIncomeLoss",
+   "end": "2016-09-03",
+   "days": 251,
+   "ours": 1627000000.0,
+   "reason": null,
+   "published": 1627000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2011-06-11",
+   "days": 167,
+   "ours": 1804000000.0,
+   "reason": null,
+   "published": 1804000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2011-09-03",
+   "days": 251,
+   "ours": 1748000000.0,
+   "reason": null,
+   "published": 1748000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-06-16",
+   "days": 167,
+   "ours": 2113000000.0,
+   "reason": null,
+   "published": 2113000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-09-08",
+   "days": 251,
+   "ours": 2296000000.0,
+   "reason": null,
+   "published": 2296000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 2053000000.0,
+   "reason": null,
+   "published": 2053000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": 1732000000.0,
+   "reason": null,
+   "published": 1732000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 1971000000.0,
+   "reason": null,
+   "published": 1971000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 2171000000.0,
+   "reason": null,
+   "published": 2171000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-06-13",
+   "days": 167,
+   "ours": 1384000000.0,
+   "reason": null,
+   "published": 1384000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-09-05",
+   "days": 251,
+   "ours": 1437000000.0,
+   "reason": null,
+   "published": 1437000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-11",
+   "days": 167,
+   "ours": 2099000000.0,
+   "reason": null,
+   "published": 2099000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041061,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-09-03",
+   "days": 251,
+   "ours": 2150000000.0,
+   "reason": null,
+   "published": 2150000000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041379,
+   "tag": "NetIncomeLoss",
+   "end": "2013-04-21",
+   "days": 111,
+   "ours": 31700000.0,
+   "reason": null,
+   "published": 31700000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041379,
+   "tag": "NetIncomeLoss",
+   "end": "2014-04-20",
+   "days": 111,
+   "ours": 35600000.0,
+   "reason": null,
+   "published": 35600000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041379,
+   "tag": "NetIncomeLoss",
+   "end": "2015-04-19",
+   "days": 111,
+   "ours": 40500000.0,
+   "reason": null,
+   "published": 40500000.0,
+   "agree": true
+  },
+  {
+   "cik": 1041379,
+   "tag": "NetIncomeLoss",
+   "end": "2016-04-17",
+   "days": 111,
+   "ours": 43400000.0,
+   "reason": null,
+   "published": 43400000.0,
+   "agree": true
+  },
+  {
+   "cik": 1298946,
+   "tag": "NetIncomeLoss",
+   "end": "2012-06-15",
+   "days": 166,
+   "ours": 15480000.0,
+   "reason": null,
+   "published": 15481000.0,
+   "agree": true
+  },
+  {
+   "cik": 1298946,
+   "tag": "NetIncomeLoss",
+   "end": "2012-09-07",
+   "days": 250,
+   "ours": -28284000.0,
+   "reason": null,
+   "published": -28283000.0,
+   "agree": true
+  },
+  {
+   "cik": 1298946,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-06-15",
+   "days": 166,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 53137000.0,
+   "agree": null
+  },
+  {
+   "cik": 1298946,
+   "tag": "OperatingIncomeLoss",
+   "end": "2012-09-07",
+   "days": 250,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 21324000.0,
+   "agree": null
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 4224000.0,
+   "reason": null,
+   "published": 4224000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 5327000.0,
+   "reason": null,
+   "published": 5327000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-20",
+   "days": 167,
+   "ours": -6249000.0,
+   "reason": null,
+   "published": -6249000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2015-09-12",
+   "days": 251,
+   "ours": -5951000.0,
+   "reason": null,
+   "published": -5951000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 285000.0,
+   "reason": null,
+   "published": 284000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": -89000.0,
+   "reason": null,
+   "published": -89000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2017-06-17",
+   "days": 167,
+   "ours": 17476000.0,
+   "reason": null,
+   "published": 17477000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2017-09-09",
+   "days": 251,
+   "ours": 19845000.0,
+   "reason": null,
+   "published": 19845000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2018-06-16",
+   "days": 167,
+   "ours": 22304000.0,
+   "reason": null,
+   "published": 22304000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2018-09-08",
+   "days": 251,
+   "ours": 23945000.0,
+   "reason": null,
+   "published": 23944000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2019-06-15",
+   "days": 167,
+   "ours": 13393000.0,
+   "reason": null,
+   "published": 13393000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2019-09-07",
+   "days": 251,
+   "ours": 13018000.0,
+   "reason": null,
+   "published": 13018000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2020-06-13",
+   "days": 167,
+   "ours": 6452000.0,
+   "reason": null,
+   "published": 6452000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "NetIncomeLoss",
+   "end": "2020-09-05",
+   "days": 251,
+   "ours": 4440000.0,
+   "reason": null,
+   "published": 4441000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-06-15",
+   "days": 167,
+   "ours": 3037000.0,
+   "reason": null,
+   "published": 3037000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2013-09-07",
+   "days": 251,
+   "ours": 3659000.0,
+   "reason": null,
+   "published": 3660000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-06-14",
+   "days": 167,
+   "ours": 7679000.0,
+   "reason": null,
+   "published": 7679000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-09-06",
+   "days": 251,
+   "ours": 9567000.0,
+   "reason": null,
+   "published": 9567000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-06-20",
+   "days": 167,
+   "ours": -7322000.0,
+   "reason": null,
+   "published": -7322000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-09-12",
+   "days": 251,
+   "ours": -6906000.0,
+   "reason": null,
+   "published": -6906000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 2620000.0,
+   "reason": null,
+   "published": 2620000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": 1640000.0,
+   "reason": null,
+   "published": 1639000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-06-17",
+   "days": 167,
+   "ours": 28698000.0,
+   "reason": null,
+   "published": 28698000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-09-09",
+   "days": 251,
+   "ours": 32502000.0,
+   "reason": null,
+   "published": 32502000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2018-06-16",
+   "days": 167,
+   "ours": 24568000.0,
+   "reason": null,
+   "published": 24567000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2018-09-08",
+   "days": 251,
+   "ours": 25906000.0,
+   "reason": null,
+   "published": 25907000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2019-06-15",
+   "days": 167,
+   "ours": 19674000.0,
+   "reason": null,
+   "published": 19674000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2019-09-07",
+   "days": 251,
+   "ours": 19198000.0,
+   "reason": null,
+   "published": 19198000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2020-06-13",
+   "days": 167,
+   "ours": 10896000.0,
+   "reason": null,
+   "published": 10896000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2020-09-05",
+   "days": 251,
+   "ours": 7819000.0,
+   "reason": null,
+   "published": 7819000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2021-06-19",
+   "days": 167,
+   "ours": 47000000.0,
+   "reason": null,
+   "published": 46999000.0,
+   "agree": true
+  },
+  {
+   "cik": 1403431,
+   "tag": "OperatingIncomeLoss",
+   "end": "2021-09-11",
+   "days": 251,
+   "ours": 66453000.0,
+   "reason": null,
+   "published": 66452000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-20",
+   "days": 167,
+   "ours": 50882000.0,
+   "reason": null,
+   "published": 50882000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2015-09-12",
+   "days": 251,
+   "ours": 46712000.0,
+   "reason": null,
+   "published": 46712000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 23109000.0,
+   "reason": null,
+   "published": 23109000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": 21622000.0,
+   "reason": null,
+   "published": 21622000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2017-06-17",
+   "days": 167,
+   "ours": -289000.0,
+   "reason": null,
+   "published": -289000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "NetIncomeLoss",
+   "end": "2017-09-09",
+   "days": 251,
+   "ours": -2953000.0,
+   "reason": null,
+   "published": -2953000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-06-20",
+   "days": 167,
+   "ours": 95139000.0,
+   "reason": null,
+   "published": 95139000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-09-12",
+   "days": 251,
+   "ours": 91226000.0,
+   "reason": null,
+   "published": 91226000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-18",
+   "days": 167,
+   "ours": 48604000.0,
+   "reason": null,
+   "published": 48604000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-09-10",
+   "days": 251,
+   "ours": 40761000.0,
+   "reason": null,
+   "published": 40761000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-06-17",
+   "days": 167,
+   "ours": 19838000.0,
+   "reason": null,
+   "published": 19838000.0,
+   "agree": true
+  },
+  {
+   "cik": 1411488,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-09-09",
+   "days": 251,
+   "ours": 17230000.0,
+   "reason": null,
+   "published": 17230000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2014-06-17",
+   "days": 167,
+   "ours": 13502000.0,
+   "reason": null,
+   "published": 13503000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2014-09-09",
+   "days": 251,
+   "ours": 15668000.0,
+   "reason": null,
+   "published": 15668000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-16",
+   "days": 167,
+   "ours": 16414000.0,
+   "reason": null,
+   "published": 16413000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2015-09-08",
+   "days": 251,
+   "ours": 13593000.0,
+   "reason": null,
+   "published": 13593000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-14",
+   "days": 167,
+   "ours": 16746000.0,
+   "reason": null,
+   "published": 16746000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2016-09-06",
+   "days": 251,
+   "ours": 18567000.0,
+   "reason": null,
+   "published": 18567000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2017-06-13",
+   "days": 167,
+   "ours": 13311000.0,
+   "reason": null,
+   "published": 13311000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "NetIncomeLoss",
+   "end": "2017-09-05",
+   "days": 251,
+   "ours": 10749000.0,
+   "reason": null,
+   "published": 10749000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-06-17",
+   "days": 167,
+   "ours": 19720000.0,
+   "reason": null,
+   "published": 19721000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2014-09-09",
+   "days": 251,
+   "ours": 22933000.0,
+   "reason": null,
+   "published": 22932000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-06-16",
+   "days": 167,
+   "ours": 24166000.0,
+   "reason": null,
+   "published": 24165000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-09-08",
+   "days": 251,
+   "ours": 19633000.0,
+   "reason": null,
+   "published": 19633000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-14",
+   "days": 167,
+   "ours": 22728000.0,
+   "reason": null,
+   "published": 22728000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-09-06",
+   "days": 251,
+   "ours": 25926000.0,
+   "reason": null,
+   "published": 25926000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-06-13",
+   "days": 167,
+   "ours": 18212000.0,
+   "reason": null,
+   "published": 18213000.0,
+   "agree": true
+  },
+  {
+   "cik": 1415301,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-09-05",
+   "days": 251,
+   "ours": 14915000.0,
+   "reason": null,
+   "published": 14916000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "NetIncomeLoss",
+   "end": "2015-06-14",
+   "days": 167,
+   "ours": 35417000.0,
+   "reason": null,
+   "published": 35417000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "NetIncomeLoss",
+   "end": "2016-06-19",
+   "days": 167,
+   "ours": 28509000.0,
+   "reason": null,
+   "published": 28129000.0,
+   "agree": false
+  },
+  {
+   "cik": 1563407,
+   "tag": "NetIncomeLoss",
+   "end": "2017-06-18",
+   "days": 167,
+   "ours": 9316000.0,
+   "reason": null,
+   "published": 9316000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "NetIncomeLoss",
+   "end": "2018-06-17",
+   "days": 167,
+   "ours": -141943000.0,
+   "reason": null,
+   "published": -141943000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-06-14",
+   "days": 167,
+   "ours": 92502000.0,
+   "reason": null,
+   "published": 92502000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-06-19",
+   "days": 167,
+   "ours": 73863000.0,
+   "reason": null,
+   "published": 73863000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-06-18",
+   "days": 167,
+   "ours": 41999000.0,
+   "reason": null,
+   "published": 41999000.0,
+   "agree": true
+  },
+  {
+   "cik": 1563407,
+   "tag": "OperatingIncomeLoss",
+   "end": "2018-06-17",
+   "days": 167,
+   "ours": -126078000.0,
+   "reason": null,
+   "published": -126078000.0,
+   "agree": true
+  },
+  {
+   "cik": 1577095,
+   "tag": "NetIncomeLoss",
+   "end": "2017-06-13",
+   "days": 167,
+   "ours": -443000.0,
+   "reason": null,
+   "published": -443000.0,
+   "agree": true
+  },
+  {
+   "cik": 1577095,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-06-13",
+   "days": 167,
+   "ours": 81607000.0,
+   "reason": null,
+   "published": 81607000.0,
+   "agree": true
+  },
+  {
+   "cik": 1584701,
+   "tag": "NetIncomeLoss",
+   "end": "2015-04-18",
+   "days": 111,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": -11236000.0,
+   "agree": null
+  },
+  {
+   "cik": 1584701,
+   "tag": "NetIncomeLoss",
+   "end": "2016-04-23",
+   "days": 111,
+   "ours": -73198000.0,
+   "reason": null,
+   "published": -73198000.0,
+   "agree": true
+  },
+  {
+   "cik": 1584701,
+   "tag": "NetIncomeLoss",
+   "end": "2017-04-22",
+   "days": 111,
+   "ours": -52253000.0,
+   "reason": null,
+   "published": -46509000.0,
+   "agree": false
+  },
+  {
+   "cik": 1584701,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-04-18",
+   "days": 111,
+   "ours": null,
+   "reason": "prior_year_to_date_restated",
+   "published": 69529000.0,
+   "agree": null
+  },
+  {
+   "cik": 1584701,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-04-23",
+   "days": 111,
+   "ours": 46587000.0,
+   "reason": null,
+   "published": 46587000.0,
+   "agree": true
+  },
+  {
+   "cik": 1584701,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-04-22",
+   "days": 111,
+   "ours": 31211000.0,
+   "reason": null,
+   "published": 31211000.0,
+   "agree": true
+  },
+  {
+   "cik": 1585583,
+   "tag": "NetIncomeLoss",
+   "end": "2020-06-16",
+   "days": 167,
+   "ours": -224846000.0,
+   "reason": null,
+   "published": -224846000.0,
+   "agree": true
+  },
+  {
+   "cik": 1585583,
+   "tag": "NetIncomeLoss",
+   "end": "2020-09-08",
+   "days": 251,
+   "ours": -211380000.0,
+   "reason": null,
+   "published": -211380000.0,
+   "agree": true
+  },
+  {
+   "cik": 1585583,
+   "tag": "OperatingIncomeLoss",
+   "end": "2020-06-16",
+   "days": 167,
+   "ours": -218464000.0,
+   "reason": null,
+   "published": -218464000.0,
+   "agree": true
+  },
+  {
+   "cik": 1585583,
+   "tag": "OperatingIncomeLoss",
+   "end": "2020-09-08",
+   "days": 251,
+   "ours": -207314000.0,
+   "reason": null,
+   "published": -207314000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "NetIncomeLoss",
+   "end": "2015-04-20",
+   "days": 111,
+   "ours": 663000.0,
+   "reason": null,
+   "published": 663000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "NetIncomeLoss",
+   "end": "2016-04-18",
+   "days": 111,
+   "ours": 1828000.0,
+   "reason": null,
+   "published": 1828000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "NetIncomeLoss",
+   "end": "2017-04-17",
+   "days": 111,
+   "ours": 426000.0,
+   "reason": null,
+   "published": 426000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "NetIncomeLoss",
+   "end": "2018-04-16",
+   "days": 111,
+   "ours": -5629000.0,
+   "reason": null,
+   "published": -5629000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "OperatingIncomeLoss",
+   "end": "2015-04-20",
+   "days": 111,
+   "ours": 3568000.0,
+   "reason": null,
+   "published": 3568000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "OperatingIncomeLoss",
+   "end": "2016-04-18",
+   "days": 111,
+   "ours": 6111000.0,
+   "reason": null,
+   "published": 6111000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "OperatingIncomeLoss",
+   "end": "2017-04-17",
+   "days": 111,
+   "ours": 5301000.0,
+   "reason": null,
+   "published": 5301000.0,
+   "agree": true
+  },
+  {
+   "cik": 1594879,
+   "tag": "OperatingIncomeLoss",
+   "end": "2018-04-16",
+   "days": 111,
+   "ours": -2289000.0,
+   "reason": null,
+   "published": -2289000.0,
+   "agree": true
+  },
+  {
+   "cik": 1852633,
+   "tag": "NetIncomeLoss",
+   "end": "2024-10-13",
+   "days": 167,
+   "ours": -15776000.0,
+   "reason": null,
+   "published": -13857000.0,
+   "agree": false
+  },
+  {
+   "cik": 1852633,
+   "tag": "NetIncomeLoss",
+   "end": "2025-01-05",
+   "days": 251,
+   "ours": -36103000.0,
+   "reason": null,
+   "published": -34184000.0,
+   "agree": false
+  }
+ ]
+}

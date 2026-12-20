@@ -114,3 +114,36 @@ seuls faits déposés au jour du 10-Q. Concordance : 1 %, sans tolérance en dol
 Les trois tiennent, avec E1 et E3 déjà passés : la règle est codée. Sinon, seul le
 refus est codé : un 10-Q plus récent dont le cumul n'est pas lu rend `null`,
 jamais l'ancienne fenêtre.
+
+## 9. Résultats du troisième protocole (lus le 2026-12-20)
+
+| critère | mesuré | verdict |
+|---|---|---|
+| F1 | 177 cases concordantes sur 181, **97,79 %** | passe |
+| F2 | 181 cases | passe |
+| F3 | 22 émetteurs | passe |
+
+Durées jugées : 44 cumuls de 16 semaines, 75 de 24, 62 de 36. Dix autres cases sortent
+refusées par les preuves de D228 (comparatif retraité ou absent), comme prévu. Les
+quatre écarts (CIK 1563407, 1584701, 1852633 deux fois) vont de 1,4 à 13,8 % ; leur
+cause n'est pas cherchée. **Décision : la règle est codée.**
+
+Trois protocoles pour une règle : le premier avait un défaut d'appariement, le
+second trop peu de cases. La règle n'a pas bougé, et chaque lecture a porté sur
+des cases neuves.
+
+**Effet au 2026-11-23** (§5) : 6 émetteurs sur 5 804 changent. `PEP`, `DPZ` et
+`BRID` avancent de deux trimestres, `FDX` et `FDXF` (un cumul de quatre mois) d'un
+arrêté. `QVCG` perd sa fenêtre du 30 juin : un 10-Q plus récent existe, sans
+comparatif dans le même dépôt. Sept autres (`KR`, `ACI`, `FLO`, `AAP`, `CAVA`,
+`JACK`, `RRGB`) ont un premier trimestre de 16 semaines : rien ne change pour
+eux ce jour-là, mais entre ce dépôt et le suivant c'est l'exercice clos qui sortait
+« dernier rapport déposé ».
+
+## 10. Ce que ça ne fait pas
+
+- Les trimestres isolés servis par `ticker_fundamentals` (`quarters_10q`) gardent
+  leurs fourchettes : un premier trimestre de 16 semaines y manque encore (D235).
+- Quelques mois du calendrier seulement sont observés dans l'archive du
+  2026-11-23 ; `COST` et `AZO`, entre deux exercices ce jour-là, n'y changent pas
+  mais sont dans le rejeu (§7).

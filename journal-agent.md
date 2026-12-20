@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 12:55 UTC — pilote local (Opus) : D229, le flux libre vient des comptes déposés (`#1288`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F155), donc la première dette back : D229.
+- **Fait** : dans `ticker_ratios`, `amounts.freeCashflow` = exploitation − investissements sur les douze mois prouvés de D228 (SEC) ; la valeur de Yahoo sort sous `leveredFreeCashflow`, le nom qu'elle porte sur sa page. Non fusionnée (mode pilote).
+- **Mesuré** (critères commités avant lecture) : recalculer depuis les états de Yahoo échoue, 25 concordants sur 32 (78 % pour 95) ; ses investissements ajoutent licences et logiciels. Flux d'exploitation SEC et Yahoo égaux sur 51 titres sur 51.
+- **Décision prise après lecture**, écrite comme telle : servir la fenêtre SEC, le protocole ne prévoyait que le renommage.
+- **Effet** : `EOG` 7,912 Md$ et non 5,560 ; `KO` 14,282 et non 4,349. 40 titres servis sur 60 du panel américain ; `RIO`, `NVO`, `AIXA.DE` absents avec leur raison.
+- **À savoir** : jusqu'à F156, l'écran dit « non servi » pour ces absences, sans la raison exacte.
+- **Au réveil suivant** : relire `ticker_ratios("EOG")` au MCP après fusion, puis F156 (tour du front) ; ensuite D232, D234.
+
 ## 2026-12-20 11:45 UTC — pilote local (Opus) : F155 passée `LIVRÉ` (`#1287`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#307` déjà fusionnée à 11:34 UTC (`a647094`) : il ne restait que la file.

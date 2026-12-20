@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 10:45 UTC — pilote local (Opus) : D228-3, un bénéfice qui dépasse le résultat d'exploitation se signale (`#1286`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F154), donc la première dette back : D228-3.
+- **Fait** : `earnings_check` dans `ticker_valuation_bands`, `peers.ttm.earnings_checks` dans `ticker_relative_valuation` ; aucun multiple ne change. CI verte, PR `clean`, non fusionnée (mode pilote).
+- **Mesuré** (critères commités avant lecture) : 11 218 exercices, 11,2 % signalés, chute d'au moins 25 % l'année suivante 56,5 % du temps contre 23,9 %. Signalés : `GOOGL` et `TMDX` (détenue, 144 M$ pour 86).
+- **Manqué** : C4, jugeable chez 61,4 % des émetteurs pour 75 % attendus ; le protocole n'en disait pas la suite, servir est une décision prise après lecture, écrite comme telle.
+- **Pas trouvé** : un seuil publié. S-X 5-03 n'en porte pas, les articles sont payants et non lus.
+- **Piège** : `curl_cffi` dans des fils d'exécution a fait sortir le script en 3 sans un mot ; `urllib` passe. `mesures/suite_tranches.py` lance la suite en trois tranches simultanées (environ 15 à 20 min).
+- **Au réveil suivant** : après la fusion, relire `earnings_check` de `TMDX` au MCP, puis F155 (tour du front) ; ensuite D229, D232, D234.
+
 ## 2026-12-20 10:30 UTC — pilote local (Sonnet) : F154 passée `LIVRÉ` (`#1285`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. `front#306` déjà fusionnée à 10:09 UTC (`08353be`) : il ne restait que la mise à jour de la file.

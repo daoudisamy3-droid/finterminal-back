@@ -173,7 +173,10 @@ logger = logging.getLogger(__name__)
 # 3 979 émetteurs sur 5 906). Même raisonnement que `v4` : sans bump, un
 # payload chaud servirait l'ancien WACC pendant les 15 minutes du TTL.
 # Relu sur `main` le 2026-11-27 avant de le prendre : `v5`, aucune PR ouverte.
-DCF_SHAPE_VERSION = "v6"
+# `v7` (D224) : la dette de Boeing, Marriott ou Domino's change de poste, et un
+# coût de la dette au-dessus de 50 % devient `null` avec sa raison (Domino's :
+# 1 328,6 % servis `computed`).
+DCF_SHAPE_VERSION = "v7"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -428,6 +431,7 @@ REASON_NO_BETA = "beta_unavailable"
 REASON_NO_INTEREST = "interest_expense_not_reported"
 REASON_NO_DEBT = "debt_not_reported"
 REASON_ZERO_DEBT = "no_interest_bearing_debt_reported"
+REASON_KD_CEILING = "cost_of_debt_above_ceiling"
 REASON_NO_TAX = "tax_rate_undefined_non_positive_pretax_income"
 REASON_NO_SHARES = "share_count_unavailable"
 REASON_NO_PRICE = "price_unavailable"
@@ -1007,6 +1011,14 @@ def cost_of_equity(
     return term(risk_free + beta * premium, missing_inputs=[], formula=formula)
 
 
+# Au-delà, le quotient n'est plus un taux d'emprunt : la dette a été convertie ou
+# remboursée (Rocket Lab 92 %), la charge porte sur autre chose (Elbit 144 %), ou
+# la dette lue est partielle. 23 des 781 coûts calculés, 2,9 %
+# (`docs/phase0/dette-postes.md`). Large exprès : les taux de 20 à 35 % d'une
+# société en difficulté restent servis.
+COST_OF_DEBT_CEILING = 0.50
+
+
 def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
     """Le taux effectif d'UN exercice précis.
 
@@ -1043,7 +1055,11 @@ def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
     extra["debt_basis"] = basis
     if average is None or average <= 0:
         return term(None, status=UNDEFINED, reason=REASON_ZERO_DEBT, **extra)
-    return term(interest / average, **extra)
+    rate = interest / average
+    if rate > COST_OF_DEBT_CEILING:
+        return term(None, status=UNDEFINED, reason=REASON_KD_CEILING,
+                    rejected_rate=rate, ceiling=COST_OF_DEBT_CEILING, **extra)
+    return term(rate, **extra)
 
 
 # Profondeur de repli du coût de la dette, en exercices. Trois, et la raison
@@ -1080,8 +1096,12 @@ def cost_of_debt_effective(series: qs._Series, year: int) -> dict[str, Any]:
                      lookback_limit_years=COST_OF_DEBT_MAX_LOOKBACK_YEARS)
     if reference["value"] is not None or reference["reason"] != REASON_NO_INTEREST:
         return reference
+    refused = None
     for back in range(1, COST_OF_DEBT_MAX_LOOKBACK_YEARS + 1):
         candidate = _cost_of_debt_one_year(series, year - back)
+        if candidate["reason"] == REASON_KD_CEILING and refused is None:
+            refused = {**candidate, "fiscal_year_used": year - back, "years_before_reference": back,
+                       "lookback_limit_years": COST_OF_DEBT_MAX_LOOKBACK_YEARS}
         if candidate["value"] is not None:
             candidate.update(
                 fiscal_year_used=year - back,
@@ -1094,6 +1114,8 @@ def cost_of_debt_effective(series: qs._Series, year: int) -> dict[str, Any]:
                 ),
             )
             return candidate
+    if refused is not None:
+        return refused
     reference["reason"] = "interest_expense_not_reported_within_lookback"
     return reference
 

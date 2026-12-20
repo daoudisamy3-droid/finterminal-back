@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 19:50 UTC",
-      "reveil_precedent": "D212-14 : un titre collé à l'avis du conseil est lu, Mastercard compris",
-      "reveil_prochain": "D223, puis D224 à D232 : les corrections de l'audit des données.",
+      "mis_a_jour": "2026-12-20 00:30 UTC",
+      "reveil_precedent": "D224 : la dette est lue au bon poste, Domino's et Boeing compris",
+      "reveil_prochain": "F150, puis D225 à D232 : les corrections de l'audit des données.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 587 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 588 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 18 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 17:05 UTC", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 00:28 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -903,7 +903,8 @@
     { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "LIVRÉ", "pr": "#1256", "note": "Les exercices d'une même circulaire sont comparés entre eux : Haemonetics, CarMax, Mosaic et Alto Ingredients ne servent plus de montant mille ou un million de fois trop petit. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "D220-5", "type": "dette", "titre": "Gouvernance : des mesures en millions que rien ne prouve (Visteon, DNOW, Hertz)", "etat": "LIVRÉ", "pr": "#1261", "note": "Quand la circulaire dit son unité au-dessus du nombre et que la valeur publiée la contredit, la valeur est retirée : Visteon, Credit Acceptance, RadNet et quatre autres. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "D223", "type": "dette", "titre": "Filtre d'actions : le rendement du dividende est multiplié après une division d'actions", "etat": "LIVRÉ", "pr": "#1270", "note": "Le rendement du dividende du filtre d'actions n'est plus gonflé après une division d'actions." },
-    { "ref": "D224", "type": "dette", "titre": "Dette : mauvais poste lu, ou part courante comptée deux fois", "etat": "PRÊT", "pr": "—", "note": "La dette de quelques sociétés est fausse : Domino's paraît presque sans dette alors qu'elle en a beaucoup." },
+    { "ref": "D224", "type": "dette", "titre": "Dette : mauvais poste lu, ou part courante comptée deux fois", "etat": "LIVRÉ", "pr": "#NUM", "note": "La dette de 99 sociétés est lue au bon poste : Domino's passe de presque rien à 4,5 fois son bénéfice brut d'exploitation, Boeing de 62 à 54 milliards." },
+    { "ref": "D224-2", "type": "dette", "titre": "Dette : un même poste veut dire deux choses selon la société", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés (Corpay, Exelon), une partie de la dette est encore comptée deux fois. Aucune règle sûre pour l'instant." },
     { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "PRÊT", "pr": "—", "note": "Pour quelques sociétés étrangères, les prévisions sont étiquetées dans la mauvaise monnaie." },
     { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "PRÊT", "pr": "—", "note": "Chez quelques sociétés qui clôturent début janvier, une année entière disparaît des comptes." },
     { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "PRÊT", "pr": "—", "note": "Le bénéfice de Booking manque depuis 2015, donc son PER aussi." },
@@ -917,6 +918,7 @@
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
     { "ref": "F149", "type": "lot", "titre": "Front : montrer les montants d'administrateurs publiés sous un nom propre à la société", "etat": "LIVRÉ", "pr": "front#301", "note": "Comme pour les dirigeants : chaque montant sous la ligne de l'administrateur. Cas : Femasys, Natural Alternatives." },
+    { "ref": "F150", "type": "lot", "titre": "Front : dire pourquoi un coût de la dette est refusé", "etat": "PRÊT", "pr": "—", "note": "L'écran affiche « non défini » sans dire pourquoi. Attend la mise en ligne de D224." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -931,6 +933,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 00:30 UTC", "etape": "Dette lue au mauvais poste (D224)", "resultat": "99 sociétés changent de dette au dernier exercice, 40 de plus de 5 %. Domino's paraissait sans dette, elle en porte 4,8 milliards. La correction proposée par l'audit a été refusée par la mesure, une plus étroite est retenue. Échantillon de contrôle court : 30 sociétés.", "suite": "F150, D225, D224-2." },
     { "date": "2026-12-19 19:50 UTC", "etape": "Gouvernance : un titre collé à l'avis du conseil (D212-14)", "resultat": "Chez Mastercard, une résolution n'avait pas d'intitulé et une autre manquait : les deux sont lues. Aucun avis ne change. Preuve courte : seul Mastercard avait cette forme parmi les documents nouveaux.", "suite": "D203-29, puis R89." },
     { "date": "2026-12-19 17:30 UTC", "etape": "Gouvernance : une fonction à la place d'un nom (D210-11)", "resultat": "QT Imaging, iSpecimen et INNID affichaient « Director » au lieu du nom de l'administrateur : le nom, écrit juste au-dessus, est repris. Aucun montant ne change. Preuve courte : un seul document nouveau avait cette forme.", "suite": "D212-14, D203-29, puis R89." },
     { "date": "2026-12-19 16:45 UTC", "etape": "Gouvernance : des tableaux de paie vides (D203-28)", "resultat": "Quand une société écrit « Fiscal Year 2025 » au lieu de 2025, son tableau restait vide : Mirion, Chewy, Agilysys, HomeTrust, Citizens Community et Starz sont lus. Aucun montant déjà affiché ne change. Le dernier échantillon de contrôle ne montre qu'un cas.", "suite": "D210-11, D212-14, D203-29." },

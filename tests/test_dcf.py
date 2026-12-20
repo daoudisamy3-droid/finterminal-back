@@ -2648,10 +2648,13 @@ def test_the_shape_version_is_BUMPED_because_the_payload_shape_CHANGED():
     `computed` à poids de dette nul sur une dette inconnue devient `null`.
     Sans bump, l'ancien chiffre resterait servi 15 minutes après le
     déploiement, indistinguable du nouveau.
+
+    `v7` (D224) : la dette change de poste et un coût de la dette au-dessus de
+    50 % devient `null` avec sa raison.
     """
-    assert dcf.DCF_SHAPE_VERSION == "v6"
-    assert cost_block("AAPL")["shape_version"] == "v6"
-    assert dcf_block("AAPL")["shape_version"] == "v6"
+    assert dcf.DCF_SHAPE_VERSION == "v7"
+    assert cost_block("AAPL")["shape_version"] == "v7"
+    assert dcf_block("AAPL")["shape_version"] == "v7"
 
 
 def test_every_roic_wacc_spread_figure_SERVED_has_its_MEASUREMENT():

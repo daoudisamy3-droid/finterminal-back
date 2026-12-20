@@ -66,7 +66,7 @@ combien, les titres de l'audit, les T seuls avec une part courante.
 
 ## Premier verdict, CIK impairs : la règle simple est REFUSÉE
 
-Lu le 2026-12-20, 1,4 minute de lecture Yahoo comprise, après le protocole.
+Lu le 2026-12-20, après le protocole.
 
 | critère | mesuré | verdict |
 |---|---|---|
@@ -99,3 +99,51 @@ l'exploration, **leur témoin Yahoo jamais** sur ce groupe ; la règle vient des
   5 points chez **au plus 5 %** des jugés.
 
 Les deux passent → la règle est codée. Sinon `BLOQUÉ`, rien dans `app/` que le plafond.
+
+## Second verdict : la règle est RETENUE
+
+| critère | mesuré | verdict |
+|---|---|---|
+| K1 bis | CL plus proche chez 22 sur 23, **95,7 %** | passe |
+| K2 bis | 1 total dégradé sur 30, **3,3 %** (`PH`) | passe |
+| la même règle sur les impairs, pour mémoire | 0 dégradé sur 29 | — |
+
+Le panel est petit (30) et un seul raté de plus ferait tomber K2 bis. Ce raté :
+Parker-Hannifin, 6 766 + 706 = 7 472, égal à son T ; c'est sa part courante
+(`DebtCurrent` 706, contre 1 754 sous la balise avec locations) qui est trop
+courte, pas la dette à long terme. Les 14 titres de l'audit, hors critère,
+passent tous sur la ligne du bilan.
+
+## Ce qui est codé
+
+- `xbrl_facts._check_long_term_debt`, le chiffre écarté nommé dans
+  `coverage.long_term_debt_check`. La part courante suit le périmètre de la ligne
+  servie : Domino's 2024, 0,1 M$ sous `LongTermDebtCurrent` et 1 149,7 au bilan.
+  **Ce dernier point n'a pas de critère à lui** : il touche 18 déposants, tous
+  relus, et les trois valeurs négatives qu'il remplace (Cummins, Donaldson,
+  Teledyne) étaient des erreurs de signe.
+- `dcf.COST_OF_DEBT_CEILING` = 50 %, raison `cost_of_debt_above_ceiling`, le
+  quotient écarté dans `rejected_rate`.
+
+Rejoué avec le code servi sur l'archive, tous exercices : 300 déposants et 1 396
+exercices changent, deux postes seulement bougent, aucun écart avec la sonde. Au
+dernier exercice, 99 déposants, dont 40 de plus de 5 %.
+
+| | dette totale avant | après | dette nette / EBITDA |
+|---|---:|---:|---|
+| Domino's | 14,7 M$ | 4 816,8 M$ | −0,11 → 4,50 |
+| Marriott | 1 232 M$ | 16 204 M$ | — |
+| Boeing | 62 309 M$ | 54 098 M$ | 8,24 → 6,93 |
+| Home Depot | 54 364 M$ | 51 308 M$ | 2,17 → 2,05 |
+| Valero | 9 210 M$ | 10 619 M$ | 0,71 → 0,94 |
+
+## Ce qui reste faux, et pourquoi (D224-2)
+
+`LongTermDebt` seul, sans la ligne avec locations, à côté d'une part courante :
+58 déposants impairs, 33 jugés, **13 totaux et 20 parts non courantes**. Corpay y
+compte encore deux fois 3 346 M$ (+33 %), Exelon 1 665 M$. Aucune règle n'est
+codée : retrancher partout casserait Xerox, Tesla ou CarMax. Piste non mesurée :
+l'échéancier de la dette, dont la somme dit si `LongTermDebt` est un total.
+
+La ligne avec locations compte des locations financières que `LongTermDebt`
+exclut : 2 à 3 % de plus chez CVR ou Weatherford.

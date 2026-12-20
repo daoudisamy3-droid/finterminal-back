@@ -259,6 +259,8 @@ CONCEPTS: dict[str, Concept] = {
     # deux (RIO 2023 : 12 177 + 824 = 13 001 M$). `Borrowings` n'est PAS en repli : c'est le total, courant
     # compris, emprunts à court terme compris — plus large que
     # `LongTermDebt`.
+    # `LongTermDebt` cède ensuite la place à la balise avec locations quand
+    # celle-ci est la ligne du bilan : `_check_long_term_debt` (D224).
     "long_term_debt": Concept(MONETARY, INSTANT, (
         "LongTermDebtNoncurrent",
         "LongTermDebt",
@@ -966,6 +968,70 @@ def build_concept(
     return ordered, skipped
 
 
+# `LongTermDebt` n'a pas un sens mais trois (D224, `docs/phase0/dette-postes.md`) :
+# total part courante comprise (Boeing, 53 848 M$ pour 45 637 non courants),
+# part non courante (Xerox), ou reste d'annexe (Marriott, 23 M$ pour 14 995). La
+# balise avec locations, quand elle existe à côté, est la part non courante du
+# bilan ; mais elle est parfois le reste elle-même (Vivid Seats, 16 M$ pour 383).
+# Aucune des trois lectures ne dépasse la dette totale : la balise avec locations
+# n'est donc servie que si, part courante ajoutée, elle couvre `LongTermDebt`.
+# Panel neuf de 30 déposants contre Yahoo : 22 sur 23 plus justes, un total
+# dégradé. La mettre simplement en tête de chaîne en dégradait 4 sur 29.
+_LTD_TAG = "LongTermDebt"
+_LTD_LEASES_TAG = "LongTermDebtAndCapitalLeaseObligations"
+_LTD_LEASES_CURRENT_TAG = "LongTermDebtAndCapitalLeaseObligationsCurrent"
+LTD_COVERS = 0.95
+
+
+def _check_long_term_debt(
+    facts: dict[str, Any] | None, concepts: dict[str, Any], currency: str | None,
+    closings: frozenset[str] | None = None,
+) -> dict[str, Any]:
+    """Sert la ligne de bilan avec locations à la place de `LongTermDebt` là où
+    elle le couvre, et nomme le chiffre écarté. La part courante suit le même
+    périmètre : Domino's 2024 porte 0,1 M$ sous `LongTermDebtCurrent` et 1 149,7
+    au bilan. `LongTermDebt` seul reste servi tel quel, sans règle qui tienne."""
+    gaap = _facts_of(facts).get(USGAAP) or {}
+
+    def leases(tag: str) -> dict[int, dict[str, Any]]:
+        return series_for_tag(gaap, tag, INSTANT, currency, closings=closings)[0]
+
+    def put(name: str, row: dict[str, Any]) -> None:
+        kept = [r for r in concepts[name]["series"] if r["year"] != row["year"]]
+        concepts[name]["series"] = sorted([*kept, row], key=lambda r: r["year"], reverse=True)
+
+    def at(name: str, year: int, end: str) -> dict[str, Any] | None:
+        return next((r for r in concepts[name]["series"] if r["year"] == year and r["end"] == end), None)
+
+    replaced: list[dict[str, Any]] = []
+    suspects = [r for r in concepts["long_term_debt"]["series"] if r["tag_used"] == _LTD_TAG]
+    lines = leases(_LTD_LEASES_TAG) if suspects else {}
+    currents = leases(_LTD_LEASES_CURRENT_TAG) if lines else {}
+    for row in suspects:
+        year, end = row["year"], row["end"]
+        line = lines.get(year)
+        if line is None or line["end"] != end or line["value"] == row["value"]:
+            continue
+        part = at("long_term_debt_current", year, end)
+        wider = currents.get(year)
+        if wider and wider["end"] == end and part and wider["value"] > part["value"]:
+            part = wider
+        total, short = at("debt_current", year, end), at("short_term_borrowings", year, end)
+        # L'arbitrage de `quality_scores.resolve_current_debt` : le total, sinon
+        # la composante publiée seule, jamais leur somme.
+        current = total or (None if part and short else part or short)
+        amount = current["value"] if current else None
+        if line["value"] + (amount or 0.0) < LTD_COVERS * row["value"]:
+            continue
+        put("long_term_debt", line)
+        if part is not None:
+            put("long_term_debt_current", part)
+        replaced.append({"year": year, "end": end, "value_filed": row["value"],
+                         "value_served": line["value"], "current_debt": amount})
+    return {"rule": "lease_inclusive_line_covers_long_term_debt", "covers": LTD_COVERS,
+            "replaced": replaced}
+
+
 # Rapport BPA servi / (résultat net / actions diluées) qui signe un BPA déposé
 # en CENTS sous une unité en dollars. Mesuré sur 14 companyfacts figés
 # (`docs/phase0/bpa-echelle.md`) : 74 exercices sains de 0,20 à 1,02, et RIO
@@ -1528,6 +1594,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
         }
     # Avant le décompte : un BPA retiré ne doit compter ni dans les années
     # couvertes ni dans `concepts_with_data`.
+    debt_check = _check_long_term_debt(facts, concepts, currency, closings)
     scale_check = _check_per_share_scale(concepts)
     share_check = _check_share_scale(facts, concepts, closings)
     issued_check = _check_issued_shares(facts, concepts, closings)
@@ -1566,5 +1633,6 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "share_scale_check": share_check,
             "issued_shares_check": issued_check,
             "stopped_shares_check": stopped_check,
+            "long_term_debt_check": debt_check,
         },
     }

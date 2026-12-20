@@ -546,6 +546,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         diluée à 10 % ; la capitalisation la prend dans ce seul cas. `null`
         sinon. La page de garde n'est jamais servie comme nombre d'actions.
 
+        LA DETTE À LONG TERME EST LA PART NON COURANTE quand elle est déposée.
+        `LongTermDebt` est un total chez Boeing, un reste de 23 M$ chez
+        Marriott : la ligne de bilan avec locations le remplace quand, part
+        courante ajoutée, elle le couvre ; le chiffre écarté est nommé dans
+        `coverage.long_term_debt_check.replaced`. `tag_used` = `LongTermDebt`
+        signale les cas restants, où la part courante est peut-être comprise.
+
         UN POSTE DE BILAN EST CELUI DE LA CLÔTURE, JAMAIS D'UN TRIMESTRE.
         Un rapport annuel porte parfois des bilans trimestriels ou d'ouverture
         (`MPWR` : quatre bilans 2025 dans le 10-K du 2026-02-27 ; `TM` : une

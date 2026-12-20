@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-20 21:40 UTC",
-      "reveil_precedent": "D236-2 : le chiffre d'affaires de remplacement de Yahoo n'est plus servi hors US, il n'est pas le chiffre publié",
-      "reveil_prochain": "Un lot front, puis D236-3.",
+      "mis_a_jour": "2026-12-20 21:50 UTC",
+      "reveil_precedent": "D236-3 : les comptes servis nomment les lignes que Yahoo ne publie plus (chiffre d'affaires, EBITDA, BPA)",
+      "reveil_prochain": "F160 (l'écran le dit), puis D236-4.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 544 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 597 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 598 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
   ],
@@ -921,7 +921,8 @@
     { "ref": "D235", "type": "dette", "titre": "Trimestres des 10-Q : un premier trimestre de 16 semaines n'est pas servi (Kroger)", "etat": "LIVRÉ", "pr": "#1294", "note": "Le premier trimestre de Kroger dure 16 semaines et manquait : il est là, 46,1 Md$ de ventes au 23 mai 2026, avec sa durée, pour ne pas le comparer à un trimestre de 12 semaines." },
     { "ref": "D236", "type": "dette", "titre": "Comptes Yahoo : chiffre d'affaires, EBITDA, BPA et nombres moyens d'actions ont disparu", "etat": "LIVRÉ", "pr": "#1296", "note": "Yahoo ne donne plus la moyenne d'actions qui servait à repérer un nombre d'actions compté dans une autre classe : Bombardier B passait au score Piotroski une hausse de 88,6 % d'actions qui n'en est pas une. Sans ce repère, le nombre n'est plus servi, et le dit." },
     { "ref": "D236-2", "type": "dette", "titre": "Comptes Yahoo : ce que chaque famille perd sans le chiffre d'affaires, l'EBITDA et le BPA", "etat": "LIVRÉ", "pr": "#1298", "note": "Le chiffre d'affaires de remplacement que Yahoo sert encore n'est pas le chiffre publié (Visa +29 %, Philip Morris +131 %) : il n'est plus servi à sa place. Hors US, le chiffre d'affaires est vide tant que Yahoo ne le redonne pas, et la réponse dit pourquoi." },
-    { "ref": "D236-3", "type": "dette", "titre": "Comptes Yahoo : BPA, EBITDA et chiffre d'affaires bruts, et une surveillance des lignes qui disparaissent", "etat": "PRÊT", "pr": "—", "note": "Dire à l'écran pourquoi le chiffre d'affaires, l'EBITDA et le BPA manquent, et être prévenu le jour où une ligne disparaît chez tous les titres à la fois." },
+    { "ref": "D236-3", "type": "dette", "titre": "Comptes Yahoo : BPA, EBITDA et chiffre d'affaires bruts, et une surveillance des lignes qui disparaissent", "etat": "LIVRÉ", "pr": "#1299", "note": "Les comptes servis disent maintenant quelles lignes Yahoo ne publie plus (chiffre d'affaires, EBITDA, BPA), au lieu de les laisser manquer sans un mot. Cas : EOG, les six lignes nommées." },
+    { "ref": "D236-4", "type": "dette", "titre": "Comptes Yahoo : une surveillance qui dit qu'une ligne disparaît chez tous les titres à la fois", "etat": "PRÊT", "pr": "—", "note": "Être prévenu le jour où Yahoo cesse de servir une ligne chez tout le monde, au lieu de le découvrir par hasard." },
     { "ref": "D237", "type": "dette", "titre": "Chiffre d'affaires SEC : American Express servi à 57 % de son revenu publié", "etat": "PRÊT", "pr": "—", "note": "Pour American Express, l'application ne compte que les commissions (41,3 Md$) et oublie les intérêts : le revenu publié est de 72,2 Md$. Compter d'abord combien de sociétés sont dans ce cas." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
@@ -937,6 +938,7 @@
     { "ref": "F157", "type": "lot", "titre": "Front : des séparateurs sans couleur, blancs en thème sombre", "etat": "LIVRÉ", "pr": "front#309", "note": "Les traits fins entre les lignes de 25 écrans (fiche d'une action, portefeuille) prennent la couleur discrète du thème au lieu d'un gris presque blanc en thème sombre. Cas : EOG, Valorisation, Montants des comptes." },
     { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
     { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "LIVRÉ", "pr": "front#311", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger porte « 16 semaines », et le chiffre de Yahoo est retrouvé en face. Cas : KR, 46,1 Md$ au 23/05/2026." },
+    { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dira que la source ne la publie plus." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -951,6 +953,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-20 21:50 UTC", "etape": "Lignes que Yahoo ne publie plus (D236-3)", "resultat": "Les comptes d'une action disent maintenant quelles lignes Yahoo ne sert plus : chiffre d'affaires, EBITDA, BPA et nombres moyens d'actions, absents chez EOG et AIXA.DE ce soir. Rien n'est mis à leur place.", "suite": "F160, D236-4." },
     { "date": "2026-12-20 20:00 UTC", "etape": "Trimestres de seize semaines (D235)", "resultat": "Le premier trimestre de Kroger, Albertsons ou CAVA dure 16 semaines et manquait dans la liste. Deux règles refusées par la mesure ; la troisième, jugée sur 12 sociétés jamais lues, donne 98 trimestres sur 101 égaux au rapport annuel. Aucun chiffre déjà affiché ne change.", "suite": "F159, D203-29." },
     { "date": "2026-12-20 19:10 UTC", "etape": "Écart achat-vente absent (F158)", "resultat": "Quand FinTerminal ne peut pas estimer l'écart achat-vente, la Fiche d'ordre dit pourquoi et que ce n'est pas un écart nul : seuil de 0,70 % sur EOG, 0,50 % sur SPY.", "suite": "D235, D203-29." },
     { "date": "2026-12-20 17:40 UTC", "etape": "Trimestres de douze semaines (D234)", "resultat": "PepsiCo et Domino's n'avaient pas de multiple sur douze mois : leurs trimestres durent 12 semaines. Deux contrôles contre Yahoo étaient trop courts pour conclure ; le troisième, sur 22 autres sociétés, donne 177 chiffres justes sur 181.", "suite": "F158, D235, D203-29." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 06:10 UTC — pilote local (Sonnet) : D230, le « depuis le 1er janvier » (`#1279`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F152 déjà `LIVRÉ` (front#304 fusionnée), donc première dette back `PRÊT` à la portée de Sonnet : D230 (D228 demande de la conception, laissée).
+- **Mesuré** : sur `^FCHI`, base 8 149,50 (31/12/2025) → 8 154,31 : +0,06 % contre −0,50 % servi (`docs/phase0/ytd-base.json`, `scripts/measure_ytd_base.py`, rouge avant, vert après).
+- **Fait** : `compute_perf_ytd` part de la dernière clôture de l'année d'avant, `null` sans elle. Un seul calcul et un seul lecteur dans le dépôt ; le test qui figeait l'erreur est réécrit.
+- **État** : `#1279` ouverte, `etat` vert ; non fusionnée (le pilote s'en charge).
+- **À relire après déploiement** : `markets_indices`, `perf_ytd_pct` du CAC 40 (≈ +0,06 % au 18/12), et les relectures laissées par D224-2 (`ticker_quality("CPAY", years=1)` à 3,18, `ticker_fundamentals_long("BKNG")`).
+- **Au réveil suivant** : D228 (Opus) ou D231, D232, D233 ; puis la ligne `F…` de l'alternance.
+
 ## 2026-12-20 05:15 UTC — pilote local (Opus) : F152, les postes manquants en français (`front#304`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = back (D224-2), donc F152.

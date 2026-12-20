@@ -5,7 +5,7 @@
       "chantier": "—",
       "mis_a_jour": "2026-12-20 20:00 UTC",
       "reveil_precedent": "D235 : le premier trimestre de 16 semaines de Kroger est servi, avec sa durée",
-      "reveil_prochain": "F159, puis D203-29.",
+      "reveil_prochain": "D236, puis D203-29.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 543 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 597 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 20/12/2026 13:13 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -919,6 +919,7 @@
     { "ref": "D233", "type": "dette", "titre": "Coût de la dette : « aucune dette publiée » dit d'une société qui en publie", "etat": "LIVRÉ", "pr": "#1284", "note": "Quand une société publie une partie de sa dette, le coût de la dette nomme le poste qui manque au lieu de dire « aucune dette publiée » : 841 sociétés sur 1 728 concernées, dont Navan (124,8 M$ de dette à long terme, dette courante absente). Le libellé à l'écran suit en ligne F." },
     { "ref": "D234", "type": "dette", "titre": "Comptes sur douze mois : les trimestres de douze semaines ne sont pas lus (PepsiCo)", "etat": "LIVRÉ", "pr": "#1292", "note": "PepsiCo et Domino's découpent leur année en trimestres de 12 semaines : leurs douze derniers mois s'arrêtaient en mars, ils vont maintenant à septembre. PepsiCo se paie 17,6 fois ses bénéfices sur douze mois, pas 23,2." },
     { "ref": "D235", "type": "dette", "titre": "Trimestres des 10-Q : un premier trimestre de 16 semaines n'est pas servi (Kroger)", "etat": "LIVRÉ", "pr": "#1294", "note": "Le premier trimestre de Kroger dure 16 semaines et manquait : il est là, 46,1 Md$ de ventes au 23 mai 2026, avec sa durée, pour ne pas le comparer à un trimestre de 12 semaines." },
+    { "ref": "D236", "type": "dette", "titre": "Comptes Yahoo : chiffre d'affaires, EBITDA, BPA et nombres moyens d'actions ont disparu", "etat": "PRÊT", "pr": "—", "note": "Yahoo ne renvoie plus six lignes du compte de résultat : la fiche d'EOG, RIO ou AIXTRON affiche des cases vides. Passe avant le reste : vérifier d'abord qu'aucun chiffre n'est devenu faux." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },

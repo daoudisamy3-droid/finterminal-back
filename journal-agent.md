@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 04:45 UTC — pilote local (Opus) : D224-2, la dette comptée deux fois (`#1277`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = front, donc première dette back : D224-2.
+- **Fait** : `LongTermDebt` seul perd sa part courante quand l'exercice prouve qu'elle y est ; sinon l'exercice est dans `undetermined`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : une première règle, jugée contre Yahoo, est refusée par son panel neuf (7 erreurs aggravées sur 28). Trois preuves passent ensuite sur 956 déposants qui publient la réponse : égalité 57/58, échéancier 418/421, passif non courant 220/220.
+- **Effet** : 44 sociétés au dernier exercice. Corpay 6 656 M$ au lieu de 10 002, Wolfspeed 0 au lieu de 6 538. Aucune valeur suivie ne change (Adobe vérifiée : sa ligne est juste).
+- **Reste** : 51 déposants sans preuve, nommés ; pas encore à l'écran. D226-2 avait oublié de relever le cache des comptes : le `v18` le rattrape.
+- **À relire après déploiement** : `ticker_quality("CPAY", years=1)` (3,18), `ticker_fundamentals_long("BKNG")` (résultat net 2025).
+- **Au réveil suivant** : F152 (ajoutée), puis D228 à D233.
+
 ## 2026-12-20 04:00 UTC — pilote local (Sonnet) : D226-2, le résultat net de Booking (`#1276`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; `#1275` (F151 LIVRÉ) ouverte, `etat` vert, `pytest` sauté (docs seules) : prête. Dernière ligne livrée = front, donc première dette back `PRÊT` : D226-2 (D224-2 demande un arbitrage de conception, laissée).

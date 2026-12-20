@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 04:00 UTC — pilote local (Sonnet) : D226-2, le résultat net de Booking (`#1276`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; `#1275` (F151 LIVRÉ) ouverte, `etat` vert, `pytest` sauté (docs seules) : prête. Dernière ligne livrée = front, donc première dette back `PRÊT` : D226-2 (D224-2 demande un arbitrage de conception, laissée).
+- **Mesuré** (`docs/phase0/resultat-net-repli.md`, rejouable sur `companyfacts.zip`) : 143 déposants sur 20 609 sont lus plus loin par la balise des actionnaires ordinaires, **4 vivants** (Booking, Trupanion, Wisconsin Electric, Excelerate), 1 avec dividendes préférentiels.
+- **Fait** : la balise entre en dernier rang du résultat net américain. `BKNG` : 5 404 M$ en 2025, 5 882 en 2024 (vérifié sur les vrais dépôts). 90 + 312 tests verts.
+- **État** : `#1276` ouverte, CI verte (pytest et etat), non fusionnée (le pilote s'en charge).
+- **À relire en production après déploiement** : `ticker_fundamentals_long("BKNG")`, résultat net 2025.
+- **Au réveil suivant** : D224-2, ou D228 à D232.
+
 ## 2026-12-20 03:25 UTC — pilote local (Opus) : F151, ce qui manque au coût du capital (`front#303`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière ligne livrée = back (D226), donc F151.

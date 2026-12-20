@@ -51,6 +51,7 @@ from app.services import (
     sec_exchange,
     xbrl_facts,
     xbrl_quarters,
+    xbrl_ttm,
 )
 from app.services.rate_limiter import RateLimiter
 
@@ -553,7 +554,10 @@ class EDGARService:
     # v18 (D224-2) : la part courante sort de `LongTermDebt` quand l'exercice
     # prouve qu'elle y est. Sans bump, Wolfspeed gardait 7 jours sa dette comptée
     # deux fois. Le résultat net de Booking (D226-2) arrive avec.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v18"
+    #
+    # v19 (D228) : bloc `trailing_twelve_months`. Sans bump, `/valuation-bands`
+    # restait 7 jours sans multiple sur douze mois.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v19"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.
@@ -659,6 +663,10 @@ class EDGARService:
                 parsed.get("cik"), parsed.get("entity_name")
             )
 
+        # Après la résolution du CIK : les 10-Q lus sont ceux de l'entité servie.
+        parsed["trailing_twelve_months"] = xbrl_ttm.extract_trailing(
+            facts, parsed["taxonomy"], parsed["currency"], parsed["concepts"]
+        )
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
         return parsed
 

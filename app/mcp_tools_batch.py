@@ -80,7 +80,9 @@ WORST_BYTES_ONE_SYMBOL: dict[str, int] = {
 WORST_KB_DOCUMENTED: dict[str, int] = {
     "ticker_quality": 169,  # « jusqu'à 169 Ko sur les plus longs historiques »
     "ticker_shareholder_returns": 54,  # « maximum mesuré 54 Ko sur 34 exercices »
-    "ticker_valuation_bands": 39,  # « maximum mesuré 39 Ko »
+    # D228 ajoute le multiple sur douze mois : +1 572 octets mesurés sur GOOGL,
+    # aux 39 Ko du maximum. Plafond de lot ramené de 5 à 4 titres.
+    "ticker_valuation_bands": 41,  # « jusqu'à 41 Ko »
     # R16-1b ajoute `block_changes` : borne haute calculée, 20 lignes à leurs
     # champs les plus longs, +8 581 octets au format servi → 25 870 contre les
     # 17 289 du panel. Plafond de lot ramené de 10 à 7 titres.

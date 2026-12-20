@@ -2570,6 +2570,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         proche de la fin d'exercice ; le multiple courant croise le DERNIER
         exercice publié et le DERNIER cours connu (`as_of`). Rien n'est projeté.
 
+        DEUX MULTIPLES AU DERNIER COURS, NE PAS LES CONFONDRE. `bands.*.current`
+        est assis sur le dernier EXERCICE clos (`current.year`) et porte
+        `current_percentile` ; `bands.*.ttm` est assis sur les douze derniers
+        mois déposés (`current_ttm.window_end`) et porte `ttm_percentile`. Ils
+        peuvent se contredire : `GOOGL`, P/E 25,8 sur l'exercice 2025 et 14,5
+        sur douze mois. Pour « cher aujourd'hui ? », CITER `ttm` et sa date.
+        `ttm: null` a sa `ttm_reason` ; un P/B n'en a jamais. Un élément
+        exceptionnel (plus-value latente, cession) reste dans les deux.
+
         AUCUNE CONVERSION DE CHANGE, et c'est le refus le plus fréquent. Un
         multiple croise un PRIX (devise de cotation) et un MONTANT (devise de
         présentation) : quand les deux diffèrent, le multiple n'est pas servi.
@@ -2615,7 +2624,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `years` borne l'HISTORIQUE servi ; les quartiles et le percentile
         restent calculés sur l'histoire complète (défaut : tous — médiane 28 Ko,
-        maximum mesuré 39 Ko).
+        jusqu'à 41 Ko).
 
         US uniquement -> 404 `out_of_coverage` sinon.
         """

@@ -108,7 +108,7 @@ HEAVY_TOOLS = {"ticker_ohlcv", "ticker_filings", "ticker_filings_search"}
 # (mesuré sur le bulk, MNKD), `years` les borne.
 #
 # `ticker_shareholder_returns` (max mesuré 54 Ko) et `ticker_valuation_bands`
-# (39 Ko) sont sous le plafond partout où ils ont été mesurés, mais portent
+# (41 Ko) sont sous le plafond partout où ils ont été mesurés, mais portent
 # `years` pour la même raison que `ticker_quality` : un émetteur à très long
 # historique n'a pas encore été rencontré, et un refus qui ne nomme pas
 # l'alternative laisse l'agent renoncer.

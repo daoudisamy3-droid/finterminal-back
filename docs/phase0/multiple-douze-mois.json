@@ -1,0 +1,299 @@
+{
+ "coverage_all": {
+  "net_income": {
+   "issuers": 5804,
+   "served_pct": 95.9,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 4872,
+    "fiscal_year_is_the_latest_report": 695,
+    "prior_year_to_date_restated": 138,
+    "latest_interim_not_published_under_same_tag": 84,
+    "prior_year_to_date_not_in_same_filing": 13,
+    "year_to_date_at_a_thousand_scale": 1,
+    "no_fiscal_year_value": 1
+   }
+  },
+  "operating_income": {
+   "issuers": 4763,
+   "served_pct": 89.0,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 3634,
+    "fiscal_year_is_the_latest_report": 606,
+    "prior_year_to_date_restated": 265,
+    "no_fiscal_year_value": 216,
+    "latest_interim_not_published_under_same_tag": 30,
+    "prior_year_to_date_not_in_same_filing": 12
+   }
+  },
+  "operating_cash_flow": {
+   "issuers": 5773,
+   "served_pct": 95.4,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 4816,
+    "fiscal_year_is_the_latest_report": 691,
+    "prior_year_to_date_restated": 172,
+    "latest_interim_not_published_under_same_tag": 62,
+    "prior_year_to_date_not_in_same_filing": 19,
+    "no_fiscal_year_value": 12,
+    "year_to_date_at_a_thousand_scale": 1
+   }
+  },
+  "capex": {
+   "issuers": 4690,
+   "served_pct": 76.1,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 3077,
+    "no_fiscal_year_value": 747,
+    "fiscal_year_is_the_latest_report": 493,
+    "latest_interim_not_published_under_same_tag": 259,
+    "prior_year_to_date_restated": 73,
+    "prior_year_to_date_not_in_same_filing": 40,
+    "year_to_date_at_a_thousand_scale": 1
+   }
+  },
+  "depreciation_amortization": {
+   "issuers": 4382,
+   "served_pct": 78.7,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 3019,
+    "no_fiscal_year_value": 489,
+    "fiscal_year_is_the_latest_report": 431,
+    "latest_interim_not_published_under_same_tag": 322,
+    "prior_year_to_date_restated": 104,
+    "prior_year_to_date_not_in_same_filing": 16,
+    "year_to_date_at_a_thousand_scale": 1
+   }
+  }
+ },
+ "coverage_1bn": {
+  "net_income": {
+   "issuers": 2572,
+   "served_pct": 96.7,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 2283,
+    "fiscal_year_is_the_latest_report": 205,
+    "latest_interim_not_published_under_same_tag": 42,
+    "prior_year_to_date_restated": 42
+   }
+  },
+  "operating_income": {
+   "issuers": 1838,
+   "served_pct": 88.2,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 1461,
+    "fiscal_year_is_the_latest_report": 161,
+    "no_fiscal_year_value": 135,
+    "prior_year_to_date_restated": 68,
+    "latest_interim_not_published_under_same_tag": 12,
+    "prior_year_to_date_not_in_same_filing": 1
+   }
+  },
+  "operating_cash_flow": {
+   "issuers": 2567,
+   "served_pct": 96.6,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 2276,
+    "fiscal_year_is_the_latest_report": 203,
+    "prior_year_to_date_restated": 52,
+    "latest_interim_not_published_under_same_tag": 26,
+    "no_fiscal_year_value": 8,
+    "prior_year_to_date_not_in_same_filing": 2
+   }
+  },
+  "capex": {
+   "issuers": 2186,
+   "served_pct": 85.5,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 1700,
+    "no_fiscal_year_value": 206,
+    "fiscal_year_is_the_latest_report": 169,
+    "latest_interim_not_published_under_same_tag": 66,
+    "prior_year_to_date_restated": 40,
+    "prior_year_to_date_not_in_same_filing": 5
+   }
+  },
+  "depreciation_amortization": {
+   "issuers": 2161,
+   "served_pct": 83.2,
+   "by_outcome": {
+    "fiscal_year_plus_current_minus_prior_year_to_date": 1633,
+    "fiscal_year_is_the_latest_report": 165,
+    "latest_interim_not_published_under_same_tag": 165,
+    "no_fiscal_year_value": 145,
+    "prior_year_to_date_restated": 51,
+    "prior_year_to_date_not_in_same_filing": 1,
+    "year_to_date_at_a_thousand_scale": 1
+   }
+  }
+ },
+ "googl": {
+  "value": 235694000000.0,
+  "end": "2026-09-30",
+  "basis": "fiscal_year_plus_current_minus_prior_year_to_date",
+  "reason": null,
+  "tag": "NetIncomeLoss",
+  "fiscal_year_end": "2025-12-31",
+  "fiscal_year_value": 132170000000.0,
+  "year_to_date": 201239000000.0,
+  "prior_year_to_date": 97715000000.0,
+  "filed": "2026-10-29",
+  "accn": "0001652044-26-000084"
+ },
+ "panels": {
+  "A": {
+   "counts": {
+    "agree": 188,
+    "other_definition": 38,
+    "refused": 49,
+    "disagree": 2,
+    "not_same_close": 19,
+    "fiscal_year": 4
+   },
+   "per_concept": {
+    "net_income": {
+     "agree": 49,
+     "refused": 4,
+     "not_same_close": 4,
+     "other_definition": 2,
+     "fiscal_year": 1
+    },
+    "operating_income": {
+     "other_definition": 20,
+     "refused": 19,
+     "agree": 16,
+     "not_same_close": 4,
+     "disagree": 1
+    },
+    "operating_cash_flow": {
+     "agree": 50,
+     "refused": 4,
+     "not_same_close": 4,
+     "other_definition": 1,
+     "fiscal_year": 1
+    },
+    "capex": {
+     "refused": 11,
+     "other_definition": 9,
+     "agree": 36,
+     "not_same_close": 3,
+     "fiscal_year": 1
+    },
+    "depreciation_amortization": {
+     "agree": 37,
+     "refused": 11,
+     "disagree": 1,
+     "not_same_close": 4,
+     "other_definition": 6,
+     "fiscal_year": 1
+    }
+   },
+   "compared": 190,
+   "agree_pct": 98.95,
+   "disagreements": [
+    {
+     "symbol": "ULCC",
+     "concept": "depreciation_amortization",
+     "ours": 203000000.0,
+     "yahoo": 109000000.0,
+     "fiscal_year": 91000000.0
+    },
+    {
+     "symbol": "ESBA",
+     "concept": "operating_income",
+     "ours": -38039000.0,
+     "yahoo": 128074000.0,
+     "fiscal_year": 135649000.0
+    }
+   ]
+  },
+  "B": {
+   "counts": {
+    "agree": 168,
+    "other_definition": 43,
+    "refused": 45,
+    "not_same_close": 31,
+    "disagree": 5,
+    "fiscal_year": 8
+   },
+   "per_concept": {
+    "net_income": {
+     "agree": 48,
+     "not_same_close": 7,
+     "refused": 2,
+     "fiscal_year": 2,
+     "other_definition": 1
+    },
+    "operating_income": {
+     "other_definition": 20,
+     "agree": 16,
+     "refused": 17,
+     "not_same_close": 5,
+     "disagree": 1,
+     "fiscal_year": 1
+    },
+    "operating_cash_flow": {
+     "agree": 49,
+     "not_same_close": 7,
+     "fiscal_year": 2,
+     "other_definition": 1,
+     "refused": 1
+    },
+    "capex": {
+     "other_definition": 11,
+     "agree": 30,
+     "refused": 11,
+     "not_same_close": 4,
+     "fiscal_year": 2,
+     "disagree": 2
+    },
+    "depreciation_amortization": {
+     "agree": 25,
+     "refused": 14,
+     "not_same_close": 8,
+     "other_definition": 10,
+     "fiscal_year": 1,
+     "disagree": 2
+    }
+   },
+   "compared": 173,
+   "agree_pct": 97.11,
+   "disagreements": [
+    {
+     "symbol": "ONDS",
+     "concept": "operating_income",
+     "ours": -418442000.0,
+     "yahoo": -396119000.0,
+     "fiscal_year": -58384000.0
+    },
+    {
+     "symbol": "AHT",
+     "concept": "depreciation_amortization",
+     "ours": 119469000.0,
+     "yahoo": 118264000.0,
+     "fiscal_year": 141295000.0
+    },
+    {
+     "symbol": "GSBC",
+     "concept": "capex",
+     "ours": 9287000.0,
+     "yahoo": 10838000.0,
+     "fiscal_year": 11465000.0
+    },
+    {
+     "symbol": "LXU",
+     "concept": "capex",
+     "ours": 85486000.0,
+     "yahoo": 109594000.0,
+     "fiscal_year": 77461000.0
+    },
+    {
+     "symbol": "QUBT",
+     "concept": "depreciation_amortization",
+     "ours": 11021000.0,
+     "yahoo": 12696000.0,
+     "fiscal_year": 4403000.0
+    }
+   ]
+  }
+ }
+}

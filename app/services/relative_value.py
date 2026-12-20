@@ -89,7 +89,8 @@ logger = logging.getLogger(__name__)
 # `v12` : les fondamentaux lus passent en v16 (D224), la dette entre dans l'EV.
 # `v13` : les fondamentaux lus passent en v17 (D226), des exercices effacés reviennent.
 # `v14` : les fondamentaux lus passent en v18 (D224-2), la dette entre dans l'EV.
-RELATIVE_VALUATION_CACHE_VERSION = "v14"
+# `v15` : le multiple sur douze mois et son percentile entrent (D228).
+RELATIVE_VALUATION_CACHE_VERSION = "v15"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne

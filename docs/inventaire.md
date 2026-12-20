@@ -7,7 +7,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 162 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 185 |
+| Modules de `app/services/` | 186 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 44 |
 | Modules sans fiche de décision (`docs/*.md`) | 1 |
@@ -508,6 +508,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.worldbank` |
 | `app.services.xbrl_facts` |
 | `app.services.xbrl_quarters` |
+| `app.services.xbrl_ttm` |
 | `app.services.xirr` |
 | `app.services.yahoo_discovery` |
 | `app.services.yahoo_global_screener` |

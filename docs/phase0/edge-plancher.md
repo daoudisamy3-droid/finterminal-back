@@ -59,3 +59,46 @@ change dans `app/` et l'échec s'écrit ici.
 
 **Limite annoncée** : aucune source du dépôt ne donne un écart coté, donc que la
 règle garde les titres à écart LARGE ne se juge que par simulation.
+
+## 2. Premier protocole : aucune règle ne passe
+
+Trace : `docs/phase0/edge-plancher-mesure.md`, deux fois 1 000 tirages par case,
+288 fenêtres réelles.
+
+- **Aujourd'hui**, 82 % et 71 % des fenêtres réelles de titres à écart presque nul
+  reçoivent un nombre. En simulation, 84 % sous `S1` à σ 2 %.
+- **A** (fixe) devrait monter à 1,79 % : il ne sert plus rien. Un plancher fixe
+  est donc refusé, celui de 0,20 % compris.
+- **B** (0,46 × σ) et **C** (z = 2,2) tiennent C1 et C4 : C sert 2,2 % au pire en
+  simulation et 3,5 % des fenêtres réelles de jugement.
+- **C2 et C3 tombent** pour les deux. C : 83,8 % servis à 1 % d'écart vrai (90
+  demandés), 22,4 % à 0,5 % (50 demandés) ; et à 0,5 %, 21 % des nombres servis
+  sont faux de plus de moitié (10 tolérés).
+
+Lecture : à σ 2 % et volatilité variable, un an de bougies ne MESURE pas un écart
+de 0,5 %. C2 demandait à la règle une puissance que l'estimateur n'a pas.
+
+## 3. Second protocole, écrit après cette lecture et avant la suivante
+
+Les critères changent **après** avoir vu les nombres du § 2 ; c'est dit, et ils se
+jugent sur des tirages et des titres jamais lus. La règle est figée : **C,
+z = 2,2**, sans nouveau réglage.
+
+Ce que la fiche doit garantir n'est pas de servir souvent, c'est de ne pas
+montrer un nombre faux. Un nombre « faux » est à plus de moitié au-dessus ou
+au-dessous de l'écart vrai ; à 0 et 0,02 %, tout nombre servi est faux.
+
+Graine 20261222, 1 000 tirages par case, `S1`, `S2` et un schéma neuf `S3` (comme
+`S2`, écart type du logarithme de σ porté de 0,5 à 0,7). Panel réel neuf :
+`AVGO LLY COST NFLX AMD CRM ORCL ABBV MCD TXN QCOM CAT LOW UNP XLK XLF`.
+
+- **G1** — dans CHAQUE case (trois schémas, trois σ, sept écarts vrais), au plus
+  5 % des fenêtres reçoivent un nombre faux ;
+- **G2** — au plus 10 % des fenêtres réelles neuves servies ;
+- **G3** — sous `S1`, au moins 90 % servies quand l'écart vrai vaut σ (1 % à
+  σ 1 %, 2 % à σ 2 %) : la règle ne se tait pas partout. Déjà vu au § 2 (100 %),
+  donc un garde-fou, pas une preuve.
+
+Les trois tenus, la règle entre dans `app/` ; sinon rien ne change. La bande servie
+à côté du nombre est alors celle de `S1` au σ le plus proche du titre, sur les
+seuls nombres servis, cases d'au moins 100 nombres.

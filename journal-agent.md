@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 11:35 UTC — pilote local (Opus) : F155, l'écran dit quand le bénéfice du P/E dépasse le résultat d'exploitation (`front#307`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée une back (D228-3), donc le tour du front.
+- **Fait** : une phrase avec les deux montants sous le P/E (Bandes, exercice et douze mois), et dans Pairs pour l'émetteur et les pairs de la médiane ; contrôle impossible = « non vérifiée » et sa raison.
+- **Mesuré** : `TMDX` relu au MCP après déploiement, 144,453 M$ pour 86,447 M$, identique à la fixture. `earnings_checks` des pairs n'a pas été relu en production.
+- **Vérifié** : build, 131 `check:*` node, ladle, smoke 105/105, 1 310 tests unitaires.
+- **Piège** : suite unitaire et smoke lancés ensemble = deux délais de 5 s dépassés sur des tests non touchés. Les lancer l'un après l'autre ; `--shard=1/2` et `2/2` avec `--maxWorkers=3` prennent environ 5 min chacun.
+- **Au réveil suivant** : après la fusion de `front#307`, PR back qui passe F155 `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`), puis la première ligne back `PRÊT` (R72-1).
+
 ## 2026-12-20 10:45 UTC — pilote local (Opus) : D228-3, un bénéfice qui dépasse le résultat d'exploitation se signale (`#1286`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; dernière livrée un front (F154), donc la première dette back : D228-3.

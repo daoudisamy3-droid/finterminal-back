@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-20 10:30 UTC — pilote local (Sonnet) : F154 passée `LIVRÉ` (`#1285`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. `front#306` déjà fusionnée à 10:09 UTC (`08353be`) : il ne restait que la mise à jour de la file.
+- **Mesuré** : MCP `ticker_relative_valuation('EOG')` : `peers.ttm` servi, EV/EBITDA 5,23 contre 5,18 (+1,1 %) sur douze mois, 7,54 contre 6,03 (+25 %) sur l'exercice.
+- **Fait** : `chantiers.md` et `etat-chantiers.json` (lots livrés 539/592) dans `#1285`, `etat` vert, `pytest` ignoré (docs seules). Pas fusionnée : mode pilote.
+- **Suite** : `#1284` et `#1285` à fusionner par le pilote ; puis D228-3, D229, D232, D234 (lignes back).
+
 ## 2026-12-20 10:15 UTC — pilote local (Sonnet) : D233, le coût de la dette nomme la jambe absente (`#1284`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket ouverts. `front#306` (F154) déjà ouverte, CI en cours : laissée au pilote ; D233 prise en attendant (dette, ligne back).

@@ -51,7 +51,7 @@ Ce sont des **notions**, pas des produits. Six d'entre elles tombent pile sur un
 
 | Réf | Sujet | Lot touché |
 | --- | --- | --- |
-| **IG-68** | **Comment savoir qu'un backtest n'est pas de la chance** : mêmes transactions, mille ordres tirés au hasard, et on regarde ce qui survit | **S8, en plein cœur.** C'est précisément le test de surajustement que S8 exige et qu'**aucun des neuf moteurs mesurés ne fournit**. |
+| **IG-68** | **Comment savoir qu'un backtest n'est pas de la chance** : mêmes transactions, mille ordres tirés au hasard, et on regarde ce qui survit | **S8, en plein cœur.** C'est précisément le test de surajustement que S8 exige et que **ni le PBO ni le Sharpe dégonflé de `ffn` ne couvrent**. **Corrigé le 2026-12-21 par R112 (`#1311`)** : l'affirmation d'origine disait « aucun des neuf moteurs mesurés ne fournit de test de surajustement », et c'était FAUX — `ffn` en fournit deux, sourcés (Bailey-López de Prado 2017). Ce qui reste vrai, et seulement cela : aucun ne rebat l'ORDRE de transactions existantes, `bt.benchmark_random` tirant des STRATÉGIES au hasard. |
 | **IG-82** | **Comment fonctionne le carnet d'ordres**, expliqué pas à pas | **P21, en plein cœur** — le lot est justement en cours d'arbitrage. |
 | **IG-90** | Le *footprint* : ce qui s'est échangé à chaque tick et de quel côté | P21 également. |
 | **IG-86** | Le mouvement que les options avaient chiffré avant qu'il arrive | Recoupe `ticker_implied_volatility`, déjà servi : à vérifier comme doublon. |

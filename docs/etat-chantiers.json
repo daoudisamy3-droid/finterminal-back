@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-21 09:45 UTC",
-      "reveil_precedent": "D240 : le fonds fictif distingue un taux de change non lu d'une devise qu'il ne gère pas",
-      "reveil_prochain": "F161 (le motif à l'écran), puis D239.",
+      "mis_a_jour": "2026-12-21 10:45 UTC",
+      "reveil_precedent": "F161 : la page Fonds dit qu'une ligne fictive attend un taux de change (front#313)",
+      "reveil_prochain": "D239 (les divisions d'actions dans le fonds fictif), puis la ligne front suivante.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 552 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 553 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 600 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 09:15 UTC", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -947,7 +947,7 @@
     { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
     { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "LIVRÉ", "pr": "front#311", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger porte « 16 semaines », et le chiffre de Yahoo est retrouvé en face. Cas : KR, 46,1 Md$ au 23/05/2026." },
     { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "LIVRÉ", "pr": "front#312", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dit que Yahoo ne la publie plus. Cas : EOG 2025, 22,58 Md$ de revenu d'exploitation non montrés à sa place." },
-    { "ref": "F161", "type": "lot", "titre": "Front : dire qu'une ligne du fonds fictif attend un taux de change", "etat": "PRÊT", "pr": "—", "note": "Page Fonds : afficher le motif quand le taux du jour n'a pas été lu." },
+    { "ref": "F161", "type": "lot", "titre": "Front : dire qu'une ligne du fonds fictif attend un taux de change", "etat": "LIVRÉ", "pr": "front#313", "note": "Page Fonds : une ligne fictive qui attend un taux de change le dit sous la ligne, sans inventer de cause. Aucune ligne réelle dans ce cas au 21/12." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -962,6 +962,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-21 10:45 UTC", "etape": "Fonds fictif : le motif « taux de change non lu » à l'écran (F161)", "resultat": "La page Fonds dit pourquoi une ligne attend quand le taux de change n'a pas été lu (front#313, fusionnée). La file passe la ligne en livrée.", "suite": "D239, puis la ligne front suivante." },
     { "date": "2026-12-21 09:45 UTC", "etape": "Fonds fictif : taux de change non lu (D240)", "resultat": "Une panne passagère n'est plus notée comme une devise impossible. Trouvé en vérifiant : un jour sans taux officiel bloquerait une ligne pour toujours, c'est inscrit.", "suite": "F161, D239." },
     { "date": "2026-12-21 09:15 UTC", "etape": "Un contrôle qui dépendait d'internet (D238)", "resultat": "Six vérifications interrogeaient un site officiel américain ; elles n'y vont plus. Deux questions posées : la liste de sanctions de l'UE, et les frais à la vente du fonds fictif.", "suite": "D239, D240." },
     { "date": "2026-12-20 23:30 UTC", "etape": "Surveillance des lignes Yahoo, la mesure (D236-4)", "resultat": "Règle écrite avant de lire Yahoo, puis jugée sur tes 11 titres : elle repère les six lignes perdues en décembre, en annuel et en trimestriel, et aucune des 57 autres. Lecture en 12 s, donc tenable chaque soir.", "suite": "Un lot front, puis D236-5 (la surveillance écrite)." },

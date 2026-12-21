@@ -270,7 +270,8 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `timeout` 3600000. Deux tests de `tests/test_governance.py`
   (`..._carries_a_shape_version`, `..._without_proxy_short_circuits...`) y
   échouent ce jour-là, sur une branche qui ne touche pas `edgar.py`, et passent
-  en CI ; cause non cherchée.
+  en CI. Cause trouvée à D238 le 2026-12-21 : ils appelaient la vraie SEC ;
+  `_service` leur sert une fausse.
 - **Sur le pilote, lancer `pytest tests`, pas `pytest` seul** — mesuré le
   2026-12-12 à D156 : une copie de travail laissée dans `mesures/` casse la
   collecte (`ImportPathMismatchError`) et rien ne tourne ; derrière `| tail`, la

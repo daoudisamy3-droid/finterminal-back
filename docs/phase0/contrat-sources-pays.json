@@ -1,0 +1,355 @@
+{
+ "read_at": "2026-12-21T01:59:37.828761+00:00",
+ "regles": {
+  "une_serie_par_source": true,
+  "aucune_cle": true,
+  "aucun_contournement_robot": true,
+  "oecd_terms_of_use": "non lu — 403 anti-robot, NON contourne"
+ },
+ "fmi": {
+  "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/FRA.GGXWDG_NGDP.A",
+  "accept": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+  "http": 200,
+  "octets": 7099,
+  "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+  "racine": "StructureSpecificData",
+  "nb_series": 1,
+  "nb_obs": 52,
+  "dimensions_serie": [
+   "COUNTRY",
+   "INDICATOR",
+   "FREQUENCY",
+   "COUNTRY_UPDATE_DATE",
+   "OVERLAP",
+   "DECIMALS_DISPLAYED",
+   "SCALE"
+  ],
+  "dimensions_valeurs": {
+   "COUNTRY": "FRA",
+   "INDICATOR": "GGXWDG_NGDP",
+   "FREQUENCY": "A",
+   "COUNTRY_UPDATE_DATE": "9/25/2026",
+   "OVERLAP": "OL",
+   "DECIMALS_DISPLAYED": "3",
+   "SCALE": "0"
+  },
+  "attributs_obs": [
+   "TIME_PERIOD",
+   "OBS_VALUE"
+  ],
+  "premiere_obs": {
+   "TIME_PERIOD": "1980",
+   "OBS_VALUE": "21.300088"
+  },
+  "derniere_obs": {
+   "TIME_PERIOD": "2031",
+   "OBS_VALUE": "123.629065"
+  },
+  "periode_min": "1980",
+  "periode_max": "2031",
+  "obs_sans_valeur": 0,
+  "exemple_sans_valeur": null,
+  "valeur_connue_1980": "21.300088"
+ },
+ "fmi_mauvais_ordre": {
+  "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/A.FRA.GGXWDG_NGDP",
+  "http": 200,
+  "octets": 3273,
+  "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+  "corps_debut": "<?xml version='1.0' encoding='UTF-8'?><message:StructureSpecificData xmlns:ss=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific\" xmlns:f",
+  "refuse": false
+ },
+ "ocde": {
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.FRA............?dimensionAtObservation=AllDimensions&startPeriod=2020&endPeriod=2021",
+  "http": 200,
+  "octets": 914298,
+  "type": "application/vnd.sdmx.data+json; version=1.0; charset=utf-8",
+  "cles_racine": [
+   "data",
+   "errors",
+   "meta"
+  ],
+  "structure_sous_data": true,
+  "dimensions_obs": [
+   "FREQ",
+   "REF_AREA",
+   "SECTOR",
+   "COUNTERPART_SECTOR",
+   "ACCOUNTING_ENTRY",
+   "TRANSACTION",
+   "INSTR_ASSET",
+   "EXPENDITURE",
+   "UNIT_MEASURE",
+   "VALUATION",
+   "PRICE_BASE",
+   "TRANSFORMATION",
+   "TABLE_IDENTIFIER",
+   "TIME_PERIOD"
+  ],
+  "dimensions_nb": 14,
+  "attributs_obs": [
+   "COUNTERPART_AREA",
+   "CONSOLIDATION",
+   "REF_YEAR_PRICE",
+   "CONF_STATUS",
+   "DECIMALS",
+   "OBS_STATUS",
+   "UNIT_MULT",
+   "CURRENCY"
+  ],
+  "nb_obs": 15680,
+  "exemple_obs": {
+   "0:0:0:0:0:0:0:0:0:0:0:0:0:0": [
+    0,
+    0,
+    0,
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "obs_valeur_nulle": 0,
+  "exemple_nul": null,
+  "unite_est_dimension": true,
+  "unite_est_attribut": false
+ },
+ "ocde_cle_courte": {
+  "http": 403,
+  "octets": 50,
+  "type": "text/plain",
+  "corps": "Not enough key values in query, expecting 13 got 9",
+  "403_est_une_erreur_de_requete": true
+ },
+ "eurostat": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&geo=FR&na_item=GD&sector=S13&unit=PC_GDP",
+  "http": 200,
+  "octets": 3772,
+  "type": "application/json",
+  "cles_racine": [
+   "class",
+   "dimension",
+   "extension",
+   "id",
+   "label",
+   "size",
+   "source",
+   "updated",
+   "value",
+   "version"
+  ],
+  "version_jsonstat": "2.0",
+  "classe": "dataset",
+  "maj": "2026-10-21T11:00:00+0200",
+  "dimensions_ordre": [
+   "freq",
+   "unit",
+   "sector",
+   "na_item",
+   "geo",
+   "time"
+  ],
+  "dimensions_taille": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   31
+  ],
+  "periode_min": "1995",
+  "periode_max": "2025",
+  "periode_exemple": [
+   "1995",
+   "1996",
+   "1997"
+  ],
+  "type_value": "dict",
+  "nb_valeurs": 31,
+  "nb_periodes": 31,
+  "periodes_absentes_de_value": 0,
+  "exemple_periode_absente": null,
+  "valeur_1995": 57.8,
+  "valeur_derniere": 115.7,
+  "unite": [
+   "Percentage of gross domestic product (GDP)"
+  ]
+ },
+ "banque_mondiale": {
+  "url": "https://api.worldbank.org/v2/country/FRA/indicator/NY.GDP.MKTP.CD?format=json&per_page=200",
+  "http": 200,
+  "octets": 13684,
+  "type": "application/json;charset=utf-8",
+  "forme": "liste de 2 : entete puis lignes",
+  "entete": {
+   "page": 1,
+   "pages": 1,
+   "per_page": 200,
+   "total": 66,
+   "sourceid": "2",
+   "lastupdated": "2026-12-16"
+  },
+  "nb_lignes": 66,
+  "champs_ligne": [
+   "country",
+   "countryiso3code",
+   "date",
+   "decimal",
+   "indicator",
+   "obs_status",
+   "unit",
+   "value"
+  ],
+  "exemple_ligne": {
+   "indicator": {
+    "id": "NY.GDP.MKTP.CD",
+    "value": "GDP (current US$)"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025",
+   "value": 3379842729586.78,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  "lignes_value_nulle": 0,
+  "exemple_value_nulle": null,
+  "valeur_1960": 61959085885.3427,
+  "periode_format": [
+   "1960",
+   "1961"
+  ]
+ },
+ "tresor": {
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=3",
+  "http": 200,
+  "octets": 2481,
+  "type": "application/json",
+  "cles_racine": [
+   "data",
+   "links",
+   "meta"
+  ],
+  "nb_lignes": 3,
+  "champs_ligne": [
+   "debt_held_public_amt",
+   "intragov_hold_amt",
+   "record_calendar_day",
+   "record_calendar_month",
+   "record_calendar_quarter",
+   "record_calendar_year",
+   "record_date",
+   "record_fiscal_quarter",
+   "record_fiscal_year",
+   "src_line_nbr",
+   "tot_pub_debt_out_amt"
+  ],
+  "exemple_ligne": {
+   "record_date": "2026-12-17",
+   "debt_held_public_amt": "33079510784784.59",
+   "intragov_hold_amt": "7779864768993.14",
+   "tot_pub_debt_out_amt": "40859375553777.73",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "2027",
+   "record_fiscal_quarter": "1",
+   "record_calendar_year": "2026",
+   "record_calendar_quarter": "4",
+   "record_calendar_month": "12",
+   "record_calendar_day": "17"
+  },
+  "periode_format": "2026-12-17",
+  "types_servis": {
+   "record_date": "str",
+   "debt_held_public_amt": "str",
+   "intragov_hold_amt": "str",
+   "tot_pub_debt_out_amt": "str",
+   "src_line_nbr": "str",
+   "record_fiscal_year": "str",
+   "record_fiscal_quarter": "str",
+   "record_calendar_year": "str"
+  },
+  "meta_labels": [
+   "debt_held_public_amt",
+   "intragov_hold_amt",
+   "record_calendar_day",
+   "record_calendar_month",
+   "record_calendar_quarter",
+   "record_calendar_year"
+  ],
+  "meta_dataTypes": "CURRENCY"
+ },
+ "trous": {
+  "fmi_SSD": {
+   "http": 200,
+   "octets": 5345,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "nb_obs": 20,
+   "sans_valeur": 0,
+   "bornes": [
+    "2012",
+    "2031"
+   ],
+   "annees_absentes_entre_les_bornes": []
+  },
+  "fmi_SYR": {
+   "http": 200,
+   "octets": 5042,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "nb_obs": 21,
+   "sans_valeur": 0,
+   "bornes": [
+    "1990",
+    "2010"
+   ],
+   "annees_absentes_entre_les_bornes": []
+  },
+  "banque_mondiale_SE.XPD.TOTL.GD.ZS_FRA": {
+   "http": 200,
+   "octets": 15885,
+   "type": "application/json;charset=utf-8",
+   "nb_lignes": 66,
+   "lignes_value_nulle": 31,
+   "la_ligne_existe_quand_meme": true,
+   "exemple": {
+    "date": "2025",
+    "value": null,
+    "obs_status": "",
+    "unit": ""
+   }
+  },
+  "banque_mondiale_NY.GDP.MKTP.CD_SSD": {
+   "http": 200,
+   "octets": 13322,
+   "type": "application/json;charset=utf-8",
+   "nb_lignes": 66,
+   "lignes_value_nulle": 58,
+   "la_ligne_existe_quand_meme": true,
+   "exemple": {
+    "date": "2025",
+    "value": null,
+    "obs_status": "",
+    "unit": ""
+   }
+  },
+  "eurostat_nama_10_gdp_ME": {
+   "http": 200,
+   "octets": 4416,
+   "type": "application/json",
+   "nb_periodes": 51,
+   "nb_valeurs": 20,
+   "periodes_absentes_de_value": 31,
+   "exemples": [
+    "1975",
+    "1976",
+    "1977"
+   ],
+   "zip_positionnel_decalerait": true
+  }
+ }
+}

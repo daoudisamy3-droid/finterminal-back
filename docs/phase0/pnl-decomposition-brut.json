@@ -1,0 +1,958 @@
+{
+ "read_at": "2026-12-21T01:31:57.041337+00:00",
+ "panel": [
+  "AIXA.DE",
+  "EOG",
+  "RIO",
+  "NVDA"
+ ],
+ "quantity": 100.0,
+ "panels": {
+  "AIXA.DE": [
+   {
+    "session_date": "2026-10-19",
+    "close_native": 32.77000045776367,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-20",
+    "close_native": 31.420000076293945,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-21",
+    "close_native": 32.060001373291016,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-22",
+    "close_native": 28.93000030517578,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-23",
+    "close_native": 28.450000762939453,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-26",
+    "close_native": 29.440000534057617,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-27",
+    "close_native": 30.450000762939453,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-28",
+    "close_native": 31.469999313354492,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-29",
+    "close_native": 34.13999938964844,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-10-30",
+    "close_native": 32.34000015258789,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-02",
+    "close_native": 33.59000015258789,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-03",
+    "close_native": 34.220001220703125,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-04",
+    "close_native": 32.08000183105469,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-05",
+    "close_native": 28.93000030517578,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-06",
+    "close_native": 30.40999984741211,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-09",
+    "close_native": 31.739999771118164,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-10",
+    "close_native": 31.75,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-11",
+    "close_native": 34.290000915527344,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-12",
+    "close_native": 33.709999084472656,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-13",
+    "close_native": 32.13999938964844,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-16",
+    "close_native": 31.229999542236328,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-17",
+    "close_native": 31.31999969482422,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-18",
+    "close_native": 31.8799991607666,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-19",
+    "close_native": 32.5099983215332,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-20",
+    "close_native": 29.420000076293945,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-23",
+    "close_native": 32.040000915527344,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-24",
+    "close_native": 26.809999465942383,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-25",
+    "close_native": 25.510000228881836,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-26",
+    "close_native": 26.020000457763672,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-27",
+    "close_native": 26.889999389648438,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-11-30",
+    "close_native": 27.719999313354492,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-01",
+    "close_native": 28.6200008392334,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-02",
+    "close_native": 28.68000030517578,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-03",
+    "close_native": 29.510000228881836,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-04",
+    "close_native": 28.68000030517578,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-07",
+    "close_native": 27.940000534057617,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-08",
+    "close_native": 28.09000015258789,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-09",
+    "close_native": 28.75,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-10",
+    "close_native": 28.450000762939453,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-11",
+    "close_native": 29.190000534057617,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-14",
+    "close_native": 28.959999084472656,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-15",
+    "close_native": 28.610000610351562,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-16",
+    "close_native": 28.649999618530273,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-17",
+    "close_native": 30.489999771118164,
+    "fx_rate_to_eur": 1.0
+   },
+   {
+    "session_date": "2026-12-18",
+    "close_native": 31.93000030517578,
+    "fx_rate_to_eur": 1.0
+   }
+  ],
+  "EOG": [
+   {
+    "session_date": "2026-10-16",
+    "close_native": 158.00999450683594,
+    "fx_rate_to_eur": 0.888651915044877
+   },
+   {
+    "session_date": "2026-10-19",
+    "close_native": 157.64999389648438,
+    "fx_rate_to_eur": 0.8908685968819599
+   },
+   {
+    "session_date": "2026-10-20",
+    "close_native": 157.91000366210938,
+    "fx_rate_to_eur": 0.8916629514043692
+   },
+   {
+    "session_date": "2026-10-21",
+    "close_native": 157.8800048828125,
+    "fx_rate_to_eur": 0.8901548869503294
+   },
+   {
+    "session_date": "2026-10-22",
+    "close_native": 157.9600067138672,
+    "fx_rate_to_eur": 0.8924587237840249
+   },
+   {
+    "session_date": "2026-10-23",
+    "close_native": 163.02999877929688,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-10-26",
+    "close_native": 163.67999267578125,
+    "fx_rate_to_eur": 0.893814801573114
+   },
+   {
+    "session_date": "2026-10-27",
+    "close_native": 161.10000610351562,
+    "fx_rate_to_eur": 0.8968609865470852
+   },
+   {
+    "session_date": "2026-10-28",
+    "close_native": 160.9199981689453,
+    "fx_rate_to_eur": 0.898230485942693
+   },
+   {
+    "session_date": "2026-10-29",
+    "close_native": 162.22000122070312,
+    "fx_rate_to_eur": 0.8984725965858041
+   },
+   {
+    "session_date": "2026-10-30",
+    "close_native": 165.5399932861328,
+    "fx_rate_to_eur": 0.8950948800572861
+   },
+   {
+    "session_date": "2026-11-02",
+    "close_native": 157.88999938964844,
+    "fx_rate_to_eur": 0.891583452211127
+   },
+   {
+    "session_date": "2026-11-03",
+    "close_native": 155.1699981689453,
+    "fx_rate_to_eur": 0.894534394847482
+   },
+   {
+    "session_date": "2026-11-04",
+    "close_native": 147.05999755859375,
+    "fx_rate_to_eur": 0.8875477056891807
+   },
+   {
+    "session_date": "2026-11-05",
+    "close_native": 144.88999938964844,
+    "fx_rate_to_eur": 0.8909479686386315
+   },
+   {
+    "session_date": "2026-11-06",
+    "close_native": 147.1300048828125,
+    "fx_rate_to_eur": 0.8956560680698611
+   },
+   {
+    "session_date": "2026-11-09",
+    "close_native": 148.42999267578125,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-11-10",
+    "close_native": 151.50999450683594,
+    "fx_rate_to_eur": 0.8917424647761727
+   },
+   {
+    "session_date": "2026-11-11",
+    "close_native": 153.77000427246094,
+    "fx_rate_to_eur": 0.8987148377819718
+   },
+   {
+    "session_date": "2026-11-12",
+    "close_native": 155.6199951171875,
+    "fx_rate_to_eur": 0.902445627650934
+   },
+   {
+    "session_date": "2026-11-13",
+    "close_native": 158.32000732421875,
+    "fx_rate_to_eur": 0.9048136083966704
+   },
+   {
+    "session_date": "2026-11-16",
+    "close_native": 155.47000122070312,
+    "fx_rate_to_eur": 0.9079353550027238
+   },
+   {
+    "session_date": "2026-11-17",
+    "close_native": 154.91000366210938,
+    "fx_rate_to_eur": 0.91000091000091
+   },
+   {
+    "session_date": "2026-11-18",
+    "close_native": 149.69000244140625,
+    "fx_rate_to_eur": 0.9117432530999271
+   },
+   {
+    "session_date": "2026-11-19",
+    "close_native": 149.49000549316406,
+    "fx_rate_to_eur": 0.9097525473071325
+   },
+   {
+    "session_date": "2026-11-20",
+    "close_native": 148.60000610351562,
+    "fx_rate_to_eur": 0.9099181073703367
+   },
+   {
+    "session_date": "2026-11-23",
+    "close_native": 145.33999633789062,
+    "fx_rate_to_eur": 0.9141603437242891
+   },
+   {
+    "session_date": "2026-11-24",
+    "close_native": 146.58999633789062,
+    "fx_rate_to_eur": 0.9121590805436468
+   },
+   {
+    "session_date": "2026-11-25",
+    "close_native": 148.30999755859375,
+    "fx_rate_to_eur": 0.9144947416552356
+   },
+   {
+    "session_date": "2026-11-27",
+    "close_native": 148.6999969482422,
+    "fx_rate_to_eur": 0.9126585744273068
+   },
+   {
+    "session_date": "2026-11-30",
+    "close_native": 151.52000427246094,
+    "fx_rate_to_eur": 0.9179364787956674
+   },
+   {
+    "session_date": "2026-12-01",
+    "close_native": 152.64999389648438,
+    "fx_rate_to_eur": 0.9168423947923352
+   },
+   {
+    "session_date": "2026-12-02",
+    "close_native": 153.4199981689453,
+    "fx_rate_to_eur": 0.9211495946941785
+   },
+   {
+    "session_date": "2026-12-03",
+    "close_native": 149.75,
+    "fx_rate_to_eur": 0.9236168837166343
+   },
+   {
+    "session_date": "2026-12-04",
+    "close_native": 149.91000366210938,
+    "fx_rate_to_eur": 0.9258401999814831
+   },
+   {
+    "session_date": "2026-12-07",
+    "close_native": 149.61000061035156,
+    "fx_rate_to_eur": 0.9203865623561895
+   },
+   {
+    "session_date": "2026-12-08",
+    "close_native": 149.72000122070312,
+    "fx_rate_to_eur": 0.9219988936013277
+   },
+   {
+    "session_date": "2026-12-09",
+    "close_native": 150.11000061035156,
+    "fx_rate_to_eur": 0.9191176470588235
+   },
+   {
+    "session_date": "2026-12-10",
+    "close_native": 147.92999267578125,
+    "fx_rate_to_eur": 0.921234454168586
+   },
+   {
+    "session_date": "2026-12-11",
+    "close_native": 140.0,
+    "fx_rate_to_eur": 0.9242144177449167
+   },
+   {
+    "session_date": "2026-12-14",
+    "close_native": 138.49000549316406,
+    "fx_rate_to_eur": 0.9298865538404315
+   },
+   {
+    "session_date": "2026-12-15",
+    "close_native": 135.6300048828125,
+    "fx_rate_to_eur": 0.9317059536010436
+   },
+   {
+    "session_date": "2026-12-16",
+    "close_native": 134.25,
+    "fx_rate_to_eur": 0.9342301943198804
+   },
+   {
+    "session_date": "2026-12-17",
+    "close_native": 138.60000610351562,
+    "fx_rate_to_eur": 0.9336196433572963
+   },
+   {
+    "session_date": "2026-12-18",
+    "close_native": 141.44000244140625,
+    "fx_rate_to_eur": 0.9342301943198804
+   }
+  ],
+  "RIO": [
+   {
+    "session_date": "2026-10-16",
+    "close_native": 90.31999969482422,
+    "fx_rate_to_eur": 0.888651915044877
+   },
+   {
+    "session_date": "2026-10-19",
+    "close_native": 89.5,
+    "fx_rate_to_eur": 0.8908685968819599
+   },
+   {
+    "session_date": "2026-10-20",
+    "close_native": 88.16000366210938,
+    "fx_rate_to_eur": 0.8916629514043692
+   },
+   {
+    "session_date": "2026-10-21",
+    "close_native": 86.91999816894531,
+    "fx_rate_to_eur": 0.8901548869503294
+   },
+   {
+    "session_date": "2026-10-22",
+    "close_native": 84.13999938964844,
+    "fx_rate_to_eur": 0.8924587237840249
+   },
+   {
+    "session_date": "2026-10-23",
+    "close_native": 83.41999816894531,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-10-26",
+    "close_native": 83.72000122070312,
+    "fx_rate_to_eur": 0.893814801573114
+   },
+   {
+    "session_date": "2026-10-27",
+    "close_native": 85.73999786376953,
+    "fx_rate_to_eur": 0.8968609865470852
+   },
+   {
+    "session_date": "2026-10-28",
+    "close_native": 85.93000030517578,
+    "fx_rate_to_eur": 0.898230485942693
+   },
+   {
+    "session_date": "2026-10-29",
+    "close_native": 83.25,
+    "fx_rate_to_eur": 0.8984725965858041
+   },
+   {
+    "session_date": "2026-10-30",
+    "close_native": 81.88999938964844,
+    "fx_rate_to_eur": 0.8950948800572861
+   },
+   {
+    "session_date": "2026-11-02",
+    "close_native": 82.7300033569336,
+    "fx_rate_to_eur": 0.891583452211127
+   },
+   {
+    "session_date": "2026-11-03",
+    "close_native": 81.62000274658203,
+    "fx_rate_to_eur": 0.894534394847482
+   },
+   {
+    "session_date": "2026-11-04",
+    "close_native": 84.55999755859375,
+    "fx_rate_to_eur": 0.8875477056891807
+   },
+   {
+    "session_date": "2026-11-05",
+    "close_native": 83.16000366210938,
+    "fx_rate_to_eur": 0.8909479686386315
+   },
+   {
+    "session_date": "2026-11-06",
+    "close_native": 83.7300033569336,
+    "fx_rate_to_eur": 0.8956560680698611
+   },
+   {
+    "session_date": "2026-11-09",
+    "close_native": 86.38999938964844,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-11-10",
+    "close_native": 84.54000091552734,
+    "fx_rate_to_eur": 0.8917424647761727
+   },
+   {
+    "session_date": "2026-11-11",
+    "close_native": 84.97000122070312,
+    "fx_rate_to_eur": 0.8987148377819718
+   },
+   {
+    "session_date": "2026-11-12",
+    "close_native": 83.27999877929688,
+    "fx_rate_to_eur": 0.902445627650934
+   },
+   {
+    "session_date": "2026-11-13",
+    "close_native": 82.94999694824219,
+    "fx_rate_to_eur": 0.9048136083966704
+   },
+   {
+    "session_date": "2026-11-16",
+    "close_native": 80.05000305175781,
+    "fx_rate_to_eur": 0.9079353550027238
+   },
+   {
+    "session_date": "2026-11-17",
+    "close_native": 79.47000122070312,
+    "fx_rate_to_eur": 0.91000091000091
+   },
+   {
+    "session_date": "2026-11-18",
+    "close_native": 75.9000015258789,
+    "fx_rate_to_eur": 0.9117432530999271
+   },
+   {
+    "session_date": "2026-11-19",
+    "close_native": 74.69999694824219,
+    "fx_rate_to_eur": 0.9097525473071325
+   },
+   {
+    "session_date": "2026-11-20",
+    "close_native": 72.7300033569336,
+    "fx_rate_to_eur": 0.9099181073703367
+   },
+   {
+    "session_date": "2026-11-23",
+    "close_native": 75.11000061035156,
+    "fx_rate_to_eur": 0.9141603437242891
+   },
+   {
+    "session_date": "2026-11-24",
+    "close_native": 73.19000244140625,
+    "fx_rate_to_eur": 0.9121590805436468
+   },
+   {
+    "session_date": "2026-11-25",
+    "close_native": 74.58000183105469,
+    "fx_rate_to_eur": 0.9144947416552356
+   },
+   {
+    "session_date": "2026-11-27",
+    "close_native": 76.47000122070312,
+    "fx_rate_to_eur": 0.9126585744273068
+   },
+   {
+    "session_date": "2026-11-30",
+    "close_native": 77.29000091552734,
+    "fx_rate_to_eur": 0.9179364787956674
+   },
+   {
+    "session_date": "2026-12-01",
+    "close_native": 77.77999877929688,
+    "fx_rate_to_eur": 0.9168423947923352
+   },
+   {
+    "session_date": "2026-12-02",
+    "close_native": 78.62000274658203,
+    "fx_rate_to_eur": 0.9211495946941785
+   },
+   {
+    "session_date": "2026-12-03",
+    "close_native": 80.1500015258789,
+    "fx_rate_to_eur": 0.9236168837166343
+   },
+   {
+    "session_date": "2026-12-04",
+    "close_native": 80.2699966430664,
+    "fx_rate_to_eur": 0.9258401999814831
+   },
+   {
+    "session_date": "2026-12-07",
+    "close_native": 79.91999816894531,
+    "fx_rate_to_eur": 0.9203865623561895
+   },
+   {
+    "session_date": "2026-12-08",
+    "close_native": 80.05000305175781,
+    "fx_rate_to_eur": 0.9219988936013277
+   },
+   {
+    "session_date": "2026-12-09",
+    "close_native": 81.4000015258789,
+    "fx_rate_to_eur": 0.9191176470588235
+   },
+   {
+    "session_date": "2026-12-10",
+    "close_native": 78.30999755859375,
+    "fx_rate_to_eur": 0.921234454168586
+   },
+   {
+    "session_date": "2026-12-11",
+    "close_native": 79.05999755859375,
+    "fx_rate_to_eur": 0.9242144177449167
+   },
+   {
+    "session_date": "2026-12-14",
+    "close_native": 75.61000061035156,
+    "fx_rate_to_eur": 0.9298865538404315
+   },
+   {
+    "session_date": "2026-12-15",
+    "close_native": 74.95999908447266,
+    "fx_rate_to_eur": 0.9317059536010436
+   },
+   {
+    "session_date": "2026-12-16",
+    "close_native": 74.68000030517578,
+    "fx_rate_to_eur": 0.9342301943198804
+   },
+   {
+    "session_date": "2026-12-17",
+    "close_native": 76.73999786376953,
+    "fx_rate_to_eur": 0.9336196433572963
+   },
+   {
+    "session_date": "2026-12-18",
+    "close_native": 76.69000244140625,
+    "fx_rate_to_eur": 0.9342301943198804
+   }
+  ],
+  "NVDA": [
+   {
+    "session_date": "2026-10-16",
+    "close_native": 214.1300048828125,
+    "fx_rate_to_eur": 0.888651915044877
+   },
+   {
+    "session_date": "2026-10-19",
+    "close_native": 217.08999633789062,
+    "fx_rate_to_eur": 0.8908685968819599
+   },
+   {
+    "session_date": "2026-10-20",
+    "close_native": 216.47000122070312,
+    "fx_rate_to_eur": 0.8916629514043692
+   },
+   {
+    "session_date": "2026-10-21",
+    "close_native": 221.97000122070312,
+    "fx_rate_to_eur": 0.8901548869503294
+   },
+   {
+    "session_date": "2026-10-22",
+    "close_native": 212.2100067138672,
+    "fx_rate_to_eur": 0.8924587237840249
+   },
+   {
+    "session_date": "2026-10-23",
+    "close_native": 210.9600067138672,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-10-26",
+    "close_native": 216.0,
+    "fx_rate_to_eur": 0.893814801573114
+   },
+   {
+    "session_date": "2026-10-27",
+    "close_native": 217.94000244140625,
+    "fx_rate_to_eur": 0.8968609865470852
+   },
+   {
+    "session_date": "2026-10-28",
+    "close_native": 215.3800048828125,
+    "fx_rate_to_eur": 0.898230485942693
+   },
+   {
+    "session_date": "2026-10-29",
+    "close_native": 213.66000366210938,
+    "fx_rate_to_eur": 0.8984725965858041
+   },
+   {
+    "session_date": "2026-10-30",
+    "close_native": 204.63999938964844,
+    "fx_rate_to_eur": 0.8950948800572861
+   },
+   {
+    "session_date": "2026-11-02",
+    "close_native": 202.05999755859375,
+    "fx_rate_to_eur": 0.891583452211127
+   },
+   {
+    "session_date": "2026-11-03",
+    "close_native": 206.69000244140625,
+    "fx_rate_to_eur": 0.894534394847482
+   },
+   {
+    "session_date": "2026-11-04",
+    "close_native": 200.1300048828125,
+    "fx_rate_to_eur": 0.8875477056891807
+   },
+   {
+    "session_date": "2026-11-05",
+    "close_native": 181.60000610351562,
+    "fx_rate_to_eur": 0.8909479686386315
+   },
+   {
+    "session_date": "2026-11-06",
+    "close_native": 186.63999938964844,
+    "fx_rate_to_eur": 0.8956560680698611
+   },
+   {
+    "session_date": "2026-11-09",
+    "close_native": 178.6699981689453,
+    "fx_rate_to_eur": 0.893415527561869
+   },
+   {
+    "session_date": "2026-11-10",
+    "close_native": 168.88999938964844,
+    "fx_rate_to_eur": 0.8917424647761727
+   },
+   {
+    "session_date": "2026-11-11",
+    "close_native": 173.72999572753906,
+    "fx_rate_to_eur": 0.8987148377819718
+   },
+   {
+    "session_date": "2026-11-12",
+    "close_native": 166.19000244140625,
+    "fx_rate_to_eur": 0.902445627650934
+   },
+   {
+    "session_date": "2026-11-13",
+    "close_native": 162.85000610351562,
+    "fx_rate_to_eur": 0.9048136083966704
+   },
+   {
+    "session_date": "2026-11-16",
+    "close_native": 156.13999938964844,
+    "fx_rate_to_eur": 0.9079353550027238
+   },
+   {
+    "session_date": "2026-11-17",
+    "close_native": 155.4600067138672,
+    "fx_rate_to_eur": 0.91000091000091
+   },
+   {
+    "session_date": "2026-11-18",
+    "close_native": 150.9600067138672,
+    "fx_rate_to_eur": 0.9117432530999271
+   },
+   {
+    "session_date": "2026-11-19",
+    "close_native": 145.97999572753906,
+    "fx_rate_to_eur": 0.9097525473071325
+   },
+   {
+    "session_date": "2026-11-20",
+    "close_native": 125.52999877929688,
+    "fx_rate_to_eur": 0.9099181073703367
+   },
+   {
+    "session_date": "2026-11-23",
+    "close_native": 165.0500030517578,
+    "fx_rate_to_eur": 0.9141603437242891
+   },
+   {
+    "session_date": "2026-11-24",
+    "close_native": 155.3800048828125,
+    "fx_rate_to_eur": 0.9121590805436468
+   },
+   {
+    "session_date": "2026-11-25",
+    "close_native": 149.3000030517578,
+    "fx_rate_to_eur": 0.9144947416552356
+   },
+   {
+    "session_date": "2026-11-27",
+    "close_native": 150.49000549316406,
+    "fx_rate_to_eur": 0.9126585744273068
+   },
+   {
+    "session_date": "2026-11-30",
+    "close_native": 152.5500030517578,
+    "fx_rate_to_eur": 0.9179364787956674
+   },
+   {
+    "session_date": "2026-12-01",
+    "close_native": 156.6699981689453,
+    "fx_rate_to_eur": 0.9168423947923352
+   },
+   {
+    "session_date": "2026-12-02",
+    "close_native": 151.72000122070312,
+    "fx_rate_to_eur": 0.9211495946941785
+   },
+   {
+    "session_date": "2026-12-03",
+    "close_native": 150.57000732421875,
+    "fx_rate_to_eur": 0.9236168837166343
+   },
+   {
+    "session_date": "2026-12-04",
+    "close_native": 138.80999755859375,
+    "fx_rate_to_eur": 0.9258401999814831
+   },
+   {
+    "session_date": "2026-12-07",
+    "close_native": 130.8699951171875,
+    "fx_rate_to_eur": 0.9203865623561895
+   },
+   {
+    "session_date": "2026-12-08",
+    "close_native": 129.86000061035156,
+    "fx_rate_to_eur": 0.9219988936013277
+   },
+   {
+    "session_date": "2026-12-09",
+    "close_native": 132.82000732421875,
+    "fx_rate_to_eur": 0.9191176470588235
+   },
+   {
+    "session_date": "2026-12-10",
+    "close_native": 125.56999969482422,
+    "fx_rate_to_eur": 0.921234454168586
+   },
+   {
+    "session_date": "2026-12-11",
+    "close_native": 127.52999877929688,
+    "fx_rate_to_eur": 0.9242144177449167
+   },
+   {
+    "session_date": "2026-12-14",
+    "close_native": 123.62000274658203,
+    "fx_rate_to_eur": 0.9298865538404315
+   },
+   {
+    "session_date": "2026-12-15",
+    "close_native": 119.22000122070312,
+    "fx_rate_to_eur": 0.9317059536010436
+   },
+   {
+    "session_date": "2026-12-16",
+    "close_native": 123.27999877929688,
+    "fx_rate_to_eur": 0.9342301943198804
+   },
+   {
+    "session_date": "2026-12-17",
+    "close_native": 137.77000427246094,
+    "fx_rate_to_eur": 0.9336196433572963
+   },
+   {
+    "session_date": "2026-12-18",
+    "close_native": 141.22000122070312,
+    "fx_rate_to_eur": 0.9342301943198804
+   }
+  ]
+ },
+ "fx_windows_lost": {
+  "2026-09-14": 4,
+  "2026-10-28": 1,
+  "2026-12-11": 1
+ },
+ "year_frozen_prices": {
+  "AIXA.DE": {
+   "sessions": 254,
+   "frozen_pairs": []
+  },
+  "EOG": {
+   "sessions": 251,
+   "frozen_pairs": []
+  },
+  "RIO": {
+   "sessions": 251,
+   "frozen_pairs": []
+  },
+  "NVDA": {
+   "sessions": 251,
+   "frozen_pairs": []
+  }
+ },
+ "split_probe": {
+  "day": "2024-06-10",
+  "closes": {
+   "2024-06-05": 122.44000244140625,
+   "2024-06-06": 120.99800109863281,
+   "2024-06-07": 120.88800048828125,
+   "2024-06-10": 121.79000091552734,
+   "2024-06-11": 120.91000366210938,
+   "2024-06-12": 125.19999694824219,
+   "2024-06-13": 129.61000061035156,
+   "2024-06-14": 131.8800048828125
+  }
+ },
+ "errors": {},
+ "seconds_total": 273.2
+}

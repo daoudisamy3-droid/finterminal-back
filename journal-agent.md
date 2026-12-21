@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 00:05 (Paris) — pilote local (Sonnet) : réparation de la PR `#1303` (D237)
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1303` dirty après la fusion de `#1302`.
+- **Fait** : `main` fusionné dans la branche (conflits sur la file et l'état résolus : D236-4 livrée, D236-5 posée, D237 livrée `#1303`), compteurs régénérés. La CI a sorti un test rouge : la garde de version du cache pinait `v20` quand D237 passe à `v21` (D234 avait pris v20) ; garde mise à jour, motif écrit.
+- **Section `## Pour Daoudi`** ajoutée au corps de la PR. CI verte (pytest + etat) sur `7eb7c5c3`. Pas fusionnée (pilote).
+- **Suite** : après fusion, vérifier `AXP` au MCP (72,2 Md$), puis D236-5.
+
 ## 2026-12-20 23:35 UTC — pilote local (Opus) : D236-4, la règle de la surveillance Yahoo mesurée avant d'être écrite (`#1302`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket. Dernière livrée F160 (front), aucune ligne `F…` `PRÊT` : première dette, D236-4.

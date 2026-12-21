@@ -93,5 +93,129 @@ Aucun critère ne se réécrit après lecture sans le dire.
 
 ## Résultat
 
-*À écrire après la lecture. Les critères ci-dessus sont figés par le premier
-commit de la branche `lot/r116-ipv-cloture`.*
+**Lu le 2026-12-21. C1 et C4 passent, C2 passe d'une façon qui demande une
+explication, C3 est tenu par des erreurs plantées.** La capacité est livrée.
+
+### Ce qui a été lu
+
+| | |
+|---|---:|
+| symboles du panel | **11** |
+| servis par le second fournisseur | **10** |
+| non servi | **`AIXA.DE`** — la seule ligne non américaine |
+| clôtures comparées | **300** (30 séances par symbole) |
+| appels TwelveData | 11 |
+| durée | **109,2 s** |
+
+**Onze et non treize.** Les critères, écrits avant de compter, annonçaient
+treize symboles. Le portefeuille porte six lignes ouvertes et non sept, et
+`AIXA` / `AIXA.DE` se replient sur la MÊME cotation. Le seuil absolu de C1
+(huit) ne bouge pas : c'est lui qui portait le sens.
+
+### C1 — faisabilité : dix sur onze, et le onzième est NOMMÉ
+
+TwelveData sert les dix lignes américaines. **`AIXA.DE` n'a aucun second
+fournisseur**, ce qui est le cas que le critère exigeait de nommer plutôt que
+de taire : une ligne sans second avis sort en `unavailable` avec
+`second_source_silent`, et son `ecart_bps` reste `null`. **Un silence ne se lit
+jamais comme un accord.** La conséquence est dite franchement : un livre qui
+porte des lignes européennes n'est vérifié qu'en partie, et la partie non
+vérifiée est lisible ligne par ligne.
+
+### C2 — la séparation : l'accord est EXACT, et il a fallu le vérifier
+
+Sur les 300 clôtures : **médiane, p95 et p99 à 0,0 point de base, maximum
+0,001 bp** — du bruit de flottant sur un prix servi à six décimales. La
+distribution n'est pas étalée : c'est un pic sur zéro.
+
+**Un accord aussi parfait a deux lectures opposées, et je ne pouvais pas
+conclure sans trancher.** Soit les deux servent la clôture OFFICIELLE, qui est
+un nombre canonique, et l'état sain vaut exactement zéro ; soit TwelveData
+revend la même donnée, et le contrôle ne peut rien attraper.
+
+Le test décisif est le **split**, parce que la docstring du client annonce une
+série « sans dividendes ni splits » là où le fonds lit une série ajustée des
+splits. Mesuré sur `NVDA`, qui s'est divisé 10:1 le 2024-06-10 :
+
+| séance | yfinance | TwelveData | écart |
+|---|---:|---:|---:|
+| 2024-06-07 (avant) | 120,888 | 120,888 | **0,0 bp** |
+| 2024-06-10 (le jour) | 121,790 | 121,790 | **0,0 bp** |
+| 2024-06-11 (après) | 120,910 | 120,910 | **0,0 bp** |
+| 2023-07-21 | 44,309 | 44,309 | **0,0 bp** |
+
+**1 255 séances communes, zéro écart au-delà de 50 bp.** Donc **la série
+TwelveData EST ajustée des splits** : la mention « ni dividendes ni splits »
+porte sur les COLONNES du payload, pas sur l'ajustement des prix. Lire
+l'inverse aurait fait attendre un désaccord systématique du ratio de split, et
+tout seuil posé là-dessus aurait été faux. C'est inscrit dans
+`parse_twelvedata_closes`.
+
+**Ce que cette mesure ne peut PAS établir, et ce n'est pas masqué par un
+verdict** : elle ne distingue pas « deux rapports fidèles d'un nombre
+canonique » de « un nombre revendu deux fois ». Ce qu'elle établit est la
+propriété qui sert : **l'état sain est l'égalité exacte**, donc le seuil est
+d'une netteté rare et tout écart est actionnable. Que l'écart soit *détecté* le
+jour venu suppose que les deux chaînes ne tombent pas en panne à l'identique —
+et cela, aucun contrôle à deux sources ne peut le garantir. Le cas est épinglé
+par un test : **deux séries également figées ne sont pas signalées**, et le
+module ne prétend rien.
+
+Le seuil retenu est **1 point de base**, soit mille fois le bruit mesuré, et il
+reste à des ordres de grandeur sous toute erreur qui vaut d'être criée (un
+facteur 10 vaut 90 000 bp). **Il qualifie le nombre, il ne le remplace pas** :
+`ecart_bps` est servi brut quel que soit le verdict. Et la COMPARAISON arrondit
+à six décimales là où la valeur servie, non — sans quoi un écart posé à
+exactement un point de base sort du flottant à `1,0000000000287557` et tombe du
+mauvais côté du seuil.
+
+### C3 — le contrôle attrape ce pour quoi il existe
+
+Trois erreurs plantées, trois fois signalées (`tests/test_close_verification.py`) :
+
+- **facteur 10** → `disagree`, 90 000 bp ;
+- **facteur 100** → `disagree`, 990 000 bp — le piège de la sous-unité déjà
+  rencontré sur `Adj Close`, un chiffre plausible pour une autre place ;
+- **prix figé** → signalé, et c'est le plus instructif : **la première séance du
+  gel CONCORDE au centime**, donc un contrôle séance par séance ne voit rien.
+  Il faut deux séances consécutives, d'où `frozen_reference_sessions`.
+
+### Ce qui est livré
+
+- `app/services/close_verification.py` — logique pure, sans réseau ni base.
+- `scripts/check_fund_closes.py` — **troisième étape** du job du soir, après la
+  valorisation : elle confronte la clôture RÉELLEMENT retenue par le fonds
+  (`fund_valuation.close_native`), jamais une relecture à elle. Un contrôle qui
+  relirait yfinance de son côté vérifierait sa propre lecture.
+- `fund_close_check` — les deux clôtures stockées à côté du verdict, l'écart se
+  recalcule sans refaire les appels.
+- `/health` et le planificateur — **même seuil d'âge que la valorisation qu'il
+  contrôle**, et c'est voulu : si les deux âges divergent, l'étape de contrôle
+  est morte pendant que la valorisation tourne, ce qu'un contrôle silencieux
+  rend invisible.
+
+**La clôture du fonds n'est jamais corrigée**, et rien ne choisit la « bonne »
+des deux : trancher demanderait un troisième avis que le dépôt n'a pas.
+
+Lancé contre la production le 2026-12-21 : `aucune valorisation a verifier
+(livre vide)`, code 0 — **un livre vide n'est pas une panne**, et le contrôle
+existe avant les positions plutôt qu'après.
+
+### Rejouer
+
+```bash
+railway run python -m scripts.measure_ipv_cloture --fetch   # ~110 s
+python -m scripts.measure_ipv_cloture                       # relit le gel
+python -m scripts.check_fund_closes --dry-run
+```
+
+Gels : `ipv-cloture-brut.json` (les 11 symboles), `ipv-cloture.json` (le
+jugement).
+
+**Un piège de méthode, à mon compte.** La sonde lisait d'abord le portefeuille
+dans Postgres. Sous `railway run`, la variable injectée porte l'hôte INTERNE de
+Railway, qui ne résout que depuis son réseau (`socket.gaierror [Errno 11001]`),
+et mélanger une base locale avec des clés de production fabriquerait un
+environnement que personne ne peut reproduire. Le panel est donc une **liste
+datée**, lue dans la production par les outils du terminal et citée de sa
+source.

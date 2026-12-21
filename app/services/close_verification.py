@@ -1,0 +1,221 @@
+"""Vérifier une clôture du fonds par une SECONDE source — S10-1 (R116).
+
+Logique pure, sans réseau ni base : les deux séries arrivent déjà lues, et ce
+module ne fait que les confronter. C'est la même séparation que
+`app/services/yahoo_line_watch.py` — la mesure se rejoue hors ligne sur un gel.
+
+**Pourquoi ce module existe.** Le fonds fictif valorise ses lignes avec les
+clôtures de yfinance SEUL (`FundBookService.series_for`). Le test qui portait le
+nom de S10, `tests/test_fund_valuation_check.py`, recalcule hors base
+l'arithmétique de `_append_valuation` : il contrôle le CALCUL, pas la SOURCE.
+Recalculer sa propre arithmétique ne révèle aucune erreur de fournisseur.
+
+Mesures : `docs/phase0/ipv-cloture.md`, rejouables par
+`python -m scripts.measure_ipv_cloture`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from typing import Mapping, Sequence
+
+#: Au-delà de quoi un écart est SIGNALÉ, en points de base.
+#:
+#: **Mesuré, pas choisi.** Sur 300 clôtures du panel (11 symboles, 30 séances,
+#: 2026-12-21), l'accord entre yfinance et TwelveData est EXACT : médiane, p95
+#: et p99 à 0,0 bp, maximum **0,001 bp** — soit du bruit de flottant sur un prix
+#: servi à six décimales. Et sur `NVDA`, **1 255 séances communes couvrant le
+#: split 10:1 de juin 2024, zéro écart au-delà de 50 bp** : les deux séries sont
+#: ajustées des splits de la même façon.
+#:
+#: Le seuil est donc posé à **mille fois le bruit observé**, et il reste très
+#: en dessous de toute erreur qui vaut d'être criée : un facteur 10 vaut 90 000
+#: bp, un facteur 100 en vaut 990 000. Un point de base sur un titre à 100 $,
+#: c'est un centime.
+#:
+#: **Et le seuil ne cache jamais le nombre** : `ecart_bps` est servi brut sur
+#: chaque ligne, quel que soit le verdict. Un seuil qui remplace la mesure
+#: serait un verdict ; ici il la QUALIFIE.
+TOLERANCE_BPS = 1.0
+
+AGREE = "agree"
+DISAGREE = "disagree"
+UNAVAILABLE = "unavailable"
+
+#: Le second fournisseur n'a rien servi pour cette séance. **Ce n'est pas un
+#: accord** : `ecart_bps` reste `null`, jamais `0`.
+REASON_SECOND_SILENT = "second_source_silent"
+#: Le fonds lui-même n'a pas de clôture à cette séance — il n'y a rien à
+#: vérifier, et `_append_valuation` l'a déjà compté en `no_close`.
+REASON_NO_REFERENCE = "no_reference_close"
+
+
+@dataclass(frozen=True)
+class CloseCheck:
+    """Une séance, un symbole, deux clôtures — et ce qu'on en dit."""
+
+    symbol: str
+    session_date: date
+    reference_close: float | None
+    second_close: float | None
+    ecart_bps: float | None
+    verdict: str
+    unavailable_reason: str | None
+
+
+def parse_twelvedata_closes(payload: object) -> dict[str, float]:
+    """Les clôtures de TwelveData, par date ISO.
+
+    **Ce parseur vit ICI et pas dans le script de mesure.** La première version
+    le laissait dans `scripts/measure_ipv_cloture.py`, et l'étape de job
+    l'importait de là : une étape de production qui dépend d'un script de
+    mesure, donc deux chemins qui peuvent diverger sans qu'aucun test ne casse.
+    C'est la règle que le dépôt applique déjà à `total_return.py` — une seule
+    implémentation, réexportée, jamais recopiée.
+
+    Trois traits mesurés qu'aucune documentation ne remplace : les valeurs sont
+    des **chaînes**, l'ordre est **descendant**, et le payload ne porte **ni
+    colonne de dividende ni colonne de split**.
+
+    **Attention au sens de ce dernier trait** : il décrit les COLONNES, pas
+    l'ajustement des prix. Mesuré le 2026-12-21 sur `NVDA` — 1 255 séances
+    communes couvrant le split 10:1 de juin 2024, **zéro écart au-delà de
+    50 bp** — la série EST ajustée des splits. Conclure l'inverse de la
+    docstring du client ferait attendre un désaccord systématique du ratio de
+    split, et un seuil posé là-dessus serait faux.
+    """
+    out: dict[str, float] = {}
+    valeurs = (payload or {}).get("values") if isinstance(payload, dict) else None
+    for row in valeurs or []:
+        if not isinstance(row, dict):
+            continue
+        jour = str(row.get("datetime") or "")[:10]
+        brut = row.get("close")
+        if not jour or brut in (None, ""):
+            continue
+        try:
+            out[jour] = float(brut)
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def ecart_bps(reference: float, second: float) -> float | None:
+    """L'écart en points de base, rapporté à la clôture de RÉFÉRENCE.
+
+    La référence est celle que le fonds écrit dans `fund_valuation` : c'est
+    d'elle que l'écart se mesure. Rapporter l'écart au second fournisseur ferait
+    dépendre le chiffre de la source qu'on contrôle, et un fournisseur qui
+    servirait zéro rendrait la division impossible du mauvais côté.
+    """
+    if not reference:
+        return None
+    return (second - reference) / reference * 10_000
+
+
+def check_one(
+    symbol: str,
+    session_date: date,
+    reference: float | None,
+    second: float | None,
+) -> CloseCheck:
+    """Le verdict d'UNE séance. Jamais de correction, jamais de choix."""
+    if reference is None:
+        return CloseCheck(
+            symbol, session_date, None, second, None, UNAVAILABLE, REASON_NO_REFERENCE
+        )
+    if second is None:
+        return CloseCheck(
+            symbol, session_date, reference, None, None, UNAVAILABLE, REASON_SECOND_SILENT
+        )
+    ecart = ecart_bps(reference, second)
+    if ecart is None:
+        return CloseCheck(
+            symbol, session_date, reference, second, None, UNAVAILABLE, REASON_NO_REFERENCE
+        )
+    # La COMPARAISON arrondit, la VALEUR SERVIE non.
+    #
+    # Sans cet arrondi, une différence posée à exactement un point de base sort
+    # du flottant à `1.0000000000287557` et tombe du mauvais côté du seuil : un
+    # désaccord déclaré pour un dix-milliardième de point de base. La frontière
+    # n'a aucun sens à cette précision — le bruit mesuré entre les deux sources
+    # est de 0,001 bp, soit six ordres de grandeur au-dessus.
+    #
+    # Arrondir le verdict et pas la mesure, c'est la même règle que le taux
+    # d'impôt borné de `/quality` : l'écrêtage se voit, il ne se substitue pas
+    # au nombre.
+    verdict = AGREE if round(abs(ecart), 6) <= TOLERANCE_BPS else DISAGREE
+    return CloseCheck(symbol, session_date, reference, second, ecart, verdict, None)
+
+
+def check_series(
+    symbol: str,
+    reference: Mapping[date, float],
+    second: Mapping[date, float],
+) -> list[CloseCheck]:
+    """Toutes les séances que l'UNE OU L'AUTRE sert, triées.
+
+    L'union et non l'intersection : une séance que seul le fonds porte est
+    précisément celle qu'aucun second avis ne couvre, et la taire la ferait
+    passer pour vérifiée.
+    """
+    return [
+        check_one(symbol, jour, reference.get(jour), second.get(jour))
+        for jour in sorted(set(reference) | set(second))
+    ]
+
+
+def frozen_reference_sessions(checks: Sequence[CloseCheck]) -> list[date]:
+    """Les séances où la RÉFÉRENCE ne bouge pas alors que le second avance.
+
+    C'est la panne réaliste d'un fournisseur de prix : il republie la clôture
+    de la veille. Elle ne se voit pas dans l'écart d'UNE séance — les deux
+    sources peuvent s'accorder au centime le premier jour du gel — donc elle
+    demande de regarder DEUX séances consécutives.
+
+    `null` n'est pas `0` ici non plus : une séance dont l'une des deux clôtures
+    manque n'est jamais déclarée figée, faute de pouvoir comparer.
+    """
+    gelees: list[date] = []
+    pistes = [c for c in checks if c.reference_close is not None and c.second_close is not None]
+    for avant, apres in zip(pistes, pistes[1:]):
+        bouge_second = ecart_bps(avant.second_close, apres.second_close)
+        if avant.reference_close == apres.reference_close and (
+            bouge_second is not None and abs(bouge_second) > TOLERANCE_BPS
+        ):
+            gelees.append(apres.session_date)
+    return gelees
+
+
+def summarise(checks: Sequence[CloseCheck]) -> dict[str, object]:
+    """Le compte-rendu, sans verdict d'ensemble.
+
+    `disagreements` porte les séances, pas leur nombre seul : un contrôle qui
+    dit « 3 désaccords » sans dire lesquels n'est pas vérifiable.
+    """
+    desaccords = [c for c in checks if c.verdict == DISAGREE]
+    indisponibles = [c for c in checks if c.verdict == UNAVAILABLE]
+    ecarts = [abs(c.ecart_bps) for c in checks if c.ecart_bps is not None]
+    return {
+        "sessions": len(checks),
+        "compared": len(ecarts),
+        "agreements": sum(1 for c in checks if c.verdict == AGREE),
+        "disagreements": [
+            {
+                "session_date": c.session_date.isoformat(),
+                "symbol": c.symbol,
+                "reference_close": c.reference_close,
+                "second_close": c.second_close,
+                "ecart_bps": c.ecart_bps,
+            }
+            for c in desaccords
+        ],
+        "unavailable": len(indisponibles),
+        "unavailable_reasons": sorted({c.unavailable_reason for c in indisponibles if c.unavailable_reason}),
+        # `null` et non `0` quand rien n'a pu être comparé : un maximum de zéro
+        # dirait « tout concorde » là où on n'a pas pu regarder.
+        "max_abs_bps": max(ecarts) if ecarts else None,
+        "tolerance_bps": TOLERANCE_BPS,
+        "frozen_reference_sessions": [j.isoformat() for j in frozen_reference_sessions(checks)],
+    }

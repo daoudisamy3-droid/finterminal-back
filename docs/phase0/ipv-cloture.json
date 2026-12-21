@@ -1,0 +1,71 @@
+{
+ "panel": 11,
+ "servis_par_le_second": 10,
+ "comparables": 10,
+ "symbols_sans_second": [
+  "AIXA.DE"
+ ],
+ "points_compares": 300,
+ "median_abs_bps": 0.0,
+ "p95_abs_bps": 0.0,
+ "p99_abs_bps": 0.0,
+ "max_abs_bps": 0.001,
+ "par_symbole": {
+  "ADBE": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "BSX": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "EOG": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "MPWR": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "NAVN": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "PODD": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "RIO": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "RS": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "TMDX": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 30
+  },
+  "TTAN": {
+   "median": 0.0,
+   "max": 0.001,
+   "n": 30
+  }
+ },
+ "seconds_total": 109.2,
+ "twelvedata_calls": 11,
+ "verdicts": {
+  "C1": true,
+  "C4": true
+ }
+}

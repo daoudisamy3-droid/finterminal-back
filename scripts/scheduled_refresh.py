@@ -96,6 +96,7 @@ from app.db.models import (
     FailsToDeliverFile,
     FinancialMetrics,
     ForeignReportCheck,
+    FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
     PresentedStatements,
@@ -133,6 +134,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # porterait un `recorded_at` du jour, et le planificateur croirait le
     # jeu frais — ce qui vieillit est la donnée, pas son écriture.
     "fund_valuation": FundValuation.session_date,
+    "fund_close_check": FundCloseCheck.session_date,
     # Même raison que dans `/health` : ce qui vieillit ici est la DATE DE
     # VÉRIFICATION, pas l'instantané — une liste inchangée depuis 16 mois
     # (AFSC) n'écrit rien et ne doit pas pour autant paraître périmée.

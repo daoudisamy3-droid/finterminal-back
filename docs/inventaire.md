@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 162 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 186 |
+| Modules de `app/services/` | 187 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 44 |
-| Modules sans fiche de décision (`docs/*.md`) | 1 |
+| Tables (`app/db/models.py`) | 45 |
+| Modules sans fiche de décision (`docs/*.md`) | 2 |
 
 ## Routes HTTP
 
@@ -351,6 +351,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cboe` |
 | `app.services.cftc` |
 | `app.services.cik_resolution` |
+| `app.services.close_verification` |
 | `app.services.closing_quote` |
 | `app.services.comment_letters` |
 | `app.services.committee_claims` |
@@ -568,6 +569,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `financial_metrics` | `FinancialMetrics` |
 | `foreign_report_checks` | `ForeignReportCheck` |
 | `foreign_reports` | `ForeignReport` |
+| `fund_close_check` | `FundCloseCheck` |
 | `fund_position` | `FundPosition` |
 | `fund_proposal` | `FundProposal` |
 | `fund_refusal` | `FundRefusal` |
@@ -595,6 +597,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
+| `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 
 ## Écritures laissées hors de la planification

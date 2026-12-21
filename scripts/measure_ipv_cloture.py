@@ -25,37 +25,54 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# Le parseur et l'ecart vivent dans le SERVICE : la mesure les reexporte
+# plutot que de les recopier, pour que la mesure et la production ne
+# puissent pas diverger.
+from app.services.close_verification import (  # noqa: E402
+    ecart_bps,
+    parse_twelvedata_closes as _closes_twelvedata,
+)
+
 BRUT = Path("docs/phase0/ipv-cloture-brut.json")
 OUT = Path("docs/phase0/ipv-cloture.json")
 
 #: Les 30 dernières séances closes, comme `series_for` les borne.
 SESSIONS = 30
-#: C1 : au moins 8 des 13 symboles servis par le second fournisseur.
+#: Le panel, FIGÉ, et lu dans la production le 2026-12-21 par les outils MCP
+#: `portfolio_summary` et `watchlist` — pas dans la base.
+#:
+#: **Pourquoi pas la base.** La première version appelait
+#: `scripts.snapshot_estimates.portfolio_symbols()`, donc Postgres. Sous
+#: `railway run` la variable injectée porte l'hôte INTERNE de Railway, qui ne
+#: résout que depuis son réseau : `socket.gaierror [Errno 11001]`. Et la
+#: contourner en mélangeant une base locale avec des clés de production
+#: fabriquerait un environnement que personne ne peut reproduire. Une mesure
+#: qui dépend de la base de production est de toute façon fragile : le panel
+#: est une LISTE DATÉE, citée de sa source.
+#:
+#: **Onze et non treize.** Les critères, écrits avant de compter, annonçaient
+#: treize symboles. Le portefeuille porte 6 lignes ouvertes et non 7, et
+#: `AIXA` / `AIXA.DE` se replient sur la MÊME cotation
+#: (`resolve_quote_ticker`), donc le panel distinct en compte onze. Le seuil
+#: absolu de C1 ne bouge pas — c'est lui qui portait le sens.
+PANEL: tuple[str, ...] = (
+    # Portefeuille, lignes ouvertes (`portfolio_summary`, 2026-12-21).
+    "RIO",
+    "AIXA.DE",
+    "EOG",
+    "TMDX",
+    "TTAN",
+    # Liste de suivi (`watchlist`, 2026-12-21).
+    "BSX",
+    "ADBE",
+    "PODD",
+    "NAVN",
+    "RS",
+    "MPWR",
+)
+#: C1 : au moins 8 des 11 symboles servis par le second fournisseur.
 C1_MIN_SYMBOLS = 8
 C4_SECONDS = 300
-
-
-def _closes_twelvedata(payload: Any) -> dict[str, float]:
-    """Les clôtures de TwelveData, par date ISO.
-
-    Trois traits mesurés que la docstring du client nomme et qu'il faut
-    reproduire ici : les valeurs sont des CHAÎNES, l'ordre est DESCENDANT, et
-    il n'y a ni dividendes ni splits. Le dernier est le point sensible du lot :
-    si la série est BRUTE quand `series_for` lit une série ajustée des splits,
-    les deux divergent du ratio de split — un désaccord systématique et
-    explicable, qu'il faut voir avant de poser un seuil.
-    """
-    out: dict[str, float] = {}
-    for row in ((payload or {}).get("values") or []):
-        jour = (row.get("datetime") or "")[:10]
-        brut = row.get("close")
-        if not jour or brut in (None, ""):
-            continue
-        try:
-            out[jour] = float(brut)
-        except (TypeError, ValueError):
-            continue
-    return out
 
 
 def _closes_yfinance(rows: Any) -> dict[str, float]:
@@ -68,33 +85,17 @@ def _closes_yfinance(rows: Any) -> dict[str, float]:
     return out
 
 
-def ecart_bps(reference: float, second: float) -> float | None:
-    """L'écart en points de base, rapporté à la clôture de RÉFÉRENCE.
-
-    La référence est celle du fonds (yfinance) : c'est elle qui est écrite dans
-    `fund_valuation`, donc c'est d'elle que l'écart se mesure. Rapporter au
-    second fournisseur ferait dépendre le chiffre de la source qu'on contrôle.
-    """
-    if not reference:
-        return None
-    return (second - reference) / reference * 10_000
-
-
 async def fetch() -> None:
     from app.cache import Cache
-    from app.routes.portfolio import CASH_TICKER
-    from app.services.estimates_snapshot import capture_symbols
     from app.config import TWELVEDATA_API_KEY
+    from app.services.ticker_mapping import resolve_quote_ticker
     from app.services.twelvedata import TwelveDataClient
     from app.services.yfinance_service import YFinanceService
-    from scripts.snapshot_estimates import portfolio_symbols, watchlist_symbols
-    from app.services.ticker_mapping import resolve_quote_ticker
 
     if not TWELVEDATA_API_KEY:
         print("TWELVEDATA_API_KEY absente : lancer sous `railway run`.", flush=True)
         raise SystemExit(1)
-    held = await portfolio_symbols()
-    symbols = capture_symbols(held, await watchlist_symbols(), cash_ticker=CASH_TICKER)
+    symbols = PANEL
     cache = Cache()
     yf = YFinanceService(cache)
     td = TwelveDataClient(TWELVEDATA_API_KEY, cache)

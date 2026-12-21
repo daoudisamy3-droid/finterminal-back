@@ -163,6 +163,7 @@ from app.db.models import (
     FinancialMetrics,
     ForeignReportCheck,
     FundPosition,
+    FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
     PresentedStatements,
@@ -256,6 +257,7 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # un `recorded_at` du jour sur une valorisation vieille de cinq séances, et
     # l'âge se lirait « 0 ». Ce qui vieillit, c'est la donnée, pas l'écriture.
     "fund_valuation": FundValuation.session_date,
+    "fund_close_check": FundCloseCheck.session_date,
     # Listes d'exclusion : la date de VÉRIFICATION, jamais l'instantané.
     # On n'écrit un instantané que si le fichier a changé, et le fichier
     # public d'AFSC n'a pas bougé depuis 16 mois : un seuil sur

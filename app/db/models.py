@@ -2896,3 +2896,55 @@ class TenKSection(Base):
     items = Column(Text, nullable=True)
     # `TypeError: …` tel que levé, 300 caractères au plus ; nul quand le 10-K est lu.
     error = Column(String, nullable=True)
+
+
+class FundCloseCheck(Base):
+    """Une clôture du fonds confrontée à un SECOND fournisseur — S10-1 (R116).
+
+    Le livre valorise ses lignes avec yfinance SEUL. Le test qui portait le nom
+    de S10 recalculait l'arithmétique du fonds hors base : il contrôlait le
+    CALCUL, pas la SOURCE. Cette table porte le second avis.
+
+    **La clôture du fonds n'est JAMAIS corrigée.** L'écart est une mesure, pas
+    un arbitrage : `fund_valuation.close_native` reste ce qu'il est, et c'est
+    ici que le désaccord se lit. Choisir la « bonne » des deux demanderait un
+    troisième avis que le dépôt n'a pas.
+
+    `UniqueConstraint(session_date, symbol)` porte l'idempotence, comme
+    `fund_valuation` : une seconde exécution le même soir ne double pas la
+    ligne. Par SYMBOLE et non par position — deux positions sur le même titre
+    partagent la même clôture, donc le même contrôle.
+
+    `ecart_bps` est `null` et non `0` quand une des deux clôtures manque : un
+    zéro dirait que les deux concordent là où l'on n'a pas pu comparer.
+    """
+
+    __tablename__ = "fund_close_check"
+    __table_args__ = (
+        UniqueConstraint(
+            "session_date", "symbol", name="uq_fund_close_check_session_symbol"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    # La séance contrôlée, et la colonne que lit le bloc `freshness` de
+    # `/api/v1/health`. Pas la date du contrôle : ce qu'on surveille est qu'une
+    # séance valorisée ait bien reçu son second avis.
+    session_date = Column(Date, nullable=False, index=True)
+    symbol = Column(String, nullable=False)
+    quote_symbol = Column(String, nullable=False)
+
+    # Les DEUX clôtures sont stockées à côté du verdict : l'écart se recalcule
+    # sans refaire les appels, comme les trois composantes de la liquidité
+    # nette et les trois termes de `fund_valuation`.
+    reference_close = Column(Float, nullable=True)
+    second_close = Column(Float, nullable=True)
+    second_source = Column(String, nullable=False)
+    ecart_bps = Column(Float, nullable=True)
+    verdict = Column(String, nullable=False)
+    unavailable_reason = Column(String, nullable=True)
+
+    checked_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )

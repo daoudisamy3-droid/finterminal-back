@@ -927,6 +927,18 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # TEMPS que ses tables, et sur sa propre colonne
         # (`fund_valuation.session_date`), qu'aucun autre jeu ne partage.
         "fund_valuation",
+        # Le SECOND avis sur ces mêmes clôtures (S10-1, R116) : il entre EN
+        # MÊME TEMPS que sa table et son étape de job, et sur sa propre
+        # colonne (`fund_close_check.session_date`), qu'aucun autre jeu ne
+        # partage. Pas d'ordinal ici à dessein : deux branches ajoutent un
+        # jeu en parallèle, donc le rang serait faux selon l'ordre de
+        # fusion — c'est le même défaut que les compteurs d'outils MCP que
+        # ce dépôt a déjà payé quatre fois.
+        #
+        # Son seuil est celui de la valorisation qu'il contrôle, et c'est
+        # voulu : si les deux âges divergent, c'est que l'étape de contrôle
+        # est morte pendant que la valorisation tourne.
+        "fund_close_check",
         # Listes d'exclusion éthique : le DIXIÈME jeu, et le premier dont la
         # colonne d'âge ne porte pas la donnée servie mais la date de
         # VÉRIFICATION (`exclusion_source_state.last_checked_on`). On n'écrit un

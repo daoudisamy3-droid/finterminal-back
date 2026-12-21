@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 162 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 187 |
+| Modules de `app/services/` | 188 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 45 |
-| Modules sans fiche de décision (`docs/*.md`) | 2 |
+| Tables (`app/db/models.py`) | 46 |
+| Modules sans fiche de décision (`docs/*.md`) | 3 |
 
 ## Routes HTTP
 
@@ -513,6 +513,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.xirr` |
 | `app.services.yahoo_discovery` |
 | `app.services.yahoo_global_screener` |
+| `app.services.yahoo_line_watch` |
 | `app.services.yahoo_splits` |
 | `app.services.yf_fundamentals` |
 | `app.services.yf_ttm` |
@@ -592,6 +593,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `transactions` | `Transaction` |
 | `universe` | `Universe` |
 | `watchlist` | `WatchlistItem` |
+| `yahoo_line_watch` | `YahooLineWatch` |
 
 ## Modules sans fiche de décision (`docs/*.md`)
 
@@ -599,6 +601,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
+| `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification
 

@@ -106,6 +106,7 @@ from app.db.models import (
     TenKSectionCheck,
     ThirteenFBreadth,
     Universe,
+    YahooLineWatch,
 )
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
@@ -124,6 +125,10 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "thirteenf_breadth": ThirteenFBreadth.snapshot_date,
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
+    # D236-5 : ce qui vieillit est NOTRE passage, pas une date publiée par
+    # Yahoo — ses états n'en portent aucune. Même décision que
+    # `macro_regime_stress.computed_on`.
+    "yahoo_line_watch": YahooLineWatch.checked_on,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
     "discovery_metrics_insiders": DiscoveryMetrics.insider_snapshot_date,
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,

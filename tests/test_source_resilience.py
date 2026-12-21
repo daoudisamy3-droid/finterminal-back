@@ -994,6 +994,13 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # La saisie à la main (lot 26-1) : le seul jeu qu'aucun job n'écrit.
         # Daté par la dernière OPÉRATION (`transactions.date`).
         "transactions_entry",
+        # Lignes que Yahoo ne sert plus (D236-5) : le DIX-NEUVIÈME, entré EN
+        # MÊME TEMPS que sa table et son étape de job. Daté par le jour de la
+        # SURVEILLANCE (`yahoo_line_watch.checked_on`) et non par le dépôt que
+        # la ligne traduit : on mesure si la SOURCE sert encore le libellé,
+        # donc c'est notre passage qu'il faut dater, pas la publication de
+        # l'émetteur. Colonne qu'aucun autre jeu ne partage.
+        "yahoo_line_watch",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

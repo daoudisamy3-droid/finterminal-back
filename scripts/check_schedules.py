@@ -103,7 +103,7 @@ from app import config  # noqa: F401
 from app.db import database as db_module
 from app.db.models import SchedulerRun
 from app.log_redaction import install_secret_redaction
-from app.routes.health import _freshness, _watchdog
+from app.routes.health import _freshness, _watchdog, _yahoo_lines
 from app.services.scheduled_refresh import WATCHDOG, WITNESS, Job, next_run_after
 
 logger = logging.getLogger("check_schedules")
@@ -466,6 +466,42 @@ async def _record(
         logger.warning("trace `scheduler_runs` du surveillant non écrite (%s)", exc)
 
 
+
+def yahoo_lines_state(block: dict[str, Any]) -> tuple[bool | None, str]:
+    """(une ligne vient-elle de disparaître ?, la ligne à journaliser) — D236-5.
+
+    Même forme que `watcher_state` : ce script ne RECALCULE rien, il lit le
+    bloc que sert `/api/v1/health` et le juge. Un second calcul finirait par
+    diverger sans que rien ne le dise.
+
+    **Seule une disparition NOUVELLE rend `True`.** Une ligne absente depuis
+    des semaines est servie, comptée et journalisée, mais ne rougit pas le
+    service : un rouge que personne ne peut éteindre en relançant quoi que ce
+    soit est l'alarme que `health.py` nomme destructrice de toutes les autres
+    — même décision que l'arriéré amont, et pour la même raison.
+
+    `None` quand le bloc n'a rien à juger : jamais vu, ou base illisible. Un
+    `False` dirait « rien n'a disparu » là où on n'a pas pu regarder.
+    """
+    if not isinstance(block, dict) or block.get("checked_on") is None:
+        return None, "lignes Yahoo | INDÉCIDABLE | aucun passage écrit"
+    gone = block.get("disappeared")
+    absent = block.get("absent_everywhere") or []
+    unjudged = block.get("not_judged") or []
+    if gone is None:
+        return None, "lignes Yahoo | INDÉCIDABLE | bloc illisible"
+    detail = (
+        f"{len(absent)} absente(s) partout, {len(unjudged)} non jugée(s), "
+        f"passage du {block['checked_on']}"
+    )
+    if gone:
+        return True, (
+            "lignes Yahoo | DISPARUES DEPUIS LE PASSAGE PRÉCÉDENT : "
+            + ", ".join(gone)
+            + f" | {detail}"
+        )
+    return False, f"lignes Yahoo | rien de neuf | {detail}"
+
 def main(argv: list[str] | None = None) -> int:
     started_at = datetime.now(timezone.utc)
     install_secret_redaction()
@@ -523,6 +559,10 @@ async def _watch(*, as_json: bool, started_at: datetime) -> int:
     else:
         bucket = {True: alerts, False: healthy, None: undecided}[silent]
         bucket.append(f"watchdog_witness | {line}")
+    # Les lignes que Yahoo ne sert plus (D236-5), lues dans le MÊME bloc que
+    # sert `/health` — jamais recalculées ici.
+    fresh_loss, yahoo_line = yahoo_lines_state(await _yahoo_lines())
+    {True: alerts, False: healthy, None: undecided}[fresh_loss].append(yahoo_line)
     for line in alerts:
         logger.error("SURVEILLANCE | %s", line)
     for line in arriere:

@@ -1,0 +1,66 @@
+{
+ "read_at": "2026-12-21T01:45:47.847345+00:00",
+ "capital_eur": 10000.0,
+ "assumed_fee_rate": 0.01,
+ "empty_book": {
+  "cash_eur": 10000.0,
+  "value_eur": 10000.0,
+  "cash_equals_capital": true
+ },
+ "after_one_entry": {
+  "notional_eur": 1000.0,
+  "cash_eur": 8990.0,
+  "expected_if_fee_charged": 8990.0,
+  "fee_charged_on_buy": true
+ },
+ "round_trip_flat": {
+  "cash_eur": 9990.0,
+  "cost_charged_eur": 10.0,
+  "one_fee_eur": 10.0,
+  "two_fees_eur": 20.0,
+  "fees_charged": 1.0
+ },
+ "sell_fee_gap_by_line_size": [
+  {
+   "line_weight": 0.05,
+   "notional_eur": 500.0,
+   "cash_after_round_trip_eur": 9995.0,
+   "sell_fee_not_charged_eur": 5.0,
+   "share_of_fund": 0.0005
+  },
+  {
+   "line_weight": 0.1,
+   "notional_eur": 1000.0,
+   "cash_after_round_trip_eur": 9990.0,
+   "sell_fee_not_charged_eur": 10.0,
+   "share_of_fund": 0.001
+  },
+  {
+   "line_weight": 0.2,
+   "notional_eur": 2000.0,
+   "cash_after_round_trip_eur": 9980.0,
+   "sell_fee_not_charged_eur": 20.0,
+   "share_of_fund": 0.002
+  }
+ ],
+ "uncovered_purchase": {
+  "notional_eur": 20000.0,
+  "verdict": "BLOCK",
+  "codes": [
+   "insufficient_cash",
+   "line_limit",
+   "sector_limit",
+   "fee_unknown"
+  ],
+  "blocks_on_cash": true
+ },
+ "stored_balance": {
+  "tables": {
+   "FundProposal": 10,
+   "FundPosition": 18,
+   "FundValuation": 10,
+   "FundRefusal": 7
+  },
+  "any_cash_column": []
+ }
+}

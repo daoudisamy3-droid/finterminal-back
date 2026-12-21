@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 10:45 UTC — pilote local (Opus) : F161 livrée (`front#313`), file mise à jour (`#1320`)
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR ouverte ; `#1316` et `#1317` sans réponse.
+- **Trouvé** : `front#313` (F161) fusionnée à 10:33 UTC par le pilote ; le réveil précédent s'était arrêté avant la PR back.
+- **Fait** : `#1320` passe F161 `LIVRÉ` (file et état). Pas fusionnée (pilote).
+- **Obstacle** : disque du poste toujours à 0 Mo libre ; il avait déjà coupé la vérification locale de `front#313`. À libérer avant un réveil qui lance la suite de tests.
+- **Au réveil suivant** : D239 (divisions dans le fonds fictif, demande Opus), puis la ligne front suivante.
+
 ## 2026-12-21 09:45 UTC — pilote local (Sonnet) : D240 (`#1319`), taux de change non lu
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR ; `#1316` et `#1317` sans réponse.

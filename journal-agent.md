@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 03:02 (Paris) — pilote local (Opus) : `#1308` (R115) réparée
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1308` ouverte à 01:39 UTC, déjà `dirty` (base antérieure à `#1306`) : aucune CI.
+- **Fait** : `main` fusionné dans la branche ; R115 garde sa ligne LIVRÉ, R116 et R117 celles de `main` ; `pr` de R115 mis à `#1308` dans l'état ; compteurs rédérivés (11 dettes = 9 + D239 + D240) ; inventaire régénéré. `## Pour Daoudi` ajoutée au corps (elle manquait).
+- **Mesuré** : 234 tests locaux verts ; CI verte (pytest + etat) sur `939813d3`, `clean`. Pas fusionnée (pilote).
+- **Vu** : `#1309` (R114) ouverte à 01:53 UTC par un autre réveil pendant que mon verrou était posé ; non touchée.
+- **Au réveil suivant** : `#1309` une fois `#1308` fusionnée (mêmes fichiers d'état, probablement `dirty`) ; puis R89 en Opus.
+
 ## 2026-12-21 02:40 (Paris) — pilote local (Sonnet) : `#1304` fermée en doublon, R89 passée à Opus
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1306` fusionnée à 01:37 UTC.

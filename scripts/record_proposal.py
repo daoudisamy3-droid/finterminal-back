@@ -187,6 +187,29 @@ def _render_gate(gate: dict[str, Any]) -> None:
             + (f"{sector_after:.2%}" if sector_after is not None else "—")
             + f"  ·  liquidités après : {weights['cash_after_eur']:.2f} €"
         )
+    # R114 : la trésorerie qui a PRODUIT ce verdict, et non le seul verdict.
+    # `insufficient_cash` se décide sur ces trois nombres ; les afficher permet
+    # de refaire la soustraction à l'écran, sans relire le code ni la base.
+    cash = gate.get("cash")
+    if cash is not None:
+        solde = cash["cash_eur"]
+        flux = cash["cash_flows_total_eur"]
+        print(
+            "  trésorerie : capital "
+            f"{cash['capital_eur']:.2f} €"
+            + (f"  {flux:+.2f} € de flux" if flux is not None else "  flux INCONNU")
+            + (f"  =  {solde:.2f} €" if solde is not None else "  =  INCONNU")
+            + ("" if cash["reconciles"] is not False else "  ← NE REFERME PAS")
+        )
+        conv = cash["fee_convention"]
+        if conv["round_trip_fees_charged"] < conv["round_trip_fees_real"]:
+            # Mesuré en R114 : l'hypothèse de `#714` est prudente à l'achat et
+            # OPTIMISTE à la vente. Le dire ici, devant celui qui décide.
+            print(
+                f"  frais : {conv['assumed_fee_rate']:.2%} prélevé à l'ACHAT seul "
+                f"({conv['round_trip_fees_charged']} frais par aller-retour au lieu "
+                f"de {conv['round_trip_fees_real']}) — dette D241"
+            )
     for reason in gate["reasons"]:
         print(f"  {reason['verdict']:<6} {reason['code']} : {reason['detail']}")
 

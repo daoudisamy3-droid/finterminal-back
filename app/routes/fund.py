@@ -40,6 +40,7 @@ from app.services.fund_book import (
     build_book_payload,
     build_journal_payload,
     build_refusals_payload,
+    build_attribution_payload,
     build_scorecard_payload,
     read_refusals,
     read_rows,
@@ -296,3 +297,42 @@ async def get_fund_committee_ranking(
         return _unavailable()
     data = serve_ranking(ranking, agent=agent, limit=limit)
     return {"source": "committee_verdict", "data": data, "family": FAMILY}
+
+
+@router.get("/attribution")
+async def get_fund_attribution(request: Request) -> dict[str, Any]:
+    """D'où vient la variation de valeur : effet PRIX et effet CHANGE (S3-1).
+
+    **Aucun verdict.** La décomposition dit d'où vient la variation, jamais si
+    elle est bonne. Et elle ne corrige rien : `fund_valuation` reste ce qu'il
+    est, ligne par ligne.
+
+    `residual_eur` est servi **comme un champ**, et il doit être nul par
+    construction sur ce livre, qui ne détient que des actions au comptant.
+    L'identité est exacte — `effet_prix + effet_change = ΔV` — donc un résidu
+    au-dessus de `residual_tolerance_eur` est un défaut de code ou de données,
+    jamais une subtilité de marché. C'est pourquoi il est exposé plutôt que
+    vérifié en silence : un contrôle qu'on ne peut pas lire n'en est pas un.
+
+    **Le piège est dans la spécification, pas dans le code.** S3 écrit sa
+    formule en divisant par `X` = unités de devise par euro ; la base stocke
+    l'inverse (`fx_rate_to_eur` MULTIPLIE). Appliquée à la lettre, la formule
+    inverserait le signe de l'effet de change sur toute ligne non-euro — et
+    refermerait quand même la variation totale à peu près.
+
+    Aucun prix reporté : une séance sans clôture n'a pas de décomposition et le
+    dit (`unavailable_reason`), au lieu de porter des effets à zéro qui se
+    seraient additionnés aux totaux.
+
+    200 toujours. Livre vide ⇒ `lines: []`, ce qui est un fait et non une panne.
+    """
+    try:
+        _, positions, valuations = await read_rows(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/attribution : lecture impossible : %s", e)
+        return _unavailable()
+
+    data = build_attribution_payload(
+        positions, valuations, as_of=last_closed_session_date()
+    )
+    return {"source": "fund_attribution", "data": data, "family": FAMILY}

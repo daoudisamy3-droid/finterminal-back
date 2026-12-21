@@ -64,6 +64,11 @@ from app.services.fund_journal import (
     position_status,
     quantity_for,
 )
+from app.services.pnl_attribution import (
+    Attribution,
+    attribute_series,
+    summarise,
+)
 from app.services.fund_scorecard import build_scorecard, exposed_on
 from app.services.portfolio_performance import benchmark_eur_levels
 from app.services.risk import last_closed_session_date, parse_closes
@@ -349,6 +354,56 @@ def build_scorecard_payload(
         as_of=as_of,
         benchmark_symbol=PORTFOLIO_BENCHMARK["symbol"],
     )
+
+
+def build_attribution_payload(
+    positions: Sequence[Mapping[str, Any]],
+    valuations: Sequence[Mapping[str, Any]],
+    *,
+    as_of: date,
+) -> dict[str, Any]:
+    """Décomposition du P&L par ligne — enveloppe avec les types de la base.
+
+    Même raison d'être que `build_scorecard_payload` : les helpers de typage
+    sont privés à ce module, et la route n'a pas à les importer. Une couche qui
+    emprunte le privé d'une autre finit par diverger de lui sans qu'aucun test
+    ne casse.
+    """
+    par_position: dict[Any, list[dict[str, Any]]] = {}
+    for row in _typed_valuations(valuations):
+        par_position.setdefault(row.get("position_id"), []).append(row)
+
+    lignes: list[dict[str, Any]] = []
+    toutes: list[Attribution] = []
+    for position in _typed_positions(positions):
+        serie = par_position.get(position.get("id")) or []
+        if not serie:
+            continue
+        attributions = attribute_series(serie, position.get("quantity"))
+        toutes.extend(attributions)
+        lignes.append(
+            {
+                "position_id": position.get("id"),
+                "symbol": position.get("symbol"),
+                "currency": serie[0].get("currency"),
+                "summary": summarise(attributions),
+                "sessions": [a.to_dict() for a in attributions],
+            }
+        )
+
+    return {
+        "as_of": as_of.isoformat(),
+        "lines": lignes,
+        "totals": summarise(toutes),
+        "convention": {
+            # L'asymétrie est un CHOIX de S3, servi pour rester lisible.
+            "price_effect": "quantite x (P(t) - P(t-1)) x R(t-1)",
+            "fx_effect": "quantite x P(t) x (R(t) - R(t-1))",
+            "fx_rate_meaning": "euros par unite de devise (il MULTIPLIE)",
+            "cross_term_belongs_to": "fx_effect",
+            "residual_is_zero_by_construction": True,
+        },
+    }
 
 
 def benchmark_price_returns(

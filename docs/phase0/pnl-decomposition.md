@@ -103,5 +103,131 @@ pour que l'arbitrage soit lisible plutôt qu'enfoui.
 
 ## Résultat
 
-À écrire après la lecture. Les critères ci-dessus sont figés par le premier
-commit de la branche `lot/r115-pnl-decomposition`.
+**Lu le 2026-12-21. C1 passe, C3 ÉCHOUE — et son échec est le plus instructif
+des deux.**
+
+### C1 — l'identité referme sur du réel
+
+| symbole | séances décomposées | referme | résidu max |
+|---|---:|:---:|---:|
+| `AIXA.DE` (EUR) | 44 | oui | **0,00** |
+| `EOG` (USD) | 44 | oui | 1,26e-12 |
+| `RIO` (USD) | 44 | oui | 8,67e-13 |
+| `NVDA` (USD) | 44 | oui | **3,03e-12** |
+| **total** | **176** | **oui** | **3,03e-12** |
+
+Pour une tolérance de **1e-9 €**, soit trois cents fois le pire résidu observé.
+Le résidu ne vaut pas zéro par chance numérique : l'identité est algébrique,
+et ce qui reste est l'arrondi du flottant, rien d'autre.
+
+**L'effet de change de la ligne en euros est EXACTEMENT 0,00 €**, pas « proche
+de zéro ». C'est le contrôle qui prouve que l'effet de change ne capte que le
+change : si la répartition fuyait, une ligne dont le taux vaut 1,0 aux deux
+séances en porterait la trace.
+
+### C1 a d'abord ÉCHOUÉ, et le seuil n'a pas bougé
+
+Première lecture : **92 séances sur les 100 exigées**. Le réflexe aurait été de
+ramener le seuil à 90, puisque tout refermait déjà. Il n'a pas bougé, et la
+cause a été cherchée.
+
+Elle n'était pas celle qu'on croyait. **La BCE sert 7 jours en 23 s et expire
+au-delà de 60** (timeout client 30 s), avec des HTTP 504 ; le découpage en
+fenêtres de dix jours a donc été ajouté. Mais le découpage n'a pas suffi : les
+lignes en dollars s'arrêtaient au **18/11**, un mois avant la dernière séance,
+ce qui ressemblait trait pour trait à une **source périmée**.
+
+Interrogée seule, la BCE sert pourtant le **2026-12-18 à 1,0704** et **22 taux**
+sur la fenêtre qui manquait. La source n'est pas périmée : elle est capricieuse
+ce jour-là. Avec quatre essais par fenêtre, le panel est passé à **176
+séances** et C1 est satisfait **tel qu'écrit**.
+
+Les fenêtres perdues sont **servies** dans le gel (`fx_windows_lost`) plutôt
+que tues : `2026-09-14` a résisté aux quatre essais, `2026-10-28` et
+`2026-12-11` ont cédé au second. Un trou de change tu ressemble à un jour férié
+TARGET, et le fixing n'existant réellement pas certains jours, rien ne les
+distinguerait.
+
+**Le job, lui, ne rencontre jamais ce mur** : `_fx_to_eur` demande **un seul
+jour**. C'est la sonde, qui demande une fenêtre, qui l'a trouvé — et c'est ce
+qui a mené aux deux dettes ci-dessous.
+
+### C3 — le cas « place fermée » N'EXISTE PAS sur ce chemin
+
+**Zéro couple de clôtures identiques consécutives sur 1 007 séances réelles**,
+quatre cotations, un an. Le critère est donc **en échec tel qu'écrit**, et c'est
+une mesure et non un raté.
+
+La raison est structurelle, et elle corrige la façon dont S3 pose le problème :
+**une place fermée ne produit pas un prix figé, elle produit un TROU.** yfinance
+n'émet pas de barre pour une séance non cotée, et `fund_valuation` refuse de
+reporter la veille (`no_close`). La séance manque donc, et la décomposition la
+compare à la dernière séance **réellement cotée** — ce qu'un test épingle : un
+lundi se compare au vendredi, pas à un dimanche qui n'existe pas.
+
+Le cas `P(t) = P(t−1)` reste traité par le module, et c'est voulu : l'effet prix
+y vaut **0 et non `null`** (`null ≠ 0` — un prix inchangé est une mesure), et
+l'effet de change reste non nul puisque l'euro, lui, cote. Mais il faut dire
+franchement ce qu'on sait : **ce cas n'a pas été rencontré en un an de données**,
+et le test qui le couvre est construit, pas observé.
+
+### La division d'actions : le prix est déjà ajusté, la QUANTITÉ ne l'est pas
+
+Sonde sur `NVDA` autour de son 10:1 du 2024-06-10, lue avec `auto_adjust=False`
+comme le fait le livre :
+
+| séance | clôture servie |
+|---|---:|
+| 2024-06-07 (avant) | 120,888 |
+| 2024-06-10 (le jour) | 121,790 |
+| 2024-06-11 (après) | 120,910 |
+
+**Aucune marche.** `auto_adjust=False` retire l'ajustement des dividendes, pas
+celui des splits : la série est déjà rétro-ajustée. L'« effet nul » que S3
+demande pour une division est donc **acquis côté prix, sans rien faire**.
+
+**Et c'est précisément ce qui rend l'autre moitié dangereuse.** La quantité du
+livre est figée à l'entrée, dans la base de ce jour-là. `cost_eur` croise cette
+quantité avec `entry_price`, figé lui aussi : juste. `value_eur` croise la
+**même quantité ancienne** avec une clôture **rétro-ajustée** : fausse du ratio
+de division. Le livre fictif n'a **aucune** gestion de split, là où le
+portefeuille réel en a une complète. Inscrit en dette plutôt que corrigé ici —
+ce n'est pas le périmètre de R115, et le livre étant vide, c'est le bon moment
+pour le poser.
+
+### Ce qui est livré
+
+- `app/services/pnl_attribution.py` — logique pure, ni réseau ni base.
+- `GET /api/v1/fund/attribution`, via `build_attribution_payload` dans
+  `fund_book.py` — l'enveloppe vit là pour la même raison que
+  `build_scorecard_payload` : les helpers de typage sont privés à ce module, et
+  une couche qui emprunte le privé d'une autre finit par diverger de lui sans
+  qu'aucun test ne casse.
+- **La convention est SERVIE** (`convention.fx_rate_meaning`), parce que c'est
+  elle qui décide du signe : un consommateur qui lirait la formule dans S3 et le
+  taux dans la base appliquerait une division à un nombre qui multiplie.
+- **Aucune table neuve, aucune source neuve** : C4 tenu. Les trois termes
+  étaient déjà dans `fund_valuation`.
+
+Livre vide ⇒ `lines: []` et `max_abs_residual_eur: null`. **Pas `0`** : un zéro
+dirait que tout referme là où rien n'a été calculé.
+
+### Rejouer
+
+```bash
+python -m scripts.measure_pnl_decomposition --fetch   # ~275 s, la BCE est lente
+python -m scripts.measure_pnl_decomposition           # relit le gel
+```
+
+Gels : `pnl-decomposition-brut.json`, `pnl-decomposition.json`.
+
+### Une maladresse à mon compte
+
+L'insertion de l'import dans `fund_book.py` a visé une ancre à parenthèse qui
+n'existait pas sous cette forme ; le `replace` n'a **rien fait, en silence**,
+faute d'assertion sur celui-là — et le défaut n'est sorti qu'à l'exécution, en
+`NameError`. C'est le même oubli que le `&&` manquant de R117. Une substitution
+sans assertion n'est pas une substitution, c'est un pari. Et dans la foulée,
+j'ai réintroduit **50 LF nus** dans un fichier pur CRLF, le piège que la
+première section de `CLAUDE.md` décrit — pour la seconde fois de la session,
+toujours en joignant un bloc avec `\n`.

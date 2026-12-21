@@ -1,0 +1,86 @@
+{
+ "seuil": 0.1,
+ "temoin": "aligne",
+ "verdicts": {
+  "AXP": "ecart_nir",
+  "COF": "aligne",
+  "DFS": "erreur : TickerNotFoundError: Ticker introuvable",
+  "SYF": "non_mesurable",
+  "ALLY": "aligne",
+  "BFH": "aligne",
+  "SOFI": "ecart_nir",
+  "JPM": "aligne",
+  "BAC": "aligne",
+  "C": "aligne",
+  "WFC": "aligne",
+  "GS": "aligne",
+  "MS": "aligne",
+  "XOM": "aligne",
+  "AAPL": "aligne",
+  "KO": "aligne",
+  "MSFT": "aligne",
+  "CAT": "aligne"
+ },
+ "coexistences": 21,
+ "exceptions": 0,
+ "points": 260,
+ "changent": 17,
+ "detail": [
+  {
+   "symbole": "AXP",
+   "exercice": 2025,
+   "tag_retenu": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "retenu": 41304000000.0,
+   "nir": 72229000000.0,
+   "ecart": 0.748716831299632
+  },
+  {
+   "symbole": "BFH",
+   "exercice": 2025,
+   "tag_retenu": "RevenuesNetOfInterestExpense",
+   "retenu": 3845000000.0,
+   "nir": 3845000000.0,
+   "ecart": 0.0
+  },
+  {
+   "symbole": "SOFI",
+   "exercice": 2025,
+   "tag_retenu": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "retenu": 619353000.0,
+   "nir": 3613354000.0,
+   "ecart": 4.8340784657537785
+  },
+  {
+   "symbole": "JPM",
+   "exercice": 2025,
+   "tag_retenu": "Revenues",
+   "retenu": 182447000000.0,
+   "nir": 182447000000.0,
+   "ecart": 0.0
+  },
+  {
+   "symbole": "WFC",
+   "exercice": 2025,
+   "tag_retenu": "RevenuesNetOfInterestExpense",
+   "retenu": 83699000000.0,
+   "nir": 83699000000.0,
+   "ecart": 0.0
+  },
+  {
+   "symbole": "GS",
+   "exercice": 2025,
+   "tag_retenu": "RevenuesNetOfInterestExpense",
+   "retenu": 58283000000.0,
+   "nir": 58283000000.0,
+   "ecart": 0.0
+  },
+  {
+   "symbole": "MS",
+   "exercice": 2025,
+   "tag_retenu": "RevenuesNetOfInterestExpense",
+   "retenu": 70645000000.0,
+   "nir": 70645000000.0,
+   "ecart": 0.0
+  }
+ ]
+}

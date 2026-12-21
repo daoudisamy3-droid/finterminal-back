@@ -282,3 +282,63 @@ def test_the_served_flows_are_the_same_objects_as_the_snapshot_s():
         None,
     )
     assert v["cash"]["flows"] is s["cash_flows"]
+
+
+# ---------------------------------------------------------------------------
+# L'écran de saisie : servir la trésorerie ne suffit pas si personne ne la voit
+# ---------------------------------------------------------------------------
+
+
+def test_l_ecran_de_saisie_montre_la_TRESORERIE_et_pas_le_seul_verdict(capsys):
+    """`insufficient_cash` se décide sur trois nombres : ils doivent être à
+    l'écran, pour que la soustraction se refasse sans relire le code."""
+    from scripts.record_proposal import _render_gate
+
+    v = check_proposal(
+        {"symbol": "EOG", "notional_eur": CAPITAL * 2, "action": "ENTRY"},
+        fund_snapshot([], [], []),
+        {"EOG": "Energy"},
+        None,
+    )
+    _render_gate(v)
+    sortie = capsys.readouterr().out
+    assert "trésorerie : capital 10000.00 €" in sortie
+    assert "= " in sortie or "=  " in sortie
+    assert "insufficient_cash" in sortie
+
+
+def test_l_ecran_AVERTIT_de_l_asymetrie_des_frais_devant_celui_qui_decide(capsys):
+    """La convention est servie dans le payload ET dite à l'écran : un chiffre
+    optimiste à la vente ne doit pas se lire comme un chiffre prudent."""
+    from scripts.record_proposal import _render_gate
+
+    v = check_proposal(
+        {"symbol": "EOG", "notional_eur": 100.0, "action": "EXIT"},
+        fund_snapshot([], [], []),
+        {"EOG": "Energy"},
+        None,
+    )
+    _render_gate(v)
+    sortie = capsys.readouterr().out
+    assert "à l'ACHAT seul" in sortie
+    assert "1 frais par aller-retour au lieu de 2" in sortie
+    assert "D241" in sortie
+
+
+def test_l_ecran_dit_INCONNU_et_jamais_un_zero_quand_la_tresorerie_manque(capsys):
+    """`null ≠ 0` jusque dans l'affichage : un solde inconnu présenté comme
+    0,00 € se lirait comme un fonds vide."""
+    from scripts.record_proposal import _render_gate
+
+    props, pos, vals = _livre(1000.0, solde=True)
+    pos[0]["exit_fx_rate_to_eur"] = None
+    v = check_proposal(
+        {"symbol": "RIO", "notional_eur": 100.0, "action": "ENTRY"},
+        fund_snapshot(props, pos, vals),
+        {"RIO": "Materials", "EOG": "Energy"},
+        None,
+    )
+    _render_gate(v)
+    sortie = capsys.readouterr().out
+    assert "INCONNU" in sortie
+    assert "0.00 €  =" not in sortie

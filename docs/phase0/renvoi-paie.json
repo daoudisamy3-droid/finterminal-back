@@ -1,0 +1,44 @@
+{
+ "panel_vides_lues": 234,
+ "temoins_servies_lues": 12,
+ "renvois": 13,
+ "part_renvois": 0.0556,
+ "seuil_C3": 0.2,
+ "faux_positifs": [
+  "PBH"
+ ],
+ "temoins_C1": {
+  "PGY": "incorporated_by_reference",
+  "LOGC": null,
+  "ABVC": null
+ },
+ "seconds_total": 137.8,
+ "verdicts": {
+  "C1": false,
+  "C2": false,
+  "C3": false,
+  "C4": true
+ },
+ "renvois_cites": {
+  "ACRG": "s Annual Report on Form 10-K filed with the Commission on April 11, 2014 and incorporated herein by reference",
+  "CLB": "be included in this proxy statement and incorporated by reference into our annual report on Form 10-K for the year ended December 31, 2025",
+  "CPKF": "s Annual Report on Form 10-KSB for the year ended December 31, 2001 and Quarterly Report on Form 10-QSB for the quarter ended September 30, 2002, which information is incorporated by reference in this proxy statement",
+  "CRC": "Leon, who served as our CEO throughout 2025, included above and incorporated by reference under Item 11 of Part III of our Annual Report",
+  "GLAD": "with the SEC, and is not to be incorporated by reference into any of our filings under the 1933 Act or the 1934 Act, other than our Annual Report on Form 10-K, where it shall be deemed to be &#8220",
+  "GPN": "Based on such review and discussion, our Compensation Committee members, as of February 12, 2026, recommended to our board of directors that our Compensation Discussion and Analysis be included in this proxy statement, which is to be incorporated by reference into the 2025 Form 10-K",
+  "GTES": "s Annual Report on Form 10-K for the fiscal year ended December 31, 2025, as they discuss risks and uncertainties that could cause actual results and developments to differ materially from those expressed or implied by the forward-looking statements included or incorporated by reference herein",
+  "KO": "Based on such review and discussions, the Talent and Compensation Committee recommended to the Board of Directors that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into the Form 10-K",
+  "LINE": "Based on the review and discussions, the Talent and Compensation Committee recommended to the board of directors of the Company that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into our Annual Report on Form 10-K for the fiscal year ended December 31, 2025",
+  "MARA": "Our 2018 Plan is provided as an exhibit to our Annual Report on Form 10-K for the fiscal year ended December 31, 2025 and is incorporated by reference into this Proposal No",
+  "MGTE": "Copies of our Bylaws are filed as, or incorporated by reference as, an exhibit to our annual reports on Form 10-K, which are available at www",
+  "NXH": "our Annual Report on Form 10-K for the year ended December 31, 2025, filed with the SEC on February 24, 2026 (including the portions of our Definitive Proxy Statement on Schedule 14A filed with the SEC on March 27, 2026 incorporated by reference therein)"
+ },
+ "nomment_10ka": 0,
+ "erreurs": [
+  "ERIE",
+  "FNMA",
+  "GROW",
+  "HSTI",
+  "KRFG"
+ ]
+}

@@ -1,0 +1,2021 @@
+{
+ "seconds_total": 137.8,
+ "rows": {
+  "EG": {
+   "kind": "vide",
+   "accession": "0001628280-26-024596",
+   "bytes": 3082612,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MARA": {
+   "kind": "vide",
+   "accession": "0001507605-26-000010",
+   "bytes": 1540445,
+   "cause": "incorporated_by_reference",
+   "quote": "Our 2018 Plan is provided as an exhibit to our Annual Report on Form 10-K for the fiscal year ended December 31, 2025 and is incorporated by reference into this Proposal No",
+   "names_10ka": false
+  },
+  "GTLB": {
+   "kind": "vide",
+   "accession": "0001653482-26-000085",
+   "bytes": 933548,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NNE": {
+   "kind": "vide",
+   "accession": "0001493152-26-034874",
+   "bytes": 1046005,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ESE": {
+   "kind": "vide",
+   "accession": "0001104659-26-135945",
+   "bytes": 1251018,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GABC": {
+   "kind": "vide",
+   "accession": "0001104659-26-030015",
+   "bytes": 1451462,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PKG": {
+   "kind": "vide",
+   "accession": "0001193125-26-127602",
+   "bytes": 845407,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "UBSI": {
+   "kind": "vide",
+   "accession": "0001193125-26-135771",
+   "bytes": 1646165,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FBRT": {
+   "kind": "vide",
+   "accession": "0001193125-26-161379",
+   "bytes": 830660,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BW": {
+   "kind": "vide",
+   "accession": "0001104659-26-042128",
+   "bytes": 2152805,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CWT": {
+   "kind": "vide",
+   "accession": "0001104659-26-040708",
+   "bytes": 3055025,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CHE": {
+   "kind": "vide",
+   "accession": "0000019584-26-000005",
+   "bytes": 3165217,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NWL": {
+   "kind": "vide",
+   "accession": "0001193125-26-126289",
+   "bytes": 1499381,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GERN": {
+   "kind": "vide",
+   "accession": "0000886744-26-000024",
+   "bytes": 2095374,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "LE": {
+   "kind": "vide",
+   "accession": "0001104659-26-036100",
+   "bytes": 1391327,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ARWR": {
+   "kind": "vide",
+   "accession": "0000879407-26-000019",
+   "bytes": 1247536,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ATNI": {
+   "kind": "vide",
+   "accession": "0001104659-26-050554",
+   "bytes": 1042957,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GPN": {
+   "kind": "vide",
+   "accession": "0001104659-26-029453",
+   "bytes": 3035887,
+   "cause": "incorporated_by_reference",
+   "quote": "Based on such review and discussion, our Compensation Committee members, as of February 12, 2026, recommended to our board of directors that our Compensation Discussion and Analysis be included in this proxy statement, which is to be incorporated by reference into the 2025 Form 10-K",
+   "names_10ka": false
+  },
+  "MAGN": {
+   "kind": "vide",
+   "accession": "0001140361-26-001150",
+   "bytes": 1804976,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PURR": {
+   "kind": "vide",
+   "accession": "0001193125-26-412569",
+   "bytes": 354689,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RLMD": {
+   "kind": "vide",
+   "accession": "0001213900-26-045192",
+   "bytes": 1937748,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ABBV": {
+   "kind": "vide",
+   "accession": "0001104659-26-033387",
+   "bytes": 3133641,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ACRG": {
+   "kind": "vide",
+   "accession": "0001354488-14-003375",
+   "bytes": 489615,
+   "cause": "incorporated_by_reference",
+   "quote": "s Annual Report on Form 10-K filed with the Commission on April 11, 2014 and incorporated herein by reference",
+   "names_10ka": false
+  },
+  "ACV": {
+   "kind": "vide",
+   "accession": "0001104659-26-045460",
+   "bytes": 759960,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AEIS": {
+   "kind": "vide",
+   "accession": "0001104659-26-035159",
+   "bytes": 3033995,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AFJKF": {
+   "kind": "vide",
+   "accession": "0001493152-26-047583",
+   "bytes": 346595,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AGIG": {
+   "kind": "vide",
+   "accession": "0001493152-26-014931",
+   "bytes": 618119,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AIO": {
+   "kind": "vide",
+   "accession": "0001104659-26-045460",
+   "bytes": 759960,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ALLE": {
+   "kind": "vide",
+   "accession": "0001104659-26-044597",
+   "bytes": 2720000,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AMFN": {
+   "kind": "vide",
+   "accession": "0001013762-06-001773",
+   "bytes": 35947,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ANVS": {
+   "kind": "vide",
+   "accession": "0001104659-26-107113",
+   "bytes": 324050,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ARCC": {
+   "kind": "vide",
+   "accession": "0001104659-26-062497",
+   "bytes": 486376,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ARR": {
+   "kind": "vide",
+   "accession": "0001428205-26-000040",
+   "bytes": 933736,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ASCBF": {
+   "kind": "vide",
+   "accession": "0001213900-25-064088",
+   "bytes": 969364,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AUBN": {
+   "kind": "vide",
+   "accession": "0001193125-26-139480",
+   "bytes": 606112,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AUC": {
+   "kind": "vide",
+   "accession": "0001213900-24-056635",
+   "bytes": 289222,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AVZO": {
+   "kind": "vide",
+   "accession": "0001140361-26-000191",
+   "bytes": 243138,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BBOT": {
+   "kind": "vide",
+   "accession": "0001193125-26-186944",
+   "bytes": 470692,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BCRD": {
+   "kind": "vide",
+   "accession": "0001078782-14-000106",
+   "bytes": 71558,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BCSF": {
+   "kind": "vide",
+   "accession": "0001193125-26-163964",
+   "bytes": 234424,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BDJ": {
+   "kind": "vide",
+   "accession": "0001193125-26-253640",
+   "bytes": 1032034,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BHM": {
+   "kind": "vide",
+   "accession": "0001104659-26-043086",
+   "bytes": 601024,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BIAF": {
+   "kind": "vide",
+   "accession": "0001493152-26-048245",
+   "bytes": 296504,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BKT": {
+   "kind": "vide",
+   "accession": "0001193125-26-253640",
+   "bytes": 1032034,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BOSC": {
+   "kind": "vide",
+   "accession": "0001213900-14-004063",
+   "bytes": 208708,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BOT": {
+   "kind": "vide",
+   "accession": "0002077096-26-000311",
+   "bytes": 491265,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BRW": {
+   "kind": "vide",
+   "accession": "0001133228-26-014064",
+   "bytes": 402145,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BTBT": {
+   "kind": "vide",
+   "accession": "0001213900-26-066338",
+   "bytes": 1117565,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BTO": {
+   "kind": "vide",
+   "accession": "0001193125-26-492848",
+   "bytes": 779500,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BWA": {
+   "kind": "vide",
+   "accession": "0001104659-26-031748",
+   "bytes": 3715745,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BYNO": {
+   "kind": "vide",
+   "accession": "0001213900-26-077705",
+   "bytes": 728410,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CAF": {
+   "kind": "vide",
+   "accession": "0001104659-26-055970",
+   "bytes": 384451,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CAPN": {
+   "kind": "vide",
+   "accession": "0001493152-26-041667",
+   "bytes": 464541,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CBRRF": {
+   "kind": "vide",
+   "accession": "0001213900-26-106331",
+   "bytes": 1485514,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CCIF": {
+   "kind": "vide",
+   "accession": "0001193125-26-332918",
+   "bytes": 185497,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CCLD": {
+   "kind": "vide",
+   "accession": "0001493152-26-015553",
+   "bytes": 788595,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CEPV": {
+   "kind": "vide",
+   "accession": "0001213900-26-127332",
+   "bytes": 406588,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CEV": {
+   "kind": "vide",
+   "accession": "0001133228-26-000661",
+   "bytes": 227389,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CFNB": {
+   "kind": "vide",
+   "accession": "0001174947-26-000010",
+   "bytes": 142127,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CHY": {
+   "kind": "vide",
+   "accession": "0001104659-26-058601",
+   "bytes": 816830,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CIX": {
+   "kind": "vide",
+   "accession": "0001049606-26-000007",
+   "bytes": 792455,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CLB": {
+   "kind": "vide",
+   "accession": "0001193125-26-134986",
+   "bytes": 1822548,
+   "cause": "incorporated_by_reference",
+   "quote": "be included in this proxy statement and incorporated by reference into our annual report on Form 10-K for the year ended December 31, 2025",
+   "names_10ka": false
+  },
+  "CMCAF": {
+   "kind": "vide",
+   "accession": "0001477932-26-000704",
+   "bytes": 359299,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CMTL": {
+   "kind": "vide",
+   "accession": "0000023197-26-000017",
+   "bytes": 1444224,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CNTN": {
+   "kind": "vide",
+   "accession": "0001493152-26-030032",
+   "bytes": 614144,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "COFS": {
+   "kind": "vide",
+   "accession": "0001140361-26-014320",
+   "bytes": 641616,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CPKF": {
+   "kind": "vide",
+   "accession": "0000916641-03-000115",
+   "bytes": 735989,
+   "cause": "incorporated_by_reference",
+   "quote": "s Annual Report on Form 10-KSB for the year ended December 31, 2001 and Quarterly Report on Form 10-QSB for the quarter ended September 30, 2002, which information is incorporated by reference in this proxy statement",
+   "names_10ka": false
+  },
+  "CRC": {
+   "kind": "vide",
+   "accession": "0001193125-26-114093",
+   "bytes": 3367277,
+   "cause": "incorporated_by_reference",
+   "quote": "Leon, who served as our CEO throughout 2025, included above and incorporated by reference under Item 11 of Part III of our Annual Report",
+   "names_10ka": false
+  },
+  "CRD-A": {
+   "kind": "vide",
+   "accession": "0001104659-26-041532",
+   "bytes": 1770256,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CRSF": {
+   "kind": "vide",
+   "accession": "0001263279-04-000017",
+   "bytes": 42753,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CRT": {
+   "kind": "vide",
+   "accession": "0001193125-22-031743",
+   "bytes": 149031,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CSTAF": {
+   "kind": "vide",
+   "accession": "0001213900-26-004835",
+   "bytes": 746044,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CUE": {
+   "kind": "vide",
+   "accession": "0001193125-26-233369",
+   "bytes": 347535,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CULL": {
+   "kind": "vide",
+   "accession": "0001193125-23-106424",
+   "bytes": 428323,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CVGI": {
+   "kind": "vide",
+   "accession": "0001628280-26-027295",
+   "bytes": 1203882,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "CVM": {
+   "kind": "vide",
+   "accession": "0001654954-26-006496",
+   "bytes": 463927,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DDS": {
+   "kind": "vide",
+   "accession": "0001104659-25-071253",
+   "bytes": 787190,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DFP": {
+   "kind": "vide",
+   "accession": "0001999371-26-005304",
+   "bytes": 507877,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DHF": {
+   "kind": "vide",
+   "accession": "0002071844-26-000812",
+   "bytes": 206755,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DLY": {
+   "kind": "vide",
+   "accession": "0000894189-26-003679",
+   "bytes": 552442,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DMA": {
+   "kind": "vide",
+   "accession": "0001829126-26-012501",
+   "bytes": 158337,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DSU": {
+   "kind": "vide",
+   "accession": "0001193125-26-253640",
+   "bytes": 1032034,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DTSQ": {
+   "kind": "vide",
+   "accession": "0001493152-26-042602",
+   "bytes": 1457751,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "DUOT": {
+   "kind": "vide",
+   "accession": "0001079973-26-000488",
+   "bytes": 386638,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EARN": {
+   "kind": "vide",
+   "accession": "0001628280-26-029999",
+   "bytes": 257530,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ECHO": {
+   "kind": "vide",
+   "accession": "0001104659-26-108960",
+   "bytes": 1753683,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EFR": {
+   "kind": "vide",
+   "accession": "0001133228-26-009417",
+   "bytes": 457936,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EIC": {
+   "kind": "vide",
+   "accession": "0001104659-26-039955",
+   "bytes": 230695,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EIM": {
+   "kind": "vide",
+   "accession": "0001133228-26-009550",
+   "bytes": 186339,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EMAT": {
+   "kind": "vide",
+   "accession": "0001213900-25-123694",
+   "bytes": 707573,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ERIE": {
+   "kind": "vide",
+   "accession": "0000950152-08-002221",
+   "error": "primary_document_absent_from_index"
+  },
+  "ETB": {
+   "kind": "vide",
+   "accession": "0001133228-26-002051",
+   "bytes": 239405,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ETG": {
+   "kind": "vide",
+   "accession": "0001133228-26-009417",
+   "bytes": 457936,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ETST": {
+   "kind": "vide",
+   "accession": "0001493152-26-035112",
+   "bytes": 445961,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ETV": {
+   "kind": "vide",
+   "accession": "0001133228-26-002051",
+   "bytes": 239405,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "EXOZ": {
+   "kind": "vide",
+   "accession": "0001140361-26-037859",
+   "bytes": 536257,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FAX": {
+   "kind": "vide",
+   "accession": "0001104659-26-040398",
+   "bytes": 212356,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FCPT": {
+   "kind": "vide",
+   "accession": "0001140361-26-015137",
+   "bytes": 1082905,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FFA": {
+   "kind": "vide",
+   "accession": "0001445546-26-001864",
+   "bytes": 273802,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FFC": {
+   "kind": "vide",
+   "accession": "0001999371-26-005307",
+   "bytes": 505656,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FINS": {
+   "kind": "vide",
+   "accession": "0001193125-24-126967",
+   "bytes": 222451,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FNMA": {
+   "kind": "vide",
+   "accession": "0000950133-08-001442",
+   "error": "primary_document_absent_from_index"
+  },
+  "FOCL": {
+   "kind": "vide",
+   "accession": "0001104659-26-060700",
+   "bytes": 4642784,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FPF": {
+   "kind": "vide",
+   "accession": "0001445546-26-001864",
+   "bytes": 273802,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FSCO": {
+   "kind": "vide",
+   "accession": "0001104659-26-071875",
+   "bytes": 340891,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FSHP": {
+   "kind": "vide",
+   "accession": "0001829126-26-010353",
+   "bytes": 218251,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FTFT": {
+   "kind": "vide",
+   "accession": "0001213900-26-110467",
+   "bytes": 985788,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FUND": {
+   "kind": "vide",
+   "accession": "0001829126-26-008861",
+   "bytes": 193061,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "FVN": {
+   "kind": "vide",
+   "accession": "0001829126-26-008464",
+   "bytes": 1139212,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GCV": {
+   "kind": "vide",
+   "accession": "0001133228-26-003821",
+   "bytes": 400033,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GDL": {
+   "kind": "vide",
+   "accession": "0001133228-26-003824",
+   "bytes": 368774,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GF": {
+   "kind": "vide",
+   "accession": "0001193125-26-231886",
+   "bytes": 268587,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GGT": {
+   "kind": "vide",
+   "accession": "0001133228-26-003813",
+   "bytes": 378957,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GLAD": {
+   "kind": "vide",
+   "accession": "0001193125-25-325827",
+   "bytes": 342019,
+   "cause": "incorporated_by_reference",
+   "quote": "with the SEC, and is not to be incorporated by reference into any of our filings under the 1933 Act or the 1934 Act, other than our Annual Report on Form 10-K, where it shall be deemed to be &#8220",
+   "names_10ka": false
+  },
+  "GLV": {
+   "kind": "vide",
+   "accession": "0001999371-26-011011",
+   "bytes": 275133,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GOF": {
+   "kind": "vide",
+   "accession": "0001821268-26-000041",
+   "bytes": 598542,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GPAT": {
+   "kind": "vide",
+   "accession": "0001213900-26-112471",
+   "bytes": 619377,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GPOR": {
+   "kind": "vide",
+   "accession": "0001213900-26-041489",
+   "bytes": 2572237,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GROW": {
+   "kind": "vide",
+   "accession": "0000754811-06-000082",
+   "error": "primary_document_absent_from_index"
+  },
+  "GTERA": {
+   "kind": "vide",
+   "accession": "0001140361-26-040770",
+   "bytes": 401318,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "GTES": {
+   "kind": "vide",
+   "accession": "0001628280-26-038478",
+   "bytes": 1625072,
+   "cause": "incorporated_by_reference",
+   "quote": "s Annual Report on Form 10-K for the fiscal year ended December 31, 2025, as they discuss risks and uncertainties that could cause actual results and developments to differ materially from those expressed or implied by the forward-looking statements included or incorporated by reference herein",
+   "names_10ka": false
+  },
+  "HCMC": {
+   "kind": "vide",
+   "accession": "0001571049-16-016658",
+   "bytes": 129340,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "HEQ": {
+   "kind": "vide",
+   "accession": "0001193125-26-492850",
+   "bytes": 779485,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "HIX": {
+   "kind": "vide",
+   "accession": "0001193125-26-390197",
+   "bytes": 200296,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "HSTI": {
+   "kind": "vide",
+   "error": "TickerNotFoundError: Ticker introuvable"
+  },
+  "HTD": {
+   "kind": "vide",
+   "accession": "0001193125-26-492880",
+   "bytes": 779522,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "HUT": {
+   "kind": "vide",
+   "accession": "0001104659-26-049711",
+   "bytes": 2737975,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "IAF": {
+   "kind": "vide",
+   "accession": "0001104659-26-040398",
+   "bytes": 212356,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "IDE": {
+   "kind": "vide",
+   "accession": "0001332943-26-000004",
+   "bytes": 1105411,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "IGI": {
+   "kind": "vide",
+   "accession": "0001193125-26-098509",
+   "bytes": 186055,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "IGR": {
+   "kind": "vide",
+   "accession": "0001133228-26-011815",
+   "bytes": 297389,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "INMB": {
+   "kind": "vide",
+   "accession": "0001213900-26-047080",
+   "bytes": 1372601,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "IVR": {
+   "kind": "vide",
+   "accession": "0001193125-26-116844",
+   "bytes": 442924,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "JGH": {
+   "kind": "vide",
+   "accession": "0001193125-26-088821",
+   "bytes": 622578,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "JWSMF": {
+   "kind": "vide",
+   "accession": "0001104659-26-130552",
+   "bytes": 563814,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "KCHV": {
+   "kind": "vide",
+   "accession": "0001213900-26-110684",
+   "bytes": 642305,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "KIO": {
+   "kind": "vide",
+   "accession": "0001193125-26-050307",
+   "bytes": 179272,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "KO": {
+   "kind": "vide",
+   "accession": "0001104659-26-028215",
+   "bytes": 5912768,
+   "cause": "incorporated_by_reference",
+   "quote": "Based on such review and discussions, the Talent and Compensation Committee recommended to the Board of Directors that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into the Form 10-K",
+   "names_10ka": false
+  },
+  "KRFG": {
+   "kind": "vide",
+   "accession": "0000890566-96-000914",
+   "error": "primary_document_absent_from_index"
+  },
+  "KVACF": {
+   "kind": "vide",
+   "accession": "0001213900-26-075073",
+   "bytes": 851806,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "LEO": {
+   "kind": "vide",
+   "accession": "0002071844-25-000076",
+   "bytes": 211390,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "LINE": {
+   "kind": "vide",
+   "accession": "0001868159-26-000021",
+   "bytes": 3531917,
+   "cause": "incorporated_by_reference",
+   "quote": "Based on the review and discussions, the Talent and Compensation Committee recommended to the board of directors of the Company that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into our Annual Report on Form 10-K for the fiscal year ended December 31, 2025",
+   "names_10ka": false
+  },
+  "LSAK": {
+   "kind": "vide",
+   "accession": "0001562762-26-000119",
+   "bytes": 1626865,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "M": {
+   "kind": "vide",
+   "accession": "0001104659-26-037752",
+   "bytes": 4215927,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MGTE": {
+   "kind": "vide",
+   "accession": "0001193125-26-189076",
+   "bytes": 1145171,
+   "cause": "incorporated_by_reference",
+   "quote": "Copies of our Bylaws are filed as, or incorporated by reference as, an exhibit to our annual reports on Form 10-K, which are available at www",
+   "names_10ka": false
+  },
+  "MIR": {
+   "kind": "vide",
+   "accession": "0001628280-26-022790",
+   "bytes": 19144,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MRT": {
+   "kind": "vide",
+   "accession": "0001104659-23-075963",
+   "bytes": 480390,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MSD": {
+   "kind": "vide",
+   "accession": "0001104659-26-055970",
+   "bytes": 384451,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MTTN": {
+   "kind": "vide",
+   "accession": "0001213900-26-120466",
+   "bytes": 303945,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "MUA": {
+   "kind": "vide",
+   "accession": "0001193125-26-253640",
+   "bytes": 1032034,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NAN": {
+   "kind": "vide",
+   "accession": "0001193125-26-293140",
+   "bytes": 684813,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NCA": {
+   "kind": "vide",
+   "accession": "0001193125-26-449896",
+   "bytes": 432510,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NEN": {
+   "kind": "vide",
+   "accession": "0001104659-07-071874",
+   "bytes": 354416,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NIE": {
+   "kind": "vide",
+   "accession": "0001104659-26-045460",
+   "bytes": 759960,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NIM": {
+   "kind": "vide",
+   "accession": "0001193125-26-293144",
+   "bytes": 681065,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NMCO": {
+   "kind": "vide",
+   "accession": "0001193125-26-088844",
+   "bytes": 626570,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NMS": {
+   "kind": "vide",
+   "accession": "0001999371-26-013941",
+   "bytes": 4597908,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NNY": {
+   "kind": "vide",
+   "accession": "0001193125-26-293136",
+   "bytes": 681056,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NOEM": {
+   "kind": "vide",
+   "accession": "0001213900-26-075994",
+   "bytes": 687199,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NPV": {
+   "kind": "vide",
+   "accession": "0001999371-26-013943",
+   "bytes": 4597907,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NRDY": {
+   "kind": "vide",
+   "accession": "0001819404-26-000066",
+   "bytes": 196986,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NSFDF": {
+   "kind": "vide",
+   "accession": "0001137171-05-000917",
+   "bytes": 204261,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NSLR": {
+   "kind": "vide",
+   "accession": "0001493152-26-019618",
+   "bytes": 727600,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NTRB": {
+   "kind": "vide",
+   "accession": "0001213900-25-123599",
+   "bytes": 997951,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NTWK": {
+   "kind": "vide",
+   "accession": "0001493152-26-019434",
+   "bytes": 849110,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NVG": {
+   "kind": "vide",
+   "accession": "0001193125-26-293112",
+   "bytes": 684906,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NXG": {
+   "kind": "vide",
+   "accession": "0001398344-26-009022",
+   "bytes": 375049,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NXH": {
+   "kind": "vide",
+   "accession": "0001140361-26-033649",
+   "bytes": 567233,
+   "cause": "incorporated_by_reference",
+   "quote": "our Annual Report on Form 10-K for the year ended December 31, 2025, filed with the SEC on February 24, 2026 (including the portions of our Definitive Proxy Statement on Schedule 14A filed with the SEC on March 27, 2026 incorporated by reference therein)",
+   "names_10ka": false
+  },
+  "NXTT": {
+   "kind": "vide",
+   "accession": "0001213900-26-013677",
+   "bytes": 607609,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "NZF": {
+   "kind": "vide",
+   "accession": "0001193125-26-293121",
+   "bytes": 684821,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "OCCI": {
+   "kind": "vide",
+   "accession": "0001716951-26-000035",
+   "bytes": 817440,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "OFIX": {
+   "kind": "vide",
+   "accession": "0001193125-26-191716",
+   "bytes": 3181034,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "OIA": {
+   "kind": "vide",
+   "accession": "0001193125-26-271417",
+   "bytes": 474632,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ORC": {
+   "kind": "vide",
+   "accession": "0001437749-26-013358",
+   "bytes": 781185,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "OXSQ": {
+   "kind": "vide",
+   "accession": "0001213900-26-076403",
+   "bytes": 670949,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PANL": {
+   "kind": "vide",
+   "accession": "0001628280-26-021725",
+   "bytes": 495210,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PCM": {
+   "kind": "vide",
+   "accession": "0001193125-26-102147",
+   "bytes": 663468,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PCN": {
+   "kind": "vide",
+   "accession": "0001193125-26-102147",
+   "bytes": 663468,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PFX": {
+   "kind": "vide",
+   "accession": "0001213900-26-008903",
+   "bytes": 735175,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PHG": {
+   "kind": "vide",
+   "accession": "0000891836-07-000373",
+   "bytes": 20424,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "POLE": {
+   "kind": "vide",
+   "accession": "0001213900-26-083331",
+   "bytes": 775624,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "POSC": {
+   "kind": "vide",
+   "accession": "0001144204-06-017103",
+   "bytes": 1243649,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PRIM": {
+   "kind": "vide",
+   "accession": "0001104659-26-032237",
+   "bytes": 2221754,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PRKA": {
+   "kind": "vide",
+   "accession": "0001493152-26-003591",
+   "bytes": 410817,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PSBD": {
+   "kind": "vide",
+   "accession": "0001213900-26-122399",
+   "bytes": 215480,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PTBS": {
+   "kind": "vide",
+   "accession": "0001206774-12-001311",
+   "bytes": 242941,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "QTI": {
+   "kind": "vide",
+   "accession": "0001628280-26-046700",
+   "bytes": 920802,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RBC": {
+   "kind": "vide",
+   "accession": "0001140361-26-029594",
+   "bytes": 1909794,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RDCM": {
+   "kind": "vide",
+   "accession": "0001144204-06-034331",
+   "bytes": 81887,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RDN": {
+   "kind": "vide",
+   "accession": "0001193125-26-140155",
+   "bytes": 4518433,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "REKR": {
+   "kind": "vide",
+   "accession": "0001140361-26-012759",
+   "bytes": 600921,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RFIL": {
+   "kind": "vide",
+   "accession": "0001437749-26-024661",
+   "bytes": 801902,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RFM": {
+   "kind": "vide",
+   "accession": "0001398344-26-015282",
+   "bytes": 263815,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RGT": {
+   "kind": "vide",
+   "accession": "0000949377-26-000058",
+   "bytes": 272861,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RIBB": {
+   "kind": "vide",
+   "accession": "0001213900-26-019322",
+   "bytes": 319961,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RMM": {
+   "kind": "vide",
+   "accession": "0001398344-26-015282",
+   "bytes": 263815,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RMMZ": {
+   "kind": "vide",
+   "accession": "0001398344-26-015282",
+   "bytes": 263815,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RNP": {
+   "kind": "vide",
+   "accession": "0001193125-26-090317",
+   "bytes": 282054,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RSF": {
+   "kind": "vide",
+   "accession": "0001398344-26-015282",
+   "bytes": 263815,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RVT": {
+   "kind": "vide",
+   "accession": "0000949377-26-000062",
+   "bytes": 261732,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SBI": {
+   "kind": "vide",
+   "accession": "0001193125-26-098520",
+   "bytes": 179192,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SBXDF": {
+   "kind": "vide",
+   "accession": "0001104659-26-084443",
+   "bytes": 449766,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SCD": {
+   "kind": "vide",
+   "accession": "0001193125-26-098492",
+   "bytes": 178366,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SER": {
+   "kind": "vide",
+   "accession": "0001708599-26-000029",
+   "bytes": 652426,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SIDU": {
+   "kind": "vide",
+   "accession": "0001493152-26-019402",
+   "bytes": 422321,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SIMA": {
+   "kind": "vide",
+   "accession": "0001213900-26-036598",
+   "bytes": 355522,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SLRC": {
+   "kind": "vide",
+   "accession": "0001193125-26-416961",
+   "bytes": 289464,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SMMT": {
+   "kind": "vide",
+   "accession": "0001193125-26-424642",
+   "bytes": 125897,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "STBI": {
+   "kind": "vide",
+   "accession": "0001188112-04-000438",
+   "bytes": 78919,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "STEW": {
+   "kind": "vide",
+   "accession": "0001999371-26-022654",
+   "bytes": 187311,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "SVCC": {
+   "kind": "vide",
+   "accession": "0001213900-26-111023",
+   "bytes": 668131,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TATT": {
+   "kind": "vide",
+   "accession": "0000909012-04-000465",
+   "bytes": 39619,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TCPC": {
+   "kind": "vide",
+   "accession": "0001193125-26-149735",
+   "bytes": 289508,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TELA": {
+   "kind": "vide",
+   "accession": "0001104659-26-107491",
+   "bytes": 327295,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "THQ": {
+   "kind": "vide",
+   "accession": "0001104659-26-040392",
+   "bytes": 289150,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TPVG": {
+   "kind": "vide",
+   "accession": "0001580345-26-000011",
+   "bytes": 286220,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TRLV": {
+   "kind": "vide",
+   "accession": "0001754195-26-000051",
+   "bytes": 1095806,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TSNDF": {
+   "kind": "vide",
+   "accession": "0001193125-26-295591",
+   "bytes": 386985,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "TTD": {
+   "kind": "vide",
+   "accession": "0001671933-26-000102",
+   "bytes": 246298,
+   "cause": "incorporated_by_reference",
+   "quote": "Financial Statements Our financial statements and other information required by Item 13(a) are incorporated by reference from our annual report on Form 10-K filed with the SEC on February 27, 2026",
+   "names_10ka": false
+  },
+  "TWN": {
+   "kind": "vide",
+   "accession": "0001193125-26-062784",
+   "bytes": 167057,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "UNTY": {
+   "kind": "vide",
+   "accession": "0000920427-26-000020",
+   "bytes": 1275075,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "USA": {
+   "kind": "vide",
+   "accession": "0001398344-26-011257",
+   "bytes": 362095,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "UTG": {
+   "kind": "vide",
+   "accession": "0001999371-26-003335",
+   "bytes": 147768,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "UTGN": {
+   "kind": "vide",
+   "accession": "0000832480-26-000016",
+   "bytes": 289928,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VBF": {
+   "kind": "vide",
+   "accession": "0001193125-26-271417",
+   "bytes": 474632,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VENU": {
+   "kind": "vide",
+   "accession": "0001493152-26-039659",
+   "bytes": 688912,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VKI": {
+   "kind": "vide",
+   "accession": "0001193125-26-271417",
+   "bytes": 474632,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VMO": {
+   "kind": "vide",
+   "accession": "0001193125-26-271417",
+   "bytes": 474632,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VPG": {
+   "kind": "vide",
+   "accession": "0001437749-26-011815",
+   "bytes": 1295313,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VTN": {
+   "kind": "vide",
+   "accession": "0001193125-26-271417",
+   "bytes": 474632,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "VUZI": {
+   "kind": "vide",
+   "accession": "0001104659-26-050404",
+   "bytes": 509788,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "WFCF": {
+   "kind": "vide",
+   "accession": "0001493152-26-009047",
+   "bytes": 404568,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "WINV": {
+   "kind": "vide",
+   "accession": "0001493152-26-040081",
+   "bytes": 626277,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "WPC": {
+   "kind": "vide",
+   "accession": "0001025378-26-000063",
+   "bytes": 1283441,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "WTG": {
+   "kind": "vide",
+   "accession": "0001829126-26-012146",
+   "bytes": 361862,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "XFLT": {
+   "kind": "vide",
+   "accession": "0001213900-26-070822",
+   "bytes": 668624,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "XMAX": {
+   "kind": "vide",
+   "accession": "0001493152-26-045683",
+   "bytes": 406146,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "XTER": {
+   "kind": "vide",
+   "accession": "0001829126-26-010430",
+   "bytes": 501223,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "XTIA": {
+   "kind": "vide",
+   "accession": "0001213900-26-116973",
+   "bytes": 783116,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PEP": {
+   "kind": "servie",
+   "accession": "0001308179-26-000169",
+   "bytes": 1585455,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "KEX": {
+   "kind": "servie",
+   "accession": "0001193125-26-096979",
+   "bytes": 3824462,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PBH": {
+   "kind": "servie",
+   "accession": "0001295947-26-000021",
+   "bytes": 2972436,
+   "cause": "incorporated_by_reference",
+   "quote": "Based on its review and discussions of the Compensation Discussion and Analysis with management, the Compensation and Talent Management Committee recommended to the Board of Directors that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into our Annual Report on Form 10-K for 2026",
+   "names_10ka": false
+  },
+  "SRI": {
+   "kind": "servie",
+   "accession": "0001043337-26-000038",
+   "bytes": 1194103,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "RPAY": {
+   "kind": "servie",
+   "accession": "0000950170-25-061022",
+   "bytes": 5828232,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PATK": {
+   "kind": "servie",
+   "accession": "0000076605-26-000034",
+   "bytes": 2217835,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "BCAL": {
+   "kind": "servie",
+   "accession": "0001795815-26-000012",
+   "bytes": 924689,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ACFN": {
+   "kind": "servie",
+   "accession": "0001493152-26-035767",
+   "bytes": 454048,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AEHR": {
+   "kind": "servie",
+   "accession": "0001654954-26-008222",
+   "bytes": 573315,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "AIOT": {
+   "kind": "servie",
+   "accession": "0001493152-26-035236",
+   "bytes": 1337897,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ANIX": {
+   "kind": "servie",
+   "accession": "0001493152-26-004035",
+   "bytes": 454084,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ATLX": {
+   "kind": "servie",
+   "accession": "0001493152-26-016835",
+   "bytes": 444703,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "PGY": {
+   "kind": "temoin_c1",
+   "accession": "0001883085-26-000039",
+   "bytes": 482762,
+   "cause": "incorporated_by_reference",
+   "quote": "Director Independence Independence information for our current Board of Directors is incorporated by reference to Part III, Item 13",
+   "names_10ka": false
+  },
+  "LOGC": {
+   "kind": "temoin_c1",
+   "accession": "0001140361-26-017467",
+   "bytes": 768338,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  },
+  "ABVC": {
+   "kind": "temoin_c1",
+   "accession": "0001213900-26-104509",
+   "bytes": 239679,
+   "cause": null,
+   "quote": null,
+   "names_10ka": false
+  }
+ }
+}

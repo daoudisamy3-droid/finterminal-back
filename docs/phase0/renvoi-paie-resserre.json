@@ -1,0 +1,137 @@
+{
+ "ACRG": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "CLB": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "CPKF": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": false,
+  "kind": "vide"
+ },
+ "CRC": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "GLAD": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": false,
+  "kind": "vide"
+ },
+ "GPN": {
+  "cause": "incorporated_by_reference",
+  "quote": "Based on such review and discussion, our Compensation Committee members, as of February 12, 2026, recommended to our board of directors that our Compensation Discussion and Analysis be included in this proxy statement, which is to be incorporated by reference into the 2025 Form 10-K",
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 1,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "GTES": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": false,
+  "kind": "vide"
+ },
+ "KO": {
+  "cause": "incorporated_by_reference",
+  "quote": "Based on such review and discussions, the Talent and Compensation Committee recommended to the Board of Directors that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into the Form 10-K",
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 1,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "LINE": {
+  "cause": "incorporated_by_reference",
+  "quote": "Based on the review and discussions, the Talent and Compensation Committee recommended to the board of directors of the Company that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into our Annual Report on Form 10-K for the fiscal year ended December 31, 2025",
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 1,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "MARA": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "MGTE": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": true,
+  "kind": "vide"
+ },
+ "NXH": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": false,
+  "kind": "vide"
+ },
+ "PBH": {
+  "cause": "incorporated_by_reference",
+  "quote": "Based on its review and discussions of the Compensation Discussion and Analysis with management, the Compensation and Talent Management Committee recommended to the Board of Directors that the Compensation Discussion and Analysis be included in this Proxy Statement and incorporated by reference into our Annual Report on Form 10-K for 2026",
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 1,
+  "serves_pay_headers": true,
+  "kind": "servie"
+ },
+ "PGY": {
+  "cause": "incorporated_by_reference",
+  "quote": "12 EXECUTIVE COMPENSATION The Compensation Discussion and Analysis , the Compensation Committee Report , and the following executive compensation tables and information is incorporated by reference to Part III, Item 11",
+  "names_10ka": false,
+  "names_the_tables": true,
+  "referral_sentences": 7,
+  "serves_pay_headers": true,
+  "kind": "temoin_c1"
+ },
+ "TTD": {
+  "cause": null,
+  "quote": null,
+  "names_10ka": false,
+  "names_the_tables": false,
+  "referral_sentences": 0,
+  "serves_pay_headers": false,
+  "kind": "vide"
+ }
+}

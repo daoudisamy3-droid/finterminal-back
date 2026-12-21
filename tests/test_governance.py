@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import lxml.html
 import pytest
 
@@ -2527,9 +2528,25 @@ def test_records_returns_none_on_empty_or_broken_frames():
 # ---------------------------------------------------------------------------
 
 
-def _service(monkeypatch) -> EDGARService:
+def _sec_muette(request: httpx.Request) -> httpx.Response:
+    raise httpx.ConnectError("test hors reseau", request=request)
+
+
+def _sec_qui_repond(request: httpx.Request) -> httpx.Response:
+    """La table des tickers servie : le cas ou la SEC accepte le client (D238)."""
+    if request.url.path == "/files/company_tickers.json":
+        return httpx.Response(
+            200, json={"0": {"cik_str": 34088, "ticker": "XOM", "title": "EXXON"}}
+        )
+    return _sec_muette(request)
+
+
+def _service(monkeypatch, sec=_sec_muette) -> EDGARService:
+    """Aucun appel ne sort : D238, six tests appelaient `www.sec.gov`, et leur
+    resultat dependait de ce que la SEC repondait ce jour-la."""
     monkeypatch.setenv("EDGAR_IDENTITY", "test test@example.invalid")
     service = EDGARService("test-agent", FakeCache(), limiter=_Limiter())
+    service.client = httpx.AsyncClient(transport=httpx.MockTransport(sec))
     return service
 
 
@@ -2537,7 +2554,7 @@ def test_governance_cache_key_carries_a_shape_version(monkeypatch):
     """Même invariant que holders / smart_money / ownership."""
     assert EDGARService._GOVERNANCE_CACHE_VERSION.startswith("v")
 
-    service = _service(monkeypatch)
+    service = _service(monkeypatch, sec=_sec_qui_repond)
     seen: list[str] = []
 
     async def fake_set(key: str, value: Any, ttl: int) -> None:
@@ -2553,8 +2570,11 @@ def test_governance_cache_key_carries_a_shape_version(monkeypatch):
     )
 
     run(service.get_governance("XOM"))
-    # `Cache.build_key` majuscule les parts string.
-    assert seen and seen[0].endswith(EDGARService._GOVERNANCE_CACHE_VERSION.upper())
+    # `Cache.build_key` majuscule les parts string. La cle de gouvernance ou
+    # qu'elle soit : la table des tickers s'ecrit avant elle (D238).
+    cles = [k for k in seen if k.startswith("edgar:GOVERNANCE:")]
+    assert len(cles) == 1, seen
+    assert cles[0].endswith(EDGARService._GOVERNANCE_CACHE_VERSION.upper())
 
 
 def _async(value: Any) -> Any:

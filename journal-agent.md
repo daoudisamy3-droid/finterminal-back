@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 02:37 (Paris) — pilote local (Sonnet) : `#1304` (D236-5) et `#1306` (R116) réparées
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. Les deux PR étaient `dirty` après `#1303`, `#1305`, `#1307` : aucune CI.
+- **Fait** : `main` fusionné dans chacune ; `#1306` contient désormais `#1304` (deux classes dans `models.py`), donc fusionner `#1304` d'abord. File et état passés à LIVRÉ (D236-5, R116, R117). `## Pour Daoudi` ajoutée aux deux.
+- **Mesuré** : CI verte sur les deux (`990a76c6`, `3d48569d`), `mergeable_state` clean. Pas fusionnées (pilote).
+- **Piège** : résoudre un conflit de file « par ref » a gardé l'ancienne ligne R117 ; relire les lignes voisines après résolution.
+- **Au réveil suivant** : vérifier `yahoo_lines` dans `health` après le passage de 22:00 UTC ; puis lot front s'il y en a, sinon R89.
+
 ## 2026-12-21 00:05 (Paris) — pilote local (Sonnet) : réparation de la PR `#1303` (D237)
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1303` dirty après la fusion de `#1302`.

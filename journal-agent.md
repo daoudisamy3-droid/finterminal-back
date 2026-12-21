@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 10:30 (Paris) — pilote local (Sonnet) : D238 (`#1318`), et les questions D242 / D241
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket ouvert. Aucune ligne `F…` prête.
+- **Fait** : `#1318` (CI verte, `clean`, pas fusionnée : pilote). Tickets `#1316` (liste UE derrière EU Login) et `#1317` (frais à la vente du fonds fictif).
+- **Mesuré** : 6 tests sur 10 569 appelaient `www.sec.gov` ; 0 après. La cause notée (CI sans réseau) était fausse. Les 43 jours d'`exclusions` viennent d'OHCHR, pas de la liste UE (9 jours).
+- **Au réveil suivant** : D239 puis D240 ; R89 demande Opus.
+
 ## 2026-12-21 03:02 (Paris) — pilote local (Opus) : `#1308` (R115) réparée
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1308` ouverte à 01:39 UTC, déjà `dirty` (base antérieure à `#1306`) : aucune CI.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 09:45 UTC — pilote local (Sonnet) : D240 (`#1319`), taux de change non lu
+
+- **Entrée** : ni `PAUSE`, ni verrou, ni PR ; `#1316` et `#1317` sans réponse.
+- **Fait** : raison `fx_rate_unavailable` sur le livre fictif ; D238 marquée livrée. Pas fusionnée (pilote).
+- **Mesuré** : aucun taux BCE le 2026-05-01, New York ouverte : une ligne entrant ce jour attend pour toujours (D243).
+- **Au réveil suivant** : F161 (libellé à l'écran) après la fusion de `#1319` ; D239 et R89 demandent Opus.
+
 ## 2026-12-21 10:30 (Paris) — pilote local (Sonnet) : D238 (`#1318`), et les questions D242 / D241
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR, ni ticket ouvert. Aucune ligne `F…` prête.

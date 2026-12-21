@@ -332,7 +332,20 @@ JOBS: dict[str, Job] = {
     "estimates": Job(
         name="estimates",
         dataset="analyst_estimates_capture",
-        steps=(("scripts.snapshot_estimates",),),
+        # DEUX étapes, et la seconde ne coûte aucun service Railway neuf
+        # (D236-5) : elle relit le MÊME panel chez le MÊME fournisseur, une
+        # minute après la capture des consensus. Un `Job` porte une
+        # séquence ; `fails_to_deliver` y avait déjà ajouté le 13F.
+        #
+        # L'ordre compte : la capture des consensus d'abord, parce que
+        # c'est elle dont un jour manqué ne se rattrape pas (une série
+        # porte un point par jour). La surveillance, elle, se rattrape : un
+        # soir sauté laisse un trou que la comparaison de deux passages
+        # franchit sans rien inventer.
+        steps=(
+            ("scripts.snapshot_estimates",),
+            ("scripts.watch_yahoo_lines",),
+        ),
         min_interval_days=1,
         where="railway",
         cron="0 22 * * *",
@@ -597,7 +610,16 @@ JOBS: dict[str, Job] = {
     "fund_valuation": Job(
         name="fund_valuation",
         dataset="fund_valuation",
-        steps=(("scripts.value_fund_book",), ("scripts.resolve_claims",)),
+        # La TROISIÈME étape lit ce que la première vient d'écrire : elle
+        # confronte la clôture réellement retenue par le fonds à celle d'un
+        # second fournisseur (S10-1). L'ordre n'est pas indifférent — un
+        # contrôle qui relirait yfinance de son côté vérifierait sa propre
+        # lecture et pas celle du fonds.
+        steps=(
+            ("scripts.value_fund_book",),
+            ("scripts.resolve_claims",),
+            ("scripts.check_fund_closes",),
+        ),
         min_interval_days=1,
         where="railway",
         cron="30 23 * * 1-5",

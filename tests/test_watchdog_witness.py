@@ -152,9 +152,29 @@ def _run_watchdog(witness_block: dict[str, Any], monkeypatch) -> tuple[int, str]
     async def fake_record(**kwargs: Any) -> None:
         written.update(kwargs)
 
+    async def fake_yahoo_lines() -> dict[str, Any]:
+        """Bouchonné pour la MÊME raison que les deux autres entrées.
+
+        Sans ce bouchon, ces tests lisaient le vrai bloc `/health`, donc la
+        base ambiante : sans moteur il sort tout à `null`, le surveillant le
+        compte indécidable, et le décompte que ces tests épinglent dépendait
+        d'un état que la machine de CI n'a pas. Un test du TÉMOIN ne doit pas
+        changer de verdict selon qu'une table existe ailleurs.
+
+        L'état rendu est le régime de croisière — un passage écrit, rien de
+        neuf qui disparaît — pour que ces tests ne jugent QUE le témoin.
+        """
+        return {
+            "checked_on": "2026-12-21",
+            "disappeared": [],
+            "absent_everywhere": [],
+            "not_judged": [],
+        }
+
     monkeypatch.setattr(watchdog, "_freshness", fake_freshness)
     monkeypatch.setattr(watchdog, "_watchdog", fake_block)
     monkeypatch.setattr(watchdog, "_record", fake_record)
+    monkeypatch.setattr(watchdog, "_yahoo_lines", fake_yahoo_lines)
     return watchdog.main([]), written["reason"]
 
 
@@ -181,7 +201,10 @@ def test_a_witness_NEVER_seen_is_not_an_alert(monkeypatch):
 def test_a_witness_that_ran_counts_as_healthy(monkeypatch):
     code, reason = _run_watchdog(_block(True), monkeypatch)
     assert code == 0
-    assert "2 sain(s)" in reason
+    # TROIS et non deux : le surveillant veille sur une chose de plus depuis
+    # D236-5, les lignes que Yahoo ne sert plus. Le décompte bouge parce que
+    # le périmètre a grandi, pas parce que le témoin a changé.
+    assert "3 sain(s)" in reason
 
 
 # ---------------------------------------------------------------------------

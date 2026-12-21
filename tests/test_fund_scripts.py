@@ -287,7 +287,15 @@ def test_le_job_du_soir_est_dans_la_grille_avec_sa_cadence_et_son_seuil():
     # La valorisation PUIS le passage du comité (lot 11c-2b2) : `run_steps`
     # s'arrête au premier échec, donc cet ordre est ce qui garantit qu'un
     # passage en échec n'empêche jamais la séance du livre d'être écrite.
-    assert job.steps == (("scripts.value_fund_book",), ("scripts.resolve_claims",))
+    # TROIS étapes depuis S10-1 (R116) : la valorisation, les créances, puis
+    # le SECOND avis sur les clôtures que la première vient d'écrire.
+    # L'ordre est la garantie — un contrôle placé avant vérifierait une
+    # valorisation qui n'existe pas encore.
+    assert job.steps == (
+        ("scripts.value_fund_book",),
+        ("scripts.resolve_claims",),
+        ("scripts.check_fund_closes",),
+    )
     assert job.scheduled is True
     assert job.dataset in config.FRESHNESS_MAX_AGE_DAYS
     assert job.dataset in _FRESHNESS_SOURCES

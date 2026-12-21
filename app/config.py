@@ -1093,6 +1093,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     "thirteenf_breadth": 165,
     "financial_metrics": 120,
     "analyst_estimates_capture": 3,
+    # D236-5 : SECONDE ÉTAPE du même job quotidien, donc le même seuil que
+    # sa première — un seuil plus large dirait que la surveillance peut
+    # dormir plus longtemps que la capture qu'elle accompagne, ce qui est
+    # faux : les deux tombent avec `cron-estimates`.
+    "yahoo_line_watch": 3,
     "discovery_metrics_market": 4,
     # Achats groupés d'initiés (D57) : job hebdomadaire (`0 5 * * 0`), daté par
     # `insider_snapshot_date`, qui avance à chaque passage même quand la SEC
@@ -1141,6 +1146,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # le dépôt ne reporte jamais la veille). L'âge monte donc légitimement à 2
     # ou 3 jours autour d'un férié, et c'est la marge du seuil qui l'absorbe.
     "fund_valuation": 4,
+    # Le SECOND avis sur ces mêmes clôtures (S10-1). Même seuil que la
+    # valorisation qu'il contrôle, et c'est voulu : les deux âges doivent
+    # se suivre. S'ils divergent, c'est que l'étape de contrôle est morte
+    # pendant que la valorisation tourne — le cas précis qu'un contrôle
+    # silencieux rend invisible.
+    "fund_close_check": 4,
     # Listes d'exclusion éthique : le seuil porte sur la date de VÉRIFICATION
     # (`exclusion_source_state.last_checked_on`), pas sur l'instantané écrit.
     # La raison est mesurée : on n'écrit un instantané que si le fichier a

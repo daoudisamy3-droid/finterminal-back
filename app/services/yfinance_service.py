@@ -568,9 +568,22 @@ class YFinanceService:
         fetch_callable: Callable[[], Any],
         *,
         ttl_key_of: Callable[[Any], str] | None = None,
+        fresh: bool = False,
     ) -> Any:
         cache_key = Cache.build_key("yfinance", namespace, symbol)
-        cached = await self.cache.get(cache_key)
+        # `fresh` SAUTE LA LECTURE DU CACHE, jamais son ÉCRITURE (D236-5).
+        # La surveillance des lignes Yahoo tourne chaque soir ; les trois
+        # états sont cachés 7 JOURS sous `fundamentals`, donc une
+        # surveillance qui relit le cache relirait la même réponse six
+        # soirs de suite et ne verrait une disparition qu'une semaine après
+        # — c'est la règle « deux caches superposés MULTIPLIENT leurs
+        # retards » de `CLAUDE.md`, ici entre un cache et un cron.
+        #
+        # L'écriture est conservée À DESSEIN : la lecture du soir réchauffe
+        # l'entrée pour `/fundamentals`, qui sert alors une donnée d'un jour
+        # au lieu de sept sur les titres du panel. Personne n'y perd, et
+        # aucune requête n'est payée deux fois.
+        cached = None if fresh else await self.cache.get(cache_key)
         if cached is not None:
             return cached
         data = await self._safe_call(fetch_callable)
@@ -1002,7 +1015,7 @@ class YFinanceService:
         return f"{base}_session_{session.isoformat()}"
 
     async def get_financials(
-        self, symbol: str, period: str = "annual"
+        self, symbol: str, period: str = "annual", *, fresh: bool = False
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
             ticker = yf.Ticker(symbol, session=self.session)
@@ -1012,10 +1025,10 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"financials_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch)
+        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
 
     async def get_balance_sheet(
-        self, symbol: str, period: str = "annual"
+        self, symbol: str, period: str = "annual", *, fresh: bool = False
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
             ticker = yf.Ticker(symbol, session=self.session)
@@ -1027,10 +1040,10 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"balance_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch)
+        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
 
     async def get_cashflow(
-        self, symbol: str, period: str = "annual"
+        self, symbol: str, period: str = "annual", *, fresh: bool = False
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
             ticker = yf.Ticker(symbol, session=self.session)
@@ -1038,7 +1051,7 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"cashflow_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch)
+        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux SANS la SEC, forme `/fundamentals/long`.

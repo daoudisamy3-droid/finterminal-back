@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 163 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 187 |
+| Modules de `app/services/` | 189 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 44 |
-| Modules sans fiche de décision (`docs/*.md`) | 2 |
+| Tables (`app/db/models.py`) | 46 |
+| Modules sans fiche de décision (`docs/*.md`) | 4 |
 
 ## Routes HTTP
 
@@ -352,6 +352,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cboe` |
 | `app.services.cftc` |
 | `app.services.cik_resolution` |
+| `app.services.close_verification` |
 | `app.services.closing_quote` |
 | `app.services.comment_letters` |
 | `app.services.committee_claims` |
@@ -514,6 +515,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.xirr` |
 | `app.services.yahoo_discovery` |
 | `app.services.yahoo_global_screener` |
+| `app.services.yahoo_line_watch` |
 | `app.services.yahoo_splits` |
 | `app.services.yf_fundamentals` |
 | `app.services.yf_ttm` |
@@ -570,6 +572,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `financial_metrics` | `FinancialMetrics` |
 | `foreign_report_checks` | `ForeignReportCheck` |
 | `foreign_reports` | `ForeignReport` |
+| `fund_close_check` | `FundCloseCheck` |
 | `fund_position` | `FundPosition` |
 | `fund_proposal` | `FundProposal` |
 | `fund_refusal` | `FundRefusal` |
@@ -592,13 +595,16 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `transactions` | `Transaction` |
 | `universe` | `Universe` |
 | `watchlist` | `WatchlistItem` |
+| `yahoo_line_watch` | `YahooLineWatch` |
 
 ## Modules sans fiche de décision (`docs/*.md`)
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
+| `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
+| `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification
 

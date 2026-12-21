@@ -32,7 +32,19 @@ def test_only_the_retained_order_protects_the_valuation():
         assert m._order((m.VALUE, m.PASS), code)[0] == m.VALUE[0]
         assert m.VALUE[0] not in m._order((m.PASS, m.VALUE), code)
     # Et c'est bien cet ordre que la grille porte.
-    assert JOBS["fund_valuation"].steps == (m.VALUE, m.PASS)
+    etapes = JOBS["fund_valuation"].steps
+    assert etapes[:2] == (m.VALUE, m.PASS)
+    # Sur les DEUX PREMIÈRES et non sur le tuple entier : ce test porte sur
+    # l'ORDRE — la valorisation d'abord, pour qu'un échec arrête la suite —
+    # et une égalité stricte le ferait rougir à chaque étape ajoutée, pour
+    # une raison qui n'est pas la sienne. S10-1 en a ajouté une troisième.
+    #
+    # Et son rang est une propriété à épingler, pas un détail : le second
+    # avis sur les clôtures lit ce que la valorisation vient d'écrire, donc
+    # il ne peut PAS la précéder. Placé avant, il contrôlerait une
+    # valorisation qui n'existe pas encore et sortirait vert sur rien.
+    assert etapes[-1] == ("scripts.check_fund_closes",)
+    assert len(etapes) == 3
 
 
 def test_the_watchdog_now_reads_a_failed_outcome():

@@ -446,6 +446,7 @@ def withhold_shares_end(concepts: dict[str, Any]) -> dict[str, Any] | None:
 #: Ligne de Yahoo qui ressemble au chiffre d'affaires sans l'être (D236-2) :
 #: seulement nommée dans la note quand `revenues` est vide.
 OPERATING_REVENUE = "Operating Revenue"
+TOTAL_REVENUE = "Total Revenue"
 
 
 def _has_values(line: Any) -> bool:
@@ -553,6 +554,45 @@ def build_fundamentals_long(
             "chiffre publié (84,75 % de concordance avec les comptes déposés à la "
             "SEC sur 223 exercices ; Visa +29 %, Philip Morris +131 %). Il n'est "
             "jamais servi à sa place."
+        )
+    # D236-5 : `revenues` avait sa raison, `eps_diluted` n'en avait AUCUNE.
+    # Mesuré le 2026-12-21 sur `AIXA.DE` : `coverage.missing_concepts` le
+    # NOMMAIT bien, mais `notes` n'en disait pas la cause — un lecteur voyait
+    # le BPA vide sans savoir si le dépôt avait renoncé à le lire, si
+    # l'émetteur ne le publiait pas, ou si la source avait cessé de le
+    # servir. Nommer sans expliquer est à mi-chemin du silence que D236-3 a
+    # fermé côté `/fundamentals` : le même trou, un étage plus haut.
+    gone = [
+        label
+        for label in absent_income_lines(statements[INCOME])
+        if label != TOTAL_REVENUE
+    ]
+    fallen = sorted(
+        name
+        for name in missing
+        if (YF_LINES.get(name) or YfLine(INCOME, ())).statement == INCOME
+        and any(label in gone for label in (YF_LINES.get(name) or YfLine(INCOME, ())).labels)
+    )
+    if fallen:
+        notes.append(
+            "Vides parce que la source ne sert plus la ligne qu'ils lisent : "
+            + ", ".join(f"`{name}`" for name in fallen)
+            + " — "
+            + ", ".join(
+                f"`{label}`"
+                for label in sorted(
+                    {
+                        label
+                        for name in fallen
+                        for label in YF_LINES[name].labels
+                        if label in gone
+                    }
+                )
+            )
+            + " absente(s) de la réponse de Yahoo. Rien n'est mis à la place "
+            "(D236-2 : `Operating Revenue` et `Normalized EBITDA` sont d'autres "
+            "grandeurs). Ces lignes sont relues chaque soir et une disparition "
+            "nouvelle réveille le surveillant (D236-5)."
         )
     if shares_end_check and shares_end_check["status"] in ("withheld", "unverifiable"):
         why = (

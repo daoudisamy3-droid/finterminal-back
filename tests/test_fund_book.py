@@ -31,6 +31,7 @@ from app.services.fund_book import (
     read_rows,
 )
 from app.services.fund_journal import (
+    PENDING_REASON_FX_RATE_UNAVAILABLE,
     PENDING_REASON_FX_UNSUPPORTED,
     PENDING_REASON_NO_SESSION_YET,
 )
@@ -285,17 +286,28 @@ def test_un_fixing_absent_n_invente_AUCUN_taux():
     du mercredi incomplet de la liquidité nette.
     """
 
-    async def scenario() -> list[dict]:
+    async def scenario() -> tuple[dict, dict, dict]:
         engine, factory = await _fresh_db()
         try:
             await _add_proposal(factory, recorded_at=datetime(2026, 10, 20, 13, 0, tzinfo=UTC))
-            service = FundBookService(factory, FakeYF(SESSIONS), FakeEcb(None))
-            await service.run_evening(now=datetime(2026, 10, 20, 23, 30, tzinfo=UTC))
-            return await _positions(factory)
+            muette = FundBookService(factory, FakeYF(SESSIONS), FakeEcb(None))
+            report = await muette.run_evening(now=datetime(2026, 10, 20, 23, 30, tzinfo=UTC))
+            en_attente = (await _positions(factory))[0]
+            revenue = FundBookService(factory, FakeYF(SESSIONS), FakeEcb(1.25))
+            await revenue.run_evening(now=datetime(2026, 10, 21, 23, 30, tzinfo=UTC))
+            return report, en_attente, (await _positions(factory))[0]
         finally:
             await engine.dispose()
 
-    assert run(scenario())[0]["entry_price"] is None
+    report, en_attente, ensuite = run(scenario())
+    assert en_attente["entry_price"] is None
+    # D240 : le dollar EST une devise du livre. Un taux non lu n'est pas la
+    # limite assumée du yen, et les deux ne portent pas la même raison.
+    assert en_attente["pending_reason"] == PENDING_REASON_FX_RATE_UNAVAILABLE
+    assert report["pending_reasons"] == {PENDING_REASON_FX_RATE_UNAVAILABLE: 1}
+    # La BCE revenue, l'entrée se pose à SA séance, et la raison s'efface.
+    assert ensuite["entry_date"] == "2026-10-20"
+    assert ensuite["pending_reason"] is None
 
 
 def test_une_ligne_en_EUROS_ne_demande_aucun_taux():

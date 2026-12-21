@@ -3508,10 +3508,12 @@ def register_discovery(server: FastMCP) -> None:
 
         - `PENDING_ENTRY` — la première clôture POSTÉRIEURE à la proposition
           n'a pas encore eu lieu, ou n'a pas pu être lue. `pending_reason`
-          nomme lequel des trois cas : `no_session_after_proposal` (attente
+          nomme lequel des quatre cas : `no_session_after_proposal` (attente
           normale), `price_unavailable` (défaut de données),
-          `fx_unsupported_currency` (limite assumée — le livre ne porte que
-          l'euro et le dollar, le dépôt n'ayant qu'un seul chemin de change).
+          `fx_rate_unavailable` (devise du livre, mais aucun fixing BCE lu pour
+          la séance d'entrée), `fx_unsupported_currency` (limite assumée — le
+          livre ne porte que l'euro et le dollar, le dépôt n'ayant qu'un seul
+          chemin de change).
         - `OPEN` — entrée posée, pas encore soldée.
         - `CLOSED` — soldée par une proposition `EXIT`.
 

@@ -57,6 +57,7 @@ from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.db.models import FundPosition, FundProposal, FundRefusal, FundValuation
 from app.services.fund_journal import (
     BOOK_CURRENCIES,
+    PENDING_REASON_FX_RATE_UNAVAILABLE,
     PENDING_REASON_FX_UNSUPPORTED,
     PENDING_REASON_NO_SESSION_YET,
     PENDING_REASON_PRICE_UNAVAILABLE,
@@ -613,10 +614,11 @@ class FundBookService:
     ) -> str | None:
         """Pose l'entrée, ou rend la RAISON pour laquelle elle attend encore.
 
-        Les trois raisons sont disjointes et servies telles quelles : une
+        Les quatre raisons sont disjointes et servies telles quelles : une
         attente normale (la clôture n'a pas eu lieu), un défaut de données (pas
-        de série) et une limite assumée (devise non convertible) ne se lisent
-        pas de la même façon, et un seul `pending` les confondrait.
+        de série), un taux non lu et une limite assumée (devise non
+        convertible) ne se lisent pas de la même façon, et un seul `pending`
+        les confondrait.
         """
         if currency is None or currency.upper() not in BOOK_CURRENCIES:
             await self._set_pending(position["id"], PENDING_REASON_FX_UNSUPPORTED)
@@ -639,8 +641,11 @@ class FundBookService:
 
         fx_rate, fx_source = await self._fx_to_eur(currency, day)
         if fx_rate is None:
-            await self._set_pending(position["id"], PENDING_REASON_FX_UNSUPPORTED)
-            return PENDING_REASON_FX_UNSUPPORTED
+            # La devise est déjà dans `BOOK_CURRENCIES` : seul le taux manque
+            # (D240). `get_reference_rates` rend `None` pour une BCE muette
+            # comme pour un jour sans fixing, la raison ne dit que ce qu'on sait.
+            await self._set_pending(position["id"], PENDING_REASON_FX_RATE_UNAVAILABLE)
+            return PENDING_REASON_FX_RATE_UNAVAILABLE
 
         price = closes[day]
         notional = (proposal or {}).get("notional_eur")

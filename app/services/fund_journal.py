@@ -59,6 +59,7 @@ __all__ = [
     "MAX_HORIZON_DAYS",
     "MIN_CONVICTION",
     "MIN_HORIZON_DAYS",
+    "PENDING_REASON_FX_RATE_UNAVAILABLE",
     "PENDING_REASON_FX_UNSUPPORTED",
     "PENDING_REASON_NO_SESSION_YET",
     "PENDING_REASON_PRICE_UNAVAILABLE",
@@ -120,11 +121,13 @@ STATUS_PENDING_ENTRY = "PENDING_ENTRY"
 STATUS_OPEN = "OPEN"
 STATUS_CLOSED = "CLOSED"
 
-#: Pourquoi une position n'a pas encore d'entrée. Trois raisons disjointes, et
+#: Pourquoi une position n'a pas encore d'entrée. Quatre raisons disjointes, et
 #: les confondre masquerait un défaut derrière une attente normale.
 PENDING_REASON_NO_SESSION_YET = "no_session_after_proposal"
 PENDING_REASON_PRICE_UNAVAILABLE = "price_unavailable"
 PENDING_REASON_FX_UNSUPPORTED = "fx_unsupported_currency"
+#: D240 : devise du livre, mais aucun fixing BCE lu pour la séance d'entrée.
+PENDING_REASON_FX_RATE_UNAVAILABLE = "fx_rate_unavailable"
 
 #: Les champs qu'une proposition doit porter. `notional_eur` et `notes` sont
 #: optionnels ; tout le reste est obligatoire.

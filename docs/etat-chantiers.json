@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-21 09:15 UTC",
-      "reveil_precedent": "D238 : un contrôle automatique rendu stable, et deux questions posées à Daoudi",
-      "reveil_prochain": "D239 (divisions d'actions dans le fonds fictif) ou D240.",
+      "mis_a_jour": "2026-12-21 09:45 UTC",
+      "reveil_precedent": "D240 : le fonds fictif distingue un taux de change non lu d'une devise qu'il ne gère pas",
+      "reveil_prochain": "F161 (le motif à l'écran), puis D239.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 552 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 599 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 600 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 09:15 UTC", "valeur": 1 }
   ],
@@ -930,7 +930,8 @@
     { "ref": "D237", "type": "dette", "titre": "Chiffre d'affaires SEC : American Express servi à 57 % de son revenu publié", "etat": "LIVRÉ", "pr": "#1303", "note": "AXP servi à 41,3 Md$ pour 72,2 publiés : RevenuesNetOfInterestExpense était en queue de chaîne. 17 points changent sur 243, tous AXP et SOFI." },
     { "ref": "D238", "type": "dette", "titre": "Test de gouvernance : il passe en CI parce que la CI n'a pas d'acces sortant", "etat": "LIVRÉ", "pr": "#1318", "note": "Six contrôles automatiques interrogeaient un site officiel américain et pouvaient rougir selon sa réponse. Ils ne sortent plus sur internet : même résultat à chaque fois." },
     { "ref": "D239", "type": "dette", "titre": "Livre fictif : aucune gestion des divisions d'actions, quand le reel en a une", "etat": "OUVERTE", "pr": "—", "note": "La quantite est figee a l'entree mais la cloture est retro-ajustee des splits : la premiere ligne qui se divisera verra son P&L faux DU RATIO, et pnl_eur restera plausible. Rien n'est faux aujourd'hui, le livre etant vide -- c'est pourquoi c'est le bon moment." },
-    { "ref": "D240", "type": "dette", "titre": "Livre fictif : une BCE muette est inscrite comme « devise non convertible »", "etat": "OUVERTE", "pr": "—", "note": "A la ligne 641 la devise est deja dans BOOK_CURRENCIES et l'euro rend toujours 1.0 : ce cas ne peut venir QUE d'une BCE muette. Une panne passagere est enregistree sous un libelle qui annonce que ca ne marchera jamais." },
+    { "ref": "D240", "type": "dette", "titre": "Livre fictif : une BCE muette est inscrite comme « devise non convertible »", "etat": "LIVRÉ", "pr": "#1319", "note": "Fonds fictif : quand le taux de change du jour ne peut pas être lu, la ligne le dit, au lieu d'annoncer une devise impossible." },
+    { "ref": "D243", "type": "dette", "titre": "Fonds fictif : une ligne qui entre un jour sans taux de la BCE attend pour toujours", "etat": "OUVERTE", "pr": "—", "note": "Le 1er mai 2026, New York cotait et la BCE n'a publié aucun taux. Rien n'est faux aujourd'hui, le fonds étant vide." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
     { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
@@ -946,6 +947,7 @@
     { "ref": "F158", "type": "lot", "titre": "Front : dire pourquoi l'écart achat-vente n'est pas affiché", "etat": "LIVRÉ", "pr": "front#310", "note": "Portefeuille, Fiche d'ordre : la phrase dit que l'écart se perd dans le bruit du cours, pas qu'il est nul, avec le seuil du titre. Cas : EOG 0,70 %, SPY 0,50 %." },
     { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "LIVRÉ", "pr": "front#311", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger porte « 16 semaines », et le chiffre de Yahoo est retrouvé en face. Cas : KR, 46,1 Md$ au 23/05/2026." },
     { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "LIVRÉ", "pr": "front#312", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dit que Yahoo ne la publie plus. Cas : EOG 2025, 22,58 Md$ de revenu d'exploitation non montrés à sa place." },
+    { "ref": "F161", "type": "lot", "titre": "Front : dire qu'une ligne du fonds fictif attend un taux de change", "etat": "PRÊT", "pr": "—", "note": "Page Fonds : afficher le motif quand le taux du jour n'a pas été lu." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -960,6 +962,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-21 09:45 UTC", "etape": "Fonds fictif : taux de change non lu (D240)", "resultat": "Une panne passagère n'est plus notée comme une devise impossible. Trouvé en vérifiant : un jour sans taux officiel bloquerait une ligne pour toujours, c'est inscrit.", "suite": "F161, D239." },
     { "date": "2026-12-21 09:15 UTC", "etape": "Un contrôle qui dépendait d'internet (D238)", "resultat": "Six vérifications interrogeaient un site officiel américain ; elles n'y vont plus. Deux questions posées : la liste de sanctions de l'UE, et les frais à la vente du fonds fictif.", "suite": "D239, D240." },
     { "date": "2026-12-20 23:30 UTC", "etape": "Surveillance des lignes Yahoo, la mesure (D236-4)", "resultat": "Règle écrite avant de lire Yahoo, puis jugée sur tes 11 titres : elle repère les six lignes perdues en décembre, en annuel et en trimestriel, et aucune des 57 autres. Lecture en 12 s, donc tenable chaque soir.", "suite": "Un lot front, puis D236-5 (la surveillance écrite)." },
     { "date": "2026-12-20 21:50 UTC", "etape": "Lignes que Yahoo ne publie plus (D236-3)", "resultat": "Les comptes d'une action disent maintenant quelles lignes Yahoo ne sert plus : chiffre d'affaires, EBITDA, BPA et nombres moyens d'actions, absents chez EOG et AIXA.DE ce soir. Rien n'est mis à leur place.", "suite": "F160, D236-4." },

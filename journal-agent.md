@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-21 02:40 (Paris) — pilote local (Sonnet) : `#1304` fermée en doublon, R89 passée à Opus
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. `#1306` fusionnée à 01:37 UTC.
+- **Fait** : `#1304` fermée sans fusion, tout D236-5 est arrivé sur `main` avec `#1306` (vérifié au diff).
+- **Suite** : R89 (première ligne back prête, aucune ligne `F…` prête), à découper famille par famille ; non commencée, escalade Opus. Vérifier `yahoo_lines` dans `health` après le passage de 22:00 UTC le 21/12.
+
 ## 2026-12-21 02:37 (Paris) — pilote local (Sonnet) : `#1304` (D236-5) et `#1306` (R116) réparées
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage`. Les deux PR étaient `dirty` après `#1303`, `#1305`, `#1307` : aucune CI.

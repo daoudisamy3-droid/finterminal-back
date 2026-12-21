@@ -109,6 +109,13 @@ def fund_snapshot(
     marks = _latest_marks(valuations)
 
     cash = limits["starting_capital_eur"]
+    # S1 exige un `cash_impact_eur` SIGNÉ par opération. Il est bâti ici et la
+    # trésorerie en découle (`cash` reste la somme courante), plutôt que d'être
+    # recalculé ailleurs : deux calculs de trésorerie divergeraient sur le cas
+    # limite — une sortie dont le produit est inconnu — sans qu'aucun test ne
+    # casse. C'est la règle appliquée à `total_return.py` et au parseur de
+    # TwelveData, sur un troisième chemin.
+    flows: list[dict[str, Any]] = []
     exposure: dict[str, float] = {}
     unvalued: list[dict[str, Any]] = []
     stops: list[dict[str, Any]] = []
@@ -120,6 +127,19 @@ def fund_snapshot(
             unvalued.append({"symbol": symbol, "reason": "notional_missing"})
             continue
         cash -= float(notional) * (1 + fee)
+        flows.append(
+            {
+                "position_id": position.get("id"),
+                "symbol": symbol,
+                "kind": "entry",
+                # Signé : un achat SORT de la trésorerie. Le signe est la moitié
+                # de l'information, et un signe faux referme la somme tout aussi
+                # bien (leçon de R115).
+                "cash_impact_eur": -float(notional) * (1 + fee),
+                "notional_eur": float(notional),
+                "fee_eur": float(notional) * fee,
+            }
+        )
 
         status = position_status(position)
         if status == STATUS_PENDING_ENTRY:
@@ -153,12 +173,53 @@ def fund_snapshot(
             if qty is None or price is None or fx is None:
                 unvalued.append({"symbol": symbol, "reason": "exit_proceeds_unknown"})
                 continue
-            cash += float(qty) * float(price) * float(fx)
+            proceeds = float(qty) * float(price) * float(fx)
+            cash += proceeds
+            flows.append(
+                {
+                    "position_id": position.get("id"),
+                    "symbol": symbol,
+                    "kind": "exit",
+                    "cash_impact_eur": proceeds,
+                    "notional_eur": None,
+                    # AUCUN frais de vente, et ce n'est pas un oubli de ce lot :
+                    # `#714` retire l'hypothèse de 1 % « à chaque achat ».
+                    # Mesuré (`docs/phase0/tresorerie-livre.md`) : un
+                    # aller-retour à prix inchangé coûte UN frais et non deux,
+                    # soit 0,05 % à 0,2 % du fonds non prélevés selon la taille
+                    # de la ligne. L'hypothèse est donc prudente à l'achat et
+                    # OPTIMISTE à la vente. Le champ le dit plutôt que de le
+                    # taire ; changer la convention touche `#714` et demande un
+                    # arbitrage, pas un correctif (dette D241).
+                    "fee_eur": 0.0,
+                }
+            )
 
     known = not unvalued
+    flows_total = sum(f["cash_impact_eur"] for f in flows)
     return {
         "capital_eur": limits["starting_capital_eur"],
         "cash_eur": cash if known else None,
+        # Les TROIS termes, comme les trois composantes de la liquidité nette :
+        # la somme se vérifie sans refaire le parcours. S2 demande « solde
+        # stocké contre capital plus somme des flux » ; aucun solde n'est
+        # stocké, donc l'identité est vraie PAR CONSTRUCTION et c'est elle
+        # qu'on sert, pas un rapprochement qui n'aurait rien à rapprocher.
+        "cash_flows": flows,
+        "cash_flows_total_eur": flows_total if known else None,
+        "cash_reconciles": (
+            abs(cash - (limits["starting_capital_eur"] + flows_total)) <= 1e-9
+            if known
+            else None
+        ),
+        # La convention des frais, SERVIE : elle est prudente à l'achat et
+        # optimiste à la vente, et personne ne peut le deviner du chiffre seul.
+        "fee_convention": {
+            "assumed_fee_rate": fee,
+            "charged_on": "buy_only",
+            "round_trip_fees_charged": 1,
+            "round_trip_fees_real": 2,
+        },
         "exposure_eur": exposure,
         "value_eur": cash + sum(exposure.values()) if known else None,
         "unvalued": unvalued,
@@ -211,8 +272,26 @@ def check_proposal(
     plus sévère. Un `EXIT` réduit l'exposition : il passe toujours.
     """
     state = _state(snapshot, sectors, limits)
+    # S1 : la trésorerie SERVIE à côté du verdict, et pas seulement calculée.
+    # `insufficient_cash` se décide ici ; servir les trois termes à côté du
+    # refus est ce qui permet de vérifier la soustraction sans refaire les
+    # appels — même règle que les trois composantes de la liquidité nette.
+    cash = {
+        "capital_eur": snapshot["capital_eur"],
+        "cash_flows_total_eur": snapshot["cash_flows_total_eur"],
+        "cash_eur": snapshot["cash_eur"],
+        "reconciles": snapshot["cash_reconciles"],
+        "flows": snapshot["cash_flows"],
+        "fee_convention": snapshot["fee_convention"],
+    }
     if fields.get("action") == ACTION_EXIT:
-        return {"verdict": PASS, "reasons": [], "state": state, "weights": None}
+        return {
+            "verdict": PASS,
+            "reasons": [],
+            "state": state,
+            "weights": None,
+            "cash": cash,
+        }
 
     symbol = fields["symbol"]
     amount = float(fields["notional_eur"])
@@ -305,4 +384,10 @@ def check_proposal(
 
     verdicts = {r["verdict"] for r in reasons}
     verdict = BLOCK if BLOCK in verdicts else REVIEW if REVIEW in verdicts else PASS
-    return {"verdict": verdict, "reasons": reasons, "state": state, "weights": weights}
+    return {
+        "verdict": verdict,
+        "reasons": reasons,
+        "state": state,
+        "weights": weights,
+        "cash": cash,
+    }

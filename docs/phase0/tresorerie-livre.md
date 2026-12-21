@@ -94,5 +94,115 @@ qui peut dériver ; une somme de flux, non.
 
 ## Résultat
 
-À écrire après la construction. Les critères ci-dessus sont figés par le
-premier commit de la branche `lot/r114-tresorerie-livre`.
+**Lu le 2026-12-21. LA PRÉMISSE DU LOT ÉTAIT FAUSSE, et c'est le résultat
+principal.** Le livre a une trésorerie, elle est juste, et le refus que S1
+réclame existait déjà.
+
+### Ce qui existait, mesuré
+
+| contrôle | résultat |
+|---|---|
+| trésorerie d'un livre vide | **10 000 € = le capital** |
+| un achat retire notionnel **et** frais | 10 000 → **8 990 €** sur une ligne de 1 000 € |
+| achat que le cash ne couvre pas | **BLOCK `insufficient_cash`** |
+| colonne de solde dans les quatre tables | **aucune** |
+
+La trésorerie vit dans **`app/services/fund_limits.py`** (`fund_snapshot`), et
+non dans les deux fichiers sur lesquels `p10-specs.md` a fait son `grep`
+(`fund_book.py`, `fund_journal.py`). Le `grep` était juste ; **son périmètre ne
+l'était pas**, et c'est de là que vient la phrase « le livre n'a pas de
+trésorerie ».
+
+**Les quatre critères sont donc jugés sur une matière différente de celle qui
+était annoncée, et c'est déclaré ici plutôt que réécrit plus haut :**
+
+- **C1 — satisfait, et il l'était déjà.** Le solde n'est **jamais stocké** : il
+  est recalculé depuis le capital et les opérations, exactement le modèle de
+  `transactions` pour le portefeuille réel. Ce lot ajoute que les **trois
+  termes sont servis** (`capital_eur`, `cash_flows_total_eur`, `cash_eur`) et
+  que leur identité est vérifiée (`cash_reconciles`), à 1e-9 € près.
+- **C2 — satisfait, et il l'était déjà** : `insufficient_cash` → `BLOCK`, avec
+  son code propre, distinct des limites de ligne et de secteur.
+- **C3 — satisfait pour les deux sens qui existent.** Le livre ne connaît que
+  l'entrée et la sortie : ni dividende, ni frais isolé, ni apport de capital en
+  cours de route. Les cinq sens annoncés dans les critères n'existent donc pas,
+  et **on ne fabrique pas les trois autres** pour satisfaire un critère écrit
+  trop large.
+- **C4 — SANS OBJET, et c'est la meilleure nouvelle.** Aucune table n'est
+  ajoutée, donc la question du DDL ne se pose plus. Le raisonnement reste vrai
+  et vaut d'être gardé : `init_db` (`app/main.py:197`) appelle `create_all`,
+  donc une table neuve n'aurait demandé aucune main — `_RECREATED_WHEN_EMPTY`
+  ne portant que `transactions` et `oauth_tokens`, une **colonne** neuve, si.
+
+### Ce qui manquait vraiment, et qui est livré
+
+**`cash_impact_eur` signé par opération.** `fund_snapshot` tenait une somme
+courante sans jamais dire d'où elle venait. Chaque opération porte désormais
+son impact **signé** — négatif à l'achat, positif à la sortie — avec son
+notionnel et son frais à côté.
+
+Les flux sont **construits là où la trésorerie se calcule**, et la trésorerie en
+découle. Un second calcul ailleurs aurait divergé sur le cas limite — une
+sortie dont le produit est inconnu — sans qu'aucun test ne casse. C'est la règle
+de `total_return.py` et du parseur TwelveData, sur un troisième chemin.
+
+**S2 est satisfait par construction, et on le dit au lieu de le mimer.** La
+spécification demande « solde stocké contre capital plus somme des flux ».
+Aucun solde n'étant stocké, il n'y a rien à rapprocher : l'identité est vraie
+par construction, et c'est **elle** qui est servie (`cash_reconciles`), pas un
+rapprochement qui comparerait un nombre à lui-même.
+
+### LA TROUVAILLE : l'aller-retour ne coûte QU'UN frais
+
+Mesuré sur une sortie au prix d'entrée, donc sans gain ni perte :
+
+| | |
+|---|---:|
+| coût prélevé | **10,00 €** |
+| un frais | 10,00 € |
+| deux frais | 20,00 € |
+| **frais réellement comptés** | **1,0** |
+
+`#714` retire l'hypothèse de 1 % « **à chaque achat** » — l'asymétrie est donc
+*voulue à l'achat*. Mais sa conséquence à la vente n'était écrite nulle part :
+**un vrai courtier prélève sur les deux jambes**, donc l'hypothèse est prudente
+à l'achat et **optimiste à la vente**.
+
+Le manque, par taille de ligne :
+
+| poids de la ligne | notionnel | frais de vente non prélevé | part du fonds |
+|---|---:|---:|---:|
+| 5 % | 500 € | 5,00 € | **0,05 %** |
+| 10 % | 1 000 € | 10,00 € | **0,10 %** |
+| 20 % (la limite) | 2 000 € | 20,00 € | **0,20 %** |
+
+Par aller-retour, et cela se cumule sur la vie du fonds. Comme ce chiffre
+remonte dans la valeur du fonds, il **flatte aussi la notation** — alpha et
+rendements compris.
+
+**Rien n'est corrigé ici, et c'est délibéré** : changer la convention de frais
+touche `#714`, une décision de Daoudi. On ne retouche pas une hypothèse
+d'arbitrage par un correctif. La convention est donc **servie**
+(`fee_convention.charged_on: "buy_only"`, `round_trip_fees_charged: 1`,
+`round_trip_fees_real: 2`) pour que le chiffre cesse d'être muet, et la
+décision est ouverte en dette **D241**.
+
+### Un garde-fou mort, trouvé par un test qui avait tort
+
+Premier essai du test de trou : mettre `exit_price` à `None`. Il a échoué, et
+**c'est le test qui se trompait**. `position_status` ne rend `STATUS_CLOSED`
+que si `exit_price` existe, donc le `price is None` de la branche des soldées
+est **inatteignable par construction** — la porte d'état l'a déjà écarté. Sans
+prix de sortie, la ligne est simplement OUVERTE.
+
+Le trou réel passe par `exit_fx_rate_to_eur`, c'est-à-dire **une BCE muette au
+moment de la sortie** — le cas de la dette D240, ouverte le même jour sur un
+autre chemin. La trésorerie sort alors en `null`, pas en partielle.
+
+### Rejouer
+
+```bash
+python -m scripts.measure_tresorerie_livre   # aucun reseau, aucune base
+```
+
+Gel : `tresorerie-livre.json`.

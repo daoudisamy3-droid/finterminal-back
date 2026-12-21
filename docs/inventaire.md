@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 162 |
+| Routes HTTP | 163 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 186 |
+| Modules de `app/services/` | 187 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 44 |
-| Modules sans fiche de décision (`docs/*.md`) | 1 |
+| Modules sans fiche de décision (`docs/*.md`) | 2 |
 
 ## Routes HTTP
 
@@ -21,6 +21,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/exclusions/check` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions/sources` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions` | GET | `app.routes.exclusions` |
+| `/api/v1/fund/attribution` | GET | `app.routes.fund` |
 | `/api/v1/fund/book` | GET | `app.routes.fund` |
 | `/api/v1/fund/committee/ranking` | GET | `app.routes.fund` |
 | `/api/v1/fund/committee/scores` | GET | `app.routes.fund` |
@@ -447,6 +448,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.peer_selection` |
 | `app.services.performance_bridge` |
 | `app.services.pink_sheet` |
+| `app.services.pnl_attribution` |
 | `app.services.portfolio_benchmark` |
 | `app.services.portfolio_cash` |
 | `app.services.portfolio_dca` |
@@ -596,6 +598,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
+| `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 
 ## Écritures laissées hors de la planification
 

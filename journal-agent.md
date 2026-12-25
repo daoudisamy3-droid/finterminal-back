@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 15:50 UTC — pilote local (Opus) : F163 codée côté front, `front#316`
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1349` (D260) verte et `clean` ; aucun ticket `arbitrage` ; verrou posé 14:55, retiré à la fin.
+- **Choix** : dernière ligne livrée = D245 (back), donc alternance vers le front : F163.
+- **Mesuré** (MCP) : NVO, profil FMP `USD` sans devise des comptes, `/ratios` `DKK` ; résultat résiduel B₀ 43,6649 et BPA prévu 23,7593 en DKK, affichés en « $ ».
+- **Fait** : `front#316` — `accountsCurrencyOf` (profil, puis `/ratios` déjà lu par l'en-tête, sinon montant nu, jamais la cotation) aux quatre replis et dans la pastille ; B₀ et BPA prévu dans leur devise servie. `check:devise-comptes` 15 échecs avant, 728/728 après ; build vert, 135/136 `check:*` (`check:unit` : 3 expirations sous charge, vertes seules), smoke 105/105.
+- **Reste de F163** (à découper en F163-2 dans la PR back d'après fusion) : Z1-3, Z1-5, Z1-6, Z5-11 (devises des estimations).
+- **Prêtes** : `#1349` (back). Rien fusionné.
+- **Suite** : après fusion de `front#316`, PR back : F163 → `LIVRÉ` (`front#316`), F163-2 ajoutée ; puis alternance vers le back.
+
 ## 2026-12-25 14:20 UTC — pilote local (Opus) : D245 terminée (`#1347`), `#1345` complétée
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1345` (D254, ouverte à 13:50 sans corps ni entrée de journal) en CI ; aucun ticket `arbitrage` ; verrou posé 13:52, retiré à la fin.

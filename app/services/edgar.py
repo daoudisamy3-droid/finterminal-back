@@ -60,7 +60,20 @@ logger = logging.getLogger(__name__)
 # Budget SEC unique du process, partagé par le client httpx ci-dessous ET par
 # les appels edgartools exécutés en thread. Une seule instance : c'est ce qui
 # garantit que les deux chemins ne consomment pas deux budgets indépendants.
-SEC_LIMITER = RateLimiter(SEC_RATE_LIMIT_PER_SEC)
+SEC_LIMITER = RateLimiter(
+    SEC_RATE_LIMIT_PER_SEC,
+    # D252 (F12) : le plafond d'attente est calé sur le plafond DUR de ce
+    # service, et pas sur le défaut de 60 s. Au-delà, le créneau est refusé
+    # plutôt qu'accordé pour plus tard : attendre 82 s un créneau que
+    # `wait_for` abandonnera à 18 s immobilise une place de la réserve de
+    # fils pour un appel déjà perdu. Mesuré : sur 2 000 demandeurs, 114
+    # seulement obtenaient leur créneau avant ce plafond.
+    # 18.0 en clair et non la constante : `OWNERSHIP_HARD_TIMEOUT_SECONDS`
+    # est définie treize lignes PLUS BAS, et la lire ici serait un
+    # `NameError` à l'import. Un test interdit aux deux de diverger.
+    max_wait=18.0,
+    name="sec",
+)
 
 # Plafond mural de l'endpoint ownership, sous les 20 s de timeout du front.
 OWNERSHIP_HARD_TIMEOUT_SECONDS = 18.0

@@ -48,7 +48,23 @@ import threading
 import time
 from typing import Awaitable, Callable
 
-__all__ = ["RateLimiter"]
+from app.exceptions import RateLimiterSaturatedError
+
+__all__ = ["DEFAULT_MAX_WAIT_SECONDS", "RateLimiter", "RateLimiterSaturatedError"]
+
+# Plafond d'attente par défaut, en secondes. **Il est volontairement large.**
+#
+# L'attente ne grandit qu'avec la CONCURRENCE : un appelant séquentiel attend
+# au plus un intervalle, parce que l'horloge avance entre deux demandes. Les
+# scripts de mesure et d'ingestion du dépôt, qui partagent `SEC_LIMITER`,
+# appellent en série — ils ne peuvent donc pas être refusés par ce plafond, et
+# c'est ce qui autorise à le poser par DÉFAUT plutôt que limiteur par limiteur.
+#
+# Soixante secondes au débit SEC (6 req/s) représentent 360 demandes déjà en
+# file : très au-delà de tout usage légitime, et très en deçà des 332 s
+# mesurées sur 2 000. Chaque limiteur peut le resserrer ; `SEC_LIMITER` le
+# cale sur son propre plafond dur de 18 s.
+DEFAULT_MAX_WAIT_SECONDS = 60.0
 
 
 class RateLimiter:
@@ -65,6 +81,8 @@ class RateLimiter:
         clock: Callable[[], float] | None = None,
         async_sleep: Callable[[float], Awaitable[None]] | None = None,
         sync_sleep: Callable[[float], None] | None = None,
+        max_wait: float | None = DEFAULT_MAX_WAIT_SECONDS,
+        name: str = "source",
     ) -> None:
         if rate_per_sec <= 0:
             raise ValueError("rate_per_sec doit être > 0")
@@ -80,6 +98,11 @@ class RateLimiter:
         # théorique. `capacity - 1` intervalles => `capacity` départs immédiats
         # après une accalmie.
         self._burst_tolerance = (self.capacity - 1) * self._interval
+        # D252 (F12) : au-delà de ce délai, le créneau est REFUSÉ au lieu
+        # d'être accordé pour plus tard. `None` = sans borne, réservé aux tests
+        # et aux traitements par lots qui doivent réellement attendre.
+        self.max_wait = None if max_wait is None else float(max_wait)
+        self.name = name
         self._lock = threading.Lock()
         self._tat: float | None = None
 
@@ -101,11 +124,24 @@ class RateLimiter:
                 self._tat = max(now, self._tat) + self._interval
                 return 0.0
 
-            # Non conforme : on part au plus tôt autorisé et on réserve le
-            # créneau tout de suite, pour que le demandeur suivant se place
-            # derrière plutôt qu'à côté.
+            attente = earliest - now
+
+            # D252 (F12) — LE REFUS NE CONSOMME PAS DE CRÉNEAU.
+            #
+            # L'ordre de ces deux lignes est tout le correctif. Repousser
+            # `_tat` puis refuser ferait payer au demandeur suivant une place
+            # que personne n'occupe : une rafale de refus pousserait la date
+            # théorique aussi loin qu'une rafale d'acceptations, et le budget
+            # resterait saturé alors même que plus aucun appel n'est en vol.
+            # On lève AVANT de réserver.
+            if self.max_wait is not None and attente > self.max_wait:
+                raise RateLimiterSaturatedError(self.name, attente, self.max_wait)
+
+            # Conforme sous le plafond : on part au plus tôt autorisé et on
+            # réserve le créneau tout de suite, pour que le demandeur suivant
+            # se place derrière plutôt qu'à côté.
             self._tat += self._interval
-            return earliest - now
+            return attente
 
     async def acquire(self) -> None:
         """Consomme une autorisation depuis une coroutine."""

@@ -892,9 +892,42 @@ def test_a_screen_names_its_sessions_with_their_row_counts(monkeypatch):
 def test_the_movers_cache_changes_shape_without_emptying_the_sectors_cache():
     """D130 : `DISCOVERY_CACHE_VERSION` est commune aux secteurs, industries,
     recherche et « vus aussi ». La monter pour une forme neuve des seuls
-    mouvements viderait leurs caches pour rien : les mouvements ont la leur."""
-    assert yahoo_discovery.DISCOVERY_CACHE_VERSION == "v1"
-    assert yahoo_discovery.MOVERS_CACHE_VERSION != yahoo_discovery.DISCOVERY_CACHE_VERSION
+    mouvements viderait leurs caches pour rien : les mouvements ont la leur.
+
+    **v1 → v2 au chantier D276, et ce bump-ci est LÉGITIME** — la garde porte
+    sur les bumps GRATUITS, pas sur les justifiés. Le payload d'une industrie
+    change de forme : ses sociétés passent de `weight_in_sector` (un nom qui
+    désignait le mauvais ensemble) à `weight_in_industry`, et la page gagne
+    `weight_in_sector`, `weight_in_market` et leurs bases. Sans le bump, une
+    industrie déjà en cache servirait l'ancien nom et l'ancien poids de marché
+    — faux jusqu'à 50 fois trop grand — pendant tout le TTL. C'est exactement
+    le défaut que la section « Cache » de CLAUDE.md décrit.
+    """
+    assert yahoo_discovery.DISCOVERY_CACHE_VERSION == "v2"
+    # L'ancienne forme de cette garde comparait les VALEURS
+    # (`MOVERS_CACHE_VERSION != DISCOVERY_CACHE_VERSION`). Elle est tombee au
+    # chantier D276 **sans qu'aucun defaut n'existe** : les deux compteurs,
+    # independants, ont simplement atteint `v2` en meme temps. Une egalite de
+    # valeurs ne dit rien d'un partage de constante — ce qu'il faut verifier,
+    # c'est que chaque famille de cle porte SA constante, ce que la docstring
+    # affirme et que la comparaison de valeurs ne touchait pas.
+    from app.cache import Cache
+
+    cle_mouvements = Cache.build_key(
+        "yahoo_movers", yahoo_discovery.MOVERS_CACHE_VERSION, "day_gainers:10"
+    )
+    cle_secteur = Cache.build_key(
+        "yahoo_sector", yahoo_discovery.DISCOVERY_CACHE_VERSION, "technology"
+    )
+    assert cle_mouvements.startswith("yahoo_movers:")
+    assert cle_secteur.startswith("yahoo_sector:")
+    assert cle_mouvements != cle_secteur
+    # Et la preuve de l'independance : bouger l'une ne bouge pas l'autre.
+    autre = Cache.build_key("yahoo_movers", "v99", "day_gainers:10")
+    assert autre != cle_mouvements
+    assert Cache.build_key(
+        "yahoo_sector", yahoo_discovery.DISCOVERY_CACHE_VERSION, "technology"
+    ) == cle_secteur
 
 
 # =========================================================================

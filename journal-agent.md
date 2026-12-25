@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 10:05 UTC — pilote local (Sonnet) : `#1322` et `#1323` réparées (conflit sur l'état)
+
+- **Entrée** : ni `PAUSE` ni verrou ; verrou posé à 10:00, retiré à 10:05.
+- **Constat** : `#1331`, `#1333`, `#1334`, `#1335` encore en CI (pytest en cours) ; `#1322` et `#1323` vertes mais `dirty`.
+- **Fait** : `main` fusionnée dans chaque branche ; seul conflit, `docs/etat-chantiers.json` (compteurs). Pris côté `main`, puis `python -m scripts.format_etat_chantiers` : dettes ouvertes recalculées à 24 (`#1322`) et 15 (`#1323`) ; `--check` d'accord.
+- **Attention** : les deux PR touchent les mêmes lignes de compteurs ; la seconde fusionnée redeviendra `dirty` : même geste.
+- **Suite** : fusionner les PR vertes, puis compléter la file (aucune ligne `PRÊT` neuve hors R89-1b, R91, R92).
+
 ## 2026-12-25 09:40 UTC — pilote local (Opus) : D241 (`#1329`), réponses `#1316` et `#1317` appliquées, `#1324` réparée
 
 - **Entrée** : ni `PAUSE` ni verrou ; verrou posé à 08:41. `#1322`, `#1323`, `#1325` rouges sur le seul test figé de D259.

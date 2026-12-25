@@ -103,6 +103,7 @@ from app.services.fmp import FMPService
 from app.services.holders import get_holders as fetch_holders
 from app.services.info_amounts import info_amounts, read_free_cash_flow
 from app.services.ratio_currency import withhold_mixed_currency_ratios
+from app.services.ratio_units import ratio_units
 from app.services.yfinance_service import YFinanceService
 from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 
@@ -1054,6 +1055,15 @@ async def get_ratios(
         out["amounts"] |= await read_free_cash_flow(
             s.upper(), info.get("financialCurrency"), edgar
         )
+        # D264 : l'UNITÉ de chaque ratio servi. Un même dictionnaire porte des
+        # fractions (`profitMargins` 0.28654), des pourcentages
+        # (`debtToEquity` 107.449, `dividendYield` 2.25) et des nombres sans
+        # unité, et le suffixe ne dit rien — `payoutRatio` est une fraction,
+        # `dividendYield` n'en est pas une. Mesuré, jamais déduit du nom ; rien
+        # n'est converti. Servi SEULEMENT ici, sur la voie yfinance : les
+        # unités de FMP n'ont jamais été mesurées, `/stable/ratios` étant muet
+        # depuis le 2026-09-14.
+        out["units"] = ratio_units(out)
         return out
 
     return await _route(

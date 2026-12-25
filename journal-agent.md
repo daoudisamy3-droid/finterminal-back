@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 22:50 UTC — pilote local (Sonnet) : #1373 (D243) et #1374 (D284) sans CI, relancées, vertes
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 22:05 UTC, retiré à la fin.
+- **Constat** : #1373 et #1374 n'avaient aucun check-run. #1373 avait été ouverte empilée sur #1372 (fusionnée depuis) ; #1374 avait pour base la branche de #1373. Aucun `pull_request` ne s'est déclenché pour une base autre que `main`.
+- **Fait** : base de #1374 remise sur `main` ; un commit vide poussé sur chacune des deux branches pour déclencher la CI. pytest + etat verts sur #1373 et #1374.
+- **Ordre de fusion** : #1373 d'abord, puis #1374 (son diff contient le commit de #1373 tant que celle-ci n'est pas fusionnée) ; la seconde peut devenir `dirty` sur les lignes de file : régénérer, ne pas résoudre à la main.
+- **À noter** : une branche `dette/d281-annualisation-seances-fusionnees` est apparue pendant le réveil (autre session).
+
 ## 2026-12-25 22:30 UTC — pilote local (Sonnet) : F163-2, PR front #317 ouverte
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucune PR back ouverte, aucun ticket `arbitrage` ; verrou posé 20:40 UTC, retiré à la fin. Dernière ligne livrée côté back (D278), donc alternance : première ligne `F…` `PRÊT`, F163-2.

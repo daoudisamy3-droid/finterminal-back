@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 11:05 UTC — pilote local (Opus) : la file remise d'aplomb (`#1340`), `#1336` réparée
+
+- **Entrée** : ni `PAUSE` ni verrou ; verrou posé 10:47, retiré à la fin.
+- **Constat** : `#1336` verte mais `dirty` ; `#1338` (D254) verte ; **D245 à D255 encore `PRÊT` alors que `#1325`-`#1337` sont fusionnées** — le prochain réveil aurait refait D245.
+- **Fait** : `#1336` rebasée sur `main` (conflit des compteurs seul, recalculés : 616 lots, 44 dettes) ; section « Pour Daoudi » ajoutée à `#1336` et `#1338`.
+- **`#1340`** : D246, D247, D248, D249, D250, D255 → `LIVRÉ` ; D245 (F61), D251 (F38, F45, F59, F66, F67), D252 (F24/F53 mesurés non corrigés, F25, F36, F64, pool) restent `PRÊT` avec le reste nommé. Dettes 44 → 38.
+- **Attention** : `#1336` et `#1340` touchent deux lignes voisines des compteurs : la seconde fusionnée redevient `dirty` — rebase + `format_etat_chantiers`.
+- **Suite** : D254 à passer en partiel après `#1338` (F26, F249 ouverts) ; puis la première ligne `PRÊT` (D245, F61).
+
 ## 2026-12-25 10:50 UTC — pilote local (Sonnet) : `#1335` (D252) réparée
 
 - **Entrée** : ni `PAUSE` ni verrou ; verrou posé 10:40, retiré à la fin.

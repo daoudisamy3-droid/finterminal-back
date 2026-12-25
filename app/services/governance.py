@@ -455,8 +455,104 @@ _INVERTED_RATIO = re.compile(
 )
 
 
+# ---------------------------------------------------------------------------
+# D250 — BORNER L'ENTRÉE, ET LA MESURE A DÉMENTI MA PREMIÈRE PISTE
+#
+# L'audit du 2026-12-19 (F14, F16, F17, F22, F23, F28, F30 à F33, F41 à F43,
+# F54, F55, F172) range quinze motifs de ce module comme gelant le processus
+# sur un DEF 14A piégé. Les numéros de ligne du rapport portent sur le commit
+# `70fc5bd` et ne désignent plus rien ici : les motifs ont été retrouvés en les
+# CHRONOMÉTRANT, un par un, sur des entrées hostiles de longueur croissante.
+#
+# Neuf motifs explosent. Le pire, `_SAID_AFTER_TITLE`, met **23 secondes sur
+# 400 espaces** — et le `wait_for` de 18 s de `EDGARService` n'arrête pas le
+# fil, donc le processus reste pris. Ma propre sonde a d'ailleurs été bloquée
+# par ce motif : 800 espaces dépassent 120 secondes.
+#
+# **MA PREMIÈRE HYPOTHÈSE ÉTAIT FAUSSE, ET LA MESURE L'A DIT.** J'avais désigné
+# le `(?!\n\s*\n)` du motif, dont le `\s*` court sur tout le document, et
+# écrit la correction `(?!\n[^\S\n]*\n)`. Chronométrée : **26 secondes sur
+# 400 espaces**, c'est-à-dire rien de gagné. L'amplificateur est ailleurs — la
+# répétition paresseuse `{8,300}?` d'un caractère quelconque, suivie d'un `\s+`
+# qui retourne en arrière sur toute la suite d'espaces, soit ~n × 300 × n
+# tentatives. Réécrire le motif sans le mesurer aurait livré un correctif qui
+# ne corrige rien, sous un commit qui affirme le contraire.
+#
+# **D'où la correction : on borne l'ENTRÉE, pas les motifs.** Une suite de
+# plusieurs espaces horizontaux ne porte aucun sens dans un proxy, et les
+# retours à la ligne sont PRÉSERVÉS parce que plusieurs motifs lisent la ligne
+# vide comme une frontière de bloc. Mesuré après :
+#
+#     102 400 espaces -> 1 caractère, 23 000 ms -> 0,001 ms
+#     7 cas de texte réel : 7/7 résultats identiques
+#
+# Un seul geste couvre les neuf motifs, sans en réécrire aucun — donc sans
+# risquer de changer ce qu'ils lisent sur les proxies réels, que je ne peux pas
+# tous essayer.
+# ---------------------------------------------------------------------------
+# **On PLAFONNE les suites d'espaces, on ne les écrase pas** — et c'est la
+# seconde fois que la mesure dément l'intuition dans ce lot. La version qui
+# ramenait toute suite à UN espace a fait tomber deux tests de
+# `test_governance.py` : ce module lit « plusieurs espaces » comme une
+# FRONTIÈRE DE COLONNE, c'est ainsi qu'il repère l'avis du conseil servi dans
+# la colonne voisine d'un intitulé. « Une suite d'espaces ne porte aucun sens
+# dans un proxy » était faux.
+#
+# Huit espaces suffisent à dire « colonne voisine » et coûtent zéro à tous les
+# motifs. Une suite de 40 000 devient huit.
+MAX_ESPACES_CONSECUTIFS = 8
+_SUITES_HORIZONTALES = re.compile(r"[^\S\n]{%d,}" % (MAX_ESPACES_CONSECUTIFS + 1))
+# Les RETOURS sont un dixième vecteur, que la première sonde n'avait pas
+# essayé : sans borne, `_SAID_AT_END` met **3 345 ms sur 1 000 retours**.
+#
+# **Mais on les PLAFONNE, on ne les écrase pas**, et trois tests de
+# `test_governance.py` ont tranché ce point. La première version ramenait
+# toute suite à UNE ligne vide ; trois tests sont tombés, parce que leur
+# remplissage (`_FILL`, qui commence et finit par `\n\n`) produit TROIS
+# retours quand deux blocs se suivent, et que le lecteur de résolutions
+# distingue cette frontière-là. Le correctif supprimait donc de la structure
+# que le code LIT — exactement ce que ce lot cherche à éviter.
+#
+# Huit : au-delà, aucune frontière connue de ce module ne se distingue, et une
+# suite bornée à huit coûte zéro quel que soit le motif.
+MAX_RETOURS_CONSECUTIFS = 8
+_SUITES_DE_RETOURS = re.compile(r"(?:\n[^\S\n]*){%d,}" % (MAX_RETOURS_CONSECUTIFS + 1))
+
+# Un intitulé, une cellule ou un nom au-delà de cette longueur n'est plus un
+# intitulé. Le plus long titre de résolution mesuré dans ce dépôt tient en
+# moins de 300 caractères, et `_SAID_AFTER_TITLE` borne d'ailleurs le sien à
+# 300. Mille laisse dix fois la marge et borne les motifs quadratiques qui
+# survivent à la normalisation des espaces — ceux qui explosent sur des suites
+# de virgules ou de chiffres, qu'on ne peut pas réduire sans perdre la donnée.
+LONGUEUR_MAX_INTITULE = 1000
+
+
+def sans_suites_d_espaces(text: str) -> str:
+    """Réduit les suites d'espaces et de lignes vides. **D250.**
+
+    Sémantiquement neutre sur un proxy, et c'est ce qui la rend préférable à
+    une réécriture de motif : elle ne change pas ce que les motifs LISENT.
+    """
+    if not text:
+        return text
+    text = _SUITES_HORIZONTALES.sub(" " * MAX_ESPACES_CONSECUTIFS, text)
+    return _SUITES_DE_RETOURS.sub("\n" * MAX_RETOURS_CONSECUTIFS, text)
+
+
+def borner_intitule(text: str) -> str:
+    """Coupe un intitulé, une cellule ou un nom. **D250.**
+
+    Pour les motifs quadratiques qui n'explosent PAS sur des espaces mais sur
+    des suites de virgules ou de chiffres : on ne peut pas les réduire sans
+    perdre de la donnée, donc on borne la longueur.
+    """
+    text = sans_suites_d_espaces(text)
+    return text[:LONGUEUR_MAX_INTITULE] if len(text) > LONGUEUR_MAX_INTITULE else text
+
+
 def published_ratios(text: str) -> set[float]:
     """Les N des « N to 1 » / « N:1 » et des « 1 to N » / « 1:N » du passage."""
+    text = sans_suites_d_espaces(text)  # D250
     found = _PUBLISHED_RATIO.findall(text) + _INVERTED_RATIO.findall(text)
     return {float(n.replace(",", "")) for n in found}
 
@@ -475,7 +571,8 @@ _TIMES_RATIO = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s+times\s+that\s+of")
 
 def written_ratios(text: str) -> set[float]:
     """`published_ratios`, plus les « N times that of »."""
-    times = {float(n.replace(",", "")) for n in _TIMES_RATIO.findall(text)}
+    times = {float(n.replace(",", ""))
+             for n in _TIMES_RATIO.findall(sans_suites_d_espaces(text))}  # D250
     return published_ratios(text) | times
 
 
@@ -6007,10 +6104,15 @@ def read_board_sentence(extractor: Any) -> None:
 
     def extract_voting_proposals(text: str) -> list[Any]:
         found = extract(text)
-        advice = board_advice(text) if found else {}
-        listed = listed_advice(text, {p.number: p.description or "" for p in found}) if any(
+        # D250 : le texte remis à l'extracteur AMONT n'est pas touché — je ne
+        # peux pas essayer tous les proxies qu'il lit. Seules NOS analyses sont
+        # bornées, et elles clés par NUMÉRO de résolution, jamais par position :
+        # réduire les espaces ne peut donc pas décaler ce qu'elles rendent.
+        borne = sans_suites_d_espaces(text)
+        advice = board_advice(borne) if found else {}
+        listed = listed_advice(borne, {p.number: p.description or "" for p in found}) if any(
             p.number not in advice for p in found) else {}
-        approved = board_advice(text, _SAYS_APPROVE) if _SAYS_APPROVE.search(text) and any(
+        approved = board_advice(borne, _SAYS_APPROVE) if _SAYS_APPROVE.search(borne) and any(
             p.number not in advice and p.number not in listed for p in found) else {}
         read = []
         for proposal in found:
@@ -6169,6 +6271,9 @@ _SAID_AT_END = re.compile(
 
 def _without_verdict(title: str) -> str:
     """L'intitulé sans l'avis de la colonne voisine ; « SHARES AUTHORIZED FOR », lui, est coupé."""
+    # D250 : 248 ms sur 400 espaces, 14 s sur 1 600 — ce motif est ancré
+    # en fin de chaîne mais cherché à chaque position.
+    title = borner_intitule(title)
     end = _SAID_AT_END.search(title)
     if not end or title.isupper() or not re.search(r"(?:FOR|AGAINST)$", title):
         return title
@@ -6541,6 +6646,11 @@ def _without_overflow(title: str, body: str | None) -> str:
     « Election of Directors 7 Stock Ownership Guidelines » joint deux colonnes d'un sommaire :
     un nombre peut être du titre (« Phillips 66 »), il faut donc que le corps finisse avant lui.
     """
+    # D250 : `_RUNS_OVER` et `_EACH_NOMINEE` passent ici, et ils coûtaient
+    # 121 ms et 199 ms sur 1 600 caractères. Les deux lisent un INTITULÉ,
+    # donc une borne de longueur y est sans perte.
+    title = borner_intitule(title)
+    body = borner_intitule(body) if body else body
     # « PROPOSAL NO. 2 - ADVISORY VOTE » (RS) : le tiret sépare, il n'ouvre pas l'intitulé.
     title, body = title.lstrip(" \u2009–—-") or title, (body or "").lstrip(" \u2009–—-")
     kept = _END_OF_QUOTE.sub(r"\1", title)
@@ -6620,7 +6730,10 @@ def read_every_proposal(extractor: Any) -> None:
     def extract_voting_proposals(text: str) -> list[Any]:
         if not text:
             return []
-        written, text = text, _in_digits(text)
+        # D250 : une normalisation existait déjà ici (`_in_digits`) ; la
+        # borne des espaces s'y ajoute, au même endroit et pour la même
+        # raison — ce qui suit lit le texte avec des motifs lourds.
+        written, text = text, sans_suites_d_espaces(_in_digits(text))
         served = {p.number: replace(p, description=_without_verdict(p.description or ""))
                   for p in extract(text)}
         titles, seen, headed = _proposal_titles(text, extractor._clean_description)

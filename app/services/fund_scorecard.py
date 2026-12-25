@@ -164,7 +164,11 @@ def _eur_price(price: float | None, fx_rate_to_eur: float | None) -> float | Non
     return price * fx_rate_to_eur
 
 
-def realized_return(position: Mapping[str, Any], fee_rate: float = 0.0) -> float | None:
+def realized_return(
+    position: Mapping[str, Any],
+    fee_rate: float = 0.0,
+    exit_mark: Mapping[str, Any] | None = None,
+) -> float | None:
     """Rendement en euros d'une ligne SOLDÉE, change compris. `None` si ouverte.
 
     Le change entre dedans parce que le livre est tenu en euros : une ligne
@@ -178,6 +182,30 @@ def realized_return(position: Mapping[str, Any], fee_rate: float = 0.0) -> float
     encore — c'est un rapport de prix — donc ce rendement ne dépend pas de la
     convention de taille du livre.
     """
+    # D275 : LE RAPPORT DES DEUX PRIX GELÉS N'EST PAS LE RENDEMENT, dès qu'une
+    # division tombe entre les deux. `entry_price` est dans la base du soir où
+    # l'entrée a été posée, `exit_price` dans celle du soir de la sortie, et
+    # la série est rétro-ajustée entre les deux. Mesuré sur un 4:1 à cours
+    # inchangé : **−75,000000 % servis pour un titre qui n'a pas bougé** — et
+    # c'est le chiffre de tête de la notation. La dette ne citait que le
+    # produit de sortie ; ce second consommateur a été trouvé en la traitant.
+    #
+    # Les deux nombres JUSTES sont dans la valorisation de la séance de
+    # sortie : `cost_eur` (quantité × prix d'entrée × change d'entrée) et
+    # `value_eur` (la même quantité REMISE À L'ÉCHELLE × clôture de sortie ×
+    # change de sortie, D239). Leur rapport est le rendement en euros, et la
+    # quantité s'y simplifie comme elle se simplifiait dans le rapport de prix.
+    if exit_mark is not None:
+        value = exit_mark.get("value_eur")
+        cost = exit_mark.get("cost_eur")
+        if value is None or cost is None or float(cost) <= 0:
+            return None
+        return float(value) * (1.0 - fee_rate) / (float(cost) * (1.0 + fee_rate)) - 1.0
+
+    # Sans la marque, le rapport des prix — JUSTE tant qu'aucune division
+    # n'est tombée, et rien dans la ligne ne le dit. Conservé pour les
+    # appelants qui n'ont pas les valorisations sous la main, et pour eux
+    # seuls : les deux chemins de la notation passent la marque.
     entry = _eur_price(position.get("entry_price"), position.get("entry_fx_rate_to_eur"))
     exit_ = _eur_price(position.get("exit_price"), position.get("exit_fx_rate_to_eur"))
     if entry is None or exit_ is None:
@@ -548,6 +576,12 @@ def _role_block(
     benchmark_returns: Mapping[date, float],
 ) -> dict[str, Any]:
     by_proposal = {p.get("id"): p for p in proposals}
+    # La valorisation de la séance de SORTIE porte les deux nombres justes
+    # (D275) : la dernière d'une ligne soldée est celle-là, `exposed_on`
+    # incluant la séance de sortie des deux côtés.
+    derniere_marque: dict[Any, Mapping[str, Any]] = {}
+    for ligne in sorted(valuations, key=lambda r: str(r.get("session_date") or "")):
+        derniere_marque[ligne.get("position_id")] = ligne
     counts = {STATUS_PENDING_ENTRY: 0, STATUS_OPEN: 0, STATUS_CLOSED: 0}
     realized: list[float] = []
     realized_gross: list[float] = []
@@ -560,8 +594,9 @@ def _role_block(
         counts[position_status(position)] += 1
         proposal = by_proposal.get(position.get("proposal_id")) or {}
 
-        gain = realized_return(position, FEE_RATE)
-        gross = realized_return(position)
+        marque = derniere_marque.get(position.get("id"))
+        gain = realized_return(position, FEE_RATE, marque)
+        gross = realized_return(position, 0.0, marque)
         if gain is not None and gross is not None:
             realized.append(gain)
             realized_gross.append(gross)

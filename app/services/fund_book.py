@@ -659,7 +659,12 @@ class FundBookService:
             # 2. la sortie, si une proposition EXIT l'attend
             if position.get("exit_proposal_id") and position.get("exit_price") is None:
                 if await self._resolve_exit(
-                    position, by_id.get(position["exit_proposal_id"]), closes, currency, tz_name
+                    position,
+                    by_id.get(position["exit_proposal_id"]),
+                    closes,
+                    currency,
+                    tz_name,
+                    moment,
                 ):
                     report["exits_resolved"] += 1
                     position = await self._reread(position["id"]) or position
@@ -797,6 +802,7 @@ class FundBookService:
         closes: Mapping[date, float],
         currency: str | None,
         tz_name: str | None,
+        moment: datetime | None = None,
     ) -> bool:
         """Pose la sortie à la première clôture APRÈS la proposition `EXIT`.
 
@@ -823,7 +829,13 @@ class FundBookService:
                     exit_date=day,
                     exit_price=closes[day],
                     exit_fx_rate_to_eur=fx_rate,
-                    exit_resolved_at=datetime.now(tz=timezone.utc),
+                    # L'INSTANT DU JOB (D275), même raison qu'à l'entrée : ce
+                    # champ date la base de `exit_price`, et le prendre sur
+                    # l'horloge murale pendant que la séance vient de `now`
+                    # faisait porter au même enregistrement deux horloges.
+                    # Mesuré avant correctif : `exit_date` au 2026-10-21 et
+                    # `exit_resolved_at` au 2026-12-25.
+                    exit_resolved_at=moment or datetime.now(tz=timezone.utc),
                 )
             )
             await session.commit()

@@ -98,8 +98,11 @@ def fund_snapshot(
     - une ligne en attente d'entrée vaut son montant : à l'entrée, quantité ×
       prix × change = montant, par construction de `quantity_for` ;
     - une ligne ouverte vaut sa dernière valorisation du soir ;
-    - une ligne soldée rend `quantité × prix de sortie × change × (1 − frais)`
-      aux liquidités : le frais de vente porte sur le montant vendu (`#1317`).
+    - une ligne soldée rend sa **valorisation de la séance de sortie**, moins
+      le frais de vente qui porte sur le montant vendu (`#1317`). Lue et non
+      recalculée (D275) : `quantité × prix de sortie × change` croiserait une
+      quantité gelée à l'entrée avec un prix lu dans une série rétro-ajustée
+      des divisions — 250 € pour 1 000 € sur un 4:1, mesuré.
 
     Une ligne ouverte sans valorisation, ou soldée sans produit calculable,
     rend la valeur **inconnue** (`None`) et se nomme dans `unvalued` : une
@@ -169,18 +172,35 @@ def fund_snapshot(
                         }
                     )
         elif status == STATUS_CLOSED:
-            qty = position.get("quantity")
-            price = position.get("exit_price")
-            fx = position.get("exit_fx_rate_to_eur")
-            if qty is None or price is None or fx is None:
+            # D275 : le produit se LIT dans la valorisation de la séance de
+            # SORTIE, il ne se recalcule pas. `quantity × exit_price × fx`
+            # croisait une quantité gelée à l'entrée avec un prix de sortie
+            # lu dans une série déjà rétro-ajustée des divisions : mesuré,
+            # **250 € servis pour 1 000 €** sur un 4:1 à cours inchangé, et
+            # une trésorerie de 9 237,50 € au lieu de 9 980,00 € — 742,50 €
+            # de moins, soit les 750 € de produit brut diminués du frais.
+            #
+            # La marque est JUSTE depuis D239 (quantité remise à l'échelle),
+            # `exposed_on` inclut la séance de sortie des deux côtés, et son
+            # `close_native` est `exit_price` au bit près — même passage du
+            # job, même lecture de la série. Vérifié par mesure, pas déduit.
+            #
+            # Et c'est la règle que la docstring de `cash_impact_eur` invoque
+            # trois paragraphes plus haut, appliquée à la ligne d'à côté :
+            # deux calculs de la valeur d'une ligne divergeraient sur le cas
+            # limite — une division entre entrée et sortie — sans qu'aucun
+            # test ne casse.
+            mark = marks.get(position.get("id"))
+            proceeds = mark.get("value_eur") if mark else None
+            if proceeds is None:
                 unvalued.append({"symbol": symbol, "reason": "exit_proceeds_unknown"})
                 continue
+            proceeds = float(proceeds)
             # `#1317` (Daoudi, 2026-12-22) : 1 % à la vente aussi, sur le
             # montant de l'ordre de vente, déduit du cash récupéré. R114 avait
             # mesuré qu'un aller-retour à prix inchangé ne coûtait qu'UN frais
             # (`docs/phase0/tresorerie-livre.md`) : 0,05 % à 0,2 % du fonds
             # non prélevés par aller-retour, selon la taille de la ligne.
-            proceeds = float(qty) * float(price) * float(fx)
             cash += proceeds * (1 - fee)
             flows.append(
                 {

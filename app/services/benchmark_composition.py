@@ -64,13 +64,39 @@ n'est jamais un secteur vide ». Ici on compare DEUX répartitions : un secteur
 du benchmark que le portefeuille ne détient pas a un écart parfaitement défini,
 et c'est la seule lecture qui fait fermer la somme.
 
-## La somme n'est PAS 1,0000, et c'est mesuré
+## La somme n'est PAS 1,0000, et le MÉCANISME a été mesuré (D284)
 
-`sector_weightings` somme à **`1.000000004`** — `healthcare` vaut
-`0.122600004`, signature d'un `float32` élargi en amont. Aucun invariant ne
-peut donc exiger l'égalité exacte. `WEIGHT_SUM_TOLERANCE` vaut `1e-6` : 250
-fois l'écart mesuré, et très en dessous du moindre poids réel
-(`communication_services`, `0.0022`).
+`sector_weightings` sommait à **`1.000000004`** le jour de la première mesure
+— `healthcare` à `0.122600004`, signature d'un `float32` élargi en amont — et
+`WEIGHT_SUM_TOLERANCE` avait été posée à `1e-6`, 250 fois cet écart. **C'était
+un tirage chanceux pris pour une propriété de la source.**
+
+Mesuré le 2026-12-25 sur huit fonds (`docs/phase0/d284-tolerance-poids.md`) :
+
+    ISDW.L  -9,999e-05    IWDA.AS -1,000e-04    VWCE.DE +2,0e-09
+    SPY     -9,998e-05    VTI     +6,0e-09      EUNL.DE -1,000e-04
+    ISAC.L  -1,000e-04    QQQ     +1,000e-04
+
+L'explication écrite dans la dette — « poids arrondis à quatre décimales, donc
+erreur cumulée jusqu'à 5,5e-04 » — est **démentie** : les flottants servis
+portent 8 à 11 décimales, ce qui borne l'arrondi à 5,5e-11…5,5e-08, mille à dix
+millions de fois trop peu. Le vrai mécanisme est ailleurs et il est net :
+**Yahoo publie des POURCENTAGES AU CENTIÈME**, donc chaque poids est un multiple
+de `1e-4` — **88 sur 88 vérifiés, 0 exception** — et la somme de onze multiples
+de `1e-4` ne tombe pas sur 100,00 % mais sur 99,99 % ou 100,01 %. L'écart est un
+nombre **entier** de quanta (`-1`, `0`, `+1` observés), jamais une accumulation
+de bruit ; le reste au-delà des quanta vaut au pire `2,1e-08`, le `float32`.
+
+## UNE tolérance faisait TROIS métiers — c'est pourquoi il y en a deux (D284)
+
+`WEIGHT_SUM_TOLERANCE` servait à la fois à juger la somme servie par Yahoo, à
+vérifier une identité arithmétique que ce module calcule lui-même, et à décider
+qu'une part non classée du portefeuille est « nulle ». Les trois n'ont pas la
+même unité : la première est quantifiée par la source au centième de point, les
+deux autres sont du flottant maison et n'ont aucune raison d'être desserrées.
+L'élargir pour la première aurait laissé passer **0,03 % de portefeuille non
+classé** lu comme « rien n'est non classé ». Même leçon qu'en D278, où une
+constante lue des deux côtés rendait un test vert sur les deux.
 
 ## Ce que ce module REFUSE de servir, avec sa mesure
 
@@ -110,7 +136,7 @@ from app.models.universe import SECTOR_TAXONOMY
 # lisent pas de la même façon : c'est exactement ce que ce champ existe pour
 # signaler au front.
 COMPOSITION_SHAPE_VERSION = "v2"
-SECTOR_GAPS_SHAPE_VERSION = "v1"
+SECTOR_GAPS_SHAPE_VERSION = "v2"
 SOURCE = "yfinance"
 
 # Les deux référentiels, NOMMÉS dans les payloads plutôt que devinés.
@@ -155,9 +181,44 @@ ASSET_CLASS_KEYS: dict[str, str] = {
     "otherPosition": "other_position",
 }
 
-# Tolérance de somme. 250 fois l'écart mesuré (`4e-9`), et très en dessous du
-# moindre poids réel (`communication_services`, `0.0022`).
-WEIGHT_SUM_TOLERANCE = 1e-6
+#: Le pas de quantification de la source. Yahoo publie les parts sectorielles
+#: en POURCENTAGES AU CENTIÈME : **88 poids sur 88 sont des multiples de 1e-4,
+#: 0 exception**, mesuré le 2026-12-25 sur huit fonds.
+SECTOR_WEIGHT_QUANTUM = 1e-4
+
+#: Tolérance de la somme SERVIE PAR LA SOURCE. Trois quanta, et le calcul est
+#: ici plutôt que dans un document :
+#:
+#:   - l'écart observé vaut **au plus UN quantum** (1,00008e-04, huit fonds sur
+#:     huit, quanta `-1`, `0`, `+1`) : trois en laissent **trois fois** la marge ;
+#:   - le moindre poids réellement servi vaut **9e-4** (`ISDW.L`, 0,09 %) : trois
+#:     quanta restent **trois fois** en dessous, donc un secteur manquant fait
+#:     toujours tomber la garantie — c'est ce qu'elle existe pour attraper ;
+#:   - la borne THÉORIQUE de onze arrondis au centième vaut 5,5e-04, et elle est
+#:     écartée : elle ne laisserait que 1,6 fois de marge sous ce moindre poids,
+#:     et aucun fonds mesuré n'en approche. **On borne l'écart OBSERVÉ, pas
+#:     l'écart concevable.**
+#:
+#: Le facteur 3 est un CHOIX, et il est écrit comme tel : il n'est pas le plus
+#: petit nombre qui fait passer le test, il est encadré par les deux inégalités
+#: ci-dessus, que `test_benchmark_composition.py` vérifie toutes les deux.
+WEIGHT_SUM_TOLERANCE = 3 * SECTOR_WEIGHT_QUANTUM
+
+#: Tolérance de ce que CE MODULE calcule lui-même : l'identité de somme des
+#: écarts, et « la part non classée du portefeuille est nulle ». Du flottant
+#: maison, sans quantification de source, donc inchangée à `1e-6` — la desserrer
+#: avec l'autre aurait fait lire 0,03 % de portefeuille non classé comme « rien ».
+#:
+#: **Limite de la vérification, dite plutôt que masquée** : des DEUX emplois de
+#: cette constante, seul celui de la part non classée se vérifie par un test de
+#: comportement. L'identité de somme des écarts tient PAR CONSTRUCTION — ce
+#: module la calcule lui-même — donc aucune entrée ne peut la faire dévier dans
+#: la bande `1e-6`…`3e-4` où le desserrement se verrait. Un défi qui l'élargit
+#: ne fait donc tomber aucun test, et c'est une propriété du garde-fou, pas un
+#: trou de couverture : il n'attrape qu'un défaut FUTUR de cette arithmétique.
+#: Écrire un test qui épingle la constante lue à cette ligne serait épingler
+#: l'implémentation, c'est-à-dire refaire le défaut que ce lot corrige.
+EXACTNESS_TOLERANCE = 1e-6
 
 # LA SONDE DE LA GARDE. `sector_weightings` et PAS `description`.
 #
@@ -612,6 +673,9 @@ def build_sector_gaps(
             "gap_sum_pct": None,
             "gap_sum_closes": None,
             "tolerance": WEIGHT_SUM_TOLERANCE,
+            # D284 : les deux sont servies, parce qu'elles ne mesurent pas la
+            # même chose et que `gap_sum_closes` les emploie toutes les deux.
+            "exactness_tolerance": EXACTNESS_TOLERANCE,
         },
         "note": GAP_NOTE,
         "caveats": list(SECTOR_GAPS_CAVEATS),
@@ -699,9 +763,11 @@ def build_sector_gaps(
             "gap_sum_closes": (
                 not unmapped_keys
                 and not unmapped_sectors
-                and unknown_pct <= WEIGHT_SUM_TOLERANCE
+                # D284 : la part non classée et l'identité de somme sont du
+                # flottant MAISON, pas la somme quantifiée de la source.
+                and unknown_pct <= EXACTNESS_TOLERANCE
                 and abs(gap_sum - (mapped_pct - benchmark_total))
-                <= WEIGHT_SUM_TOLERANCE
+                <= EXACTNESS_TOLERANCE
             ),
         }
     )

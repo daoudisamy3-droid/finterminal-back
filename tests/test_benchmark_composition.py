@@ -64,6 +64,24 @@ ISDW_SECTOR_WEIGHTINGS = {
     "healthcare": 0.122600004,
 }
 
+#: La MÊME composition relue le 2026-12-25 (D284). Elle est là parce que la
+#: fixture ci-dessus est un TIRAGE CHANCEUX : sa somme tombe à zéro quantum de
+#: 1,0000, et la tolérance de 1e-6 avait été calibrée là-dessus. Celle-ci
+#: s'écarte d'UN quantum de 1e-4 — le cas ordinaire, mesuré sur 6 fonds sur 8.
+ISDW_POIDS_2026_12_25 = {
+    "realestate": 0.0087,
+    "consumer_cyclical": 0.0779,
+    "basic_materials": 0.0858,
+    "consumer_defensive": 0.035,
+    "technology": 0.4179,
+    "communication_services": 0.00090000004,
+    "financial_services": 0.0022,
+    "utilities": 0.0081,
+    "industrials": 0.1229,
+    "energy": 0.12100001,
+    "healthcare": 0.1195,
+}
+
 ISDW_TOP_HOLDINGS = [
     {"symbol": "MSFT", "name": "Microsoft Corp", "weight": 0.1376309},
     {"symbol": "MU", "name": "Micron Technology Inc", "weight": 0.0399684},
@@ -265,17 +283,79 @@ def test_the_measured_sector_weights_do_NOT_sum_to_exactly_one():
     `healthcare` vaut `0.122600004` : signature d'un `float32` élargi en
     amont. La somme vaut `1.000000004`. Un test écrit sur l'égalité exacte
     aurait échoué sur la vraie donnée.
+
+    **Et cette fixture était un TIRAGE CHANCEUX** (D284) : sa somme tombe à
+    zéro quantum de 1,0000, ce que la source ne promet pas. Huit fonds mesurés
+    le 2026-12-25 s'en écartent de `-1`, `0` ou `+1` quantum de `1e-4`.
     """
     total = sum(ISDW_SECTOR_WEIGHTINGS.values())
     assert total != 1.0
     assert total == pytest.approx(1.000000004, abs=1e-12)
-    # La tolérance retenue est 250 fois l'écart mesuré, et reste très en
-    # dessous du moindre poids réel (`communication_services`, 0,0022).
     assert abs(total - 1.0) < BC.WEIGHT_SUM_TOLERANCE
-    assert BC.WEIGHT_SUM_TOLERANCE == 1e-6
-    assert BC.WEIGHT_SUM_TOLERANCE < min(
-        w for w in ISDW_SECTOR_WEIGHTINGS.values() if w > 0
+    # La tolérance est DÉRIVÉE du pas de la source, pas choisie : c'est la
+    # dérivation qui est le contrat, et non le nombre qu'elle produit.
+    assert BC.SECTOR_WEIGHT_QUANTUM == 1e-4
+    assert BC.WEIGHT_SUM_TOLERANCE == 3 * BC.SECTOR_WEIGHT_QUANTUM
+
+
+def test_la_tolerance_est_ENCADREE_par_les_deux_inegalites_qui_la_justifient():
+    """D284. Les deux bornes, vérifiées ici plutôt qu'affirmées en commentaire.
+
+    Un facteur 3 sans ses bornes serait le plus petit nombre qui fait passer le
+    test. Les deux inégalités disent pourquoi 3 et pas 1, et pourquoi pas 6.
+    """
+    # (1) au-dessus de l'écart OBSERVÉ le plus grand — un quantum, et non la
+    #     borne théorique de onze arrondis (5,5e-04), écartée exprès.
+    ecart_observe_max = 1.00008e-4
+    assert BC.WEIGHT_SUM_TOLERANCE > ecart_observe_max
+    assert BC.WEIGHT_SUM_TOLERANCE / ecart_observe_max == pytest.approx(3.0, abs=0.01)
+    assert BC.WEIGHT_SUM_TOLERANCE < 5.5e-4, (
+        "la borne théorique est écartée : elle ne laisse que 1,6 fois de marge"
     )
+    # (2) sous le moindre poids RÉELLEMENT servi, sinon la garantie disparaît
+    #     au lieu d'être corrigée. ISDW.L sert 0,09 % sur un secteur.
+    moindre_poids_servi = 0.00090000004
+    assert BC.WEIGHT_SUM_TOLERANCE < moindre_poids_servi
+    assert moindre_poids_servi / BC.WEIGHT_SUM_TOLERANCE == pytest.approx(3.0, abs=0.01)
+
+
+def test_un_secteur_MANQUANT_fait_toujours_tomber_la_garantie():
+    """D284, troisième point : la tolérance ne doit pas supprimer le contrôle.
+
+    Le cas que la garantie existe pour attraper est une composition incomplète.
+    On le rejoue aux deux échelles : un secteur ordinaire (~1 %) et le PLUS
+    PETIT secteur réellement servi (0,09 %), qui est le cas limite.
+    """
+    for secteur in ("energy", "utilities"):
+        ampute = {k: v for k, v in ISDW_SECTOR_WEIGHTINGS.items() if k != secteur}
+        manquant = ISDW_SECTOR_WEIGHTINGS[secteur]
+        if manquant == 0.0:
+            continue  # un zéro mesuré retiré ne change pas la somme
+        assert abs(sum(ampute.values()) - 1.0) > BC.WEIGHT_SUM_TOLERANCE, (
+            f"un {secteur} manquant ({manquant}) doit faire tomber la garantie"
+        )
+    # Le cas limite : le plus petit poids NON NUL de la fixture.
+    petit = min(
+        (k for k, v in ISDW_SECTOR_WEIGHTINGS.items() if v > 0),
+        key=lambda k: ISDW_SECTOR_WEIGHTINGS[k],
+    )
+    sans_petit = {k: v for k, v in ISDW_SECTOR_WEIGHTINGS.items() if k != petit}
+    assert abs(sum(sans_petit.values()) - 1.0) > BC.WEIGHT_SUM_TOLERANCE
+
+
+def test_la_tolerance_de_la_SOURCE_et_celle_de_NOTRE_arithmetique_sont_SEPAREES():
+    """D284. Une seule constante faisait TROIS métiers.
+
+    Elle jugeait la somme servie par Yahoo (quantifiée au centième de point),
+    une identité arithmétique que ce module calcule lui-même, et le fait qu'une
+    part non classée du portefeuille soit nulle. La desserrer pour la première
+    aurait laissé lire **0,03 % de portefeuille non classé** comme « rien n'est
+    non classé ». Même leçon qu'en D278 : une constante lue des deux côtés rend
+    un test vert des deux côtés.
+    """
+    assert BC.EXACTNESS_TOLERANCE == 1e-6
+    assert BC.EXACTNESS_TOLERANCE < BC.WEIGHT_SUM_TOLERANCE
+    assert BC.WEIGHT_SUM_TOLERANCE / BC.EXACTNESS_TOLERANCE == pytest.approx(300.0)
 
 
 def test_the_composition_serves_the_sum_it_measured_never_a_rounded_one():
@@ -283,8 +363,79 @@ def test_the_composition_serves_the_sum_it_measured_never_a_rounded_one():
     assert out["count"] == 11
     assert out["sum"] == pytest.approx(1.000000004, abs=1e-12)
     assert out["sums_to_one"] is True
-    assert out["sum_tolerance"] == 1e-6
+    assert out["sum_tolerance"] == 3 * BC.SECTOR_WEIGHT_QUANTUM
     assert out["taxonomy"] == BC.BENCHMARK_SECTOR_TAXONOMY == "yahoo_fund_sector"
+
+
+def test_une_somme_ECARTEE_D_UN_QUANTUM_est_bien_ACCEPTEE():
+    """D284, le test de COMPORTEMENT — et il manquait.
+
+    Trois défis sont tombés à ZÉRO sur la première version de ce lot : remettre
+    les deux tolérances en une, desserrer l'identité arithmétique, et ARRONDIR la
+    somme avant de la juger ne faisaient tomber aucun test. La raison est la même
+    pour les trois — les tests épinglaient les CONSTANTES et leur rapport, jamais
+    la CONSÉQUENCE. Même défaut que celui que ce lot corrige, commis en le
+    corrigeant.
+
+    Celui-ci rejoue la composition RÉELLE du 2026-12-25, écartée d'un quantum :
+    `sums_to_one` doit valoir `True`, et `sum` doit porter la somme MESURÉE.
+    """
+    out = _composition(sector_weightings=dict(ISDW_POIDS_2026_12_25))
+    bloc_poids = out["sector_weightings"]
+    assert bloc_poids["count"] == 11
+    assert bloc_poids["sum"] == pytest.approx(0.99990001004, abs=1e-12)
+    assert bloc_poids["sum"] != 1.0
+    assert bloc_poids["sums_to_one"] is True, (
+        "un écart d'UN quantum est le cas ordinaire, pas une composition fausse"
+    )
+    # Et la somme servie n'est JAMAIS arrondie : c'est elle qui rend l'écart
+    # lisible, et un `round(total, 4)` la ramènerait exactement à 0,9999.
+    assert round(bloc_poids["sum"], 4) != 1.0
+
+
+def test_une_part_NON_CLASSEE_minuscule_ne_FERME_PAS_l_ecart():
+    """D284 : ce que la fusion des deux tolérances laissait passer.
+
+    0,03 % du portefeuille non classé — sous les trois quanta de la tolérance de
+    SOURCE, très au-dessus de celle de notre arithmétique. Avec une tolérance
+    unique desserrée, ce portefeuille se lisait « rien n'est non classé ».
+    """
+    expose = {
+        **PORTFOLIO_SECTOR_EXPOSURE,
+        "unknown": {"value_eur": 0.1, "pct": 0.0003, "lines": 1, "tickers": ["ZZZZ"]},
+    }
+    totaux = _gaps(exposure=expose)["totals"]
+    assert totaux["portfolio_unknown_pct"] == pytest.approx(0.0003)
+    assert totaux["portfolio_unknown_pct"] < BC.WEIGHT_SUM_TOLERANCE
+    assert totaux["portfolio_unknown_pct"] > BC.EXACTNESS_TOLERANCE
+    assert totaux["gap_sum_closes"] is False, (
+        "0,03 % de portefeuille non classé n'est pas « rien n'est non classé »"
+    )
+
+
+def test_l_identite_de_somme_tient_PAR_CONSTRUCTION_et_ne_se_defie_pas():
+    """D284, la limite de la vérification — dite plutôt que masquée.
+
+    `EXACTNESS_TOLERANCE` a deux emplois. Celui de la part non classée se teste
+    (ci-dessus). L'autre — l'identité `gap_sum == mapped_pct - benchmark_pct` —
+    tient PAR CONSTRUCTION, ce module la calculant lui-même : aucune entrée ne
+    peut la faire dévier dans la bande où un desserrement se verrait. Un défi qui
+    l'élargit ne fait donc tomber aucun test, **et c'est une propriété du
+    garde-fou**, qui n'attrape qu'un défaut futur de cette arithmétique.
+
+    Ce test dit ce qui EST vérifiable : l'identité ferme exactement, bien plus
+    serré que la tolérance de source. Épingler la constante lue à cette ligne-là
+    serait épingler l'implémentation, donc refaire le défaut que ce lot corrige.
+    """
+    t = _gaps()["totals"]
+    ecart = abs(t["gap_sum_pct"] - (t["portfolio_mapped_pct"] - t["benchmark_pct"]))
+    assert ecart < 1e-15, "l'identité ferme au bit près, pas à la tolérance près"
+    assert ecart < BC.EXACTNESS_TOLERANCE < BC.WEIGHT_SUM_TOLERANCE
+
+
+def test_l_ecart_FERME_quand_rien_n_est_non_classe():
+    """Le contrôle de l'autre côté : la garde n'est pas devenue un refus constant."""
+    assert _gaps()["totals"]["gap_sum_closes"] is True
 
 
 def test_financial_services_at_zero_is_a_MEASURED_zero_and_is_served():
@@ -895,7 +1046,10 @@ def test_the_gap_closes_and_the_payload_lets_the_reader_CHECK_it():
         t["portfolio_mapped_pct"] - t["benchmark_pct"], abs=1e-15
     )
     assert t["gap_sum_closes"] is True
-    assert t["tolerance"] == 1e-6
+    assert t["tolerance"] == 3 * BC.SECTOR_WEIGHT_QUANTUM
+    # D284 : les deux sont servies côte à côte, parce que `gap_sum_closes`
+    # emploie les deux et qu'un lecteur doit pouvoir refaire le calcul.
+    assert t["exactness_tolerance"] == BC.EXACTNESS_TOLERANCE == 1e-6
     # Et les lignes somment bien à ce total : rien n'est jeté en route.
     assert sum(g["gap_pct"] for g in out["gaps"]) == pytest.approx(
         t["gap_sum_pct"], abs=1e-12
@@ -1228,7 +1382,7 @@ def test_the_payload_is_FLAT_json_with_no_source_envelope(client):
 
     gaps = client.get(SECTOR_GAPS_PATH).json()
     assert "data" not in gaps
-    assert gaps["shape_version"] == BC.SECTOR_GAPS_SHAPE_VERSION == "v1"
+    assert gaps["shape_version"] == BC.SECTOR_GAPS_SHAPE_VERSION == "v2"
 
 
 def test_the_gaps_route_reads_the_portfolio_so_it_DOES_take_a_session(client):

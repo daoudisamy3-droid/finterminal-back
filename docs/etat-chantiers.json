@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 35 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 34 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -963,7 +963,7 @@
     { "ref": "D269", "type": "dette", "titre": "Unités : des saisies où 1 veut dire 100 %", "etat": "PRÊT", "pr": "—", "note": "Certains champs acceptent 1 en voulant dire 1 % mais le lisent comme 100 %." },
     { "ref": "D270", "type": "dette", "titre": "Unités : le screener mondial trie des capitalisations de devises différentes", "etat": "PRÊT", "pr": "—", "note": "Le screener mondial classe des capitalisations en yens, en euros et en dollars comme si c'était la même monnaie." },
     { "ref": "D271", "type": "dette", "titre": "Unités : la devise d'une position n'est jamais comparée à celle de sa cotation (latent)", "etat": "PRÊT", "pr": "—", "note": "Si un jour une ligne est saisie dans une autre devise que sa cotation, risque et performance seraient faux sans prévenir." },
-    { "ref": "D272", "type": "dette", "titre": "Unités : un taux de change saisi à l'envers est accepté sans contrôle", "etat": "PRÊT", "pr": "—", "note": "L'API accepterait un taux euro/dollar saisi à l'envers : sans danger aujourd'hui, mais aucun garde-fou." },
+    { "ref": "D272", "type": "dette", "titre": "Unités : un taux de change saisi à l'envers est accepté sans contrôle", "etat": "LIVRÉ", "pr": "—", "note": "Taux inverse = erreur du CARRE du taux : +35,07 % mesure sur la ligne RIO reelle. Refuse, et la parite se tait." },
     { "ref": "D273", "type": "dette", "titre": "Unités : rapprochement des dividendes et fiche fiscale sans contrôle de devise (latent)", "etat": "PRÊT", "pr": "—", "note": "Le contrôle des dividendes et la fiche fiscale ne vérifient pas la devise : sans effet sur tes lignes actuelles." },
     { "ref": "D274", "type": "dette", "titre": "Unités : signe de l'impôt CVM et signe du capex (latents)", "etat": "PRÊT", "pr": "—", "note": "Deux signes inversés possibles (impôt brésilien, investissements) qui ne touchent encore aucun chiffre servi." },
     { "ref": "D275", "type": "dette", "titre": "Unités : le fonds fictif crédite une vente après split avec la quantité d'avant (complète D239)", "etat": "PRÊT", "pr": "—", "note": "Si une action du fonds fictif est divisée, sa vente serait créditée trop bas." },

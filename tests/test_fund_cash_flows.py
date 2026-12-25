@@ -223,21 +223,27 @@ def test_the_STOP_stays_measured_on_the_PRICE_fees_excluded():
 
 
 def test_an_unknown_exit_proceeds_makes_the_cash_UNKNOWN_not_partial():
-    """Le trou se fabrique par le CHANGE, pas par le prix — et c'est mesuré.
+    """Le trou se fabrique par la MARQUE ABSENTE — et il a fallu trois essais.
 
-    Premier essai : mettre `exit_price` à `None`. Il a échoué, et c'est le TEST
-    qui avait tort. `position_status` ne rend `STATUS_CLOSED` que si
-    `exit_price` existe, donc le `price is None` de la branche des soldées
-    (`fund_limits.py`) est **inatteignable par construction** : la porte d'état
-    l'a déjà écarté. Sans prix de sortie, la ligne est simplement OUVERTE, et la
-    trésorerie reste parfaitement connue.
+    Premier essai : `exit_price` à `None`. Il a échoué, et c'était le TEST qui
+    avait tort. `position_status` ne rend `STATUS_CLOSED` que si `exit_price`
+    existe, donc le `price is None` de la branche des soldées était
+    **inatteignable par construction** : la porte d'état l'avait déjà écarté.
 
-    Le trou réel passe par `exit_fx_rate_to_eur` — exactement le cas d'une BCE
-    muette au moment de la sortie (cf. D240).
+    Deuxième essai : `exit_fx_rate_to_eur` à `None`, « le cas d'une BCE muette
+    à la sortie (D240) ». **Inatteignable aussi, et pour exactement la même
+    raison** — `_resolve_exit` rend `False` avant l'`UPDATE` quand le change
+    manque, donc prix et change de sortie sont écrits ensemble ou pas du tout,
+    et une BCE muette laisse la ligne OUVERTE. Le test passait parce que le
+    produit était alors RECALCULÉ depuis ce champ ; depuis D275 il se lit dans
+    la valorisation, et le faux trou s'est refermé.
+
+    Le trou réel est la **valorisation de la séance de sortie absente** : aucune
+    clôture servie ce jour-là, ou le plan de divisions non lu (D239). C'est le
+    seul cas où une ligne soldée existe sans que son produit soit connu.
     """
     props, pos, vals = _livre(1000.0, solde=True)
-    pos[0]["exit_fx_rate_to_eur"] = None
-    s = fund_snapshot(props, pos, vals)
+    s = fund_snapshot(props, pos, [])
     assert s["cash_eur"] is None
     assert s["cash_flows_total_eur"] is None
     assert s["cash_reconciles"] is None
@@ -354,11 +360,12 @@ def test_l_ecran_dit_INCONNU_et_jamais_un_zero_quand_la_tresorerie_manque(capsys
     0,00 € se lirait comme un fonds vide."""
     from scripts.record_proposal import _render_gate
 
-    props, pos, vals = _livre(1000.0, solde=True)
-    pos[0]["exit_fx_rate_to_eur"] = None
+    # Le trou passe par la MARQUE absente depuis D275, et non plus par le
+    # change de sortie : cf. le test du même trou, qui porte les trois essais.
+    props, pos, _ = _livre(1000.0, solde=True)
     v = check_proposal(
         {"symbol": "RIO", "notional_eur": 100.0, "action": "ENTRY"},
-        fund_snapshot(props, pos, vals),
+        fund_snapshot(props, pos, []),
         {"RIO": "Materials", "EOG": "Energy"},
         None,
     )

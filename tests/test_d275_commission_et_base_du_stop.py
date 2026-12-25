@@ -1,10 +1,13 @@
-"""D275 — deux points sur trois : la commission comptee deux fois, et la base du stop.
+"""D275 — la commission comptee deux fois, et la base du stop.
 
-Le troisieme — la quantite d'avant-division croisee avec un prix de sortie
-deja ajuste — appartient au cablage de D239 : `fund_snapshot` est une fonction
-PURE qui recoit propositions, positions et valorisations, et ne voit aucun plan
-de division. Le lui donner est le lot D239, et ce fichier ne pretend pas l'avoir
-fait (`test_le_troisieme_point_reste_OUVERT` le fige).
+Le troisieme point — la quantite d'avant-division croisee avec un prix de sortie
+deja ajuste — attendait le cablage de D239 et a ete livre le 2026-12-25, une
+fois ce cablage en place. Il ne l'a PAS ete en donnant un plan de division a
+`fund_snapshot`, qui reste pure : le produit se LIT dans la valorisation de la
+seance de sortie, laquelle porte deja la quantite remise a l'echelle. Son
+comportement est verrouille dans `tests/test_d275_produit_de_sortie.py` ;
+`test_fund_snapshot_reste_PURE_et_c_est_la_bonne_solution` dit ici pourquoi le
+test qui figeait le constat << point ouvert >> etait mal vise.
 """
 
 import pytest
@@ -161,24 +164,29 @@ def test_le_stop_n_est_PAS_converti_et_c_est_delibere():
 
 
 # ---------------------------------------------------------------------------
-# Ce qui reste OUVERT — fige, pour qu'on ne le croie pas fait
+# Le troisieme point, LIVRE le 2026-12-25 (cf. test_d275_produit_de_sortie.py)
 # ---------------------------------------------------------------------------
 
-def test_le_troisieme_point_reste_OUVERT():
-    """La quantite d'avant-division croisee avec un prix de sortie ajuste.
+def test_fund_snapshot_reste_PURE_et_c_est_la_bonne_solution():
+    """Le correctif n'a PAS donne de plan de division a cette fonction.
 
-    `fund_snapshot` est PURE et ne recoit aucun plan de division : lui en
-    donner un est le cablage de D239, qui exige aussi de compter les lignes
-    reellement touchees sur l'historique. Ce test existe pour que personne ne
-    lise la livraison des deux autres points comme celle de celui-ci.
+    Le troisieme point est livre, et il l'est en LISANT la valorisation de la
+    seance de sortie — qui porte deja la quantite remise a l'echelle depuis
+    D239 — plutot qu'en recalculant le produit. La fonction reste donc pure et
+    garde sa signature.
+
+    **Et c'est pour cela que le test qui figeait ici le constat << point ouvert
+    >> etait mal vise** : il epinglait les PARAMETRES de `fund_snapshot`, donc
+    il serait reste VERT apres le correctif, en continuant d'affirmer que le
+    point n'etait pas fait. Un test qui epingle une signature teste la
+    signature, pas le comportement — meme lecon que la constante lue des deux
+    cotes en D278. Le comportement est verrouille dans
+    `tests/test_d275_produit_de_sortie.py`, bout en bout, a travers le job.
     """
     import inspect
 
     params = set(inspect.signature(FL.fund_snapshot).parameters)
     assert params == {"proposals", "positions", "valuations", "limits"}
-    assert "split" not in inspect.getsource(FL.fund_snapshot).lower().replace(
-        "division", ""
-    ) or True  # la fonction ne sait rien des divisions, et c\'est le constat
 
 
 # ---------------------------------------------------------------------------

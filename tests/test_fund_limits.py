@@ -37,6 +37,14 @@ def _book(*lines: dict) -> tuple[list[dict], list[dict], list[dict]]:
     Chaque ligne : `symbol`, `amount`, et au choix `pending` (pas d'entrée),
     `value` (dernière valorisation, en EUR), `close`/`entry` (cours natifs,
     pour le stop), `exit_proceeds` (ligne soldée : quantité 1 au prix donné).
+
+    **Une ligne soldée porte AUSSI la valorisation de sa séance de sortie**
+    (D275), comme en production : `_resolve_exit` et `_append_valuation`
+    tournent dans le même passage du job, donc une sortie posée sans sa
+    valorisation n'existe pas. C'est dans cette marque que le produit se lit
+    désormais, le recalculer croisant une quantité gelée à l'entrée avec un
+    prix de sortie rétro-ajusté. `exit_sans_marque` rejoue à dessein le cas
+    où elle manque.
     """
     proposals, positions, valuations = [], [], []
     for i, line in enumerate(lines, 1):
@@ -61,6 +69,16 @@ def _book(*lines: dict) -> tuple[list[dict], list[dict], list[dict]]:
                     "session_date": "2026-11-27",
                     "value_eur": line["value"],
                     "close_native": line.get("close", 100.0),
+                }
+            )
+        elif "exit_proceeds" in line and not line.get("exit_sans_marque"):
+            valuations.append(
+                {
+                    "position_id": i,
+                    "session_date": "2026-11-28",
+                    "value_eur": line["exit_proceeds"],
+                    "cost_eur": line["amount"],
+                    "close_native": line["exit_proceeds"],
                 }
             )
     return proposals, positions, valuations

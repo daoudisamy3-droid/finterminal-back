@@ -48,13 +48,49 @@ def redact(text: str) -> str:
     return _SECRET_RE.sub(REDACTED, text)
 
 
+def _expurger(valeur: Any) -> Any:
+    """Expurge un argument de log, quel que soit son TYPE. **D246.**
+
+    `isinstance(valeur, str)` ne suffit pas, et c'est la faille F11 de l'audit
+    du 2026-12-19. Mesuré le 2026-12-25 sur un vrai client `httpx` :
+
+        msg   : 'HTTP Request: %s %s "%s %d %s"'
+        arg0  : str   GET
+        arg1  : URL   https://…/stable/profile?symbol=RIO&apikey=CLE-SECRETE
+        arg2  : str   HTTP/1.1
+
+    **`arg1` est un `httpx.URL`, pas une chaîne.** Il traversait donc le filtre
+    intact, et la clé FMP, FRED, Finnhub ou Twelve Data sortait en clair.
+
+    On ne convertit QUE s'il y a réellement quelque chose à retirer : un `%d`
+    qui recevrait une chaîne ferait échouer le formatage, et un filtre de
+    journal ne doit jamais coûter la ligne qu'il protège.
+    """
+    if isinstance(valeur, str):
+        return redact(valeur)
+    # `=` est le test le moins cher qui écarte les entiers et la plupart des
+    # objets sans faire de `str()` inutile sur chaque argument de chaque ligne.
+    texte = str(valeur)
+    if "=" not in texte:
+        return valeur
+    expurge = redact(texte)
+    return expurge if expurge != texte else valeur
+
+
 class SecretRedactingFilter(logging.Filter):
     """Expurge les secrets du message ET des arguments d'un enregistrement.
 
     Les deux, parce que `httpx` ne formate pas son message lui-même : il
     journalise `'HTTP Request: %s %s "%s %s %s"'` avec l'URL dans `args`. Ne
     traiter que `record.msg` laisserait donc la clé intacte — c'est le piège de
-    ce filtre, et un test le verrouille.
+    ce filtre.
+
+    **D246 — et le piège avait un second étage.** Le test qui « verrouillait »
+    ce point fabriquait un `LogRecord` à la main avec l'URL **en `str`**,
+    c'est-à-dire précisément ce que `httpx` ne fait pas : il passe un objet
+    `httpx.URL`. Le test imitait la FORME de l'appel sans ses TYPES, donc il
+    était vert pendant que la clé sortait en clair. Les tests passent
+    désormais par un vrai client `httpx` sur un transport local.
 
     Un filtre qui lève ferait perdre la ligne de log ; celui-ci ne touche que ce
     qu'il sait traiter et laisse passer le reste tel quel.
@@ -66,13 +102,9 @@ class SecretRedactingFilter(logging.Filter):
 
         args: Any = record.args
         if isinstance(args, tuple):
-            record.args = tuple(
-                redact(a) if isinstance(a, str) else a for a in args
-            )
+            record.args = tuple(_expurger(a) for a in args)
         elif isinstance(args, dict):
-            record.args = {
-                k: (redact(v) if isinstance(v, str) else v) for k, v in args.items()
-            }
+            record.args = {k: _expurger(v) for k, v in args.items()}
         return True
 
 

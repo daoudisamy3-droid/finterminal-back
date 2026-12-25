@@ -3572,11 +3572,16 @@ def register_discovery(server: FastMCP) -> None:
         au lieu de sa valeur ajoutée — le défaut est documenté et mesuré sur le
         portefeuille réel (+316,1 % dont l'essentiel est de l'argent apporté).
 
-        `caveats` nomme ce que ce livre ne porte pas : aucun frais (ils pèsent
-        52 % du gain total sur le compte réel), aucun écart achat-vente, aucun
-        dividende — et la référence est lue en prix elle aussi, donc un ETF de
-        capitalisation garde un avantage non corrigé. Un livre fictif rentable
-        ne dit pas qu'il l'aurait été.
+        Frais supposés : 1 % à l'achat et 1 % à la vente, chacun sur le
+        montant de son ordre (`convention.fees`). `hit_rate`,
+        `hit_rate_vs_benchmark` et `mean_realized_return_pct` sont NETS de
+        ces frais ; le brut est servi à côté sous le suffixe `_gross`. Le TWR,
+        le drawdown et l'alpha du livre restent bruts (`book_returns`).
+
+        `caveats` nomme ce que ce livre ne porte pas : aucun écart achat-vente,
+        aucun dividende — et la référence est lue en prix elle aussi, donc un
+        ETF de capitalisation garde un avantage non corrigé. Un livre fictif
+        rentable ne dit pas qu'il l'aurait été.
         """
         return await relay_get("/api/v1/fund/scorecard")
 

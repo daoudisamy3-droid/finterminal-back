@@ -351,6 +351,10 @@ def test_each_row_carries_its_ff48_code_and_number_never_the_label():
     """Phase 0 C7 : 47 o par ligne avec code et numéro, 86 o avec le libellé."""
     assert route._with_ff48({"symbol": "LLY", "sic": 2834}) == {
         "symbol": "LLY", "sic": 2834, "ff48_number": 13, "ff48": "Drugs",
+        # D262 : la grandeur de la capitalisation entre dans la ligne. Ici
+        # aucune n'est servie, donc il n'y a aucune grandeur à nommer — et
+        # `no_capitalisation` le dit plutôt que de supposer l'émetteur.
+        "market_cap_basis": "no_capitalisation",
     }
     # Sans code SEC, ou dans le fourre-tout : `null`, jamais le voisin.
     assert route._with_ff48({"symbol": "X", "sic": None})["ff48"] is None

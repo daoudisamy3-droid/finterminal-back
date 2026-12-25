@@ -88,6 +88,7 @@ from app.models.universe import (
     ScreenerResponse,
     read_snapshot,
 )
+from app.services.market_cap_basis import capitalisation_basis
 from app.services.discovery_metrics import SIC_DIVISIONS
 from app.services.fama_french import (
     FF48_INDUSTRIES,
@@ -1399,6 +1400,18 @@ def _with_ff48(row: Any) -> dict[str, Any]:
     """
     item = dict(row)
     item["ff48_number"], item["ff48"] = ff48_industry(item.get("sic"))
+    # D262 : la GRANDEUR de `market_cap_usd`, parce que les deux voies
+    # d'ingestion n'écrivent pas la même. Une ligne B3 porte la capitalisation
+    # d'UNE classe d'actions, une ligne US celle de l'émetteur — mesuré le
+    # 2026-12-25, `PETR3` est servie à 61,0 Md $ quand Petrobras pèse
+    # 100,6 Md $, soit 39 % de moins, et 8 racines sur 41 du périmètre B3 sont
+    # dans ce cas. Dérivé de `shares_basis`, donc aucune colonne de plus et
+    # aucun aller-retour de plus. Il NOMME la grandeur ; le tri et la bande de
+    # pairs continuent de lire `market_cap`, et les corriger demande une
+    # colonne sur une table peuplée (cf. la file).
+    item["market_cap_basis"] = capitalisation_basis(
+        item.get("shares_basis"), item.get("market_cap_usd")
+    )
     return item
 
 

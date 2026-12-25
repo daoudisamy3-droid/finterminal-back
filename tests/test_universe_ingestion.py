@@ -513,12 +513,18 @@ def test_une_liste_de_fichiers_TRONQUEE_ne_rajeunit_jamais_un_fichier():
 
 SEUIL = 100
 
+# Le commit « de la marche » doit rester plus jeune que SEUIL, sinon le test
+# change de sens avec le calendrier : figé au 2026-09-13, il passait à 100 jours
+# d'âge le 2026-12-22 et `pytest` est devenu rouge le 2026-12-25 (`assert 4 == 3`)
+# sur une PR qui ne touchait que de la documentation.
+LOG_RECENT = (date.today() - timedelta(days=10)).isoformat() + "T15:08:25Z"
+
 
 def test_un_fichier_a_commit_UNIQUE_est_marque_jamais_mis_a_jour():
     from scripts.refresh_universe import resolve_file_snapshots
 
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", LOG_RECENT)],
         details={"aaa": _detail(["NYQ.csv"])},
         par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
     )
@@ -536,7 +542,7 @@ def test_un_fichier_a_DEUX_commits_reste_entretenu_meme_tres_vieux():
     from scripts.refresh_universe import resolve_file_snapshots
 
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", LOG_RECENT)],
         details={"aaa": _detail(["NYQ.csv"])},
         par_fichier={
             "SAP.csv": [
@@ -562,7 +568,7 @@ def test_le_constat_d_unicite_ne_coute_AUCUN_appel_de_plus():
 
     def _gh():
         return _FakeGitHub(
-            log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+            log=[_commit("aaa", LOG_RECENT)],
             details={"aaa": _detail(["NYQ.csv"])},
             par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
         )
@@ -582,7 +588,7 @@ def test_un_fichier_jamais_mis_a_jour_mais_RECENT_n_est_pas_signale():
 
     frais = (date.today() - timedelta(days=3)).isoformat() + "T10:00:00Z"
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", LOG_RECENT)],
         details={"aaa": _detail(["NYQ.csv"])},
         par_fichier={"NEW.csv": [_commit("zzz", frais)]},
     )

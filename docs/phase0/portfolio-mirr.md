@@ -296,3 +296,61 @@ mécanique, les arrondis affichés sont posés ici :
 - 312.8709884526533 − 146.98725696010957 part → **68,04 %**
 - 146.98725696010956 / 443.5462324628788 → **33,14 %**
 - 130.01016556963125 / 312.8709884526533 → **41,55 %**
+
+## D267 — l'€STR est en ACT/360 SIMPLE, le MIRR capitalise en ACT/365F
+
+Mesuré le 2026-12-25 sur la production (`/portfolio/performance`), flux réels
+reconstruits par `typed_portfolio_cash_flows` et **recoupés au MIRR servi à
+0,00e+00 près**, ce qui prouve que ce sont bien les siens.
+
+La moyenne de l'€STR entrait dans le quotient **telle quelle**, comme si elle
+était un taux annuel effectif. Elle ne l'est pas : la BCE la publie en intérêts
+simples sur une année de 360 jours.
+
+| | valeur |
+|---|---:|
+| €STR moyen servi (`risk_free.mean_annual_pct`) | **2,184890 %** |
+| pris tel quel comme taux effectif ACT/365F | 2,184890 % |
+| équivalent annuel **EFFECTIF** | **2,239885 %** |
+| écart de taux | **5,500 pb** |
+| MIRR avant (= celui que la production servait) | **11,5260347428 %** |
+| MIRR après | **11,5577523599 %** |
+| déplacement du MIRR | **3,172 pb** |
+
+**L'écart n'est pas un biais constant : il croît avec le niveau du taux.**
+
+| €STR moyen | écart de conversion |
+|---:|---:|
+| 1,50 % | **3,2 pb** |
+| 2,50 % | 6,70 pb |
+| 3,00 % | 8,83 pb |
+| 4,00 % | **13,9 pb** |
+
+Donc on ne referme pas ce point en disant « cinq points de base, négligeable » :
+le chiffre dépend du régime de taux, et le prochain cycle le fera monter.
+
+### Ce qui tranche : la contradiction était ÉCRITE DANS LE PAYLOAD
+
+La même réponse sert `risk_free.day_count: "ACT/360"` et
+`mirr_day_count: "ACT/365F"`, la seconde consommant le taux de la première sans
+le convertir. Le bloc d'hypothèses allait jusqu'à annoncer « €STR capitalisé par
+jour calendaire en ACT/360 » — ce que le **Sharpe** fait bel et bien
+(`portfolio_performance.py`, `growth *= 1 + rate / 100 / 360`), et que le MIRR
+ne faisait pas. Deux conventions sous un seul nom, dans un seul payload.
+
+### Le correctif, et le piège qu'il a failli introduire
+
+`mirr.effective_annual_from_act360` convertit, et elle est **nommée** : la
+convention est une donnée du modèle, pas une expression enfouie.
+`expm1`/`log1p` plutôt que `(1 + r/360) ** 365 - 1`, qui perd des chiffres
+significatifs près de zéro ; un taux nul rend exactement `0.0` et un taux négatif
+reste négatif (−0,500000 % → −0,505665 %).
+
+**Seul le taux qui ENTRE dans le calcul est converti.** `risk_free` et
+`mirr_rate_assumption.mean_annual_pct` continuent de servir le taux de la BCE :
+y servir le converti le ferait mentir sur sa source. C'est précisément l'erreur
+que la première version du correctif a commise, et c'est un test existant
+(`test_the_assumption_is_SOURCED_DATED_and_carries_its_AGE`) qui l'a vue — d'où
+le paramètre `reference_rate_as_published`, distinct de `reference_rate`.
+
+`PERFORMANCE_SHAPE_VERSION` passe **v5 → v6** : deux valeurs servies changent.

@@ -382,6 +382,17 @@ def register(server: FastMCP) -> None:
         surchargeables par requête. `mirr_rate_assumption` porte la série, son
         auteur, sa méthode, ses bornes de date et son âge en jours.
 
+        L'€STR est publié en ACT/360 SIMPLE et le MIRR capitalise en ACT/365F :
+        le taux posé est l'équivalent annuel EFFECTIF de la moyenne servie, et
+        non cette moyenne telle quelle. Mesuré le 2026-12-25, 2,184890 %
+        devient 2,239885 % — 5,500 pb — et le MIRR gagne 3,172 pb ; l'écart
+        croît avec le niveau du taux, 3,2 pb à 1,50 % et 13,9 pb à 4,00 %.
+        `risk_free.mean_annual_pct` et `mirr_rate_assumption.mean_annual_pct`
+        servent le taux de la BCE, NON converti ; `mirr_finance_rate` et
+        `mirr_reinvestment_rate` servent celui qui entre dans le quotient. Ne
+        pas lire un rapport entre les deux comme une anomalie :
+        `shape_version` est à v6 et le dit.
+
         L'ÉCART MIRR − XIRR NE MESURE QUE CETTE HYPOTHÈSE. Quand les deux taux
         posés valent le XIRR, le MIRR vaut le XIRR — c'est la définition du
         TRI. `mirr_vs_xirr_pp` mesure donc la distance entre les taux déclarés

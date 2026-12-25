@@ -658,7 +658,7 @@ def test_the_service_compares_both_twr_at_the_last_common_session():
     assert out["benchmark"]["twr_cumulative_pct"] == pytest.approx(
         expected["benchmark"]["twr_cumulative_pct"], rel=1e-12)
     assert out["coverage"]["pending_tail_sessions"] == 0
-    assert out["shape_version"] == "v6"
+    assert out["shape_version"] == "v7"
 
 
 def test_the_service_on_a_settled_session_names_it_complete():

@@ -158,7 +158,8 @@ def test_route_sert_la_fiche_et_refuse_un_montant_nul():
     # v4 au lot 8c-1 : le barème publié entre dans la forme, sous
     # `published_schedule`. v3 était l'écart estimé, sous `spread`.
     # v5 (D232) : `spread.measurement_floor` est celui du titre, plus une constante.
-    assert body["shape_version"] == 5
+    # v6 (D275) : voir `ORDER_TICKET_SHAPE_VERSION`.
+    assert body["shape_version"] == 6
     # Sans `symbol`, aucun écart n'est demandé : `null`, pas un bloc vide.
     assert body["spread"] is None
     assert body["session"] == {"exchange": None, "date": body["session"]["date"],

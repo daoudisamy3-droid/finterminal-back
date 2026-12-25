@@ -221,6 +221,25 @@ def fund_snapshot(
             "round_trip_fees_real": 2,
             # `#1317` : le −15 % se lit sur le prix, frais exclus.
             "stop_loss_basis": "price_excluding_fees",
+            # D275 : et il se lit en DEVISE NATIVE, ce que `price_excluding_fees`
+            # ne disait pas. Les frais étaient nommés, la devise non — l'autre
+            # moitié de la même phrase. `realized_return` (`fund_scorecard.py`)
+            # est en EUROS, change compris : les deux « rendements » du livre
+            # n'ont donc pas la même base, et il faut le lire avant de les
+            # comparer.
+            #
+            # Mesuré sur la bande de change RÉELLE du portefeuille (17 taux,
+            # 3,37 % d'amplitude) : une ligne américaine qui touche le stop à
+            # −15,00 % en natif rend entre −12,14 % et −17,77 % en euros, soit
+            # jusqu'à **2,86 points** d'écart. Donc une ligne peut toucher le
+            # stop sans avoir perdu 15 % en euros, et l'inverse.
+            #
+            # Le stop N'EST PAS converti : le poste a été pris sur un prix, le
+            # stop se lit sur ce prix, et un stop en euros se déclencherait sur
+            # un mouvement de change qui ne dit rien de l'entreprise. On nomme
+            # la base, on ne change pas la règle.
+            "stop_loss_currency_basis": "native_quote_currency",
+            "stop_loss_comparable_to_realized_return": False,
             "decision": "#1317",
         },
         "exposure_eur": exposure,

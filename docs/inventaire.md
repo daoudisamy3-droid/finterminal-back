@@ -412,6 +412,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
 | `app.services.fx` |
+| `app.services.fx_sanity` |
 | `app.services.gdpnow` |
 | `app.services.goal_simulator` |
 | `app.services.governance` |
@@ -609,6 +610,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
+| `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |

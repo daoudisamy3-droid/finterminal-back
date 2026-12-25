@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 10:50 UTC — pilote local (Sonnet) : `#1335` (D252) réparée
+
+- **Entrée** : ni `PAUSE` ni verrou ; verrou posé 10:40, retiré à la fin.
+- **Constat** : `#1322` et `#1323` vertes ; `#1336` et `#1337` en CI ; `#1335` rouge sur UN test de 10 922 (`test_universe_withdrawn::test_le_screener_n_est_PAS_un_payload_CACHE…`), qui interdisait tout `build_key` dans `screener.py`, donc le cache d'`/options` ajouté par la PR.
+- **Décision** : la note du screener n'est pas dans `ScreenerOptions` (mesuré : aucun champ `note`), donc le sens du test tient ; il se resserre (`build_key` seulement dans `options`, pas de champ `note`). Poussé `a25b3e18`, CI relancée (~13 min).
+- **À garder** : la clé du cache ne porte que `snapshot_date`, les cinq autres dates du payload peuvent bouger sans l'invalider (TTL 6 h).
+- **Suivant** : `#1335` à fusionner si verte ; ensuite `#1336`/`#1337` si leur CI passe.
+
 ## 2026-12-25 10:05 UTC — pilote local (Sonnet) : `#1322` et `#1323` réparées (conflit sur l'état)
 
 - **Entrée** : ni `PAUSE` ni verrou ; verrou posé à 10:00, retiré à 10:05.

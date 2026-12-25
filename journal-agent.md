@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 00:05 UTC — pilote local (Opus) : F164, PR front #318 ouverte
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; verrou posé 23:18 UTC, retiré à la fin. Dernière ligne livrée côté back (D282), donc alternance : F164.
+- **Mesuré au MCP** : `ticker_ratios` retire 8 ratios sur NVO (USD/DKK) et RIO.L (GBp/USD), 0 sur EOG.
+- **Fait** : `front#318` — chaque ratio retiré dit « non calculé : cours en USD, comptes en DKK » (Valorisation › Multiples, Synthèse, survol du P/E de l'en-tête, qui disait « non servi », faux). `check:ratios-retenus` 67 vérifications ; build 0, 137/138 `check:*` à 0, `check:unit` 1 sur deux délais sous charge (relancés seuls : 0), smoke 0.
+- **Découpé** : Z1-1 (présélection mondiale en pence) devient F164-2, à écrire dans la file avec la PR back d'après fusion.
+- **Ensuite** : après fusion de `front#318`, PR back : F164 `LIVRÉ` + ligne F164-2 `PRÊT` ; puis la première ligne back `PRÊT`.
+
 ## 2026-12-25 22:35 UTC — pilote local (Opus) : F163-2 passe LIVRÉ (#1376)
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 22:27 UTC, retiré à la fin.

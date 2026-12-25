@@ -12,9 +12,9 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 555 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 617 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 34 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 35 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -990,7 +990,8 @@
     { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "LIVRÉ", "pr": "front#312", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dit que Yahoo ne la publie plus. Cas : EOG 2025, 22,58 Md$ de revenu d'exploitation non montrés à sa place." },
     { "ref": "F161", "type": "lot", "titre": "Front : dire qu'une ligne du fonds fictif attend un taux de change", "etat": "LIVRÉ", "pr": "front#313", "note": "Page Fonds : une ligne fictive qui attend un taux de change le dit sous la ligne, sans inventer de cause. Aucune ligne réelle dans ce cas au 21/12." },
     { "ref": "F162", "type": "lot", "titre": "Front : montrer le taux de réussite avant frais à côté du net, page Fonds", "etat": "LIVRÉ", "pr": "front#315", "note": "Page Fonds : afficher le chiffre avant frais à côté du chiffre après frais, comme tu l'as demandé (#1317)." },
-    { "ref": "F163", "type": "lot", "titre": "Front : ne plus déduire la devise des comptes de celle de la cotation (ADR)", "etat": "PRÊT", "pr": "—", "note": "La fiche de Novo Nordisk affiche ses comptes en dollars alors qu'ils sont en couronnes danoises (7 fois trop)." },
+    { "ref": "F163", "type": "lot", "titre": "Front : ne plus déduire la devise des comptes de celle de la cotation (ADR)", "etat": "LIVRÉ", "pr": "front#316", "note": "La fiche de Novo Nordisk affiche ses comptes en dollars alors qu'ils sont en couronnes danoises (7 fois trop)." },
+    { "ref": "F163-2", "type": "lot", "titre": "Front : les estimations d'analystes sans devise ne retombent plus sur la cotation (reste de F163)", "etat": "PRÊT", "pr": "—", "note": "Les prévisions d'analystes d'une société étrangère s'affichent encore parfois dans la devise du cours." },
     { "ref": "F164", "type": "lot", "titre": "Front : dire pourquoi un ratio manque quand le back le retire pour devises mélangées", "etat": "PRÊT", "pr": "—", "note": "Sur NVO, sept ratios s'affichent « — » sans dire que c'est à cause du mélange dollars/couronnes." },
     { "ref": "F165", "type": "lot", "titre": "Front : les dividendes de la fiche (comparaison N-1, « versé », prochain, frise, croissance)", "etat": "PRÊT", "pr": "—", "note": "Plusieurs petites erreurs sur les dividendes d'une action : mauvaise comparaison, « versé » trop tôt, prochain dividende mal choisi." },
     { "ref": "F166", "type": "lot", "titre": "Front : macro, des points affichés en %, deux PIB qui ne se comparent pas, des dates de mois affichées comme des jours", "etat": "PRÊT", "pr": "—", "note": "Des écarts de taux s'affichent en « % » au lieu de « points », et deux chiffres de PIB calculés différemment sont mis côte à côte." },

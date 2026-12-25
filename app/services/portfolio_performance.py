@@ -133,7 +133,7 @@ from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 # passe de 11,5260347428 % à 11,5577523599 % (3,172 pb). `risk_free`
 # n'est pas touché — il sert le taux de la BCE — et l'hypothèse non plus. Seuls
 # `mirr_finance_rate` et `mirr_reinvestment_rate` bougent.
-PERFORMANCE_SHAPE_VERSION = "v6"
+PERFORMANCE_SHAPE_VERSION = "v7"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"
@@ -421,6 +421,42 @@ def risk_free_by_period(
 # --- Mesures -----------------------------------------------------------------------
 
 
+def annualization_for(observations: int, sessions_covered: int) -> float:
+    """`252 × observations / séances couvertes` (D281).
+
+    `merge_stale` compose une séance reportée avec la séance fraîche suivante :
+    la chaîne compte alors MOINS d'observations que de séances, et chacune couvre
+    PLUS d'une séance. Les annualiser toutes par √252 sur-annualise d'un facteur
+    `√(séances / observations)`.
+
+    Mesuré en production le 2026-12-25, fenêtre 1 an, séance du 2026-12-24 :
+    **212 séances, 203 observations, 7 fondues, 1 EN ATTENTE**, donc **210 séances
+    couvertes** (203 + 7) et 1,0345 séance par observation. Effet sur les deux
+    chiffres servis : **+1,71 %** sur la volatilité du portefeuille (31,984383 %
+    servi contre 31,446793 %, écart **0,538 point**) et **+2,73 %** sur l'écart de
+    suivi (199 observations, 26,771890 % contre 26,061291 %, écart **0,711 point**).
+
+    **La dette annonçait 211 séances, et elle se trompait d'une.** 211 est la
+    longueur de la chaîne de statistiques (212 moins la première, qui n'a pas de
+    rendement) : elle compte la séance EN ATTENTE, que précisément aucune
+    observation ne couvre. D'où `len(stats_chain) - own_pending` au point d'appel,
+    et un effet servi plus PETIT que prédit — 0,538 point au lieu de 0,612.
+
+    **Sans fusion, le facteur vaut 252 au bit près** — `observations ==
+    sessions_covered`, donc le quotient vaut exactement 1,0 et le produit est
+    `252 * 1.0`, identique à l'entier. C'est ce qui garantit qu'aucun chiffre de
+    l'indice ne bouge (205 observations pour 205 séances, aucune fusion), et un
+    test compare les deux empreintes flottantes.
+
+    Garde : sans observation ou sans séance couverte, on rend le facteur nu —
+    il n'y a alors aucune statistique à annualiser, et un quotient par zéro
+    remplacerait une absence par une erreur.
+    """
+    if observations <= 0 or sessions_covered <= 0:
+        return float(ANNUALIZATION_FACTOR)
+    return ANNUALIZATION_FACTOR * observations / sessions_covered
+
+
 def _annualized(cumulative: float, days: int) -> float | None:
     if days <= 0 or cumulative <= -1:
         return None
@@ -441,11 +477,18 @@ def own_block(
     rf: Sequence[float] | None,
     *,
     annualized_return: float | None,
+    annualization: float | None = None,
 ) -> dict[str, Any]:
-    """Volatilité, drawdown, VaR, Sharpe, Sortino, Calmar d'une chaîne."""
+    """Volatilité, drawdown, VaR, Sharpe, Sortino, Calmar d'une chaîne.
+
+    `annualization` est le facteur EFFECTIF de la chaîne (D281) : `252` quand
+    aucune séance n'est fusionnée, moins sinon. Omis, on retombe sur `252` —
+    le défaut sert les appelants qui n'ont pas de fusion à déclarer.
+    """
+    facteur = float(ANNUALIZATION_FACTOR) if annualization is None else annualization
     returns = np.array([v for _, v in chain], dtype=float)
     n = len(returns)
-    vol = float(returns.std(ddof=1) * math.sqrt(ANNUALIZATION_FACTOR)) if n >= 2 else None
+    vol = float(returns.std(ddof=1) * math.sqrt(facteur)) if n >= 2 else None
 
     drawdown = drawdown_block(_wealth(chain))
 
@@ -457,13 +500,13 @@ def own_block(
         excess = returns - np.asarray(rf, dtype=float)
         sd = float(excess.std(ddof=1))
         if sd > 0:
-            sharpe = float(excess.mean()) / sd * math.sqrt(ANNUALIZATION_FACTOR)
+            sharpe = float(excess.mean()) / sd * math.sqrt(facteur)
         downside = math.sqrt(float((np.minimum(excess, 0.0) ** 2).mean()))
         if downside > 0:
             sortino = (
                 float(excess.mean())
-                * ANNUALIZATION_FACTOR
-                / (downside * math.sqrt(ANNUALIZATION_FACTOR))
+                * facteur
+                / (downside * math.sqrt(facteur))
             )
 
     calmar = None
@@ -501,9 +544,18 @@ def _with_rf(block: dict[str, Any], rf_reason: str | None) -> dict[str, Any]:
 
 
 def relative_block(
-    portfolio: Sequence[float], benchmark: Sequence[float], rf: Sequence[float] | None
+    portfolio: Sequence[float],
+    benchmark: Sequence[float],
+    rf: Sequence[float] | None,
+    *,
+    annualization: float | None = None,
 ) -> dict[str, Any]:
-    """Bêta, corrélation, tracking error, IR, alpha de Jensen, Treynor."""
+    """Bêta, corrélation, tracking error, IR, alpha de Jensen, Treynor.
+
+    `annualization` : le facteur EFFECTIF de la chaîne JOINTE (D281). C'est
+    elle qui porte le plus de fusions, les deux côtés devant être frais.
+    """
+    facteur = float(ANNUALIZATION_FACTOR) if annualization is None else annualization
     n = len(portfolio)
     p = np.asarray(portfolio, dtype=float)
     b = np.asarray(benchmark, dtype=float)
@@ -514,9 +566,9 @@ def relative_block(
     if n >= 2:
         diff = p - b
         te_daily = float(diff.std(ddof=1))
-        te = te_daily * math.sqrt(ANNUALIZATION_FACTOR)
+        te = te_daily * math.sqrt(facteur)
         if te > 0:
-            info = float(diff.mean()) * ANNUALIZATION_FACTOR / te
+            info = float(diff.mean()) * facteur / te
 
     jensen = treynor = None
     rf_reason: str | None = None
@@ -526,9 +578,9 @@ def relative_block(
         r = np.asarray(rf, dtype=float)
         ep = float((p - r).mean())
         eb = float((b - r).mean())
-        jensen = (ep - beta * eb) * ANNUALIZATION_FACTOR
+        jensen = (ep - beta * eb) * facteur
         if beta > 0:
-            treynor = ep * ANNUALIZATION_FACTOR / beta
+            treynor = ep * facteur / beta
 
     treynor_block = _with_rf(metric(treynor, n, MIN_SESSIONS_MEAN), rf_reason)
     if treynor_block["unavailable_reason"] == REASON_DEGENERATE and beta is not None and beta <= 0:
@@ -736,6 +788,14 @@ def build_performance(
             "flow_timing": dict(FLOW_TIMING),
             "statistics_calendar": "union_then_merged",
             "annualization_factor": ANNUALIZATION_FACTOR,
+            # D281 : le facteur NOMINAL. Celui réellement appliqué est servi dans
+            # chaque bloc sous `annualization_factor_effective`, et il est plus
+            # petit dès qu'une séance reportée a été fusionnée.
+            "annualization_factor_note": (
+                "252 est le facteur nominal. Une observation fusionnée couvre plus d'une séance, "
+                "donc chaque bloc annualise par 252 × observations / séances couvertes et sert ce "
+                "facteur sous `annualization_factor_effective`."
+            ),
             "day_count": DAY_COUNT_CONVENTION,
             "min_observations": {
                 "volatility_tracking_error_var_95": MIN_SESSIONS_DISPERSION,
@@ -805,6 +865,9 @@ def build_performance(
     # --- Chaînes de statistiques (deuxième séance incluse et au-delà) --------
     stats_chain = chain[1:] if chain[0][0] == first else list(chain)
     own, own_folded, own_pending = merge_stale(stats_chain, stale_portfolio)
+    # D281 : les séances de la queue en attente ne sont couvertes par aucune
+    # observation — les compter gonflerait le dénominateur et SOUS-annualiserait.
+    own_annualization = annualization_for(len(own), len(stats_chain) - own_pending)
 
     b_levels, b_carried, b_reference, b_reference_day = benchmark_eur_levels(
         calendar, benchmark_closes, fx_series, currency=benchmark.get("currency") or "EUR"
@@ -824,7 +887,8 @@ def build_performance(
         bench_cumulative = math.prod(1.0 + v for _, v in b_chain_full) - 1.0
         bench_annualized = _annualized(bench_cumulative, window_days)
         b_stats = b_chain_full[1:]
-        b_own, _, _ = merge_stale(b_stats, b_carried)
+        b_own, _, b_pending = merge_stale(b_stats, b_carried)
+        bench_annualization = annualization_for(len(b_own), len(b_stats) - b_pending)
 
         # Chaîne JOINTE : une séance n'est une observation que si les deux
         # côtés sont frais. Les deux séries sont fusionnées sur le MÊME
@@ -837,6 +901,7 @@ def build_performance(
             [(d, p_by_day[d]) for d in common], joint_stale
         )
         b_joint, _, _ = merge_stale([(d, b_by_day[d]) for d in common], joint_stale)
+        joint_annualization = annualization_for(len(p_joint), len(common) - joint_pending)
         periods_joint = _periods([d for d, _ in p_joint], first)
         rf_joint = risk_free_by_period(estr or [], periods_joint) if estr else None
         rf_bench_own = (
@@ -850,13 +915,25 @@ def build_performance(
             "carried_forward_sessions": len(b_carried),
             "twr_cumulative_pct": bench_cumulative * 100,
             "twr_annualized_pct": bench_annualized * 100 if bench_annualized is not None else None,
-            **own_block(b_own, rf_bench_own, annualized_return=bench_annualized),
+            **own_block(
+                b_own,
+                rf_bench_own,
+                annualized_return=bench_annualized,
+                annualization=bench_annualization,
+            ),
+            "annualization_factor_effective": bench_annualization,
             "unavailable_reason": None,
         }
         relative = {
             "merged_sessions": joint_folded,
             "pending_tail_sessions": joint_pending,
-            **relative_block([v for _, v in p_joint], [v for _, v in b_joint], rf_joint),
+            "annualization_factor_effective": joint_annualization,
+            **relative_block(
+                [v for _, v in p_joint],
+                [v for _, v in b_joint],
+                rf_joint,
+                annualization=joint_annualization,
+            ),
         }
     else:
         bench_block = {**base["benchmark"], "unavailable_reason": REASON_NO_BENCHMARK}
@@ -922,7 +999,19 @@ def build_performance(
             ),
         },
         "risk_free": risk_free,
-        "portfolio": own_block(own, rf_own, annualized_return=annualized),
+        "portfolio": {
+            # D281 : le facteur EFFECTIVEMENT employé, à côté du 252 nominal que
+            # `method.annualization_factor` déclare. Les deux sont servis parce
+            # qu'ils diffèrent dès qu'une séance est fusionnée, et qu'un lecteur
+            # doit pouvoir refaire le calcul depuis `coverage`.
+            "annualization_factor_effective": own_annualization,
+            **own_block(
+                own,
+                rf_own,
+                annualized_return=annualized,
+                annualization=own_annualization,
+            ),
+        },
         "benchmark": bench_block,
         "relative": relative,
     }

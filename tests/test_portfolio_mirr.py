@@ -473,8 +473,8 @@ def test_the_shape_version_was_bumped_for_the_additive_block():
     v5 au bloc `session_check` de D91-2 (`as_of` recule quand une ligne ou
     l'indice attend sa clôture).
     """
-    assert pp.PERFORMANCE_SHAPE_VERSION == "v6"
-    assert _build()["shape_version"] == "v6"
+    assert pp.PERFORMANCE_SHAPE_VERSION == "v7"
+    assert _build()["shape_version"] == "v7"
 
 
 def test_a_refusing_payload_still_carries_the_mirr_structure():

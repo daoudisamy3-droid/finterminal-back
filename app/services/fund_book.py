@@ -48,8 +48,8 @@ qui a pu être révisée chez la source, réécrirait l'histoire du livre.
 from __future__ import annotations
 
 import logging
-from datetime import date, datetime, timezone
-from typing import Any, Mapping, Sequence
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Iterable, Mapping, Sequence
 
 from sqlalchemy import insert, select, update
 
@@ -521,7 +521,20 @@ def quantite_a_l_echelle(
     return float(quantity) * split_factor(plan, depuis)
 
 
+#: Fenêtre de rattrapage d'un jour de séance sans fixing BCE (D243).
+#: Mesuré du 2015-01-01 au 2026-12-25, calendrier américain MESURÉ (les
+#: jours où une clôture SPY existe) et non tabulé : **27 séances bloquées
+#: sur 3 013**, soit 0,896 % et ~2,25 par an, toutes des fériés TARGET que
+#: New York garde ouvert — lundi de Pâques (12), 1er mai (9), 26 décembre
+#: (6), et rien d'autre. Le retard imposé par la règle « la séance suivante
+#: qui a les deux » vaut **+1 jour civil dans 23 cas sur 26 et +3 au pire**
+#: (férié un vendredi). Dix jours laissent trois fois cette marge, pour un
+#: coût d'UN appel de plage par séance bloquée.
+FIXING_LOOKAHEAD_DAYS = 10
+
+
 class FundBookService:
+
     """Résout les entrées, les sorties, et ajoute une valorisation par ligne.
 
     Les dépendances sont INJECTÉES (fabrique de session, service yfinance,
@@ -588,6 +601,58 @@ class FundBookService:
             return None, None
         return 1.0 / float(usd_per_eur), "ecb_reference_rate"
 
+    async def _seance_convertible(
+        self, currency: str | None, day: date, sessions: Iterable[date]
+    ) -> tuple[date | None, float | None, str | None]:
+        """La séance à retenir pour `day` : elle-même, ou la suivante qui a LES DEUX.
+
+        Rend `(séance, taux, source)`, ou `(None, None, None)` quand aucune
+        séance servie n'est convertible — l'appelant met alors la ligne en
+        attente, et elle se débloquera d'elle-même au passage suivant.
+
+        **Le piège, et c'est la moitié du lot : « ce jour n'a pas de fixing » et
+        « la BCE ne répond pas » se lisent IDENTIQUEMENT** — `get_reference_rates`
+        rend `None` dans les deux cas. Avancer la séance sur une panne poserait
+        l'entrée bien plus loin que sa vraie séance, en silence, et c'est
+        exactement le chiffre faux qui ressemble à un chiffre juste que
+        `_fx_to_eur` refuse déjà de fabriquer par report de la veille.
+
+        **La protection est STRUCTURELLE, et c'est mieux qu'un discriminant.**
+        Un discriminant explicite a été écrit ici — « l'absence est acquise
+        quand un jour postérieur porte un fixing » — puis RETIRÉ, parce qu'un
+        défi a montré qu'il ne tenait rien : le supprimer ne faisait tomber
+        aucun test, et la relecture a dit pourquoi. La fenêtre commence à `day`,
+        dont on sait déjà qu'il n'a pas de fixing ; elle ne peut donc contenir
+        que des jours POSTÉRIEURS, et elle est vide exactement quand aucun
+        postérieur n'est publié — cas où la boucle ne trouve rien de toute
+        façon. Le discriminant était du code mort portant un commentaire
+        rassurant, ce qui est pire que pas de code du tout.
+
+        Ce qui protège réellement est ailleurs et tient en une phrase : **on ne
+        se déplace que sur une séance dont le fixing a été LU**, jamais sur la
+        séance suivante au prétexte qu'elle suit. Une BCE muette rend une
+        fenêtre vide, donc aucune séance ne qualifie, donc on attend.
+        """
+        taux, source = await self._fx_to_eur(currency, day)
+        if taux is not None:
+            return day, taux, source
+        if currency is None or currency.upper() not in BOOK_CURRENCIES:
+            return None, None, None
+        if currency.upper() == "EUR":  # pragma: no cover - `_fx_to_eur` l'a rendu
+            return None, None, None
+
+        fin = day + timedelta(days=FIXING_LOOKAHEAD_DAYS)
+        publies = await self.ecb.get_eurusd_reference_rates(day, fin) or {}
+        for suivante in sorted(j for j in sessions if day < j <= fin):
+            cours = publies.get(suivante.isoformat())
+            if cours:
+                return suivante, 1.0 / float(cours), "ecb_reference_rate"
+        # Aucune séance servie n'atterrit dans la fenêtre avec un fixing lu :
+        # on attend, plutôt que d'élargir au hasard. C'est aussi le chemin que
+        # prend une BCE muette, et c'est voulu — les deux cas se lisent
+        # identiquement dans la réponse, et la réponse prudente est la même.
+        return None, None, None
+
     # -- le job --------------------------------------------------------------
 
     async def run_evening(self, *, now: datetime | None = None) -> dict[str, Any]:
@@ -614,6 +679,10 @@ class FundBookService:
             "split_factors_applied": {},
             "pending_reasons": {},
             "symbols_without_series": [],
+            # D243 : une séance sans fixing BCE reporte l'entrée (ou la sortie)
+            # sur la suivante qui a les deux. Un report SILENCIEUX serait une
+            # entrée datée d'un autre jour que celui que la règle annonce.
+            "sessions_deferred_for_fixing": 0,
         }
 
         _Serie = tuple[dict[date, float], str | None, str | None, list[tuple[date, float]] | None]
@@ -645,6 +714,7 @@ class FundBookService:
                     currency,
                     tz_name,
                     moment,
+                    report,
                 )
                 if reason is None:
                     report["entries_resolved"] += 1
@@ -665,6 +735,7 @@ class FundBookService:
                     currency,
                     tz_name,
                     moment,
+                    report,
                 ):
                     report["exits_resolved"] += 1
                     position = await self._reread(position["id"]) or position
@@ -723,6 +794,7 @@ class FundBookService:
         currency: str | None,
         tz_name: str | None,
         moment: datetime | None = None,
+        report: dict[str, Any] | None = None,
     ) -> str | None:
         """Pose l'entrée, ou rend la RAISON pour laquelle elle attend encore.
 
@@ -751,13 +823,22 @@ class FundBookService:
             await self._set_pending(position["id"], PENDING_REASON_NO_SESSION_YET)
             return PENDING_REASON_NO_SESSION_YET
 
-        fx_rate, fx_source = await self._fx_to_eur(currency, day)
-        if fx_rate is None:
+        # D243 : une séance américaine sans fixing BCE (27 sur 3 013 mesurées,
+        # toutes des fériés TARGET que New York garde ouvert) immobilisait la
+        # ligne POUR TOUJOURS — `entry_session` rendant la même séance à chaque
+        # passage, le lendemain reposait exactement la même question.
+        retenue, fx_rate, fx_source = await self._seance_convertible(
+            currency, day, closes.keys()
+        )
+        if retenue is None or fx_rate is None:
             # La devise est déjà dans `BOOK_CURRENCIES` : seul le taux manque
             # (D240). `get_reference_rates` rend `None` pour une BCE muette
             # comme pour un jour sans fixing, la raison ne dit que ce qu'on sait.
             await self._set_pending(position["id"], PENDING_REASON_FX_RATE_UNAVAILABLE)
             return PENDING_REASON_FX_RATE_UNAVAILABLE
+        if retenue != day and report is not None:
+            report["sessions_deferred_for_fixing"] += 1
+        day = retenue
 
         price = closes[day]
         notional = (proposal or {}).get("notional_eur")
@@ -803,6 +884,7 @@ class FundBookService:
         currency: str | None,
         tz_name: str | None,
         moment: datetime | None = None,
+        report: dict[str, Any] | None = None,
     ) -> bool:
         """Pose la sortie à la première clôture APRÈS la proposition `EXIT`.
 
@@ -818,9 +900,19 @@ class FundBookService:
         day = entry_session(recorded_at, closes.keys(), tz_name)
         if day is None:
             return False
-        fx_rate, _ = await self._fx_to_eur(currency, day)
-        if fx_rate is None:
+        # D243, même règle qu'à l'entrée : un jour sans fixing BCE ne doit pas
+        # immobiliser la sortie. La jambe de sortie ne sert AUCUN motif
+        # d'attente — `pending_reason` est gardé par `entry_price IS NULL` et ne
+        # peut pas en porter un second ; servir ce motif demande une colonne,
+        # donc un `ALTER TABLE` sur une table peuplée, inscrit à part.
+        retenue, fx_rate, _ = await self._seance_convertible(
+            currency, day, closes.keys()
+        )
+        if retenue is None or fx_rate is None:
             return False
+        if retenue != day and report is not None:
+            report["sessions_deferred_for_fixing"] += 1
+        day = retenue
         async with self.session_factory() as session:
             await session.execute(
                 update(FundPosition)

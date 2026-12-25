@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 22:30 UTC — pilote local (Sonnet) : F163-2, PR front #317 ouverte
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucune PR back ouverte, aucun ticket `arbitrage` ; verrou posé 20:40 UTC, retiré à la fin. Dernière ligne livrée côté back (D278), donc alternance : première ligne `F…` `PRÊT`, F163-2.
+- **Mesuré** (MCP, 25/12) : `/analyst-estimates` sert `earningsCurrency` et `revenueCurrency` (NVO DKK, RIO.L USD, VALE3.SA USD, EOG USD, égales entre elles : Z1-3 reste latent) ; `/calendar-dates` ne sert aucune devise pour `revenue_estimates`.
+- **Fait** (`front#317`) : la vue lit les deux devises, plus aucun repli sur la cotation (Z1-6, Z5-11) ni sur `reportedCurrency` ; « CA attendu » des dates clés sort nu avec sa note (Z1-5). `check:devise-estimations` 715/715, `check:analysts` 132/132, build 0, 136/137 `check:*` à 0, smoke 105/105.
+- **À savoir** : `check:unit` sort rouge dans la suite complète sur deux délais de 5 s (`routes`, `atmProgram`), verts seuls (135/135) : charge du poste, pas la PR.
+- **Ensuite** : à la fusion de `front#317` (CI en file à 22:30), PR back pour passer F163-2 à `LIVRÉ` (`pr` = `front#317`) ; puis première ligne back `PRÊT`.
+
 ## 2026-12-25 22:00 UTC — pilote local (Sonnet) : #1365, #1368, #1370 réparées et vertes, #1366 fermée
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 20:20 UTC, retiré à la fin.

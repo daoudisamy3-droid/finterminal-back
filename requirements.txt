@@ -1,4 +1,7 @@
-fastapi==0.115.0
+# D245 : 0.115.0 tenait starlette<0.39, donc 0.38.6 — sans borne sur le
+# multipart (CVE-2024-47874). 0.115.3 est la PREMIERE a exiger >=0.40.0 ;
+# on prend le dernier correctif de la meme mineure, sans rupture d'API.
+fastapi==0.115.14
 uvicorn[standard]==0.32.0
 httpx>=0.28.1,<0.29
 # Le plafond `<0.3` est une DÉCISION mesurée, pas un héritage : en 0.2.x un

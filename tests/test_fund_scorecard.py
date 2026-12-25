@@ -90,6 +90,90 @@ def test_le_rendement_realise_est_celui_de_la_LIGNE_en_euros_change_compris():
     assert realized_return(position) == pytest.approx(110.0 * 0.9 / 100.0 - 1.0)
 
 
+def test_le_rendement_NET_paie_un_frais_a_chaque_jambe_sur_le_montant_de_son_ordre():
+    """`#1317` : 1 % à l'achat sur le montant acheté, 1 % à la vente sur le
+    montant vendu. La quantité se simplifie encore : c'est un rapport de prix
+    multiplié par (1 − f)/(1 + f)."""
+    position = _position(exit_price=110.0, exit_fx_rate_to_eur=1.0)
+    net = realized_return(position, fee_rate=0.01)
+    assert net == pytest.approx(1100.0 * 0.99 / (1000.0 * 1.01) - 1.0)
+    assert realized_return(position) == pytest.approx(0.10), "le brut reste servi"
+
+
+def test_un_aller_retour_A_PLAT_est_une_PERTE_nette_de_deux_frais():
+    position = _position(exit_price=100.0, exit_fx_rate_to_eur=1.0)
+    assert realized_return(position) == pytest.approx(0.0)
+    assert realized_return(position, fee_rate=0.01) == pytest.approx(0.99 / 1.01 - 1.0)
+    assert realized_return(position, fee_rate=0.01) < -0.019
+
+
+def test_le_scorecard_sert_le_NET_sous_les_cles_lues_par_l_ecran_et_le_BRUT_a_cote():
+    """Une ligne à +1 % brut est une perte nette : elle compte comme une
+    réussite en brut et comme un échec en net. Les deux sont servis, le net
+    sous les clés que l'écran lit déjà."""
+    from app.services.fund_limits import LIMITS
+
+    proposals = [{"id": 1, "role": "FO", "action": "BUY", "conviction": 3.0,
+                  "horizon_days": 90, "symbol": "MPWR"}]
+    positions = [_position(exit_date=date(2026, 10, 22), exit_price=101.0,
+                           exit_fx_rate_to_eur=1.0)]
+    bloc = build_scorecard(proposals, positions, [], {}, as_of=date(2026, 10, 23))["overall"]
+    fee = LIMITS["assumed_fee_rate"]
+    net_pct = (101.0 * (1 - fee) / (100.0 * (1 + fee)) - 1.0) * 100
+    assert bloc["mean_realized_return_pct"]["observations"] == 1
+    assert bloc["hit_rate"]["observations"] == 1
+    assert bloc["hit_rate_gross"]["observations"] == 1
+    assert bloc["mean_realized_return_pct_gross"]["observations"] == 1
+    assert bloc["hit_rate_vs_benchmark_gross"]["observations"] == 0
+    # Sous le seuil de 25 soldes, `value` est null : le calcul se vérifie sur
+    # la fonction elle-même, la forme sur le bloc.
+    assert hit_rate_block([net_pct / 100] * MIN_CLOSED_FOR_HIT_RATE)["value"] == 0.0
+    assert hit_rate_block([0.01] * MIN_CLOSED_FOR_HIT_RATE)["value"] == 1.0
+
+
+def test_au_seuil_le_taux_NET_et_le_taux_BRUT_divergent_sur_les_petits_gains():
+    from app.services.fund_limits import LIMITS
+
+    n = MIN_CLOSED_FOR_HIT_RATE
+    proposals = [{"id": i, "role": "FO", "action": "BUY", "conviction": 3.0,
+                  "horizon_days": 90, "symbol": "X"} for i in range(1, n + 1)]
+    # Une ligne sur cinq gagne 10 % brut, les autres 1 % : toutes gagnent en
+    # brut, seules les premières en net.
+    positions = [
+        _position(id=i, proposal_id=i, exit_date=date(2026, 10, 22),
+                  exit_price=110.0 if i % 5 == 0 else 101.0, exit_fx_rate_to_eur=1.0)
+        for i in range(1, n + 1)
+    ]
+    bloc = build_scorecard(proposals, positions, [], {}, as_of=date(2026, 10, 23))["overall"]
+    assert bloc["hit_rate_gross"]["value"] == 1.0
+    assert bloc["hit_rate"]["value"] == pytest.approx(5 / n)
+    fee = LIMITS["assumed_fee_rate"]
+    nets = [(110.0 if i % 5 == 0 else 101.0) * (1 - fee) / (100.0 * (1 + fee)) - 1.0
+            for i in range(1, n + 1)]
+    assert bloc["mean_realized_return_pct"]["value"] == pytest.approx(sum(nets) / n * 100)
+    assert bloc["mean_realized_return_pct_gross"]["value"] == pytest.approx(
+        (5 * 10.0 + (n - 5) * 1.0) / n
+    )
+
+
+def test_la_convention_SERT_les_frais_et_ce_qui_en_est_net():
+    from app.services.fund_limits import LIMITS
+
+    payload = build_scorecard([], [], [], {}, as_of=date(2026, 10, 23))
+    fees = payload["convention"]["fees"]
+    assert fees["assumed_fee_rate"] == LIMITS["assumed_fee_rate"]
+    assert fees["charged_on"] == "buy_and_sell"
+    assert fees["fee_basis"] == "order_amount"
+    assert fees["net_of_fees"] == [
+        "hit_rate", "hit_rate_vs_benchmark", "mean_realized_return_pct"
+    ]
+    assert fees["book_returns"] == "gross_until_D241-2"
+    assert fees["decision"] == "#1317"
+    texte = " ".join(payload["caveats"])
+    assert "Aucun frais de courtage" not in texte, "la note « aucun frais » est fausse depuis #1317"
+    assert "1 % à l'achat et 1 % à la vente" in texte
+
+
 def test_une_position_OUVERTE_n_a_PAS_de_rendement_realise():
     """`null`, jamais la valorisation du jour : « réalisé » veut dire soldé.
 

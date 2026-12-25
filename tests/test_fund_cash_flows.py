@@ -8,9 +8,10 @@ faisait pas partie, alors que c'est là qu'elle vit. Mesures :
 
 Ce que ce fichier verrouille : la trésorerie existe et vaut le capital sur un
 livre vide, un achat non couvert est déjà refusé en BLOCK, le solde n'est
-JAMAIS stocké, chaque opération porte son impact SIGNÉ, et l'aller-retour ne
-prélève **qu'un** frais au lieu de deux — ce dernier point étant servi comme un
-champ plutôt que tu.
+JAMAIS stocké, chaque opération porte son impact SIGNÉ, et l'aller-retour
+prélève **deux** frais, un par jambe, chacun sur le montant de son ordre —
+décision de Daoudi au ticket `#1317` (2026-12-22), qui ferme la dette D241 :
+R114 avait mesuré qu'il n'en prélevait qu'un.
 """
 
 from __future__ import annotations
@@ -131,11 +132,13 @@ def test_an_entry_carries_a_NEGATIVE_impact_and_names_its_fee():
     assert flux[0]["cash_impact_eur"] < 0, "un achat SORT de la tresorerie"
 
 
-def test_an_exit_carries_a_POSITIVE_impact():
+def test_an_exit_carries_a_POSITIVE_impact_NET_of_its_own_fee():
     props, pos, vals = _livre(1000.0, solde=True)
     flux = fund_snapshot(props, pos, vals)["cash_flows"]
     sortie = next(f for f in flux if f["kind"] == "exit")
-    assert sortie["cash_impact_eur"] == pytest.approx(1000.0)
+    assert sortie["notional_eur"] == pytest.approx(1000.0), "le montant de l'ordre de vente"
+    assert sortie["fee_eur"] == pytest.approx(10.0)
+    assert sortie["cash_impact_eur"] == pytest.approx(990.0)
     assert sortie["cash_impact_eur"] > 0
 
 
@@ -157,41 +160,61 @@ def test_INVERTING_a_sign_still_reconciles_which_is_why_the_sign_is_tested():
 
 
 # ---------------------------------------------------------------------------
-# L'asymétrie des frais, mesurée et SERVIE
+# Les frais aux deux jambes (`#1317`), et la convention SERVIE
 # ---------------------------------------------------------------------------
 
 
-def test_a_FLAT_round_trip_costs_ONE_fee_and_not_two():
-    """Le résultat de la Phase 0, épinglé par son nombre.
-
-    Sortie au prix d'entrée : ni gain ni perte. Un vrai courtier prélève sur
-    les DEUX jambes ; `#714` ne retire l'hypothèse qu'« à chaque achat ».
-    """
+def test_a_FLAT_round_trip_costs_TWO_fees_one_per_leg():
+    """La mesure de R114 retournée : 10,00 € prélevés sur 1 000 € quand un
+    courtier en prend environ 20. Sortie au prix d'entrée, ni gain ni perte :
+    le coût est exactement les deux frais."""
     props, pos, vals = _livre(1000.0, solde=True, prix_sortie=100.0)
     s = fund_snapshot(props, pos, vals)
     cout = CAPITAL - s["cash_eur"]
-    assert cout == pytest.approx(1000.0 * FEE), "un seul frais"
-    assert cout == pytest.approx(10.0)
-    assert cout != pytest.approx(2 * 1000.0 * FEE), "et surement pas deux"
+    assert cout == pytest.approx(2 * 1000.0 * FEE)
+    assert cout == pytest.approx(20.0)
+    assert s["cash_reconciles"] is True
+
+
+def test_the_SELL_fee_is_taken_on_the_SALE_amount_not_on_the_purchase():
+    """« Calculé à chaque fois sur le montant de l'ordre » : une ligne de
+    1 000 € revendue 1 500 € paie 15 € à la vente, pas 10."""
+    props, pos, vals = _livre(1000.0, solde=True, prix_sortie=150.0)
+    s = fund_snapshot(props, pos, vals)
+    sortie = next(f for f in s["cash_flows"] if f["kind"] == "exit")
+    assert sortie["fee_eur"] == pytest.approx(15.0)
+    assert sortie["cash_impact_eur"] == pytest.approx(1485.0)
+    assert s["cash_eur"] == pytest.approx(CAPITAL - 1010.0 + 1485.0)
 
 
 def test_the_fee_convention_is_SERVED_because_the_number_cannot_say_it():
     conv = fund_snapshot([], [], [])["fee_convention"]
-    assert conv["charged_on"] == "buy_only"
-    assert conv["round_trip_fees_charged"] == 1
+    assert conv["charged_on"] == "buy_and_sell"
+    assert conv["fee_basis"] == "order_amount"
+    assert conv["round_trip_fees_charged"] == 2
     assert conv["round_trip_fees_real"] == 2
     assert conv["assumed_fee_rate"] == FEE
+    assert conv["stop_loss_basis"] == "price_excluding_fees"
+    assert conv["decision"] == "#1317"
 
 
-@pytest.mark.parametrize("part, manque_attendu", [(0.05, 5.0), (0.10, 10.0), (0.20, 20.0)])
-def test_the_sell_fee_not_charged_grows_with_the_line(part, manque_attendu):
-    """0,05 % à 0,2 % du fonds par aller-retour, selon la taille de la ligne."""
+@pytest.mark.parametrize("part, frais_attendus", [(0.05, 10.0), (0.10, 20.0), (0.20, 40.0)])
+def test_a_flat_round_trip_costs_two_fees_at_every_line_size(part, frais_attendus):
+    """Les trois tailles de R114 : le manque de 5, 10 et 20 € est comblé."""
     montant = CAPITAL * part
     props, pos, vals = _livre(montant, solde=True, prix_sortie=100.0)
     s = fund_snapshot(props, pos, vals)
-    manque = montant * FEE
-    assert manque == pytest.approx(manque_attendu)
-    assert s["cash_eur"] == pytest.approx(CAPITAL - manque)
+    assert s["cash_eur"] == pytest.approx(CAPITAL - frais_attendus)
+
+
+def test_the_STOP_stays_measured_on_the_PRICE_fees_excluded():
+    """`#1317` : « le stop de −15 % reste mesuré sur le prix, hors frais ».
+    Une clôture à −14 % ne le déclenche pas, même si −14 % moins deux frais
+    passerait sous −15 %."""
+    props, pos, vals = _livre(1000.0, solde=False, prix_sortie=86.0)
+    assert fund_snapshot(props, pos, vals)["stops_hit"] == []
+    props, pos, vals = _livre(1000.0, solde=False, prix_sortie=85.0)
+    assert len(fund_snapshot(props, pos, vals)["stops_hit"]) == 1
 
 
 # ---------------------------------------------------------------------------
@@ -254,7 +277,7 @@ def test_the_verdict_SERVES_the_three_cash_terms_next_to_the_refusal():
     assert c["capital_eur"] == CAPITAL
     assert c["cash_eur"] == pytest.approx(CAPITAL + c["cash_flows_total_eur"])
     assert c["reconciles"] is True
-    assert c["fee_convention"]["charged_on"] == "buy_only"
+    assert c["fee_convention"]["charged_on"] == "buy_and_sell"
 
 
 def test_an_EXIT_serves_the_cash_too_although_it_short_circuits_the_gate():
@@ -307,9 +330,9 @@ def test_l_ecran_de_saisie_montre_la_TRESORERIE_et_pas_le_seul_verdict(capsys):
     assert "insufficient_cash" in sortie
 
 
-def test_l_ecran_AVERTIT_de_l_asymetrie_des_frais_devant_celui_qui_decide(capsys):
-    """La convention est servie dans le payload ET dite à l'écran : un chiffre
-    optimiste à la vente ne doit pas se lire comme un chiffre prudent."""
+def test_l_ecran_DIT_la_convention_des_frais_devant_celui_qui_decide(capsys):
+    """La convention est servie dans le payload ET dite à l'écran : celui qui
+    inscrit une sortie doit savoir qu'elle paie son propre frais."""
     from scripts.record_proposal import _render_gate
 
     v = check_proposal(
@@ -320,9 +343,10 @@ def test_l_ecran_AVERTIT_de_l_asymetrie_des_frais_devant_celui_qui_decide(capsys
     )
     _render_gate(v)
     sortie = capsys.readouterr().out
-    assert "à l'ACHAT seul" in sortie
-    assert "1 frais par aller-retour au lieu de 2" in sortie
-    assert "D241" in sortie
+    assert "1.00% à l'achat et à la vente" in sortie
+    assert "montant de chaque ordre" in sortie
+    assert "#1317" in sortie
+    assert "D241" not in sortie, "la dette est close, l'écran ne la cite plus"
 
 
 def test_l_ecran_dit_INCONNU_et_jamais_un_zero_quand_la_tresorerie_manque(capsys):

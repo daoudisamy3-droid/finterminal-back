@@ -59,8 +59,9 @@ LIMITS: Mapping[str, float] = MappingProxyType(
         "max_line_weight": 0.20,
         "max_sector_weight": 0.40,
         # #714 : « frais de 1 % compris » — une HYPOTHÈSE prudente retirée des
-        # liquidités à chaque achat. Le frais observé (0,0997 % d'une ligne de
-        # 1 000 €, Phase 0 §4) est une mesure, et il a son propre seuil.
+        # liquidités à chaque achat, et à chaque vente depuis `#1317`, chaque
+        # fois sur le montant de l'ordre. Le frais observé (0,0997 % d'une
+        # ligne de 1 000 €, Phase 0 §4) est une mesure, et il a son propre seuil.
         "assumed_fee_rate": 0.01,
         # #714 : stop par ligne, depuis le prix d'entrée.
         "stop_loss": -0.15,
@@ -97,7 +98,8 @@ def fund_snapshot(
     - une ligne en attente d'entrée vaut son montant : à l'entrée, quantité ×
       prix × change = montant, par construction de `quantity_for` ;
     - une ligne ouverte vaut sa dernière valorisation du soir ;
-    - une ligne soldée rend `quantité × prix de sortie × change` aux liquidités.
+    - une ligne soldée rend `quantité × prix de sortie × change × (1 − frais)`
+      aux liquidités : le frais de vente porte sur le montant vendu (`#1317`).
 
     Une ligne ouverte sans valorisation, ou soldée sans produit calculable,
     rend la valeur **inconnue** (`None`) et se nomme dans `unvalued` : une
@@ -173,25 +175,21 @@ def fund_snapshot(
             if qty is None or price is None or fx is None:
                 unvalued.append({"symbol": symbol, "reason": "exit_proceeds_unknown"})
                 continue
+            # `#1317` (Daoudi, 2026-12-22) : 1 % à la vente aussi, sur le
+            # montant de l'ordre de vente, déduit du cash récupéré. R114 avait
+            # mesuré qu'un aller-retour à prix inchangé ne coûtait qu'UN frais
+            # (`docs/phase0/tresorerie-livre.md`) : 0,05 % à 0,2 % du fonds
+            # non prélevés par aller-retour, selon la taille de la ligne.
             proceeds = float(qty) * float(price) * float(fx)
-            cash += proceeds
+            cash += proceeds * (1 - fee)
             flows.append(
                 {
                     "position_id": position.get("id"),
                     "symbol": symbol,
                     "kind": "exit",
-                    "cash_impact_eur": proceeds,
-                    "notional_eur": None,
-                    # AUCUN frais de vente, et ce n'est pas un oubli de ce lot :
-                    # `#714` retire l'hypothèse de 1 % « à chaque achat ».
-                    # Mesuré (`docs/phase0/tresorerie-livre.md`) : un
-                    # aller-retour à prix inchangé coûte UN frais et non deux,
-                    # soit 0,05 % à 0,2 % du fonds non prélevés selon la taille
-                    # de la ligne. L'hypothèse est donc prudente à l'achat et
-                    # OPTIMISTE à la vente. Le champ le dit plutôt que de le
-                    # taire ; changer la convention touche `#714` et demande un
-                    # arbitrage, pas un correctif (dette D241).
-                    "fee_eur": 0.0,
+                    "cash_impact_eur": proceeds * (1 - fee),
+                    "notional_eur": proceeds,
+                    "fee_eur": proceeds * fee,
                 }
             )
 
@@ -212,13 +210,18 @@ def fund_snapshot(
             if known
             else None
         ),
-        # La convention des frais, SERVIE : elle est prudente à l'achat et
-        # optimiste à la vente, et personne ne peut le deviner du chiffre seul.
+        # La convention des frais, SERVIE : personne ne peut la deviner du
+        # chiffre seul. Les deux compteurs restent pour qu'un écart futur
+        # entre ce qui est prélevé et ce qu'un courtier prend se lise ici.
         "fee_convention": {
             "assumed_fee_rate": fee,
-            "charged_on": "buy_only",
-            "round_trip_fees_charged": 1,
+            "charged_on": "buy_and_sell",
+            "fee_basis": "order_amount",
+            "round_trip_fees_charged": 2,
             "round_trip_fees_real": 2,
+            # `#1317` : le −15 % se lit sur le prix, frais exclus.
+            "stop_loss_basis": "price_excluding_fees",
+            "decision": "#1317",
         },
         "exposure_eur": exposure,
         "value_eur": cash + sum(exposure.values()) if known else None,

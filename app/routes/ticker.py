@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import case, func, literal, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.utils.symbol_guard import est_un_symbole_sur, pour_journal
 from app.config_portfolio import MARKET_INDEX_RULE, index_display_name
 from app.config_routing import ROUTING_POLICY
 from app.db import database as db_module
@@ -2601,6 +2602,17 @@ async def get_tear_sheet(request: Request, symbol: str) -> dict[str, Any]:
     Symbole introuvable (404 nu du profil) → 404.
     """
     symbol = symbol.upper()
+    # D248 : les huit chemins de relais ci-dessous sont bâtis par interpolation
+    # du symbole, et `relay_get` les passe à httpx, qui les lit comme des URL.
+    # Un `?` y ouvrirait une query string, un `#` tronquerait : la route
+    # pourrait être amenée à s'appeler elle-même, et l'appel de boucle
+    # PORTE LA CLÉ PARTAGÉE — l'amplification serait authentifiée. On
+    # refuse donc avant de bâtir, plutôt que d'encoder après coup.
+    #
+    # 404 et non 422, pour la raison que porte déjà la gate de couverture :
+    # la requête est bien formée, c'est la ressource qui n'existe pas.
+    if not est_un_symbole_sur(symbol):
+        raise HTTPException(404, f"Ticker {pour_journal(symbol)} introuvable")
     names = list(tear_sheet.TOOLS)
     results = await asyncio.gather(*(
         relay_get(

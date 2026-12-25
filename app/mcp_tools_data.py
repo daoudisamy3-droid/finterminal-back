@@ -230,6 +230,15 @@ def register(server: FastMCP) -> None:
         n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)
         court encore. Cela NE DIT PAS que rien ne manque : l'oubli se lit dans
         `portfolio_missing_dividends`, au-delà de 41 jours.
+
+        `dividends_eur` prend CHAQUE dividende au change de SON jour de
+        paiement, et non au taux d'achat moyen de la ligne : il s'accorde donc
+        désormais avec `all_lines` et avec les flux du XIRR, qui le faisaient
+        déjà. Jusqu'au 2026-12-25 la même réponse servait les deux chiffres —
+        mesuré sur ce portefeuille, 0,567884 EUR d'un côté et 0,558888 de
+        l'autre pour le même dividende RIO. Un seul dividende de la ligne sans
+        taux enregistré rend `dividends_eur` null, jamais une somme partielle
+        plus petite que la réalité. `shape_version` est à v20.
         """
         return await relay_get("/api/v1/portfolio/summary")
 

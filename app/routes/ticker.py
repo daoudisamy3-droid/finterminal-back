@@ -586,6 +586,11 @@ async def get_ohlcv(
     invalidation est STRUCTURELLE : le seau entre dans la clé, donc la clé
     change d'elle-même.
     """
+    # D251 (F46) — 400 et non 422 : le refus de `timeframe` juste en dessous
+    # rend 400, et deux tests l'épinglent. Deux codes pour la même classe
+    # d'erreur dans une seule fonction se lisent comme un bug.
+    period = _periode_ou_refus(period, _PERIODES_OHLCV, "period", 400)
+
     if timeframe not in ("1day", "1hour", "4hour", "1week", "1month"):
         raise HTTPException(
             status_code=400,
@@ -755,6 +760,78 @@ async def get_ohlcv(
     }
 
 
+# ---------------------------------------------------------------------------
+# D251 — LISTES FERMÉES POUR `period`, ET LA COLLISION EST MESURÉE
+#
+# F15 de l'audit du 2026-12-19. `period` était un `str` libre, et la clé de
+# cache le recevait comme une PART : `Cache.build_key` met les parts en
+# majuscules. Mesuré le 2026-12-25 :
+#
+#     period=annual  ->  fmp:INCOME_ANNUAL_10:RIO
+#     period=Annual  ->  fmp:INCOME_ANNUAL_10:RIO     <- LA MÊME
+#     period=aNnUaL  ->  fmp:INCOME_ANNUAL_10:RIO
+#
+# Or le service yfinance écrit `ticker.financials if period == "annual" else
+# ticker.quarterly_financials` : `Annual` fait servir du **TRIMESTRIEL**, qui
+# s'écrit dans la clé ANNUELLE, cachée sept jours sous `fundamentals`. Un seul
+# appel suffit, et il n'exige aucun privilège.
+#
+# **Deux défauts en un, et ils se renforcent** : la casse libre fait entrer la
+# mauvaise donnée, et l'absence de liste fermée fait entrer des valeurs qui ne
+# veulent rien dire. La liste ferme les deux — et elle ne fait qu'ÉCRIRE le
+# contrat que la description MCP annonçait déjà : « `period` : `annual`
+# (défaut) ou `quarter` ».
+#
+# **Refuser, et pas normaliser en silence.** Accepter `Annual` en le ramenant à
+# `annual` servirait de l'annuel à quelqu'un qui a peut-être demandé autre
+# chose ; refuser nomme l'erreur à l'appelant.
+#
+# **LE STATUT N'EST PAS LE MÊME SUR LES DEUX ROUTES, ET C'EST MESURÉ, PAS UN
+# OUBLI.** La doctrine macro impose 422 pour une énumération inconnue en query
+# (« `groups` inconnu → 422 avant tout appel »), et `/fundamentals` la suit.
+# Mais `/ohlcv` refuse DÉJÀ un `timeframe` hors liste, en **400**, et deux
+# tests épinglent ce statut (`test_ohlcv_intervals.py:689`,
+# `test_ohlcv_intraday_hourly.py:1353`). Servir 422 pour `period` à côté d'un
+# 400 pour `timeframe` DANS LA MÊME FONCTION serait exactement le défaut que
+# `CLAUDE.md` nomme sur la saisie de transaction : « même classe d'erreur, deux
+# codes selon le champ touché ». Chaque route reste donc cohérente avec
+# elle-même ; aligner les deux est un changement de contrat qui mérite son
+# propre lot, pas un passager clandestin dans celui-ci.
+_PERIODES_FONDAMENTAUX = ("annual", "quarter")
+
+# yfinance n'accepte que ces périodes ; au-delà c'est elle qui refuse, et la
+# clé de cache `history_{period}_{interval}` accueillerait une entrée par
+# valeur inventée (F46). Le front n'en emploie qu'une, `3mo`, et elle est là.
+_PERIODES_OHLCV = (
+    "1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max",
+)
+
+
+def _periode_ou_refus(
+    valeur: str, permises: tuple[str, ...], champ: str, statut: int
+) -> str:
+    """Refuse une période hors liste AVANT tout appel et toute clé de cache."""
+    if valeur not in permises:
+        raise HTTPException(
+            status_code=statut,
+            detail={
+                "error": "unknown_period",
+                "field": champ,
+                # Ce qu'on renvoie à l'appelant est BORNÉ et nettoyé : la
+                # valeur vient de lui, et une réponse d'API n'est pas un
+                # endroit où recopier une entrée telle quelle. D248 fait le
+                # même geste pour les JOURNAUX (`symbol_guard.pour_journal`) ;
+                # les deux seront unifiés une fois les deux lots fusionnés —
+                # un lot ne dépend pas d'une branche non fusionnée.
+                "received": "".join(
+                    c if c.isprintable() else "?" for c in str(valeur)[:32]
+                ),
+                "allowed": list(permises),
+            },
+        )
+    return valeur
+
+
 @router.get("/{symbol}/fundamentals")
 async def get_fundamentals(
     symbol: str,
@@ -762,6 +839,8 @@ async def get_fundamentals(
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Composite {income, balance_sheet, cashflow} depuis une seule source."""
+    # D251 — doctrine macro : 422 pour une énumération inconnue en query.
+    period = _periode_ou_refus(period, _PERIODES_FONDAMENTAUX, "period", 422)
     fmp, _, yfsvc = services
 
     async def _fmp_composite(s: str) -> dict[str, Any]:

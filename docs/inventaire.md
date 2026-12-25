@@ -7,7 +7,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 192 |
+| Modules de `app/services/` | 193 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
 | Modules sans fiche de décision (`docs/*.md`) | 8 |

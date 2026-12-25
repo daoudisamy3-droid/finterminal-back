@@ -363,12 +363,52 @@ ATLANTAFED_GDPNOW_XLSX_URL: str = (
 #
 # Budget PROPRE, `BUNDESBANK_LIMITER` (dans `app/services/bundesbank.py`) :
 # jamais `SEC_LIMITER`, `FRED_LIMITER`, `FINRA_LIMITER`, `CFTC_LIMITER`,
-# `EIA_LIMITER` ni `MULTPL_LIMITER`. La BCE, elle, n'a pas de limiteur du tout
-# (gratuite, illimitée, sans clé) — ce n'est pas une raison pour que le nouvel
-# hôte emprunte celui d'un autre fournisseur.
+# `EIA_LIMITER` ni `MULTPL_LIMITER`. **La BCE en a un depuis D252 (F64)** —
+# cette ligne disait « pas de limiteur du tout (gratuite, illimitée, sans clé) »,
+# et c'est le mot « illimitée » qui n'avait jamais été établi : voir
+# `ECB_RATE_LIMIT_PER_SEC`. Ce n'est de toute façon pas une raison pour qu'un
+# hôte emprunte le budget d'un autre fournisseur.
 BUNDESBANK_BASE_URL: str = "https://api.statistiken.bundesbank.de/rest/data"
 BUNDESBANK_RATE_LIMIT_PER_SEC: float = 2.0
 BUNDESBANK_RATE_BURST: int = 5
+
+# Budget PROPRE de la BCE, `ECB_LIMITER` (dans `app/services/ecb.py`) — D252
+# (F64). Jamais celui de la Bundesbank, même si c'est d'elle que le débit est
+# repris : deux hôtes, deux sanctions possibles.
+#
+# **CE QUI A CHANGÉ N'EST PAS UNE MESURE NEUVE, C'EST UNE PHRASE RELUE.** Le
+# dépôt écrivait que la BCE est « gratuite, illimitée, sans clé ». Gratuite et
+# sans clé sont vérifiables ; **« illimitée » ne l'a jamais été**. Relevé le
+# 2026-12-25 : **la BCE ne publie aucune limite**. « Aucune limite publiée » et
+# « aucune limite » ne sont pas la même phrase — et le dépôt le savait déjà,
+# puisqu'il a tranché l'INVERSE pour la Bundesbank sur la MÊME preuve :
+# « aucune limite n'est documentée, d'où la prudence ». Deux sources de même
+# nature (l'API SDMX d'une banque centrale, sans clé), deux décisions opposées,
+# une seule preuve. C'est cette incohérence que ce lot referme, et non un
+# risque nouvellement découvert.
+#
+# **Le débit est celui de la Bundesbank**, parce que c'est le précédent du dépôt
+# pour exactement cette classe de source. Deux clients tiers publics pacent à
+# 1 et à 4 req/s : cela ENCADRE le choix sans l'autoriser — ce sont des choix
+# d'auteurs, pas une politique de la BCE, et on ne cite pas un tiers comme une
+# autorité.
+#
+# **La rafale vient de la MESURE, pas du voisin**, et c'est le seul des deux
+# nombres qui ait été mesuré ici
+# (`python -m scripts.measure_d252_limiteurs_yahoo_bce`, sans réseau) :
+#
+#   tableau de bord zone euro ........  7 appels
+#   courbe euro, une variante ........ 11 appels
+#   courbe euro, LES DEUX variantes .. 22 appels  <- la rafale la plus lourde
+#   taux de référence EUR/USD ........  1 appel
+#
+# D'où 22 : **aucune page réellement servie n'attend**, et c'est voulu. Le rôle
+# de ce limiteur n'est pas de ralentir le trafic légitime, dont la rafale est
+# bornée par le code, mais de borner la boucle pathologique — un appelant qui
+# en demanderait des milliers. Reprendre la rafale de 5 de la Bundesbank aurait
+# fait attendre la courbe **8,5 s**, pour protéger de rien.
+ECB_RATE_LIMIT_PER_SEC: float = 2.0
+ECB_RATE_BURST: int = 22
 # Open Source Asset Pricing — catalogue des signaux de la litterature (P18).
 #
 # Budget PROPRE, et aucune limite n'est documentee par l'hote : meme prudence

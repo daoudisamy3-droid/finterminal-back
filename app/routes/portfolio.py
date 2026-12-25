@@ -38,6 +38,7 @@ from app.exceptions import (
 )
 from app.services import dca_projection
 from app.services import dividend_calendar
+from app.services import fx_sanity
 from app.services import isin_ticker
 from app.services import mirr
 from app.services import sec_entity
@@ -549,6 +550,74 @@ def get_portfolio_service(request: Request) -> PortfolioService:
     return request.app.state.portfolio
 
 
+async def _refuse_an_inverted_manual_rate(
+    payload: TransactionIn, fx: FXService
+) -> None:
+    """D272 — refuse un `fx_rate_to_eur` saisi A L\'ENVERS, et LUI SEUL.
+
+    `fx_rate_to_eur` n\'etait borne que par `gt=0` et n\'etait compare a rien.
+    Or `/portfolio/fx/eurusd` sert `rate` (USD par EUR) **avant**
+    `usd_to_eur` (EUR par USD) : coller le premier multiplie l\'investi, les
+    dividendes, le P&L, la DCA et le XIRR par le **CARRE** du taux EUR/USD.
+    Mesure du 2026-12-25 sur la ligne RIO du portefeuille reel, aux taux
+    enregistres : 43,864743 EUR d\'investi deviennent 59,249499 EUR, soit
+    **+35,07 %**.
+
+    **Trois choses que cette garde ne fait PAS, et chacune est deliberee.**
+
+    1. **Elle ne juge pas un taux simplement eloigne.** Le taux d\'un courtier
+       n\'est pas le fixing BCE ; `far_from_reference` est servi dans le journal,
+       jamais refuse. On ne refuse que l\'inversion, parce qu\'elle seule est une
+       contradiction VERIFIABLE : les 17 taux reels tiennent dans
+       [0,846800 ; 0,875300], leurs inverses dans [1,142465 ; 1,180916], et les
+       deux bandes sont a **0,267165** l\'une de l\'autre.
+    2. **Elle ne ferme jamais l\'echappatoire de la panne.** `fx_rate_to_eur`
+       est accepte en entree PRECISEMENT pour passer outre une source muette
+       (c\'est ce que le message du 503 de cette fonction promet). Une reference
+       indisponible — ou une jambe qui leve — laisse donc passer le taux :
+       une garde qui exigerait le fournisseur qu\'elle garde serait une
+       regression, pas un correctif.
+    3. **Elle ne juge pas une RESTAURATION.** `TransactionRestoreIn` rejoue
+       l\'existant, et la regle du tout ou rien ferait echouer un dump entier
+       pour une ligne ancienne. Meme arbitrage que la 12e garde : la garde vaut
+       pour les ecritures futures, elle n\'a pas a juger le passe qu\'on lui
+       redonne.
+
+    Et a la PARITE, un taux et son inverse se confondent : le controle se tait
+    (`too_close_to_parity_to_judge`) plutot que de deviner.
+    """
+    if payload._REPLAYS_HISTORY:
+        return
+    rate = payload.fx_rate_to_eur
+    if rate is None:
+        return
+    try:
+        resolved = await fx.get_eurusd_rate_at_date(payload.date)
+        eurusd = resolved[0] if resolved else None
+        reference = FXService.usd_to_eur_rate(eurusd)
+    except Exception as exc:  # noqa: BLE001
+        # La panne de source ne doit pas se muer en refus de saisie.
+        logger.info("D272 : reference de change indisponible (%s)", exc)
+        return
+    statut, ecart = fx_sanity.check_manual_fx_rate(rate, reference)
+    if statut == fx_sanity.INVERTED:
+        raise HTTPException(
+            422,
+            fx_sanity.inversion_message(
+                float(rate), float(reference), payload.currency
+            ),
+        )
+    if statut == fx_sanity.FAR_FROM_REFERENCE:
+        logger.warning(
+            "D272 : fx_rate_to_eur=%r a %+.2f %% de la reference %r (%s, %s)",
+            rate,
+            (ecart or 0.0) * 100.0,
+            reference,
+            payload.currency,
+            payload.date.isoformat(),
+        )
+
+
 async def _resolve_fx_rate(
     payload: TransactionIn, fx: FXService
 ) -> tuple[float, str]:
@@ -575,6 +644,7 @@ async def _resolve_fx_rate(
     if payload.currency == "EUR":
         return 1.0, "auto"
     if payload.fx_rate_to_eur is not None:
+        await _refuse_an_inverted_manual_rate(payload, fx)
         return payload.fx_rate_to_eur, "manual"
     resolved = await fx.get_eurusd_rate_at_date(payload.date)
     eurusd, source = resolved if resolved else (None, None)
@@ -1576,7 +1646,25 @@ async def get_dca_projection(
 @router.get("/sizing")
 async def get_sizing(
     request: Request,
-    amount: float | None = Query(None, gt=0, description="montant envisagé, en USD"),
+    amount: float | None = Query(
+        None, gt=0,
+        description=(
+            "montant envisagé, **en USD**. D269 : nom conservé pour ne casser aucun "
+            "appelant, mais il ne porte PAS sa devise là où toutes les autres sommes "
+            "des routes portefeuille le font (`amount_eur` de /dca, "
+            "`break_even_amount_eur` de la fiche d'ordre). Préférer `amount_usd`, qui "
+            "dit la même chose en le nommant."
+        ),
+    ),
+    amount_usd: float | None = Query(
+        None, gt=0,
+        description=(
+            "montant envisagé, **en USD** — le même paramètre qu'`amount`, nommé. La "
+            "devise est bien USD et non EUR : le panier est valorisé aux `close_usd` "
+            "de l'`as_of` du bloc risque, la même valorisation que les σ. Donner les "
+            "deux avec des valeurs différentes sort en 422."
+        ),
+    ),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Taille selon la volatilité : poids cibles 1/σ, plafonds, montant plancher.
@@ -1603,7 +1691,8 @@ async def get_sizing(
     poussée de 10,28 % à son plafond. `binding`, `passes` et les totaux par
     secteur et par sous-jacent sont là pour que ça se voie, jamais corrigé.
 
-    `amount` (facultatif) ajoute le panier en actions ENTIÈRES, **en USD** et
+    `amount_usd` (facultatif, `amount` conservé en alias) ajoute le panier en
+    actions ENTIÈRES, **en USD** et
     aux clôtures de l'`as_of` du bloc risque — la même valorisation que les σ,
     jamais un mélange avec les prix de marché de `/summary`, dont l'écart est
     mesuré à 0,90 point. Il porte `min_amount`, le montant en dessous duquel la
@@ -1621,14 +1710,32 @@ async def get_sizing(
     underlying = {t: resolve_quote_ticker(t) for t in tickers}
     sizing = allocate(sigma_pct, sectors, underlying=underlying)
 
+    # D269 : `amount_usd` est le nom juste, `amount` est gardé pour les appelants
+    # existants. Deux valeurs DIFFÉRENTES sortent en 422 plutôt que d'en élire
+    # une : un alias qui choisit en silence est pire que pas d'alias du tout.
+    if (
+        amount is not None
+        and amount_usd is not None
+        and amount != amount_usd
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"amount = {amount:g} et amount_usd = {amount_usd:g} : deux valeurs "
+                "différentes pour le même montant. Les deux sont en USD ; n'en "
+                "donner qu'un seul."
+            ),
+        )
+    montant = amount_usd if amount_usd is not None else amount
+
     basket = None
-    if amount is not None:
+    if montant is not None:
         prices = {
             p["ticker"]: p.get("close_usd")
             for p in positions
             if isinstance(p.get("close_usd"), (int, float))
         }
-        basket = whole_shares(sizing["weights"], prices, amount)
+        basket = whole_shares(sizing["weights"], prices, montant)
     return {
         "shape_version": SIZING_SHAPE_VERSION,
         "as_of": risk.get("as_of"),

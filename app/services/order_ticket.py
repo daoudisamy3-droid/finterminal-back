@@ -43,7 +43,13 @@ from app.services.portfolio_engine import _fx_for
 
 # v4 (lot 8c-1) : le barème publié, sous `published_schedule`, et le montant
 # d'équilibre corrigé de la conversion. v3 était l'écart estimé, v2 la séance.
-ORDER_TICKET_SHAPE_VERSION = 5
+#
+# v6 (D275) : `total_excluding_commission_eur` entre dans le barème servi, et le
+# plancher du coût complet ne compte plus la commission DEUX FOIS. Le payload
+# change de forme, et surtout `fee_limit.exceeded` peut changer de valeur :
+# mesuré, un `true` était concluable sous la limite (1,1000 % servi contre
+# 0,9000 % réel). Ce payload n'est pas caché — la version date le contrat.
+ORDER_TICKET_SHAPE_VERSION = 6
 
 # Le seuil de la cellule du lot 8 : « blocage frais > 1 % ».
 FEE_LIMIT_RATIO = 0.01
@@ -147,6 +153,14 @@ def _published_schedule(
     )
 
     known = [c for c in (commission, fx_fee, tax) if c is not None]
+    # D275 : le total SANS la commission, et il existe pour une raison précise.
+    # Le plancher du coût complet additionnait le frais OBSERVÉ et ce total-ci
+    # commission comprise, donc il comptait la commission DEUX FOIS — une fois
+    # comme payée, une fois comme barémée. Les deux chiffres estiment le MÊME
+    # poste. Servir la décomposition plutôt que la recalculer ailleurs : le
+    # plancher se vérifie alors depuis le payload, comme les trois composantes
+    # de la liquidité nette.
+    hors_commission = [c for c in (fx_fee, tax) if c is not None]
     return {
         "source": fee_schedule.SOURCE,
         "commission": {
@@ -195,6 +209,9 @@ def _published_schedule(
             "rates_needing_an_official_list": fee_schedule.TAX_NEEDS_OFFICIAL_LIST,
         },
         "total_eur": round(sum(known), 4) if known else None,
+        "total_excluding_commission_eur": (
+            round(sum(hors_commission), 4) if hors_commission else None
+        ),
     }
 
 
@@ -299,7 +316,31 @@ def compute_order_ticket(
     # La BORNE BASSE du coût complet : le frais observé, plus ce que le barème
     # chiffre. Elle ne peut que monter — le bid/ask de change et les TTF à liste
     # officielle s'y ajouteraient. Donc `true` se conclut, `false` jamais.
-    floor_eur = (observed or 0.0) + (schedule["total_eur"] or 0.0)
+    #
+    # D275 : LA COMMISSION ÉTAIT COMPTÉE DEUX FOIS. `schedule["total_eur"]`
+    # contient déjà une commission, et `observed` EST la commission payée sur
+    # l'ordre : les additionner compte le même poste deux fois. Sous les
+    # 100 000 EUR de chiffre d'affaires mensuel le barème chiffre 0 EUR
+    # (`COMMISSION_UNDER`), donc la somme était juste PAR ACCIDENT — le défaut
+    # est latent sur ce compte et mord quand le portefeuille grossit. Mesuré :
+    # 10 EUR de trop sur un ordre de 10 000 EUR à 100 000 EUR de CA, 200 EUR de
+    # trop sur 100 000 EUR à 500 000 EUR de CA.
+    #
+    # Et il INVERSAIT la garantie écrite trois lignes plus haut : un plancher
+    # SURESTIMÉ rend `exceeded: true` concluable à tort. Mesuré, le cas existe —
+    # 150 000 EUR de CA, un ordre de 50 000 EUR, 200 EUR observés : 1,1000 %
+    # servi contre 0,9000 % réel, donc un dépassement affirmé sous la limite.
+    #
+    # `max` et non une moyenne ni un choix : les deux chiffres sont chacun une
+    # borne basse de la MÊME commission — l'un est ce qui a été payé, l'autre ce
+    # que le barème réclame — donc leur maximum est la borne basse du poste, et
+    # le plancher ne peut toujours que monter.
+    commission_floor = max(
+        observed or 0.0, schedule["commission"]["fee_eur"] or 0.0
+    )
+    floor_eur = commission_floor + (
+        schedule["total_excluding_commission_eur"] or 0.0
+    )
     floor_ratio = (
         floor_eur / amount_eur if amount_eur is not None and observed is not None else None
     )

@@ -28,6 +28,7 @@ from __future__ import annotations
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from app.services.sort_comparability import sort_comparability
 
 from app.models.global_screener import (
     GlobalScreenerOptions,
@@ -70,10 +71,22 @@ SORT_FIELDS: dict[str, str] = {
 #: Les noms de paramètres de requête ACCEPTÉS. Dérivé de `CRITERIA` plutôt que
 #: recopié : deux listes du même fait divergeraient au premier ajout, et c'est
 #: celle-ci qui décide ce qui part chez Yahoo.
+#: D270 : les alias `_pct` des deux bornes dette / fonds propres. Ils ne sont
+#: PAS des critères — ils se résolvent sur le critère homonyme avant tout appel
+#: — donc ils n'entrent pas dans `CRITERIA`, qui décide ce qui part chez Yahoo.
+#: Mais ils doivent être ACCEPTÉS, sinon la garde ci-dessous les refuse comme
+#: des noms inconnus : mesuré, c'est exactement ce qu'elle a fait au premier
+#: essai, et elle avait raison de le faire.
+PCT_ALIASES: frozenset[str] = frozenset({
+    "lt_debt_to_equity_pct_max",
+    "total_debt_to_equity_pct_max",
+})
+
 ACCEPTED_QUERY_NAMES: frozenset[str] = frozenset({
     "region", "exchange", "sector", "industry",
     "limit", "offset", "sort", "order",
     *CRITERIA,
+    *PCT_ALIASES,
 })
 
 SOURCE_UNAVAILABLE_DETAIL = (
@@ -240,11 +253,40 @@ async def screen_global(
             "mesuré 19,7825 sur 2222.SR, soit la même échelle que le "
             "`debtToEquity` de yfinance. Le `max_lt_debt_to_equity` de "
             "/api/v1/screener est un RAPPORT : les deux routes n'attendent pas "
-            "le même nombre pour la même idée."
+            "le même nombre pour la même idée. D270 : préférer "
+            "`total_debt_to_equity_pct_max`, qui dit son unité."
         ),
     ),
     lt_debt_to_equity_max: float | None = Query(
-        None, description="Dette long terme / fonds propres, PLAFOND, en pourcentage."
+        None,
+        description=(
+            "Dette long terme / fonds propres, PLAFOND, **en POURCENTAGE** — 50 "
+            "vaut 0,5×. D270 : nom conservé pour ne casser aucun appelant, mais "
+            "`max_lt_debt_to_equity` de /api/v1/screener est un RAPPORT, donc les "
+            "deux routes attendent des nombres à 100× près pour la même idée. "
+            "Préférer `lt_debt_to_equity_pct_max`, qui dit son unité."
+        ),
+    ),
+    lt_debt_to_equity_pct_max: float | None = Query(
+        None,
+        description=(
+            "Dette long terme / fonds propres, PLAFOND, **en POURCENTAGE** — le "
+            "même paramètre que `lt_debt_to_equity_max`, nommé. Donner les deux "
+            "avec des valeurs différentes sort en 422."
+        ),
+    ),    total_debt_to_equity_pct_max: float | None = Query(
+        None,
+        description=(
+            "Dette totale / fonds propres, PLAFOND, **en POURCENTAGE** — le même "
+            "paramètre que `total_debt_to_equity_max`, nommé. D270 : les DEUX "
+            "bornes dette/fonds propres reçoivent un alias, et pas seulement "
+            "celle que la dette nommait. Les autres bornes en pourcentage de "
+            "cette route (ROE, ROA, ROIC, marges, croissance, rendement) gardent "
+            "leur nom : aucune ne COLLISIONNE avec un homonyme de /screener qui "
+            "attendrait un rapport, et c'est la collision — pas le fait d'être un "
+            "pourcentage — qui rend le nom dangereux. Renommer les neuf serait un "
+            "changement d'API sans défaut mesuré derrière."
+        ),
     ),
     ebit_interest_coverage_min: float | None = Query(
         None, description="EBIT / charges d'intérêts, PLANCHER. Un rapport."
@@ -356,7 +398,11 @@ async def screen_global(
         "market_cap",
         description=(
             "Champ de tri. Aucun n'est un score : cette route présélectionne, "
-            "elle ne classe pas par qualité."
+            "elle ne classe pas par qualité. **`market_cap` (le défaut) et "
+            "`price` trient des MONTANTS, chacun dans la devise de sa ligne** — "
+            "lire `sort_comparability` dans la réponse, qui dit combien d'unités "
+            "la page mélange. Les autres champs sont des rapports, un compte "
+            "d'actions ou une chaîne, donc comparables partout."
         ),
     ),
     order: str = Query("desc", pattern="^(asc|desc)$", description="`asc` ou `desc`."),
@@ -381,6 +427,33 @@ async def screen_global(
     if request is not None:
         validate_query_names(list(request.query_params), ACCEPTED_QUERY_NAMES)
     validate_scope(region, exchange, sector, industry)
+    # D270 : les alias `_pct` disent l'unité ; les noms nus restent pour les
+    # appelants existants. Deux valeurs DIFFÉRENTES sortent en 422 plutôt que
+    # d'en élire une — un alias qui choisit en silence est pire que pas d'alias.
+    for nu, pct, valeur_nue, valeur_pct in (
+        ("lt_debt_to_equity_max", "lt_debt_to_equity_pct_max",
+         lt_debt_to_equity_max, lt_debt_to_equity_pct_max),
+        ("total_debt_to_equity_max", "total_debt_to_equity_pct_max",
+         total_debt_to_equity_max, total_debt_to_equity_pct_max),
+    ):
+        if (
+            valeur_nue is not None
+            and valeur_pct is not None
+            and valeur_nue != valeur_pct
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"{nu} = {valeur_nue:g} et {pct} = {valeur_pct:g} : deux "
+                    "valeurs différentes pour la même borne. Les deux sont en "
+                    "POURCENTAGE ; n'en donner qu'un seul."
+                ),
+            )
+    if lt_debt_to_equity_pct_max is not None:
+        lt_debt_to_equity_max = lt_debt_to_equity_pct_max
+    if total_debt_to_equity_pct_max is not None:
+        total_debt_to_equity_max = total_debt_to_equity_pct_max
+
     if sort not in SORT_FIELDS:
         raise HTTPException(
             status_code=422,
@@ -462,6 +535,11 @@ async def screen_global(
         scope_total=out["scope_total"],
         filters_applied=out["filters_applied"],
         criteria_coverage=out["criteria_coverage"],
+        # D270 : calculé sur les lignes RENDUES, et pas sur le nom du périmètre.
+        # Un périmètre peut être mono-devise (`exchange=PAR`) ou en mélanger
+        # quatre (`exchange=LSE`, mesuré) : la question ne se tranche pas avant
+        # l'appel, parce que le tri a lieu chez la source.
+        sort_comparability=sort_comparability(sort, out["items"]),
         zero_reason=out["zero_reason"],
     )
 

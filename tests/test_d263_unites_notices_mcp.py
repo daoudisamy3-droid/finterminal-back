@@ -97,11 +97,27 @@ def test_ticker_ratios_nomme_l_unite_de_CHAQUE_champ():
 
 
 def test_les_parametres_de_taux_du_DCF_sont_dits_EN_FRACTION():
-    """Les bornes de la route le prouvent ; la notice MCP ne le disait pas."""
-    from app.routes import ticker as route_ticker
+    """Les bornes de la route le prouvent ; la notice MCP ne le disait pas.
 
-    source = inspect.getsource(route_ticker)
-    assert "le=0.5, description=\"Coût de la dette imposé, en fraction.\"" in source
+    D269 : ce test lisait le CODE SOURCE de la route, et une chaîne littérale
+    du fichier. Il a cassé au lot suivant pour la seule raison que la phrase
+    avait été réécrite, alors que le contrat qu'il protège s'était RENFORCÉ.
+    Il lit désormais la DESCRIPTION SERVIE, par la signature de la route — ce
+    que le client reçoit, pas ce que le fichier contient.
+    """
+    import inspect as _inspect
+
+    from app.routes.ticker import get_discounted_cash_flow
+
+    params = _inspect.signature(get_discounted_cash_flow).parameters
+    for nom in (
+        "terminal_growth", "equity_risk_premium", "cost_of_debt",
+        "revenue_growth", "operating_margin", "capex_pct_of_revenue",
+        "working_capital_pct_of_revenue",
+    ):
+        assert nom in params, nom
+        description = params[nom].default.description or ""
+        assert "FRACTION" in description.upper(), (nom, description)
 
     notice = NOTICES["ticker_dcf"]
     assert "EN FRACTION" in notice

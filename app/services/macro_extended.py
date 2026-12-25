@@ -50,6 +50,7 @@ from app.services.macro_enrichment import (
     find_value_at_or_before,
     shift_months,
 )
+from app.services import unit_labels
 
 # --- Fréquences et TTL ----------------------------------------------------
 
@@ -662,7 +663,15 @@ def build_curve(
     return {
         "as_of": now["date"],
         "requested_date": requested.isoformat() if requested else None,
+        # D268 : une unité PAR BLOC. Ce champ-ci couvrait les DEUX, et les deux
+        # n'ont pas la même : les rendements sont des pourcents par an, les
+        # écarts sont des POINTS de pourcentage. Mesuré sur le payload du
+        # 2026-12-22, et vérifiable depuis lui seul : 10Y 5,02 et 2Y 4,85
+        # donnent `10Y_2Y: 0,17`, qui est une différence. Les valeurs ne
+        # bougent pas — c'est l'étiquette qui était fausse.
         "unit": "percent",
+        "curves_unit": "percent",
+        "spreads_unit": unit_labels.difference_unit("percent"),
         "reference_tenor": "10Y",
         "curves": curves,
         # Écarts recalculés sur la courbe servie, à la même séance. FRED publie

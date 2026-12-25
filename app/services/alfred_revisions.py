@@ -17,6 +17,7 @@ import statistics
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
+from app.services import unit_labels
 
 
 @dataclass(frozen=True)
@@ -175,6 +176,11 @@ def build_revisions(key: str, hist: dict[str, list[list[Any]]], today: date) -> 
         "label": spec.label,
         "quantity": QUANTITY[spec.kind],
         "unit": spec.unit,
+        # D268 : `revision` vaut `latest - first`, donc une DIFFÉRENCE, et son
+        # unité n'est pas celle de la série. Une révision de 0,2 sur un taux de
+        # chômage est 0,2 POINT, pas 0,2 %. Le champ `unit` reste celui de la
+        # série — ce sont `first` et `latest` qui le portent.
+        "revision_unit": unit_labels.difference_unit(spec.unit),
         "note": NOTE,
         "latest_vintage": latest_v,
         "window": {

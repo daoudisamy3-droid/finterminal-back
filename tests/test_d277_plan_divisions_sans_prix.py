@@ -275,8 +275,18 @@ def test_une_division_du_JOUR_ne_peut_pas_tomber_entre_DEUX_DEPOTS() -> None:
 
 
 def test_la_version_de_cache_a_BOUGE() -> None:
-    """Sans le bump, un 20-F déjà en cache servirait `null` tout le TTL."""
-    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v18"
+    """Sans le bump, un 20-F déjà en cache servirait `null` tout le TTL.
+
+    **Épinglé par une INÉGALITÉ, pas par une valeur.** D277 a posé `v18` ;
+    D278, empilée dessus, a posé `v19` pour sa propre forme — et le test
+    épinglé à `== "v18"` est tombé alors que rien n'était cassé. Ce qu'il
+    doit garantir, c'est que la version a bougé DEPUIS `v17`, pas qu'elle
+    vaut un nombre précis que le lot suivant invalidera. Même forme que
+    `test_benefice_hors_exploitation`.
+    """
+    version = relative_value.RELATIVE_VALUATION_CACHE_VERSION
+    assert version.startswith("v")
+    assert int(version[1:]) > 17, "la forme du payload a changé en D277"
 
 
 # ---------------------------------------------------------------------------

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 18:10 UTC — pilote local (Sonnet) : compteur des dettes sur #1360, #1361, #1362
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 18:01, retiré à la fin.
+- **Fait** : `#1360` (D272), `#1361` (D275) et `#1362` (D268) avaient le contrôle `etat` rouge : `dettes_ouvertes` écrit 32, tableau 31 (branches écrites avant la fusion de D265 et D262). `python -m scripts.format_etat_chantiers` dans chaque branche (1 ligne changée), `test_etat_chantiers` vert en local, poussé (e49935c6, d5812cbb, 2f917431).
+- **CI** : `etat` vert sur les cinq PR (1360 à 1364) ; la suite `pytest` tournait encore sur les cinq quand j'ai rendu la main.
+- **À suivre** : relire la CI ; fusionner dans l'ordre. Le compteur est le même (31) dans les trois branches, mais une PR qui change l'état d'une dette le fera bouger : si une fusion rend la suivante rouge sur `etat`, relancer `format_etat_chantiers` après `git merge origin/main`.
+
 ## 2026-12-25 17:45 UTC — pilote local (Sonnet) : #1360 et #1361 réparées
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 17:40, retiré à la fin.

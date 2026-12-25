@@ -187,6 +187,12 @@ d'arbitrage par un correctif. La convention est donc **servie**
 `round_trip_fees_real: 2`) pour que le chiffre cesse d'être muet, et la
 décision est ouverte en dette **D241**.
 
+**Suite (2026-12-25)** : Daoudi a tranché au ticket `#1317` — 1 % à la vente
+aussi, sur le montant de l'ordre de vente, déduit du cash récupéré. Depuis D241,
+`charged_on: "buy_and_sell"` et `round_trip_fees_charged: 2` : le tableau
+ci-dessus décrit l'état d'avant. Le script de mesure rejoue donc aujourd'hui
+**2,0** frais par aller-retour, et son gel du 21/12 reste la preuve de l'écart.
+
 ### Un garde-fou mort, trouvé par un test qui avait tort
 
 Premier essai du test de trou : mettre `exit_price` à `None`. Il a échoué, et

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 22:00 UTC — pilote local (Sonnet) : #1365, #1368, #1370 réparées et vertes, #1366 fermée
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 20:20 UTC, retiré à la fin.
+- **Constat** : #1365 (D274) et #1368 (D276) `dirty` après les fusions de #1367/#1369 ; #1370 (D278) basée sur la branche de D277 déjà fusionnée, donc sans aucune CI ; #1366 (D273) doublon, son contenu est entré dans main avec le squash de #1367.
+- **Fait** : `main` fusionnée dans #1365 et #1368 (lignes de file et compteurs régénérés par `format_etat_chantiers`). #1370 : base remise sur `main`, et contenu repris du cherry-pick du seul commit D278 (le commit D277 de la branche était déjà dans main en squash). #1366 fermée avec explication. Sections « Pour Daoudi » ajoutées à #1368 et #1370.
+- **CI** : #1365, #1368, #1370 vertes (pytest + etat). Non fusionnées : c'est le pilote qui les fusionne.
+- **Ensuite** : à la fusion de ces trois PR, les lignes D274, D276, D278 passent LIVRÉ ; prochaine ligne `PRÊT` (D281, D282…) ou front F163-2 à l'alternance.
+
 ## 2026-12-25 21:15 UTC — pilote local (Sonnet) : #1365, #1366, #1367 réparées, toutes vertes
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 19:30, retiré à la fin.

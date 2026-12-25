@@ -432,6 +432,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.macro_inflation_liquidity` |
 | `app.services.macro_prewarm` |
 | `app.services.macro_regime` |
+| `app.services.market_cap_basis` |
 | `app.services.market_news` |
 | `app.services.market_session` |
 | `app.services.markets_enrichment` |

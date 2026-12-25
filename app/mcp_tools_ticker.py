@@ -1441,7 +1441,28 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         group » de leur proxy (0,29 %, 0,42 %, 0,77 %). Absente :
         `insiders_ownership_unavailable_reason` (`not_published_by_source`,
         `out_of_bounds` pour une fraction hors de [0, 1], jamais bornée,
-        `source_unavailable`).
+        `source_unavailable`). La part INSTITUTIONNELLE applique désormais
+        EXACTEMENT les mêmes gardes et porte sa propre
+        `institutional_ownership_unavailable_reason` : elle était convertie par
+        un produit nu, donc un booléen valait 100 %.
+
+        LA DEVISE DES MONTANTS, et c'est le point à lire avant de les comparer.
+        Chaque ligne de `top_holders` et `top_mutual_funds` porte `value` et
+        `value_currency`, dans la DEVISE DE COTATION, sans aucune conversion —
+        `quote_currency` la répète en tête. `value_usd` n'est servi que si cette
+        devise EST le dollar ; sinon il vaut `null` et
+        `value_usd_unavailable_reason` dit pourquoi (`value_is_not_in_usd`,
+        `quote_currency_unknown`, `not_published_by_source`). Il portait
+        auparavant le montant en devise locale sous un nom qui dit dollars :
+        mesuré le 2026-12-25 sur AIXA.DE, les 11 lignes sur 11 donnaient
+        exactement le cours en euros, et un lecteur s'y trompait de 14,48 %.
+        Rien n'est converti, parce qu'il faudrait un taux à la date de CHAQUE
+        déclaration — celles mesurées s'étalent sur quatre mois.
+
+        `holder_row_units` nomme l'unité de chaque champ d'une ligne, et il
+        existe pour un piège précis : `pct_out` est une FRACTION (0,0146) quand
+        les deux parts de `aggregate` sont des POURCENTAGES (63,106), dans la
+        même réponse. `shape` : `_CACHE_KEY_VERSION` est à v6.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/holders")
 

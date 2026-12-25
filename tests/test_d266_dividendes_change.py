@@ -135,4 +135,4 @@ def test_le_moteur_et_les_flux_du_XIRR_disent_DESORMAIS_le_MEME_chiffre():
 
 def test_la_version_de_forme_a_bouge_avec_la_regle():
     """Un changement de contrat se date."""
-    assert SUMMARY_SHAPE_VERSION == "v20"
+    assert SUMMARY_SHAPE_VERSION == "v21"

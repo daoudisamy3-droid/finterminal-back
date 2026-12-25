@@ -71,6 +71,7 @@ from app.config_portfolio import (
     PORTFOLIO_INDEX_MAPPING,
     index_display_name,
 )
+from app.services import currency_compare
 from app.services.portfolio_history import MAX_CARRY_FORWARD_DAYS
 from app.services.ticker_mapping import PORTFOLIO_TICKER_TO_QUOTE
 
@@ -244,11 +245,22 @@ def normalize_currency(code: str | None) -> str | None:
     RIO.L cote en pence et `^FTSE` en livres. Un rendement est un rapport, donc
     le facteur 100 disparaît : ce n'est PAS une devise différente, et le
     signaler comme telle serait une fausse alerte.
+
+    **La table vit dans `currency_compare.MAJOR_OF`, elle n'est PAS recopiée
+    ici (D271).** Elle l'était, à l'identique, et le chantier D273 en a écrit
+    une seconde copie sans voir celle-ci : deux tables des mêmes quatre
+    sous-unités, dans deux modules, qui auraient divergé à la cinquième. C'est
+    la règle que le dépôt applique déjà à `total_return` — une seule
+    implémentation, réexportée, jamais recopiée — et elle a failli être
+    enfreinte sur une table de quatre lignes, c'est-à-dire précisément là où
+    recopier ne coûte rien sur le moment.
+
+    Un test vérifie que cette fonction et `currency_compare` s'accordent sur
+    les quatre codes.
     """
     if not code:
         return None
-    mapping = {"GBp": "GBP", "GBX": "GBP", "ZAc": "ZAR", "ILA": "ILS"}
-    return mapping.get(code, code.upper())
+    return currency_compare.MAJOR_OF.get(code, code.upper())
 
 
 # --- Rendement total reconstruit : `app/services/total_return.py` -------------------

@@ -66,6 +66,7 @@ QUALITY_CACHE_VERSION = "v13"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
+SPLITS_ONLY_STATUS = "splits_only"
 
 
 def _domestic_filer(fundamentals: dict[str, Any]) -> bool:
@@ -165,6 +166,61 @@ def market_ttl(market: dict[str, Any], family: str, issuer: dict[str, Any] | Non
     """
     missed = market["status"] == "unavailable" or (issuer or {}).get("status") == "unavailable"
     return CACHE_TTL["input_unavailable" if missed else family]
+
+
+async def load_splits_only(symbol: str, yfsvc: Any) -> dict[str, Any]:
+    """Le plan des divisions SEUL, sans base de prix (D277).
+
+    La dilution n'a besoin d'aucun prix : elle rapporte deux nombres
+    d'actions datés de leurs dépôts, et le plan sert uniquement à les
+    remettre dans la même base. Or `relative_value._load_market`
+    court-circuite tout le bloc de marché pour un déposant NON DOMESTIQUE
+    — faute de ratio d'ADR, aucun multiple n'est possible — et ce
+    court-circuit emportait le plan avec lui. **20 des 50 émetteurs du
+    panel de référence** perdaient `shares.change_pct` pour une raison qui
+    ne la concerne pas.
+
+    Le statut est `splits_only` et NON `loaded` : tout ce qui lit un prix
+    teste `status == "loaded"` et continue donc de refuser, sans qu'aucun
+    de ces sites n'ait à changer. C'est la propriété qu'on cherche — un
+    statut neuf qui ne peut pas être pris pour une base de prix. Le refus
+    des multiples, lui, ne tenait déjà PAS à ce court-circuit : il est posé
+    une seconde fois sur la FORME du dépôt dans `market_value_for_year`.
+
+    **La règle de refus D144 n'est PAS appliquée ici, et c'est mesurable,
+    pas supposé.** Ses deux règles ne se déclenchent que sur une division
+    POSTÉRIEURE à la dernière clôture de la série (règle « plan ») ou au
+    dernier jour échangé (règle « cotation ») : dans les deux cas la
+    division est plus récente que n'importe quel rapport annuel déjà
+    déposé. Le facteur de dilution, lui, se calcule entre DEUX dates de
+    dépôt passées. Une division que la série ne porte pas encore ne peut
+    donc pas entrer dans l'intervalle. Refuser le plan sur cette règle
+    coûterait la dilution de tous les déposants étrangers pour un défaut
+    qui ne touche que la capitalisation du jour.
+
+    Un historique tronqué, lui, refuse : un plan amputé est un plan faux,
+    et il l'est sur des années passées.
+    """
+    if yfsvc is None:
+        return {"status": "unavailable", "reason": "price_source_not_configured",
+                "source": PRICE_SOURCE}
+    try:
+        history = await yfsvc.get_history(symbol, period="max", auto_adjust=False)
+        splits = _history_splits(history)
+    except HistoryTruncatedError as e:
+        logger.info("%s", e)
+        return {"status": "unavailable", "reason": "split_plan_truncated",
+                "source": PRICE_SOURCE}
+    except Exception as e:  # noqa: BLE001
+        logger.info("Plan des divisions indisponible pour %s : %s", symbol, e)
+        return {"status": "unavailable", "reason": "price_source_unavailable",
+                "source": PRICE_SOURCE}
+    return {
+        "status": SPLITS_ONLY_STATUS,
+        "reason": None,
+        "source": PRICE_SOURCE,
+        "splits": splits,
+    }
 
 
 async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:

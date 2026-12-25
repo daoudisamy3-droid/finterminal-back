@@ -47,6 +47,7 @@ import math
 from typing import Any, Mapping
 
 from app.services.fund_journal import MAX_HORIZON_DAYS, MIN_HORIZON_DAYS
+from app.services import fraction_inputs
 
 __all__ = [
     "CATALOGUE",
@@ -249,6 +250,18 @@ def validate_claim(fields: Mapping[str, Any]) -> dict[str, Any]:
         raise CommitteeClaimError(
             f"threshold {threshold} : un rendement total ne descend pas sous "
             "-100 %, l'affirmation serait décidée d'avance"
+        )
+    # D269 : ce seuil est EN POURCENT — 15 vaut 15 %. « 0.15 » s'y lit 0,15 %,
+    # un seuil qu'un rendement total franchit presque sûrement, donc une
+    # affirmation décidée d'avance EXACTEMENT comme celle que la garde du
+    # dessus refuse pour l'autre borne — même motif, autre bout de l'échelle.
+    # La faute est SYMÉTRIQUE de celle de /dcf, où « 1 » pour 1 % devient
+    # 100 % : deux conventions cohabitent dans le dépôt, et c'est ce qui rend
+    # l'ambiguïté réelle plutôt que théorique. Zéro échappe au doute par
+    # arithmétique — 0 % et 0,00 sont le même nombre.
+    if fraction_inputs.check_percent(threshold) == fraction_inputs.AMBIGUOUS:
+        raise CommitteeClaimError(
+            fraction_inputs.percent_message("threshold", threshold)
         )
 
     raw_horizon = fields.get("horizon_days")

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 19:50 UTC — pilote local (Sonnet) : #1363 (D269) réparée, trois autres en conflit
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 18:40, retiré à la fin.
+- **Constat** : #1363, #1364, #1365, #1366 étaient toutes `dirty` après la fusion de #1360, #1361, #1362 (mêmes lignes D268/D269 de `chantiers.md` et `etat-chantiers.json`, plus `inventaire.md`). #1366 n'avait donc aucune CI.
+- **Fait** : #1363 : `main` fusionnée dans la branche (D268 repris de main, D269 gardé), inventaire régénéré, `format_etat_chantiers` (compteur 31 → 29). CI verte (pytest + etat) sur 9989b775.
+- **Laissé** : #1364, #1365, #1366 restent en conflit : chacune sera de nouveau `dirty` dès que #1363 fusionne, donc inutile de les réparer avant.
+- **À suivre** : fusionner #1363, puis réparer #1364, #1365, #1366 l'une après l'autre (`git merge origin/main`, regrouper les lignes D27x, `scripts.inventory`, `format_etat_chantiers`).
+
 ## 2026-12-25 18:10 UTC — pilote local (Sonnet) : compteur des dettes sur #1360, #1361, #1362
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 18:01, retiré à la fin.

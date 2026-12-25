@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 196 |
+| Modules de `app/services/` | 197 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 11 |
+| Modules sans fiche de décision (`docs/*.md`) | 12 |
 
 ## Routes HTTP
 
@@ -368,6 +368,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.committee_verdicts` |
 | `app.services.compliance_override` |
 | `app.services.cot_positioning` |
+| `app.services.currency_compare` |
 | `app.services.cvm_facts` |
 | `app.services.dca_projection` |
 | `app.services.dcf` |
@@ -612,6 +613,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
+| `app.services.currency_compare` | `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |

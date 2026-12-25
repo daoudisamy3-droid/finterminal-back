@@ -19,8 +19,26 @@ from tests.test_dividendes_non_saisis import GEL, PLAN, TXS, _DB, _Yahoo
 AS_OF = date(2026, 11, 30)
 
 
+def _cotations(txs):
+    """D273 : la devise de COTATION de chaque titre, lue sur ses ordres.
+
+    `tax_sheet` refuse de juger le reçu / brut tant que la cotation est inconnue ;
+    ces tests portent sur le jugement lui-même, donc la cotation est celle des ordres.
+    """
+    return {
+        t["ticker"]: t["currency"]
+        for t in txs
+        if t.get("transaction_type") in ("BUY", "SELL") and t.get("currency")
+    }
+
+
 def _run(plan=PLAN, txs=TXS, as_of=AS_OF):
-    return tax_sheet(txs, plan, as_of=as_of)
+    return tax_sheet(txs, plan, as_of=as_of, quote_currencies=_cotations(txs))
+
+
+class _YahooCotation(_Yahoo):
+    async def get_info(self, symbol):
+        return {"currency": "USD"}
 
 
 def _div(ident, day, amount, currency="USD"):
@@ -162,7 +180,7 @@ def test_la_route_sert_la_fiche() -> None:
     app = FastAPI()
     app.include_router(routes.router)
     app.dependency_overrides[get_db] = lambda: _DB()
-    app.state.yfinance = _Yahoo()
+    app.state.yfinance = _YahooCotation()
 
     r = TestClient(app).get("/api/v1/portfolio/tax-sheet")
 

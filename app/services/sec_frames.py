@@ -55,7 +55,7 @@ from app.exceptions import SourceUnavailableError
 logger = logging.getLogger(__name__)
 
 # Version de FORME des distributions sectorielles cachées.
-SECTOR_FRAMES_CACHE_VERSION = "v1"
+SECTOR_FRAMES_CACHE_VERSION = "v2"
 
 USGAAP = "us-gaap"
 

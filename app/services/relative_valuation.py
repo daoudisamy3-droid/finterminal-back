@@ -1459,6 +1459,85 @@ SECTOR_METRIC_DEFINITIONS: dict[str, str] = {
     "shares_change_pct": "variation du nombre d'actions d'un exercice à l'autre, en %",
 }
 
+# D278 : ce que la métrique NE dit PAS, servi à côté de ce qu'elle dit. Une
+# limite nommée dans le payload vaut mieux qu'un filtre — le dépôt proscrit
+# les heuristiques d'absurdité, et les valeurs extrêmes sont ici RÉELLES.
+SECTOR_METRIC_CAVEATS: dict[str, str | None] = {
+    "payout_ratio": None,
+    "fcf_dividend_coverage": None,
+    "shares_change_pct": (
+        "Aucun facteur de division n'est appliqué : les deux cadres SEC sont "
+        "peuplés depuis des dépôts différents et ne portent aucune date de "
+        "dépôt (D260). Ampleur MESURÉE sur l'exercice servi, pas estimée — "
+        "cf. `population.split_shaped`. La queue de cette distribution vient "
+        "surtout d'un DÉNOMINATEUR minuscule, pas d'une division : "
+        "cf. `population.small_denominator`."
+    ),
+}
+
+# Rapports de division courants, et leurs inverses pour les regroupements.
+# La tolérance est ÉTROITE à dessein : une émission réelle qui atterrit à un
+# demi-pour-cent d'un facteur 2 ou 10 EXACT est improbable, là où une division
+# y tombe pile, aux arrondis du nombre d'actions déclaré près. Le compte
+# MINORE donc, et c'est le bon sens de l'erreur : on ne veut pas compter une
+# émission réelle comme une division.
+SPLIT_RATIOS: tuple[float, ...] = (1.5, 2.0, 3.0, 4.0, 5.0, 10.0, 20.0)
+SPLIT_TOLERANCE = 0.005
+
+# En dessous, le rapport de deux nombres d'actions mesure surtout la petitesse
+# du dénominateur. Mesuré sur l'exercice 2024 : le plus fort rapport du cadre
+# part de UNE action (CIK 1852317, 1 -> 230 678 476, soit +23 067 847 500 %).
+SMALL_DENOMINATOR_SHARES = 1_000_000
+
+
+def split_shaped(ratio: float) -> float | None:
+    """Le rapport de division dont `ratio` est indiscernable, ou `None`.
+
+    Ne tranche RIEN : un émetteur dont le nombre d'actions double vraiment
+    est ici indiscernable d'un deux-pour-un, et c'est précisément ce que la
+    mesure dit — « de forme split », jamais « a fait un split ».
+    """
+    for base in SPLIT_RATIOS:
+        for cible in (base, 1.0 / base):
+            if abs(ratio / cible - 1.0) < SPLIT_TOLERANCE:
+                return cible
+    return None
+
+
+def shares_change_population(
+    shares: dict[int, float], shares_previous: dict[int, float]
+) -> dict[str, Any]:
+    """De quoi est faite la population sur laquelle le percentile est calculé.
+
+    Calculée à CHAQUE construction du cadre, jamais figée dans un document :
+    un chiffre écrit dans `docs/` est vrai le jour où il est écrit et faux au
+    cadre suivant. C'est la même leçon que les compteurs d'outils MCP.
+    """
+    total = split = petit = 0
+    par_ratio: dict[str, int] = {}
+    for cik, now in shares.items():
+        before = shares_previous.get(cik)
+        if before is None or before <= 0:
+            continue
+        total += 1
+        cible = split_shaped(now / before)
+        if cible is not None:
+            split += 1
+            cle = f"{cible:g}"
+            par_ratio[cle] = par_ratio.get(cle, 0) + 1
+        if before < SMALL_DENOMINATOR_SHARES:
+            petit += 1
+    return {
+        "issuers": total,
+        "split_shaped": split,
+        "split_shaped_pct": round(100.0 * split / total, 4) if total else None,
+        "split_shaped_by_ratio": dict(sorted(par_ratio.items(), key=lambda kv: float(kv[0]))),
+        "split_tolerance": SPLIT_TOLERANCE,
+        "small_denominator": petit,
+        "small_denominator_pct": round(100.0 * petit / total, 4) if total else None,
+        "small_denominator_threshold_shares": SMALL_DENOMINATOR_SHARES,
+    }
+
 
 def sector_comparison(
     own: dict[str, float | None],
@@ -1480,6 +1559,7 @@ def sector_comparison(
         own_reason = None if value is not None else (own_reasons or {}).get(name)
         out[name] = {
             "definition": definition,
+            "caveat": SECTOR_METRIC_CAVEATS.get(name),
             "value": value,
             "n": len(values),
             "q1": _quantile(values, 0.25) if enough else None,

@@ -197,6 +197,10 @@ def build_all_metrics_view(
     return {
         "year": payload.get("year"),
         "taxonomy": payload.get("taxonomy"),
+        # D278 : le même bloc que la fiche titre, pour que les deux écrans
+        # lisent la même limite — un caveat servi d'un seul côté serait pire
+        # qu'aucun, le lecteur de l'autre écran se croyant mieux loti.
+        "shares_change_population": payload.get("shares_change_population"),
         "metrics": {
             metric: build_sector_view(payload, metric, previous_payload)
             for metric in METRIC_KEYS

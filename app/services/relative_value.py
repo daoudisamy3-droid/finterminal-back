@@ -92,7 +92,7 @@ logger = logging.getLogger(__name__)
 # `v15` : le multiple sur douze mois et son percentile entrent (D228).
 # `v16` : `earnings_check` entre sur l'exercice et sur douze mois (D228-3).
 # `v17` : les fondamentaux lus passent en v20 (D234), PepsiCo a ses douze mois.
-RELATIVE_VALUATION_CACHE_VERSION = "v18"
+RELATIVE_VALUATION_CACHE_VERSION = "v19"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -526,9 +526,18 @@ async def _sector_distributions(
         for values in sector.values():
             values.sort()
 
+    # D278 : de quoi est faite la population sur laquelle le percentile est
+    # calculé. Compté ICI, à chaque construction du cadre, et non recopié
+    # depuis un document : un chiffre écrit dans `docs/` est vrai le jour où
+    # il est écrit et faux au cadre suivant.
+    population = relative_valuation.shares_change_population(
+        frames["shares"], frames["shares_previous"]
+    )
+
     payload = {
         "year": year,
         "taxonomy": sec_frames.USGAAP,
+        "shares_change_population": population,
         "period_annual": sec_frames.annual_period(year),
         "period_instant": sec_frames.instant_period(year),
         "frames_requested": calls,
@@ -636,6 +645,10 @@ async def get_relative_valuation(
             "frames_requested": distributions.get("frames_requested"),
             "issuers_in_frames": distributions.get("issuers_in_frames"),
             "issuers_with_sector": distributions.get("issuers_with_sector"),
+            # D278 : la limite de `shares_change_pct` est NOMMÉE à côté du
+            # percentile, jamais appliquée comme un filtre — les valeurs
+            # extrêmes de cette distribution sont RÉELLES.
+            "shares_change_population": distributions.get("shares_change_population"),
             "metrics": metrics,
         })
 

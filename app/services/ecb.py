@@ -26,14 +26,24 @@ from typing import Any
 import httpx
 
 from app.cache import Cache
-from app.config import CACHE_TTL
+from app.config import CACHE_TTL, ECB_RATE_BURST, ECB_RATE_LIMIT_PER_SEC
 from app.services.euro_curve import CURVE_CACHE_VERSION
+from app.services.rate_limiter import RateLimiter
 from app.services.macro_enrichment import (
     build_enriched_indicator,
     parse_ecb_period,
 )
 
 logger = logging.getLogger(__name__)
+
+# Budget de débit PROPRE — D252 (F64). Jamais `SEC_LIMITER`,
+# `BUNDESBANK_LIMITER` ni celui d'un autre hôte : « un limiteur par
+# fournisseur, aucune exception de commodité ». Le « pourquoi 2 et 22 » est
+# argumenté en commentaire dans `app/config.py` — en résumé : le DÉBIT est
+# repris de la Bundesbank, seul précédent du dépôt pour cette classe de
+# source, et la RAFALE est mesurée (22 appels, la courbe euro servie dans ses
+# deux variantes), de sorte qu'aucune page réellement servie n'attende.
+ECB_LIMITER = RateLimiter(ECB_RATE_LIMIT_PER_SEC, capacity=ECB_RATE_BURST)
 
 # Version des entrées cachées par série (`latest`, `obs`, `history`). Passée à
 # `v2` quand `ECB_MAIN_RATE` a changé de série (MRR -> DFR) : l'ancienne clé
@@ -133,8 +143,12 @@ class EcbClient:
     # l'épinglent, et c'est l'identifiant SDMX exact que le bloc risque sert.
     FX_EURUSD_SERIES: str = "EXR.D.USD.EUR.SP00.A"
 
-    def __init__(self, cache: Cache) -> None:
+    def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
+        # D252 (F64) : budget PROPRE. `limiter` n'est injectable que pour les
+        # tests, comme `SEC_LIMITER` ; en production tout le monde partage
+        # `ECB_LIMITER`.
+        self.limiter = limiter or ECB_LIMITER
         self.client = httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0),
             headers={"Accept": "application/json"},
@@ -161,6 +175,12 @@ class EcbClient:
         if last_n is not None:
             query["lastNObservations"] = last_n
         try:
+            # D252 (F64) — LE SEUL POINT DE SORTIE DU CLIENT, et c'est ce qui
+            # rend ce budget vérifiable : un test compte les appels à
+            # `self.client.get` dans ce module et exige qu'il n'y en ait qu'un.
+            # Un second point de sortie serait un appel hors budget, et aucun
+            # test fonctionnel ne le dirait.
+            await self.limiter.acquire()
             resp = await self.client.get(url, params=query)
         except httpx.TimeoutException as e:
             logger.warning(

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 09:40 UTC — pilote local (Opus) : D241 (`#1329`), réponses `#1316` et `#1317` appliquées, `#1324` réparée
+
+- **Entrée** : ni `PAUSE` ni verrou ; verrou posé à 08:41. `#1322`, `#1323`, `#1325` rouges sur le seul test figé de D259.
+- **Fait** : `#1329` — 1 % à la vente sur le montant vendu (aller-retour à plat : 20 € sur 1 000 € au lieu de 10) ; taux de réussite, réussite contre la référence et rendement moyen réalisé nets, brut sous `*_gross` ; stop −15 % sur le prix, épinglé ; note « aucun frais » remplacée. 680 + 265 tests locaux verts.
+- **Découpé** : D241-2 (TWR, drawdown et alpha du livre encore bruts : la première cohorte ne paierait jamais son frais d'entrée) ; F162 (le brut à l'écran).
+- **`#1316`** : « on laisse » appliqué à la file, D242 `PRÊT` ; question à reposer UNE fois le 2027-01-15. Les deux tickets fermés.
+- **Réparé** : `#1324` était rouge à son tour — la date posée au niveau du module, refusée par `test_clock_at_collection.py` ; une fonction à la place, 36 verts.
+- **Au réveil suivant** : `#1329` devra reprendre `main` après la fusion de `#1324` ; puis F162 (alternance front) ou D242.
+
 ## 2026-12-25 08:55 UTC — pilote local (Sonnet) : CI rouge réparée (D259, `#1324`)
 
 - **Entrée** : pas de `PAUSE` ; verrou du 21/12 périmé (4 jours), repris. `#1322` et `#1323` (docs seules) rouges sur pytest.

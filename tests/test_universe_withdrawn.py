@@ -1156,10 +1156,36 @@ def test_le_screener_n_est_PAS_un_payload_CACHE_donc_aucun_bump_ne_repare():
     C'est la moitié de la leçon du 2026-10-10 que ce lot ferme : un bump protège
     un CONTENU, pas une forme — et ici il n'y a même pas de cache à protéger.
     """
-    for module in ("app/routes/screener.py", "app/routes/health.py"):
-        source = (REPO / module).read_text(encoding="utf-8")
-        assert "build_key" not in source, module
-        assert "SHAPE_VERSION" not in source, module
+    import ast
+
+    source = (REPO / "app/routes/health.py").read_text(encoding="utf-8")
+    assert "build_key" not in source
+    assert "SHAPE_VERSION" not in source
+
+    # D252 : `/screener/options` est désormais caché (clé = date de snapshot).
+    # Le test ne pouvait plus dire « aucun `build_key` dans le module » sans
+    # interdire ce cache. Ce qu'il protège est que la NOTE ne vit dans aucun
+    # payload caché : on exige donc que `build_key` n'apparaisse que dans
+    # `options`, et que `ScreenerOptions` ne porte aucun champ `note`.
+    source = (REPO / "app/routes/screener.py").read_text(encoding="utf-8")
+    assert "SHAPE_VERSION" not in source
+    fonctions = [
+        noeud.name
+        for noeud in ast.walk(ast.parse(source))
+        if isinstance(noeud, (ast.AsyncFunctionDef, ast.FunctionDef))
+        and "build_key" in (ast.get_source_segment(source, noeud) or "")
+        and not any(
+            isinstance(sous, (ast.AsyncFunctionDef, ast.FunctionDef))
+            and sous is not noeud
+            and "build_key" in (ast.get_source_segment(source, sous) or "")
+            for sous in ast.walk(noeud)
+        )
+    ]
+    assert fonctions == ["options"], fonctions
+
+    from app.models.universe import ScreenerOptions
+
+    assert "note" not in ScreenerOptions.model_fields
 
 
 def test_la_note_SERVIE_garde_son_affirmation_QUALITATIVE():

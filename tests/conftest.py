@@ -200,3 +200,23 @@ def attach_mock(client_obj: Any, handler: Callable[[httpx.Request], httpx.Respon
     client_obj.client = httpx.AsyncClient(
         transport=httpx.MockTransport(handler), timeout=15.0
     )
+
+
+@pytest.fixture(autouse=True)
+def _vider_le_cache_de_freshness():
+    """D249 : le bloc `freshness` de `/api/v1/health` est borné à une minute.
+
+    Trente-six appels de la route vivent dans vingt-deux fichiers de test, et
+    chacun pose son propre faux moteur. Sans cette purge, deux tests qui
+    s'enchaînent en moins d'une minute partageraient le payload bâti sur le
+    moteur du PREMIER — un faux vert, et de la pire espèce : il rendrait vert
+    un test qui ne mesure plus rien.
+
+    Avant ET après : un test qui remplit le cache ne doit pas le laisser au
+    suivant, même s'il échoue.
+    """
+    from app.routes import health as _health
+
+    _health.vider_cache_freshness()
+    yield
+    _health.vider_cache_freshness()

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 19:30 UTC — pilote local (Sonnet) : #1363 (D269) de nouveau réparée après #1364
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 19:08, retiré 19:30.
+- **Constat** : #1364 (D270) a fusionné ; #1363, #1365, #1366 sont redevenues `dirty` (mêmes lignes D269/D270 de `chantiers.md` et `etat-chantiers.json`, plus `inventaire.md`).
+- **Fait** : #1363 : `main` fusionnée (D269 gardé, D270 repris de main), `inventaire.md` régénéré, compteur des dettes recalculé (28). CI verte (pytest + etat) sur 7a856733, `mergeable_state` clean. Section « Pour Daoudi » ajoutée à sa description.
+- **Laissé** : #1365 (D274) et #1366 (D273) restent `dirty`, à réparer après la fusion de #1363, une à la fois.
+
 ## 2026-12-25 19:50 UTC — pilote local (Sonnet) : #1363 (D269) réparée, trois autres en conflit
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 18:40, retiré à la fin.

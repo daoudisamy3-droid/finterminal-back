@@ -202,9 +202,15 @@ bibliothèque est une décision, pas un oubli.
 
 ## 5. Ce que le livre ne porte pas, et le dit dans `caveats`
 
-- **aucun frais, aucun écart achat-vente, aucun impact de marché.** Sur le
-  compte réel, les frais mesurés pèsent **52 % du gain total** : un livre fictif
-  rentable ne dit pas qu'il l'aurait été ;
+- **des frais supposés, pas observés : 1 % à l'achat et 1 % à la vente**,
+  chacun sur le montant de son ordre (Daoudi, `#1317`, 2026-12-22 ; cette ligne
+  disait « aucun frais » jusque-là, et la trésorerie n'en prélevait qu'à
+  l'achat). Le taux de réussite et le rendement moyen réalisé sont **nets**, le
+  brut servi à côté sous `*_gross` ; le TWR, le drawdown et l'alpha du livre
+  restent bruts jusqu'à D241-2 ; le coefficient d'information n'en dépend pas
+  (même facteur sur toutes les lignes, aucun rang ne bouge). **Aucun écart
+  achat-vente, aucun impact de marché.** Sur le compte réel, les frais mesurés
+  pèsent **52 % du gain total** ;
 - **aucun dividende**, d'aucun côté. La référence est lue **en prix** elle
   aussi, donc la comparaison est symétrique — mais un ETF de capitalisation
   réinvestit ses coupons dans son propre cours et garde un avantage que ce lot

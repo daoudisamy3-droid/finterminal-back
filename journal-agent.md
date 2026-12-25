@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 11:55 UTC — pilote local (Sonnet) : `#1339` (D244, 1re moitié) réparée
+
+- **Entrée** : ni `PAUSE` ni verrou ; verrou posé 11:07, retiré à la fin.
+- **Constat** : `#1336` verte ; `#1339` rouge (un seul test : `test_inventory`, inventaire périmé) et `dirty` (deux imports de `app/mcp_server.py`).
+- **Fait** : `main` fusionnée dans la branche (les deux imports gardés), `python -m scripts.inventory` relancé ; 203 tests ciblés verts en local, puis CI verte (pytest et état). Section « Pour Daoudi » ajoutée au corps de la PR.
+- **Prêtes** : `#1336` et `#1339`. Rien fusionné (le pilote s'en charge).
+- **Suite** : `#1340` si elle existe encore, puis la première ligne `PRÊT`.
+
 ## 2026-12-25 11:05 UTC — pilote local (Opus) : la file remise d'aplomb (`#1340`), `#1336` réparée
 
 - **Entrée** : ni `PAUSE` ni verrou ; verrou posé 10:47, retiré à la fin.

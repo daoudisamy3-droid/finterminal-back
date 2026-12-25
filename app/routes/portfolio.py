@@ -62,6 +62,7 @@ from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import (
     PortfolioService,
     load_dividend_map,
+    load_quote_currencies,
     load_positions,
     load_sector_map,
     load_split_map,
@@ -1841,16 +1842,27 @@ async def get_unrecorded_dividends(
     par action), donc ici et pas dans `/health`. Lignes soldées comprises : un
     dividende détaché avant la vente reste dû. 200 toujours.
     """
-    transactions, splits, plan = await _dividend_inputs(request, db)
+    transactions, splits, plan, devises = await _dividend_inputs(request, db)
     return unrecorded_payments(
-        transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
+        transactions,
+        plan,
+        as_of=datetime.now(timezone.utc).date(),
+        splits=splits,
+        quote_currencies=devises,
     )
 
 
 async def _dividend_inputs(
     request: Request, db: AsyncSession
-) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
-    """Tout le carnet, les splits et les détachements de ses titres."""
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Tout le carnet, les splits, les détachements et les devises de COTATION.
+
+    La quatrième est arrivée avec D273 : le brut dû vient d'un montant par
+    action dans la devise de cotation, le reçu est saisi dans celle de l'ordre,
+    et le rapport des deux n'a de sens que si elles coïncident. Chargée en
+    PARALLÈLE des deux autres — sous le TTL `profile` de 7 jours, puisque la
+    devise d'une cotation ne change pas d'une semaine à l'autre.
+    """
     result = await db.execute(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
@@ -1862,13 +1874,15 @@ async def _dividend_inputs(
     ]
     yfinance = request.app.state.yfinance
     unread: set[str] = set()
-    splits, plan = await asyncio.gather(
-        load_split_map(yfinance, tickers, unread), load_dividend_map(yfinance, tickers)
+    splits, plan, devises = await asyncio.gather(
+        load_split_map(yfinance, tickers, unread),
+        load_dividend_map(yfinance, tickers),
+        load_quote_currencies(yfinance, tickers),
     )
     # Le brut dû est un montant par action à l'échelle d'aujourd'hui : sans le plan
     # de divisions, il est inconnu (D137).
     plan.update(dict.fromkeys(unread))
-    return transactions, splits, plan
+    return transactions, splits, plan, devises
 
 
 @router.get("/tax-sheet")
@@ -1880,9 +1894,13 @@ async def get_tax_sheet(
     `docs/phase0/fiche-fiscale.md` §5. Des citations et des dates, aucun montant
     d'impôt. 200 toujours.
     """
-    transactions, splits, plan = await _dividend_inputs(request, db)
+    transactions, splits, plan, devises = await _dividend_inputs(request, db)
     return tax_sheet(
-        transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
+        transactions,
+        plan,
+        as_of=datetime.now(timezone.utc).date(),
+        splits=splits,
+        quote_currencies=devises,
     )
 
 

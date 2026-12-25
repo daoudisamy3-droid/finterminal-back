@@ -50,6 +50,31 @@ REASON_SECOND_SILENT = "second_source_silent"
 #: vérifier, et `_append_valuation` l'a déjà compté en `no_close`.
 REASON_NO_REFERENCE = "no_reference_close"
 
+#: D273 — LE DÉSACCORD QUI N'EN EST PAS UN : une ÉCHELLE, pas un prix.
+#:
+#: Quand les deux fournisseurs servent la même clôture dans deux unités —
+#: l'une en livres, l'autre en pence, la paire que `total_return` a mesurée
+#: fautive chez Yahoo — l'écart sort énorme mais FINI, donc il se lit comme un
+#: désaccord de prix de 99 % et envoie chercher la panne chez un fournisseur
+#: qui n'a rien fait de mal.
+#:
+#: La signature est EXACTE et INDÉPENDANTE DU PRIX, ce qui est tout l'intérêt :
+#:
+#:   second = 100 × référence  ->  (100r − r)/r × 10 000 = **+990 000 bps**
+#:   second = référence / 100  ->  (r/100 − r)/r × 10 000 =  **−9 900 bps**
+#:
+#: Vérifié sur deux prix sans rapport (NEXT plc à 149,80 et AAPL à 274,31) :
+#: les deux rendent exactement ces deux nombres. Le verdict reste `disagree`
+#: — on ne déclare pas un accord sur deux nombres différents — mais la raison
+#: NOMME l'échelle. Et rien n'est corrigé : laquelle des deux unités est la
+#: bonne ne se déduit pas de l'écart.
+REASON_SCALE_MISMATCH = "unit_mismatch_factor_100"
+
+#: Les deux écarts de la signature ci-dessus, et la tolérance autour d'eux.
+#: `1,0` bp, la MÊME que celle du verdict : au-delà, ce n'est plus un facteur
+#: 100 exact, donc ce n'est plus la signature et on n'a pas le droit de le dire.
+SCALE_MISMATCH_BPS: tuple[float, ...] = (990_000.0, -9_900.0)
+
 
 @dataclass(frozen=True)
 class CloseCheck:
@@ -146,7 +171,28 @@ def check_one(
     # d'impôt borné de `/quality` : l'écrêtage se voit, il ne se substitue pas
     # au nombre.
     verdict = AGREE if round(abs(ecart), 6) <= TOLERANCE_BPS else DISAGREE
-    return CloseCheck(symbol, session_date, reference, second, ecart, verdict, None)
+    # D273 : un facteur 100 exact se NOMME, il ne se range pas sous « les deux
+    # prix ne sont pas d'accord ». Testé APRÈS le verdict et sans le changer :
+    # deux nombres différents restent un désaccord, c'est sa CAUSE qui change.
+    raison = (
+        REASON_SCALE_MISMATCH
+        if verdict == DISAGREE and _est_un_facteur_cent(ecart)
+        else None
+    )
+    return CloseCheck(symbol, session_date, reference, second, ecart, verdict, raison)
+
+
+def _est_un_facteur_cent(ecart: float) -> bool:
+    """L'écart porte-t-il la signature d'un facteur 100 ?
+
+    Comparaison ARRONDIE, comme celle du verdict et pour la même raison : un
+    facteur 100 posé exactement sort du flottant à quelques milliardièmes de
+    point de base du nombre entier.
+    """
+    return any(
+        round(abs(ecart - attendu), 6) <= TOLERANCE_BPS
+        for attendu in SCALE_MISMATCH_BPS
+    )
 
 
 def check_series(

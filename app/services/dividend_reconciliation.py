@@ -89,6 +89,7 @@ from bisect import bisect_right
 from datetime import date, datetime, timedelta
 from typing import Any
 
+from app.services import currency_compare
 from app.services.portfolio_engine import _as_date, _num, split_factor
 
 logger = logging.getLogger(__name__)
@@ -189,6 +190,7 @@ def reconcile_by_isin(
     *,
     as_of: date,
     splits: dict[str, list[tuple[date, float]]] | None = None,
+    quote_currencies: dict[str, str | None] | None = None,
 ) -> list[dict[str, Any]]:
     """Le rapprochement de tout le carnet, une entrée par ISIN.
 
@@ -217,6 +219,11 @@ def reconcile_by_isin(
             "isin": isin,
             "ticker": None,
             "currency": None,
+            # D273 — la devise de COTATION, d'où vient le montant par action,
+            # et le statut du couple (cotation, ordre). `unknown` tant que la
+            # source n'a pas répondu : ce n'est PAS un accord.
+            "quote_currency": None,
+            "currency_status": currency_compare.UNKNOWN,
             "transactions": group,
             "result": None,
         }
@@ -224,15 +231,26 @@ def reconcile_by_isin(
         if not answered:
             continue
         ticker = next((t for t in answered if dividend_plan[t]), answered[0])
+        # D273 — LES LIGNES `DIVIDEND` ENTRENT DANS LE JEU DE DEVISES.
+        #
+        # Elles en étaient exclues, et c'était le défaut : une ligne dont tous
+        # les ORDRES sont en dollars mais dont le dividende a été crédité en
+        # euros sortait étiquetée `USD`, sans rien pour le dire. Or c'est
+        # précisément le montant du dividende que le rapprochement divise.
+        # Deux devises sur la ligne ⇒ on ne choisit pas, `currency: None`.
         currencies = {
-            t["currency"]
-            for t in group
-            if str(t.get("transaction_type", "")).upper() != "DIVIDEND"
+            devise
+            for devise in (_lire_devise(t) for t in group)
+            if devise is not None
         }
         entry["ticker"] = ticker
         # Celle des ordres de la ligne ; deux devises = on ne choisit pas.
         entry["currency"] = (
             next(iter(currencies)) if len(currencies) == 1 else None
+        )
+        entry["quote_currency"] = (quote_currencies or {}).get(ticker)
+        entry["currency_status"] = currency_compare.compare(
+            entry["quote_currency"], entry["currency"]
         )
         entry["result"] = reconcile_ticker(
             group,
@@ -249,12 +267,19 @@ def unrecorded_payments(
     *,
     as_of: date,
     splits: dict[str, list[tuple[date, float]]] | None = None,
+    quote_currencies: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
     """Les dividendes sûrement versés et jamais saisis, tout le carnet."""
     missing: list[dict[str, Any]] = []
     awaiting: list[dict[str, Any]] = []
     unavailable: list[dict[str, Any]] = []
-    for group in reconcile_by_isin(txs, dividend_plan, as_of=as_of, splits=splits):
+    for group in reconcile_by_isin(
+        txs,
+        dividend_plan,
+        as_of=as_of,
+        splits=splits,
+        quote_currencies=quote_currencies,
+    ):
         isin, ticker, result = group["isin"], group["ticker"], group["result"]
         if result is None:
             unavailable.append({"tickers": group["tickers"], "isin": isin})
@@ -274,6 +299,12 @@ def unrecorded_payments(
                 "quantity_held": row["quantity_held"],
                 "gross_expected": row["gross_due_native"],
                 "currency": group["currency"],
+                # D273 : `gross_expected` est calculé depuis un montant par
+                # action dans la devise de COTATION, et étiqueté ici avec
+                # celle de l'ORDRE. Les deux sont servies, plus le statut de
+                # leur couple, parce qu'elles peuvent différer.
+                "quote_currency": group["quote_currency"],
+                "currency_status": group["currency_status"],
             }
             (missing if as_of > paid_by else awaiting).append(line)
 
@@ -395,6 +426,20 @@ def _detenu_au(dates: list[date], cumuls: list[float], when: date) -> float:
     return cumuls[index - 1]
 
 
+def _lire_devise(tx: dict[str, Any]) -> str | None:
+    """La devise d'une transaction, ou `None`. JAMAIS la chaîne vide.
+
+    Une chaîne vide dans le jeu de devises ferait croire à une seconde devise,
+    donc à une ligne ambiguë, et mettrait `currency` à `None` sur une ligne
+    parfaitement homogène — un refus pour une colonne non remplie.
+    """
+    brute = tx.get("currency")
+    if brute is None:
+        return None
+    texte = str(brute).strip()
+    return texte or None
+
+
 def reconcile_ticker(
     txs: list[dict[str, Any]],
     detachments: list[tuple[date, float]] | None,
@@ -488,7 +533,19 @@ def reconcile_ticker(
                 # Le NET sur le BRUT. AIXA sort à 0,732, soit exactement
                 # 1 - 26,375 % : impôt allemand + Soli. Ce n'est PAS un écart à
                 # corriger, et le champ ne s'appelle donc pas « erreur ».
+                #
+                # D273 — LE NOM MENT SUR L'UNITÉ, et le nouveau le dit.
+                # `_pct` annonce un pourcentage là où 0,732 est une FRACTION :
+                # c'est exactement la confusion que D269 a refusée en entrée,
+                # trouvée ici en sortie. `recorded_fraction_of_gross` porte le
+                # même nombre sous son vrai nom ; l'ancien reste, parce qu'un
+                # champ servi se déprécie, il ne se supprime pas sous un
+                # consommateur. Même arbitrage que les alias `_pct` de D270,
+                # dans l'autre sens.
                 "recorded_pct_of_gross": (
+                    match["amount"] / due if match and due > 0 else None
+                ),
+                "recorded_fraction_of_gross": (
                     match["amount"] / due if match and due > 0 else None
                 ),
                 "payment_lag_days": (

@@ -15,6 +15,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from app.services import currency_compare
 from app.services.dividend_reconciliation import (
     DETACHMENT_MATCHED,
     reconcile_by_isin,
@@ -174,6 +175,18 @@ def _judge(
     if paid.get("currency") != group["currency"] or gross <= 0:
         line["reason"] = "currency_mismatch"
         return line
+    # D273 — LE TROISIÈME CÔTÉ DU TRIANGLE : COTATION contre ORDRE.
+    #
+    # Le test ci-dessus compare le PAYÉ à l'ORDRE, et il est juste. Mais
+    # `gross` ne vient d'aucun des deux : il vaut un montant par action servi
+    # dans la devise de COTATION, multiplié par une quantité. Quand les ordres
+    # et le paiement s'accordent mais que la cotation est en pence, le test
+    # ci-dessus PASSE et le rapport sort faux d'un facteur exactement 100 —
+    # donc parfaitement plausible, et `proves_no_french_levy` bascule sur lui.
+    statut = group.get("currency_status", currency_compare.UNKNOWN)
+    if not currency_compare.comparable(statut):
+        line["reason"] = statut
+        return line
     line["received_over_gross"] = round(received / gross, 4)
     if paid_on < SOCIAL_RATE_FROM:
         line["reason"] = "paid_before_social_rate_from"
@@ -194,11 +207,18 @@ def tax_sheet(
     *,
     as_of: date,
     splits: dict[str, list[tuple[date, float]]] | None = None,
+    quote_currencies: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
     """La fiche, le constat mesuré sur les versements, et l'échéancier 2778-DIV."""
     judged: list[dict[str, Any]] = []
     detached: dict[Any, str] = {}
-    for group in reconcile_by_isin(txs, dividend_plan, as_of=as_of, splits=splits):
+    for group in reconcile_by_isin(
+        txs,
+        dividend_plan,
+        as_of=as_of,
+        splits=splits,
+        quote_currencies=quote_currencies,
+    ):
         if group["result"] is None:
             continue
         by_id = {t.get("id"): t for t in group["transactions"] if _is_dividend(t)}

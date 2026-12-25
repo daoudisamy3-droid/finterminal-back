@@ -230,6 +230,15 @@ def register(server: FastMCP) -> None:
         n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)
         court encore. Cela NE DIT PAS que rien ne manque : l'oubli se lit dans
         `portfolio_missing_dividends`, au-delà de 41 jours.
+
+        `dividends_eur` prend CHAQUE dividende au change de SON jour de
+        paiement, et non au taux d'achat moyen de la ligne : il s'accorde donc
+        désormais avec `all_lines` et avec les flux du XIRR, qui le faisaient
+        déjà. Jusqu'au 2026-12-25 la même réponse servait les deux chiffres —
+        mesuré sur ce portefeuille, 0,567884 EUR d'un côté et 0,558888 de
+        l'autre pour le même dividende RIO. Un seul dividende de la ligne sans
+        taux enregistré rend `dividends_eur` null, jamais une somme partielle
+        plus petite que la réalité. `shape_version` est à v20.
         """
         return await relay_get("/api/v1/portfolio/summary")
 
@@ -372,6 +381,17 @@ def register(server: FastMCP) -> None:
         celui que `risk_free` sert dans la même réponse, et toutes deux
         surchargeables par requête. `mirr_rate_assumption` porte la série, son
         auteur, sa méthode, ses bornes de date et son âge en jours.
+
+        L'€STR est publié en ACT/360 SIMPLE et le MIRR capitalise en ACT/365F :
+        le taux posé est l'équivalent annuel EFFECTIF de la moyenne servie, et
+        non cette moyenne telle quelle. Mesuré le 2026-12-25, 2,184890 %
+        devient 2,239885 % — 5,500 pb — et le MIRR gagne 3,172 pb ; l'écart
+        croît avec le niveau du taux, 3,2 pb à 1,50 % et 13,9 pb à 4,00 %.
+        `risk_free.mean_annual_pct` et `mirr_rate_assumption.mean_annual_pct`
+        servent le taux de la BCE, NON converti ; `mirr_finance_rate` et
+        `mirr_reinvestment_rate` servent celui qui entre dans le quotient. Ne
+        pas lire un rapport entre les deux comme une anomalie :
+        `shape_version` est à v6 et le dit.
 
         L'ÉCART MIRR − XIRR NE MESURE QUE CETTE HYPOTHÈSE. Quand les deux taux
         posés valent le XIRR, le MIRR vaut le XIRR — c'est la définition du

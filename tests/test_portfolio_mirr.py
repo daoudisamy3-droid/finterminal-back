@@ -250,14 +250,27 @@ def test_the_posed_rate_IS_the_estr_mean_the_payload_serves():
     """Deux moyennes d'€STR dans un payload seraient deux hypothèses sous un nom.
 
     Le taux posé n'est pas « calculé comme » celui de `risk_free` : il EST ce
-    nombre, divisé par cent parce que l'un est un pourcentage et l'autre une
-    fraction. Un calcul local redonnerait presque le même nombre, et
+    nombre, converti d'ACT/360 simple en annuel effectif ACT/365F et de rien
+    d'autre. Un calcul local redonnerait presque le même nombre, et
     « presque » est exactement le défaut qu'on empêche.
+
+    D267 : il valait ce nombre divisé par cent, sans conversion, alors que le
+    MIRR capitalise en ACT/365F — deux conventions dans un même quotient, et la
+    contradiction était écrite dans le payload (`day_count: "ACT/360"` à côté de
+    `mirr_day_count: "ACT/365F"`).
     """
     risk_free = _risk_free()
     block = _block()
-    assert block["mirr_finance_rate"] == risk_free["mean_annual_pct"] / 100.0
-    assert block["mirr_reinvestment_rate"] == risk_free["mean_annual_pct"] / 100.0
+    attendu = mirr_module.effective_annual_from_act360(
+        risk_free["mean_annual_pct"] / 100.0
+    )
+    assert block["mirr_finance_rate"] == attendu
+    assert block["mirr_reinvestment_rate"] == attendu
+    # Et il est bien PLUS HAUT que le taux brut : c'est le sens de la
+    # capitalisation, et un signe inversé serait une conversion à l'envers.
+    assert attendu > risk_free["mean_annual_pct"] / 100.0
+    # Le taux SERVI, lui, reste celui de la BCE, non converti.
+    assert block["mirr_rate_assumption"]["mean_annual_pct"] == risk_free["mean_annual_pct"]
     assert block["mirr_finance_rate"] == block["mirr_reinvestment_rate"]
 
 
@@ -292,7 +305,9 @@ def test_the_two_rates_are_overridable_SEPARATELY_and_say_so():
     assert only_finance["mirr_finance_rate_source"] == "caller"
     assert only_finance["mirr_finance_rate_overridden"] is True
     # Le réinvestissement n'a PAS bougé, et dit toujours d'où il vient.
-    assert only_finance["mirr_reinvestment_rate"] == _risk_free()["mean_annual_pct"] / 100.0
+    assert only_finance["mirr_reinvestment_rate"] == mirr_module.effective_annual_from_act360(
+        _risk_free()["mean_annual_pct"] / 100.0
+    )
     assert only_finance["mirr_reinvestment_rate_source"] == "estr"
     assert only_finance["mirr_reinvestment_rate_overridden"] is False
 
@@ -440,8 +455,9 @@ def test_the_payload_serves_the_THREE_measures_side_by_side():
     assert payload["money_weighted"]["mirr"] is not None
     # Le taux posé vient du `risk_free` DÉFINITIF du payload, pas d'un autre.
     served = payload["risk_free"]["mean_annual_pct"]
-    assert payload["money_weighted"]["mirr_finance_rate"] == served / 100.0
-    assert payload["money_weighted"]["mirr_reinvestment_rate"] == served / 100.0
+    pose = mirr_module.effective_annual_from_act360(served / 100.0)
+    assert payload["money_weighted"]["mirr_finance_rate"] == pose
+    assert payload["money_weighted"]["mirr_reinvestment_rate"] == pose
     # L'écart est servi pour qu'il ne se refasse pas à la main.
     gap = payload["money_weighted"]["mirr_vs_xirr_pp"]
     assert gap == pytest.approx(
@@ -457,8 +473,8 @@ def test_the_shape_version_was_bumped_for_the_additive_block():
     v5 au bloc `session_check` de D91-2 (`as_of` recule quand une ligne ou
     l'indice attend sa clôture).
     """
-    assert pp.PERFORMANCE_SHAPE_VERSION == "v5"
-    assert _build()["shape_version"] == "v5"
+    assert pp.PERFORMANCE_SHAPE_VERSION == "v6"
+    assert _build()["shape_version"] == "v6"
 
 
 def test_a_refusing_payload_still_carries_the_mirr_structure():

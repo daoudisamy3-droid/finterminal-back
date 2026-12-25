@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 08:55 UTC — pilote local (Sonnet) : CI rouge réparée (D259, `#1324`)
+
+- **Entrée** : pas de `PAUSE` ; verrou du 21/12 périmé (4 jours), repris. `#1322` et `#1323` (docs seules) rouges sur pytest.
+- **Mesuré** : un seul échec, `test_universe_ingestion::test_le_constat_d_unicite…` (`4 == 3`), déterministe en local. Le test fige un commit au 2026-09-13 avec un seuil de 100 jours : franchi le 22/12.
+- **Fait** : `#1324` calcule la date d'aujourd'hui moins 10 jours ; 33 passés. Commentaire sur `#1322` et `#1323` : merger `main` après `#1324`.
+- **En attente** : réponses de Daoudi à `#1316` (on laisse, réessayer, repose la question le 15/01) et `#1317` (frais 1 % achat et vente, net et brut, règles et note du scorecard) : pas encore appliquées, prochain réveil.
+
 ## 2026-12-21 10:45 UTC — pilote local (Opus) : F161 livrée (`front#313`), file mise à jour (`#1320`)
 
 - **Entrée** : ni `PAUSE`, ni verrou, ni PR ouverte ; `#1316` et `#1317` sans réponse.

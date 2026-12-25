@@ -177,16 +177,40 @@ def jeton_valide(jeton: str, maintenant: float | None = None) -> bool:
 
 
 def requete_authentifiee(request: Request) -> bool:
-    """Le cookie de session OU l'en-tete, en temps constant pour le second."""
+    """Trois porteurs possibles, et il en faut bien trois.
+
+    1. le COOKIE de session, pour le developpement local et tout deploiement
+       ou front et back partagent un domaine ;
+    2. un JETON DE SESSION dans l'en-tete, c'est-a-dire ce que
+       `/auth/login` rend dans son corps. **C'est la forme que le front
+       emploie en production**, parce que `up.railway.app` est sur la Public
+       Suffix List (mesure du 2026-12-25) : front et back y sont deux sites
+       distincts, donc aucun cookie `SameSite` ne traverse ;
+    3. la CLE STATIQUE `FINTERMINAL_OWNER_KEY` dans le meme en-tete, pour le
+       serveur MCP, les scripts et le pilote, qui ne se connectent pas.
+
+    **L'en-tete accepte donc DEUX choses, et l'oublier aurait rendu tout
+    l'edifice inerte** : le front se serait connecte, aurait recu un jeton, et
+    se serait vu refuser a chaque appel parce que seule la cle statique etait
+    reconnue. Le defaut n'aurait eclate qu'a l'etape 3.
+
+    L'ordre des deux essais d'en-tete n'a aucune importance pour la surete : la
+    comparaison de la cle statique est a temps constant, et un jeton de session
+    est verifie par sa signature.
+    """
     cookie = request.cookies.get(NOM_COOKIE)
     if cookie and jeton_valide(cookie):
         return True
 
     presente = request.headers.get(EN_TETE_PROPRIETAIRE)
-    attendu = _jeton_configure()
-    if presente and attendu and hmac.compare_digest(presente, attendu):
+    if not presente:
+        return False
+
+    if jeton_valide(presente):
         return True
-    return False
+
+    attendu = _jeton_configure()
+    return bool(attendu) and hmac.compare_digest(presente, attendu)
 
 
 # --- les tentatives de connexion ---------------------------------------------

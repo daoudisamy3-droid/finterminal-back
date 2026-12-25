@@ -361,3 +361,74 @@ def test_d244_la_trace_s_ecrit_meme_SANS_cle_partagee_configuree(
         client_tolerant.get("/api/v1/portfolio/summary")
 
     assert any("D244" in m and "configuré=False" in m for m in caplog.messages)
+
+
+# --- la mesure qui a corrigé la conception du cookie -------------------------
+
+
+def test_d244_la_connexion_rend_le_JETON_dans_le_corps(client, monkeypatch) -> None:
+    """Sans quoi le front ne pourrait pas s'authentifier en production.
+
+    Mesuré le 2026-12-25 : `up.railway.app` est sur la Public Suffix List
+    (ligne 16045 d'un fichier de 17 290 lignes, téléchargé et vérifié), donc
+    `finterminal-front-production.up.railway.app` et son homologue `-back-`
+    sont **deux sites distincts**. Aucun cookie `SameSite` ne les traverse. Et
+    `app/main.py` pose `allow_credentials=False`, ce qui l'interdirait de
+    toute façon.
+    """
+    monkeypatch.setenv("FINTERMINAL_OWNER_PASSWORD", "le-bon")
+    monkeypatch.setenv("FINTERMINAL_SESSION_SECRET", "secret-de-test")
+
+    corps = client.post("/api/v1/auth/login", json={"password": "le-bon"}).json()
+
+    assert corps["header"] == owner_access.EN_TETE_PROPRIETAIRE
+    assert owner_access.jeton_valide(corps["token"])
+
+
+def test_d244_le_jeton_de_session_authentifie_PAR_L_EN_TETE(client, monkeypatch) -> None:
+    """Le défaut qui aurait rendu tout l'édifice inerte.
+
+    L'en-tête n'acceptait d'abord que la clé statique. Le front se serait
+    connecté, aurait reçu un jeton, et se serait vu refuser à chaque appel —
+    et le défaut n'aurait éclaté qu'à l'étape 3, c'est-à-dire au pire moment.
+    """
+    monkeypatch.setenv("FINTERMINAL_OWNER_PASSWORD", "le-bon")
+    monkeypatch.setenv("FINTERMINAL_SESSION_SECRET", "secret-de-test")
+    monkeypatch.delenv("FINTERMINAL_OWNER_KEY", raising=False)
+
+    jeton = client.post("/api/v1/auth/login", json={"password": "le-bon"}).json()["token"]
+    # Un client NEUF, sans le cookie : on isole bien le chemin de l'en-tête.
+    from app.main import app
+
+    with TestClient(app) as sans_cookie:
+        bloc = sans_cookie.get(
+            "/api/v1/health", headers={owner_access.EN_TETE_PROPRIETAIRE: jeton}
+        ).json()["access_control"]
+
+    assert bloc["owner_authenticated"] is True
+
+
+def test_d244_un_jeton_de_session_FALSIFIE_en_en_tete_est_refuse(
+    client, monkeypatch
+) -> None:
+    monkeypatch.setenv("FINTERMINAL_SESSION_SECRET", "secret-de-test")
+    monkeypatch.delenv("FINTERMINAL_OWNER_KEY", raising=False)
+
+    bloc = client.get(
+        "/api/v1/health",
+        headers={owner_access.EN_TETE_PROPRIETAIRE: "charge.signature-inventee"},
+    ).json()["access_control"]
+
+    assert bloc["owner_authenticated"] is False
+
+
+def test_d244_la_cle_statique_marche_TOUJOURS_pour_le_MCP(client, monkeypatch) -> None:
+    """Les deux formes d'en-tête coexistent : le pilote ne se connecte pas."""
+    monkeypatch.setenv("FINTERMINAL_OWNER_KEY", "cle-du-pilote")
+    monkeypatch.setenv("FINTERMINAL_SESSION_SECRET", "secret-de-test")
+
+    bloc = client.get(
+        "/api/v1/health", headers={owner_access.EN_TETE_PROPRIETAIRE: "cle-du-pilote"}
+    ).json()["access_control"]
+
+    assert bloc["owner_authenticated"] is True

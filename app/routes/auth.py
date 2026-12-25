@@ -58,9 +58,43 @@ async def login(corps: ConnexionIn, request: Request, response: Response) -> dic
         )
 
     owner_access.reinitialiser_tentatives()
+    jeton = owner_access.emettre_jeton()
+
+    # LE JETON EST RENDU DANS LE CORPS, et c'est une MESURE qui l'impose.
+    #
+    # Le cookie seul ne peut pas marcher sur ce deploiement, pour DEUX raisons
+    # independantes, verifiees le 2026-12-25 plutot que supposees :
+    #
+    #  1. **`up.railway.app` est sur la Public Suffix List** (ligne 16045 du
+    #     `public_suffix_list.dat`, 17 290 lignes, telecharge et verifie). Donc
+    #     `finterminal-front-production.up.railway.app` et
+    #     `finterminal-back-production.up.railway.app` sont DEUX SITES
+    #     DISTINCTS pour le navigateur, et un cookie `SameSite=Strict` -- ou
+    #     meme `Lax` -- n'est JAMAIS envoye sur un appel inter-sites.
+    #  2. `app/main.py` pose **`allow_credentials=False`**, par une decision
+    #     documentee dans `CLAUDE.md` : sans elle, le navigateur refuserait de
+    #     toute facon de porter un cookie inter-origines.
+    #
+    # Basculer `allow_credentials` a `True` et passer le cookie en
+    # `SameSite=None` marcherait, mais toucherait une decision de securite
+    # deja arbitree et ouvrirait une surface CSRF a raisonner. Le jeton en
+    # en-tete n'ouvre rien : un en-tete personnalise ne peut pas etre pose par
+    # un site tiers sans un prevol CORS que ce serveur refuse.
+    #
+    # **LA LIMITE, DITE PLUTOT QUE TUE** : un jeton que le JavaScript peut lire
+    # est exposé a une injection de script dans le front. Mais `HttpOnly`
+    # n'aurait pas protege de grand-chose de plus -- une page compromise peut
+    # APPELER l'API au nom de la victime avec le cookie, sans jamais le lire.
+    # Ce que `HttpOnly` empeche, c'est l'exfiltration pour un usage ulterieur,
+    # pas l'usage immediat. Le gain reel est donc modeste, et le cout -- une
+    # decision CORS retournee -- ne l'est pas.
+    #
+    # Le cookie est POSE QUAND MEME : il sert le developpement local (meme
+    # site, donc `Strict` fonctionne) et tout deploiement futur ou front et
+    # back partageraient un domaine.
     response.set_cookie(
         owner_access.NOM_COOKIE,
-        owner_access.emettre_jeton(),
+        jeton,
         max_age=owner_access.DUREE_SESSION_SECONDES,
         # `HttpOnly` : hors de portee de tout script de page. C'est ce qui
         # distingue ce cookie de la cle partagee, qu'un script lit dans le
@@ -74,7 +108,14 @@ async def login(corps: ConnexionIn, request: Request, response: Response) -> dic
         secure=request.url.scheme == "https",
         path="/",
     )
-    return {"status": "ok", "expires_in": owner_access.DUREE_SESSION_SECONDES}
+    return {
+        "status": "ok",
+        "expires_in": owner_access.DUREE_SESSION_SECONDES,
+        # À renvoyer dans `X-FinTerminal-Owner`. Cf. le commentaire ci-dessus
+        # pour la mesure qui impose cette forme plutôt que le seul cookie.
+        "token": jeton,
+        "header": owner_access.EN_TETE_PROPRIETAIRE,
+    }
 
 
 @router.post("/logout")

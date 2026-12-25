@@ -402,6 +402,30 @@ class _FakeGitHub:
         return _FakeResponse(self.par_fichier.get(name, []))
 
 
+def _il_y_a(jours: int, heure: str = "T15:08:25Z") -> str:
+    """Un horodatage relatif à AUJOURD'HUI. **D259.**
+
+    Les fixtures de ce fichier portaient des dates FIGÉES, dont `2026-09-13`.
+    Le seuil d'abandon valant 100 jours, `2026-09-13 + 100 j` tombe le
+    **2026-12-22** — et c'est le jour exact où la suite est devenue rouge :
+    le fichier le plus récent de la marche a franchi le seuil, ce qui
+    déclenche un appel d'API de plus, d'où `assert 4 == 3`. Le test ne
+    mesurait pas ce qu'il croyait : il mesurait le temps écoulé depuis
+    l'écriture de sa fixture.
+
+    **C'est une FONCTION, et c'est tout l'enjeu.** `tests/test_clock_at_collection.py`
+    refuse une lecture d'horloge au niveau MODULE ou dans un DÉCORATEUR —
+    les deux sont évalués à la COLLECTE — et laisse passer une lecture
+    faite à l'EXÉCUTION. Poser `AUJOURD_HUI = date.today()` en tête de
+    fichier corrigerait le rouge d'aujourd'hui en rallumant la sonde
+    structurelle, qui garde trois bombes à retardement déjà explosées dans
+    ce dépôt. Le motif ci-dessous est d'ailleurs DÉJÀ celui de
+    `test_un_fichier_jamais_mis_a_jour_mais_RECENT_n_est_pas_signale`,
+    quelques lignes plus bas : il calcule sa date dans le corps du test.
+    """
+    return (date.today() - timedelta(days=jours)).isoformat() + heure
+
+
 def _commit(sha, iso):
     return {"sha": sha, "commit": {"committer": {"date": iso}}}
 
@@ -518,9 +542,9 @@ def test_un_fichier_a_commit_UNIQUE_est_marque_jamais_mis_a_jour():
     from scripts.refresh_universe import resolve_file_snapshots
 
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", _il_y_a(5))],
         details={"aaa": _detail(["NYQ.csv"])},
-        par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
+        par_fichier={"BTS.csv": [_commit("zzz", _il_y_a(300, "T10:00:00Z"))]},
     )
     dates, stats = resolve_file_snapshots(
         gh, ["NYQ.csv", "BTS.csv"], DOSSIER, abandon_after_days=SEUIL
@@ -536,12 +560,12 @@ def test_un_fichier_a_DEUX_commits_reste_entretenu_meme_tres_vieux():
     from scripts.refresh_universe import resolve_file_snapshots
 
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", _il_y_a(5))],
         details={"aaa": _detail(["NYQ.csv"])},
         par_fichier={
             "SAP.csv": [
-                _commit("yyy", "2026-01-12T10:00:00Z"),
-                _commit("zzz", "2026-01-02T10:00:00Z"),
+                _commit("yyy", _il_y_a(290, "T10:00:00Z")),
+                _commit("zzz", _il_y_a(300, "T10:00:00Z")),
             ]
         },
     )
@@ -562,9 +586,9 @@ def test_le_constat_d_unicite_ne_coute_AUCUN_appel_de_plus():
 
     def _gh():
         return _FakeGitHub(
-            log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+            log=[_commit("aaa", _il_y_a(5))],
             details={"aaa": _detail(["NYQ.csv"])},
-            par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
+            par_fichier={"BTS.csv": [_commit("zzz", _il_y_a(300, "T10:00:00Z"))]},
         )
 
     sans, stats_sans = resolve_file_snapshots(_gh(), ["NYQ.csv", "BTS.csv"], DOSSIER)
@@ -582,7 +606,7 @@ def test_un_fichier_jamais_mis_a_jour_mais_RECENT_n_est_pas_signale():
 
     frais = (date.today() - timedelta(days=3)).isoformat() + "T10:00:00Z"
     gh = _FakeGitHub(
-        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        log=[_commit("aaa", _il_y_a(5))],
         details={"aaa": _detail(["NYQ.csv"])},
         par_fichier={"NEW.csv": [_commit("zzz", frais)]},
     )
@@ -612,3 +636,27 @@ def test_le_repli_sur_la_date_du_dossier_garde_la_source_du_dossier(frame):
         if s in par_symbole
     )
     assert SNAPSHOT_SOURCE_NEVER_UPDATED in set(par_symbole.values())
+
+
+def test_d259_les_dates_des_fixtures_encadrent_le_seuil_PAR_CONSTRUCTION():
+    """Ce qui rend les quatre tests ci-dessus insensibles au calendrier.
+
+    Avant D259, la relation « le commit de la marche est DANS le seuil » tenait
+    à une coïncidence entre une date écrite à la main et la date du jour. Elle
+    tient désormais à une soustraction, donc elle est vraie tous les jours.
+
+    Ce test tombe si quelqu'un resserre `SEUIL` sous 5 jours ou l'élargit au-delà
+    de 300 sans revenir ici : les deux casseraient l'encadrement en silence, et
+    un test qui ne mesure plus rien reste vert.
+    """
+    recent = date.fromisoformat(_il_y_a(5)[:10])
+    ancien = date.fromisoformat(_il_y_a(300, "T10:00:00Z")[:10])
+
+    assert (date.today() - recent).days < SEUIL, (
+        "le commit de la marche doit rester DANS le seuil : c'est lui qui ne "
+        "devait coûter aucun appel de plus"
+    )
+    assert (date.today() - ancien).days > SEUIL, (
+        "le commit unique doit rester AU-DELÀ du seuil : sinon le test de "
+        "l'abandon ne teste plus l'abandon"
+    )

@@ -47,6 +47,40 @@ class SourceUnavailableError(Exception):
         super().__init__(f"Source {source} indisponible : {reason}")
 
 
+class RateLimiterSaturatedError(SourceUnavailableError):
+    """Le budget de débit d'un régulateur est saturé : le créneau est REFUSÉ.
+
+    **D252 (F12).** `RateLimiter._reserve` accordait toujours, en repoussant sa
+    date théorique sans fin. Mesuré le 2026-12-25 sur le limiteur SEC réel
+    (6 req/s), horloge figée :
+
+        demandeur n°  100 :   15,7 s d'attente
+        demandeur n°  500 :   82,3 s
+        demandeur n° 2000 :  332,3 s
+
+    Et le plafond dur d'`EDGARService` est à 18 s : sur 2 000 demandeurs,
+    **114 obtiennent leur créneau avant ce plafond, et 1 886 dorment pour un
+    appel que `wait_for` a déjà abandonné** — en gardant chacun une place de la
+    réserve de fils. C'est pour cela que F12 et les constats d'épuisement de la
+    réserve (F19, F93, F94, F159) sont **un seul défaut vu deux fois**, et non
+    deux chantiers.
+
+    Sous-classe de `SourceUnavailableError` pour la même raison
+    qu'`HistoryTruncatedError` : l'état est passager, et tout lecteur qui
+    dégrade déjà sur une panne dégrade ici **sans qu'on touche au routage** —
+    `try_sources` rend 503, `try_sources_chain` rend 200 avec `data: []`.
+    """
+
+    def __init__(self, source: str, attente: float, plafond: float) -> None:
+        self.attente = attente
+        self.plafond = plafond
+        super().__init__(
+            source,
+            f"budget de débit saturé : le créneau libre est dans "
+            f"{attente:.1f} s, au-delà du plafond de {plafond:.1f} s",
+        )
+
+
 class HistoryTruncatedError(SourceUnavailableError):
     """La source répond, mais son historique du titre est amputé (D134).
 

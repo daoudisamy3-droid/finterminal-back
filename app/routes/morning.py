@@ -306,7 +306,11 @@ def _demandes(blocks: str | None) -> list[str]:
     """Les blocs demandés, validés AVANT tout appel sortant — 422, jamais 500."""
     if blocks is None:
         return list(morning_note.BLOCK_ORDER)
-    demandes = [b.strip() for b in blocks.split(",") if b.strip()]
+    # D251 (F21) : DEDUPLIQUE, en gardant l'ordre demande. Sans cela
+    # `blocks=agenda,agenda,...` repete mille fois faisait calculer mille fois
+    # le meme bloc, chacun avec ses appels sortants. Le parametre est valide
+    # mais le TRAVAIL etait multiplie par la repetition.
+    demandes = list(dict.fromkeys(b.strip() for b in blocks.split(",") if b.strip()))
     inconnus = [b for b in demandes if b not in morning_note.BLOCK_ORDER]
     if inconnus or not demandes:
         raise HTTPException(

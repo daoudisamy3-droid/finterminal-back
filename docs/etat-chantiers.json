@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 33 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 32 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -956,7 +956,7 @@
     { "ref": "D262", "type": "dette", "titre": "Unités : la capitalisation B3 d'une classe d'actions est comparée à des capitalisations d'émetteur", "etat": "BLOQUÉ", "pr": "—", "note": "Moitie livree : market_cap_basis nomme la grandeur (PETR3 61,0 Md $ pour un emetteur a 100,6). Le tri attend un ALTER sur table peuplee : go de Daoudi." },
     { "ref": "D263", "type": "dette", "titre": "Unités : les notices MCP taisent ou contredisent l'unité servie", "etat": "LIVRÉ", "pr": "—", "note": "Les notices lues par Claude ne disent pas toujours si 0,17 veut dire 0,17 % ou 17 %." },
     { "ref": "D264", "type": "dette", "titre": "Unités : `/ticker/{s}/ratios` mélange fractions et pourcentages, et la watchlist sert des ratios bi-devises", "etat": "LIVRÉ", "pr": "#1354", "note": "Unites de /ratios nommees (18 cles, 3 unites mesurees) et garde de devise appliquee a la watchlist ; 2 faux positifs verifies." },
-    { "ref": "D265", "type": "dette", "titre": "Unités : `/holders` sert un `value_usd` qui n'est pas en dollars hors des États-Unis", "etat": "PRÊT", "pr": "—", "note": "Pour une action étrangère, la valeur des détenteurs est affichée « en dollars » alors qu'elle est en monnaie locale." },
+    { "ref": "D265", "type": "dette", "titre": "Unités : `/holders` sert un `value_usd` qui n'est pas en dollars hors des États-Unis", "etat": "LIVRÉ", "pr": "—", "note": "value_usd servait des EUROS : 11 lignes sur 11 au cours de 30,12 EUR, 14,48 % d ecart. Nomme, pas converti." },
     { "ref": "D266", "type": "dette", "titre": "Unités : les dividendes en euros du résumé sont convertis au taux d'achat moyen", "etat": "LIVRÉ", "pr": "—", "note": "Chaque dividende au change de SON jour. RIO -1,58 %, EOG +1,71 %, de signe oppose : total faux de 0,004 EUR seulement." },
     { "ref": "D267", "type": "dette", "titre": "Unités : le MIRR prend l'€STR (ACT/360 simple) pour un taux effectif ACT/365", "etat": "LIVRÉ", "pr": "—", "note": "L estr ACT/360 converti en annuel effectif avant le MIRR : 2,184890 -> 2,239885 % (5,5 pb), MIRR +3,172 pb." },
     { "ref": "D268", "type": "dette", "titre": "Unités : des écarts en points servis sous l'étiquette « percent », et un « % d'un % »", "etat": "PRÊT", "pr": "—", "note": "Plusieurs séries macro disent « pourcentage » pour ce qui est un écart en points." },

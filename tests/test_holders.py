@@ -19,6 +19,7 @@ from curl_cffi.requests import Response
 from fastapi.testclient import TestClient
 from yfinance.scrapers.holders import Holders
 
+from app.services import holders as holders_module
 from app.services.holders import SOURCE_YFINANCE, build_payload, get_holders
 from app.services.thirteenf import (
     BREADTH_DOWN,
@@ -54,8 +55,14 @@ BREADTH_CRWD = {
 
 YF_BLOCK = {
     "institutional_ownership_pct": 98.022,
+    # D265 : la part institutionnelle porte sa raison d'absence, comme sa
+    # voisine, et les lignes portent leur devise. Ce bloc est en dollars, donc
+    # `value_usd` reste servi — c'est le cas US, inchangé.
+    "institutional_ownership_unavailable_reason": None,
     "insiders_ownership_pct": 0.285,
     "insiders_ownership_unavailable_reason": None,
+    "quote_currency": "USD",
+    "holder_row_units": dict(holders_module.HOLDER_ROW_UNITS),
     "top_institutional": [
         {
             "holder": "Capital World Investors",
@@ -80,8 +87,11 @@ YF_BLOCK = {
 
 YF_BLOCK_EMPTY = {
     "institutional_ownership_pct": None,
+    "institutional_ownership_unavailable_reason": "not_published_by_source",
     "insiders_ownership_pct": None,
     "insiders_ownership_unavailable_reason": "not_published_by_source",
+    "quote_currency": None,
+    "holder_row_units": dict(holders_module.HOLDER_ROW_UNITS),
     "top_institutional": [],
     "top_mutualfund": [],
 }
@@ -327,10 +337,16 @@ def test_holders_endpoint_serves_the_insiders_share_in_percent(client_with_mocks
 
 def test_holders_cache_key_moved_with_the_insiders_share():
     """La forme de l'agrégat change : sans bump, un titre déjà chaud servirait
-    sept jours l'agrégat sans la part des initiés (le cas de la PR #18)."""
+    sept jours l'agrégat sans la part des initiés (le cas de la PR #18).
+
+    D265 : v5 → v6. Les lignes de détenteur changent de forme — `value_usd` ne
+    porte plus le montant hors dollar, `value` et `value_currency` le portent —
+    et un payload déjà chaud aurait servi des euros sous un nom qui dit dollars
+    pendant les sept jours du TTL.
+    """
     from app.services.holders import _CACHE_KEY_VERSION
 
-    assert _CACHE_KEY_VERSION == "v5"
+    assert _CACHE_KEY_VERSION == "v6"
 
 
 def test_holders_endpoint_never_reports_sec_bulk_without_data(client_with_mocks):
@@ -352,6 +368,11 @@ def test_holders_payload_shape_is_stable(client_with_mocks):
         "snapshot_date",
         "aggregate",
         "signal",
+        # D265 : la devise des montants, et l'unité de chaque champ des lignes.
+        # `pct_out` est une FRACTION là où les deux parts de `aggregate` sont
+        # des POURCENTAGES — mesuré sur AIXA.DE, 0,0146 à côté de 63,106.
+        "quote_currency",
+        "holder_row_units",
         "top_holders",
         "top_mutual_funds",
     }

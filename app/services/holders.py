@@ -56,7 +56,14 @@ TOP_MUTUALFUND_LIMIT = 10
 # l'endpoint hors US, lot 7b). Sans bump, tout ticker déjà chaud servirait
 # l'ancienne forme pendant les 7 jours du TTL — le cas de la PR #18.
 # v5 : `aggregate.insiders_ownership_pct` et sa raison (D97).
-_CACHE_KEY_VERSION = "v5"
+# v6 (D265) : la FORME des lignes de détenteur change. `value_usd` ne porte plus
+# le montant que si la devise de cotation est le dollar — mesuré sur AIXA.DE, il
+# servait des EUROS sous un nom qui dit dollars, 11 lignes sur 11, et un lecteur
+# s'y trompait de 14,48 %. `value` + `value_currency` portent désormais la
+# vérité, `holder_row_units` nomme l'unité de chaque champ, et la part
+# institutionnelle a sa raison d'absence. Un payload déjà en cache aurait servi
+# l'ancienne forme pendant les 7 jours du TTL.
+_CACHE_KEY_VERSION = "v6"
 
 #: D97 — la part des initiés, absente ou refusée. Hors de [0, 1], la fraction
 #: n'est pas bornée : elle sort `null` (0 cas sur 21 au panel du 2026-12-05).
@@ -64,6 +71,26 @@ INSIDERS_NOT_PUBLISHED = "not_published_by_source"
 INSIDERS_OUT_OF_BOUNDS = "out_of_bounds"
 #: Le relevé `info` a levé : on ne sait pas si Yahoo publie le chiffre.
 INSIDERS_SOURCE_FAILED = "source_unavailable"
+
+# D265 : pourquoi `value_usd` n'est pas servi. Trois causes distinctes, parce
+# qu'elles se corrigent différemment : la source ne publie pas le montant, elle
+# le publie dans une AUTRE devise (le cas mesuré, et de loin le plus fréquent
+# hors US), ou on ne sait pas dans quelle devise il est libellé.
+VALUE_NOT_PUBLISHED = "not_published_by_source"
+VALUE_NOT_IN_USD = "value_is_not_in_usd"
+VALUE_CURRENCY_UNKNOWN = "quote_currency_unknown"
+
+#: L'unité de chaque champ d'une ligne de détenteur, SERVIE à côté d'elles.
+#: `pct_out` est une FRACTION là où `institutional_ownership_pct` et
+#: `insiders_ownership_pct` du même payload sont des POURCENTAGES — mesuré sur
+#: `AIXA.DE` : `pct_out` 0,0146 pour 1,46 %, à côté d'un 63,106 qui vaut
+#: 63,106 %. Deux conventions dans une seule réponse, et rien ne les disait.
+HOLDER_ROW_UNITS: dict[str, str] = {
+    "shares": "shares",
+    "pct_out": "fraction",
+    "value": "quote_currency",
+    "value_usd": "USD",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -119,6 +146,80 @@ def insiders_pct(held: Any) -> tuple[float | None, str | None]:
     return float(held) * 100.0, None
 
 
+def institutional_pct(held: Any) -> tuple[float | None, str | None]:
+    """`heldPercentInstitutions` (fraction) -> (pourcentage, raison d'absence).
+
+    D265. Cette part était convertie par un `* 100.0` nu, sans aucune des
+    gardes que sa voisine `insiders_pct` applique depuis le lot des initiés :
+    un booléen, un `inf`, un `NaN` ou une fraction hors de [0, 1] passaient et
+    sortaient en pourcentage. Deux champs du MÊME relevé Yahoo, servis côte à
+    côte dans le même bloc `aggregate`, avec deux niveaux d'exigence.
+
+    Les deux fonctions sont volontairement jumelles, pas fusionnées : leurs
+    raisons d'absence sont celles de LEUR champ, et une seule fonction
+    partagée ferait croire que les deux chiffres mesurent la même population —
+    ce que la notice de l'outil prend soin de démentir.
+    """
+    if held is None:
+        return None, INSIDERS_NOT_PUBLISHED
+    if (
+        isinstance(held, bool)
+        or not isinstance(held, (int, float))
+        or not math.isfinite(held)
+        or not 0 <= held <= 1
+    ):
+        return None, INSIDERS_OUT_OF_BOUNDS
+    return float(held) * 100.0, None
+
+
+def apply_quote_currency(
+    rows: list[dict[str, Any]], currency: str | None
+) -> list[dict[str, Any]]:
+    """Nomme la DEVISE de `value`, et refuse de la servir sous un nom faux.
+
+    D265. `value_usd` portait la colonne `Value` de Yahoo **dans la devise de
+    cotation, sans conversion**, et cette route sert l'étranger depuis le lot
+    7b. Mesuré en production le 2026-12-25 sur `AIXA.DE` : les **11 lignes sur
+    11** donnent exactement **30,12** par action, soit au centime le cours que
+    `ticker_quote` sert **en EUROS** (écart maximal 0,0030 %). Un lecteur qui
+    croit lire des dollars se trompe de **14,48 %**.
+
+    Deux règles, et la seconde est celle du dépôt :
+
+    1. **On NOMME, on ne convertit pas.** Convertir demanderait un taux à la
+       DATE DE CHAQUE DÉCLARATION — les lignes mesurées s'étalent du
+       2026-06-30 au 2026-10-31 — et un montant converti ressemble trait pour
+       trait à un montant publié. Même arbitrage que la devise de présentation
+       de `/fundamentals/long`.
+    2. **`value_usd` n'est PLUS servi quand la devise n'est pas le dollar.**
+       Le flanquer d'un avertissement ne suffirait pas : « le lecteur retient
+       le chiffre, pas l'astérisque » (doctrine de `/governance`). Il sort
+       `null` avec sa raison, et `value` + `value_currency` portent la vérité.
+
+    Devise inconnue : `value` est servi, `value_currency` est `null` et
+    `value_usd` se refuse — on ne sait pas dans quoi le montant est libellé,
+    donc on ne peut pas affirmer que ce sont des dollars.
+    """
+    devise = (currency or "").strip().upper() or None
+    for row in rows:
+        montant = row.pop("value_usd", None)
+        row["value"] = montant
+        row["value_currency"] = devise
+        if montant is None:
+            row["value_usd"] = None
+            row["value_usd_unavailable_reason"] = VALUE_NOT_PUBLISHED
+        elif devise == "USD":
+            row["value_usd"] = montant
+            row["value_usd_unavailable_reason"] = None
+        elif devise is None:
+            row["value_usd"] = None
+            row["value_usd_unavailable_reason"] = VALUE_CURRENCY_UNKNOWN
+        else:
+            row["value_usd"] = None
+            row["value_usd_unavailable_reason"] = VALUE_NOT_IN_USD
+    return rows
+
+
 def _stringify_date(value: Any) -> str | None:
     if value is None:
         return None
@@ -167,17 +268,31 @@ async def _fetch_yfinance_block(
     """
     failed: list[str] = []
 
-    async def _info_pct() -> tuple[float | None, tuple[float | None, str | None]]:
-        # Un seul relevé pour les deux parts : institutions et initiés.
+    async def _info_pct() -> tuple[
+        tuple[float | None, str | None], tuple[float | None, str | None], str | None
+    ]:
+        # Un seul relevé pour les deux parts, les initiés ET la devise.
+        #
+        # D265 : la devise vient de CE relevé-ci, jamais du suffixe du symbole.
+        # `.L` porte des lignes en GBP, en GBp et en USD — c'est la leçon des
+        # sous-unités de `total_return.py`, et elle ne coûte ici aucun appel de
+        # plus puisque `get_info` est déjà dans le chemin.
         try:
             info = await yfinance.get_info(symbol)
             held = info.get("heldPercentInstitutions") if info else None
-            pct = _to_float(held) * 100.0 if held is not None else None
-            return pct, insiders_pct(info.get("heldPercentInsiders") if info else None)
+            return (
+                institutional_pct(held),
+                insiders_pct(info.get("heldPercentInsiders") if info else None),
+                (info.get("currency") if info else None),
+            )
         except Exception as e:  # noqa: BLE001
             logger.info("holders yfinance info %s indispo : %s", symbol, e)
             failed.append("info")
-            return None, (None, INSIDERS_SOURCE_FAILED)
+            return (
+                (None, INSIDERS_SOURCE_FAILED),
+                (None, INSIDERS_SOURCE_FAILED),
+                None,
+            )
 
     async def _top_inst() -> list[dict[str, Any]]:
         try:
@@ -197,15 +312,24 @@ async def _fetch_yfinance_block(
             return []
         return _normalize_yf_holders(rows, TOP_MUTUALFUND_LIMIT)
 
-    (pct, (insiders, insiders_reason)), inst, mf = await asyncio.gather(
-        _info_pct(), _top_inst(), _top_mf()
-    )
+    (
+        (pct, pct_reason),
+        (insiders, insiders_reason),
+        currency,
+    ), inst, mf = await asyncio.gather(_info_pct(), _top_inst(), _top_mf())
+    # La devise est appliquée APRÈS le rassemblement : les trois jambes partent
+    # en parallèle, donc le normaliseur des lignes ne peut pas la connaître
+    # pendant qu'il travaille. L'appliquer ici garde l'unique `get_info` du
+    # chemin et n'ajoute aucun aller-retour.
     return {
         "institutional_ownership_pct": pct,
+        "institutional_ownership_unavailable_reason": pct_reason,
         "insiders_ownership_pct": insiders,
         "insiders_ownership_unavailable_reason": insiders_reason,
-        "top_institutional": inst,
-        "top_mutualfund": mf,
+        "quote_currency": (currency or "").strip().upper() or None,
+        "top_institutional": apply_quote_currency(inst, currency),
+        "top_mutualfund": apply_quote_currency(mf, currency),
+        "holder_row_units": dict(HOLDER_ROW_UNITS),
         "leg_failed": bool(failed),
     }
 
@@ -284,6 +408,12 @@ def build_payload(
     breadth_source = SOURCE_SEC_BULK if breadth else None
     aggregate = {
         "institutional_ownership_pct": pct,
+        # D265 : la part institutionnelle a maintenant SA raison d'absence, à
+        # côté de celle des initiés. Les deux viennent du même relevé Yahoo et
+        # l'une seule la portait.
+        "institutional_ownership_unavailable_reason": yf_block[
+            "institutional_ownership_unavailable_reason"
+        ],
         "insiders_ownership_pct": insiders,
         "insiders_ownership_unavailable_reason": yf_block["insiders_ownership_unavailable_reason"],
         "investors_holding": investors_holding,
@@ -330,6 +460,12 @@ def build_payload(
             "snapshot_date": breadth.get("snapshot_date") if breadth else None,
             "aggregate": aggregate,
             "signal": signal,
+            # D265 : la devise de `value`, et l'unité de chaque champ des
+            # lignes ci-dessous. `pct_out` est une FRACTION quand les deux
+            # pourcentages de `aggregate` sont des POURCENTAGES — mesuré sur
+            # AIXA.DE, 0,0146 à côté de 63,106 — et rien ne le disait.
+            "quote_currency": yf_block["quote_currency"],
+            "holder_row_units": yf_block["holder_row_units"],
             "top_holders": yf_block["top_institutional"],
             "top_mutual_funds": yf_block["top_mutualfund"],
         },

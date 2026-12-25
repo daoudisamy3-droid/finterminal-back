@@ -1024,6 +1024,32 @@ def register(server: FastMCP) -> None:
         `dividend_yield_pct` EST DÉJÀ EN POURCENTAGE : la source rend 2,77 pour
         EOG, pas 0,0277. Le multiplier par 100 afficherait 277 %.
 
+        CES DEUX COLONNES PEUVENT ÊTRE RETIRÉES POUR CAUSE DE DEVISES
+        MÊLÉES, et c'est neuf (D264). Sur une cotation dont la devise diffère
+        de celle des comptes, la source calcule `trailingPE` et `dividendYield`
+        en mêlant les deux : mesuré **−26 % sur SONY et −6,5 % sur NVO**
+        (`app/services/ratio_currency.py`). Ce panneau servait ces chiffres
+        BRUTS alors que la fiche du même titre les retire depuis D13 — deux
+        réponses contradictoires sur un seul émetteur. La garde est désormais
+        la MÊME fonction pour les deux. La colonne sort `null` avec
+        `quote_and_financial_currency_differ`, et **rien n'est converti**
+        (arbitrage `#266`).
+
+        LE RETRAIT N'A LIEU QUE SI LES DEUX DEVISES SONT SERVIES ET DIFFÈRENT.
+        Une devise de comptes ABSENTE garde la valeur et ne porte aucune
+        raison : mesuré le 2026-12-25, **7 relevés de cotation gelés du dépôt
+        servent la devise de cotation sans `financialCurrency`**, dont celui
+        d'EOG. Retirer sur une absence effacerait un PER juste. Une
+        sous-unité n'est pas une autre devise non plus — RIO.L cote en pence et
+        publie en livres, même devise, autre unité.
+
+        `currency_check` nomme les deux devises, l'unité de cotation ramenée à
+        sa devise, les clés retirées et la raison. Il est servi **même sur une
+        ligne muette** (`null`) : une clé qui n'apparaîtrait que sur les lignes
+        complètes obligerait à tester sa présence avant sa valeur, et une
+        absence se lirait comme un accord de devises. `shape_version` est
+        passé à **v4** pour cette raison.
+
         `volatility_annualized_pct` est un GARCH(1,1) annualisé à horizon H+1,
         calculé DANS LA DEVISE DE COTATION du titre et sans aucune conversion
         de change. Il n'est donc PAS comparable au chiffre de `portfolio_risk`,

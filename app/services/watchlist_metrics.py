@@ -80,6 +80,7 @@ from typing import Any, Mapping, Sequence
 from app.config_routing import ROUTING_POLICY
 from app.exceptions import OutOfCoverageError
 from app.routing import try_sources_chain
+from app.services.ratio_currency import withhold_mixed_currency_ratios
 from app.services.normalize import _epoch_to_iso
 from app.services.watchlist import SERIES_CONCURRENCY, WATCHLIST_MAX_SYMBOLS
 
@@ -89,7 +90,9 @@ logger = logging.getLogger(__name__)
 # AJOUTÉES, aucune retirée ni renommée : un front d'avant lit la même chose.
 # v3 (D96) : `pe_ratio_unavailable_reason` gagne `non_positive_earnings`. Pas de
 # clé de cache à relever : la raison se déduit du blob brut à chaque requête.
-METRICS_SHAPE_VERSION = "v3"
+# D264 : v4 — `currency_check` entre dans la forme, et deux colonnes
+# peuvent désormais sortir `null` avec `quote_and_financial_currency_differ`.
+METRICS_SHAPE_VERSION = "v4"
 
 FAMILY = "watchlist_metrics"
 
@@ -102,6 +105,13 @@ REASON_SOURCE_SILENT = "source_unavailable"
 REASON_INSUFFICIENT_HISTORY = "insufficient_history"
 REASON_NOT_PUBLISHED = "not_published"
 REASON_NON_POSITIVE_EARNINGS = "non_positive_earnings"
+#: D264 — la source a répondu, et son chiffre mêle DEUX devises. Ni une
+#: absence de publication, ni une panne : un ratio qu'on ne sait pas juste
+#: n'est pas servi (arbitrage `#266`, aucune conversion). `/ticker/{s}/ratios`
+#: applique cette garde depuis D13 ; ce panneau ne l'appliquait pas, et servait
+#: donc brut ce que la fiche du même titre retire — mesuré faux de −26 % sur
+#: SONY et de −6,5 % sur NVO (`app/services/ratio_currency.py`).
+REASON_MIXED_CURRENCY = "quote_and_financial_currency_differ"
 
 
 def empty_metrics() -> dict[str, Any]:
@@ -114,6 +124,11 @@ def empty_metrics() -> dict[str, Any]:
     """
     return {
         "currency": None,
+        # D264 : servi MÊME muet, comme les deux colonnes qu'il explique. Une
+        # clé qui n'apparaît que sur les lignes complètes obligerait le lecteur
+        # à tester sa présence avant sa valeur, et une absence se lirait comme
+        # un accord de devises.
+        "currency_check": None,
         "pe_ratio": None,
         "pe_ratio_unavailable_reason": None,
         "dividend_yield_pct": None,
@@ -167,7 +182,34 @@ def build_quote_metrics(info: Mapping[str, Any] | None, source: str) -> dict[str
     currency = info.get("currency")
     metrics["currency"] = currency if isinstance(currency, str) and currency else None
 
-    pe = _number(info.get("trailingPE"))
+    # D264 : la MÊME garde de devise que `/ticker/{s}/ratios`, et par le même
+    # module — deux implémentations diraient deux choses du même titre. Les
+    # deux clés servies ici (`trailingPE`, `dividendYield`) sont toutes deux
+    # dans `MIXED_CURRENCY_RATIOS`, donc toutes deux retirées sur une cotation
+    # dont la devise diffère de celle des comptes. Latent sur la liste du jour
+    # (6 titres US), faux dès qu'un NVO ou un SONY y entre.
+    garde = withhold_mixed_currency_ratios(
+        info, {"trailingPE": info.get("trailingPE"), "dividendYield": info.get("dividendYield")}
+    )
+    controle = garde["currency_check"]
+    metrics["currency_check"] = controle
+    # LE RETRAIT N'A LIEU QUE SUR UNE CONTRADICTION ENTRE DEUX CHAMPS SERVIS,
+    # et c'est le point mesuré de ce lot. `/ratios` retire aussi sur
+    # `currency_unknown` — légitime là-bas, où tout le payload est fait de
+    # ratios. Ici ce serait une régression : mesuré le 2026-12-25 sur les blobs
+    # de cotation gelés du dépôt, **7 servent la devise de cotation SANS
+    # `financialCurrency`**, dont `info_EOG.json`, un titre américain. Retirer
+    # sur une absence effacerait un PER juste au motif qu'un champ dont on n'a
+    # pas besoin manque — alors que la doctrine du dépôt ne signale que les
+    # contradictions VÉRIFIABLES entre champs. Une devise inconnue garde donc
+    # sa valeur et ne porte aucune raison ; seules les deux devises servies ET
+    # différentes retirent (SONY, NVO).
+    devises_melees = controle["reason"] == "quote_and_financial_currency_differ"
+    if not devises_melees:
+        for cle in ("trailingPE", "dividendYield"):
+            garde[cle] = info.get(cle)
+
+    pe = _number(garde["trailingPE"])
     metrics["pe_ratio"] = pe
     # `not_published` et non `source_unavailable` : la source a RÉPONDU, elle
     # ne porte simplement pas ce champ. Les confondre ferait retenter un appel
@@ -179,15 +221,21 @@ def build_quote_metrics(info: Mapping[str, Any] | None, source: str) -> dict[str
         # sur les 2 titres sans revenu.
         eps = _number(info.get("trailingEps"))
         metrics["pe_ratio_unavailable_reason"] = (
-            REASON_NON_POSITIVE_EARNINGS
+            REASON_MIXED_CURRENCY
+            if devises_melees
+            else REASON_NON_POSITIVE_EARNINGS
             if eps is not None and eps <= 0
             else REASON_NOT_PUBLISHED
         )
 
-    yield_pct = _number(info.get("dividendYield"))
+    yield_pct = _number(garde["dividendYield"])
     metrics["dividend_yield_pct"] = yield_pct
     metrics["dividend_yield_unavailable_reason"] = (
-        None if yield_pct is not None else REASON_NOT_PUBLISHED
+        None
+        if yield_pct is not None
+        else REASON_MIXED_CURRENCY
+        if devises_melees
+        else REASON_NOT_PUBLISHED
     )
 
     # R21-1 : l'état de séance sort du MEME blob, donc aucun appel de plus
@@ -393,6 +441,13 @@ def build_payload(
             "`not_published` pour un champ "
             "que la source ne publie pas, `insufficient_history` pour un "
             "historique trop court, `source_unavailable` pour une source "
-            "muette. `null` n'est jamais 0."
+            "muette, et `quote_and_financial_currency_differ` quand le chiffre "
+            "de la source mêle la devise de COTATION et celle des COMPTES "
+            "(D264 : la même garde que `/ticker/{symbole}/ratios`, mesurée à "
+            "−26 % sur SONY et −6,5 % sur NVO ; aucune conversion, et le "
+            "retrait n'a lieu que si les DEUX devises sont servies et "
+            "diffèrent — une devise inconnue garde sa valeur). "
+            "`currency_check` nomme les deux devises et les clés retirées. "
+            "`null` n'est jamais 0."
         ),
     }

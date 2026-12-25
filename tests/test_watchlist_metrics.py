@@ -555,5 +555,7 @@ def test_the_loss_says_nothing_about_the_dividend_column():
 def test_the_shape_version_moved_with_the_new_reason():
     payload = M.build_payload([], total=0)
 
-    assert payload["shape_version"] == "v3"
+    assert payload["shape_version"] == "v4"
     assert "non_positive_earnings" in payload["note"]
+    # D264 : la garde de devise entre dans la forme et dans la note.
+    assert "quote_and_financial_currency_differ" in payload["note"]

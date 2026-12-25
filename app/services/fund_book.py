@@ -71,6 +71,7 @@ from app.services.pnl_attribution import (
     summarise,
 )
 from app.services.fund_scorecard import build_scorecard, exposed_on
+from app.services.portfolio_engine import parse_splits, split_factor
 from app.services.portfolio_performance import benchmark_eur_levels
 from app.services.risk import last_closed_session_date, parse_closes
 
@@ -435,6 +436,91 @@ def benchmark_price_returns(
 # --- Le travail du soir ----------------------------------------------------------
 
 
+def _plan_de_divisions(rows: Any) -> list[tuple[date, float]] | None:
+    """Le plan porté par la série ELLE-MÊME. `None` : plan NON LU (D239).
+
+    Lu dans la colonne `Stock Splits` de l'historique que `_series` vient de
+    charger — donc **zéro appel sortant de plus**, et la source que le dépôt
+    préfère : `get_splits` rend un plan vide pendant une panne et partiel le
+    jour d'une division (D136), gardé 24 h. `load_split_map` lit encore
+    `get_splits` ; ce n'est pas une seconde implémentation de l'AJUSTEMENT —
+    celui-là reste `split_factor`, partagé — seulement une autre lecture du
+    plan, la seule gratuite ici puisque la série est déjà en main.
+
+    **Colonne absente ⇒ `None`, jamais « aucune division ».** D137 a mesuré ce
+    que coûte le contraire sur le portefeuille réel : un facteur inconnu pris
+    pour 1,0 a servi 1 294 $ là où la ligne en valait 12 942. Un plan non lu
+    doit empêcher la valorisation, pas la laisser passer à l'échelle d'hier.
+    """
+    if not rows:
+        return []
+    try:
+        brut = {rec["Date"]: rec["Stock Splits"] for rec in rows if rec["Stock Splits"]}
+    except (KeyError, TypeError):
+        return None
+    return parse_splits(brut)
+
+
+def base_de_la_quantite(position: Mapping[str, Any]) -> date | None:
+    """Le jour où la BASE de `quantity` a été figée. `None` : base inconnue.
+
+    **`entry_resolved_at`, et surtout PAS `entry_date`.** La distinction a
+    coûté un test faux de ×4 avant d'être vue, et elle est la moitié du lot.
+    `entry_price` est la clôture lue par le job du soir *au moment où il l'a
+    lue* : si une division est tombée entre la séance d'entrée et cette
+    lecture, la série était DÉJÀ rétro-ajustée, donc `entry_price` et la
+    `quantity` qui en est tirée sont déjà dans la base d'aujourd'hui. Compter
+    la division depuis `entry_date` l'aurait appliquée une seconde fois.
+
+    Les deux colonnes sont écrites dans le MÊME `UPDATE`, sous un
+    `WHERE entry_price IS NULL` : elles ne peuvent pas diverger. Une entrée
+    posée sans son horodatage est donc une ligne qu'on n'a pas écrite, et sa
+    base est inconnue — jamais supposée.
+    """
+    pose = position.get("entry_resolved_at")
+    if isinstance(pose, datetime):
+        return pose.date()
+    if isinstance(pose, date):
+        return pose
+    if isinstance(pose, str) and pose:
+        try:
+            return datetime.fromisoformat(pose.replace("Z", "+00:00")).date()
+        except ValueError:
+            return None
+    return None
+
+
+def quantite_a_l_echelle(
+    quantity: Any, plan: list[tuple[date, float]] | None, depuis: date | None
+) -> float | None:
+    """La quantité figée, REMISE à l'échelle de la série servie. `None` si on ignore.
+
+    Le livre fige `quantity` à l'entrée ; la série, elle, est rétro-ajustée
+    jusqu'à AUJOURD'HUI. Les deux ajustements se composent en UN SEUL facteur,
+    et c'est ce qui rend le correctif court : pour une division de rapport r à
+    la séance S, la clôture servie vaut `prix / r` avant S et `prix` à partir
+    de S, tandis que la vraie quantité vaut `q` avant S et `q × r` après — donc
+    `vraie valeur = q × r × clôture servie` **des deux côtés de S**. Le facteur
+    ne dépend donc PAS de la séance valorisée, seulement du jour où la base de
+    la quantité a été figée, et aucune borne haute n'est à poser (en poser une
+    aurait été le réflexe, et aurait sous-valorisé du rapport entier toute
+    séance antérieure à la division).
+
+    `depuis` vient de `base_de_la_quantite`, jamais de `entry_date` : lire sa
+    docstring avant de « simplifier » l'appelant.
+
+    `split_factor` vient de `portfolio_engine`, partagé avec le portefeuille
+    réel et `/portfolio/history` : la dette interdisait d'en écrire un second,
+    deux implémentations du même ajustement divergeant sur le cas limite sans
+    qu'aucun test ne casse — la leçon de `total_return.py`.
+    """
+    if quantity is None or depuis is None:
+        return None
+    if plan is None:
+        return None
+    return float(quantity) * split_factor(plan, depuis)
+
+
 class FundBookService:
     """Résout les entrées, les sorties, et ajoute une valorisation par ligne.
 
@@ -452,8 +538,8 @@ class FundBookService:
 
     async def _series(
         self, quote_symbol: str, until: date
-    ) -> tuple[dict[date, float], str | None, str | None]:
-        """Clôtures ajustées des SPLITS SEULEMENT, devise et fuseau de la place.
+    ) -> tuple[dict[date, float], str | None, str | None, list[tuple[date, float]] | None]:
+        """Clôtures ajustées des SPLITS SEULEMENT, devise, fuseau, et le PLAN.
 
         `auto_adjust=False` : `entry_price` doit être ce que la ligne a COÛTÉ,
         pas un niveau de rendement total qui se réécrit à chaque détachement.
@@ -476,7 +562,7 @@ class FundBookService:
         info = await self.yfinance.get_info(quote_symbol)
         currency = (info or {}).get("currency")
         tz_name = (info or {}).get("exchangeTimezoneName")
-        return parse_closes(rows or [], until), currency, tz_name
+        return parse_closes(rows or [], until), currency, tz_name, _plan_de_divisions(rows)
 
     async def _fx_to_eur(self, currency: str | None, day: date) -> tuple[float | None, str | None]:
         """Combien d'euros vaut UNE unité de `currency` à la séance `day`.
@@ -524,31 +610,41 @@ class FundBookService:
             "exits_resolved": 0,
             "valuations_written": 0,
             "positions_unvalued": 0,
+            "positions_without_split_plan": 0,
+            "split_factors_applied": {},
             "pending_reasons": {},
             "symbols_without_series": [],
         }
 
-        series_cache: dict[str, tuple[dict[date, float], str | None, str | None]] = {}
+        _Serie = tuple[dict[date, float], str | None, str | None, list[tuple[date, float]] | None]
+        series_cache: dict[str, _Serie] = {}
 
-        async def series_for(quote_symbol: str) -> tuple[dict[date, float], str | None, str | None]:
+        async def series_for(quote_symbol: str) -> _Serie:
             if quote_symbol not in series_cache:
                 try:
                     series_cache[quote_symbol] = await self._series(quote_symbol, session_date)
                 except Exception as e:  # noqa: BLE001
                     logger.warning("livre fictif : série %s indisponible (%s)", quote_symbol, e)
-                    series_cache[quote_symbol] = ({}, None, None)
+                    # Plan `None` et non `[]` : la série n'a pas été lue, donc le
+                    # plan non plus. `[]` dirait « aucune division » (D137).
+                    series_cache[quote_symbol] = ({}, None, None, None)
             return series_cache[quote_symbol]
 
         for position in _typed_positions(positions):
             quote_symbol = position.get("quote_symbol") or ""
-            closes, currency, tz_name = await series_for(quote_symbol)
+            closes, currency, tz_name, plan = await series_for(quote_symbol)
             if not closes and quote_symbol not in report["symbols_without_series"]:
                 report["symbols_without_series"].append(quote_symbol)
 
             # 1. l'entrée, si elle n'est pas déjà posée
             if position.get("entry_price") is None:
                 reason = await self._resolve_entry(
-                    position, by_id.get(position.get("proposal_id")), closes, currency, tz_name
+                    position,
+                    by_id.get(position.get("proposal_id")),
+                    closes,
+                    currency,
+                    tz_name,
+                    moment,
                 )
                 if reason is None:
                     report["entries_resolved"] += 1
@@ -577,15 +673,25 @@ class FundBookService:
             entry_date = position.get("entry_date")
             if entry_date is not None and entry_date != session_date:
                 if (
-                    await self._append_valuation(position, closes, currency, entry_date)
+                    await self._append_valuation(
+                        position, closes, currency, entry_date, plan, report
+                    )
                     == "written"
                 ):
                     report["valuations_written"] += 1
 
             # 4. la valorisation de la séance du jour
-            outcome = await self._append_valuation(position, closes, currency, session_date)
+            outcome = await self._append_valuation(
+                position, closes, currency, session_date, plan, report
+            )
             if outcome == "written":
                 report["valuations_written"] += 1
+            elif outcome == "no_split_plan":
+                # Exposée, clôture servie, mais le facteur de division est
+                # INCONNU : la ligne n'est pas valorisée plutôt que valorisée
+                # à l'échelle d'avant la division (D137).
+                report["positions_without_split_plan"] += 1
+                report["positions_unvalued"] += 1
             elif outcome == "no_close":
                 # Exposée, mais sans clôture servie à cette date : la ligne est
                 # NOMMÉE comme non valorisée plutôt que comblée par la veille.
@@ -611,6 +717,7 @@ class FundBookService:
         closes: Mapping[date, float],
         currency: str | None,
         tz_name: str | None,
+        moment: datetime | None = None,
     ) -> str | None:
         """Pose l'entrée, ou rend la RAISON pour laquelle elle attend encore.
 
@@ -668,7 +775,15 @@ class FundBookService:
                     entry_fx_rate_to_eur=fx_rate,
                     entry_fx_source=fx_source,
                     quantity=quantity,
-                    entry_resolved_at=datetime.now(tz=timezone.utc),
+                    # L'INSTANT DU JOB, pas l'horloge murale (D239). Ce champ
+                    # date la BASE de `quantity` : c'est lui que
+                    # `base_de_la_quantite` relit pour savoir quelles divisions
+                    # la série a absorbées depuis. Le prendre sur l'horloge
+                    # pendant que la séance vient de `now` ferait porter au
+                    # même enregistrement deux horloges différentes — et
+                    # rendrait le facteur de division intestable. En
+                    # production les deux coïncident (`now` vaut `None`).
+                    entry_resolved_at=moment or datetime.now(tz=timezone.utc),
                     pending_reason=None,
                 )
             )
@@ -730,6 +845,8 @@ class FundBookService:
         closes: Mapping[date, float],
         currency: str | None,
         session_date: date,
+        plan: list[tuple[date, float]] | None = None,
+        report: dict[str, Any] | None = None,
     ) -> str:
         """Ajoute la valorisation de `session_date`, et DIT ce qu'elle a fait.
 
@@ -744,6 +861,11 @@ class FundBookService:
           et la séance sera écartée de la série de rendements.
         - `exists` — déjà valorisée. Normal, et c'est l'idempotence.
         - `written` — une ligne de plus.
+
+        **Cinq depuis D239**, et la cinquième ne pouvait pas se replier sur une
+        des quatre : `no_split_plan` — exposée, clôture servie, mais le facteur
+        de division inconnu. La compter en `no_close` aurait dit « pas de prix »
+        là où le prix est là et c'est son ÉCHELLE qu'on ignore.
         """
         # La règle d'exposition vient de `fund_scorecard.exposed_on` — celle
         # qui décide aussi quelles lignes une séance doit porter pour que son
@@ -756,11 +878,27 @@ class FundBookService:
         if close is None:
             return "no_close"
 
-        fx_rate, _ = await self._fx_to_eur(currency, session_date)
+        # D239 : la quantité est figée à l'entrée, la clôture est rétro-ajustée
+        # des divisions. Les croiser telles quelles rend un P&L faux DU RAPPORT —
+        # un facteur dix sur un 10:1 — et `pnl_eur` reste plausible. C'est mot
+        # pour mot le piège que `CLAUDE.md` nomme deux fois. Rien n'était faux
+        # au moment du correctif, le livre étant vide : c'est ce qui en faisait
+        # le bon moment, puisqu'aucune ligne déjà écrite n'est à reprendre.
         quantity = position.get("quantity")
+        a_l_echelle = quantite_a_l_echelle(quantity, plan, base_de_la_quantite(position))
+        if quantity is not None and a_l_echelle is None:
+            return "no_split_plan"
+        if report is not None and a_l_echelle is not None and quantity is not None:
+            facteur = a_l_echelle / float(quantity) if float(quantity) else 1.0
+            if abs(facteur - 1.0) > 1e-9:
+                # Un facteur appliqué en silence serait un P&L divisé par dix
+                # sans trace. Le rapport du job le NOMME, par symbole.
+                report["split_factors_applied"][position.get("quote_symbol") or "?"] = facteur
+
+        fx_rate, _ = await self._fx_to_eur(currency, session_date)
         value_eur = (
-            float(quantity) * close * fx_rate
-            if quantity is not None and fx_rate is not None
+            a_l_echelle * close * fx_rate
+            if a_l_echelle is not None and fx_rate is not None
             else None
         )
         entry_price = position.get("entry_price")

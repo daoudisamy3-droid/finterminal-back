@@ -54,10 +54,20 @@ class FakeYF:
         closes: dict[date, float],
         currency: str = "USD",
         tz_name: str = "America/New_York",
+        splits: dict[date, float] | None = None,
+        porte_la_colonne_des_splits: bool = True,
     ) -> None:
         self.closes = closes
         self.currency = currency
         self.tz_name = tz_name
+        self.splits = splits or {}
+        # La vraie réponse yfinance porte TOUJOURS cette colonne : mesuré le
+        # 2026-12-25 sur CRWD, AIXA.DE, TTAN et RIO (4 sur 4, et le 4:1 de
+        # CRWD du 2026-07-02 s'y lit). Cette doublure ne la portait pas, et
+        # c'est la garde de D239 qui l'a dit : quatre tests sont tombés parce
+        # que le plan ressortait NON LU. Le drapeau existe pour pouvoir
+        # REJOUER ce cas à dessein, pas pour s'en dispenser.
+        self.porte_la_colonne_des_splits = porte_la_colonne_des_splits
         self.history_calls = 0
 
     async def get_history(
@@ -67,7 +77,14 @@ class FakeYF:
         # d'entrée est ce que la ligne a coûté, pas un niveau de rendement total.
         assert auto_adjust is False, "le livre fictif lit la série ajustée des SPLITS seulement"
         self.history_calls += 1
-        return [{"Date": d.isoformat(), "Close": c} for d, c in sorted(self.closes.items())]
+        lignes = [
+            {"Date": d.isoformat(), "Close": c} for d, c in sorted(self.closes.items())
+        ]
+        if self.porte_la_colonne_des_splits:
+            for ligne in lignes:
+                jour = date.fromisoformat(ligne["Date"])
+                ligne["Stock Splits"] = float(self.splits.get(jour, 0.0))
+        return lignes
 
     async def get_info(self, symbol: str) -> dict[str, Any]:
         return {"currency": self.currency, "exchangeTimezoneName": self.tz_name}
@@ -468,6 +485,11 @@ def test_une_ligne_soldee_n_est_plus_valorisee_apres_sa_sortie():
                 position.entry_price = 100.0
                 position.entry_fx_rate_to_eur = 0.8
                 position.quantity = 12.5
+                # Écrit dans le MÊME `UPDATE` que les quatre champs ci-dessus
+                # par `_resolve_entry`, donc jamais absent d'une entrée posée.
+                # Il date la BASE de `quantity` (D239) : sans lui, le facteur
+                # de division est inconnu et la ligne n'est pas valorisée.
+                position.entry_resolved_at = datetime(2026, 10, 19, 23, 30, tzinfo=UTC)
                 position.currency = "USD"
                 position.exit_date = date(2026, 10, 20)
                 position.exit_price = 110.0

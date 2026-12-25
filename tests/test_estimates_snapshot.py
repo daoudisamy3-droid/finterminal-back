@@ -869,7 +869,16 @@ def test_a_logged_url_comes_out_masked():
 def test_the_filter_masks_the_ARGS_not_only_the_message():
     """LE piège : `httpx` ne formate pas son message, il passe l'URL dans
     `record.args`. Un filtre qui ne traite que `record.msg` laisse la clé
-    intacte tout en ayant l'air de fonctionner."""
+    intacte tout en ayant l'air de fonctionner.
+
+    **ET CE TEST-CI AVAIT L'AIR DE FONCTIONNER AUSSI.** Il fabrique le
+    `LogRecord` à la main avec l'URL **en `str`** — or `httpx` passe un objet
+    `httpx.URL`. Il imitait la FORME de l'appel sans ses TYPES, et le seul
+    détail qui comptait était le type : la clé est sortie en clair en
+    production pendant que ce test était vert (F11 de l'audit du 2026-12-19,
+    corrigée par D246). Il reste — il couvre bien le chemin `args` — mais la
+    garde réelle est dans `tests/test_log_redaction_types.py`, qui fait
+    produire la ligne par un vrai client `httpx`."""
     from app.log_redaction import SecretRedactingFilter
 
     record = logging.LogRecord(

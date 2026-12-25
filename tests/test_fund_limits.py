@@ -115,10 +115,11 @@ def test_une_ligne_en_attente_d_entree_vaut_son_montant():
     assert snap["value_eur"] == pytest.approx(9990.0)
 
 
-def test_une_ligne_soldee_rend_son_produit_aux_liquidites():
+def test_une_ligne_soldee_rend_son_produit_aux_liquidites_moins_son_frais():
+    """`#1317` : 1 % du montant vendu, 12 € sur 1 200 €."""
     snap = _snap({"symbol": "MPWR", "amount": 1000.0, "exit_proceeds": 1200.0})
     assert snap["exposure_eur"] == {}
-    assert snap["cash_eur"] == pytest.approx(10_000.0 - 1010.0 + 1200.0)
+    assert snap["cash_eur"] == pytest.approx(10_000.0 - 1010.0 + 1200.0 - 12.0)
 
 
 def test_une_ligne_ouverte_sans_valorisation_rend_la_valeur_INCONNUE_et_pas_partielle():

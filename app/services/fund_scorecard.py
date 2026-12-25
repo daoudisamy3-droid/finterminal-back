@@ -71,6 +71,7 @@ from app.services.fund_journal import (
     STATUS_PENDING_ENTRY,
     position_status,
 )
+from app.services.fund_limits import LIMITS
 from app.services.risk_metrics import (
     MIN_SESSIONS_MEAN,
     MIN_SESSIONS_REGRESSION,
@@ -140,6 +141,17 @@ TOTAL_RETURN_RULE = "price_only_both_sides"
 #: une décision, pas un oubli (cf. la docstring du module).
 SCORING_LIBRARY = "finterminal.risk_metrics"
 
+#: `#1317` : le frais de la trésorerie du livre, lu et non recopié — deux taux
+#: divergeraient le jour où l'un changerait. Il pèse sur les rendements
+#: réalisés ; le coefficient d'information n'en dépend pas (un même facteur
+#: `(1 − f)/(1 + f)` sur toutes les lignes ne change aucun rang).
+FEE_RATE = LIMITS["assumed_fee_rate"]
+
+#: Les grandeurs servies nettes de frais. Le TWR, le drawdown et l'alpha du
+#: livre restent BRUTS : les lignes déjà en place à la première séance chaînée
+#: n'y paieraient jamais leur frais d'entrée, la règle se mesure d'abord (D241-2).
+NET_OF_FEES = ("hit_rate", "hit_rate_vs_benchmark", "mean_realized_return_pct")
+
 
 # --- Le rendement d'une proposition --------------------------------------------
 
@@ -152,7 +164,7 @@ def _eur_price(price: float | None, fx_rate_to_eur: float | None) -> float | Non
     return price * fx_rate_to_eur
 
 
-def realized_return(position: Mapping[str, Any]) -> float | None:
+def realized_return(position: Mapping[str, Any], fee_rate: float = 0.0) -> float | None:
     """Rendement en euros d'une ligne SOLDÉE, change compris. `None` si ouverte.
 
     Le change entre dedans parce que le livre est tenu en euros : une ligne
@@ -160,14 +172,17 @@ def realized_return(position: Mapping[str, Any]) -> float | None:
     rapporté, et le poste a choisi une ligne étrangère, pas seulement une
     entreprise.
 
-    La quantité se simplifie — c'est un rapport de prix — donc ce rendement ne
-    dépend pas de la convention de taille du livre.
+    `fee_rate` : le frais prélevé à CHAQUE jambe sur le montant de son ordre
+    (`#1317`) — l'achat coûte `montant × (1 + f)`, la vente rend
+    `montant vendu × (1 − f)`. À 0, le rendement brut. La quantité se simplifie
+    encore — c'est un rapport de prix — donc ce rendement ne dépend pas de la
+    convention de taille du livre.
     """
     entry = _eur_price(position.get("entry_price"), position.get("entry_fx_rate_to_eur"))
     exit_ = _eur_price(position.get("exit_price"), position.get("exit_fx_rate_to_eur"))
     if entry is None or exit_ is None:
         return None
-    return exit_ / entry - 1.0
+    return exit_ * (1.0 - fee_rate) / (entry * (1.0 + fee_rate)) - 1.0
 
 
 def horizon_return(
@@ -214,10 +229,9 @@ def horizon_return(
 def hit_rate_block(returns: Sequence[float]) -> dict[str, Any]:
     """Part des propositions soldées en gain, sous le seuil de `MIN_CLOSED_FOR_HIT_RATE`.
 
-    `> 0` et non `>= 0` : une ligne qui n'a rien rapporté n'a pas gagné. Les
-    frais réels du compte — mesurés à 52 % du gain total — ne sont pas
-    modélisés ici, et c'est une raison de plus de ne pas compter un zéro du
-    bon côté.
+    `> 0` et non `>= 0` : une ligne qui n'a rien rapporté n'a pas gagné. Le
+    taux servi sous `hit_rate` est calculé sur les rendements NETS des deux
+    frais (`#1317`) : un aller-retour à +1 % brut y est un échec.
     """
     n = len(returns)
     wins = sum(1 for r in returns if r > 0)
@@ -518,6 +532,14 @@ def _book_block(
     }
 
 
+def _mean_pct(returns: Sequence[float]) -> dict[str, Any]:
+    return metric(
+        (sum(returns) / len(returns) * 100) if returns else None,
+        len(returns),
+        MIN_CLOSED_FOR_HIT_RATE,
+    )
+
+
 def _role_block(
     role: str | None,
     proposals: Sequence[Mapping[str, Any]],
@@ -528,7 +550,9 @@ def _role_block(
     by_proposal = {p.get("id"): p for p in proposals}
     counts = {STATUS_PENDING_ENTRY: 0, STATUS_OPEN: 0, STATUS_CLOSED: 0}
     realized: list[float] = []
+    realized_gross: list[float] = []
     beaten: list[float] = []
+    beaten_gross: list[float] = []
     convictions: list[float] = []
     horizon_returns: list[float] = []
 
@@ -536,14 +560,20 @@ def _role_block(
         counts[position_status(position)] += 1
         proposal = by_proposal.get(position.get("proposal_id")) or {}
 
-        gain = realized_return(position)
-        if gain is not None:
+        gain = realized_return(position, FEE_RATE)
+        gross = realized_return(position)
+        if gain is not None and gross is not None:
             realized.append(gain)
+            realized_gross.append(gross)
             reference = _benchmark_window_return(
                 benchmark_returns, position.get("entry_date"), position.get("exit_date")
             )
             if reference is not None:
+                # La référence ne paie aucun frais : c'est l'indice qu'on aurait
+                # pu détenir, et la question est ce que le choix a rapporté
+                # une fois ses frais payés.
                 beaten.append(gain - reference)
+                beaten_gross.append(gross - reference)
 
         horizon = proposal.get("horizon_days")
         conviction = proposal.get("conviction")
@@ -560,16 +590,18 @@ def _role_block(
         "pending_entry": counts[STATUS_PENDING_ENTRY],
         "open": counts[STATUS_OPEN],
         "closed": counts[STATUS_CLOSED],
+        # `#1317` : NETS des deux frais sous les clés que l'écran lit déjà, le
+        # BRUT à côté sous `*_gross`. Les deux comptes d'observations sont
+        # égaux par construction : une ligne a ses deux rendements ou aucun.
         "hit_rate": hit_rate_block(realized),
+        "hit_rate_gross": hit_rate_block(realized_gross),
         # Battre la référence est une AUTRE question que gagner de l'argent :
         # en marché porteur, un taux de réussite de 80 % peut rester en
         # dessous de l'indice. Les deux sont servis côte à côte.
         "hit_rate_vs_benchmark": hit_rate_block(beaten),
-        "mean_realized_return_pct": metric(
-            (sum(realized) / len(realized) * 100) if realized else None,
-            len(realized),
-            MIN_CLOSED_FOR_HIT_RATE,
-        ),
+        "hit_rate_vs_benchmark_gross": hit_rate_block(beaten_gross),
+        "mean_realized_return_pct": _mean_pct(realized),
+        "mean_realized_return_pct_gross": _mean_pct(realized_gross),
         "information_coefficient": information_coefficient(convictions, horizon_returns),
     }
     if role is None:
@@ -632,15 +664,26 @@ def build_scorecard(
             "min_proposals_for_information_coefficient": MIN_PROPOSALS_FOR_IC,
             "min_sessions_for_beta": MIN_SESSIONS_REGRESSION,
             "min_sessions_for_alpha": MIN_SESSIONS_MEAN,
+            "fees": {
+                "assumed_fee_rate": FEE_RATE,
+                "charged_on": "buy_and_sell",
+                "fee_basis": "order_amount",
+                "net_of_fees": list(NET_OF_FEES),
+                "gross_suffix": "_gross",
+                "book_returns": "gross_until_D241-2",
+                "decision": "#1317",
+            },
         },
         "caveats": [
             "Aucun dividende n'est crédité au livre fictif, et la référence est "
             "lue en prix elle aussi — la comparaison est symétrique, mais un ETF "
             "de capitalisation réinvestit ses coupons dans son propre cours et "
             "garde donc un avantage que ce lot ne corrige pas.",
-            "Aucun frais de courtage, aucun écart achat-vente, aucun impact de "
-            "marché. Sur le compte réel, les frais mesurés pèsent 52 % du gain "
-            "total : un livre fictif rentable ne dit pas qu'il l'aurait été.",
+            "Frais de courtage supposés : 1 % à l'achat et 1 % à la vente, "
+            "chacun sur le montant de son ordre. Le taux de réussite et le "
+            "rendement moyen réalisé sont nets de ces frais, le brut est servi "
+            "à côté ; le rendement du livre séance par séance est encore brut. "
+            "Aucun écart achat-vente ni impact de marché n'est compté.",
             "Le livre ne porte que des lignes en euro et en dollar, parce que le "
             "dépôt n'a qu'un seul chemin de change. Une proposition sur une "
             "autre devise est enregistrée et reste en attente d'entrée.",

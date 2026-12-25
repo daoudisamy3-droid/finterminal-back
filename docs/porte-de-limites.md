@@ -16,9 +16,17 @@ fermait le livre : 0 proposition admise sur 10 (§3).
   est un commit.
 - **La porte ne vend jamais.** Une ligne ou un secteur passé au-dessus par la
   hausse des cours met le fonds en `REDUCING` : plus d'achat dessus, c'est tout.
-- Le **−15 %** est un stop par ligne depuis le prix d'entrée : il fait passer un
-  achat sur cette ligne en `REVIEW`. L'état `HALTED` du résumé du lot n'a plus
-  de déclencheur, il n'existe pas.
+- **Frais supposés : 1 % à l'achat et 1 % à la vente** (décision de Daoudi,
+  ticket `#1317`, 2026-12-22), chacun sur le montant de son ordre : l'achat
+  retire `montant × 1,01` des liquidités, la vente rend `montant vendu × 0,99`.
+  Un aller-retour à prix inchangé coûte donc deux frais (20 € sur une ligne de
+  1 000 €), et non un seul comme jusqu'à R114 (`docs/phase0/tresorerie-livre.md`).
+  Le taux de réussite et le rendement moyen réalisé du scorecard sont nets de
+  ces frais, le brut servi à côté (`*_gross`).
+- Le **−15 %** est un stop par ligne depuis le prix d'entrée, **mesuré sur le
+  prix, frais exclus** (`#1317`) : il fait passer un achat sur cette ligne en
+  `REVIEW`. L'état `HALTED` du résumé du lot n'a plus de déclencheur, il
+  n'existe pas.
 - Le fonds n'emprunte pas : liquidités insuffisantes, `BLOCK`.
 - Frais observé au-dessus de 1 % du montant : `REVIEW`, jamais `BLOCK`.
 - Secteur absent, fonds non valorisable, frais inconnu : `REVIEW` avec la

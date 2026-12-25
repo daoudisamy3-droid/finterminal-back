@@ -612,14 +612,32 @@ def test_rio_2025_payout_and_coverage_are_served_anyway():
 
 
 def test_rio_dilution_is_served_and_is_a_dilution():
-    """Rio émet légèrement chaque année — le signe compte, et il est nommé."""
+    """Rio : les deux nombres sont servis, la VARIATION est refusée — D260.
+
+    Elle l'était servie jusqu'au 2026-12-25, et c'était une comparaison NON
+    VÉRIFIÉE : `_load_market` court-circuite le chargement pour un déposant non
+    domestique (pas de ratio d'ADR, donc pas de capitalisation), donc le bloc de
+    marché n'a AUCUN plan de divisions — et les deux nombres d'actions viennent
+    de deux dépôts différents.
+
+    Le refus est la position que le dépôt tient déjà sur la même question :
+    `quality_scores.c_shares` refuse tout déposant 20-F sous
+    `foreign_private_issuer_share_basis_unknown`. Coût mesuré et assumé : les
+    déposants 20-F/40-F (20 sur les 50 du panel de référence) perdent ce
+    chiffre. Le vrai correctif — charger le plan de divisions indépendamment de
+    la base de prix, dont il ne dépend pas — est inscrit en dette.
+    """
     now, before = RIO[2025]["shares_diluted"], RIO[2024]["shares_diluted"]
     shares = year_of(returns("RIO"), 2025)["shares"]
     assert shares["concept"] == rv.SHARES_DILUTED
     assert shares["value"] == now
     assert shares["previous"] == before
-    assert shares["change_pct"] == pytest.approx(100 * (now - before) / before, rel=REL)
-    assert shares["direction"] == "dilution"
+    assert shares["change_pct"] is None
+    assert shares["direction"] is None
+    assert shares["change_unavailable_reason"] == "split_plan_unavailable"
+    # Et le nombre déposé reste lisible : on ne cache pas la donnée, on refuse
+    # seulement la division qu'on ne peut pas remettre dans une base commune.
+    assert shares["previous_adjusted"] is None
 
 
 def test_rio_falls_back_to_the_diluted_share_basis_and_says_so():

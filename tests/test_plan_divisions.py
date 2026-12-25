@@ -318,6 +318,13 @@ def test_dividends_owed_are_unknown_without_the_plan():
         class app:  # noqa: N801
             state = _State
 
-    _, _, plan = run(portfolio_routes._dividend_inputs(_Request, _DB(*BOOK)))
+    _, _, plan, devises = run(
+        portfolio_routes._dividend_inputs(_Request, _DB(*BOOK))
+    )
 
     assert plan == {"NVDA": None, "EOG": []}
+    # D273 : la quatrième valeur, les devises de COTATION. Cette source ne sert
+    # pas de `currency` — elle rend donc `None` pour les deux, et surtout
+    # JAMAIS la chaîne vide : comparée à une autre chaîne vide, elle passerait
+    # pour un accord, et deux sources muettes se confirmeraient l'une l'autre.
+    assert devises == {"NVDA": None, "EOG": None}

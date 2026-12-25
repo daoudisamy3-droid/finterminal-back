@@ -303,6 +303,60 @@ async def load_positions(
     ]
 
 
+async def load_quote_currencies(
+    yfinance: YFinanceService, tickers: Iterable[str]
+) -> dict[str, str | None]:
+    """D273 — la devise de COTATION par ticker PORTEFEUILLE.
+
+    Le rapprochement des dividendes divise un brut dû, calculé depuis un montant
+    par action dans la devise de COTATION, par un reçu saisi dans la devise de
+    l'ORDRE. Le quotient n'est sans unité que si les deux coïncident, et rien ne
+    le vérifiait : une ligne cotée en pence avec des ordres en livres aurait
+    servi un rapport faux d'un facteur exactement 100, donc plausible.
+
+    `get_info` et non un appel neuf : c'est la MÊME lecture que
+    `committee_pass`, sous le TTL `profile` de 7 jours. La devise d'une cotation
+    ne change pas d'une semaine à l'autre — et quand elle change, c'est que la
+    place a changé, donc le reste de la ligne a changé aussi.
+
+    Même contrat que `load_dividend_map` : chaque ticker demandé a une clé,
+    `None` si sa source n'a pas répondu. **Jamais la chaîne vide** — comparée à
+    une autre chaîne vide, elle serait un accord, et deux sources muettes se
+    confirmeraient l'une l'autre.
+    """
+    ordered = sorted(set(tickers))
+    if not ordered:
+        return {}
+
+    try:
+        raw = await asyncio.gather(
+            *(yfinance.get_info(resolve_quote_ticker(t)) for t in ordered),
+            return_exceptions=True,
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.warning(
+            "Devises de cotation inaccessibles (%s) — rapport reçu/brut non "
+            "jugé, statut `unknown`",
+            e,
+        )
+        return {ticker: None for ticker in ordered}
+
+    devises: dict[str, str | None] = {}
+    for ticker, result in zip(ordered, raw):
+        if isinstance(result, BaseException):
+            logger.warning(
+                "Devise de cotation indisponible pour %s : %s — rapport non jugé",
+                ticker,
+                result,
+            )
+            devises[ticker] = None
+            continue
+        brute = (result or {}).get("currency")
+        texte = str(brute).strip() if brute is not None else ""
+        devises[ticker] = texte or None
+    return devises
+
+
 async def load_dividend_map(
     yfinance: YFinanceService, tickers: Iterable[str]
 ) -> dict[str, list[tuple[Any, float]] | None]:

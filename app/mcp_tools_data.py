@@ -1159,16 +1159,23 @@ def register(server: FastMCP) -> None:
         retard — ne pas le présenter comme un oubli.
 
         `gross_expected` est le BRUT AVANT retenue à la source : le net reçu
-        sera plus faible et ne s'en déduit pas. `currency: null` = ordres passés
-        en deux devises.
+        sera plus faible et ne s'en déduit pas.
 
-        **ATTENTION À SA DEVISE.** `currency` est la devise des ORDRES, mais le
-        montant servi est `gross_due_native`, dans la devise de COTATION du
-        dividende. Les deux coïncident sur le portefeuille d'aujourd'hui et
-        peuvent diverger : une ligne cotée en pence porterait un montant en
-        pence sous une étiquette en livres, donc faux d'un facteur 100. Le
-        contrôle de devise manquant est la dette **D269** ; cette notice le dit
-        au lieu de le taire.
+        **SA DEVISE EST MAINTENANT CONTRÔLÉE (D273).** `currency` reste celle
+        des ORDRES, et le montant reste calculé depuis un montant par action
+        dans la devise de COTATION — mais les deux sont servies côte à côte,
+        avec `currency_status`, le statut de leur couple. `match` : le brut est
+        bien dans la devise annoncée. `quote_is_a_minor_unit_of_order_currency`
+        : la cotation est la SOUS-UNITÉ de l'autre (pence contre livres), donc
+        le montant est faux d'un facteur exactement 100 — plausible, et c'est
+        ce qui le rend dangereux. `unknown` : la source n'a pas servi de
+        devise de cotation, **ce n'est PAS un accord**. Rien n'est converti :
+        laquelle des deux unités est la bonne ne se déduit pas de l'écart.
+
+        `currency: null` = DEUX devises sur la ligne. Les dividendes y entrent
+        désormais : un titre dont les ordres sont tous en dollars mais dont le
+        dividende a été crédité en euros sortait étiqueté `USD`, et c'est
+        pourtant ce montant-là que le rapprochement divise.
 
         `unavailable` nomme les lignes dont la source n'a pas répondu : on ne
         sait rien d'elles, `missing_count: 0` ne les blanchit pas.
@@ -1197,6 +1204,18 @@ def register(server: FastMCP) -> None:
         n'a été opéré. Ce n'est PAS une conclusion juridique sur le courtier.
         `proves_no_french_levy: false` ne prouve pas le contraire (la retenue
         étrangère suffit) ; null = non jugé, voir `reason`.
+
+        **TROIS DEVISES SE RENCONTRENT DANS CE RAPPORT, ET LES TROIS SONT
+        VÉRIFIÉES (D273).** Le reçu est saisi dans la devise du PAIEMENT, la
+        ligne est étiquetée dans celle des ORDRES, et le brut est calculé
+        depuis un montant par action dans celle de la COTATION. Le rapport
+        n'est sans unité que si les trois coïncident. `reason` nomme celle qui
+        manque : `currency_mismatch` (payé ≠ ordre),
+        `quote_is_a_minor_unit_of_order_currency` (cotation en sous-unité,
+        facteur exactement 100), `unknown` (devise de cotation non servie). Sur
+        le portefeuille d'aujourd'hui les trois coïncident sur les quatre
+        dividendes jugés — le contrôle ne change aucun chiffre servi, il
+        garantit qu'il n'en changera pas en silence.
 
         `schedule_2778_div` : le 15 du mois qui suit chaque paiement saisi,
         CONDITIONNEL aux points `conditional_on`, tous deux non vérifiés : ne

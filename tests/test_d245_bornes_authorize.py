@@ -106,6 +106,20 @@ def test_la_borne_du_state_se_compte_en_octets_et_non_en_caracteres():
         CHALLENGE[:-1] + "+",  # alphabet base64 standard, pas base64url
         "c" * (1024 * 1024),  # le cas mesuré : 1 Mo accepté par le SDK
     ],
+    # Des IDENTIFIANTS COURTS, et ce n'est pas cosmétique : pytest écrit le
+    # nodeid dans la variable d'environnement `PYTEST_CURRENT_TEST`, et Windows
+    # plafonne une variable à 32 767 caractères. Sans `ids`, le défi d'1 Mo
+    # fabrique un nodeid d'1 Mo et le test sort en ERROR
+    # (`ValueError: the environment variable is longer than 32767 characters`)
+    # — sur ce poste seulement, donc la CI Linux reste verte et ne le dit pas.
+    ids=[
+        "placeholder-14-caracteres",
+        "remplissage-base64",
+        "42-caracteres",
+        "44-caracteres",
+        "alphabet-base64-standard",
+        "un-megaoctet",
+    ],
 )
 def test_un_defi_que_token_ne_saurait_verifier_est_refuse(challenge):
     _refused(code_challenge=challenge)
@@ -119,6 +133,13 @@ def test_un_defi_que_token_ne_saurait_verifier_est_refuse(challenge):
         f"{RESOURCE}/",  # une barre de trop : le middleware compare à l'égalité
         ISSUER,  # le serveur, pas la ressource MCP
         "https://x.test/" + "r" * (1024 * 1024),  # le cas mesuré : 1 Mo
+    ],
+    ids=[  # cf. le commentaire ci-dessus : un nodeid d'1 Mo sort en ERROR
+        "aucune-audience",
+        "autre-service",
+        "une-barre-de-trop",
+        "l-emetteur-pas-la-ressource",
+        "un-megaoctet",
     ],
 )
 def test_une_ressource_autre_que_l_url_mcp_est_refusee(resource):

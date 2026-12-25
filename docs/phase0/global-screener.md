@@ -767,3 +767,71 @@ d'erreur.
 
 Le schéma d'entrée de l'outil porte **28** paramètres, et son `limit` déclare
 `minimum: 1`, `maximum: 150`, `default: 50`.
+
+
+## 14. D270 — le tri trie des montants de devises differentes
+
+Mesure du **2026-12-25**, en production, `exchange=LSE`, `sort=price`, ordre
+decroissant, 10 lignes servies sur un perimetre de **3 352**.
+
+La route refusait deja toute borne MONETAIRE pour la raison exacte du §2 — un
+meme nombre valant une unite de dollar, de yen ou de real selon la ligne — et
+servait pourtant le TRI sur ces memes montants, `market_cap` etant son DEFAUT.
+
+**Quatre unites dans la colonne triee**, et c'est le payload lui-meme qui les
+declare, champ `price_unit` :
+
+| rang | symbole | nom | `price` | `price_unit` |
+|---:|---|---|---:|---|
+| 1 | `0HN0.L` | Berkshire Hathaway Inc. | 882 940,5 | **USD** |
+| 2 | `0QKN.L` | Chocoladefabriken Lindt & Spruengli AG | 86 700 | **CHF** |
+| 3 | `KNM.L` | Konami Group Corporation | 32 020 | **JPY** |
+| 4 | `GLDW.L` | WisdomTree Core Physical Gold | 28 251 | **GBp** |
+| 5 | `SGLP.L` | Invesco Physical Gold ETC | 27 372 | GBp |
+| 6 | `SGBX.L` | WisdomTree Physical Swiss Gold | 27 189,5 | GBp |
+| 7 | `PHGP.L` | WisdomTree Physical Gold | 26 364 | GBp |
+| 8 | `GBSS.L` | Gold Bullion Securities | 25 949 | GBp |
+| 9 | `PHPP.L` | WisdomTree Physical Precious Metals | 16 470 | GBp |
+| 10 | `NXT.L` | NEXT plc | 14 980 | GBp |
+
+`GBp` est une **sous-unite** de `GBP`, et la reponse le dit deja par ailleurs :
+`market_cap_unit` vaut `GBP` sur ces memes lignes, sous la regle
+`market_cap_unit_rule: "unite_majeure_mesuree"`. Les deux montants d'une meme
+ligne sont donc a **100 pres** l'un de l'autre.
+
+**Et l'ordre est FAUX, pas seulement l'etiquette.** Toujours dans ce payload,
+sur la capitalisation :
+
+| symbole | `market_cap` | `market_cap_unit` |
+|---|---:|---|
+| `KNM.L` (Konami) | 4 340 513 767 424 | **JPY** |
+| `0HN0.L` (Berkshire) | 1 280 678 690 816 | **USD** |
+
+Le nombre de Konami vaut **3,39 fois** celui de Berkshire, donc un tri numerique
+decroissant — le DEFAUT de la route — met Konami devant l'une des plus grosses
+capitalisations du monde. C'est de l'arithmetique sur deux champs du meme
+payload, sans aucune source externe.
+
+**Ce qui est fait, et ce qui ne l'est pas.** Rien n'est retrie : le tri a lieu
+chez Yahoo, avant nous, et chaque valeur est JUSTE dans sa devise. Retrier
+demanderait un taux de change par devise et par ligne — une source de plus dans
+une route qui n'en a qu'une — et un classement recalcule ne serait plus celui de
+la source. Refuser le tri par defaut viderait la route de son usage principal.
+Reste la troisieme voie : **nommer**, par le bloc `sort_comparability`
+(`app/services/sort_comparability.py`).
+
+**Six champs de tri sur huit sont comparables partout**, et la liste est etroite
+a dessein : `volume` compte des ACTIONS (une action est une action quelle que
+soit la place), `net_debt_to_ebitda`, `roe`, `pe` et `dividend_yield` sont des
+RAPPORTS donc sans unite, `symbol` est une chaine. Elargir la liste « par
+prudence » ferait porter un avertissement a des tris qui n'en ont pas besoin, et
+un avertissement qui crie partout ne s'entend nulle part.
+
+**Les deux bornes dette / fonds propres ont un alias `_pct`.** Elles sont en
+POURCENTAGE ici (50 = 0,5x, recoupe au §2 a 19,7825 sur `2222.SR`) quand leurs
+homonymes de `/api/v1/screener` sont des RAPPORTS : un nombre a **100x pres**
+pour la meme idee. Les noms nus restent, deux valeurs differentes sortent en
+422. Les neuf autres bornes en pourcentage de cette route gardent leur nom :
+**aucune ne COLLISIONNE** avec un homonyme de `/screener` qui attendrait un
+rapport, et c'est la collision — pas le fait d'etre un pourcentage — qui rend le
+nom dangereux.

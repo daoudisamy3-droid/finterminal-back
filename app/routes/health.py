@@ -153,7 +153,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import func, not_, select
 from sqlalchemy import text
 
-from app import config
+from app import config, owner_access
 from app.db.database import engine
 from app.db.models import (
     AnalystEstimatesCapture,
@@ -1647,6 +1647,13 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             "access_control": {
                 "configured": configured,
                 "request_authenticated": authenticated,
+                # D244 : deux booléens de plus, jamais une valeur. Ils rendent
+                # la bascule de l'identifiant propriétaire vérifiable de
+                # l'extérieur — c'est ce contrôle-là qui avait pris en défaut
+                # l'étape 2 de la clé partagée, où la variable était posée mais
+                # le bundle pas déployé.
+                "owner_configured": owner_access.configure(),
+                "owner_authenticated": owner_access.requete_authentifiee(request),
             },
             # Nomme le reste plutot que de le taire : un payload court sans
             # explication se lit comme un service degrade.
@@ -1677,6 +1684,11 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         "access_control": {
             "configured": configured,
             "request_authenticated": authenticated,
+            # D244 : cf. le bloc du refus anonyme ci-dessus. Servis AUX DEUX
+            # endroits, sinon la bascule ne serait observable que par un
+            # appelant déjà authentifié — donc pas du tout avant l'étape 3.
+            "owner_configured": owner_access.configure(),
+            "owner_authenticated": owner_access.requete_authentifiee(request),
         },
         "sources": sources,
         "cache": {"redis_connected": cache_connected},

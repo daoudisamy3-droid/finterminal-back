@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 163 |
+| Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
 | Modules de `app/services/` | 190 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 5 |
+| Modules sans fiche de décision (`docs/*.md`) | 6 |
 
 ## Routes HTTP
 
@@ -18,6 +18,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|---|
 | `/` | GET | `app.main` |
 | `/api/v1/agenda` | GET | `app.routes.agenda` |
+| `/api/v1/auth/login` | POST | `app.routes.auth` |
+| `/api/v1/auth/logout` | POST | `app.routes.auth` |
 | `/api/v1/exclusions/check` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions/sources` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions` | GET | `app.routes.exclusions` |
@@ -602,6 +604,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
+| `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |

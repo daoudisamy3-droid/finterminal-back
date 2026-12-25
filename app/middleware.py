@@ -21,6 +21,8 @@ import secrets
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
+
+from app import owner_access
 from starlette.types import ASGIApp
 
 from app import config
@@ -245,6 +247,38 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
         self.header_name = header_name
 
     async def dispatch(self, request: Request, call_next) -> Response:
+        # D244, étape 1 — ON JOURNALISE, ON NE REFUSE PAS ENCORE.
+        #
+        # Les 43 routes personnelles (DÉRIVÉES du module qui les sert, cf.
+        # `app/owner_access.py`) n'ont aujourd'hui que la clé partagée pour
+        # barrière, et le dépôt dit lui-même qu'elle part dans le bundle du
+        # front. L'étape 3 les refusera ; refuser DÈS MAINTENANT mettrait le
+        # terminal hors service jusqu'au déploiement du front, qui n'envoie
+        # pas encore l'identifiant.
+        #
+        # Cette trace est le seul livrable de l'étape 1, et elle a un usage
+        # précis : après le déploiement du front, un journal SILENCIEUX est ce
+        # qui autorise l'étape 3. Un journal encore bavard dira que le front
+        # n'envoie rien — le défaut exact qui avait fait valider à tort
+        # l'étape 2 de la clé partagée.
+        #
+        # **EN TÊTE, AVANT TOUTE SORTIE ANTICIPÉE, et c'est un test qui l'a
+        # imposé.** Placée à la fin de `dispatch`, la trace ne s'écrivait pas
+        # quand `FINTERMINAL_API_KEY` est absente : le `return` de la ligne
+        # « not configured » passe avant. Donc rien n'était journalisé
+        # PRÉCISÉMENT dans le cas où tout est ouvert — l'inverse de ce qu'on
+        # veut voir.
+        if owner_access.est_chemin_personnel(
+            request
+        ) and not owner_access.requete_authentifiee(request):
+            logger.warning(
+                "D244 : %s %s servie SANS identifiant propriétaire "
+                "(configuré=%s)",
+                request.method,
+                request.url.path,
+                owner_access.configure(),
+            )
+
         configured = self.expected_key is not None
         state = (
             presented_key_state(

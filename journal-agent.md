@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 14:20 UTC — pilote local (Opus) : D245 terminée (`#1347`), `#1345` complétée
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1345` (D254, ouverte à 13:50 sans corps ni entrée de journal) en CI ; aucun ticket `arbitrage` ; verrou posé 13:52, retiré à la fin.
+- **Choix** : dernière ligne livrée = F162 (front), donc alternance vers le back : première dette `PRÊT` = D245, reste F61.
+- **Mesuré** (`docs/phase0/d245-bornes-authorize.md`) : le SDK acceptait `state`/`code_challenge` de 1 Mo et toute `resource` ; Starlette lisait 4 096 Ko urlencodés ; défi vérifiable = toujours 43 car. (10 000 tirages) ; plus lourd corps légitime 1 351 o.
+- **Fait** : `#1347` — bornes dans `authorize()` (state ≤ 1 Ko, défi S256 43 car., ressource = URL MCP par la même `is_mcp_audience` que le middleware), corps OAuth ≤ 16 Ko (413). 34 tests neufs ; fixtures OAuth corrigées (« challenge-pkce » n'était pas vérifiable). D245 → `LIVRÉ`, dettes 38 → 37. CI verte, `clean`.
+- **`#1345`** : CI verte, `clean` ; corps vide remplacé par un vrai corps avec « Pour Daoudi ».
+- **Piège** : le `.venv` du pilote avait encore FastAPI 0.115.0 / Starlette 0.38.6 après `#1325` ; remis à l'épingle (`pip install fastapi==0.115.14`).
+- **Prêtes** : `#1345`, `#1347`. Rien fusionné (le pilote s'en charge).
+- **Suite** : alternance vers le front, F163.
+
 ## 2026-12-25 13:10 UTC — pilote local (Sonnet) : F162 codée côté front, `front#315` verte
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; verrou posé 12:18, retiré à la fin.

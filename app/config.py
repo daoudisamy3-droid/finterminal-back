@@ -69,6 +69,57 @@ CORS_ALLOWED_ORIGINS: list[str] = [
     if origin.strip()
 ] or _DEFAULT_CORS_ORIGINS
 
+# --- D254 (F52) : le serveur MCP et le rebinding DNS ------------------------
+#
+# `FastMCP` était construit sans `transport_security`, donc sans contrôle de
+# l'en-tête `Host`. L'attaque visée n'est PAS la production : un attaquant ne
+# peut pas faire pointer le domaine Railway sur autre chose. Elle vise
+# l'INSTANCE LOCALE — une page web que la victime ouvre fait résoudre son
+# propre domaine vers 127.0.0.1, puis appelle `/mcp` ; le navigateur envoie
+# alors `Host: attaquant.example`. Et sur un poste de développement, aucune
+# clé n'étant configurée, `SharedKeyMiddleware` est inerte : le portefeuille
+# est lisible. C'est la dégradation gracieuse du dépôt, retournée contre lui.
+#
+# Mesuré dans la bibliothèque (`mcp.server.transport_security`) avant de
+# choisir ces valeurs, parce qu'une erreur ici coupe le connecteur :
+#
+#   `_validate_host` : un `Host` ABSENT est REFUSÉ ; le motif `hôte:*`
+#       accepte n'importe quel port.
+#   `_validate_origin` : un `Origin` ABSENT est ACCEPTÉ — c'est le cas d'un
+#       appel serveur à serveur, donc le connecteur claude.ai passe.
+#
+# `RAILWAY_PUBLIC_DOMAIN` est lu EN PREMIER : Railway l'injecte, donc le vrai
+# domaine entre tout seul et un changement de domaine ne casse rien. Le
+# littéral reste en secours, pour le cas où la variable ne serait pas injectée.
+# Et `MCP_ALLOWED_HOSTS` surcharge tout : si l'hôte servi diffère, la panne se
+# répare par une variable, sans déploiement de code.
+_DOMAINE_RAILWAY = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip()
+MCP_ALLOWED_HOSTS: list[str] = [
+    hote.strip()
+    for hote in os.getenv("MCP_ALLOWED_HOSTS", "").split(",")
+    if hote.strip()
+] or (
+    ([_DOMAINE_RAILWAY, f"{_DOMAINE_RAILWAY}:*"] if _DOMAINE_RAILWAY else [])
+    + [
+        "finterminal-back-production.up.railway.app",
+        "finterminal-back-production.up.railway.app:*",
+        "localhost",
+        "localhost:*",
+        "127.0.0.1",
+        "127.0.0.1:*",
+        "testserver",  # le `TestClient` de Starlette
+    ]
+)
+
+# Les origines du front, plus celle du connecteur. Un `Origin` absent passe
+# déjà (cf. ci-dessus) : cette liste ne sert qu'aux appels de navigateur.
+MCP_ALLOWED_ORIGINS: list[str] = [
+    origine.strip()
+    for origine in os.getenv("MCP_ALLOWED_ORIGINS", "").split(",")
+    if origine.strip()
+] or [*CORS_ALLOWED_ORIGINS, "https://claude.ai"]
+
+
 # --- OAuth du connecteur claude.ai ------------------------------------------
 #
 # Le formulaire « Ajouter un connecteur personnalisé » de claude.ai n'accepte
@@ -1242,3 +1293,6 @@ if API_SHARED_KEY is None:
         "l'API répond à tout appelant"
     )
 logger.info("CORS restreint à : %s", ", ".join(CORS_ALLOWED_ORIGINS))
+# D254 : la liste effective est JOURNALISÉE, comme celle du CORS. Un refus de
+# `Host` se diagnostique en lisant le démarrage, pas en devinant.
+logger.info("MCP, hôtes permis : %s", ", ".join(MCP_ALLOWED_HOSTS))

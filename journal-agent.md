@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 21:15 UTC — pilote local (Sonnet) : #1365, #1366, #1367 réparées, toutes vertes
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 19:30, retiré à la fin.
+- **Constat** : #1365 (D274), #1366 (D273), #1367 (D271) `dirty` après la fusion de #1364 ; #1366 et #1367 n'avaient jamais eu de CI.
+- **Fait** : `main` fusionnée dans les trois (lignes de file et compteurs régénérés, dettes ouvertes 26 une fois les trois fusionnées). #1366 : CI rouge sur six tests — la fiche fiscale refuse de juger tant que la cotation est inconnue (contrat de D273), donc ses tests donnent la cotation de leurs ordres ; la notice D263 nomme le statut au lieu de réclamer D269 ; inventaire régénéré. #1367 est empilée sur #1366 : D273 y est fusionné.
+- **Mesure** : pytest + etat verts sur les trois têtes.
+- **Ordre de fusion** : #1365, puis #1366, puis #1367 ; chaque fusion peut rendre la suivante `dirty` sur les lignes de file (régénérer, ne pas résoudre à la main).
+
 ## 2026-12-25 19:30 UTC — pilote local (Sonnet) : #1363 (D269) de nouveau réparée après #1364
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 19:08, retiré 19:30.

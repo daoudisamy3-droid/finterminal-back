@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 554 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 555 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 617 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 38 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -987,7 +987,7 @@
     { "ref": "F159", "type": "lot", "titre": "Front : dire qu'un trimestre dure 16 semaines", "etat": "LIVRÉ", "pr": "front#311", "note": "Fiche d'une action, Fondamentaux : le premier trimestre de Kroger porte « 16 semaines », et le chiffre de Yahoo est retrouvé en face. Cas : KR, 46,1 Md$ au 23/05/2026." },
     { "ref": "F160", "type": "lot", "titre": "Front : dire sous une ligne vide que Yahoo ne la publie plus", "etat": "LIVRÉ", "pr": "front#312", "note": "Fiche d'une action, Fondamentaux : la ligne « Chiffre d'affaires » vide dit que Yahoo ne la publie plus. Cas : EOG 2025, 22,58 Md$ de revenu d'exploitation non montrés à sa place." },
     { "ref": "F161", "type": "lot", "titre": "Front : dire qu'une ligne du fonds fictif attend un taux de change", "etat": "LIVRÉ", "pr": "front#313", "note": "Page Fonds : une ligne fictive qui attend un taux de change le dit sous la ligne, sans inventer de cause. Aucune ligne réelle dans ce cas au 21/12." },
-    { "ref": "F162", "type": "lot", "titre": "Front : montrer le taux de réussite avant frais à côté du net, page Fonds", "etat": "PRÊT", "pr": "—", "note": "Page Fonds : afficher le chiffre avant frais à côté du chiffre après frais, comme tu l'as demandé (#1317)." },
+    { "ref": "F162", "type": "lot", "titre": "Front : montrer le taux de réussite avant frais à côté du net, page Fonds", "etat": "LIVRÉ", "pr": "front#315", "note": "Page Fonds : afficher le chiffre avant frais à côté du chiffre après frais, comme tu l'as demandé (#1317)." },
     { "ref": "F163", "type": "lot", "titre": "Front : ne plus déduire la devise des comptes de celle de la cotation (ADR)", "etat": "PRÊT", "pr": "—", "note": "La fiche de Novo Nordisk affiche ses comptes en dollars alors qu'ils sont en couronnes danoises (7 fois trop)." },
     { "ref": "F164", "type": "lot", "titre": "Front : dire pourquoi un ratio manque quand le back le retire pour devises mélangées", "etat": "PRÊT", "pr": "—", "note": "Sur NVO, sept ratios s'affichent « — » sans dire que c'est à cause du mélange dollars/couronnes." },
     { "ref": "F165", "type": "lot", "titre": "Front : les dividendes de la fiche (comparaison N-1, « versé », prochain, frise, croissance)", "etat": "PRÊT", "pr": "—", "note": "Plusieurs petites erreurs sur les dividendes d'une action : mauvaise comparaison, « versé » trop tôt, prochain dividende mal choisi." },

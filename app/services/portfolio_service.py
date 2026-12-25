@@ -27,6 +27,7 @@ from app.db.models import Transaction, Universe
 from app.exceptions import NotAFundError, TickerNotFoundError
 from app.models.universe import SECTOR_TAXONOMY, clean_sector
 from app.services import benchmark_composition as BC
+from app.services import currency_compare
 from app.services.dividend_reconciliation import (
     DETACHMENT_STATUS_VALUES,
     DIVIDENDS_STATUS_VALUES,
@@ -175,12 +176,27 @@ logger = logging.getLogger(__name__)
 # comme le faisaient déjà les flux du XIRR, `all_lines` et le pont de
 # performance. Mesuré sur le portefeuille réel : -1,58 % sur RIO, +1,71 % sur
 # EOG. Changement de contrat, bump documentaire.
-SUMMARY_SHAPE_VERSION = "v20"
+SUMMARY_SHAPE_VERSION = "v21"
 
 REASON_SPLIT_PLAN = "split_plan_unavailable"
 REASON_SPLIT_SCALE = "split_scale_unknown"
 REASON_PRICE = "price_unavailable"
 REASON_FX = "fx_unavailable"
+#: D271 — la devise de la POSITION (celle de ses ordres) ne correspond pas à
+#: celle de la COTATION, d'où vient le prix. `qty × price` serait alors un
+#: montant dans la devise de la place, servi sous l'étiquette de l'ordre.
+#:
+#: Latent sur le portefeuille d'aujourd'hui, vérifié le 2026-12-25 : les six
+#: lignes de titres portent une seule devise chacune, cohérente avec leur
+#: cotation (RIO et EOG en USD sur NYSE, AIXA en EUR sur XETRA). Il devient
+#: atteignable dès qu'une ligne cotée ailleurs est achetée dans une devise que
+#: le courtier convertit — et `TRANSACTION_CURRENCIES` n'accepte justement que
+#: EUR et USD, donc TOUTE cotation hors de ces deux-là produirait l'écart.
+REASON_CURRENCY = "quote_currency_differs_from_position_currency"
+#: D271 — deux devises d'ordre sur la même ligne : les totaux NATIFS du moteur
+#: sortent `null`, donc il n'y a pas de coût de base dans une unité connue à
+#: comparer à la valeur de marché. Les totaux en EUROS restent justes.
+REASON_CURRENCY_MIXED = "order_currencies_mixed"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -301,6 +317,19 @@ async def load_positions(
     return [
         {**p, "split_plan_unavailable": True} if p["ticker"] in failed else p for p in positions
     ]
+
+
+def _devise_cotee(info: Mapping[str, Any] | None) -> str | None:
+    """La devise de cotation d'un `.info`, ou `None`. JAMAIS la chaîne vide.
+
+    Et JAMAIS `.upper()` : `GBp` et `GBP` ne diffèrent que par une minuscule,
+    et c'est tout ce qui sépare un penny d'une livre (D273).
+    """
+    brute = (info or {}).get("currency")
+    if brute is None:
+        return None
+    texte = str(brute).strip()
+    return texte or None
 
 
 async def load_quote_currencies(
@@ -887,6 +916,11 @@ class PortfolioService:
             "market_state": None,
             "traded_at": None,
             "previous_close": None,
+            # D271 : la devise de COTATION, lue dans le MÊME `.info` que le
+            # prix. Aucun appel de plus, et surtout aucun désaccord possible
+            # entre le prix et sa devise — c'est la règle que `total_return`
+            # applique déjà à `history_metadata`.
+            "quote_currency": None,
         }
         try:
             info = await self.yfinance.get_quote_snapshot(quote_ticker)
@@ -916,8 +950,13 @@ class PortfolioService:
                     info.get("regularMarketTime") or None if key in _LIVE_PRICE_KEYS else None
                 ),
                 "previous_close": info.get("regularMarketPreviousClose"),
+                "quote_currency": _devise_cotee(info),
             }
-        return {**empty, "market_state": market_state}
+        return {
+            **empty,
+            "market_state": market_state,
+            "quote_currency": _devise_cotee(info),
+        }
 
     async def _split_scale_reason(
         self,
@@ -1732,7 +1771,15 @@ class PortfolioService:
 
         for pos in computed["open_positions"]:
             ticker = pos["ticker"]
-            currency = (pos["currency"] or "EUR").upper()
+            # D271 : DEUX lectures de la même colonne, et elles ne servent pas
+            # à la même chose. `currency` est normalisée parce qu'elle sert de
+            # CLÉ dans `spot_to_eur`, qui ne porte que `EUR` et `USD`.
+            # `devise_position` est la valeur BRUTE, parce que la comparaison à
+            # la cotation se joue sur la CASSE : `GBp` et `GBP` ne diffèrent que
+            # par une minuscule (D273). Normaliser avant de comparer effacerait
+            # exactement ce qu'on cherche à voir.
+            devise_position = pos["currency"]
+            currency = (devise_position or "EUR").upper()
             qty = pos["quantity_held"]
             pru = pos["pru"]
             invested_native = pos["total_invested_native"]
@@ -1759,16 +1806,42 @@ class PortfolioService:
                 split_reason = await self._split_scale_reason(
                     ticker, quote, splits.get(ticker), first_order
                 )
+            # D271 — LA DEVISE DU PRIX CONTRE CELLE DE LA POSITION.
+            #
+            # `qty × price` est un montant dans la devise de la COTATION, servi
+            # sous l'étiquette `currency`, celle des ORDRES. Les deux
+            # coïncident sur les six lignes d'aujourd'hui, et rien ne le
+            # vérifiait. `unknown` ne bloque PAS : la devise de cotation est un
+            # confort de contrôle, pas une condition de service — une source
+            # muette sur ce champ ne doit pas vider le portefeuille.
+            statut_devise = currency_compare.compare(
+                quote.get("quote_currency"), devise_position
+            )
+            devise_reason = (
+                REASON_CURRENCY
+                if statut_devise
+                not in (currency_compare.MATCH, currency_compare.UNKNOWN)
+                else None
+            )
             valuation_reason = (
                 split_reason
                 if split_reason is not None
                 else REASON_PRICE
                 if price is None
+                else devise_reason
+                if devise_reason is not None
+                else REASON_CURRENCY_MIXED
+                if invested_native is None
                 else REASON_FX
                 if rate_now is None
                 else None
             )
-            if price is not None and split_reason is None:
+            if (
+                price is not None
+                and split_reason is None
+                and devise_reason is None
+                and invested_native is not None
+            ):
                 current_value_native: float | None = qty * price
                 capital_pnl_native: float | None = current_value_native - invested_native
             else:
@@ -1789,11 +1862,21 @@ class PortfolioService:
             )
             total_return_pct = self._pct(total_return_native, invested_native)
 
-            invested_eur = (
-                invested_native * weighted_buy_fx
-                if weighted_buy_fx is not None
-                else None
-            )
+            # D271 : l'arithmétique d'origine est GARDÉE TELLE QUELLE sur une
+            # ligne à devise unique — au bit près, donc aucun chiffre servi ne
+            # bouge. Elle n'est remplacée que là où elle ne peut plus
+            # s'appliquer : `invested_native` est `null` sur un mélange de
+            # devises d'ordre, et `None × taux` lève. Le moteur sert alors
+            # `cost_basis_eur`, converti achat par achat au change de son jour,
+            # qui est exactement ce que cette multiplication reconstruisait.
+            if invested_native is not None:
+                invested_eur = (
+                    invested_native * weighted_buy_fx
+                    if weighted_buy_fx is not None
+                    else None
+                )
+            else:
+                invested_eur = pos.get("cost_basis_eur")
 
             current_value_eur: float | None = None
             fx_effect_eur: float | None = None
@@ -1851,6 +1934,22 @@ class PortfolioService:
                     "company": pos["company"],
                     "isin": pos["isin"],
                     "currency": currency,
+                    # D271 — `currency` est celle des ORDRES, le prix est dans
+                    # celle de la COTATION, et les deux sont servies côte à
+                    # côte avec le statut de leur couple. `match` : les deux
+                    # coïncident. `unknown` : la source n'a pas servi de devise
+                    # de cotation, ce n'est PAS un accord mais ça ne bloque pas
+                    # la valorisation. Tout autre statut met
+                    # `valuation_unavailable_reason` et laisse les montants
+                    # natifs à `null`.
+                    "quote_currency": quote.get("quote_currency"),
+                    "currency_status": statut_devise,
+                    # Les devises d'ordre VUES sur la ligne. Plus d'une ⇒ les
+                    # totaux natifs du moteur n'ont pas d'unité et sortent
+                    # `null` ; les totaux en EUROS restent justes, chacun
+                    # converti au change de son propre jour d'ordre.
+                    "order_currencies": pos.get("order_currencies", []),
+                    "currency_mixed": bool(pos.get("currency_mixed")),
                     "quantity": qty,
                     "pru_native": pru,
                     "current_price_native": price,

@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 31 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 30 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -962,7 +962,7 @@
     { "ref": "D268", "type": "dette", "titre": "Unités : des écarts en points servis sous l'étiquette « percent », et un « % d'un % »", "etat": "PRÊT", "pr": "—", "note": "Plusieurs séries macro disent « pourcentage » pour ce qui est un écart en points." },
     { "ref": "D269", "type": "dette", "titre": "Unités : des saisies où 1 veut dire 100 %", "etat": "PRÊT", "pr": "—", "note": "Certains champs acceptent 1 en voulant dire 1 % mais le lisent comme 100 %." },
     { "ref": "D270", "type": "dette", "titre": "Unités : le screener mondial trie des capitalisations de devises différentes", "etat": "PRÊT", "pr": "—", "note": "Le screener mondial classe des capitalisations en yens, en euros et en dollars comme si c'était la même monnaie." },
-    { "ref": "D271", "type": "dette", "titre": "Unités : la devise d'une position n'est jamais comparée à celle de sa cotation (latent)", "etat": "PRÊT", "pr": "—", "note": "Si un jour une ligne est saisie dans une autre devise que sa cotation, risque et performance seraient faux sans prévenir." },
+    { "ref": "D271", "type": "dette", "titre": "Unités : la devise d'une position n'est jamais comparée à celle de sa cotation (latent)", "etat": "LIVRÉ", "pr": "—", "note": "Deux défauts, pas un. ATTEIGNABLE : deux devises d'ordre sur un titre étaient additionnées sans conversion — 100 × 10 USD + 50 × 11 EUR servaient 1 550,0 et un PRU de 10,33 sous l'étiquette du DERNIER ordre. C'est le PREMIER qui nomme la ligne désormais, les totaux natifs sortent null sur un mélange, les totaux en euros restent servis. LATENT : la devise de cotation est enfin comparée à celle des ordres, lue dans le même .info que le prix. « unknown » ne bloque pas. Et la table des sous-unités, que D273 avait recopiée sans voir celle de risk_metrics, n'existe plus qu'une fois. Rien ne bouge sur le portefeuille réel." },
     { "ref": "D272", "type": "dette", "titre": "Unités : un taux de change saisi à l'envers est accepté sans contrôle", "etat": "PRÊT", "pr": "—", "note": "L'API accepterait un taux euro/dollar saisi à l'envers : sans danger aujourd'hui, mais aucun garde-fou." },
     { "ref": "D273", "type": "dette", "titre": "Unités : rapprochement des dividendes et fiche fiscale sans contrôle de devise (latent)", "etat": "LIVRÉ", "pr": "—", "note": "Trois devises dans un seul quotient, et le troisieme cote du triangle n etait pas verifie." },
     { "ref": "D274", "type": "dette", "titre": "Unités : signe de l'impôt CVM et signe du capex (latents)", "etat": "PRÊT", "pr": "—", "note": "Deux signes inversés possibles (impôt brésilien, investissements) qui ne touchent encore aucun chiffre servi." },

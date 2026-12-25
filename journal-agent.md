@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 22:35 UTC — pilote local (Opus) : F163-2 passe LIVRÉ (#1376)
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 22:27 UTC, retiré à la fin.
+- **Constat** : `front#317` (F163-2) fusionnée à 21:43 UTC ; une seule PR back ouverte, #1375 (D281, autre session), `pytest` en cours à 22:33 UTC. Son corps n'a pas de section « Pour Daoudi ».
+- **Fait** : #1376, F163-2 à `LIVRÉ` (`front#317`, `a31aa64`) dans la file et l'état, compteurs dérivés (lots 557/618), `--check` vert.
+- **Ensuite** : alternance, prochaine ligne back `PRÊT` (D281 est déjà prise par #1375) : D286 ou R89-1b selon l'ordre du tableau.
+
 ## 2026-12-25 22:50 UTC — pilote local (Sonnet) : #1373 (D243) et #1374 (D284) sans CI, relancées, vertes
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ; verrou posé 22:05 UTC, retiré à la fin.

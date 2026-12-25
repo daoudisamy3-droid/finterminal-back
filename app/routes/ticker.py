@@ -33,6 +33,7 @@ from app.exceptions import (
 )
 from app.mcp_server import relay_get
 from app.models.responses import ErrorResponse
+from app.services import fraction_inputs
 from app.models.universe import (
     LIST_COLUMNS,
     PEERS_MAX,
@@ -3513,6 +3514,45 @@ def _valuation_services(request: Request) -> tuple[Any, Any, Any, Any]:
     )
 
 
+def _refuse_an_ambiguous_fraction(**valeurs: float | None) -> None:
+    """D269 — refuse une saisie où « 1 » peut vouloir dire 1 % ou 100 %.
+
+    Les quatre paramètres visés sont en FRACTION et bornés à 1,0 par la route :
+    la bande douteuse est donc [0,5 ; 1,0], et elle est refusée en **422** avec
+    LES DEUX lectures nommées. Un refus qui dirait seulement « hors bornes »
+    laisserait l'appelant retaper la même valeur.
+
+    Mesuré en production le 2026-12-25, et c'est ce qui justifie le refus plutôt
+    qu'un drapeau : `revenue_growth=1` — la saisie de quelqu'un qui voulait 1 %
+    — sert EOG à **94 424,36 $ par action contre un cours de 147,72 $**, soit
+    une `margin_of_safety_pct` de **63 821 %**, en HTTP 200. Le payload porte
+    bien `overridden_by_caller`, mais il dit que l'appelant a imposé la valeur,
+    pas qu'elle est absurde. Doctrine du dépôt : on ne sert jamais un chiffre
+    qu'on sait probablement faux, MÊME flanqué d'un avertissement.
+
+    **`terminal_growth` n'est PAS gardé, et c'est mesuré.** Sa bande légitime
+    (jusqu'à `ERP_MAX` = 0,20) est tout entière sous le seuil, et surtout une
+    valeur trop haute y est déjà **plafonnée par le taux sans risque servi**,
+    plafonnement qui est un champ de la réponse (`capped_by_risk_free`,
+    `risk_free_cap`). L'ambiguïté y est donc visible sans garde ; en ajouter une
+    refuserait des valeurs que la route traite correctement.
+
+    **Le coût de cette garde sur `capex_pct_of_revenue` n'est PAS mesuré** : un
+    capex supérieur à 50 % du chiffre d'affaires existe (année de construction,
+    biotechnologie), et la distribution de ce ratio au-dessus de 0,5 sur
+    l'univers n'a pas été relevée. Le cas est NOMMÉ plutôt que supposé
+    inoffensif. Le jour où il gêne, le levier est la borne, pas la garde.
+    """
+    for nom, valeur in valeurs.items():
+        if valeur is None:
+            continue
+        if fraction_inputs.check_fraction(valeur) == fraction_inputs.AMBIGUOUS:
+            raise HTTPException(
+                status_code=422,
+                detail=fraction_inputs.fraction_message(nom, valeur),
+            )
+
+
 def _check_horizon(horizon_years: int) -> None:
     """422 AVANT tout appel sur un horizon hors liste.
 
@@ -3544,7 +3584,8 @@ async def get_cost_of_capital(
     cost_of_debt: float | None = Query(
         None, ge=0.0, le=0.5,
         description=(
-            "Coût de la dette imposé, en fraction. Utile pour un émetteur dont la "
+            "Coût de la dette imposé, **en FRACTION** : 0.037 vaut 3,7 %. Utile "
+            "pour un émetteur dont la "
             "charge d'intérêts n'est pas dans nos concepts (RIO) : le taux mesuré "
             "reste servi à côté."
         ),
@@ -3645,31 +3686,53 @@ async def get_discounted_cash_flow(
     terminal_growth: float | None = Query(
         None, ge=dcf.TERMINAL_GROWTH_MIN, le=dcf.ERP_MAX,
         description=(
-            "Croissance perpétuelle en fraction (0.02 = 2 %). Plafonnée par le "
-            "taux sans risque servi, et le plafonnement se voit dans la réponse."
+            "Croissance perpétuelle **en FRACTION** (0.02 = 2 %). Plafonnée par le "
+            "taux sans risque servi, et le plafonnement SE VOIT dans la réponse "
+            "(`capped_by_risk_free`, `risk_free_cap`) — c'est pourquoi ce "
+            "paramètre-ci n'a pas la garde d'ambiguïté de D269 : une valeur trop "
+            "haute y est déjà écrêtée visiblement, et une garde refuserait des "
+            "valeurs que la route traite correctement."
         ),
     ),
     equity_risk_premium: float | None = Query(
         None, ge=dcf.ERP_MIN, le=dcf.ERP_MAX,
-        description="Prime de risque actions imposée, en fraction.",
+        description=(
+            "Prime de risque actions imposée, **en FRACTION** : 0.0379 vaut 3,79 %. "
+            "Bornée à [0 ; 0.20], donc sans ambiguïté possible."
+        ),
     ),
     cost_of_debt: float | None = Query(
-        None, ge=0.0, le=0.5, description="Coût de la dette imposé, en fraction."
+        None, ge=0.0, le=0.5,
+        description=(
+            "Coût de la dette imposé, **en FRACTION** : 0.037 vaut 3,7 %. Borné à "
+            "[0 ; 0.50] — la borne haute est elle-même la limite de lisibilité."
+        ),
     ),
     revenue_growth: float | None = Query(
         None, ge=-0.5, le=1.0,
         description=(
-            "Croissance du chiffre d'affaires du scénario CENTRAL, en fraction. "
-            "Les scénarios bas et haut restent à ∓3 points de celui-ci."
+            "Croissance du chiffre d'affaires du scénario CENTRAL, **en FRACTION "
+            "par an** : 0.02 vaut 2 %. Une valeur de |v| ≥ 0.5 est refusée en 422 "
+            "comme ambiguë (D269) — saisie telle quelle, « 1 » vaudrait 100 % par "
+            "an sur toute la période. Les scénarios bas et haut restent à ∓3 "
+            "points de celui-ci."
         ),
     ),
     operating_margin: float | None = Query(
         None, ge=-1.0, le=1.0,
-        description="Marge opérationnelle du scénario central, en fraction.",
+        description=(
+            "Marge opérationnelle du scénario central, **en FRACTION** : 0.28 vaut "
+            "28 %. Une valeur de |v| ≥ 0.5 est refusée en 422 comme ambiguë (D269)."
+        ),
     ),
     capex_pct_of_revenue: float | None = Query(
         None, ge=0.0, le=1.0,
-        description="Capex / chiffre d'affaires du scénario central, en fraction.",
+        description=(
+            "Capex / chiffre d'affaires du scénario central, **en FRACTION** : 0.22 "
+            "vaut 22 %. Une valeur de |v| ≥ 0.5 est refusée en 422 comme ambiguë "
+            "(D269) — et le coût de ce refus sur ce paramètre-ci n'est PAS mesuré, "
+            "un capex au-dessus de 50 % du chiffre d'affaires existant réellement."
+        ),
     ),
     include_working_capital: bool = Query(
         False,
@@ -3691,7 +3754,8 @@ async def get_discounted_cash_flow(
     working_capital_pct_of_revenue: float | None = Query(
         None, ge=-1.0, le=1.0,
         description=(
-            "ΔBFR / chiffre d'affaires du scénario central, en fraction. N'a d'effet "
+            "ΔBFR / chiffre d'affaires du scénario central, **en FRACTION** : 0.01 "
+            "vaut 1 %. Une valeur de |v| ≥ 0.5 est refusée en 422 (D269). N'a d'effet "
             "que si `include_working_capital=true`. Sans lui, la moyenne des cinq "
             "derniers exercices est utilisée — un ΔBFR d'un seul exercice est un "
             "événement, pas un régime."
@@ -3738,6 +3802,12 @@ async def get_discounted_cash_flow(
     uniquement → 404 `out_of_coverage`. `horizon_years` hors {5, 10} → 422
     avant tout appel.
     """
+    _refuse_an_ambiguous_fraction(
+        revenue_growth=revenue_growth,
+        operating_margin=operating_margin,
+        capex_pct_of_revenue=capex_pct_of_revenue,
+        working_capital_pct_of_revenue=working_capital_pct_of_revenue,
+    )
     _check_horizon(horizon_years)
     _require_us_coverage(symbol, "DCF", reason=_SEC_DEPTH_REASON)
     edgar, yfsvc, risk, fred = _valuation_services(request)
@@ -3788,7 +3858,10 @@ async def get_equity_valuation(
     ),
     equity_risk_premium: float | None = Query(
         None, ge=dcf.ERP_MIN, le=dcf.ERP_MAX,
-        description="Prime de risque actions imposée, en fraction.",
+        description=(
+            "Prime de risque actions imposée, **en FRACTION** : 0.0379 vaut 3,79 %. "
+            "Bornée à [0 ; 0.20], donc sans ambiguïté possible."
+        ),
     ),
 ) -> dict[str, Any]:
     """DDM (Gordon inversé d'abord, Gordon, deux étapes) et residual income.

@@ -1575,7 +1575,25 @@ async def get_dca_projection(
 @router.get("/sizing")
 async def get_sizing(
     request: Request,
-    amount: float | None = Query(None, gt=0, description="montant envisagé, en USD"),
+    amount: float | None = Query(
+        None, gt=0,
+        description=(
+            "montant envisagé, **en USD**. D269 : nom conservé pour ne casser aucun "
+            "appelant, mais il ne porte PAS sa devise là où toutes les autres sommes "
+            "des routes portefeuille le font (`amount_eur` de /dca, "
+            "`break_even_amount_eur` de la fiche d'ordre). Préférer `amount_usd`, qui "
+            "dit la même chose en le nommant."
+        ),
+    ),
+    amount_usd: float | None = Query(
+        None, gt=0,
+        description=(
+            "montant envisagé, **en USD** — le même paramètre qu'`amount`, nommé. La "
+            "devise est bien USD et non EUR : le panier est valorisé aux `close_usd` "
+            "de l'`as_of` du bloc risque, la même valorisation que les σ. Donner les "
+            "deux avec des valeurs différentes sort en 422."
+        ),
+    ),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Taille selon la volatilité : poids cibles 1/σ, plafonds, montant plancher.
@@ -1602,7 +1620,8 @@ async def get_sizing(
     poussée de 10,28 % à son plafond. `binding`, `passes` et les totaux par
     secteur et par sous-jacent sont là pour que ça se voie, jamais corrigé.
 
-    `amount` (facultatif) ajoute le panier en actions ENTIÈRES, **en USD** et
+    `amount_usd` (facultatif, `amount` conservé en alias) ajoute le panier en
+    actions ENTIÈRES, **en USD** et
     aux clôtures de l'`as_of` du bloc risque — la même valorisation que les σ,
     jamais un mélange avec les prix de marché de `/summary`, dont l'écart est
     mesuré à 0,90 point. Il porte `min_amount`, le montant en dessous duquel la
@@ -1620,14 +1639,32 @@ async def get_sizing(
     underlying = {t: resolve_quote_ticker(t) for t in tickers}
     sizing = allocate(sigma_pct, sectors, underlying=underlying)
 
+    # D269 : `amount_usd` est le nom juste, `amount` est gardé pour les appelants
+    # existants. Deux valeurs DIFFÉRENTES sortent en 422 plutôt que d'en élire
+    # une : un alias qui choisit en silence est pire que pas d'alias du tout.
+    if (
+        amount is not None
+        and amount_usd is not None
+        and amount != amount_usd
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"amount = {amount:g} et amount_usd = {amount_usd:g} : deux valeurs "
+                "différentes pour le même montant. Les deux sont en USD ; n'en "
+                "donner qu'un seul."
+            ),
+        )
+    montant = amount_usd if amount_usd is not None else amount
+
     basket = None
-    if amount is not None:
+    if montant is not None:
         prices = {
             p["ticker"]: p.get("close_usd")
             for p in positions
             if isinstance(p.get("close_usd"), (int, float))
         }
-        basket = whole_shares(sizing["weights"], prices, amount)
+        basket = whole_shares(sizing["weights"], prices, montant)
     return {
         "shape_version": SIZING_SHAPE_VERSION,
         "as_of": risk.get("as_of"),

@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 32 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 31 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -960,7 +960,7 @@
     { "ref": "D266", "type": "dette", "titre": "Unités : les dividendes en euros du résumé sont convertis au taux d'achat moyen", "etat": "LIVRÉ", "pr": "—", "note": "Chaque dividende au change de SON jour. RIO -1,58 %, EOG +1,71 %, de signe oppose : total faux de 0,004 EUR seulement." },
     { "ref": "D267", "type": "dette", "titre": "Unités : le MIRR prend l'€STR (ACT/360 simple) pour un taux effectif ACT/365", "etat": "LIVRÉ", "pr": "—", "note": "L estr ACT/360 converti en annuel effectif avant le MIRR : 2,184890 -> 2,239885 % (5,5 pb), MIRR +3,172 pb." },
     { "ref": "D268", "type": "dette", "titre": "Unités : des écarts en points servis sous l'étiquette « percent », et un « % d'un % »", "etat": "PRÊT", "pr": "—", "note": "Plusieurs séries macro disent « pourcentage » pour ce qui est un écart en points." },
-    { "ref": "D269", "type": "dette", "titre": "Unités : des saisies où 1 veut dire 100 %", "etat": "PRÊT", "pr": "—", "note": "Certains champs acceptent 1 en voulant dire 1 % mais le lisent comme 100 %." },
+    { "ref": "D269", "type": "dette", "titre": "Unités : des saisies où 1 veut dire 100 %", "etat": "LIVRÉ", "pr": "—", "note": "revenue_growth=1 servait EOG a 94 424 $ contre un cours de 148 $ en HTTP 200. Deux conventions, deux seuils : 0,15 est douteux en pourcent, 1,0 en fraction." },
     { "ref": "D270", "type": "dette", "titre": "Unités : le screener mondial trie des capitalisations de devises différentes", "etat": "PRÊT", "pr": "—", "note": "Le screener mondial classe des capitalisations en yens, en euros et en dollars comme si c'était la même monnaie." },
     { "ref": "D271", "type": "dette", "titre": "Unités : la devise d'une position n'est jamais comparée à celle de sa cotation (latent)", "etat": "PRÊT", "pr": "—", "note": "Si un jour une ligne est saisie dans une autre devise que sa cotation, risque et performance seraient faux sans prévenir." },
     { "ref": "D272", "type": "dette", "titre": "Unités : un taux de change saisi à l'envers est accepté sans contrôle", "etat": "PRÊT", "pr": "—", "note": "L'API accepterait un taux euro/dollar saisi à l'envers : sans danger aujourd'hui, mais aucun garde-fou." },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 18:00 UTC — pilote local (Sonnet) : réparation de #1356 et #1355
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 16:41, retiré à la fin.
+- **Choix** : réparer les PR en panne avant toute étape neuve.
+- **Fait** : `#1356` (D266) était verte mais `dirty` après la fusion de `#1358` (conflit sur les compteurs de `etat-chantiers.json`) : `main` fusionné dans la branche, compteurs recalculés par le formateur (dettes 34), CI relancée, verte. `#1355` (D262) était rouge sur `test_inventory` : `docs/inventaire.md` ne listait pas le nouveau module `market_cap_basis` ; régénéré, test vert en local, CI relancée (environ 15 min).
+- **Prêtes (vertes)** : `#1356`, `#1357`, `#1351`. `#1355` à contrôler.
+- **Suite** : première ligne back `PRÊT`, puis F163-2 côté front.
+
 ## 2026-12-25 16:50 UTC — pilote local (Sonnet) : F163 passe LIVRÉ, F163-2 ouverte (`#1358`)
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; `#1349` et `#1354` déjà fusionnées ; `front#316` fusionnée à 16:26 UTC ; verrou posé 16:37, retiré à la fin.

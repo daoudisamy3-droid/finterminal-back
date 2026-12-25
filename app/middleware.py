@@ -182,7 +182,7 @@ async def verify_bearer(request: Request) -> str:
     if provider is None or not provider.storage_available():
         return _BearerVerdict.DENIED
 
-    from app.oauth_wiring import mcp_resource_url
+    from app.oauth_wiring import is_mcp_audience, mcp_resource_url
 
     expected_audience = mcp_resource_url()
     if expected_audience is None:
@@ -203,7 +203,7 @@ async def verify_bearer(request: Request) -> str:
     # RFC 8707. Un jeton sans audience n'est PAS un jeton « pour tout le
     # monde » : sans elle, rien ne le rattache à cette ressource plutôt qu'à
     # une autre, et c'est précisément ce que la spec interdit d'accepter.
-    if not token.resource or str(token.resource) != expected_audience:
+    if not is_mcp_audience(token.resource):
         logger.warning(
             "Jeton OAuth refusé : audience %r, attendue %r",
             token.resource,
@@ -352,3 +352,83 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
             )
 
         return await call_next(request)
+
+
+# --- D245 (F61) : un plafond de corps sur les trois routes du flux OAuth -----
+#
+# Mesuré (`docs/phase0/d245-bornes-authorize.md`) : le plafond de 1 Mo de
+# Starlette ne vise que le multipart ; un corps urlencodé de 4 Mo est lu en
+# entier, et ces trois routes sont anonymes par nature. Le plus lourd corps
+# légitime pèse 1 351 o (`/authorize` en POST, `state` à sa borne de 1 Ko) :
+# 16 Ko laissent douze fois cette marge.
+OAUTH_BODY_MAX_BYTES = 16 * 1024
+
+
+class OAuthBodyLimitMiddleware:
+    """Refuse en 413 un corps au-delà du plafond, AVANT que la route ne le lise.
+
+    ASGI pur, pas `BaseHTTPMiddleware` : il faut compter les octets au fil de
+    `receive`, y compris sans `Content-Length` (envoi par morceaux), et ne
+    jamais garder plus que le plafond en mémoire. Le corps accepté est rejoué
+    tel quel à la route.
+    """
+
+    def __init__(self, app: ASGIApp, max_bytes: int = OAUTH_BODY_MAX_BYTES) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http" or scope["path"] not in OAUTH_FLOW_PATHS:
+            await self.app(scope, receive, send)
+            return
+
+        declared = dict(scope["headers"]).get(b"content-length")
+        if declared is not None and (
+            not declared.isdigit() or int(declared) > self.max_bytes
+        ):
+            await self._refuse(scope, receive, send)
+            return
+
+        chunks: list[bytes] = []
+        size = 0
+        more = True
+        while more:
+            message = await receive()
+            if message["type"] != "http.request":
+                # Le client est parti : rien à servir.
+                return
+            body = message.get("body", b"")
+            size += len(body)
+            if size > self.max_bytes:
+                await self._refuse(scope, receive, send)
+                return
+            chunks.append(body)
+            more = message.get("more_body", False)
+
+        replayed = False
+
+        async def replay():
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {
+                    "type": "http.request",
+                    "body": b"".join(chunks),
+                    "more_body": False,
+                }
+            return await receive()
+
+        await self.app(scope, replay, send)
+
+    async def _refuse(self, scope, receive, send) -> None:
+        # La forme d'erreur d'OAuth (RFC 6749 §5.2), que le client lit au
+        # `/token` comme au `/authorize`.
+        response = JSONResponse(
+            status_code=413,
+            content={
+                "error": "invalid_request",
+                "error_description": f"corps au-delà de {self.max_bytes} octets",
+            },
+            headers={"Cache-Control": "no-store"},
+        )
+        await response(scope, receive, send)

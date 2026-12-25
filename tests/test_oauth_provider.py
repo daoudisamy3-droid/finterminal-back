@@ -44,7 +44,11 @@ SCHEMA = "oauth_test"
 CLIENT_ID = "finterminal-connector-de-test"
 CLIENT_SECRET = "secret-de-test"
 REDIRECT = "https://claude.ai/api/mcp/auth_callback"
-RESOURCE = "https://finterminal-back-production.up.railway.app/mcp"
+ISSUER = "https://finterminal-back-production.up.railway.app"
+RESOURCE = f"{ISSUER}/mcp"
+# D245 : le vrai haché S256 d'un vérificateur (RFC 7636, annexe B) ;
+# `authorize()` refuse un défi que `/token` ne saurait vérifier.
+CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 
 
 def run(coro):
@@ -79,6 +83,8 @@ def provider(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(config, "OAUTH_CLIENT_ID", CLIENT_ID)
     monkeypatch.setattr(config, "OAUTH_CLIENT_SECRET", CLIENT_SECRET)
     monkeypatch.setattr(config, "OAUTH_REDIRECT_URIS", [REDIRECT])
+    # D245 : `authorize()` compare `resource` à l'URL MCP, qui en dérive.
+    monkeypatch.setattr(config, "OAUTH_ISSUER_URL", ISSUER)
 
     engine = _engine()
     factory = async_sessionmaker(engine, expire_on_commit=False)
@@ -107,7 +113,7 @@ def _params(**overrides):
     base = dict(
         state="etat-opaque",
         scopes=["finterminal:read"],
-        code_challenge="challenge-pkce",
+        code_challenge=CHALLENGE,
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
         resource=RESOURCE,
@@ -196,7 +202,7 @@ def test_the_pending_request_is_not_usable_as_a_code(provider):
     loaded = run(provider.load_pending(pending))
     assert loaded is not None
     assert str(loaded.redirect_uri) == REDIRECT
-    assert loaded.code_challenge == "challenge-pkce"
+    assert loaded.code_challenge == CHALLENGE
     assert loaded.resource == RESOURCE
 
 
@@ -214,7 +220,7 @@ def _issue_code(provider, **overrides):
         scopes="finterminal:read",
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
-        code_challenge="challenge-pkce",
+        code_challenge=CHALLENGE,
         resource=RESOURCE,
         expires_at=_now() + AUTHORIZATION_CODE_TTL,
     )

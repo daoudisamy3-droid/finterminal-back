@@ -49,8 +49,12 @@ SCHEMA = "oauth_consent_test"
 CLIENT_ID = "finterminal-connector-de-test"
 CLIENT_SECRET = "secret-de-test"
 REDIRECT = "https://claude.ai/api/mcp/auth_callback"
-RESOURCE = "https://finterminal-back-production.up.railway.app/mcp"
+ISSUER = "https://finterminal-back-production.up.railway.app"
+RESOURCE = f"{ISSUER}/mcp"
 STATE = "etat-opaque-du-client"
+# D245 : `authorize()` refuse un défi que `/token` ne saurait vérifier. Celui-ci
+# est le vrai haché S256 d'un vérificateur, pas une chaîne qui en a l'air.
+CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 
 # Longue et distinctive : les tests de non-fuite cherchent cette chaîne dans
 # les journaux et dans les URL, et un mot court y produirait des coïncidences.
@@ -85,6 +89,8 @@ def provider(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(config, "OAUTH_CLIENT_SECRET", CLIENT_SECRET)
     monkeypatch.setattr(config, "OAUTH_REDIRECT_URIS", [REDIRECT])
     monkeypatch.setattr(config, "API_SHARED_KEY", KEY)
+    # D245 : `authorize()` compare `resource` à l'URL MCP, qui en dérive.
+    monkeypatch.setattr(config, "OAUTH_ISSUER_URL", ISSUER)
 
     engine = _engine()
     factory = async_sessionmaker(engine, expire_on_commit=False)
@@ -138,7 +144,7 @@ def _pending(provider, **overrides) -> str:
     base = dict(
         state=STATE,
         scopes=["finterminal:read"],
-        code_challenge="challenge-pkce",
+        code_challenge=CHALLENGE,
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
         resource=RESOURCE,
@@ -153,6 +159,33 @@ def _pending(provider, **overrides) -> str:
         return parse_qs(urlparse(target).query)["request"][0]
 
     return run(_go())
+
+
+def _stored_past_the_bounds(provider, **overrides) -> str:
+    """Range une demande SANS passer par les bornes de D245.
+
+    Depuis D245, `authorize()` refuse une ressource autre que l'URL MCP : la
+    ressource hostile de D247 n'atteint plus l'écran par ce chemin. L'échappement
+    de l'écran reste la seconde barrière — une ligne rangée avant le
+    déploiement, ou une borne relâchée un jour — et c'est elle que ces tests
+    gardent, donc on range la ligne derrière la première.
+    """
+    import secrets
+
+    from mcp.server.auth.provider import AuthorizationParams
+
+    base = dict(
+        state=STATE,
+        scopes=["finterminal:read"],
+        code_challenge=CHALLENGE,
+        redirect_uri=REDIRECT,
+        redirect_uri_provided_explicitly=True,
+        resource=RESOURCE,
+    )
+    base.update(overrides)
+    reference = secrets.token_urlsafe(32)
+    run(provider._store_pending(CLIENT_ID, reference, AuthorizationParams(**base)))
+    return reference
 
 
 def _query_of(location: str) -> dict[str, list[str]]:
@@ -314,7 +347,7 @@ def test_the_issued_code_is_redeemable_and_carries_the_pkce_challenge(
 
     loaded = run(_reload())
     assert loaded is not None
-    assert loaded.code_challenge == "challenge-pkce"
+    assert loaded.code_challenge == CHALLENGE
     # `str(...)` : le SDK type `redirect_uri` en `AnyUrl` pydantic, qui n'est
     # pas égal à la chaîne dont il vient.
     assert str(loaded.redirect_uri) == REDIRECT
@@ -569,7 +602,7 @@ def test_d247_the_resource_is_escaped_in_the_page_that_asks_for_the_key(
     client, provider
 ):
     """La mesure d'abord : ces caractères arrivent vraiment jusqu'ici."""
-    reference = _pending(provider, resource=HOSTILE)
+    reference = _stored_past_the_bounds(provider, resource=HOSTILE)
 
     response = client.get(CONSENT_PATH, params={"request": reference})
 
@@ -603,7 +636,7 @@ def test_d247_the_hostile_resource_survives_pydantic_untouched(provider):
 
 def test_d247_an_error_page_still_shows_the_resource_escaped(client, provider):
     """Le second chemin : après une clé refusée, la page est REBÂTIE."""
-    reference = _pending(provider, resource=HOSTILE)
+    reference = _stored_past_the_bounds(provider, resource=HOSTILE)
 
     response = client.post(
         CONSENT_PATH, data={"request": reference, "key": "mauvaise"}

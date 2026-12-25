@@ -67,6 +67,18 @@ def mcp_resource_url() -> str | None:
     return f"{config.OAUTH_ISSUER_URL}{MCP_PATH}"
 
 
+def is_mcp_audience(resource: object) -> bool:
+    """`resource` désigne-t-elle CE serveur MCP ? Égalité stricte, rien d'autre.
+
+    Une seule comparaison pour les deux portes : `/authorize` (D245) refuse
+    une demande dont le jeton serait de toute façon refusé, et le middleware
+    refuse le jeton. Deux comparaisons écrites à part finiraient par accepter
+    à l'entrée ce que la sortie refuse — une ligne rangée pour rien.
+    """
+    expected = mcp_resource_url()
+    return expected is not None and bool(resource) and str(resource) == expected
+
+
 def attach_oauth(app: Any) -> bool:
     """Monte les routes du flux OAuth. Rend `False` si la configuration est incomplète.
 

@@ -533,7 +533,11 @@ async def valuation_history(
         )
     keys: tuple[str, ...] = multpl.SERIES_KEYS
     if series:
-        requested = tuple(k.strip().upper() for k in series.split(",") if k.strip())
+        # D251 (F29) : DEDUPLIQUE, en gardant l'ordre. Meme defaut que
+        # `blocks=` de /morning-note : la cle est valide, c'est la REPETITION
+        # qui multipliait le travail et le poids de la reponse.
+        requested = tuple(dict.fromkeys(
+            k.strip().upper() for k in series.split(",") if k.strip()))
         unknown = [k for k in requested if k not in multpl.SERIES]
         if unknown:
             raise HTTPException(

@@ -1194,6 +1194,69 @@ def _with_schedule(
     return entry
 
 
+# --------------------------------------------------------------------------
+# D249 — UN SEUL calcul de `freshness` par minute, et UN SEUL à la fois.
+#
+# Mesuré par l'audit du 2026-12-19 (F20) : un appel anonyme de `/api/v1/health`
+# lance une trentaine de requêtes SQL sans cache, dont plusieurs parcours
+# complets d'`universe`. L'endpoint est exempté de la clé partagée — c'est
+# délibéré et documenté — donc n'importe qui peut les déclencher en boucle.
+#
+# **Le throttle est dans la ROUTE, pas dans `_freshness`**, et ce n'est pas un
+# détail d'implémentation : onze fichiers de test appellent `_freshness` avec
+# leur propre faux moteur et attendent un calcul NEUF à chaque fois. Un cache
+# posé dans la fonction les ferait se contaminer entre eux, ce qui est
+# exactement la forme de faux vert que ce dépôt proscrit.
+#
+# **Soixante secondes, et pas plus de zèle que ça** : ces jeux se rafraîchissent
+# au mieux une fois par jour, donc une minute n'a aucun effet observable sur ce
+# qui est servi. C'est un plafond de COÛT, pas une mise en cache de donnée.
+#
+# **Le verrou fait le « un seul à la fois ».** Sans lui, quinze appels arrivant
+# sur un cache froid calculeraient quinze fois : le TTL seul ne protège que
+# l'appel QUI SUIT, jamais la rafale. Le cache est relu SOUS le verrou, parce
+# qu'un autre appel a pu le remplir pendant l'attente.
+# --------------------------------------------------------------------------
+_FRESHNESS_TTL_SECONDS = 60
+_FRESHNESS_LOCK = asyncio.Lock()
+_freshness_cache: tuple[datetime, dict[str, Any]] | None = None
+
+
+def vider_cache_freshness() -> None:
+    """Vide le cache de `freshness`. **Pour les tests, et conftest l'appelle.**
+
+    Sans elle, deux tests qui appellent la route à moins d'une minute d'écart
+    partageraient un payload bâti sur le faux moteur du PREMIER.
+    """
+    global _freshness_cache
+    _freshness_cache = None
+
+
+def _freshness_encore_frais(now: datetime) -> dict[str, Any] | None:
+    frais = _freshness_cache
+    if frais is None:
+        return None
+    if (now - frais[0]).total_seconds() >= _FRESHNESS_TTL_SECONDS:
+        return None
+    return frais[1]
+
+
+async def _freshness_borne(now: datetime) -> dict[str, Any]:
+    """`_freshness`, au plus une fois par minute et jamais deux en parallèle."""
+    global _freshness_cache
+    deja = _freshness_encore_frais(now)
+    if deja is not None:
+        return deja
+    async with _FRESHNESS_LOCK:
+        # Relu SOUS le verrou : la rafale se résout ici, pas au TTL.
+        deja = _freshness_encore_frais(now)
+        if deja is not None:
+            return deja
+        payload = await _freshness(now=now)
+        _freshness_cache = (now, payload)
+        return payload
+
+
 async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
     """Âge de chaque jeu de `_FRESHNESS_SOURCES`. Ne lève jamais.
 
@@ -1227,6 +1290,9 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
             for name in _FRESHNESS_SOURCES
         }
     out: dict[str, Any] = {}
+    # D249 : les lignes dont un sous-bloc reste à bâtir, APRÈS la
+    # fermeture de la connexion. `(nom, bloc)`, jamais un appel.
+    a_completer: list[tuple[str, str]] = []
     # `scheduler_runs` est lue dans SA PROPRE connexion, et avant rien d'autre.
     # Sur asyncpg, une requête qui échoue (table absente) avorte la transaction
     # implicite de la connexion : la partager ferait échouer ensuite les cinq
@@ -1298,20 +1364,23 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     rows_in_scope = await _scope_rows(conn, name)
                     if rows_in_scope is not None:
                         entry["rows"] = rows_in_scope
+                # D249 : on NOTE, on n'APPELLE PAS. Les deux blocs ci-dessous
+                # ont besoin de LEUR PROPRE connexion (raison asyncpg, cf. le
+                # docstring de `_withdrawn_slices`) — et les demander ICI les
+                # ferait prendre une SECONDE connexion pendant qu'on tient
+                # celle-ci. Mesuré avant correctif : 2 connexions simultanées
+                # par appel. Le pool par défaut tient 5 + 10 ; au-delà de
+                # quinze appels anonymes concurrents, chacun garde la sienne et
+                # attend la suivante, donc plus personne n'avance. `/health`
+                # est exempté de la clé partagée : l'appelant n'a besoin de
+                # rien pour déclencher cela.
                 if (
                     name in _FRESHNESS_EXPECTED_ROWS
                     and entry["unavailable_reason"] == "no_rows"
                 ):
-                    entry["rows_expected"] = await _expected_rows(name)
+                    a_completer.append((name, "rows_expected"))
                 if name in _WITHDRAWN_UPSTREAM_TRACKED:
-                    # HORS de cette connexion, délibérément : la colonne peut
-                    # ne pas exister, et sur asyncpg une requête qui échoue
-                    # avorte la transaction implicite — les sept lignes
-                    # suivantes de la boucle tomberaient à cause d'un bloc
-                    # d'observabilité.
-                    withdrawn_block = await _withdrawn_slices(name, today)
-                    if withdrawn_block is not None:
-                        entry["withdrawn_slices"] = withdrawn_block
+                    a_completer.append((name, "withdrawn_slices"))
                 out[name] = _with_schedule(
                     entry,
                     name,
@@ -1327,6 +1396,26 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
             )
             for name in _FRESHNESS_SOURCES
         }
+
+    # D249 — LA CONNEXION DE LA BOUCLE EST FERMÉE ICI, et c'est tout l'objet du
+    # lot. Chacun de ces appels ouvre la sienne, comme avant ; ce qui change
+    # est qu'il n'en tient plus DEUX à la fois. `_with_schedule` mute et rend
+    # le même dictionnaire, donc `out[name]` EST l'entrée : la greffe ci-dessous
+    # produit exactement le payload d'avant.
+    #
+    # Hors du `try` ci-dessus, délibérément : les deux fonctions rendent `None`
+    # sur erreur et ne lèvent pas, mais si l'une venait à lever, la perte d'un
+    # bloc d'OBSERVABILITÉ ne doit pas emporter les huit lignes de fraîcheur.
+    for name, bloc in a_completer:
+        entry = out.get(name)
+        if entry is None:
+            continue
+        if bloc == "rows_expected":
+            entry["rows_expected"] = await _expected_rows(name)
+        else:
+            withdrawn_block = await _withdrawn_slices(name, today)
+            if withdrawn_block is not None:
+                entry["withdrawn_slices"] = withdrawn_block
     return out
 
 
@@ -1512,6 +1601,9 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
     sortants vers nos fournisseurs, et une sonde anonyme laisse un inconnu
     consommer nos quotas. L'état est public, la sonde ne l'est pas.
     """
+    # D249 : l'horloge est lue UNE fois, et elle sert aussi de borne au
+    # cache de `freshness`. Deux lectures donneraient deux bornes.
+    _maintenant = datetime.now(timezone.utc)
     configured = bool(getattr(request.state, "api_key_configured", False))
     authenticated = bool(getattr(request.state, "api_key_valid", False))
 
@@ -1525,6 +1617,42 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
                 "servi sans clé."
             ),
         )
+
+    # D249 — CE QUI EST SERVI SANS CLE : l'etat, et les deux booleens d'acces.
+    #
+    # Arbitre par Daoudi le 2026-12-25. Le rapport d'audit (F20) le demandait ;
+    # je m'en etais abstenu parce que cela change ce qu'un lecteur ANONYME
+    # recoit, et que sa surveillance pouvait en dependre. Elle n'en depend pas.
+    #
+    # **La regle est celle de `?deep`, a la ligne au-dessus, et pas une
+    # nouvelle.** `configured and not authenticated` : si AUCUNE cle n'est
+    # posee sur ce service, tout est servi. C'est la degradation gracieuse que
+    # tout ce depot applique — une variable absente desactive un controle, elle
+    # ne met jamais l'application par terre — et c'est aussi ce qui laisse un
+    # poste de developpement fonctionner sans rien configurer.
+    #
+    # **Et c'est un meilleur correctif de F20 que le plafond d'une minute** :
+    # un anonyme ne declenche plus AUCUNE des trente requetes SQL, au lieu
+    # d'en declencher trente une fois par minute. Le plafond reste, parce qu'il
+    # protege l'appelant AUTHENTIFIE, qui est celui du front et de l'agent.
+    #
+    # **Ce qui reste public est exactement ce qui rend la fermeture
+    # verifiable** : `access_control`, dont le docstring ci-dessus explique
+    # qu'il existe parce que le controle est invisible de l'exterieur. Le
+    # restreindre lui aussi aurait supprime le moyen de constater qu'il est en
+    # place. Et `/health` nu — le healthcheck de Railway — n'est pas touche.
+    if configured and not authenticated:
+        return {
+            "status": "ok",
+            "access_control": {
+                "configured": configured,
+                "request_authenticated": authenticated,
+            },
+            # Nomme le reste plutot que de le taire : un payload court sans
+            # explication se lit comme un service degrade.
+            "restricted": "shared_key_required",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
 
     cache = getattr(request.app.state, "cache", None)
     cache_connected = cache is not None and await cache.ping()
@@ -1556,7 +1684,7 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         # Âge des jeux RECONSTRUITS, servi sans `?deep` : il ne coûte aucun
         # appel sortant, seulement quatre `max()` sur notre propre base. C'est
         # la ligne 15 de `AUDIT_DATA.md` §5, et elle n'avait aucune réponse.
-        "freshness": await _freshness(),
+        "freshness": await _freshness_borne(_maintenant),
         # Le surveillant de `freshness`, servi à côté et non dedans : cf.
         # `_watchdog`.
         "watchdog": await _watchdog(),

@@ -580,12 +580,72 @@ def shares_concept_served(series: _Series) -> tuple[str, str | None]:
     return SHARES_DILUTED, "no_share_count"
 
 
+def _previous_in_one_split_basis(
+    series: _Series,
+    shares_concept: str,
+    year: int,
+    previous: Decimal | None,
+    splits: list[tuple[date, Decimal]] | None,
+) -> tuple[Decimal | None, Decimal | None, str | None]:
+    """Remet l'exercice précédent dans la base de split de l'exercice courant — D260.
+
+    **Le défaut qu'elle referme était SERVI en production.** Mesuré au MCP le
+    2026-12-25 : AAPL exercice 2018 rendait `change_pct` **+280,84 %** et
+    `direction: dilution` — c'est la division 4:1 du 2020-08-31, pas une
+    émission. Apple rachetait ses actions.
+
+    La cause est que **les deux nombres viennent de DEUX dépôts différents** :
+    l'exercice t−1 est repris en comparatif du rapport de t, l'exercice t dans
+    celui de t+1. Mesuré sur la série réelle :
+
+        2017 : 5 251 692 000, déposé 2019-10-31  (AVANT le split)
+        2018 : 20 000 435 000, déposé 2020-10-30 (APRÈS)
+
+    Un split entre les deux dépôts change donc la base **d'un seul des deux
+    nombres**, et le quotient est faux du rapport du split. C'est la règle que
+    `CLAUDE.md` écrit déjà pour l'Altman Z — « dès qu'un nombre d'actions daté
+    rencontre un prix rétro-ajusté, le produit est faux du ratio » — rencontrée
+    ici sur deux nombres d'actions plutôt que sur un prix.
+
+    **Rien n'est réécrit : `_split_factor` est le helper partagé**, déjà importé
+    par ce module et déjà employé plus haut pour la base de la capitalisation.
+    `quality_scores.c_shares` corrigeait exactement ce piège depuis toujours ;
+    ce site l'avait simplement omis. Une seconde écriture de l'ajustement serait
+    la divergence que le dépôt proscrit.
+
+    **Sans plan de splits, PAS de variation** — jamais la variation non
+    redressée. Un `null` nommé est honnête ; un chiffre faux de 280 points ne
+    l'est pas. Même choix que `c_shares`, pour la même raison.
+    """
+    if previous is None:
+        return None, None, None
+    point_now = series.point(shares_concept, year)
+    point_before = series.point(shares_concept, year - 1)
+    filed_now = (point_now or {}).get("filed")
+    filed_before = (point_before or {}).get("filed")
+    if not filed_now or not filed_before:
+        # Chemin yfinance : `filed` est `null` partout, donc aucun split n'est
+        # datable. La source y sert en revanche UNE SEULE base, la courante —
+        # il n'y a pas deux dépôts à raccorder. On compare tel quel.
+        return previous, None, None
+    if splits is None:
+        return None, None, "split_plan_unavailable"
+    if filed_now >= filed_before:
+        factor = _split_factor(splits, filed_before, filed_now)
+    else:
+        # Un comparatif déposé APRÈS le point courant : l'ajustement s'inverse,
+        # comme dans `c_shares`.
+        factor = 1 / _split_factor(splits, filed_now, filed_before)
+    return previous * Decimal(factor), Decimal(factor), None
+
+
 def shareholder_year(
     series: _Series,
     year: int,
     shares_concept: str,
     market_value: dict[str, Any] | None,
     market_value_reason: str | None,
+    splits: list[tuple[date, Decimal]] | None = None,
 ) -> dict[str, Any]:
     """Un exercice du bloc « rendement pour l'actionnaire »."""
     dividends = series.value("dividends_paid", year)
@@ -662,9 +722,16 @@ def shareholder_year(
 
     shares = series.value(shares_concept, year)
     previous = series.value(shares_concept, year - 1)
+    previous_adjusted, split_factor, change_reason = _previous_in_one_split_basis(
+        series, shares_concept, year, previous, splits
+    )
     change = None
-    if shares is not None and previous is not None and previous > 0:
-        change = _div(shares - previous, previous)
+    if (
+        shares is not None
+        and previous_adjusted is not None
+        and previous_adjusted > 0
+    ):
+        change = _div(shares - previous_adjusted, previous_adjusted)
     direction = None
     if change is not None:
         direction = "dilution" if change > 0 else ("accretion" if change < 0 else "stable")
@@ -698,8 +765,19 @@ def shareholder_year(
         "shares": {
             "concept": shares_concept,
             "value": float(shares) if shares is not None else None,
+            # `previous` reste le nombre TEL QUE DÉPOSÉ, et `previous_adjusted`
+            # celui qui a servi au calcul. Remplacer le premier cacherait le
+            # redressement ; ne servir que lui laisserait le lecteur refaire la
+            # division à la main et retomber sur le défaut.
             "previous": float(previous) if previous is not None else None,
+            "previous_adjusted": (
+                float(previous_adjusted) if previous_adjusted is not None else None
+            ),
+            "split_factor_between_filings": (
+                float(split_factor) if split_factor is not None else None
+            ),
             "change_pct": float(change * 100) if change is not None else None,
+            "change_unavailable_reason": change_reason,
             "direction": direction,
         },
     }
@@ -742,7 +820,12 @@ def compute_shareholder_returns(
             at="fiscal_year_end", period_end=_period_end(series, year),
             until=bound,
         )
-        rows.append(shareholder_year(series, year, concept, mv, reason))
+        rows.append(
+            shareholder_year(
+                series, year, concept, mv, reason,
+                splits=market.get("splits"),
+            )
+        )
 
     computed = sum(1 for r in rows if r["shareholder_yield"]["status"] == COMPUTED)
     if not rows:

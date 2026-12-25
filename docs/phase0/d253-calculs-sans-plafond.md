@@ -229,7 +229,77 @@ Le balayage secondaire de ce module (`close_on_or_before`, deux appels par
 cause du constat — mais il partage le lecteur corrigé et ne pouvait pas rester en
 arrière.
 
-## 6. Ce que ces lots ne touchent pas
+## 6. LOT 4 — les bornes à l'écriture, et une règle que le dépôt s'appliquait à moitié
+
+### 6.1 F40 — le change est résolu AVANT la purge, et cette règle était déjà écrite
+
+`/transactions/bulk` porte cette règle depuis la PR #58, et la présente comme
+« **la leçon de `/import`**, appliquée avant d'en avoir eu besoin ». **Elle
+n'avait jamais été appliquée à `/import` lui-même.** La boucle d'écriture
+appelait la BCE ligne par ligne, APRÈS le `delete`, donc avec la transaction
+ouverte et la table déjà vide pendant tout le temps du réseau.
+
+| mesuré le 2026-12-25 | valeur |
+|---|---:|
+| poids d'un classeur de 10 000 lignes | **345 Ko** (xlsx = XML compressé, ~35 o/ligne) |
+| poids de 50 000 lignes | 1,7 Mo |
+| pire cas d'appels BCE successifs, purge faite | **10 000** |
+
+**Ce n'est donc pas la taille du fichier qu'il faut borner** : un envoi de
+345 Ko suffit à tenir la seule table non reconstructible du dépôt vidée pendant
+des minutes. Deux corrections :
+
+1. **Une pré-passe `_resoudre_les_changes` avant la purge**, qui déduplique les
+   dates et ne juge rien (une date illisible reste refusée par la boucle, avec
+   son message et son compteur — dupliquer le jugement ferait deux comptes à
+   tenir). Après elle, la boucle d'écriture ne touche plus le réseau.
+2. **`MAX_IMPORT_ROWS = 10_000`, la MÊME valeur que `MAX_BULK_ROWS`**, et c'est
+   la raison de sa valeur : les deux routes écrivent dans la même table, et une
+   borne qui ne vaudrait que pour l'une ne borne rien. Les constantes restent
+   séparées (un service ne dépend pas d'une route) et **un test vérifie qu'elles
+   restent égales** — c'est la garantie, là où un import ne serait qu'un
+   raccourci.
+
+Le garde-fou est **prouvé en le cassant** : la pré-passe retirée,
+`test_le_change_est_resolu_AVANT_la_purge` échoue en nommant le journal.
+
+### 6.2 F62 — `id` borné par la COLONNE, et SQLite ne le reproduit pas
+
+`TransactionIn.id` était `gt=0` et **rien en haut**. Mesuré sur
+`Transaction.__table__.c.id` : la colonne est un **`INTEGER`** Postgres, donc
+**2 147 483 647** au maximum.
+
+**La borne est STRICTE, et c'est la conséquence qui le décide.** Un `id` ÉGAL au
+maximum est stockable — mais la route recale ensuite la séquence dessus
+(`sequence_reset_to`), et le `nextval` suivant dépasse la colonne. C'est la
+transaction d'**après** qui échoue, définitivement, loin de sa cause : le piège
+de `setval` que la restauration documente déjà, poussé d'un cran.
+
+| `id` proposé | réponse |
+|---:|---|
+| 2 147 483 646 | accepté |
+| **2 147 483 647** | **refusé (422)** |
+| 2 147 483 648 | refusé (422) |
+| 9 223 372 036 854 775 807 | refusé (422) |
+
+**SQLite, le moteur des tests, ne reproduit PAS cette contrainte** : il accepte
+des entiers 64 bits. Aucun test ne peut donc faire échouer la production par ce
+chemin — **la borne est la seule garde**, et c'est pour cela qu'elle est écrite
+dans le modèle plutôt que laissée à la base. Un test épingle cette mesure plutôt
+que de vérifier un comportement qu'il ne peut pas provoquer.
+
+Et la première question d'une garde neuve est ce qu'elle casse : **les deux
+lignes réelles du dump rejouées passent**.
+
+### 6.3 Ce que le lot 4 NE fait pas, et pourquoi
+
+| constat | état | raison |
+|---|---|---|
+| **F34 profondeur** | **non fait** | refuser un ordre antérieur à la première séance cotée demande une lecture RÉSEAU par ticker **dans la validation** ; aucune borne non-réseau n'est non arbitraire, et une borne arbitraire refuserait une saisie juste |
+| **F39** | non fait | `scripts/snapshot_estimates.py` est un script manuel ou de cron, pas une route : sa borne n'est pas un contrat d'API et appartient au lot des scripts |
+| **F50, F51** | non fait | la borne porte sur le **nombre de positions**, pas sur la profondeur (cf. §5 ter) : c'est une décision de produit, pas une correction |
+
+## 7. Ce que ces lots ne touchent pas
 
 | constat | ce qu'il demande | pourquoi pas ici |
 |---|---|---|
@@ -243,7 +313,7 @@ Les quatre derniers sont des **bornes à l'écriture**, et une borne change le
 contrat de l'API : elle se livre avec ses refus nommés et ses codes, dans un lot
 qui ne fait que ça.
 
-## 7. La garantie, et comment elle est vérifiée
+## 8. La garantie, et comment elle est vérifiée
 
 `tests/test_d253_balayages_quadratiques.py` (12 tests) compare chaque version en
 service à une **réimplémentation naïve recopiée dans le fichier de test** — celle

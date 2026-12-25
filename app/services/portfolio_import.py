@@ -53,6 +53,19 @@ _SHEET = "Transactions"
 # le nombre n'est jamais tronqué, seule la liste l'est, et elle le dit.
 _MAX_REPORTED_ERRORS = 20
 
+# D253 (F40) : le MÊME plafond que `POST /transactions/bulk`, et c'est la raison
+# de sa valeur — les deux routes écrivent dans la même table, et une borne qui ne
+# vaudrait que pour l'une des deux ne borne rien. `MAX_BULK_ROWS` n'est pas
+# importée depuis `app.routes.portfolio` pour ne pas faire dépendre un service
+# d'une route ; un test vérifie que les deux valeurs restent ÉGALES, ce qui est
+# la garantie là où un import ne serait qu'un raccourci.
+#
+# Mesuré le 2026-12-25 : un classeur de 10 000 lignes pèse 345 Ko (xlsx étant du
+# XML compressé, ~35 octets par ligne), 50 000 lignes 1,7 Mo. Ce n'est donc PAS
+# la taille du fichier que la borne protège, c'est le nombre d'allers-retours
+# réseau qu'il déclenche — voir `_resoudre_les_changes`.
+MAX_IMPORT_ROWS = 10_000
+
 _SENS_MAP = {
     "achat": "BUY",
     "buy": "BUY",
@@ -151,6 +164,45 @@ def _clean_str(value: Any) -> str | None:
     return s or None
 
 
+async def _resoudre_les_changes(
+    df: pd.DataFrame,
+    fx: FXService,
+    fx_cache: dict[date, tuple[float | None, str]],
+) -> None:
+    """Remplit `fx_cache` pour toutes les dates non-EUR du classeur.
+
+    Appelée AVANT la purge, et c'est tout l'intérêt : après elle, la boucle
+    d'écriture ne touche plus le réseau, donc la transaction ne reste pas
+    ouverte pendant des minutes d'allers-retours BCE.
+
+    **Les dates sont dédupliquées, et c'est la seule borne qui compte ici.** Un
+    classeur de 10 000 lignes réparties sur 3 000 séances coûte 3 000 appels et
+    non 10 000 ; le pire cas reste `MAX_IMPORT_ROWS` dates distinctes, et c'est
+    exactement pour cela que le plafond de lignes existe.
+
+    **Rien n'est jugé ici.** Une date illisible ou une devise non gérée est
+    refusée par la boucle d'écriture, avec son message et son compteur ; cette
+    pré-passe ne fait que DEMANDER les taux. Un taux absent reste absent —
+    `fx_cache` porte alors `None`, exactement comme avant, et c'est la boucle
+    qui en tire le refus (D63). Dupliquer le jugement ici ferait deux endroits
+    où une ligne peut être déclarée illisible, donc deux comptes à tenir.
+    """
+    dates: list[date] = []
+    vues: set[date] = set()
+    for _, row in df.iterrows():
+        devise = (_clean_str(row.get("currency")) or "EUR").upper()
+        if devise == "EUR" or devise not in TRANSACTION_CURRENCIES:
+            continue
+        jour = _to_date(row.get("date"))
+        if jour is None or jour in vues:
+            continue
+        vues.add(jour)
+        dates.append(jour)
+    for jour in dates:
+        resolved = await fx.get_eurusd_rate_at_date(jour)
+        eurusd, source = resolved if resolved else (None, "auto")
+        fx_cache[jour] = (FXService.usd_to_eur_rate(eurusd), source)
+
 async def import_from_excel(
     file_bytes: bytes, db: AsyncSession, fx: FXService, replace: bool = False
 ) -> dict[str, Any]:
@@ -164,6 +216,30 @@ async def import_from_excel(
 
     rename = {col: _COLUMN_MAP[_norm_header(col)] for col in df.columns if _norm_header(col) in _COLUMN_MAP}
     df = df.rename(columns=rename)
+
+    if len(df) > MAX_IMPORT_ROWS:
+        # Refus AVANT toute lecture de la base, donc avant toute purge : un
+        # classeur trop gros ne doit pas même faire ouvrir une transaction.
+        raise ImportAbortedError(
+            existing=0,
+            unreadable_rows=len(df),
+            errors=[
+                f"{len(df)} lignes dans la feuille '{_SHEET}' : plafond de "
+                f"{MAX_IMPORT_ROWS} par import, le même que "
+                f"`POST /transactions/bulk`."
+            ],
+        )
+
+    # D253 (F40) — LE CHANGE EST RÉSOLU AVANT LA PURGE, et cette règle est
+    # écrite dans ce dépôt depuis `/transactions/bulk`, où elle est présentée
+    # comme « la leçon de `/import`, appliquée avant d'en avoir eu besoin ».
+    # Elle n'avait jamais été appliquée À `/import` lui-même : la boucle
+    # ci-dessous appelait la BCE ligne par ligne, APRÈS le `delete`, donc avec
+    # la transaction ouverte et la table déjà vide pendant tout le temps du
+    # réseau. Un classeur de 10 000 lignes datées de 10 000 jours distincts
+    # faisait jusqu'à 10 000 allers-retours successifs dans cet état.
+    fx_cache: dict[date, tuple[float | None, str]] = {}
+    await _resoudre_les_changes(df, fx, fx_cache)
 
     existing = await db.scalar(select(func.count()).select_from(Transaction))
     if existing and not replace:
@@ -198,7 +274,6 @@ async def import_from_excel(
     missing_rates = 0
     unsupported_currencies = 0
     errors: list[str] = []
-    fx_cache: dict[date, tuple[float | None, str]] = {}
 
     def _report(message: str) -> None:
         """Ajoute une erreur au rapport, sous le plafond."""

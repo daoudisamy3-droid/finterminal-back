@@ -1,4 +1,4 @@
-# D253, lots 1 à 3 — les balayages, la boucle d'événements, et deux que l'audit ne voyait pas
+# D253 — les balayages, la boucle d'événements, deux défauts hors audit, et les bornes à l'écriture
 
 `CLAUDE.md` n'est pas versionné : ce fichier est l'exemplaire de référence de la
 décision. Les mesures sont dans `docs/phase0/d253-calculs-sans-plafond.md`,
@@ -147,6 +147,53 @@ Le balayage secondaire de ce module a été rendu dichotomique au passage. Mesur
 il était **linéaire** (0,28 s pour 50 lignes de 16 000 séances) : ce n'est donc
 pas la cause du constat, mais il partage le lecteur corrigé et ne pouvait pas
 rester en arrière.
+
+## Lot 4 — les bornes à l'écriture, et une règle que le dépôt s'appliquait à moitié
+
+### F40 — le change AVANT la purge, et la règle existait déjà
+
+`/transactions/bulk` la porte depuis la PR #58 et la présente comme « **la leçon
+de `/import`**, appliquée avant d'en avoir eu besoin ». **Elle n'avait jamais été
+appliquée à `/import` lui-même** : la BCE était appelée ligne par ligne APRÈS le
+`delete`, donc avec la transaction ouverte et la table déjà vide pendant tout le
+temps du réseau — jusqu'à **10 000 allers-retours successifs** dans cet état.
+
+Mesuré : un classeur de 10 000 lignes pèse **345 Ko**. **Ce n'est donc pas la
+taille du fichier qu'il faut borner** — un envoi de 345 Ko suffit à tenir vidée,
+pendant des minutes, la seule table non reconstructible du dépôt.
+
+Deux corrections : une **pré-passe avant la purge**, qui déduplique les dates et
+**ne juge rien** (une ligne illisible reste refusée par la boucle, avec son
+message et son compteur ; dupliquer le jugement ferait deux comptes à tenir), et
+un plafond de lignes **repris de `/transactions/bulk`** plutôt qu'inventé — même
+table, donc même borne, et un test vérifie que les deux constantes restent
+égales. Le garde-fou est **prouvé en le cassant**.
+
+### F62 — `id` borné par la colonne, et SQLite ne reproduit pas la contrainte
+
+`id` était `gt=0` et rien en haut. La colonne est un **`INTEGER`** Postgres
+(mesuré sur `Transaction.__table__.c.id`), donc 2 147 483 647 au maximum.
+
+**La borne est stricte, et c'est la conséquence qui le décide** : un `id` égal au
+maximum est stockable, mais la séquence est recalée dessus et le `nextval` suivant
+dépasse la colonne. C'est la transaction d'**après** qui échoue, définitivement,
+loin de sa cause — le piège de `setval` que la restauration documente déjà, poussé
+d'un cran.
+
+**SQLite, le moteur des tests, accepte ce que Postgres refuse.** Aucun test ne
+peut donc faire échouer la production par ce chemin : la borne est la **seule**
+garde, et c'est pourquoi elle est écrite dans le modèle plutôt que laissée à la
+base. Un test épingle cette mesure plutôt que de vérifier un comportement qu'il
+ne peut pas provoquer.
+
+### Les trois constats que le lot 4 laisse ouverts, et pourquoi
+
+**F34 (profondeur)** demanderait une lecture réseau par ticker **dans la
+validation** pour refuser un ordre antérieur à la première séance cotée : aucune
+borne non-réseau n'est non arbitraire, et une borne arbitraire refuserait une
+saisie juste. **F39** vise un script manuel, dont la borne n'est pas un contrat
+d'API. **F50 et F51** demandent une borne sur le **nombre de positions** — une
+décision de produit, pas une correction. Les trois sont nommés, pas déduits.
 
 ## Ce que ces lots ne font pas, et ce n'est pas un oubli
 

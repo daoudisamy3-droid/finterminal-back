@@ -166,6 +166,24 @@ CURRENCIES = TRANSACTION_CURRENCIES
 # lequel est déjà demain en UTC. Un jour de marge absorbe l'écart de fuseau
 # sans laisser passer les « 2999 » mesurés avant ce chantier.
 _MIN_TRANSACTION_DATE = date(1970, 1, 1)
+# D253 (F62) : le plus grand `id` acceptable à la restauration. `TransactionIn`
+# bornait `id` par le bas (`gt=0`) et **par rien en haut**, alors que
+# `transactions.id` est un `INTEGER` Postgres — mesuré sur
+# `Transaction.__table__.c.id`, donc 2 147 483 647 au maximum.
+#
+# La borne est STRICTE, et c'est la mesure qui le décide : un `id` ÉGAL au
+# maximum est stockable, mais la séquence est alors recalée dessus
+# (`sequence_reset_to`) et le `nextval` suivant dépasse la colonne. La
+# transaction d'après échoue, définitivement, loin de sa cause — exactement le
+# piège de `setval` que la restauration documente déjà, poussé d'un cran.
+#
+# **SQLite, le moteur des tests, ne reproduit PAS cette contrainte** : il
+# accepte des entiers 64 bits et son `rowid` monte bien au-delà. Aucun test ne
+# peut donc faire échouer la production par le chemin qu'il emprunte ; la borne
+# est la seule garde, et c'est pour cela qu'elle est écrite ici plutôt que
+# laissée à la base.
+MAX_TRANSACTION_ID = 2_147_483_647
+
 _FUTURE_TOLERANCE = timedelta(days=1)
 
 # Tickers réels de l'univers : `AIXA`, `BRK-B`, `AIXA.DE`, `0NP9.IL`,
@@ -593,7 +611,7 @@ class TransactionRestoreIn(TransactionIn):
     # elle n'a pas à juger le passé qu'on lui redonne.
     _REPLAYS_HISTORY: ClassVar[bool] = True
 
-    id: int | None = Field(default=None, gt=0)
+    id: int | None = Field(default=None, gt=0, lt=MAX_TRANSACTION_ID)
     fx_rate_source: str | None = Field(default=None, max_length=20)
     created_at: datetime | None = None
 

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 17:45 UTC — pilote local (Sonnet) : #1360 et #1361 réparées
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 17:40, retiré à la fin.
+- **Fait** : `#1360` (D272) et `#1361` (D275) étaient rouges sur un seul test, `test_inventory` (`docs/inventaire.md` périmé, 11 727 et 11 754 autres tests verts). Inventaire régénéré dans chaque branche (95f93254, 8edbe3b6), test relancé en local : vert.
+- **Prêt** : `#1359` (D265) est verte, rien à y faire.
+- **À suivre** : relire la CI de `#1360` et `#1361` ; si elles sont vertes, le pilote les fusionne (hors minute de cron).
+- **Piège répété** : trois PR d'affilée oublient `python -m scripts.inventory` ; à lancer avant chaque push.
+
 ## 2026-12-25 17:20 UTC — pilote local (Sonnet) : réparation de #1359 et #1361
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 17:12, retiré à la fin.

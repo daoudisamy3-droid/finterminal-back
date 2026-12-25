@@ -406,6 +406,20 @@ FRED_RATE_BURST: int = 20
 SEC_RATE_LIMIT_PER_SEC: int = 6
 
 CACHE_TTL: dict[str, int] = {
+    # D252 (F37) — les menus déroulants du screener. 6 h.
+    #
+    # `/screener/options` fait six balayages DISTINCT sur `universe`
+    # (112 611 lignes) plus neuf agrégats, mesurés à ~0,7 s dans le
+    # commentaire de la route. Et il n'avait aucun cache.
+    #
+    # **Le TTL se cale sur la fréquence de CHANGEMENT, et elle est nulle entre
+    # deux refresh.** Ces valeurs ne bougent QUE quand `refresh_universe` ou
+    # `refresh_bulk_facts` tournent — manuellement, à cadence trimestrielle.
+    # Six heures seraient donc très en deçà de ce qu'on pourrait se permettre ;
+    # ce n'est pas le TTL qui protège la fraîcheur ici, c'est la DATE DE
+    # SNAPSHOT dans la clé, qui invalide par construction. Le TTL ne sert
+    # qu'à ne pas garder indéfiniment une entrée devenue inatteignable.
+    "screener_options": 6 * 3600,
     # Prix de marché. 60 s, et c'est le TTL que doit prendre TOUT prix servi,
     # d'où qu'il vienne. `yfinance.get_quote_snapshot` s'y range : il relit le
     # même `.info` que `get_info`, mais sous sa propre clé — le blob mêle un

@@ -56,11 +56,13 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import and_, case, func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
+from app import config
+from app.cache import Cache
 from app.db.database import get_db
 from app.db.models import (
     CvmFinancialMetrics,
@@ -1501,6 +1503,7 @@ def merge_bounds(
 
 @router.get("/options", response_model=ScreenerOptions)
 async def options(
+    request: Request,
     include_delisted: bool = Query(False, description="Inclure les sociétés délistées"),
     session: AsyncSession = Depends(get_db),
 ) -> ScreenerOptions:
@@ -1513,6 +1516,33 @@ async def options(
     nombre d'émetteurs qui les portent : un curseur calibré sur des bornes
     théoriques proposerait des seuils que rien ne peut satisfaire.
     """
+    # D252 (F37) — LA DATE DE SNAPSHOT EST DANS LA CLÉ, et c'est elle qui
+    # garantit la fraîcheur, pas le TTL.
+    #
+    # Six balayages DISTINCT sur 112 611 lignes plus neuf agrégats, ~0,7 s,
+    # sans aucun cache. Mettre la date d'ingestion dans la clé fait qu'un
+    # `refresh_universe` invalide l'entrée PAR CONSTRUCTION — c'est la leçon
+    # que ce dépôt a déjà tirée sur les séries BCE, où l'ancienne clé ne
+    # portait que le nom et aurait servi la MRR sous l'étiquette DFR le jour
+    # où la série a changé.
+    #
+    # La lecture du snapshot remonte donc AVANT le travail coûteux. Elle était
+    # faite cent lignes plus bas, après les six balayages : y laisser la clé
+    # aurait voulu dire payer ce qu'on cherche à éviter avant de pouvoir
+    # décider de ne pas le payer.
+    snapshot_date, snapshot_source = await read_snapshot(session)
+
+    cache = getattr(request.app.state, "cache", None)
+    cle = Cache.build_key(
+        "screener",
+        f"options_v1_{include_delisted}",
+        str(snapshot_date) if snapshot_date else "sans_snapshot",
+    )
+    if cache is not None:
+        en_cache = await cache.get(cle)
+        if en_cache is not None:
+            return ScreenerOptions(**en_cache)
+
     scope = [] if include_delisted else [Universe.delisted.is_(False)]
 
     async def distinct(column: Any) -> list[str]:
@@ -1609,7 +1639,6 @@ async def options(
     ).all()
     ff48_industries = ff48_facets(dict(sic_counts))
 
-    snapshot_date, snapshot_source = await read_snapshot(session)
     (
         metrics_snapshot,
         _source,
@@ -1618,7 +1647,7 @@ async def options(
         _non_us_market_cap,
     ) = await read_metrics_snapshot(session)
     discovery = await read_discovery_snapshots(session)
-    return ScreenerOptions(
+    resultat = ScreenerOptions(
         sector=await distinct(Universe.sector),
         industry=await distinct(Universe.industry),
         country=await distinct(Universe.country),
@@ -1636,6 +1665,14 @@ async def options(
         cvm_snapshot_date=cvm_snapshot,
         **discovery,
     )
+
+    if cache is not None:
+        await cache.set(
+            cle, resultat.model_dump(mode="json"),
+            config.CACHE_TTL["screener_options"],
+        )
+
+    return resultat
 
 
 # --- Achats groupés d'initiés — la famille de DÉCOUVERTE ---------------------

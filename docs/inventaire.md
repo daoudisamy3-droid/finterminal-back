@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 190 |
+| Modules de `app/services/` | 191 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 6 |
+| Modules sans fiche de décision (`docs/*.md`) | 7 |
 
 ## Routes HTTP
 
@@ -469,6 +469,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.quality_scores` |
 | `app.services.rate_limiter` |
 | `app.services.ratio_currency` |
+| `app.services.ratio_units` |
 | `app.services.reg_sho_daily` |
 | `app.services.relative_valuation` |
 | `app.services.relative_value` |
@@ -608,6 +609,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
+| `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.texte_libre` | — |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 

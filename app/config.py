@@ -369,6 +369,43 @@ ATLANTAFED_GDPNOW_XLSX_URL: str = (
 BUNDESBANK_BASE_URL: str = "https://api.statistiken.bundesbank.de/rest/data"
 BUNDESBANK_RATE_LIMIT_PER_SEC: float = 2.0
 BUNDESBANK_RATE_BURST: int = 5
+
+# --- Bornes du serveur d'autorisation OAuth — D245 (F61) --------------------
+#
+# **Le SDK n'en pose AUCUNE, et c'est mesuré** (2026-12-25) : sur
+# `mcp.server.auth.handlers.authorize.AuthorizationRequest`, les champs
+# `state`, `code_challenge`, `scope`, `resource` et `client_id` ne portent ni
+# `max_length` ni motif. Nos colonnes sont des `VARCHAR` nus, donc un `state`
+# de n'importe quelle taille est STOCKÉ en entier, puis RECOPIÉ dans l'URL de
+# redirection.
+#
+# **Le défi PKCE, lui, n'est pas un budget : c'est une longueur DÉRIVÉE.** Le
+# SDK fige `code_challenge_method` à `S256`, donc le défi vaut
+# `BASE64URL(SHA256(verifier))`. Vérifié par le calcul, pas affirmé : sur les
+# 86 longueurs de vérificateur légales (RFC 7636 § 4.1 : 43 à 128) et 40
+# tirages chacune, soit 3 440 échantillons, **la longueur du défi vaut 43,
+# toujours**, et son alphabet est inclus dans base64url. Tout autre défi est
+# malformé par construction.
+#
+# Le bourrage `=` porterait la longueur à 44. La RFC l'interdit
+# (« without padding »), mais le refuser ne protégerait de RIEN : on l'accepte
+# en le retirant, parce qu'un refus qui ne gagne aucune sûreté et peut couper
+# un client conforme-à-une-virgule-près n'est pas un durcissement.
+OAUTH_CODE_CHALLENGE_LENGTH: int = 43
+
+# `state` : la RFC 6749 ne le borne pas. Ce nombre est donc un BUDGET et non
+# une mesure — **on n'a jamais relevé ce que claude.ai envoie réellement**, et
+# le dire vaut mieux que de présenter 2 048 comme un constat. Ce qui le
+# justifie est la contrainte qui mord : le `state` est recopié dans la QUERY
+# STRING d'une redirection, et 2 048 octets est la longueur d'URL que toute
+# l'infrastructure porte sans discuter. Un jeton anti-CSRF fait 32 à 64
+# octets : la marge est de deux ordres de grandeur.
+OAUTH_STATE_MAX_LENGTH: int = 2048
+
+# `scope` et `resource` : stockés en base, jamais rendus dans une URL. Bornes
+# larges, au même titre de budget.
+OAUTH_SCOPE_MAX_LENGTH: int = 512
+OAUTH_RESOURCE_MAX_LENGTH: int = 512
 # Open Source Asset Pricing — catalogue des signaux de la litterature (P18).
 #
 # Budget PROPRE, et aucune limite n'est documentee par l'hote : meme prudence

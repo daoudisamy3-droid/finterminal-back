@@ -46,6 +46,7 @@ base d'utilisateurs.
 from __future__ import annotations
 
 import logging
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -54,6 +55,7 @@ from mcp.server.auth.provider import (
     AccessToken,
     AuthorizationCode,
     AuthorizationParams,
+    AuthorizeError,
     OAuthAuthorizationServerProvider,
     RefreshToken,
     construct_redirect_uri,
@@ -106,6 +108,126 @@ def _expired(value: datetime) -> bool:
 
 def _seconds_left(value: datetime) -> int:
     return max(0, int((_aware(value) - _now()).total_seconds()))
+
+
+_BASE64URL = re.compile(r"\A[A-Za-z0-9_-]+\Z")
+
+
+def _defi_normalise(defi: str) -> str:
+    """Retire le bourrage `=`, que la RFC 7636 interdit mais qu'on tolère.
+
+    Le refuser ne gagnerait aucune sûreté et couperait un client conforme à une
+    virgule près. Cf. `OAUTH_CODE_CHALLENGE_LENGTH` dans `app/config.py`.
+    """
+    return defi.rstrip("=")
+
+
+def _refuser_hors_bornes(params: AuthorizationParams) -> None:
+    """Refuse une demande d'autorisation dont un champ n'est pas borné — D245 (F61).
+
+    **Le SDK n'en borne aucun**, mesuré : ses champs ne portent ni `max_length`
+    ni motif, et nos colonnes sont des `VARCHAR` nus. Un `state` sans borne est
+    donc stocké en entier PUIS recopié dans l'URL de redirection.
+
+    Le refus passe par `AuthorizeError`, que le SDK traduit en redirection
+    d'erreur RFC 6749 § 4.1.2.1 — jamais en 500. Lever autre chose ici sortirait
+    en erreur serveur et dirait au client qu'il a cassé quelque chose.
+
+    **L'ordre n'est pas indifférent : le défi d'abord.** C'est le seul champ
+    dont la borne est DÉRIVÉE et non budgétée, donc le seul dont le refus dit
+    « malformé » plutôt que « trop long ».
+    """
+    defi = _defi_normalise(params.code_challenge or "")
+    if len(defi) != config.OAUTH_CODE_CHALLENGE_LENGTH or not _BASE64URL.match(defi):
+        raise AuthorizeError(
+            "invalid_request",
+            "code_challenge invalide : avec code_challenge_method=S256 le défi "
+            f"vaut BASE64URL(SHA256(verifier)), soit "
+            f"{config.OAUTH_CODE_CHALLENGE_LENGTH} caractères base64url.",
+        )
+    if params.state is not None and len(params.state) > config.OAUTH_STATE_MAX_LENGTH:
+        raise AuthorizeError(
+            "invalid_request",
+            f"state trop long : {len(params.state)} caractères pour un "
+            f"plafond de {config.OAUTH_STATE_MAX_LENGTH}.",
+        )
+    scopes = " ".join(params.scopes or [])
+    if len(scopes) > config.OAUTH_SCOPE_MAX_LENGTH:
+        raise AuthorizeError(
+            "invalid_scope",
+            f"scope trop long : {len(scopes)} caractères pour un plafond de "
+            f"{config.OAUTH_SCOPE_MAX_LENGTH}.",
+        )
+    if (
+        params.resource is not None
+        and len(str(params.resource)) > config.OAUTH_RESOURCE_MAX_LENGTH
+    ):
+        raise AuthorizeError(
+            "invalid_request",
+            f"resource trop longue : {len(str(params.resource))} caractères "
+            f"pour un plafond de {config.OAUTH_RESOURCE_MAX_LENGTH}.",
+        )
+
+
+def _canonique(url: str) -> str:
+    """Forme comparable d'une URL d'audience.
+
+    On ne normalise que ce qui NE CHANGE PAS l'audience : la casse du schéma et
+    de l'hôte (insensible à la casse par la RFC 3986 § 3.1 et § 3.2.2) et la
+    barre oblique finale. **Le chemin, lui, n'est jamais touché** : `/mcp` et
+    `/mcp/autre` sont deux ressources.
+    """
+    url = url.strip().rstrip("/")
+    scheme, sep, reste = url.partition("://")
+    if not sep:
+        return url
+    hote, barre, chemin = reste.partition("/")
+    return f"{scheme.lower()}://{hote.lower()}{barre}{chemin}"
+
+
+def _refuser_audience_etrangere(params: AuthorizationParams) -> None:
+    """Refuse un `resource` qui n'est pas notre serveur MCP — D245 (F61), RFC 8707 § 2.2.
+
+    **Mesuré : le SDK ne compare RIEN.** Son gestionnaire recopie
+    `auth_request.resource` tel quel dans les paramètres, et notre provider le
+    recopie du code vers le jeton. N'importe quelle chaîne devenait donc
+    l'audience d'un jeton émis — exactement la confusion d'audience que
+    l'indicateur de ressource existe pour empêcher. Le middleware valide déjà
+    l'audience **à l'usage** ; ce qui manquait est le refus **à l'émission**,
+    parce qu'un jeton d'audience étrangère est un identifiant qui n'aurait
+    jamais dû exister.
+
+    **LE CODE D'ERREUR EXACT DE LA RFC N'EST PAS DISPONIBLE, et on le dit** :
+    `invalid_target` (RFC 8707 § 2.2) ne figure pas dans les sept valeurs que
+    `AuthorizeError` accepte, relu dans le SDK. D'où `invalid_request`, avec
+    une description qui nomme la cause. Inventer le code sortirait du contrat
+    du SDK et finirait en 500.
+
+    **La comparaison est tolérante de ce qui ne change pas l'audience**, et
+    seulement de cela. Rien n'a jamais relevé la forme exacte qu'envoie
+    claude.ai : un refus trop strict couperait le connecteur réel pour une
+    barre oblique. Un hôte ou un chemin différents, eux, sont bien une autre
+    ressource.
+    """
+    if params.resource is None:
+        return
+    # Import local : `app.oauth_wiring` importe ce module. Même procédé que
+    # l'import d'edgartools dans la fonction plutôt qu'au boot — et il garde
+    # UNE SEULE définition de l'audience, que son docstring exige.
+    from app.oauth_wiring import mcp_resource_url
+
+    attendue = mcp_resource_url()
+    if attendue is None:
+        # Pas d'émetteur configuré : le flux OAuth n'est pas monté. Rien à
+        # comparer, et refuser ici serait refuser pour une absence de config.
+        return
+    if _canonique(str(params.resource)) != _canonique(attendue):
+        raise AuthorizeError(
+            "invalid_request",
+            "resource inconnue de ce serveur d'autorisation : il n'émet de "
+            f"jetons que pour {attendue}. (RFC 8707 § 2.2 ; le code "
+            "invalid_target n'existe pas dans ce SDK.)",
+        )
 
 
 class FinTerminalOAuthProvider(
@@ -184,6 +306,8 @@ class FinTerminalOAuthProvider(
         qui n'est pas un secret : on aurait remplacé une clé partagée par un
         identifiant public, avec l'apparence du contraire.
         """
+        _refuser_hors_bornes(params)
+        _refuser_audience_etrangere(params)
         pending = secrets.token_urlsafe(_TOKEN_BYTES)
         await self._store_pending(client.client_id, pending, params)
         return construct_redirect_uri(CONSENT_PATH, request=pending)

@@ -92,7 +92,7 @@ logger = logging.getLogger(__name__)
 # `v15` : le multiple sur douze mois et son percentile entrent (D228).
 # `v16` : `earnings_check` entre sur l'exercice et sur douze mois (D228-3).
 # `v17` : les fondamentaux lus passent en v20 (D234), PepsiCo a ses douze mois.
-RELATIVE_VALUATION_CACHE_VERSION = "v17"
+RELATIVE_VALUATION_CACHE_VERSION = "v18"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -160,11 +160,14 @@ async def _load_market(symbol: str, fundamentals: dict, yfsvc: Any) -> dict:
     d'ADR, donc aucun multiple possible) et on retire le premier.
     """
     if not relative_valuation.is_domestic_filer(fundamentals):
-        return {
-            "status": "not_requested",
-            "reason": relative_valuation.ADR_BASIS_UNKNOWN,
-            "source": quality.PRICE_SOURCE,
-        }
+        # D277 : le plan des divisions se charge QUAND MÊME. Il ne dépend
+        # d'aucun prix, et sans lui la dilution sort `null` sur les 20
+        # déposants 20-F/40-F du panel de 50. Le statut reste distinct de
+        # `loaded`, donc aucun multiple ne devient calculable au passage ;
+        # `reason` garde ADR_BASIS_UNKNOWN, la raison que les multiples
+        # servent déjà, pour que le refus ne change pas de nom.
+        plan = await quality.load_splits_only(symbol, yfsvc)
+        return {**plan, "reason": relative_valuation.ADR_BASIS_UNKNOWN}
     return await quality.load_prices(symbol, yfsvc)
 
 

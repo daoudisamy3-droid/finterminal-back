@@ -32,7 +32,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
+import tempfile
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -41,6 +43,30 @@ from typing import Any
 from app.services.canonical_json import canonical_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# --- D255 (F27, F124) — LA RACINE SOUS LAQUELLE UN CHEMIN EST RECEVABLE -----
+#
+# `saved_path` lit un chemin DANS LE TEXTE d'une réponse d'outil, et l'appelant
+# l'ouvre. Mesuré le 2026-12-25, avant correctif, sur six chemins fabriqués
+# (aucun n'a été ouvert par la sonde) : **les six étaient acceptés**, dont
+#
+#   \\attaquant.invalid\partage\tool-results\a.json   -> accepté
+#   //attaquant.invalid/partage/tool-results/a.json    -> accepté
+#   C:/Windows/Temp/tool-results/a.json                -> accepté
+#   .../tool-results/../../../../secret.json           -> accepté
+#
+# Le premier est le plus coûteux : sur Windows, un simple `Path(...).exists()`
+# sur un chemin UNC ouvre une session SMB vers l'hôte nommé et lui présente les
+# identifiants de l'utilisateur. Il n'y a pas besoin d'ouvrir le fichier pour
+# fuiter — `exists()` suffit, et c'est exactement ce que faisait la ligne
+# suivante.
+#
+# La racine est le dossier temporaire de Claude, pas celui d'UNE session : le
+# script assemble des transcriptions d'autres sessions (celles du pilote) et ne
+# peut pas connaître leur identifiant. Le reste est dit franchement : un chemin
+# sous le `tool-results` d'une AUTRE session de la même machine reste
+# recevable. Ce qui est fermé, c'est la machine distante et le reste du disque.
+RACINE_RESULTATS = Path(tempfile.gettempdir()) / "claude"
 DEFAULT_OUT = ROOT / "mesures" / "dossiers"
 TOOL_MARK = "FinTerminal__"
 REPORT_TYPES = ("morning", "weekly", "monthly")
@@ -58,13 +84,49 @@ def _text_of(content: Any) -> str | None:
     return None
 
 
-def saved_path(text: str) -> str | None:
-    """Le client remplace une réponse trop grosse par le chemin du fichier."""
+def _recevable(brut: str, racine: Path) -> str | None:
+    """Un chemin de résultat, ou `None` — SANS jamais toucher au disque.
+
+    **D255.** Les deux contrôles sont dans cet ordre pour une raison : le refus
+    de l'UNC doit précéder toute opération de chemin, parce que c'est l'accès
+    lui-même qui fuite, pas sa réussite.
+    """
+    # 1. UNC, dans les deux écritures. `saved_path` convertit déjà les
+    #    antislashs en barres obliques, mais le contrôle couvre les deux : il
+    #    ne doit pas dépendre d'une normalisation faite ailleurs.
+    if brut.startswith("//") or brut.startswith("\\\\"):
+        return None
+
+    # 2. `normpath` et non `resolve` : `resolve` interroge le système de
+    #    fichiers pour suivre les liens, donc il toucherait au disque avant
+    #    qu'on ait décidé si le chemin est recevable.
+    chemin = Path(os.path.normpath(brut))
+    if not chemin.is_absolute():
+        return None
+    try:
+        chemin.relative_to(racine)
+    except ValueError:
+        return None
+    # Barres obliques : c'est la forme que `result_file` porte depuis
+    # l'origine dans le dossier, et un correctif de sécurité n'a pas à
+    # changer un champ servi.
+    return chemin.as_posix()
+
+
+def saved_path(text: str, racine: Path | None = None) -> str | None:
+    """Le client remplace une réponse trop grosse par le chemin du fichier.
+
+    Ce chemin vient du TEXTE d'une réponse d'outil : il n'est pas de confiance.
+    Voir `RACINE_RESULTATS` pour ce qui est refusé et pourquoi.
+    """
     if "tool-results" not in text or len(text) > 4000:
         return None
+    racine = RACINE_RESULTATS if racine is None else racine
     for tok in text.replace("\\", "/").replace('"', " ").replace("'", " ").split():
         if "tool-results" in tok and tok.rstrip(".,)").endswith((".txt", ".json")):
-            return tok.rstrip(".,)")
+            recevable = _recevable(tok.rstrip(".,)"), racine)
+            if recevable is not None:
+                return recevable
     return None
 
 

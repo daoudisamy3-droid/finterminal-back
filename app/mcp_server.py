@@ -89,13 +89,13 @@ from typing import Any, AsyncIterator
 
 import httpx
 from mcp.server.fastmcp import FastMCP
-
-from app.services import texte_libre
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
 
 from app import config
+from app.services import texte_libre
 
 logger = logging.getLogger(__name__)
 
@@ -261,7 +261,27 @@ async def relay_get(
     if config.API_SHARED_KEY is not None:
         headers[config.API_KEY_HEADER] = config.API_SHARED_KEY
 
-    transport = httpx.ASGITransport(app=fastapi_app)
+    # D254 (F63) — L'EXCEPTION DE L'APPLICATION NE REMONTE PLUS AU CLIENT.
+    #
+    # `raise_app_exceptions` vaut `True` par défaut : une exception non
+    # rattrapée par l'application est RELEVÉE ICI, dans le serveur MCP, qui la
+    # sérialise dans le résultat de l'outil. Mesuré le 2026-12-25 sur une
+    # application jouet qui lève ce que SQLAlchemy lève réellement :
+    #
+    #   AVANT : ProgrammingError '(builtins.Exception) relation "transactions"
+    #           does not exist [SQL: SELECT transactions.id,
+    #           transactions.ticker, transactions.quantity FROM transactions…]
+    #           [parameters: {...}]'
+    #   APRÈS : HTTP 500, corps 'Internal Server Error'
+    #
+    # **Et ce ne sont pas seulement le schéma et le SQL** : le message porte
+    # aussi `[parameters: ...]`, donc les VALEURS liées — des tickers et des
+    # montants du portefeuille dans un message d'erreur.
+    #
+    # 500 et pas une forme maison : la pile d'exceptions de `main.py` traduit
+    # déjà tout ce qu'elle sait nommer (404 `out_of_coverage`, 503, 422). Ce
+    # qui arrive ici est, par construction, ce que personne n'a su nommer.
+    transport = httpx.ASGITransport(app=fastapi_app, raise_app_exceptions=False)
     async with httpx.AsyncClient(
         transport=transport,
         base_url=_INTERNAL_BASE_URL,
@@ -343,6 +363,17 @@ def build_server() -> FastMCP:
         ),
         stateless_http=True,
         json_response=True,
+        # D254 (F52) — contrôle de l'en-tête `Host`, contre le rebinding DNS.
+        # Les listes, leur origine et la mesure qui les a dictées sont dans
+        # `app/config.py`. Deux points à ne pas réapprendre : un `Host` absent
+        # est REFUSÉ par la bibliothèque, un `Origin` absent est ACCEPTÉ —
+        # c'est ce second point qui laisse passer le connecteur claude.ai, qui
+        # appelle de serveur à serveur.
+        transport_security=TransportSecuritySettings(
+            enable_dns_rebinding_protection=True,
+            allowed_hosts=list(config.MCP_ALLOWED_HOSTS),
+            allowed_origins=list(config.MCP_ALLOWED_ORIGINS),
+        ),
     )
 
     @server.tool()

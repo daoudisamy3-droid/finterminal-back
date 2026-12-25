@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 163 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 189 |
+| Modules de `app/services/` | 190 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 4 |
+| Modules sans fiche de décision (`docs/*.md`) | 5 |
 
 ## Routes HTTP
 
@@ -492,6 +492,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.tear_sheet` |
 | `app.services.technicals` |
 | `app.services.tenk_sections` |
+| `app.services.texte_libre` |
 | `app.services.thirteenf` |
 | `app.services.ticker_mapping` |
 | `app.services.total_return` |
@@ -604,6 +605,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
+| `app.services.texte_libre` | — |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification

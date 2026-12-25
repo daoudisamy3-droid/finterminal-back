@@ -439,9 +439,10 @@ def test_l_ecart_FERME_quand_rien_n_est_non_classe():
 
 
 def test_financial_services_at_zero_is_a_MEASURED_zero_and_is_served():
-    """`0.0` n'est pas un trou : le filtre AAOIFI exclut l'intermédiation.
+    """`0.0` n'est pas un trou : la clé se sert, sinon « pas mesuré » se lirait.
 
-    Omettre la clé laisserait lire « pas mesuré » là où la mesure dit « zéro ».
+    Ce zéro n'est PAS la signature du filtre AAOIFI (D286) : la même ligne
+    valait 0,0022 le 2026-12-25 (`ISDW_POIDS_2026_12_25`), classement Yahoo.
     """
     out = _composition()["sector_weightings"]
     assert out["weights"]["financial_services"] == 0.0

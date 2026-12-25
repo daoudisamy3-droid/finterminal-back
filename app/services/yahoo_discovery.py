@@ -198,7 +198,7 @@ from app.services import also_viewed
 logger = logging.getLogger(__name__)
 
 # Version de FORME des payloads cachés de ce module.
-DISCOVERY_CACHE_VERSION = "v1"
+DISCOVERY_CACHE_VERSION = "v2"
 # Les mouvements ont la leur (D130 : forme datée) : monter la commune aurait
 # vidé les caches des secteurs, industries, recherche et « vus aussi ».
 MOVERS_CACHE_VERSION = "v2"
@@ -364,12 +364,54 @@ def shape_overview(raw: dict[str, Any] | None) -> dict[str, Any] | None:
     }
 
 
-def shape_top_companies(df: Any, sector_weight: float | None = None) -> dict[str, Any]:
+def shape_top_companies(
+    df: Any,
+    market_multiplier: float | None = None,
+    *,
+    scope: str = "sector",
+    multiplier_basis: str | None = None,
+    unavailable_reason: str | None = None,
+) -> dict[str, Any]:
     """`top_companies` → liste nommée, `rating` RETIRÉ (cf. docstring module).
 
-    `weight_in_market` n'est calculé que si le poids du secteur est connu, et
-    sa base est servie : c'est un produit, pas une donnée publiée.
+    **`scope` dit DANS QUOI le poids publié par Yahoo est une part**, et c'est
+    tout l'objet du correctif D276. La colonne `market weight` de
+    `top_companies` est une part du SECTEUR quand elle vient de `yf.Sector`, et
+    une part de l'INDUSTRIE quand elle vient de `yf.Industry` — même nom chez
+    Yahoo, deux grandeurs. Elle était servie sous `weight_in_sector` dans les
+    deux cas : sur la page d'une industrie, le nom désignait le mauvais
+    ensemble.
+
+    **`market_multiplier` est le facteur qui mène jusqu'au MARCHÉ, pas jusqu'au
+    parent.** Sur une industrie il en faut DEUX (industrie dans son secteur,
+    puis secteur dans le marché) ; l'appelant les a multipliés. Le paramètre
+    s'appelait `sector_weight` et recevait, depuis la page d'une industrie, le
+    poids de l'INDUSTRIE DANS SON SECTEUR — donc `weight_in_market` valait une
+    part du secteur, servie sous le nom du marché.
+
+    Mesuré le 2026-12-25 sur `semiconductors` : NVDA était servie à
+    **11,35 %** du marché actions US quand le produit complet vaut **3,64 %**,
+    soit un facteur **3,12** — celui de la technologie (0,320384). Le facteur
+    est l'inverse du poids du secteur, donc il atteint **50,3** sur une
+    industrie de services aux collectivités (0,019893). Un poids de 11 % pour
+    NVIDIA est parfaitement plausible, et c'est ce qui rend le défaut
+    dangereux.
+
+    `weight_in_market` reste `null` plutôt que faux quand un maillon de la
+    chaîne manque, et `weight_in_market_unavailable_reason` le nomme.
     """
+    champ = "weight_in_sector" if scope == "sector" else f"weight_in_{scope}"
+    # Le nom du produit DÉCOULE de la portée, il n'est pas à la charge de
+    # l'appelant : un produit servi sans nom est précisément ce qu'un test de ce
+    # fichier interdit, et le lui faire passer en paramètre, c'est accepter
+    # qu'un appelant l'oublie. Mesuré : au premier essai, il l'a oublié.
+    if multiplier_basis is None:
+        multiplier_basis = (
+            "weight_in_sector x sector market_weight (calcule, non publie)"
+            if scope == "sector"
+            else f"{champ} x industry weight_in_sector x sector market_weight"
+            " (calcule, non publie)"
+        )
     rows = _records(df)
     out: list[dict[str, Any]] = []
     for row in rows:
@@ -380,23 +422,26 @@ def shape_top_companies(df: Any, sector_weight: float | None = None) -> dict[str
         item: dict[str, Any] = {
             "symbol": symbol,
             "name": _s(_col(row, "name")),
-            "weight_in_sector": weight,
+            champ: weight,
             "weight_in_market": (
-                weight * sector_weight
-                if weight is not None and sector_weight is not None
+                weight * market_multiplier
+                if weight is not None and market_multiplier is not None
                 else None
             ),
         }
         out.append(item)
-    weights = [x["weight_in_sector"] for x in out if x["weight_in_sector"] is not None]
+    weights = [x[champ] for x in out if x[champ] is not None]
     return {
         "companies": out,
         "n": len(out),
         "weights_sum": round(sum(weights), 9) if weights else None,
-        "weight_basis": "share_of_sector_market_cap",
+        "weight_key": champ,
+        "weight_basis": f"share_of_{scope}_market_cap",
         "weight_in_market_basis": (
-            "weight_in_sector x sector market_weight (calcule, non publie)"
-            if sector_weight is not None else None
+            multiplier_basis if market_multiplier is not None else None
+        ),
+        "weight_in_market_unavailable_reason": (
+            None if market_multiplier is not None else unavailable_reason
         ),
     }
 
@@ -697,7 +742,15 @@ class YahooDiscoveryService:
             "name": _s(sector.name),
             "yahoo_index_symbol": _s(sector.symbol),
             "overview": shape_overview(overview),
-            "top_companies": shape_top_companies(sector.top_companies, weight),
+            # Le secteur etait deja juste : la colonne est une part du secteur
+            # et `weight` est la part du secteur dans le MARCHE, donc le produit
+            # est bien une part du marche. Seuls les noms deviennent explicites.
+            "top_companies": shape_top_companies(
+                sector.top_companies,
+                weight,
+                scope="sector",
+                unavailable_reason="sector_market_weight_unavailable",
+            ),
             "industries": shape_industries(sector.industries),
             "top_etfs": shape_funds(sector.top_etfs, "etf"),
             "top_mutual_funds": shape_funds(sector.top_mutual_funds, "mutual_fund"),
@@ -795,15 +848,33 @@ class YahooDiscoveryService:
         overview = industry.overview
         if not overview:
             return None
-        weight = _f(overview.get("market_weight"))
+        # D276 — `overview["market_weight"]` d'une INDUSTRIE est une part de son
+        # SECTEUR, pas du marche. Mesure du 2026-12-25 : il est EGAL AU BIT PRES
+        # a la ligne de l'industrie dans la table `industries` de son secteur
+        # (3 industries, ecart 0,00e+00), laquelle somme a 1,0 sur le secteur.
+        # Le meme champ vaut une part du MARCHE sur un secteur. Il est donc
+        # SERVI SOUS SON VRAI NOM ici, et le poids de marche de l'industrie ne
+        # peut pas etre calcule dans ce fetch : il manque le poids du secteur,
+        # qui demande un second appel. `get_industry` le pose.
+        weight_in_sector = _f(overview.get("market_weight"))
         return {
             "key": key,
             "name": _s(industry.name),
             "sector_key": _s(industry.sector_key),
             "sector_name": _s(industry.sector_name),
             "yahoo_index_symbol": _s(industry.symbol),
+            "weight_in_sector": weight_in_sector,
+            "weight_in_sector_basis": "share_of_sector_market_cap",
+            "weight_in_market": None,
+            "weight_in_market_basis": None,
+            "weight_in_market_unavailable_reason": "sector_weight_not_yet_read",
             "overview": shape_overview(overview),
-            "top_companies": shape_top_companies(industry.top_companies, weight),
+            "top_companies": shape_top_companies(
+                industry.top_companies,
+                None,
+                scope="industry",
+                unavailable_reason="sector_weight_not_yet_read",
+            ),
             "top_performing_companies": shape_ranked_companies(
                 industry.top_performing_companies, "performing"
             ),
@@ -824,7 +895,52 @@ class YahooDiscoveryService:
             return None
         if out is None:
             return None
+        out = await self._poser_le_poids_de_marche(out)
         await self.cache.set(cache_key, out, CACHE_TTL["yahoo_sectors"])
+        return out
+
+    async def _poser_le_poids_de_marche(self, out: dict[str, Any]) -> dict[str, Any]:
+        """D276 — ferme la chaîne industrie → secteur → marché.
+
+        Il faut DEUX facteurs pour aller d'une part d'industrie à une part de
+        marché, et `yf.Industry` n'en publie qu'un. Le second est lu chez le
+        secteur, **par `get_sector`, donc par son cache** (TTL `yahoo_sectors`,
+        même durée que celui de l'industrie) : sur un secteur déjà consulté,
+        aucun appel sortant de plus.
+
+        Secteur muet ⇒ `weight_in_market` reste `null` avec sa raison, et le
+        reste de la page vit. Un poids de marché faux serait pire qu'absent :
+        celui qui était servi l'était jusqu'à 50 fois trop grand.
+        """
+        cle_secteur = out.get("sector_key")
+        poids_industrie = out.get("weight_in_sector")
+        secteur = await self.get_sector(cle_secteur) if cle_secteur else None
+        poids_secteur = ((secteur or {}).get("overview") or {}).get("market_weight")
+        if poids_industrie is None or poids_secteur is None:
+            raison = (
+                "industry_weight_in_sector_unavailable"
+                if poids_industrie is None
+                else "sector_market_weight_unavailable"
+            )
+            out["weight_in_market_unavailable_reason"] = raison
+            out["top_companies"]["weight_in_market_unavailable_reason"] = raison
+            return out
+        facteur = poids_industrie * poids_secteur
+        base = (
+            "weight_in_industry x industry weight_in_sector x sector market_weight"
+            " (calcule, non publie)"
+        )
+        out["weight_in_market"] = facteur
+        out["weight_in_market_basis"] = (
+            "industry weight_in_sector x sector market_weight (calcule, non publie)"
+        )
+        out["weight_in_market_unavailable_reason"] = None
+        entreprises = out["top_companies"]
+        for ligne in entreprises["companies"]:
+            part = ligne.get("weight_in_industry")
+            ligne["weight_in_market"] = None if part is None else part * facteur
+        entreprises["weight_in_market_basis"] = base
+        entreprises["weight_in_market_unavailable_reason"] = None
         return out
 
     # --- Recherche ----------------------------------------------------------

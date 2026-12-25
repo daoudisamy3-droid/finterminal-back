@@ -38,6 +38,7 @@ from app.routes.halal_etf_costs import router as halal_etf_costs_router
 from app.routes.islamic_funds import router as islamic_funds_router
 from app.routes.research import router as research_router
 from app.routes.short_positions import router as short_positions_router
+from app.routes.auth import router as auth_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -554,6 +555,10 @@ app.include_router(discovery_router)
 app.include_router(morning_router)
 app.include_router(agenda_router)
 app.include_router(health_router)
+
+# D244, étape 1 : la porte d'entrée du navigateur. Hors des routes
+# personnelles — se connecter ne peut pas exiger d'être connecté.
+app.include_router(auth_router)
 
 # Écran de consentement OAuth. Il est monté SEUL : `/authorize`, `/token` et
 # les métadonnées sont des routes du SDK, câblées à la PR suivante. Rien ne

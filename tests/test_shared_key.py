@@ -515,11 +515,17 @@ def test_d249_le_bloc_qui_rend_la_fermeture_VERIFIABLE_reste_public() -> None:
     distingue pas de « clé jamais posée » — les deux servent 200.
     """
     body = _app().get("/api/v1/health").json()
+    bloc = body["access_control"]
 
-    assert body["access_control"] == {
-        "configured": True,
-        "request_authenticated": False,
-    }
+    assert bloc["configured"] is True
+    assert bloc["request_authenticated"] is False
+
+    # D244 a ajouté deux booléens pour sa propre bascule. L'égalité stricte
+    # d'origine les refusait : elle épinglait la LISTE des clés, quand la
+    # garantie porte sur leur NATURE — aucune valeur, jamais un fragment. On
+    # vérifie donc cela, qui reste vrai quand un chantier légitime en ajoute.
+    assert all(isinstance(v, bool) for v in bloc.values()), bloc
+    assert not any(isinstance(v, str) for v in bloc.values()), bloc
 
 
 def test_d249_un_porteur_de_cle_recoit_TOUT() -> None:

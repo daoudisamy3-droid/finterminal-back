@@ -211,7 +211,8 @@ def compute_positions(
 
     Retourne {"open_positions": [...], "closed_positions": [...]}.
     Chaque position contient quantity_held, pru, total_invested_native,
-    realized_pnl_native, realized_pnl_eur, dividends_received_native, currency,
+    realized_pnl_native, realized_pnl_eur, dividends_received_native,
+    dividends_received_eur, currency,
     weighted_fx_rate,
     split_adjusted, status, et les métadonnées (company, isin).
 
@@ -270,6 +271,19 @@ def compute_positions(
         realized_eur: float | None = 0.0
         held_cost_eur: float | None = 0.0
         dividends = 0.0
+        # D262/D266 : les dividendes AUSSI en euros, chacun au change de SON
+        # jour de paiement. Mesuré sur le portefeuille réel le 2026-12-25 : le
+        # résumé les convertissait au taux d'achat moyen pondéré de la ligne,
+        # soit **-1,58 % sur RIO et +1,71 % sur EOG** — de signe opposé, donc
+        # se compensant presque dans le total (-0,004 €) alors que chaque ligne
+        # est fausse de 1,6 à 1,7 %. C'est la forme la plus discrète du chiffre
+        # faux : un total juste par compensation.
+        #
+        # Et surtout, la MÊME réponse servait déjà les deux chiffres : les flux
+        # du XIRR et `all_lines` prennent `_fx_for(tx)` depuis toujours. Un
+        # dividende valait donc 0,567884 € dans une case et 0,558888 € dans une
+        # autre, à trois lignes d'écart.
+        dividends_eur: float | None = 0.0
         # Les frais, ENFIN COMPTÉS À PART. Ils sont dans `cost_basis` depuis le
         # premier jour — c'est la méthode PMP et elle est juste — mais une fois
         # dedans ils sont indiscernables du prix payé. Mesuré sur les 26
@@ -381,6 +395,15 @@ def compute_positions(
                 if amount is None:
                     amount = tx.get("net_cash_flow")
                 dividends += _num(amount)
+                # `None` dès qu'UN dividende n'a pas de taux : additionner ce
+                # qu'on sait convertir donnerait un total plus petit que la
+                # réalité, sans rien pour le dire. Même contrat que
+                # `fees_eur` et `weighted_fx_rate`.
+                if dividends_eur is not None:
+                    taux = _fx_for(tx)
+                    dividends_eur = (
+                        None if taux is None else dividends_eur + _num(amount) * taux
+                    )
 
             else:
                 logger.warning("Type de transaction inconnu ignoré : %r", ttype)
@@ -408,6 +431,10 @@ def compute_positions(
             "realized_pnl_native": realized,
             "realized_pnl_eur": realized_eur,
             "dividends_received_native": dividends,
+            # Les mêmes dividendes en euros, chacun au change de son jour de
+            # paiement — JAMAIS au taux d'achat de la ligne, qui est le taux
+            # d'une autre opération à une autre date.
+            "dividends_received_eur": dividends_eur,
             # Frais de TOUS les ordres de la ligne, achats ET ventes : c'est ce
             # que le courtier a prélevé, pas ce qui reste dans le PRU. Les
             # frais d'une vente ont réduit l'encaissement et sont sortis de

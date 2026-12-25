@@ -169,7 +169,13 @@ logger = logging.getLogger(__name__)
 # v19 : quatrième raison de `valuation_unavailable_reason`, `split_scale_unknown`
 # (D140) : autour d'une division, rien ne prouve que le cours soit à l'échelle de la
 # quantité. La ligne sortait fausse du rapport de la division.
-SUMMARY_SHAPE_VERSION = "v19"
+# v20 : `dividends_eur` change de RÈGLE (D266). Il convertissait les dividendes
+# de la ligne au taux d'achat MOYEN PONDÉRÉ — le taux d'une autre opération, à
+# une autre date. Chacun est désormais pris au change de SON jour de paiement,
+# comme le faisaient déjà les flux du XIRR, `all_lines` et le pont de
+# performance. Mesuré sur le portefeuille réel : -1,58 % sur RIO, +1,71 % sur
+# EOG. Changement de contrat, bump documentaire.
+SUMMARY_SHAPE_VERSION = "v20"
 
 REASON_SPLIT_PLAN = "split_plan_unavailable"
 REASON_SPLIT_SCALE = "split_scale_unknown"
@@ -1744,10 +1750,24 @@ class PortfolioService:
                     capital_pnl_eur = capital_pnl_native * weighted_buy_fx
                     fx_effect_eur = current_value_native * (rate_now - weighted_buy_fx)
 
+            # D266 : les dividendes en euros viennent du MOTEUR, qui
+            # convertit chacun au change de SON jour de paiement. Ils étaient
+            # convertis ici au taux d'achat moyen pondéré de la ligne — le taux
+            # d'une AUTRE opération, à une AUTRE date. Mesuré sur le
+            # portefeuille réel le 2026-12-25 : **-1,58 % sur RIO, +1,71 % sur
+            # EOG**, de signe opposé, donc un total faux de 0,004 € seulement
+            # pour deux lignes fausses de 1,6 à 1,7 % chacune.
+            #
+            # Et la même réponse servait déjà l'autre chiffre : `all_lines` et
+            # les flux du XIRR prennent `_fx_for(tx)` depuis toujours. RIO
+            # valait 0,567884 € ici et 0,558888 € là, dans le même payload.
+            # `dividends_native` peut être mis à `None` par le
+            # rapprochement (détachement non saisi) alors que le moteur, qui ne
+            # voit que les transactions, a légitimement compté 0,0 : le chiffre
+            # en euros suit alors le natif, sinon la ligne servirait « 0,00 € de
+            # dividendes » pour un détachement qu'on sait manquant.
             dividends_eur = (
-                dividends_native * weighted_buy_fx
-                if weighted_buy_fx is not None and dividends_native is not None
-                else None
+                None if dividends_native is None else pos.get("dividends_received_eur")
             )
 
             # Le total EUR de la ligne : les TROIS termes, en euros.

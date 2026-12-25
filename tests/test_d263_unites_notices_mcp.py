@@ -148,8 +148,14 @@ def test_le_brut_attendu_avertit_que_sa_devise_n_est_pas_celle_de_l_etiquette():
     assert '"gross_expected": row["gross_due_native"]' in source
 
     notice = NOTICES["portfolio_missing_dividends"]
-    assert "devise des ORDRES" in notice
-    assert "D269" in notice, "la dette du contrôle manquant doit être nommée"
+    # D273 a posé le contrôle que D269 réclamait : la notice ne dit plus « attention,
+    # rien ne vérifie », elle nomme le statut servi. Ce qui reste épinglé : que la
+    # devise des ORDRES et celle de COTATION y soient distinguées, et que `unknown`
+    # y soit dit « pas un accord » (deux sources muettes ne se confirment pas).
+    assert "ORDRES" in notice and "COTATION" in notice
+    assert "D273" in notice, "le contrôle de devise doit être nommé"
+    assert "currency_status" in notice
+    assert "PAS un accord" in notice
 
 
 def test_le_tear_sheet_NE_SERT_NI_ROE_NI_MARGES_et_ne_les_annonce_pas():

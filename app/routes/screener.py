@@ -249,10 +249,31 @@ DISCOVERY_LIST_COLUMNS = (
     DiscoveryMetrics.market_cap.label("market_cap_usd"),
     DiscoveryMetrics.market_cap_status,
     DiscoveryMetrics.price,
+    # D261 : la DEVISE du cours, sans quoi `price` et `market_cap_usd` se lisent
+    # dans la même unité. Mesuré sur EQPA3.SA — cours 4,52 BRL, 2 204 620 569
+    # actions, donc 9,96 Md BRL de produit, servi à côté d'une capitalisation de
+    # 1,76 Md USD : le rapport des deux est 5,65, le taux BRL/USD. La colonne
+    # existait et n'était pas servie.
+    DiscoveryMetrics.price_currency,
     DiscoveryMetrics.price_date,
     DiscoveryMetrics.shares_outstanding,
     DiscoveryMetrics.shares_basis,
     DiscoveryMetrics.shares_as_of,
+    # D261 : le facteur de splits qui sépare la BASE du nombre d'actions (celle
+    # de son dépôt) de celle du cours (rétro-ajustée jusqu'à aujourd'hui).
+    # `market_capitalization(close, shares, factor)` l'applique ; sans lui,
+    # `price × shares_outstanding` n'est PAS `market_cap_usd`. L'ingestion
+    # l'écrivait déjà en base, la route ne le servait pas.
+    DiscoveryMetrics.split_factor_since_shares,
+    # D261 : le taux qui ferme l'identité. Le commentaire de la colonne dit
+    # qu'il est « celui qui se vérifie à la main depuis `price`,
+    # `shares_outstanding` et `market_cap` » — il n'était servi nulle part.
+    # Vérifié sur EQPA3.SA : 4,52 × 2 204 620 569 × 0,1769 = 1,76 Md $.
+    # `null` sur les lignes américaines, qui ne convertissent rien : un `1.0` y
+    # affirmerait une conversion qui n'a pas eu lieu.
+    DiscoveryMetrics.market_cap_fx_rate,
+    DiscoveryMetrics.market_cap_fx_rate_date,
+    DiscoveryMetrics.market_cap_fx_source,
     DiscoveryMetrics.dividend_yield,
     DEBT_TO_MARKET_CAP.label("debt_to_market_cap"),
     DiscoveryMetrics.piotroski,

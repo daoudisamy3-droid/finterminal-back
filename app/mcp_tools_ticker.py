@@ -240,6 +240,24 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Instantané, pas de série. Pour l'historique, `ticker_fundamentals_long`.
 
+        **LES UNITÉS SONT MÊLÉES DANS LE MÊME DICTIONNAIRE**, parce que les
+        champs sont relayés tels quels depuis la source, sans conversion.
+        Mesuré le 2026-12-25 sur KO et EOG :
+
+        - **FRACTIONS** (0,2865 = 28,65 %) : `profitMargins`,
+          `operatingMargins`, `grossMargins`, `returnOnAssets`,
+          `returnOnEquity`, `payoutRatio` ;
+        - **POUR CENT déjà** (ne PAS multiplier par 100) : `dividendYield`
+          (KO : `2.25`, soit 2,25 %) et `debtToEquity` (KO : `107.449`, soit
+          107,4 % — ce n'est pas un ratio de 107×) ;
+        - **nombres sans unité** : `trailingPE`, `forwardPE`, `priceToBook`,
+          `priceToSalesTrailing12Months`, `pegRatio`, `enterpriseToRevenue`,
+          `enterpriseToEbitda`, `currentRatio`, `quickRatio`, `beta`.
+
+        Le suffixe ne dit RIEN : `payoutRatio` est une fraction et
+        `debtToEquity` un pourcentage, sans qu'aucun nom ne les distingue.
+        Lire cette liste, jamais le nom du champ.
+
         Sur une cotation dont la devise diffère de celle des comptes (NVO,
         RIO.L), PER, P/B, P/S, ratios d'EV, rendement et taux de distribution
         sortent `null` : la source y mêle deux devises. `currency_check` nomme
@@ -2889,6 +2907,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         cet outil rend est la conséquence arithmétique d'hypothèses qui sont
         toutes dans la réponse. Les restituer sans les hypothèses qui les
         produisent transformerait un calcul en affirmation.
+
+        **TOUS LES PARAMÈTRES DE TAUX SE SAISISSENT EN FRACTION**, jamais en
+        pour cent : `0.05` pour 5 %. Cela vaut pour `terminal_growth`,
+        `equity_risk_premium`, `cost_of_debt`, `revenue_growth`,
+        `operating_margin`, `capex_pct_of_revenue` et
+        `working_capital_pct_of_revenue` — **y compris les deux derniers,
+        dont le nom dit `_pct`**. Les bornes de la route le confirment
+        (`cost_of_debt` est plafonné à `0.5`, soit 50 %) : saisir `5` pour 5 %
+        est refusé en 422, mais saisir `0.5` en croyant écrire 0,5 % passe et
+        vaut 50 %. Côté réponse, `gaps_in_points` est **aussi une fraction
+        malgré son nom** : `0.052393` se lit +5,24 points.
 
         LIRE `reverse_dcf` EN PREMIER, ET C'EST POURQUOI IL EST SERVI EN
         PREMIER. Il n'affirme aucune valeur : à partir du cours, de la

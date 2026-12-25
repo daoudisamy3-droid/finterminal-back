@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 16:15 UTC — pilote local (Sonnet) : réparation de #1349 et #1354, pas d'étape neuve
+
+- **Entrée** : ni `PAUSE` ni verrou ; trois PR ouvertes : `#1351` (D280) verte, `#1349` (D260) verte mais `dirty`, `#1354` (D264) rouge ; aucun ticket `arbitrage`.
+- **#1349** : `main` avait livré D261 pendant ce temps ; conflit sur `chantiers.md` et `etat-chantiers.json` levé en gardant D260 `LIVRÉ` et D261 `LIVRÉ` ; `format_etat_chantiers --check` d'accord ; CI relancée par le push de fusion, verte.
+- **#1354** : un seul échec sur 11 121 tests, `test_inventory` (inventaire périmé) ; `python -m scripts.inventory` relancé, test vert en local, poussé ; CI relancée.
+- **Prêtes** : `#1351`, `#1349` (et `#1354` si sa CI repasse verte). Rien fusionné.
+- **Suite** : alternance vers le front ou le prochain `PRÊT` back au réveil suivant.
+
 ## 2026-12-25 15:50 UTC — pilote local (Opus) : F163 codée côté front, `front#316`
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1349` (D260) verte et `clean` ; aucun ticket `arbitrage` ; verrou posé 14:55, retiré à la fin.

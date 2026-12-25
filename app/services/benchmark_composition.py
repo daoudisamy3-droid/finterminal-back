@@ -339,8 +339,10 @@ COMPOSITION_CAVEATS: tuple[str, ...] = (
     "`holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. "
     "Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux "
     "frais.",
-    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre "
-    "AAOIFI du fonds, et non un trou de donnée.",
+    "Un secteur à 0,0 est un ZÉRO SERVI, pas un trou de donnée. Il ne dit pas "
+    "que le filtre du fonds exclut le secteur : le secteur est celui que Yahoo "
+    "range, et `financial_services` valait 0,0 en octobre puis 0,0022 le "
+    "2026-12-25 sans qu'aucune des dix premières lignes soit financière.",
     "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut "
     "0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est "
     "servi tel quel plutôt qu'arrondi en silence.",

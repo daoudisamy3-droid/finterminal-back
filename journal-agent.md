@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 17:20 UTC — pilote local (Sonnet) : réparation de #1359 et #1361
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 17:12, retiré à la fin.
+- **Choix** : réparer les PR en panne avant toute étape neuve.
+- **Fait** : `#1359` (D265) avait le contrôle `etat` rouge, `#1361` (D275) était `dirty` : même cause, `main` avait avancé (D266 et D267 livrées) et les fichiers d'état divergeaient. `main` fusionné dans chaque branche, conflits levés avec la liste rendue par git, compteurs recalculés par `format_etat_chantiers` (`--check` vert), poussé. CI relancée, résultat non attendu dans ce réveil.
+- **État des PR** : `#1356` verte ; `#1360` et `#1355` en cours ; `#1359` et `#1361` relancées.
+- **Au prochain réveil** : relire les CI ; ensuite, `docs/chantiers.md` a encore des dettes `PRÊT` (D268 à D274).
+- **Rappel** : chaque fusion de la pile rouvre un conflit sur les compteurs de l'état ; le formateur les recalcule, ne jamais les écrire à la main.
+
 ## 2026-12-25 18:00 UTC — pilote local (Sonnet) : réparation de #1356 et #1355
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; verrou posé 16:41, retiré à la fin.

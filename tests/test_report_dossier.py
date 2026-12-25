@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from app.services.canonical_json import canonical_sha256
+from scripts import report_dossier
 from scripts.report_dossier import assemble, main
 
 WITNESS = json.loads(
@@ -106,7 +107,12 @@ def test_une_erreur_est_gardee_sans_empreinte(tmp_path):
     assert call["received"] == {"http_status": 503, "error": "upstream"}
 
 
-def test_une_reponse_sur_disque_est_relue(tmp_path):
+def test_une_reponse_sur_disque_est_relue(tmp_path, monkeypatch):
+    # D255 : `saved_path` n'accepte plus qu'un chemin sous la racine
+    # temporaire de Claude. Ce test fabrique son faux `tool-results` dans
+    # le `tmp_path` de pytest, donc il DOIT dire où est sa racine. Le
+    # défaut de production, lui, ne change pas.
+    monkeypatch.setattr(report_dossier, "RACINE_RESULTATS", tmp_path)
     saved = tmp_path / "tool-results" / "abc.txt"
     saved.parent.mkdir()
     saved.write_text(WITNESS["text"], encoding="utf-8")
@@ -117,7 +123,9 @@ def test_une_reponse_sur_disque_est_relue(tmp_path):
     assert call["result_file"] == saved.as_posix()
 
 
-def test_les_absences_sont_nommees_jamais_devinees(tmp_path):
+def test_les_absences_sont_nommees_jamais_devinees(tmp_path, monkeypatch):
+    # D255 : cf. le test ci-dessus.
+    monkeypatch.setattr(report_dossier, "RACINE_RESULTATS", tmp_path)
     gone = (tmp_path / "tool-results" / "parti.txt").as_posix()
     path = _write(tmp_path, [
         _use("a", "health", {}, "t"),

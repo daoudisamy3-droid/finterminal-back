@@ -6,6 +6,7 @@ ordonnée des sources à essayer pour chaque famille de données.
 
 from __future__ import annotations
 
+from app.utils.symbol_guard import pour_journal
 import logging
 import re
 import time
@@ -347,6 +348,11 @@ async def try_sources(
     `plan` remplace celui de `get_data_sources` : seule la porte SEC des
     classes à tiret s'en sert (`sec_cik_plan`).
     """
+    # D248 : ce qui part au JOURNAL, jamais ce qui part aux sources. Un
+    # saut de ligne dans le symbole permettait d'y forger une ligne entière
+    # (F60 et ses neuf variantes). La garde ne refuse rien — un journal qui
+    # lève sur une entrée hostile perd la trace de ce qu'il devait écrire.
+    symbole_journal = pour_journal(symbol)
     if plan is None:
         plan = get_data_sources(symbol).get(data_family, [])
     if not plan:
@@ -360,7 +366,7 @@ async def try_sources(
     for source in plan:
         func = fetch_funcs.get(source)
         if func is None:
-            logger.info("Source %s non câblée pour %s/%s", source, symbol, data_family)
+            logger.info("Source %s non câblée pour %s/%s", source, symbole_journal, data_family)
             continue
         try:
             result = await func(symbol)
@@ -375,7 +381,7 @@ async def try_sources(
             # division (cours divisé, passé qui ne l'est pas) n'est pas mesurée.
             raise
         except TickerNotFoundError:
-            logger.info("%s : ticker %s introuvable", source, symbol)
+            logger.info("%s : ticker %s introuvable", source, symbole_journal)
             saw_not_found = True
             errors.append(f"{source}: ticker introuvable")
             continue
@@ -390,7 +396,7 @@ async def try_sources(
             errors.append(f"{source}: {e.reason}")
             continue
         except DataIncompleteError:
-            logger.info("%s : données incomplètes pour %s", source, symbol)
+            logger.info("%s : données incomplètes pour %s", source, symbole_journal)
             errors.append(f"{source}: données incomplètes")
             continue
 
@@ -427,6 +433,11 @@ async def try_sources_chain(
     sauf si une source a rendu `EmptyAnswer` : la première l'emporte alors.
     Chaque tentative est loggée en INFO (source, timing ms, succès/échec).
     """
+    # D248 : ce qui part au JOURNAL, jamais ce qui part aux sources. Un
+    # saut de ligne dans le symbole permettait d'y forger une ligne entière
+    # (F60 et ses neuf variantes). La garde ne refuse rien — un journal qui
+    # lève sur une entrée hostile perd la trace de ce qu'il devait écrire.
+    symbole_journal = pour_journal(symbol)
     answered_empty: tuple[str, Any] | None = None
     for name, fetch in sources:
         started = time.monotonic()
@@ -435,7 +446,7 @@ async def try_sources_chain(
         except (TickerNotFoundError, RateLimitError, SourceUnavailableError, DataIncompleteError) as e:
             elapsed = (time.monotonic() - started) * 1000
             logger.info(
-                "routing %s/%s échec en %.0fms : %s", name, symbol, elapsed, e
+                "routing %s/%s échec en %.0fms : %s", name, symbole_journal, elapsed, e
             )
             continue
         except Exception as e:  # noqa: BLE001
@@ -443,7 +454,7 @@ async def try_sources_chain(
             logger.warning(
                 "routing %s/%s erreur inattendue en %.0fms : %s",
                 name,
-                symbol,
+                symbole_journal,
                 elapsed,
                 e,
             )
@@ -454,14 +465,14 @@ async def try_sources_chain(
             answered_empty = answered_empty or (name, result.data)
         elif result is not None:
             logger.info(
-                "routing %s/%s succès en %.0fms", name, symbol, elapsed
+                "routing %s/%s succès en %.0fms", name, symbole_journal, elapsed
             )
             return name, result
         logger.info(
-            "routing %s/%s vide en %.0fms, fallback", name, symbol, elapsed
+            "routing %s/%s vide en %.0fms, fallback", name, symbole_journal, elapsed
         )
 
     if answered_empty is not None:
         return answered_empty
-    logger.info("routing %s : toutes les sources ont échoué", symbol)
+    logger.info("routing %s : toutes les sources ont échoué", symbole_journal)
     return "none", None

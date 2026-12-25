@@ -55,6 +55,7 @@ d'autorisation.
 from __future__ import annotations
 
 import logging
+from html import escape
 
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -76,9 +77,22 @@ router = APIRouter(tags=["oauth"])
 # `no-referrer` : sans lui, la référence de demande partirait dans l'en-tête
 # `Referer` de la requête suivante — c'est-à-dire vers claude.ai, un domaine
 # tiers, qui n'a pas à connaître autre chose que le code qu'on lui rend.
+# D247. La CSP n'ajoute aucune contrainte : elle IMPOSE ce que `_page`
+# promet déjà dans sa docstring — ni script, ni feuille de style, ni image
+# distante. Il n'y a donc rien à casser. `style-src 'unsafe-inline'` est le
+# seul relâchement, et il est VOULU : la feuille est en ligne par décision,
+# une ressource externe sur la page qui reçoit la clé serait un tiers de
+# plus dans la confidence. `frame-ancestors` ferme le détournement de clic
+# sur le seul écran du terminal qui reçoive une clé ; `X-Frame-Options`
+# double la garde pour les lecteurs qui ignorent la première.
 _NO_LEAK_HEADERS = {
     "Cache-Control": "no-store",
     "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": (
+        "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; "
+        "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+    ),
+    "X-Frame-Options": "DENY",
 }
 
 
@@ -165,16 +179,21 @@ def _form(pending: str, scopes: list[str], resource: str | None, error: str) -> 
     servi — c'est-à-dire dans la page, dans le cache, et dans la mémoire du
     navigateur — pour économiser une frappe.
     """
+    # D247 : `resource` vient de la query string de /authorize et traverse
+    # `AuthorizationParams` SANS être normalisée — mesuré le 2026-12-25 :
+    # `<`, `>`, `"` et `'` survivent tous intacts à `str(params.resource)`.
+    # Échappée et non supprimée : la personne qui autorise doit LIRE la
+    # ressource, c'est elle qui décide.
     resource_row = (
-        f"<dt>Ressource</dt><dd>{resource}</dd>" if resource else ""
+        f"<dt>Ressource</dt><dd>{escape(resource)}</dd>" if resource else ""
     )
     return (
         "<h1>Autoriser l'accès à FinTerminal</h1>"
         "<p>Claude demande l'accès aux outils FinTerminal en lecture seule.</p>"
-        f"<dl><dt>Portée</dt><dd>{' '.join(scopes) or '—'}</dd>{resource_row}</dl>"
+        f"<dl><dt>Portée</dt><dd>{escape(' '.join(scopes)) or '—'}</dd>{resource_row}</dl>"
         f"{error}"
         f'<form method="post" action="{CONSENT_PATH}">'
-        f'<input type="hidden" name="request" value="{pending}">'
+        f'<input type="hidden" name="request" value="{escape(pending)}">'
         '<label for="key">Clé d\'accès FinTerminal</label>'
         '<input id="key" name="key" type="password" autocomplete="off" '
         'autofocus required>'

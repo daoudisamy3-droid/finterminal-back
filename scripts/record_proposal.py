@@ -202,13 +202,16 @@ def _render_gate(gate: dict[str, Any]) -> None:
             + ("" if cash["reconciles"] is not False else "  ← NE REFERME PAS")
         )
         conv = cash["fee_convention"]
+        # `#1317` : une sortie paie son propre frais. Le dire ici, devant
+        # celui qui inscrit la vente, plutôt que de le laisser dans le payload.
+        print(
+            f"  frais : {conv['assumed_fee_rate']:.2%} à l'achat et à la vente, "
+            f"sur le montant de chaque ordre ({conv['decision']})"
+        )
         if conv["round_trip_fees_charged"] < conv["round_trip_fees_real"]:
-            # Mesuré en R114 : l'hypothèse de `#714` est prudente à l'achat et
-            # OPTIMISTE à la vente. Le dire ici, devant celui qui décide.
             print(
-                f"  frais : {conv['assumed_fee_rate']:.2%} prélevé à l'ACHAT seul "
-                f"({conv['round_trip_fees_charged']} frais par aller-retour au lieu "
-                f"de {conv['round_trip_fees_real']}) — dette D241"
+                f"  frais : {conv['round_trip_fees_charged']} frais prélevé par "
+                f"aller-retour au lieu de {conv['round_trip_fees_real']}"
             )
     for reason in gate["reasons"]:
         print(f"  {reason['verdict']:<6} {reason['code']} : {reason['detail']}")

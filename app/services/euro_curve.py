@@ -39,6 +39,7 @@ from datetime import date
 from typing import Any
 
 from app.services.macro_enrichment import find_value_at_or_before, shift_months
+from app.services import unit_labels
 
 # Maturité → type de série SDMX → années. Ordre croissant.
 #
@@ -338,7 +339,12 @@ def build_euro_curve(
     return {
         "as_of": as_of.isoformat(),
         "requested_date": requested.isoformat() if requested else None,
+        # D268 : même défaut que la courbe US, même correctif. `spreads` est
+        # RECALCULÉ sur la courbe servie (recoupé 38 fois sur 38 contre les
+        # séries d'écart de la BCE), donc c'est une différence : des POINTS.
         "unit": "percent_per_annum",
+        "curves_unit": "percent_per_annum",
+        "spreads_unit": unit_labels.difference_unit("percent_per_annum"),
         "reference_tenor": CURVE_REFERENCE_TENOR,
         "as_of_rule": AS_OF_RULE,
         "method": dict(CURVE_METHOD),

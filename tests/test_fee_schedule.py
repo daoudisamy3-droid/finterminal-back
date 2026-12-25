@@ -99,7 +99,9 @@ def test_the_schedule_block_contradicts_the_observed_fee_and_says_so():
     """Le barème prévoit 0 EUR là où le compte paie un euro : il le NOMME."""
     out = compute_order_ticket([_order(1)], 50.0, month="2026-03")
     schedule = out["published_schedule"]
-    assert out["shape_version"] == ORDER_TICKET_SHAPE_VERSION == 5  # v5 : le plancher de `spread` (D232)
+    # v6 (D275) : le plancher du coût complet ne compte plus la commission
+    # DEUX FOIS, et `total_excluding_commission_eur` entre dans le barème.
+    assert out["shape_version"] == ORDER_TICKET_SHAPE_VERSION == 6
     assert schedule["commission"]["tier"] == "under"
     assert schedule["commission"]["fee_eur"] == 0.0
     assert schedule["commission"]["contradicts_observed_fee"] is True

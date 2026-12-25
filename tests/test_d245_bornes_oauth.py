@@ -311,3 +311,42 @@ def test_la_classe_porte_toujours_ses_methodes():
         "revoke_token",
     ):
         assert callable(getattr(P, nom, None)), nom
+
+
+def test_aucun_fichier_de_test_OAuth_ne_passe_un_defi_que_la_garde_REFUSE():
+    """Les trois fichiers d'OAuth doivent porter de VRAIS défis S256.
+
+    Ils passaient « challenge-pkce », 14 caractères, et c'est la CI seule qui
+    l'a vu : `test_oauth_consent.py` exige Postgres, donc **65 des 155 tests de
+    cette famille sont ignorés sur ce poste** et la suite locale rendait 387
+    passés pendant que la CI échouait. Pour cette famille, la suite locale
+    n'est pas un garde-fou.
+
+    Ce test-ci ne demande aucune base : il relit les trois fichiers et passe
+    chaque `code_challenge` littéral par la garde elle-même. Un placeholder
+    réintroduit dans n'importe lequel des trois tombe ici tout de suite, et pas
+    un quart d'heure plus tard en CI.
+
+    Il vaut aussi pour le TRANSPORT du refus : un défi refusé dans ces
+    fichiers-là remonte à travers le gestionnaire de contexte de `TestClient`,
+    où une `AuthorizeError` — dataclass GELÉE du SDK — dégénère en
+    `FrozenInstanceError` (dette D279). Le symptôme ne nomme alors plus sa
+    cause, et c'est ce qui rend ce garde-fou-ci utile.
+    """
+    import pathlib as _pathlib
+    import re
+
+    fichiers = (
+        "tests/test_oauth_consent.py",
+        "tests/test_oauth_provider.py",
+        "tests/test_oauth_wiring.py",
+    )
+    vus = 0
+    for nom in fichiers:
+        source = _pathlib.Path(nom).read_text(encoding="utf-8")
+        for defi in re.findall(r'code_challenge\s*=\s*"([^"]+)"', source):
+            vus += 1
+            # La garde ELLE-MÊME, jamais une copie de sa règle.
+            _refuser_hors_bornes(params(code_challenge=defi))
+    # Et les trois fichiers en portent bien, sinon ce test ne vérifie rien.
+    assert vus >= 3, vus

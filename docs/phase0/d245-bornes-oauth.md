@@ -117,3 +117,43 @@ n'existe **aucun plafond de corps nulle part** dans l'application
 retouche des routes OAuth mais un intergiciel transverse, avec des exemptions à
 mesurer — `POST /import` avale légitimement un classeur de **345 Ko à 1,7 Mo**
 (mesuré en D253 lot 4). Inscrit, pas bâclé.
+
+## La CI a attrapé ce que ce poste ne peut pas voir
+
+**`tests/test_oauth_consent.py` exige Postgres et ne tourne pas ici** : sur le
+poste, `-k "authorize or oauth or consent or auth"` rend **90 passés et 65
+ignorés**, tous sous « Aucune base de test : poser `TEST_DATABASE_URL` ». Les
+tests qui appellent `authorize()` de bout en bout sont dans les 65.
+
+Conséquence mesurée : la suite locale a rendu 387 passés sur ce lot, et la CI a
+quand même échoué. **Pour cette famille, la suite locale n'est pas un garde-fou.**
+
+Deux faits en sont sortis :
+
+1. **Le défi du test était un placeholder de 14 caractères** — « challenge-pkce ».
+   Avec `code_challenge_method=S256` un défi vaut BASE64URL(SHA256(verifier))
+   sans remplissage, soit **43 caractères** (RFC 7636 §4.2), et
+   `AuthorizationParams` **ne porte aucun champ de méthode** (champs servis :
+   `state`, `scopes`, `code_challenge`, `redirect_uri`,
+   `redirect_uri_provided_explicitly`, `resource`) : le SDK est S256 seul. La
+   garde avait donc raison, et le test tort. Remplacé par un vrai couple,
+   recalculable, et `test_d245_bornes_oauth.py` **recalcule le défi depuis le
+   vérifieur** pour que les deux constantes ne dérivent pas — ce test-là ne
+   demande aucune base, donc il protège sans la CI.
+
+2. **`AuthorizeError` est un dataclass GELÉ, et ça casse son transport.**
+   `frozen=True`, vérifié dans `__dataclass_params__`. Levée et attrapée
+   directement, elle marche. Mais `contextlib._GeneratorContextManager.__exit__`
+   fait `gen.throw(value)`, qui assigne `value.__traceback__` **en Python**, et
+   le `__setattr__` d'un dataclass gelé le refuse :
+
+   ```
+   FrozenInstanceError: cannot assign to field '__traceback__'
+   contextlib.py:195
+   ```
+
+   Le refus **juste** sortait donc sous une erreur sans rapport, en traversant le
+   `with TestClient(app)` de `tests/test_oauth_consent.py:125`. Inscrit en
+   **D279** ; les gardes ne sont pas retirées, le refus est bon, c'est son
+   transport qui est fragile. Reste à mesurer si un `@contextmanager` est
+   réellement dans la pile d'appel en production.

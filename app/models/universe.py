@@ -455,6 +455,12 @@ class UniverseItem(BaseModel):
     price_date: date | None = None
     shares_outstanding: float | None = None
     shares_basis: str | None = None
+    # D262 : la GRANDEUR de `market_cap_usd` — `issuer` ou `share_class`. Les
+    # deux voies d'ingestion n'écrivent pas la même chose dans cette colonne :
+    # une ligne B3 porte UNE classe d'actions (PETR3 à 61,0 Md $ pour un
+    # émetteur à 100,6), une ligne US porte l'émetteur. Jamais devinée : une
+    # base d'actions inconnue sort `unknown_share_basis`.
+    market_cap_basis: str | None = None
     shares_as_of: date | None = None
     # D261 : le facteur de splits entre la base du nombre d'actions et celle du
     # cours. `price × shares_outstanding` ne vaut `market_cap_usd` qu'une fois

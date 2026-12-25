@@ -182,10 +182,20 @@ def register(server: FastMCP) -> None:
         répartie sur les autres secteurs : `unknown.pct: 0.0` est une mesure,
         pas une absence, et `unknown.tickers` nomme les lignes concernées.
 
+        TOUT CE QUI FINIT EN `_pct`, `weight` OU `.pct` EST UNE **FRACTION**,
+        jamais un pourcentage : `0.439` se lit 43,90 %. Mesuré —
+        `PortfolioService._pct` rend `numerateur / denominateur` sans ×100, et
+        `compute_sector_exposure` sert `value / total`. **Les outils voisins,
+        eux, servent des pourcentages** (`shares.change_pct`,
+        `fees_pct_of_gross` de la fiche d'ordre...) : c'est précisément pour ça
+        que la règle est écrite ici plutôt que supposée. Multiplier par 100 pour
+        afficher ; ne JAMAIS recopier le nombre derrière un signe %.
+
         AUCUN VERDICT SECTORIEL. La classification vient de FinanceDatabase,
         approximée par la communauté et datée : elle n'entre dans aucun signal,
         aucun calcul de risque, aucune décision. Un secteur à 43,90 % est un
-        constat, jamais un « portefeuille trop exposé ». Et aucun HHI sectoriel
+        constat, jamais un « portefeuille trop exposé » — et il est **servi
+        `0.439`**, voir l'unité ci-dessous. Et aucun HHI sectoriel
         n'est servi. `concentration` porte deux HHI côte à côte : celui des
         LIGNES, qui compte deux cotations du même titre comme deux positions,
         et `concentration.by_isin`, qui les regroupe par ISIN (`merged` dit
@@ -777,6 +787,12 @@ def register(server: FastMCP) -> None:
         1,01 % selon le seuil de saut choisi). Le saut est NOMMÉ à la place, par
         `max_abs_daily_return`, le pire rendement quotidien de la fenêtre.
 
+        `spread_estimate` est une **FRACTION** du cours moyen, pas un
+        pourcentage : `0.0014` se lit 0,14 %. Mesuré — `spread_edge.py` sert
+        `sqrt(square)` sur des rendements logarithmiques, sans ×100 ; les deux
+        chiffres cités plus haut (0,14 % et 1,01 %) sont donc servis `0.0014` et
+        `0.0101`. `simulation_band` est dans la même unité.
+
         `spread_estimate` est `null` avec sa raison dans quatre cas :
         `insufficient_sessions` (moins de 63 séances), `below_measurement_floor`
         (l'estimation ne se distingue pas du bruit : `measurement_floor` est
@@ -1096,9 +1112,17 @@ def register(server: FastMCP) -> None:
         dividendes reçus seulement). `awaiting` : pas saisi mais pas encore en
         retard — ne pas le présenter comme un oubli.
 
-        `gross_expected` est le BRUT AVANT retenue à la source, en `currency` :
-        le net reçu sera plus faible et ne s'en déduit pas. `currency: null` =
-        ordres passés en deux devises.
+        `gross_expected` est le BRUT AVANT retenue à la source : le net reçu
+        sera plus faible et ne s'en déduit pas. `currency: null` = ordres passés
+        en deux devises.
+
+        **ATTENTION À SA DEVISE.** `currency` est la devise des ORDRES, mais le
+        montant servi est `gross_due_native`, dans la devise de COTATION du
+        dividende. Les deux coïncident sur le portefeuille d'aujourd'hui et
+        peuvent diverger : une ligne cotée en pence porterait un montant en
+        pence sous une étiquette en livres, donc faux d'un facteur 100. Le
+        contrôle de devise manquant est la dette **D269** ; cette notice le dit
+        au lieu de le taire.
 
         `unavailable` nomme les lignes dont la source n'a pas répondu : on ne
         sait rien d'elles, `missing_count: 0` ne les blanchit pas.
@@ -1846,8 +1870,20 @@ def register(server: FastMCP) -> None:
         fin (`end`) ou début (`begin`) de mois. Bornes : 1 à 1 200 mois, taux
         dans ]-99 ; 100] ; hors borne ou paramètre manquant : 422 qui le nomme.
 
-        CONVENTION DE TAUX : `annual_rate_pct` est un taux annuel EFFECTIF,
-        converti en taux mensuel équivalent `(1+a)^(1/12) − 1`. `witness` sert
+        CONVENTION DE TAUX : `annual_rate_pct` se saisit **EN POUR CENT**
+        (`10.0` pour 10 %, jamais `0.10`), et c'est un taux annuel EFFECTIF,
+        converti en taux mensuel équivalent `(1+a)^(1/12) − 1` **où
+        `a = annual_rate_pct / 100`** — mesuré, `goal_simulator.monthly_rate`
+        fait exactement cette division avant d'élever à la puissance. Écrire la
+        formule sans la division laisserait lire `(1+10)^(1/12)`, soit 22,1 % par
+        MOIS.
+
+        **CET OUTIL-CI EST EN POUR CENT DES DEUX CÔTÉS**, et c'est l'exception
+        dans cette famille : `gap_pct` et `monthly_rate_pct` portent tous un
+        `× 100` (mesuré : les trois `*_pct` rendus le font), là où les `_pct` de
+        `portfolio_summary` sont des fractions. L'incohérence est ENTRE les
+        outils, pas dans celui-ci — raison de plus pour lire l'unité de chaque
+        notice au lieu de la déduire du suffixe `_pct`. `witness` sert
         la même résolution à la convention d'Exceljet (`taux/12`) avec son
         écart (`gap_eur`, `gap_pct`, ou `gap_months`) : à 10 % sur 30 ans,
         `taux/12` promet 9,66 % de plus.

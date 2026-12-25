@@ -139,6 +139,7 @@ FORMULA_DOC = "docs/relative-valuation.md"
 # Raisons de refus, toutes machine-lisibles et toutes servies telles quelles.
 CURRENCY_MISMATCH = "quote_currency_differs_from_presentation_currency"
 ADR_BASIS_UNKNOWN = "foreign_private_issuer_adr_ratio_unknown"
+SPLITS_ONLY = "splits_only"
 NO_SHARE_COUNT = "no_period_end_share_count"
 NO_PRICE = "no_close_near_fiscal_year_end"
 MARKET_NOT_LOADED = "market_data_not_loaded"
@@ -350,6 +351,13 @@ def normalise_market(market: dict[str, Any] | None) -> dict[str, Any]:
     la même série au bit près.
     """
     out = dict(market or {"status": "not_requested", "reason": None})
+    if out.get("status") == SPLITS_ONLY:
+        # D277 : un bloc sans base de prix porte quand même son plan, et
+        # il se parse de la MÊME façon — `_parse_splits`, pas une seconde
+        # écriture. Aucune clôture : `closes` reste absent, donc tout ce
+        # qui en lit une trouve `None` et refuse comme avant.
+        out["splits"] = _parse_splits(out.get("splits"))
+        return out
     if out.get("status") != "loaded":
         return out
     out["closes"] = sorted(

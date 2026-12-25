@@ -120,6 +120,11 @@ def info_amounts(info: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+#: D274 — un capex négatif, donc un balisage de signe retourné à la source.
+#: Le flux libre sort `null` avec cette raison plutôt qu'additionné.
+CAPEX_SIGN_REVERSED = "capex_sign_reversed_at_source"
+
+
 def trailing_free_cash_flow(
     trailing: dict[str, Any] | None, until: date
 ) -> dict[str, Any]:
@@ -133,6 +138,24 @@ def trailing_free_cash_flow(
     cells = (trailing or {}).get("concepts") or {}
     operating, capex = (cells.get(n) or {} for n in ("operating_cash_flow", "capex"))
     reason = reason or operating.get("reason") or capex.get("reason")
+    # D274 — UN CAPEX NÉGATIF EST UNE ANOMALIE DE SIGNE, PAS UN NET.
+    #
+    # Les quatre tags `us-gaap` et les deux `ifrs-full` de la chaîne `capex`
+    # (`xbrl_facts.CONCEPTS`) sont tous des PAIEMENTS — `PaymentsToAcquire…`,
+    # `PurchaseOf…` — que XBRL publie POSITIFS. Un négatif n'est donc pas un
+    # solde de cessions, c'est un balisage retourné.
+    #
+    # Et il gonfle le flux au lieu de le réduire : `operating − capex` devient
+    # une ADDITION, donc un flux libre trop haut et un P/FCF trop bas, deux
+    # chiffres parfaitement plausibles. `abs()` les rendrait justes en SILENCE
+    # — ce qui reviendrait à décider qu'on sait mieux que la source ce qu'elle
+    # voulait dire. On REFUSE en nommant, comme partout ailleurs ici.
+    #
+    # Aucune occurrence n'a été TROUVÉE : le cas est latent, et il est gardé
+    # parce qu'il est invisible, pas parce qu'il a été observé. Ne pas lire
+    # cette garde comme la trace d'un émetteur fautif.
+    if not reason and (capex.get("value") or 0) < 0:
+        reason = CAPEX_SIGN_REVERSED
     value = None if reason else operating["value"] - capex["value"]
     return {
         "freeCashflow": value,

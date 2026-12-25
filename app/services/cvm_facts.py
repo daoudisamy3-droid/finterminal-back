@@ -186,6 +186,13 @@ class Account:
     statement: str
     period_type: str
     pairs: tuple[Pair, ...]
+    #: D274 — la CVM et le XBRL n'écrivent pas une charge dans le même sens.
+    #:
+    #: `True` retourne le signe à l'écriture. Déclaré PAR CONCEPT plutôt que
+    #: testé sur le nom de la clé dans l'ingestion : un second poste à
+    #: retourner se déclarerait ici, là où un `if concept == "income_tax"`
+    #: perdu dans la boucle serait à retrouver.
+    negate: bool = False
 
 
 ACCOUNT_MAP: dict[str, Account] = {
@@ -274,12 +281,34 @@ ACCOUNT_MAP: dict[str, Account] = {
         ("3.05", "Resultado Antes dos Tributos sobre o Lucro"),
         ("3.09", "Resultado Antes dos Tributos sobre o Lucro"),
     )),
+    # D274 — LE SIGNE EST RETOURNÉ, et la mesure est dans la fixture du dépôt.
+    #
+    # La CVM écrit une CHARGE en NÉGATIF ; `us-gaap`/`ifrs-full` et Yahoo
+    # l'écrivent en POSITIF. Mesuré le 2026-12-25 sur
+    # `tests/fixtures/cvm/dfp_2024.json`, couples (avant-impôt, impôt) :
+    #
+    #   Petrobras N    177 481 000  /  −52 315 000  ->  taux JUSTE 29,48 %
+    #   Petrobras N−1   54 730 000  /  −17 721 000  ->  taux JUSTE 32,38 %
+    #
+    # Sans retournement, le taux sort NÉGATIF, et la borne [0 ; 0,5] que
+    # `/quality` et `/dcf` appliquent tous deux le ramène à **zéro** : le NOPAT
+    # devient l'EBIT entier, donc un ROIC surévalué de **+41,80 %** et
+    # **+47,88 %** sur ces deux exercices. Un taux d'impôt nul sur un émetteur
+    # brésilien bénéficiaire est exactement le genre de chiffre plausible et
+    # faux que ce dépôt refuse.
+    #
+    # LA NÉGATION N'APLATIT RIEN, et c'est ce qui la valide. La même fixture
+    # porte des valeurs POSITIVES — 3.08 à +217 383 en face d'un avant-impôt de
+    # **−2 084 867**, donc une PERTE : c'est un CRÉDIT d'impôt. Dans la
+    # convention XBRL un crédit s'écrit négatif, et `-value` le rend bien à
+    # −217 383. La règle respecte les deux conventions parce qu'elle retourne
+    # le sens, elle ne force pas un signe.
     "income_tax": Account("DRE", DURATION, (
         ("3.08", "Imposto de Renda e Contribuição Social sobre o Lucro"),
         ("3.06", "Imposto de Renda e Contribuição Social sobre o Lucro"),
         ("3.08", "Provisão para IR e Contribuição Social"),
         ("3.10", "Imposto de Renda e Contribuição Social sobre o Lucro"),
-    )),
+    ), negate=True),
     # Résultat consolidé, minoritaires COMPRIS — l'équivalent de `ProfitLoss` et
     # non de `ProfitLossAttributableToOwnersOfParent`. La part du groupe vit en
     # `3.11.01` et pourrait passer devant, comme côté XBRL ; elle ne le fait pas
@@ -629,6 +658,10 @@ class Collector:
             self.counters.unreadable_amount += 1
             return
         value = amount * factor
+        # D274 : la convention de signe du concept, DÉCLARÉE dans `ACCOUNT_MAP`.
+        # Appliquée ici, donc une seule fois, sur le seul chemin d'écriture.
+        if ACCOUNT_MAP[concept].negate:
+            value = -value
         if abs(value) >= MAX_EXACT_INTEGER:
             self.counters.above_float_exactness += 1
             return

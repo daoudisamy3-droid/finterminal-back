@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 13:10 UTC — pilote local (Sonnet) : F162 codée côté front, `front#315` verte
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; verrou posé 12:18, retiré à la fin.
+- **Choix** : la dernière ligne livrée est back (D244, `#1341`) donc alternance vers le front : F162 (`#1329` fusionnée, brut servi au MCP `fund_scorecard`).
+- **Mesuré** : production sans proposition (tout `null`) ; fixture de la vraie route sur 26 lignes soldées : réussite 65,38 % après frais, 80,77 % avant ; quatre lignes gagnent avant frais et perdent après.
+- **Fait** : `front#315` (net « après frais », brut « avant frais » avec ses observations, phrase de convention lue dans `convention.fees`). `check:fund` 136 vérifs, build vert, 135 `check:*` (un `check:unit` expiré sous charge, vert seul), smoke 105/105, CI front verte.
+- **Reste** : le pilote fusionne `front#315`, teste `/fonds` en ligne ; ensuite une PR back passe F162 à `LIVRÉ` (`front#315`) dans `chantiers.md` et `etat-chantiers.json`.
+- **Suite** : cette PR back, puis la première ligne back `PRÊT` (alternance).
+
 ## 2026-12-25 11:55 UTC — pilote local (Sonnet) : `#1339` (D244, 1re moitié) réparée
 
 - **Entrée** : ni `PAUSE` ni verrou ; verrou posé 11:07, retiré à la fin.

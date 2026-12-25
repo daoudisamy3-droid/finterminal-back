@@ -89,6 +89,8 @@ from typing import Any, AsyncIterator
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+
+from app.services import texte_libre
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
@@ -296,6 +298,21 @@ async def relay_get(
         # pouvoir lire ce qui s'est réellement passé, pas une trace Python.
         logger.warning("MCP : corps non JSON sur %s (HTTP %s)", path, response.status_code)
         return {"http_status": response.status_code, "detail": response.text}
+
+    # D244 (F35, F248) — LE TEXTE SAISI À LA MAIN EST MARQUÉ COMME TEL.
+    #
+    # Ici et pas outil par outil : F35 nomme `watchlist` et F248
+    # `portfolio_transactions`, mais ce sont deux exemples d'un défaut
+    # général — toute route qui sert `notes`, `company` ou `verified_source`
+    # l'a. Un marquage posé dans chaque outil serait un marquage qu'un outil
+    # futur oublie.
+    #
+    # APRÈS le plafond, et c'est voulu : le plafond mesure les octets que
+    # l'API a SERVIS, pas ce que le transport ajoute. `http_status` est déjà
+    # ajouté ici, le précédent est posé. Le marquage coûte ~22 octets par
+    # champ marqué, et le bloc de tête est dédoublonné pour ne pas croître
+    # avec le nombre de lignes.
+    body = texte_libre.marquer(body)
 
     if response.status_code == 200:
         return {"http_status": 200, "body": body}

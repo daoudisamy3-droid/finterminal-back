@@ -29,6 +29,7 @@ import argparse
 import asyncio
 import io
 import logging
+import shlex
 import sys
 from datetime import datetime, timezone
 from typing import Any
@@ -134,9 +135,29 @@ async def _propose(source: str | None) -> int:
             f"  {score:3}  {entry.source:14} {entry.company_name[:42]:42} "
             f"→ {symbole:12} ({index.by_symbol.get(symbole, '')[:34]})"
         )
+        # D255 (F65) — LA COMMANDE IMPRIMÉE EST ÉCHAPPÉE.
+        #
+        # `company_name` vient d'une liste d'exclusion TIERCE, et cette ligne
+        # est faite pour être copiée-collée dans un terminal. Avec des
+        # guillemets doubles, un nom qui en contient un referme la chaîne et
+        # ce qui suit devient une commande. Mesuré le 2026-12-25 :
+        #
+        #   nom   : Acme" ; echo COMPROMIS ; echo "
+        #   AVANT : ... --accept src "Acme" ; echo COMPROMIS ; echo "" SYM
+        #
+        # **Et le cas qui emporte la décision n'est pas une attaque** :
+        # `Berkshire Hathaway Inc. (Class "B")` est un nom parfaitement
+        # légitime, et il casse la commande exactement pareil. Le défaut mord
+        # sur de la donnée honnête, pas seulement sur de la donnée hostile.
+        #
+        # `shlex.quote` cite pour un shell POSIX — celui que `CLAUDE.md`
+        # documente pour ce dépôt (Git Bash). Un nom porteur d'apostrophe
+        # (« L'Oréal ») en sort avec la séquence `'"'"'`, correcte en Bash et
+        # non en PowerShell : la limite est nommée plutôt que tue.
         _write(
-            f'       accepter : python -m scripts.propose_exclusion_matches --accept '
-            f'{entry.source} "{entry.company_name}" {symbole}'
+            "       accepter (Bash) : python -m scripts.propose_exclusion_matches"
+            f" --accept {shlex.quote(entry.source)}"
+            f" {shlex.quote(entry.company_name)} {shlex.quote(symbole)}"
         )
     if not propositions:
         _write("  aucun : rien à valider, et c'est un résultat normal.")

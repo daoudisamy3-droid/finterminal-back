@@ -484,3 +484,130 @@ def test_the_real_app_no_longer_allows_every_origin():
 
     assert "*" not in config.CORS_ALLOWED_ORIGINS
     assert ORIGIN_ALLOWED in config.CORS_ALLOWED_ORIGINS
+
+
+# --- D249 : ce que /api/v1/health sert SANS clé ------------------------------
+#
+# Arbitré par Daoudi le 2026-12-25, sur la demande F20 de l'audit du
+# 2026-12-19. Je m'en étais abstenu la veille parce que cela change ce qu'un
+# lecteur ANONYME reçoit, et que sa surveillance pouvait en dépendre ; elle
+# n'en dépend pas.
+#
+# La règle est celle de `?deep`, pas une nouvelle : `configured and not
+# authenticated`. Sans clé POSÉE sur le service, tout est servi — c'est la
+# dégradation gracieuse de tout ce dépôt, et c'est ce qui laisse un poste de
+# développement fonctionner sans rien configurer.
+
+
+def test_d249_un_anonyme_ne_recoit_que_l_etat_et_les_deux_booleens() -> None:
+    body = _app().get("/api/v1/health").json()
+
+    assert body["status"] == "ok"
+    assert set(body) == {"status", "access_control", "restricted", "timestamp"}
+    assert body["restricted"] == "shared_key_required"
+
+
+def test_d249_le_bloc_qui_rend_la_fermeture_VERIFIABLE_reste_public() -> None:
+    """Le restreindre aurait supprimé le moyen de constater qu'elle est en place.
+
+    C'est tout l'objet de ce bloc, et son docstring le dit : sans clé posée, le
+    middleware est inerte, et « clé posée, tout le monde l'envoie » ne se
+    distingue pas de « clé jamais posée » — les deux servent 200.
+    """
+    body = _app().get("/api/v1/health").json()
+
+    assert body["access_control"] == {
+        "configured": True,
+        "request_authenticated": False,
+    }
+
+
+def test_d249_un_porteur_de_cle_recoit_TOUT() -> None:
+    body = _app().get("/api/v1/health", headers={HEADER: KEY}).json()
+
+    for bloc in ("sources", "cache", "db", "freshness", "watchdog"):
+        assert bloc in body, f"le bloc {bloc} doit rester servi à un porteur de clé"
+
+
+def test_d249_SANS_cle_configuree_tout_est_servi() -> None:
+    """La dégradation gracieuse, et le poste de développement avec elle.
+
+    Si la restriction s'appliquait aussi quand aucune clé n'est posée, une
+    variable d'environnement absente suffirait à aveugler l'exploitant — alors
+    que ce dépôt tient qu'une variable absente désactive un contrôle, jamais
+    qu'elle met l'application par terre.
+    """
+    body = _app(expected_key=None).get("/api/v1/health").json()
+
+    assert "freshness" in body
+    assert body["access_control"]["configured"] is False
+    assert "restricted" not in body
+
+
+def test_d249_le_refus_de_deep_passe_AVANT_la_restriction() -> None:
+    """Un anonyme qui demande la sonde reçoit 401, pas un payload court.
+
+    L'ordre compte : répondre 200 avec un payload restreint à `?deep=true`
+    laisserait croire que la sonde a tourné.
+    """
+    assert _app().get("/api/v1/health?deep=true").status_code == 401
+
+
+def test_d249_un_anonyme_ne_declenche_AUCUNE_requete_SQL(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """LA mesure du lot, et un meilleur correctif de F20 que le plafond.
+
+    L'audit a mesuré une trentaine de requêtes SQL par appel anonyme, dont
+    plusieurs parcours complets d'`universe`. Un anonyme n'en déclenche plus
+    aucune — au lieu d'en déclencher trente une fois par minute.
+    """
+    import contextlib
+
+    import app.routes.health as health_module
+
+    connexions = []
+
+    class _Resultat:
+        def scalar(self):
+            return None
+
+        def first(self):
+            return None
+
+        def fetchall(self):
+            return []
+
+        def mappings(self):
+            return self
+
+        def all(self):
+            return []
+
+        def __iter__(self):
+            return iter([])
+
+    class _Conn:
+        async def execute(self, *a, **k):
+            return _Resultat()
+
+    class _Moteur:
+        @contextlib.asynccontextmanager
+        async def connect(self):
+            connexions.append(1)
+            yield _Conn()
+
+    monkeypatch.setattr(health_module, "engine", _Moteur())
+    health_module.vider_cache_freshness()
+
+    _app().get("/api/v1/health")
+    sans_cle = len(connexions)
+    connexions.clear()
+    _app().get("/api/v1/health", headers={HEADER: KEY})
+    avec_cle = len(connexions)
+
+    assert sans_cle == 0, f"un anonyme a ouvert {sans_cle} connexion(s)"
+    assert avec_cle > 0, (
+        "le test ne prouverait rien si le porteur de clé n'en ouvrait aucune "
+        "non plus : c'est l'ÉCART qu'on mesure"
+    )

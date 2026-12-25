@@ -1618,6 +1618,42 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             ),
         )
 
+    # D249 — CE QUI EST SERVI SANS CLE : l'etat, et les deux booleens d'acces.
+    #
+    # Arbitre par Daoudi le 2026-12-25. Le rapport d'audit (F20) le demandait ;
+    # je m'en etais abstenu parce que cela change ce qu'un lecteur ANONYME
+    # recoit, et que sa surveillance pouvait en dependre. Elle n'en depend pas.
+    #
+    # **La regle est celle de `?deep`, a la ligne au-dessus, et pas une
+    # nouvelle.** `configured and not authenticated` : si AUCUNE cle n'est
+    # posee sur ce service, tout est servi. C'est la degradation gracieuse que
+    # tout ce depot applique — une variable absente desactive un controle, elle
+    # ne met jamais l'application par terre — et c'est aussi ce qui laisse un
+    # poste de developpement fonctionner sans rien configurer.
+    #
+    # **Et c'est un meilleur correctif de F20 que le plafond d'une minute** :
+    # un anonyme ne declenche plus AUCUNE des trente requetes SQL, au lieu
+    # d'en declencher trente une fois par minute. Le plafond reste, parce qu'il
+    # protege l'appelant AUTHENTIFIE, qui est celui du front et de l'agent.
+    #
+    # **Ce qui reste public est exactement ce qui rend la fermeture
+    # verifiable** : `access_control`, dont le docstring ci-dessus explique
+    # qu'il existe parce que le controle est invisible de l'exterieur. Le
+    # restreindre lui aussi aurait supprime le moyen de constater qu'il est en
+    # place. Et `/health` nu — le healthcheck de Railway — n'est pas touche.
+    if configured and not authenticated:
+        return {
+            "status": "ok",
+            "access_control": {
+                "configured": configured,
+                "request_authenticated": authenticated,
+            },
+            # Nomme le reste plutot que de le taire : un payload court sans
+            # explication se lit comme un service degrade.
+            "restricted": "shared_key_required",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+
     cache = getattr(request.app.state, "cache", None)
     cache_connected = cache is not None and await cache.ping()
     pg_connected = await _postgres_connected()

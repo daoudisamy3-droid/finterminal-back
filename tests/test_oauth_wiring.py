@@ -153,7 +153,7 @@ def _mint_access_token(provider, resource: str = RESOURCE) -> str:
             AuthorizationParams(
                 state="etat",
                 scopes=list(config.OAUTH_SCOPES),
-                code_challenge="challenge-pkce",
+                code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
                 redirect_uri=REDIRECT,
                 redirect_uri_provided_explicitly=True,
                 resource=resource,
@@ -459,7 +459,7 @@ def test_a_refresh_token_is_not_an_access_token(wired):
             AuthorizationParams(
                 state=None,
                 scopes=list(config.OAUTH_SCOPES),
-                code_challenge="challenge-pkce",
+                code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
                 redirect_uri=REDIRECT,
                 redirect_uri_provided_explicitly=True,
                 resource=RESOURCE,

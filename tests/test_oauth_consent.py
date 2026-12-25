@@ -138,7 +138,7 @@ def _pending(provider, **overrides) -> str:
     base = dict(
         state=STATE,
         scopes=["finterminal:read"],
-        code_challenge="challenge-pkce",
+        code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
         resource=RESOURCE,
@@ -314,7 +314,7 @@ def test_the_issued_code_is_redeemable_and_carries_the_pkce_challenge(
 
     loaded = run(_reload())
     assert loaded is not None
-    assert loaded.code_challenge == "challenge-pkce"
+    assert loaded.code_challenge == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
     # `str(...)` : le SDK type `redirect_uri` en `AnyUrl` pydantic, qui n'est
     # pas égal à la chaîne dont il vient.
     assert str(loaded.redirect_uri) == REDIRECT
@@ -592,7 +592,7 @@ def test_d247_the_hostile_resource_survives_pydantic_untouched(provider):
     params = AuthorizationParams(
         state=STATE,
         scopes=["finterminal:read"],
-        code_challenge="challenge-pkce",
+        code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
         resource=HOSTILE,

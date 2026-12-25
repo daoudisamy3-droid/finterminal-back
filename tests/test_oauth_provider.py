@@ -107,7 +107,7 @@ def _params(**overrides):
     base = dict(
         state="etat-opaque",
         scopes=["finterminal:read"],
-        code_challenge="challenge-pkce",
+        code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
         resource=RESOURCE,
@@ -196,7 +196,7 @@ def test_the_pending_request_is_not_usable_as_a_code(provider):
     loaded = run(provider.load_pending(pending))
     assert loaded is not None
     assert str(loaded.redirect_uri) == REDIRECT
-    assert loaded.code_challenge == "challenge-pkce"
+    assert loaded.code_challenge == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
     assert loaded.resource == RESOURCE
 
 
@@ -214,7 +214,7 @@ def _issue_code(provider, **overrides):
         scopes="finterminal:read",
         redirect_uri=REDIRECT,
         redirect_uri_provided_explicitly=True,
-        code_challenge="challenge-pkce",
+        code_challenge="E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         resource=RESOURCE,
         expires_at=_now() + AUTHORIZATION_CODE_TTL,
     )

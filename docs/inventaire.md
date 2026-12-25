@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 191 |
+| Modules de `app/services/` | 192 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 7 |
+| Modules sans fiche de décision (`docs/*.md`) | 8 |
 
 ## Routes HTTP
 
@@ -412,6 +412,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
 | `app.services.fx` |
+| `app.services.fx_sanity` |
 | `app.services.gdpnow` |
 | `app.services.goal_simulator` |
 | `app.services.governance` |
@@ -607,6 +608,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
+| `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |

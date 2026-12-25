@@ -638,7 +638,33 @@ def build_petroleum_series(
             }
             continue
         change_1w, change_1w_pct, week_reason = _change(value, previous)
-        _, change_1y_pct, year_reason = _change(value, year_ago)
+        change_1y, change_1y_pct, year_reason = _change(value, year_ago)
+        # D268 : une série DÉJÀ EN POURCENT n'a pas de variation EN POURCENT.
+        #
+        # `refinery_utilization` est un taux d'utilisation, donc `change_1w_pct`
+        # était un « pourcentage d'un pourcentage ». Mesuré sur le relevé réel
+        # enregistré en §7 de `docs/phase0/eia-energy.md` — 96,8 % contre 97,8 %
+        # la semaine d'avant et 93,3 % un an avant :
+        #
+        #     change_1w : −1,02 % servi pour −1,00 POINT
+        #     change_1y : +3,75 % servi pour +3,50 POINTS
+        #
+        # Le piège de la semaine est que les deux nombres se RESSEMBLENT
+        # (−1,02 contre −1,0), donc l'erreur est presque invisible ; sur l'année
+        # elle vaut 0,25 point. Et le défaut de fond est pire que l'écart : un
+        # « % d'un % » DÉPEND DU NIVEAU, pas la variation en points. La même
+        # hausse de 1,0 point sort à +1,67 % depuis 60 %, +1,25 % depuis 80 % et
+        # +1,03 % depuis 96,8 % — le même mouvement physique sous trois chiffres,
+        # donc un chiffre qui n'est pas comparable avec lui-même dans le temps.
+        #
+        # Règle du dépôt, appliquée ici sur un troisième chemin :
+        # `build_enriched_indicator(is_rate_like=True)` sert la variation
+        # ABSOLUE et met la relative à `null`. On la dérive de `metric.unit`,
+        # jamais d'une seconde liste à tenir en phase — c'est la leçon du
+        # registre de `macro_extended` et des trois dictionnaires de `fred.py`.
+        if metric.unit == UNIT_PERCENT:
+            change_1w_pct = change_1y_pct = None
+            week_reason = year_reason = "rate_like_change_is_in_points"
         out[metric.key] = {
             **base,
             "status": "ok",
@@ -648,6 +674,11 @@ def build_petroleum_series(
             "change_1w_pct": change_1w_pct,
             "change_1w_pct_unavailable_reason": week_reason,
             "year_ago": year_ago,
+            # D268 : la variation annuelle ABSOLUE était calculée puis JETÉE
+            # (`_, change_1y_pct, ...`). Mettre la relative à `null` sans elle
+            # aurait laissé la ligne sans aucune variation d'un an — le vide à
+            # la place d'un chiffre faux, quand le chiffre juste était déjà là.
+            "change_1y": change_1y,
             "change_1y_pct": change_1y_pct,
             "change_1y_pct_unavailable_reason": year_reason,
         }

@@ -209,6 +209,17 @@ class GlobalScreenerResponse(BaseModel):
     # serait toujours vide se lirait comme une garantie et n'en serait pas une.
     # La liste complète des refus est servie par `/options`.
 
+    # D270 : le tri a lieu CHEZ YAHOO, sur des montants qui sont chacun dans la
+    # devise de leur ligne. Mesuré le 2026-12-25 sur `exchange=LSE`,
+    # `sort=price` : QUATRE unités dans la colonne triée (USD, CHF, JPY, GBp),
+    # déclarées par le payload lui-même. Et l'ordre est FAUX, pas seulement
+    # l'étiquette — la capitalisation de Konami (4 340 513 767 424 JPY) vaut
+    # 3,39 fois EN NOMBRE celle de Berkshire (1 280 678 690 816 USD), donc un
+    # tri décroissant met Konami devant. Rien n'est retrié : chaque valeur est
+    # juste dans sa devise, le tri est celui de la source, et retrier
+    # demanderait un taux de change par ligne. On NOMME.
+    sort_comparability: dict[str, Any] | None = None
+
     zero_reason: str | None = None
     unavailable_reason: str | None = None
 

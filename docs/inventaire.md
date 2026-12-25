@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 192 |
+| Modules de `app/services/` | 196 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 7 |
+| Modules sans fiche de décision (`docs/*.md`) | 11 |
 
 ## Routes HTTP
 
@@ -404,6 +404,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fmp` |
 | `app.services.fomc` |
 | `app.services.foreign_reports` |
+| `app.services.fraction_inputs` |
 | `app.services.fred` |
 | `app.services.fred_search` |
 | `app.services.fund_book` |
@@ -412,6 +413,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
 | `app.services.fx` |
+| `app.services.fx_sanity` |
 | `app.services.gdpnow` |
 | `app.services.goal_simulator` |
 | `app.services.governance` |
@@ -489,6 +491,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.short_interest` |
 | `app.services.short_positions_intl` |
 | `app.services.soma` |
+| `app.services.sort_comparability` |
 | `app.services.split_previous_close` |
 | `app.services.split_series` |
 | `app.services.spread_edge` |
@@ -503,6 +506,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.transactions_contract` |
 | `app.services.truncated_history` |
 | `app.services.twelvedata` |
+| `app.services.unit_labels` |
 | `app.services.valuation` |
 | `app.services.var_backtest` |
 | `app.services.vix_structure` |
@@ -608,10 +612,14 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
+| `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
+| `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
+| `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.texte_libre` | — |
+| `app.services.unit_labels` | `docs/phase0/d268-unites-des-differences.md` |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification

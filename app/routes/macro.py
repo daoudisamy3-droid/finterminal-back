@@ -68,6 +68,7 @@ from app.services import euro_curve
 from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import fred_search
+from app.services import unit_labels
 from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
 from app.services import macro_inflation_liquidity as mil
@@ -343,9 +344,18 @@ async def macro_series(
         "series_id": series_id,
         "label": FredClient.LABELS[key],
         # Unité et fréquence MESURÉES (fiche FRED) pour les clés du registre
-        # étendu ; `null` pour les clés historiques non décrites. `units`
-        # (transformation FRED) peut changer l'unité servie : `pc1` rend des %.
+        # étendu ; `null` pour les clés historiques non décrites.
+        #
+        # D268 : `units` (transformation FRED) CHANGE l'unité servie — `pc1` rend
+        # des %, `chg` une différence, `log` un logarithme — et ce champ servait
+        # l'unité du registre quelle que soit la transformation. Le commentaire
+        # qui tenait ici le reconnaissait déjà ; il disait vrai, le champ non.
+        # `unit` reste l'unité DE LA SÉRIE (contrat inchangé) et `unit_served`
+        # dit celle des valeurs réellement rendues.
         "unit": spec.unit if spec else None,
+        "unit_served": unit_labels.unit_after_fred_transform(
+            spec.unit if spec else None, units
+        ),
         "frequency": spec.frequency if spec else None,
         "note": FredClient.NOTES.get(key),
         "params": {

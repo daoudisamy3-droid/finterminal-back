@@ -204,6 +204,21 @@ def _num(value: Any, default: float = 0.0) -> float:
     return float(value)
 
 
+def _lire_devise(tx: dict[str, Any]) -> str | None:
+    """La devise d'un ordre, ou `None`. JAMAIS la chaîne vide, JAMAIS `.upper()`.
+
+    Pas de `.upper()` ici, et c'est délibéré : `GBp` et `GBP` ne diffèrent que
+    par une minuscule, et c'est tout ce qui sépare un penny d'une livre. Une
+    normalisation de casse à la lecture effacerait la seule chose qui permette
+    de reconnaître une sous-unité (`currency_compare`, D273).
+    """
+    brute = tx.get("currency")
+    if brute is None:
+        return None
+    texte = str(brute).strip()
+    return texte or None
+
+
 def compute_positions(
     transactions: list[dict[str, Any]], splits: SplitMap | None = None
 ) -> dict[str, Any]:
@@ -302,12 +317,31 @@ def compute_positions(
         gross_fx_known = True
         company: str | None = None
         currency: str | None = None
+        #: D271 : toutes les devises d'ordre vues sur la ligne. Plus d'une ⇒
+        #: les totaux NATIFS n'ont pas d'unité et sortent `null`.
+        devises_vues: set[str] = set()
         isin: str | None = None
 
         for tx in txs_sorted:
             ttype = str(tx.get("transaction_type", "")).upper()
             company = tx.get("company") or company
-            currency = tx.get("currency") or currency
+            # D271 — LE PREMIER ORDRE NOMME LA LIGNE, PAS LE DERNIER.
+            #
+            # `currency = tx.get("currency") or currency` laissait gagner le
+            # DERNIER ordre lu. Mesuré sur deux achats du même titre, 100 × 10
+            # USD puis 50 × 11 EUR : `total_invested_native` sortait à
+            # **1 550,0** — la somme BRUTE des deux — sous l'étiquette `EUR`,
+            # avec un PRU de **10,33**, moyenne pondérée de dollars et d'euros.
+            # Et rien dans le payload ne disait qu'il y avait eu deux devises.
+            #
+            # Le premier plutôt que le dernier parce qu'une ligne se nomme par
+            # son ouverture : le dernier ordre peut être une vente partielle,
+            # qui ne redéfinit pas la devise d'une position constituée.
+            if currency is None:
+                currency = _lire_devise(tx)
+            devise_ordre = _lire_devise(tx)
+            if devise_ordre is not None:
+                devises_vues.add(devise_ordre)
             isin = tx.get("isin") or isin
             fee = _num(tx.get("fees"))
             # Le taux du JOUR DE L'ORDRE, pas le taux moyen pondéré de la
@@ -413,6 +447,28 @@ def compute_positions(
         else:
             pru = 0.0
 
+        # D271 — DEUX DEVISES D'ORDRE : LES TOTAUX NATIFS N'ONT PAS D'UNITÉ.
+        #
+        # Mesuré : 100 × 10 USD puis 50 × 11 EUR sur le même titre donnaient
+        # `total_invested_native: 1550.0` et `pru: 10.33`, la somme brute et la
+        # moyenne de deux devises, servies sous l'étiquette de la DERNIÈRE.
+        # Les deux sont ENTERABLES — `TRANSACTION_CURRENCIES` accepte EUR et
+        # USD — donc ce n'est pas un cas d'école.
+        #
+        # **Les totaux en EUROS restent justes et restent servis** : chacun a
+        # été converti au change de SON jour d'ordre, un par un. Ce sont les
+        # totaux NATIFS qui n'ont plus de sens, et eux seuls sortent `null`.
+        # Les annuler tous aurait fait disparaître une ligne qui existe.
+        devises_melangees = len(devises_vues) > 1
+        if devises_melangees:
+            logger.warning(
+                "Position %s : %d devises d'ordre (%s) — les totaux NATIFS "
+                "sortent null, les totaux EUR restent",
+                ticker,
+                len(devises_vues),
+                ", ".join(sorted(devises_vues)),
+            )
+
         if currency and currency.upper() == "EUR":
             weighted_fx: float | None = 1.0
         elif cost_basis > _EPS and fx_known and fx_cost > _EPS:
@@ -425,12 +481,19 @@ def compute_positions(
             "company": company,
             "isin": isin,
             "currency": currency,
+            #: D271 : les devises d'ordre VUES sur la ligne, triées. Une seule
+            #: dans le cas normal. Servie toujours, pour que `currency` cesse
+            #: d'être une affirmation sans preuve.
+            "order_currencies": sorted(devises_vues),
+            "currency_mixed": devises_melangees,
             "quantity_held": qty,
-            "pru": pru,
-            "total_invested_native": cost_basis,
-            "realized_pnl_native": realized,
+            "pru": None if devises_melangees else pru,
+            "total_invested_native": None if devises_melangees else cost_basis,
+            "realized_pnl_native": None if devises_melangees else realized,
             "realized_pnl_eur": realized_eur,
-            "dividends_received_native": dividends,
+            "dividends_received_native": (
+                None if devises_melangees else dividends
+            ),
             # Les mêmes dividendes en euros, chacun au change de son jour de
             # paiement — JAMAIS au taux d'achat de la ligne, qui est le taux
             # d'une autre opération à une autre date.
@@ -439,12 +502,26 @@ def compute_positions(
             # que le courtier a prélevé, pas ce qui reste dans le PRU. Les
             # frais d'une vente ont réduit l'encaissement et sont sortis de
             # `cost_basis` avec les lots vendus ; ils ont pourtant été payés.
-            "fees_native": fees_native,
+            "fees_native": None if devises_melangees else fees_native,
             # `None` et pas `0.0` si un seul taux manque : additionner ce qu'on
             # sait convertir donnerait un total plus petit que la réalité, et
             # rien ne le signalerait. Même contrat que `weighted_fx_rate`.
             "fees_eur": fees_eur if fees_fx_known else None,
-            "gross_invested_native": gross_native,
+            "gross_invested_native": (
+                None if devises_melangees else gross_native
+            ),
+            #: D271 : le coût de revient NET en euros, converti ACHAT PAR ACHAT
+            #: au change de son propre jour. C'est `fx_cost`, qui existait déjà
+            #: et ne servait qu'à calculer `weighted_fx_rate` — il est servi
+            #: parce qu'il reste JUSTE quand les devises d'ordre se mélangent,
+            #: là où `cost_basis` n'a plus d'unité.
+            #:
+            #: `/summary` reconstruisait ce nombre par
+            #: `total_invested_native × weighted_fx_rate`, c'est-à-dire
+            #: `cost_basis × (fx_cost / cost_basis)` : un aller-retour
+            #: algébrique par un rapport, qui ne peut pas survivre à un
+            #: numérateur sans unité.
+            "cost_basis_eur": fx_cost if fx_known else None,
             "gross_invested_eur": gross_eur if gross_fx_known else None,
             "weighted_fx_rate": weighted_fx,
             # `False` dit « aucun split à appliquer », pas « on n'a pas

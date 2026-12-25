@@ -142,7 +142,15 @@ def test_an_unpriced_open_line_leaves_no_open_lines_percentage():
 def test_every_open_line_priced_keeps_the_open_lines_percentage():
     txs = [_buy("EOG", "USD", 1.0, 100.0, 0.8), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
     # AIXA se cote sous `AIXA.DE`, que la doublure range sous `AIXA_DE`.
-    totals = _totals(txs, _FakeYFinance(EOG=_quote(120.0), AIXA_DE=_quote(50.0)))
+    # `currency="EUR"` est OBLIGATOIRE (D271) : `_quote` estampille `USD` par
+    # défaut, et depuis que `/summary` compare la devise de cotation à celle de
+    # la position, une ligne achetée en euros cotée en dollars n'est plus
+    # valorisée — à juste titre. Les six autres appels `AIXA_DE=_quote(...)`
+    # du dépôt portaient déjà l'option ; celui-ci l'avait oubliée, et rien ne
+    # lisait le champ pour le dire.
+    totals = _totals(
+        txs, _FakeYFinance(EOG=_quote(120.0), AIXA_DE=_quote(50.0, currency="EUR"))
+    )
 
     assert totals["total_pnl_eur"] == pytest.approx(26.0)
     assert totals["total_pnl_pct"] == pytest.approx(26.0 / 120.0)

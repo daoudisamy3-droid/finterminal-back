@@ -85,6 +85,7 @@ cours de règlement, et une alerte qui crie faux n'est plus lue.
 from __future__ import annotations
 
 import logging
+from bisect import bisect_right
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -341,6 +342,59 @@ def _quantity_held_on(
     return held
 
 
+def quantites_cumulees(
+    txs: list[dict[str, Any]],
+    splits: list[tuple[date, float]] | None,
+) -> tuple[list[date], list[float]]:
+    """Les pas de quantité détenue, triés par date, en cumul.
+
+    D253 (F48) : `_quantity_held_on` reparcourt toutes les transactions du
+    ticker POUR CHAQUE détachement, et le produit `détachements × transactions`
+    est ce que la mesure a vu exploser. Les pas se préparent une fois.
+
+    **Le facteur de split dépend de la date de la TRANSACTION, jamais de celle
+    où l'on regarde** — c'est ce qui autorise un cumul : la quantité ajustée de
+    chaque ordre est une constante. Si le facteur dépendait du jour d'examen,
+    aucun cumul ne serait possible et il faudrait garder le balayage.
+
+    Ce que ça change, et qui est dit plutôt que tu : la somme se fait
+    dans l'ordre des DATES, là où le balayage la faisait dans l'ordre de la
+    liste. Deux ordres de sommation flottante peuvent différer sur les derniers
+    bits. L'écart est mesuré (`scripts/measure_d253_calculs_sans_plafond.py`)
+    au lieu d'être supposé nul.
+    """
+    pas: list[tuple[date, float]] = []
+    for tx in txs:
+        ttype = str(tx.get("transaction_type", "")).upper()
+        if ttype not in ("BUY", "SELL"):
+            continue
+        when_tx = _as_date(tx["date"])
+        quantity = _num(tx.get("quantity")) * split_factor(splits, when_tx)
+        pas.append((when_tx, quantity if ttype == "BUY" else -quantity))
+    # Tri STABLE : à date égale, l'ordre de la liste est conservé, donc deux
+    # ordres du même jour s'additionnent comme avant.
+    pas.sort(key=lambda item: item[0])
+    dates: list[date] = []
+    cumuls: list[float] = []
+    total = 0.0
+    for when_tx, quantity in pas:
+        total += quantity
+        if dates and dates[-1] == when_tx:
+            cumuls[-1] = total
+        else:
+            dates.append(when_tx)
+            cumuls.append(total)
+    return dates, cumuls
+
+
+def _detenu_au(dates: list[date], cumuls: list[float], when: date) -> float:
+    """Quantité détenue à la clôture de `when`, par dichotomie sur les cumuls."""
+    index = bisect_right(dates, when)
+    if index == 0:
+        return 0.0
+    return cumuls[index - 1]
+
+
 def reconcile_ticker(
     txs: list[dict[str, Any]],
     detachments: list[tuple[date, float]] | None,
@@ -391,10 +445,12 @@ def reconcile_ticker(
     rows: list[dict[str, Any]] = []
     gross_due = 0.0
     missing_gross = 0.0
+    # D253 (F48) : les pas de quantité, UNE FOIS, avant la boucle.
+    pas_dates, pas_cumuls = quantites_cumulees(txs, splits)
     for ex_date, per_share in detachments:
         # La VEILLE : détenir l'action le jour du détachement ne suffit pas,
         # c'est la clôture précédente qui fait foi.
-        held = _quantity_held_on(txs, ex_date - timedelta(days=1), splits)
+        held = _detenu_au(pas_dates, pas_cumuls, ex_date - timedelta(days=1))
         if held <= _EPS_QUANTITY:
             continue
         due = per_share * held

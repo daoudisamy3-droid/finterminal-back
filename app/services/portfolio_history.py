@@ -110,6 +110,8 @@ prendre une pente pour un rendement.
 
 from __future__ import annotations
 
+from bisect import bisect_right
+
 import logging
 from datetime import date, datetime
 from typing import Any, Mapping, Sequence
@@ -243,23 +245,64 @@ def quantities_by_day(
 
 
 def _held_on(points: Sequence[tuple[date, float]], when: date) -> float:
-    held = 0.0
-    for effective, quantity in points:
-        if effective > when:
-            break
-        held = quantity
-    return held
+    """Quantité détenue au `when`, par dichotomie sur les pas déjà triés.
+
+    D253 (F34, F138) : le balayage linéaire d'avant coûtait un parcours des pas
+    PAR JOUR DU CALENDRIER et par ligne. `quantities_by_day` rend déjà ses pas
+    en ordre croissant de date — c'est l'invariant que cette dichotomie exige,
+    et il est verrouillé par un test plutôt que supposé.
+
+    Le RÉSULTAT est le même au bit près : `points[i][1]` est la quantité
+    cumulée à ce pas, pas un incrément. Il n'y a donc aucune addition ici, donc
+    aucun ordre de sommation à changer.
+    """
+    if not points:
+        return 0.0
+    # `(when, +inf)` se place après tout pas daté du `when` lui-même : on veut
+    # le DERNIER pas dont la date est <= when, la veille d'un pas à cette date
+    # n'étant pas le bon état.
+    index = bisect_right(points, (when, float("inf")))
+    if index == 0:
+        return 0.0
+    return points[index - 1][1]
 
 
-def _carry(series: Mapping[date, float], when: date) -> tuple[float | None, date | None]:
-    """Clôture au `when`, ou la dernière connue dans la fenêtre de report."""
+def dates_triees(series: Mapping[date, float]) -> list[date]:
+    """Les dates d'une série, triées une fois pour toutes.
+
+    D253 : à préparer PAR SÉRIE et non par jour. C'est le prix d'entrée de la
+    dichotomie de `_carry`, et il se paie une fois.
+    """
+    return sorted(series)
+
+
+def _carry(
+    series: Mapping[date, float],
+    when: date,
+    keys: Sequence[date] | None = None,
+) -> tuple[float | None, date | None]:
+    """Clôture au `when`, ou la dernière connue dans la fenêtre de report.
+
+    D253 (F34, F138) : `keys` sont les dates DÉJÀ TRIÉES de `series`. Sans
+    elles, la fonction retombe sur un tri à l'appel — même réponse, mais le
+    coût revient. Les appelants de ce module les préparent une fois par série ;
+    le paramètre reste optionnel pour qu'un appelant futur ne soit pas cassé,
+    jamais pour qu'il s'en dispense.
+
+    Le balayage linéaire d'avant cherchait `max(day for day in series if day <
+    when)` en parcourant TOUTE la série, à chaque jour du calendrier et pour
+    chaque ligne. La dichotomie rend exactement le même jour : les dates sont
+    distinctes (ce sont les clés d'un dict), donc le prédécesseur strict est
+    unique et ne dépend d'aucun ordre de sommation.
+    """
     if when in series:
         return series[when], when
-    best: date | None = None
-    for day in series:
-        if day < when and (best is None or day > best):
-            best = day
-    if best is None or (when - best).days > MAX_CARRY_FORWARD_DAYS:
+    jours = keys if keys is not None else sorted(series)
+    index = bisect_right(jours, when)
+    if index == 0:
+        return None, None
+    best = jours[index - 1]
+    if (when - best).days > MAX_CARRY_FORWARD_DAYS:
         return None, None
     return series[best], best
 
@@ -317,8 +360,12 @@ def build_history(
     # maximal est `null`, pas `0` — `0` affirmerait « le change était frais »
     # sur des points où il n'y a jamais eu de change.
     fx_max_staleness: int | None = None
+    # D253 : les dates triées, UNE FOIS par série, avant la boucle. Préparées
+    # dans la boucle elles auraient coûté un tri par jour du calendrier.
+    fx_keys = dates_triees(fx_series)
+    close_keys = {ticker: dates_triees(series) for ticker, series in closes.items()}
     for day in calendar:
-        rate, rate_date = _carry(fx_series, day)
+        rate, rate_date = _carry(fx_series, day, fx_keys)
         total = 0.0
         priced = 0
         held_lines = 0
@@ -339,7 +386,7 @@ def build_history(
             if not series:
                 unpriced.append(ticker)
                 continue
-            close, close_day = _carry(series, day)
+            close, close_day = _carry(series, day, close_keys.get(ticker))
             currency = currency_of.get(ticker, "EUR")
             if close is None or (currency != "EUR" and rate is None):
                 unpriced.append(ticker)

@@ -58,6 +58,9 @@ CLIENT_SECRET = "secret-de-test"
 REDIRECT = "https://claude.ai/api/mcp/auth_callback"
 ISSUER = "https://finterminal-back-production.up.railway.app"
 RESOURCE = f"{ISSUER}{MCP_PATH}"
+# D245 : le vrai haché S256 d'un vérificateur (RFC 7636, annexe B) ;
+# `authorize()` refuse un défi que `/token` ne saurait vérifier.
+CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 KEY = "cle-partagee-de-test-du-cablage"
 HEADER = "X-FinTerminal-Key"
 
@@ -135,6 +138,22 @@ def wired(monkeypatch: pytest.MonkeyPatch):
     run(_teardown())
 
 
+def _mint_past_the_bounds(provider, resource: str | None) -> str:
+    """Émet un jeton d'audience quelconque SANS passer par `/authorize`.
+
+    Depuis D245, `authorize()` refuse une ressource autre que l'URL MCP : un
+    tel jeton ne naît plus par le flux. Le refus du middleware reste la
+    seconde barrière (jeton émis avant le déploiement, borne relâchée un
+    jour), et c'est elle que ces tests gardent.
+    """
+    pair = run(
+        provider._issue_pair(
+            client_id=CLIENT_ID, scopes=list(config.OAUTH_SCOPES), resource=resource
+        )
+    )
+    return pair.access_token
+
+
 def _mint_access_token(provider, resource: str = RESOURCE) -> str:
     """Émet un jeton par le VRAI flux : autorisation, consentement, échange.
 
@@ -153,7 +172,7 @@ def _mint_access_token(provider, resource: str = RESOURCE) -> str:
             AuthorizationParams(
                 state="etat",
                 scopes=list(config.OAUTH_SCOPES),
-                code_challenge="challenge-pkce",
+                code_challenge=CHALLENGE,
                 redirect_uri=REDIRECT,
                 redirect_uri_provided_explicitly=True,
                 resource=resource,
@@ -392,7 +411,7 @@ def test_a_token_issued_for_another_audience_is_refused(wired):
     l'audience jusque dans le jeton en laissant cette validation ici.
     """
     client, provider = wired
-    token = _mint_access_token(provider, resource="https://autre-service.example/mcp")
+    token = _mint_past_the_bounds(provider, resource="https://autre-service.example/mcp")
 
     response = client.post(MCP_PATH, headers={"Authorization": f"Bearer {token}"})
 
@@ -406,7 +425,7 @@ def test_a_token_without_any_audience_is_refused(wired):
     ne le rattache à cette ressource plutôt qu'à une autre.
     """
     client, provider = wired
-    token = _mint_access_token(provider, resource=None)
+    token = _mint_past_the_bounds(provider, resource=None)
 
     response = client.post(MCP_PATH, headers={"Authorization": f"Bearer {token}"})
 
@@ -459,7 +478,7 @@ def test_a_refresh_token_is_not_an_access_token(wired):
             AuthorizationParams(
                 state=None,
                 scopes=list(config.OAUTH_SCOPES),
-                code_challenge="challenge-pkce",
+                code_challenge=CHALLENGE,
                 redirect_uri=REDIRECT,
                 redirect_uri_provided_explicitly=True,
                 resource=RESOURCE,

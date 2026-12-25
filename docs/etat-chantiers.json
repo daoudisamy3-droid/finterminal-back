@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 555 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 617 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 38 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 37 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -927,7 +927,7 @@
     { "ref": "D231", "type": "dette", "titre": "Macro : « 1 an » remonte à 53 semaines sur les séries hebdomadaires", "etat": "LIVRÉ", "pr": "#1280", "note": "Sur les séries hebdomadaires, « 1 an » compte 52 semaines : le bilan de la Fed passe de +3,22 % à +2,94 %. La date de référence est servie à côté de chaque variation." },
     { "ref": "D232", "type": "dette", "titre": "Fiche d'ordre : l'écart achat-vente estimé est du bruit sur les titres très échangés", "etat": "LIVRÉ", "pr": "#1290", "note": "La fiche d'ordre n'affiche plus un écart entre prix d'achat et de vente quand ce n'est que du bruit. EOG : 0,39 % annoncé avant, « non mesurable » maintenant. Le plancher dépend du titre." },
     { "ref": "D244", "type": "dette", "titre": "Sécurité : le portefeuille n'est protégé que par une clé publiée dans le front", "etat": "EN COURS", "pr": "—", "note": "Le back sait maintenant te reconnaître et le front sait le lui dire ; il reste à exiger la connexion, et pour ça il me faut deux mots de passe posés sur Railway." },
-    { "ref": "D245", "type": "dette", "titre": "Sécurité : FastAPI 0.115.0 tient Starlette à une version qui laisse remplir la mémoire", "etat": "PRÊT", "pr": "#1325", "note": "Le composant trop ancien est remplacé : le serveur ne peut plus être noyé par un envoi géant. Reste à borner la taille de ce que la page de connexion de Claude accepte." },
+    { "ref": "D245", "type": "dette", "titre": "Sécurité : FastAPI 0.115.0 tient Starlette à une version qui laisse remplir la mémoire", "etat": "LIVRÉ", "pr": "#1347", "note": "Le composant trop ancien est remplacé, et la porte d'entrée du connecteur Claude refuse maintenant les demandes trop grosses ou qui ne pourraient jamais aboutir : elle lisait 4 Mo sans broncher, elle s'arrête à 16 Ko, la plus grosse demande normale en fait 1,3. Ta connexion Claude ne change pas." },
     { "ref": "D246", "type": "dette", "titre": "Sécurité : les clés FRED, FMP, Finnhub et Twelve Data passent en clair dans les journaux", "etat": "LIVRÉ", "pr": "#1328", "note": "Tes clés de fournisseurs de données ne sortent plus en clair dans les journaux du serveur. Changer les clés déjà exposées reste à faire à part." },
     { "ref": "D247", "type": "dette", "titre": "Sécurité : la page de consentement OAuth recopie `resource` sans l'échapper", "etat": "LIVRÉ", "pr": "#1327", "note": "Un lien piégé ne peut plus glisser de script dans la page de connexion de Claude pour lire la clé que tu tapes." },
     { "ref": "D248", "type": "dette", "titre": "Sécurité : des symboles boursiers non vérifiés (relais en boucle, fausses lignes de journal)", "etat": "LIVRÉ", "pr": "#1326", "note": "Un symbole boursier piégé est refusé : il ne fait plus tourner le serveur en boucle et n'écrit plus de fausses lignes dans les journaux." },

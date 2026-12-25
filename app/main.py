@@ -24,7 +24,7 @@ from app.exceptions import (
 from app.mcp_server import attach as attach_mcp
 from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
-from app.middleware import SharedKeyMiddleware
+from app.middleware import OAuthBodyLimitMiddleware, SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.quote_symbol import QuoteSymbolMiddleware
 from app.routes.discovery import router as discovery_router
@@ -318,6 +318,9 @@ app.add_middleware(
     expected_key=config.API_SHARED_KEY,
     header_name=config.API_KEY_HEADER,
 )
+# D245 (F61) : hors de `SharedKeyMiddleware`, qui laisse passer ces chemins
+# sans les lire ; sous CORS, pour que le 413 porte ses en-têtes.
+app.add_middleware(OAuthBodyLimitMiddleware)
 
 # CORS restreint aux origines connues.
 #

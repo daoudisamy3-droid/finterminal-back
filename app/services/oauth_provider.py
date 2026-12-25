@@ -46,6 +46,7 @@ base d'utilisateurs.
 from __future__ import annotations
 
 import logging
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -54,6 +55,7 @@ from mcp.server.auth.provider import (
     AccessToken,
     AuthorizationCode,
     AuthorizationParams,
+    AuthorizeError,
     OAuthAuthorizationServerProvider,
     RefreshToken,
     construct_redirect_uri,
@@ -106,6 +108,42 @@ def _expired(value: datetime) -> bool:
 
 def _seconds_left(value: datetime) -> int:
     return max(0, int((_aware(value) - _now()).total_seconds()))
+
+
+# D245 (F61). Le `state` est l'opaque du client, sans longueur dans la RFC :
+# 1 Ko est une décision, trente fois ce qu'un client envoie d'ordinaire
+# (43 caractères), et ce qui garde le plus lourd corps légitime à 1 351 o.
+STATE_MAX_BYTES = 1024
+
+# Ce que `/token` sait vérifier, et rien d'autre : le SDK compare le haché du
+# vérificateur, base64url SANS remplissage, au défi rangé — mesuré sur 10 000
+# vérificateurs tirés, toujours 43 caractères de cet alphabet. Un défi d'une
+# autre forme ne peut donc jamais aboutir : le refuser ne retire rien à un
+# flux qui marche, il évite de ranger une ligne morte.
+_S256_CHALLENGE = re.compile(r"[A-Za-z0-9_-]{43}")
+
+
+def _check_bounds(params: AuthorizationParams) -> None:
+    """Refuse en `invalid_request` ce qui ne pourrait jamais devenir un jeton utile.
+
+    `AuthorizeError` et pas une exception nue : le SDK la rend au client par
+    une redirection vers son `redirect_uri`, déjà validé, comme la RFC 6749
+    §4.1.2.1 le veut. `invalid_target` (RFC 8707) n'existe pas dans
+    `AuthorizationErrorCode` de mcp 1.12.4, d'où `invalid_request`.
+    """
+    # Import différé : `oauth_wiring` importe ce module.
+    from app.oauth_wiring import is_mcp_audience
+
+    if params.state is not None and len(params.state.encode()) > STATE_MAX_BYTES:
+        raise AuthorizeError("invalid_request", f"state au-delà de {STATE_MAX_BYTES} octets")
+    if not _S256_CHALLENGE.fullmatch(params.code_challenge):
+        raise AuthorizeError(
+            "invalid_request", "code_challenge : 43 caractères base64url attendus (S256)"
+        )
+    # Même comparaison que le middleware : un jeton d'une autre audience, ou
+    # sans audience, y serait refusé à chaque requête.
+    if not is_mcp_audience(params.resource):
+        raise AuthorizeError("invalid_request", "resource : seule l'URL MCP est servie")
 
 
 class FinTerminalOAuthProvider(
@@ -183,7 +221,13 @@ class FinTerminalOAuthProvider(
         Auto-approuver ici ouvrirait l'API à quiconque connaît le `client_id`,
         qui n'est pas un secret : on aurait remplacé une clé partagée par un
         identifiant public, avec l'apparence du contraire.
+
+        D245 (F61) : la demande est bornée AVANT d'être rangée. Mesuré
+        (`docs/phase0/d245-bornes-authorize.md`) : le SDK laisse passer un
+        `state` ou un `code_challenge` de 1 Mo et n'importe quelle ressource,
+        et chaque ligne reste cinq minutes en base.
         """
+        _check_bounds(params)
         pending = secrets.token_urlsafe(_TOKEN_BYTES)
         await self._store_pending(client.client_id, pending, params)
         return construct_redirect_uri(CONSENT_PATH, request=pending)

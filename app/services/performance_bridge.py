@@ -34,7 +34,12 @@ from datetime import date
 from typing import Any, Mapping, Sequence
 
 from app.services.portfolio_engine import typed_portfolio_cash_flows
-from app.services.portfolio_history import _carry, _held_on, quantities_by_day
+from app.services.portfolio_history import (
+    _carry,
+    _held_on,
+    dates_triees,
+    quantities_by_day,
+)
 from app.services.portfolio_performance import flows_on_calendar
 
 ORDERS = ("BUY", "SELL")
@@ -85,17 +90,23 @@ def line_values(
     s'invente pas une valeur.
     """
     steps = quantities_by_day(orders, splits)
+    # D253 : les dates triées, une fois par série, hors de la boucle. Le pont
+    # lit les MÊMES séries que `build_history` et doit les lire de la même
+    # façon — deux reports écrits différemment finiraient par diverger sur le
+    # cas limite, et aucun test ne le dirait.
+    fx_keys = dates_triees(fx)
+    close_keys = {ticker: dates_triees(series) for ticker, series in closes.items()}
     out: dict[date, dict[str, tuple[float, float]]] = {}
     previous_rate: float | None = None
     for day in calendar:
-        rate, _ = _carry(fx, day)
+        rate, _ = _carry(fx, day, fx_keys)
         prior = previous_rate if previous_rate is not None else rate
         lines: dict[str, tuple[float, float]] = {}
         for ticker in sorted(steps):
             qty = _held_on(steps[ticker], day)
             if abs(qty) <= 1e-9:
                 continue
-            close, _ = _carry(closes.get(ticker) or {}, day)
+            close, _ = _carry(closes.get(ticker) or {}, day, close_keys.get(ticker))
             if close is None:
                 return None
             native = qty * close

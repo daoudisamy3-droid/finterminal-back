@@ -34,6 +34,7 @@ from sqlalchemy.sql.elements import TextClause
 from app.db.models import Transaction
 from app.routes.portfolio import (
     MAX_BULK_ROWS,
+    MAX_TRANSACTION_ID,
     TransactionRestoreIn,
     restore_transactions,
 )
@@ -353,3 +354,60 @@ def test_a_eur_only_dump_never_touches_the_fx_source() -> None:
     run(restore_transactions(_payload([eur]), replace=False, db=db, fx=fx))
 
     assert fx.calls == 0
+
+
+# --- 6. D253 (F62) : `id` borné par la COLONNE, pas seulement par zéro -------
+
+
+def test_un_id_au_dela_de_la_colonne_INTEGER_est_refuse() -> None:
+    """`id` était borné par le bas et par rien en haut.
+
+    `transactions.id` est un `INTEGER` Postgres — mesuré sur
+    `Transaction.__table__.c.id` — donc 2 147 483 647 au maximum. Un `id` plus
+    grand passait toutes les gardes du modèle et n'échouait qu'à l'écriture,
+    APRÈS la purge de `replace=true`.
+    """
+    for valeur in (MAX_TRANSACTION_ID + 1, 9_223_372_036_854_775_807):
+        with pytest.raises(ValidationError):
+            TransactionRestoreIn(**{**_DUMP[0], "id": valeur})
+
+
+def test_un_id_EGAL_au_maximum_de_la_colonne_est_refuse_lui_aussi() -> None:
+    """La borne est STRICTE, et c'est la conséquence qui le décide.
+
+    Un `id` égal au maximum est stockable. Mais la route recale ensuite la
+    séquence dessus (`sequence_reset_to`), et le `nextval` suivant dépasse la
+    colonne : c'est la transaction d'APRÈS qui échoue, définitivement, loin de
+    sa cause. Même piège que le `setval` que la restauration documente déjà,
+    poussé d'un cran.
+    """
+    with pytest.raises(ValidationError):
+        TransactionRestoreIn(**{**_DUMP[0], "id": MAX_TRANSACTION_ID})
+
+    # Et la valeur juste en dessous passe : la borne n'est pas un refus large.
+    assert TransactionRestoreIn(**{**_DUMP[0], "id": MAX_TRANSACTION_ID - 1}).id == (
+        MAX_TRANSACTION_ID - 1
+    )
+
+
+def test_les_deux_lignes_REELLES_du_dump_passent_la_nouvelle_borne() -> None:
+    """La première question d'une garde neuve est ce qu'elle casse.
+
+    Une seule ligne réelle rejetée rendrait la sauvegarde irrécupérable, sur la
+    seule table non reconstructible du dépôt.
+    """
+    lignes = _payload()
+    assert [l.id for l in lignes] == [5, 11]
+
+
+def test_SQLite_ne_reproduit_PAS_la_contrainte_que_cette_borne_garde() -> None:
+    """Le moteur des tests accepte ce que Postgres refuse — donc aucun test ne
+    peut faire échouer la production par ce chemin, et la borne est la SEULE
+    garde. Ce test ne vérifie pas un comportement : il épingle la mesure qui
+    justifie que la borne soit écrite dans le modèle plutôt que laissée à la
+    base.
+    """
+    colonne = Transaction.__table__.c.id
+    assert type(colonne.type).__name__ == "Integer", type(colonne.type).__name__
+    # 2^31 - 1 : le maximum d'un INTEGER signé, et la borne en dérive.
+    assert MAX_TRANSACTION_ID == 2**31 - 1

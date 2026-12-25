@@ -746,13 +746,18 @@ def pairwise_session_counts(
     Une intersection globale de 1 234 séances peut cacher une paire à 300 : le
     détail par paire est ce qui rend une corrélation lisible.
     """
+    # D253 (F51) : un ensemble PAR LIGNE, construit une fois. La version d'avant
+    # en construisait DEUX par paire, donc n-1 fois le même ensemble pour une
+    # ligne donnée — le coût suivait le carré du nombre de lignes multiplié par
+    # la longueur des séries, quand seul le carré est inévitable (il y a bien
+    # n(n-1)/2 paires à compter). Les intersections elles-mêmes sont inchangées,
+    # donc les comptes servis aussi.
+    seances_par_ticker = {t: set(returns_by_ticker.get(t, {})) for t in tickers}
     counts: dict[str, int] = {}
     for i, left in enumerate(tickers):
+        gauche = seances_par_ticker[left]
         for right in tickers[i + 1 :]:
-            shared = set(returns_by_ticker.get(left, {})) & set(
-                returns_by_ticker.get(right, {})
-            )
-            counts[f"{left}|{right}"] = len(shared)
+            counts[f"{left}|{right}"] = len(gauche & seances_par_ticker[right])
     return counts
 
 

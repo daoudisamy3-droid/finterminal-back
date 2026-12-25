@@ -510,3 +510,109 @@ def test_a_withdrawal_row_is_imported_not_reported_unreadable(sens: str) -> None
     assert report["errors"] == []
     assert db.added[0].transaction_type == "WITHDRAWAL"
     assert db.added[0].net_cash_flow == 18.83
+
+
+# --- D253 (F40) : le change AVANT la purge, et le plafond de lignes ----------
+
+
+class _FXJournalisant:
+    """Change qui écrit dans le MÊME journal que la session.
+
+    C'est tout l'intérêt : « le change est résolu avant la purge » est une
+    propriété d'ORDRE entre deux acteurs, et deux journaux séparés ne
+    pourraient pas la prouver.
+    """
+
+    def __init__(self, journal: list[str]) -> None:
+        self.journal = journal
+        self.dates: list[date] = []
+
+    async def get_eurusd_rate_at_date(self, d: date) -> tuple[float, str]:
+        self.journal.append("fx")
+        self.dates.append(d)
+        return 1.17, "auto_cours"
+
+    @staticmethod
+    def usd_to_eur_rate(eurusd: float | None) -> float | None:
+        return 1.0 / eurusd if eurusd else None
+
+
+def test_le_change_est_resolu_AVANT_la_purge():
+    """La règle que le dépôt écrit depuis `/transactions/bulk`, appliquée ici.
+
+    `/transactions/bulk` la présente comme « la leçon de `/import`, appliquée
+    avant d'en avoir eu besoin ». Elle n'avait jamais été appliquée à `/import`
+    lui-même : la BCE était appelée ligne par ligne APRÈS le `delete`, donc
+    avec la table déjà vide pendant tout le temps du réseau.
+    """
+    session = _FakeSession(existing=4)
+    fx = _FXJournalisant(session.journal)
+    frame = _valid_frame(3)
+    frame["Date"] = ["05/03/2026", "06/03/2026", "09/03/2026"]
+
+    run(import_from_excel(_xlsx(frame), session, fx, replace=True))
+
+    assert "delete" in session.journal, session.journal
+    premier_delete = session.journal.index("delete")
+    appels_fx = [i for i, op in enumerate(session.journal) if op == "fx"]
+    assert appels_fx, "aucun change demandé : le test ne prouverait rien"
+    assert all(i < premier_delete for i in appels_fx), (
+        "un appel au change après la purge : la table reste vide pendant le "
+        f"réseau — {session.journal}"
+    )
+
+
+def test_le_change_est_demande_une_fois_par_DATE_et_pas_par_ligne():
+    """La déduplication est la seule borne qui compte sur le nombre d'appels."""
+    session = _FakeSession(existing=0)
+    fx = _FXJournalisant(session.journal)
+    frame = _valid_frame(6)
+    # Six lignes, trois dates distinctes.
+    frame["Date"] = ["05/03/2026", "05/03/2026", "06/03/2026",
+                     "06/03/2026", "09/03/2026", "09/03/2026"]
+
+    run(import_from_excel(_xlsx(frame), session, fx, replace=False))
+
+    assert len(fx.dates) == 3, fx.dates
+    assert sorted(fx.dates) == [date(2026, 3, 5), date(2026, 3, 6), date(2026, 3, 9)]
+
+
+def test_une_ligne_en_euros_ne_demande_aucun_change():
+    session = _FakeSession(existing=0)
+    fx = _FXJournalisant(session.journal)
+    frame = _valid_frame(3)
+    frame["Devise"] = ["EUR"] * 3
+
+    run(import_from_excel(_xlsx(frame), session, fx, replace=False))
+
+    assert fx.dates == []
+    assert "fx" not in session.journal
+
+
+def test_un_classeur_au_dessus_du_plafond_est_refuse_SANS_toucher_la_base():
+    """Refus avant le comptage, donc avant toute purge possible."""
+    from app.services.portfolio_import import MAX_IMPORT_ROWS
+
+    session = _FakeSession(existing=9)
+    frame = _valid_frame(MAX_IMPORT_ROWS + 1)
+
+    with pytest.raises(ImportAbortedError) as leve:
+        run(import_from_excel(_xlsx(frame), session, _FakeFX(), replace=True))
+
+    assert leve.value.unreadable_rows == MAX_IMPORT_ROWS + 1
+    assert str(MAX_IMPORT_ROWS) in " ".join(leve.value.errors)
+    # Ni comptage, ni sélection, ni purge : la base n'a pas été touchée.
+    assert session.journal == [], session.journal
+
+
+def test_le_plafond_de_l_import_est_EGAL_a_celui_de_la_restauration():
+    """Deux chemins d'écriture vers la même table, une seule borne.
+
+    Les deux constantes sont écrites séparément pour ne pas faire dépendre un
+    service d'une route ; c'est ce test qui est la garantie, là où un import ne
+    serait qu'un raccourci.
+    """
+    from app.routes.portfolio import MAX_BULK_ROWS
+    from app.services.portfolio_import import MAX_IMPORT_ROWS
+
+    assert MAX_IMPORT_ROWS == MAX_BULK_ROWS == 10_000

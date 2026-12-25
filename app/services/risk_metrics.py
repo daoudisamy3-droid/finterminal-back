@@ -57,6 +57,8 @@ régression porte sur les séances intersectées, et le nombre de séances
 
 from __future__ import annotations
 
+from bisect import bisect_right
+
 import math
 from datetime import date, datetime, timezone
 from typing import Any, Mapping, Sequence
@@ -188,23 +190,42 @@ def metric(value: float | None, available: int, required: int) -> dict[str, Any]
     }
 
 
+def dates_triees(series) -> list[date]:
+    """Les dates d'une série, triées une fois pour toutes (D253).
+
+    À préparer PAR SÉRIE et non par jour : c'est le prix d'entrée de la
+    dichotomie de `close_on_or_before`, et il se paie une fois.
+    """
+    return sorted(series)
+
+
 def close_on_or_before(
-    series: Mapping[date, float], when: date, *, max_days: int | None = None
+    series: Mapping[date, float],
+    when: date,
+    *,
+    max_days: int | None = None,
+    keys: Sequence[date] | None = None,
 ) -> tuple[float | None, date | None]:
     """Clôture du jour ou la dernière connue AVANT (jamais après).
 
     `max_days` borne le report en jours calendaires ; au-delà, `(None, None)`.
     Même invariant que la PR #40 : une valeur n'est jamais datée après sa
     propre date de référence.
+
+    D253 : par dichotomie, `keys` étant les dates déjà triées. **Cette fonction
+    est la TROISIÈME écriture du même report dans le dépôt** — avec
+    `portfolio_history._carry` et `portfolio_stress.close_on_or_before` — et
+    `tests/test_d253_trois_reports.py` les épingle comme identiques sur un même
+    corps d'entrées, précisément parce que la doctrine du dépôt interdit deux
+    implémentations d'un même ajustement et que celles-ci existent déjà.
     """
     if when in series:
         return series[when], when
-    best: date | None = None
-    for day in series:
-        if day < when and (best is None or day > best):
-            best = day
-    if best is None:
+    jours = keys if keys is not None else sorted(series)
+    index = bisect_right(jours, when)
+    if index == 0:
         return None, None
+    best = jours[index - 1]
     if max_days is not None and (when - best).days > max_days:
         return None, None
     return series[best], best

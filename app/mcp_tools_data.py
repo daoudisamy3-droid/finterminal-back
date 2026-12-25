@@ -3443,6 +3443,28 @@ def register_discovery(server: FastMCP) -> None:
         servies avec leur raison par `screener_global_options`, et les passer
         quand même fait répondre 422 plutôt que d'être ignorées en silence.
 
+        **ET LE TRI, LUI, PASSAIT (D270).** La route refusait la borne
+        monétaire pour cette raison exacte tout en triant `market_cap` — son
+        DÉFAUT — et `price` sur ces mêmes montants. Mesuré le 2026-12-25 sur
+        `exchange=LSE`, `sort=price` : QUATRE unités dans la colonne triée
+        (USD, CHF, JPY et GBp, une SOUS-UNITÉ), déclarées par le payload
+        lui-même. Et l'ordre est FAUX, pas seulement l'étiquette : la
+        capitalisation de Konami (4 340 513 767 424 JPY) vaut 3,39 fois EN
+        NOMBRE celle de Berkshire Hathaway (1 280 678 690 816 USD), donc le tri
+        par défaut met Konami devant. **LIRE `sort_comparability`** : il dit
+        quelles unités la page mélange (`units_in_page`), combien
+        (`distinct_units`) et si le champ trié porte une devise. Rien n'est
+        retrié — le tri a lieu chez la source, chaque valeur est juste dans sa
+        devise, et retrier demanderait un taux de change par ligne. Les six
+        autres champs de tri sont comparables partout : un compte d'ACTIONS,
+        quatre RAPPORTS et une chaîne.
+
+        **Les deux bornes dette / fonds propres ont un alias `_pct`** —
+        `lt_debt_to_equity_pct_max`, `total_debt_to_equity_pct_max` — parce
+        qu'elles sont en POURCENTAGE ici (50 = 0,5×) quand leurs homonymes de
+        `screener` sont des RAPPORTS : un nombre à 100× près pour la même idée.
+        Les noms nus restent ; deux valeurs différentes sortent en 422.
+
         3. **LE PÉRIMÈTRE EST OBLIGATOIRE** : `region` ou `exchange`. Sans
         lui, la source rend son univers actions entier, soit un annuaire et
         non une présélection.

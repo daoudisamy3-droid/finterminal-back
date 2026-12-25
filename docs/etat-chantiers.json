@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 556 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 31 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 29 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -961,7 +961,7 @@
     { "ref": "D267", "type": "dette", "titre": "Unités : le MIRR prend l'€STR (ACT/360 simple) pour un taux effectif ACT/365", "etat": "LIVRÉ", "pr": "—", "note": "L estr ACT/360 converti en annuel effectif avant le MIRR : 2,184890 -> 2,239885 % (5,5 pb), MIRR +3,172 pb." },
     { "ref": "D268", "type": "dette", "titre": "Unités : des écarts en points servis sous l'étiquette « percent », et un « % d'un % »", "etat": "LIVRÉ", "pr": "—", "note": "Un ecart de taux est en POINTS : prouve par le payload lui-meme (0,17 = 5,02 - 4,85). Et un % d un % depend du niveau." },
     { "ref": "D269", "type": "dette", "titre": "Unités : des saisies où 1 veut dire 100 %", "etat": "PRÊT", "pr": "—", "note": "Certains champs acceptent 1 en voulant dire 1 % mais le lisent comme 100 %." },
-    { "ref": "D270", "type": "dette", "titre": "Unités : le screener mondial trie des capitalisations de devises différentes", "etat": "PRÊT", "pr": "—", "note": "Le screener mondial classe des capitalisations en yens, en euros et en dollars comme si c'était la même monnaie." },
+    { "ref": "D270", "type": "dette", "titre": "Unités : le screener mondial trie des capitalisations de devises différentes", "etat": "LIVRÉ", "pr": "—", "note": "Une seule place melangeait QUATRE unites dans la colonne triee, et l ordre est faux : Konami passe devant Berkshire." },
     { "ref": "D271", "type": "dette", "titre": "Unités : la devise d'une position n'est jamais comparée à celle de sa cotation (latent)", "etat": "PRÊT", "pr": "—", "note": "Si un jour une ligne est saisie dans une autre devise que sa cotation, risque et performance seraient faux sans prévenir." },
     { "ref": "D272", "type": "dette", "titre": "Unités : un taux de change saisi à l'envers est accepté sans contrôle", "etat": "LIVRÉ", "pr": "—", "note": "Taux inverse = erreur du CARRE du taux : +35,07 % mesure sur la ligne RIO reelle. Refuse, et la parite se tait." },
     { "ref": "D273", "type": "dette", "titre": "Unités : rapprochement des dividendes et fiche fiscale sans contrôle de devise (latent)", "etat": "PRÊT", "pr": "—", "note": "Le contrôle des dividendes et la fiche fiscale ne vérifient pas la devise : sans effet sur tes lignes actuelles." },

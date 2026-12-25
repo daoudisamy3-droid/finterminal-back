@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 555 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 617 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 37 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 36 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -952,7 +952,7 @@
     { "ref": "D240", "type": "dette", "titre": "Livre fictif : une BCE muette est inscrite comme « devise non convertible »", "etat": "LIVRÉ", "pr": "#1319", "note": "Fonds fictif : quand le taux de change du jour ne peut pas être lu, la ligne le dit, au lieu d'annoncer une devise impossible." },
     { "ref": "D243", "type": "dette", "titre": "Fonds fictif : une ligne qui entre un jour sans taux de la BCE attend pour toujours", "etat": "OUVERTE", "pr": "—", "note": "Le 1er mai 2026, New York cotait et la BCE n'a publié aucun taux. Rien n'est faux aujourd'hui, le fonds étant vide." },
     { "ref": "D260", "type": "dette", "titre": "Unités : la dilution de `/shareholder-returns` compare deux exercices dans deux bases de split", "etat": "PRÊT", "pr": "—", "note": "Pour Apple 2018, l'outil affiche +281 % de « dilution » : c'est le split, pas de nouvelles actions." },
-    { "ref": "D261", "type": "dette", "titre": "Unités : le screener sert un nombre d'actions et un prix sans dire leur base", "etat": "PRÊT", "pr": "—", "note": "Le screener peut montrer un nombre d'actions ou un prix sans dire dans quelle base ou quelle devise." },
+    { "ref": "D261", "type": "dette", "titre": "Unités : le screener sert un nombre d'actions et un prix sans dire leur base", "etat": "LIVRÉ", "pr": "—", "note": "Le screener peut montrer un nombre d'actions ou un prix sans dire dans quelle base ou quelle devise." },
     { "ref": "D262", "type": "dette", "titre": "Unités : la capitalisation B3 d'une classe d'actions est comparée à des capitalisations d'émetteur", "etat": "PRÊT", "pr": "—", "note": "Une société brésilienne à deux types d'actions paraît plus petite qu'elle n'est quand on cherche ses concurrents." },
     { "ref": "D263", "type": "dette", "titre": "Unités : les notices MCP taisent ou contredisent l'unité servie", "etat": "PRÊT", "pr": "—", "note": "Les notices lues par Claude ne disent pas toujours si 0,17 veut dire 0,17 % ou 17 %." },
     { "ref": "D264", "type": "dette", "titre": "Unités : `/ticker/{s}/ratios` mélange fractions et pourcentages, et la watchlist sert des ratios bi-devises", "etat": "PRÊT", "pr": "—", "note": "Les ratios d'une action mélangent 0,25 et 25 % sans le dire, et la dette/capitaux change d'un facteur 100 selon la source." },

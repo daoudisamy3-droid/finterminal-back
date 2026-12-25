@@ -547,3 +547,193 @@ def _expire(provider, pending: str) -> None:
             await session.commit()
 
     run(_go())
+
+
+# --- D247 : ce que la page recopie, et ce qu'elle autorise --------------------
+#
+# `resource` arrive dans la query string de /authorize, traverse
+# `AuthorizationParams` puis la ligne en attente, et ressortait TEL QUEL dans la
+# page. MESURÉ le 2026-12-25 avant de corriger, parce que l'exploitabilité
+# dépendait d'une question à laquelle il fallait répondre et non supposer :
+# pydantic normalise-t-il l'URL ? **Non.** `<`, `>`, `"` et `'` survivent tous
+# intacts à `str(params.resource)`.
+#
+# Ce n'est donc pas un XSS de principe. Et la page vaut la peine : elle porte un
+# `<input type="password">` qui reçoit la clé d'accès du terminal — un script
+# injecté y lit la frappe.
+
+HOSTILE = 'https://x.test/"><script>alert(1)</script>'
+
+
+def test_d247_the_resource_is_escaped_in_the_page_that_asks_for_the_key(
+    client, provider
+):
+    """La mesure d'abord : ces caractères arrivent vraiment jusqu'ici."""
+    reference = _pending(provider, resource=HOSTILE)
+
+    response = client.get(CONSENT_PATH, params={"request": reference})
+
+    assert response.status_code == 200
+    assert "<script>alert(1)</script>" not in response.text
+    # Échappée, pas supprimée : la valeur doit rester LISIBLE par la personne
+    # qui autorise — c'est elle qui décide, et on lui cacherait la ressource.
+    assert "&lt;script&gt;" in response.text
+    assert "x.test" in response.text
+
+
+def test_d247_the_hostile_resource_survives_pydantic_untouched(provider):
+    """Le test qui justifie le précédent, et qui tombera si pydantic change.
+
+    Si une version future normalise l'URL, l'échappement reste juste — mais la
+    raison écrite dans le code deviendrait fausse, et c'est ça qu'on verrouille.
+    """
+    from mcp.server.auth.provider import AuthorizationParams
+
+    params = AuthorizationParams(
+        state=STATE,
+        scopes=["finterminal:read"],
+        code_challenge="challenge-pkce",
+        redirect_uri=REDIRECT,
+        redirect_uri_provided_explicitly=True,
+        resource=HOSTILE,
+    )
+    assert '"' in str(params.resource)
+    assert "<script>" in str(params.resource)
+
+
+def test_d247_an_error_page_still_shows_the_resource_escaped(client, provider):
+    """Le second chemin : après une clé refusée, la page est REBÂTIE."""
+    reference = _pending(provider, resource=HOSTILE)
+
+    response = client.post(
+        CONSENT_PATH, data={"request": reference, "key": "mauvaise"}
+    )
+
+    assert response.status_code == 401
+    assert "<script>alert(1)</script>" not in response.text
+    assert "&lt;script&gt;" in response.text
+
+
+def test_d247_the_page_forbids_scripts_and_framing(client, provider):
+    """La page PROMET déjà « ni script, ni feuille de style, ni image distante ».
+
+    Une politique de sécurité de contenu ne fait qu'IMPOSER cette promesse, donc
+    elle ne coûte rien : il n'y a rien à casser. Et `frame-ancestors` ferme le
+    détournement de clic sur le seul écran du terminal qui reçoive une clé.
+    """
+    response = client.get(CONSENT_PATH, params={"request": _pending(provider)})
+
+    csp = response.headers["content-security-policy"]
+    assert "default-src 'none'" in csp
+    assert "script-src 'none'" in csp
+    assert "frame-ancestors 'none'" in csp
+    assert "form-action 'self'" in csp
+    assert response.headers["x-frame-options"] == "DENY"
+
+
+def test_d247_every_refusal_page_carries_the_same_headers(client):
+    """Un refus est servi par le même `_page` : il ne doit pas être moins gardé."""
+    response = client.get(CONSENT_PATH, params={"request": "inconnue"})
+
+    assert response.status_code == 400
+    assert "default-src 'none'" in response.headers["content-security-policy"]
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_d247_the_style_stays_allowed_because_the_page_is_self_contained():
+    """`style-src 'unsafe-inline'` est VOULU, et c'est le seul relâchement.
+
+    La feuille de style est en ligne par décision — une ressource externe sur la
+    page qui reçoit la clé serait un tiers de plus dans la confidence. Il faut
+    donc l'autoriser explicitement, et ce test dit que c'est un choix.
+    """
+    from app.routes.oauth_consent import _NO_LEAK_HEADERS
+
+    csp = _NO_LEAK_HEADERS["Content-Security-Policy"]
+    assert "style-src 'unsafe-inline'" in csp
+    assert "unsafe-eval" not in csp
+    assert "script-src 'none'" in csp
+
+
+# --- D247, sans base : `_form` et `_page` sont des fonctions PURES ------------
+#
+# Les six tests ci-dessus passent par le provider, donc par un Postgres jetable,
+# donc ils SAUTENT sur un poste qui n'en a pas — et un test sauté ne prouve
+# rien. Ceux-ci couvrent exactement le même correctif sans aucune base : c'est
+# le rendu qui est en cause, pas la persistance.
+
+
+def test_d247_pure_the_resource_cannot_close_the_tag_it_sits_in():
+    from app.routes.oauth_consent import _form
+
+    page = _form("ref", ["finterminal:read"], HOSTILE, "")
+
+    assert "<script>" not in page
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
+
+
+def test_d247_pure_the_pending_reference_cannot_escape_its_attribute():
+    """`value="{pending}"` : un guillemet y ouvrirait un attribut à l'attaquant.
+
+    La référence est frappée par le serveur aujourd'hui, donc le cas n'est pas
+    atteignable — c'est précisément pourquoi il est verrouillé ici plutôt que
+    laissé à la bonne volonté du producteur suivant.
+    """
+    from app.routes.oauth_consent import _form
+
+    page = _form('x" onfocus="alert(1)', [], None, "")
+
+    assert 'onfocus="alert(1)"' not in page
+    assert "&quot;" in page
+
+
+@pytest.mark.parametrize("portee", ['a"><script>alert(1)</script>', "<b>x</b>"])
+def test_d247_pure_the_scopes_are_escaped_too(portee):
+    """Trois valeurs étaient interpolées ; l'audit n'en nommait qu'une.
+
+    Corriger la seule ligne citée par le rapport aurait laissé deux portes.
+    """
+    from app.routes.oauth_consent import _form
+
+    page = _form("ref", [portee], None, "")
+
+    assert "<script>" not in page
+    assert "<b>" not in page
+
+
+def test_d247_pure_the_error_block_stays_markup_on_purpose():
+    """`error` est un littéral du CODE, pas une entrée : l'échapper l'afficherait.
+
+    La distinction est le fond du lot : on échappe ce qui vient de l'appelant,
+    jamais le balisage qu'on écrit soi-même.
+    """
+    from app.routes.oauth_consent import _form
+
+    page = _form("ref", [], None, '<p class="err">Clé refusée.</p>')
+
+    assert '<p class="err">Clé refusée.</p>' in page
+
+
+def test_d247_pure_a_legitimate_resource_is_served_UNCHANGED():
+    """L'échappement ne doit rien changer à une ressource normale."""
+    from app.routes.oauth_consent import _form
+
+    page = _form("ref", ["finterminal:read"], "https://finterminal.app/mcp", "")
+
+    assert "<dd>https://finterminal.app/mcp</dd>" in page
+    assert "&" not in page.split("<dd>https")[1][:40]
+
+
+def test_d247_pure_every_page_carries_the_csp_and_the_frame_denial():
+    from app.routes.oauth_consent import _page
+
+    reponse = _page("<h1>x</h1>", 200)
+
+    csp = reponse.headers["content-security-policy"]
+    for directive in ("default-src 'none'", "script-src 'none'",
+                     "form-action 'self'", "frame-ancestors 'none'",
+                     "base-uri 'none'"):
+        assert directive in csp, f"{directive} absente de la CSP"
+    assert reponse.headers["x-frame-options"] == "DENY"
+    assert reponse.headers["cache-control"] == "no-store"

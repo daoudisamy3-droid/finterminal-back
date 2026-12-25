@@ -63,6 +63,8 @@ sa raison, comme le XIRR et comme les ratios de risque.
 from __future__ import annotations
 
 import logging
+import math
+
 from datetime import date
 from typing import Any
 
@@ -108,6 +110,40 @@ REASON_MONEY_WEIGHTED_UNAVAILABLE = "money_weighted_unavailable"
 # et non pour une préférence : le taux servi est une MOYENNE sur la fenêtre du
 # portefeuille, donc il change à chaque séance que la fenêtre gagne. Le figer
 # aurait servi la moyenne d'une autre fenêtre que celle du calcul.
+#: Base de calcul de l'€STR tel que la BCE le publie : intérêts simples sur une
+#: année de 360 jours. CE N'EST PAS un taux annuel effectif.
+ESTR_DAY_COUNT_DAYS = 360.0
+
+
+def effective_annual_from_act360(simple_act360_rate: float) -> float:
+    """Un taux ACT/360 SIMPLE converti en taux annuel EFFECTIF ACT/365F.
+
+    D267. L'€STR est un taux au jour le jour publié en ACT/360 : chaque jour
+    accroît la position de `r / 360`. Le MIRR, lui, escompte et capitalise en
+    **ACT/365F** (`_DAYS_PER_YEAR = 365`) et attend donc un taux annuel
+    **effectif**. Prendre la moyenne de l'€STR telle quelle revient à mélanger
+    deux conventions dans un même quotient.
+
+    Mesuré sur la production le 2026-12-25 : l'€STR moyen servi vaut
+    **2,184890 %** et son équivalent effectif **2,239885 %**, soit **5,500 pb**
+    d'écart ; le MIRR passe de **11,5260347428 %** à **11,5577523599 %**, soit
+    **3,172 pb**. L'écart croît avec le niveau du taux — 3,2 pb à 1,5 %,
+    13,9 pb à 4 %.
+
+    Et la contradiction était ÉCRITE DANS LE PAYLOAD : la même réponse sert
+    `risk_free.day_count: "ACT/360"` et `mirr_day_count: "ACT/365F"`, la
+    seconde consommant le taux de la première sans le convertir. Le bloc
+    d'hypothèses allait jusqu'à dire « €STR capitalisé par jour calendaire en
+    ACT/360 » — ce que le Sharpe fait bel et bien (`portfolio_performance.py`,
+    `growth *= 1 + rate / 100 / 360`), et que le MIRR ne faisait pas.
+
+    `expm1`/`log1p` et non `(1 + r/360) ** 365 - 1` : aux taux proches de zéro,
+    la seconde forme perd des chiffres significatifs dans la soustraction. À
+    taux nul la fonction rend exactement 0,0, et un taux négatif reste négatif.
+    """
+    return math.expm1(365.0 * math.log1p(simple_act360_rate / ESTR_DAY_COUNT_DAYS))
+
+
 ESTR_ASSUMPTION: dict[str, Any] = {
     "series": "EST.B.EU000A2X2A25.WT",
     "name": "€STR",
@@ -118,7 +154,13 @@ ESTR_ASSUMPTION: dict[str, Any] = {
         "taux à court terme en euros (€STR) : moyenne des taux de la fenêtre du "
         "portefeuille, telle qu'elle est servie dans `risk_free.mean_annual_pct` "
         "du même payload. Lue à la BCE à chaque appel, jamais figée en "
-        "constante — son âge vaut `as_of` moins `risk_free.last_date`."
+        "constante — son âge vaut `as_of` moins `risk_free.last_date`. Ce taux "
+        "est publié en ACT/360 SIMPLE ; le MIRR capitalise en ACT/365F, donc il "
+        "est converti en taux annuel EFFECTIF avant d'entrer dans le calcul "
+        "(`effective_annual_from_act360`). Le taux SERVI dans "
+        "`mean_annual_pct` reste celui de la BCE, non converti ; le taux "
+        "effectivement employé est `mirr_finance_rate` et "
+        "`mirr_reinvestment_rate`."
     ),
     "reference_url": "https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT",
     "measurement_doc": "docs/phase0/portfolio-mirr.md",
@@ -200,6 +242,14 @@ def build_payload(
     finance_rate_overridden: bool = False,
     reinvestment_rate_overridden: bool = False,
     reference_rate: float | None = None,
+    # D267 : le taux tel que la BCE le SERT, en ACT/360 simple — distinct de
+    # `reference_rate`, qui est son équivalent annuel EFFECTIF, le seul qui
+    # entre dans le quotient. L'hypothèse déclare le premier, parce que c'est
+    # lui que `risk_free.mean_annual_pct` sert dans le même payload : annoncer
+    # le converti sous le nom de l'€STR le ferait mentir sur sa source. Laissé
+    # à `None`, l'hypothèse retombe sur `reference_rate` — le comportement
+    # d'avant, pour un appelant qui ne convertit pas.
+    reference_rate_as_published: float | None = None,
     reference_first_date: str | None = None,
     reference_last_date: str | None = None,
     xirr: float | None = None,
@@ -263,7 +313,12 @@ def build_payload(
         "mirr_reinvestment_rate_overridden": reinvestment_rate_overridden,
         "mirr_rate_assumption": {
             **ESTR_ASSUMPTION,
-            "mean_annual_pct": reference_rate * 100 if reference_rate is not None else None,
+            "mean_annual_pct": (
+                (reference_rate_as_published if reference_rate_as_published is not None
+                 else reference_rate) * 100
+                if (reference_rate_as_published is not None or reference_rate is not None)
+                else None
+            ),
             "first_date": reference_first_date,
             "last_date": reference_last_date,
             "age_days": (

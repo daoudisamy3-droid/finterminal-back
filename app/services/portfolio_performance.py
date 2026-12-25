@@ -125,7 +125,15 @@ from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 # v5 (D91-2) : bloc `session_check`, et `as_of` recule à la dernière séance où
 # ni une ligne ni l'indice n'attend sa clôture (`settled_session`). Le SENS de
 # `as_of` change un jour de retard : d'où le bump, pas seulement l'ajout.
-PERFORMANCE_SHAPE_VERSION = "v5"
+#
+# v6 (D267) : les deux taux du MIRR changent de VALEUR. L'€STR moyen est publié
+# en ACT/360 simple et le MIRR capitalise en ACT/365F : il est désormais
+# converti en taux annuel EFFECTIF avant d'entrer dans le calcul. Mesuré en
+# production le 2026-12-25, 2,184890 % devient 2,239885 % (5,500 pb) et le MIRR
+# passe de 11,5260347428 % à 11,5577523599 % (3,172 pb). `risk_free`
+# n'est pas touché — il sert le taux de la BCE — et l'hypothèse non plus. Seuls
+# `mirr_finance_rate` et `mirr_reinvestment_rate` bougent.
+PERFORMANCE_SHAPE_VERSION = "v6"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"
@@ -165,7 +173,10 @@ ASSUMPTIONS: tuple[str, ...] = (
     "pence), converti en euros au change de /portfolio/history.",
     "Taux sans risque : €STR (BCE), capitalisé par jour calendaire en ACT/360, "
     "dernier taux publié à la date ou avant. Base EUR, donc pas de taux "
-    "américain.",
+    "américain. Les ratios le capitalisent jour par jour dans sa base ; le "
+    "MIRR, qui capitalise en ACT/365F, le convertit d'abord en taux annuel "
+    "EFFECTIF. Les deux conventions sont nommées là où elles s'appliquent, "
+    "jamais mélangées dans un même quotient.",
     "Sharpe = moyenne(r − rf) / écart-type(r − rf) × √252 ; Sortino = "
     "moyenne(r − rf) × 252 / (√(moyenne(min(r − rf, 0)²)) × √252) ; Calmar = "
     "TWR annualisé / |drawdown maximal| ; bêta et corrélation sur rendements "
@@ -183,7 +194,15 @@ ASSUMPTIONS: tuple[str, ...] = (
     "les produits de vente et dividendes ne sont PAS replacés "
     "automatiquement — ils dorment en liquidités sur le compte. Les deux taux "
     "sont surchargeables par requête, et le taux servi reste dans la réponse. "
-    "Mesures : docs/phase0/portfolio-mirr.md.",
+    "L'€STR est publié en ACT/360 SIMPLE et ce calcul capitalise en ACT/365F : "
+    "le taux posé est donc l'équivalent annuel EFFECTIF de la moyenne servie, "
+    "et non cette moyenne telle quelle (D267 — mesuré le 2026-12-25, "
+    "2,184890 % devient 2,239885 %, soit 5,500 pb, et le MIRR gagne 3,172 pb). "
+    "`risk_free.mean_annual_pct` et `mirr_rate_assumption.mean_annual_pct` "
+    "servent le taux de la BCE, NON converti ; `mirr_finance_rate` et "
+    "`mirr_reinvestment_rate` servent celui qui entre dans le quotient. "
+    "Mesures : docs/phase0/portfolio-mirr.md et "
+    "docs/phase0/d267-mirr-base-de-taux.md.",
     "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la "
     "MÊME valeur terminale et la MÊME date de valorisation, toutes relues de "
     "/portfolio/summary et jamais redérivées ici. Quand les deux taux posés "
@@ -614,7 +633,26 @@ def money_weighted_with_mirr(
     raw_valuation = block.get("xirr_valuation_date")
     terminal = block.get("terminal_value_eur")
     mean_pct = risk_free.get("mean_annual_pct")
-    reference = None if mean_pct is None else mean_pct / 100.0
+    # D267 : l'€STR est publié en ACT/360 SIMPLE et le MIRR capitalise en
+    # ACT/365F. La moyenne servie était prise TELLE QUELLE pour un taux annuel
+    # effectif, mélangeant deux conventions dans un même quotient — et la
+    # contradiction était écrite dans le payload, qui sert `day_count:
+    # "ACT/360"` à côté de `mirr_day_count: "ACT/365F"`. Le Sharpe de la même
+    # réponse capitalise bien `rate / 100 / 360` jour par jour.
+    #
+    # Mesuré en production le 2026-12-25 : 2,184890 % servi contre 2,239885 %
+    # effectifs (**5,500 pb**), et le MIRR passe de 11,5260347428 % à
+    # 11,5577523599 % (**3,172 pb**).
+    #
+    # Le taux SERVI dans `risk_free.mean_annual_pct` n'est pas touché : c'est
+    # celui de la BCE, et le convertir là le ferait mentir sur sa source. Seul
+    # le taux qui ENTRE dans le calcul est converti, et il reste visible dans
+    # `mirr_finance_rate` / `mirr_reinvestment_rate`.
+    reference = (
+        None
+        if mean_pct is None
+        else mirr_module.effective_annual_from_act360(mean_pct / 100.0)
+    )
 
     if not raw_valuation or terminal is None:
         # Sans date de valorisation ou sans valeur terminale, le dernier flux
@@ -661,6 +699,7 @@ def money_weighted_with_mirr(
             finance_rate_overridden=finance_override is not None,
             reinvestment_rate_overridden=reinvestment_override is not None,
             reference_rate=reference,
+        reference_rate_as_published=(None if mean_pct is None else mean_pct / 100.0),
             reference_first_date=risk_free.get("first_date"),
             reference_last_date=risk_free.get("last_date"),
             xirr=block.get("xirr"),

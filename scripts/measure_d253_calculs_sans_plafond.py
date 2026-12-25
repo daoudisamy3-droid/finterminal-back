@@ -213,6 +213,87 @@ def mesure_historique_profond() -> None:
         precedent = (seances, duree)
 
 
+def mesure_hors_boucle() -> None:
+    """Ce que coûte un thread, et ce qu'il évite. F47, lot 2."""
+    import asyncio
+    import statistics
+
+    print("\n=== F47 (lot 2) — le prix du thread, et le retard qu'il evite ===")
+
+    def rien() -> int:
+        return 1
+
+    async def cout_du_thread(n: int = 400) -> list[float]:
+        mesures: list[float] = []
+        for _ in range(n):
+            debut = time.perf_counter()
+            await asyncio.to_thread(rien)
+            mesures.append(time.perf_counter() - debut)
+        return mesures
+
+    async def retard_voisin(duree: float, en_thread: bool) -> float:
+        """Le pire retard d'une requete VOISINE pendant un calcul de `duree`."""
+        fini = False
+        retards: list[float] = []
+        pas = 0.001
+
+        async def voisine() -> None:
+            while not fini:
+                debut = time.perf_counter()
+                await asyncio.sleep(pas)
+                retards.append(time.perf_counter() - debut - pas)
+
+        tache = asyncio.create_task(voisine())
+        await asyncio.sleep(0.05)
+
+        def lourd() -> None:
+            fin = time.perf_counter() + duree
+            while time.perf_counter() < fin:
+                pass
+
+        if en_thread:
+            await asyncio.to_thread(lourd)
+        else:
+            lourd()
+        fini = True
+        await tache
+        return max(retards) if retards else 0.0
+
+    async def temoin(duree: float = 2.0) -> float:
+        """Le PLANCHER de la machine : la meme boucle, sans aucun calcul."""
+        retards: list[float] = []
+        pas = 0.001
+        fin = time.perf_counter() + duree
+        while time.perf_counter() < fin:
+            debut = time.perf_counter()
+            await asyncio.sleep(pas)
+            retards.append(time.perf_counter() - debut - pas)
+        return max(retards)
+
+    mesures = asyncio.run(cout_du_thread())
+    print(
+        "aller-retour to_thread sur un appel vide, 400 fois :"
+        f" mediane {statistics.median(mesures) * 1000:.4f} ms,"
+        f" p95 {sorted(mesures)[int(0.95 * len(mesures))] * 1000:.4f} ms,"
+        f" max {max(mesures) * 1000:.4f} ms"
+    )
+    plancher = asyncio.run(temoin())
+    print(f"plancher de la machine (aucun calcul) : {plancher * 1000:.1f} ms")
+    print()
+    print(f"{'calcul':>8} {'sur la boucle':>14} {'en thread':>11} {'rapport':>8}")
+    for duree in (0.1, 0.5, 1.7):
+        sur = asyncio.run(retard_voisin(duree, en_thread=False))
+        hors = asyncio.run(retard_voisin(duree, en_thread=True))
+        print(
+            f"{duree:>7.1f}s {sur * 1000:>13.0f}ms {hors * 1000:>10.0f}ms"
+            f" {sur / hors if hors else 0:>7.0f}x"
+        )
+    print()
+    print("Le thread ne libere PAS la boucle completement : le GIL reste, et")
+    print("c'est le reste au-dessus du plancher. Il change le retard d'une")
+    print("requete voisine d'un temps PROPORTIONNEL au calcul en une constante.")
+
+
 def main() -> None:
     print("Mesure D253 — le coût des calculs de portefeuille sans plafond")
     print("Aucun réseau, aucune base. Fonctions pures, entrées construites ici.")
@@ -221,6 +302,7 @@ def main() -> None:
     mesure_xirr()
     mesure_rapprochement()
     mesure_paires()
+    mesure_hors_boucle()
     print()
     print("Lire la FORME, pas le chiffre : un « x temps » proche du « x taille »")
     print("est linéaire et se supporte ; un « x temps » proche de son CARRÉ dit")

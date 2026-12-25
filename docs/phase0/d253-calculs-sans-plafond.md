@@ -113,7 +113,7 @@ cacher une paire à 300 »). Doubler les lignes coûte toujours ×3,8 à ×4,1.
 **Le vrai remède ici est un PLAFOND de positions**, pas une réécriture : le lot
 suivant de D253.
 
-## 4. F47 — `xirr`, et pourquoi il n'est PAS corrigé dans ce lot
+## 4. F47 — `xirr` est LINÉAIRE, et c'est la boucle d'événements son défaut
 
 | flux | secondes |
 |---:|---:|
@@ -125,16 +125,49 @@ suivant de D253.
 **Le coût est LINÉAIRE** (×10 de flux → ×6,8 à ×10,7 de temps), contrairement
 aux trois précédents : les 400 passes de bissection sont une constante. Il n'y a
 donc **rien à rendre linéaire** — l'audit a raison sur le symptôme (1,68 s), pas
-sur la forme. Le remède n'est pas un algorithme mais un `asyncio.to_thread` :
-1,68 s de calcul pur sur la boucle d'événements bloque **toutes** les requêtes en
-vol, pas seulement celle qui calcule. C'est un changement de chaîne d'appel
-asynchrone, dans `/summary` et `/benchmark`, et il mérite son propre lot.
+sur la forme. Le remède est un `asyncio.to_thread`.
+
+### 4 bis. Ce que coûte un thread, et ce qu'il évite — lot 2
+
+```
+aller-retour to_thread sur un appel vide, 400 fois :
+  médiane 0,12 ms   p95 0,24 ms
+plancher de la machine (la même boucle voisine, AUCUN calcul) : 15,3 ms
+```
+
+Retard maximal d'une requête **voisine** pendant un calcul pur :
+
+| calcul | sur la boucle | en thread | rapport |
+|---:|---:|---:|---:|
+| 0,1 s | 99 ms | **31 ms** | ×3 |
+| 0,5 s | 499 ms | **47 ms** | ×11 |
+| **1,7 s** | **1 699 ms** | **47 ms** | **×36** |
+
+**Le thread ne libère PAS la boucle, et le dire importe plus que le gain.** Le
+GIL reste : un calcul Python pur dans un thread continue de le tenir entre deux
+changements de contexte, et c'est ce qui explique les 15 à 31 ms **au-dessus du
+plancher**. Ce que le thread change, c'est la NATURE du retard — d'un temps
+proportionnel au calcul à une constante d'une trentaine de millisecondes. Sur
+1,7 s, cela fait passer une requête voisine de « inutilisable » à
+« imperceptible » ; cela ne rend pas le calcul gratuit.
+
+Le prix d'entrée (0,12 ms de médiane) est **quatre ordres de grandeur** sous le
+calcul qu'il déporte au pire cas, et deux ordres sous le cas courant mesuré
+(2,6 ms à 15 flux). Il n'y a donc pas de seuil à partir duquel il vaudrait mieux
+rester sur la boucle, et aucune branche conditionnelle n'a été écrite.
+
+### 4 ter. F51 était DÉJÀ hors de la boucle, et c'est l'audit qui se trompe
+
+`RiskService.compute` délègue tout `_assemble` — dont
+`pairwise_session_counts` — à `asyncio.to_thread`, **et le faisait avant D253**.
+Sur les neuf constats de D253, c'est le seul dont cette moitié-là était déjà
+traitée. Le dire vaut mieux que de « corriger » ce qui l'était ; un test
+l'épingle, pour qu'un retour en arrière morde.
 
 ## 5. Ce que ce lot ne touche pas
 
 | constat | ce qu'il demande | pourquoi pas ici |
 |---|---|---|
-| F47 | `asyncio.to_thread` | changement de chaîne d'appel asynchrone, pas d'algorithme |
 | F39 | écriture par lots du job d'estimations | chemin d'écriture, pas de lecture |
 | F40 | plafond de lignes à l'import Excel | idem |
 | F50 | plafond de positions sur le stress | idem |

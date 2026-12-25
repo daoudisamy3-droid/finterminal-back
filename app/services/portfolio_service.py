@@ -965,7 +965,13 @@ class PortfolioService:
             }
 
         inputs = await self._history_inputs(orders, as_of)
-        result = build_history(
+        # D253 (F34, F138) : calcul pur et borné par la PROFONDEUR de la série,
+        # que rien ne plafonne encore à la saisie (les bornes de date vont de
+        # 1970 à demain). Même idiome que `build_performance` et `build_bridge`
+        # juste au-dessous. Mesuré : un calcul de 1,7 s sur la boucle retarde
+        # une requête voisine de 1,699 s ; en thread, de 47 ms.
+        result = await asyncio.to_thread(
+            build_history,
             orders,
             inputs["closes"],
             inputs["fx"],
@@ -1113,7 +1119,11 @@ class PortfolioService:
             if point.get("date")
         ]
 
-        payload = compare_to_benchmark(
+        # D253 : `compare` simule la ligne de l'indice séance par séance ET
+        # calcule DEUX XIRR (le portefeuille, l'indice). Deux coûts purs, bornés
+        # par des entrées que rien ne plafonne — même raison qu'au-dessus.
+        payload = await asyncio.to_thread(
+            compare_to_benchmark,
             flows,
             parse_closes(rows),
             {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
@@ -2052,7 +2062,15 @@ class PortfolioService:
                 terminal = 0.0
             if flows:
                 flows = flows + [(priced_day, terminal)]
-            xirr_block = build_xirr_payload(
+            # D253 (F47) : LE cas que la mesure a corrigé. `xirr` n'est pas
+            # quadratique — 400 passes de bissection sur tous les flux, donc un
+            # coût strictement LINÉAIRE — mais il vaut 1,68 s à 15 000 flux, et
+            # ces 1,68 s bloquent TOUTES les requêtes en vol, pas seulement
+            # celle qui calcule. Mesuré : le retard maximal d'une requête
+            # voisine passe de 1,699 s à 47 ms. Le remède est donc le thread,
+            # jamais une réécriture de l'algorithme.
+            xirr_block = await asyncio.to_thread(
+                build_xirr_payload,
                 flows,
                 valuation_date=priced_day,
                 # Un seul compteur : combien de montants ont dû être

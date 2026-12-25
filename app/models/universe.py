@@ -447,10 +447,26 @@ class UniverseItem(BaseModel):
     # enverrait chercher la panne au mauvais endroit.
     market_cap_status: str | None = None
     price: float | None = None
+    # D261 : la devise de COTATION du cours. Elle n'est pas celle de
+    # `market_cap_usd`, et la colonne porte des BRL sur les lignes B3 — mesuré
+    # sur EQPA3.SA, 4,52 BRL le titre pour une capitalisation en dollars. Rien
+    # n'est converti : la devise est NOMMÉE, jamais appliquée.
+    price_currency: str | None = None
     price_date: date | None = None
     shares_outstanding: float | None = None
     shares_basis: str | None = None
     shares_as_of: date | None = None
+    # D261 : le facteur de splits entre la base du nombre d'actions et celle du
+    # cours. `price × shares_outstanding` ne vaut `market_cap_usd` qu'une fois
+    # ce facteur appliqué — et il vaut 1 sur la plupart des lignes, ce qui est
+    # exactement pourquoi son absence ne se voyait pas.
+    split_factor_since_shares: float | None = None
+    # D261 : de quoi REFAIRE le calcul plutôt que le croire. `market_cap_fx_rate`
+    # est le nombre de dollars pour UNE unité de `price_currency` — le sens qui
+    # multiplie. `null` sur les lignes américaines, qui ne convertissent rien.
+    market_cap_fx_rate: float | None = None
+    market_cap_fx_rate_date: date | None = None
+    market_cap_fx_source: str | None = None
     dividend_yield: float | None = None
     debt_to_market_cap: float | None = None
     piotroski: float | None = None

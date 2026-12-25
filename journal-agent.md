@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-25 16:50 UTC — pilote local (Sonnet) : F163 passe LIVRÉ, F163-2 ouverte (`#1358`)
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucun ticket `arbitrage` ; `#1349` et `#1354` déjà fusionnées ; `front#316` fusionnée à 16:26 UTC ; verrou posé 16:37, retiré à la fin.
+- **Choix** : l'étape d'après-fusion de F163 (écriture de la file, PR back), qui passe avant toute ligne neuve.
+- **Fait** : `#1358` — F163 `LIVRÉ` (`front#316`), F163-2 ajoutée `PRÊT` (Z1-3, Z1-5, Z1-6, Z5-11, constats « incertains » ou « latents » de la PR front) ; compteurs lots 556/618 (le compteur de dettes, 34, était déjà en retard d'une unité : 35 dans le tableau). `format_etat_chantiers --check` d'accord. CI verte.
+- **PR ouvertes** : `#1356` (D266) verte ; `#1351` (D280), `#1355` (D262), `#1357` (D267) encore en CI au moment de rendre la main.
+- **Prêtes** : `#1358`, `#1356`. Rien fusionné.
+- **Suite** : alternance vers le back (première ligne back `PRÊT`), puis F163-2 ou F164 côté front.
+
 ## 2026-12-25 16:15 UTC — pilote local (Sonnet) : réparation de #1349 et #1354, pas d'étape neuve
 
 - **Entrée** : ni `PAUSE` ni verrou ; trois PR ouvertes : `#1351` (D280) verte, `#1349` (D260) verte mais `dirty`, `#1354` (D264) rouge ; aucun ticket `arbitrage`.

@@ -1,4 +1,4 @@
-# D253, lots 1 et 2 — trois balayages quadratiques, puis la boucle d'événements
+# D253, lots 1 à 3 — les balayages, la boucle d'événements, et deux que l'audit ne voyait pas
 
 `CLAUDE.md` n'est pas versionné : ce fichier est l'exemplaire de référence de la
 décision. Les mesures sont dans `docs/phase0/d253-calculs-sans-plafond.md`,
@@ -95,7 +95,60 @@ Le chemin dégradé `build_performance([], [], …)` reste appelé **en direct, 
 c'est délibéré** : il ne parcourt rien. L'inscrire dans la liste des appels à
 déporter aurait payé un thread pour construire un payload vide.
 
-## Ce que ce lot ne fait pas, et ce n'est pas un oubli
+## Lot 3 — deux balayages que l'audit ne nomme pas, et trois écritures du même report
+
+Ils ont été trouvés **en mesurant, pas en relisant les neuf constats** : les deux
+vivent dans `portfolio_performance`, un module que D253 ne cite pas.
+
+| fonction | ce qu'elle faisait | avant | après | gain |
+|---|---|---:|---:|---:|
+| `risk_free_by_period` | avance **jour calendaire par jour** et reparcourt toute la série €STR à chaque jour | 0,0639 s (2 000 séances) | **0,0024 s** | **×27** |
+| `benchmark_eur_levels` | lit **deux séries par séance** du calendrier, chacune entière | 0,2161 s (4 000 séances) | **0,0049 s** | **×44** |
+
+Le gain **croît avec la taille** (×4 à 250 séances contre ×27 à 2 000) : c'est la
+signature du terme quadratique qui s'en va. Les deux sont strictement linéaires
+après correction, et **le AVANT reste rejouable** — la version naïve est recopiée
+dans le script de mesure à côté de celle en service, parce qu'un chiffre d'avant
+qui ne vit que dans un document se périme sans qu'on le sache.
+
+### Le même report est écrit TROIS fois, et c'est nommé plutôt que bâclé
+
+| écriture | module | borne de report |
+|---|---|---|
+| `_carry` | `portfolio_history` | `MAX_CARRY_FORWARD_DAYS`, en dur |
+| `close_on_or_before` | `risk_metrics` | `max_days`, en paramètre |
+| `close_on_or_before` | `portfolio_stress` | aucune |
+
+La doctrine du dépôt interdit deux implémentations d'un même ajustement. Ces
+trois-là **existaient avant D253**, et le correctif a donc dû être écrit trois
+fois — ce qui est précisément le coût que la doctrine annonce.
+
+Les unifier demande de déplacer une fonction partagée par cinq modules et de
+trancher trois contrats de borne. **Ce n'est pas fait ici, et ce n'est pas un
+oubli** : c'est un lot à soi seul, inscrit comme tel. En attendant, un test les
+confronte sur le même corps d'entrées, bornes neutralisées, et **délimite
+explicitement où la comparaison vaut** — là où `_carry` ne refuse pas ; au-delà,
+c'est `stress` qui sert une clôture que les deux autres taisent, et c'est un fait,
+pas un désaccord.
+
+### F50 — la mémoire, mesurée, et le levier qui n'est PAS la période
+
+`/portfolio/stress/historical` garde **2 902 Ko par position** sur une série de
+64 ans, soit **142 Mo à 50 positions**, et rien ne plafonne le nombre de
+positions.
+
+**`period="max"` n'est pas le levier, et le code dit pourquoi** : « la première
+séance lue EST la première séance servie par la source. C'est la seule raison
+pour laquelle cette déduction est licite ICI. » Réduire la période ferait mentir
+`first_session`. La borne à poser porte donc sur le **nombre de positions** — la
+même question que F51, et elle appartient au lot des bornes à l'écriture.
+
+Le balayage secondaire de ce module a été rendu dichotomique au passage. Mesuré,
+il était **linéaire** (0,28 s pour 50 lignes de 16 000 séances) : ce n'est donc
+pas la cause du constat, mais il partage le lecteur corrigé et ne pouvait pas
+rester en arrière.
+
+## Ce que ces lots ne font pas, et ce n'est pas un oubli
 
 | constat | ce qu'il demande | pourquoi un autre lot |
 |---|---|---|

@@ -164,7 +164,72 @@ Sur les neuf constats de D253, c'est le seul dont cette moitié-là était déj�
 traitée. Le dire vaut mieux que de « corriger » ce qui l'était ; un test
 l'épingle, pour qu'un retour en arrière morde.
 
-## 5. Ce que ce lot ne touche pas
+## 5. LOT 3 — deux balayages qu'AUCUN des neuf constats ne nomme
+
+Trouvés **en mesurant, pas en relisant l'audit**. Les deux vivent dans
+`portfolio_performance`, un module que D253 ne cite pas.
+
+| fonction | ce qu'elle faisait | avant | après | gain |
+|---|---|---:|---:|---:|
+| `risk_free_by_period` | avance **jour calendaire par jour calendaire** et reparcourt toute la série €STR à chaque jour | 0,0639 s (2 000 séances) | **0,0024 s** | **×27** |
+| `benchmark_eur_levels` | lit **deux séries par séance** du calendrier, chacune parcourue entière | 0,2161 s (4 000 séances) | **0,0049 s** | **×44** |
+
+Le gain **croît avec la taille** (×4 à 250 séances, ×27 à 2 000 ; ×5 puis ×44) :
+c'est la signature du terme quadratique qui disparaît. Après correction, les deux
+sont strictement linéaires.
+
+**Le AVANT est rejouable** : la version naïve est recopiée dans le script de
+mesure, à côté de la version en service. Un chiffre d'avant qui ne vit que dans
+un document se périme sans qu'on le sache.
+
+### 5 bis. Et le même report est écrit TROIS fois dans le dépôt
+
+| écriture | module | borne de report |
+|---|---|---|
+| `_carry` | `portfolio_history` | `MAX_CARRY_FORWARD_DAYS`, en dur |
+| `close_on_or_before` | `risk_metrics` | `max_days`, en paramètre |
+| `close_on_or_before` | `portfolio_stress` | aucune |
+
+La doctrine du dépôt interdit deux implémentations d'un même ajustement — « deux
+implémentations du même ajustement divergeraient sur le cas limite sans qu'aucun
+test ne casse ». **Ces trois-là existaient avant D253**, et le correctif a dû
+être écrit trois fois.
+
+Les unifier demande de déplacer une fonction partagée par cinq modules et de
+trancher trois contrats de borne : c'est un lot à soi seul, et il est nommé comme
+tel plutôt que bâclé ici. En attendant,
+`tests/test_d253_trois_reports.py::test_les_trois_ecritures_du_report_disent_la_MEME_chose`
+les confronte sur le même corps d'entrées, bornes neutralisées — **c'est lui qui
+empêche la divergence**, et il délimite explicitement où la comparaison vaut (là
+où `_carry` ne refuse pas).
+
+### 5 ter. F50 — la mémoire, et pourquoi `period="max"` n'est PAS à réduire
+
+| séances | années | par position | 50 positions |
+|---:|---:|---:|---:|
+| 250 | 1 | 46 Ko | 2 Mo |
+| 2 520 | 10 | 420 Ko | 20 Mo |
+| 6 300 | 25 | 1 265 Ko | 62 Mo |
+| **16 000** | **64** | **2 902 Ko** | **142 Mo** |
+
+`/portfolio/stress/historical` charge `period="max"` **entier** pour chaque
+position ouverte et garde deux dictionnaires par ligne. Rien ne plafonne le
+nombre de positions.
+
+**`period="max"` n'est pas le levier**, et le code dit pourquoi : « la première
+séance lue EST la première séance servie par la source. C'est la seule raison
+pour laquelle cette déduction est licite ICI. » Réduire la période ferait mentir
+`first_session`. **La borne qui reste à poser porte donc sur le NOMBRE DE
+POSITIONS** — la même question que F51, et elle appartient au lot des bornes à
+l'écriture.
+
+Le balayage secondaire de ce module (`close_on_or_before`, deux appels par
+épisode et par ligne, trois épisodes) a été rendu dichotomique au passage : il
+était **linéaire**, mesuré à 0,28 s pour 50 lignes de 16 000 séances, donc pas la
+cause du constat — mais il partage le lecteur corrigé et ne pouvait pas rester en
+arrière.
+
+## 6. Ce que ces lots ne touchent pas
 
 | constat | ce qu'il demande | pourquoi pas ici |
 |---|---|---|
@@ -178,7 +243,7 @@ Les quatre derniers sont des **bornes à l'écriture**, et une borne change le
 contrat de l'API : elle se livre avec ses refus nommés et ses codes, dans un lot
 qui ne fait que ça.
 
-## 6. La garantie, et comment elle est vérifiée
+## 7. La garantie, et comment elle est vérifiée
 
 `tests/test_d253_balayages_quadratiques.py` (12 tests) compare chaque version en
 service à une **réimplémentation naïve recopiée dans le fichier de test** — celle

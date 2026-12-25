@@ -94,6 +94,7 @@ from app.services.risk_metrics import (
     VAR_LEVELS,
     VAR_METHOD,
     close_on_or_before,
+    dates_triees,
     drawdown_block,
     historical_var,
     metric,
@@ -378,12 +379,18 @@ def risk_free_by_period(
     if not estr:
         return None
     series = {d: v for d, v in estr}
+    # D253 : les dates triées UNE fois. La boucle ci-dessous avance jour
+    # calendaire par jour calendaire ; sans préparation, chaque jour reparcourait
+    # toute la série €STR — mesuré, doubler la profondeur multipliait le temps
+    # par 3,5 à 4,4. Ce balayage n'est nommé par aucun des neuf constats de
+    # l'audit D253 : il a été trouvé en mesurant, pas en relisant.
+    jours = dates_triees(series)
     out: list[float] = []
     for start, end in periods:
         growth = 1.0
         cursor = start
         while cursor < end:
-            rate, _ = close_on_or_before(series, cursor)
+            rate, _ = close_on_or_before(series, cursor, keys=jours)
             if rate is None:
                 return None
             growth *= 1.0 + rate / 100.0 / 360.0
@@ -547,15 +554,21 @@ def benchmark_eur_levels(
     currency = (currency or "EUR").upper()
     levels: dict[date, float] = {}
     carried: set[date] = set()
+    # D253 : une préparation par SÉRIE, hors de la boucle. `_eur` est appelée
+    # deux fois par séance du calendrier et lit deux séries ; sans cela, chaque
+    # séance reparcourait les clôtures ET le change. Même défaut que
+    # `build_history` (F34, F138), sur une route que l'audit ne nomme pas.
+    jours_closes = dates_triees(closes)
+    jours_fx = dates_triees(fx_series)
 
     def _eur(day: date, strict_before: bool) -> tuple[float | None, date | None]:
         probe = day - timedelta(days=1) if strict_before else day
-        price, price_day = close_on_or_before(closes, probe)
+        price, price_day = close_on_or_before(closes, probe, keys=jours_closes)
         if price is None or price <= 0:
             return None, None
         if currency == "EUR":
             return price, price_day
-        rate, _ = close_on_or_before(fx_series, probe)
+        rate, _ = close_on_or_before(fx_series, probe, keys=jours_fx)
         if not rate:
             return None, None
         return price / rate, price_day

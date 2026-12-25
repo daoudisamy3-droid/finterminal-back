@@ -99,6 +99,8 @@ et 7,73 sur EOG.
 
 from __future__ import annotations
 
+from bisect import bisect_right
+
 import asyncio
 import logging
 from datetime import date, datetime, timezone
@@ -359,8 +361,15 @@ def derive_episode(
     }
 
 
+def dates_triees(levels: Mapping[date, float]) -> list[date]:
+    """Les dates d'une série, triées une fois pour toutes (D253)."""
+    return sorted(levels)
+
+
 def close_on_or_before(
-    levels: Mapping[date, float], day: date
+    levels: Mapping[date, float],
+    day: date,
+    keys: Sequence[date] | None = None,
 ) -> tuple[date, float] | None:
     """Dernière clôture COTÉE de date <= `day`. `None` s'il n'y en a aucune.
 
@@ -369,11 +378,23 @@ def close_on_or_before(
     (`peak_session` / `trough_session`), avec `sessions_aligned` qui dit si
     elle coïncide avec la date de référence. Une place fermée le jour du pic
     du S&P ne fabrique pas un prix — elle en sert un plus ancien, daté.
+
+    **D253, et ce balayage-ci n'est nommé par AUCUN des neuf constats de
+    l'audit** : la version d'avant construisait `[d for d in levels if d <= day]`
+    puis en prenait le `max`, donc parcourait TOUTE la série à chaque appel.
+    `benchmark_eur_levels` l'appelle deux fois PAR SÉANCE du calendrier et
+    `risk_free_by_period` une fois par JOUR CALENDAIRE — mesuré, doubler la
+    profondeur multipliait leur temps par 3,4 à 4,4.
+
+    `keys` sont les dates déjà triées. Sans elles, la fonction retombe sur un
+    tri à l'appel : même réponse, coût revenu. Le paramètre reste optionnel pour
+    ne casser aucun appelant, jamais pour qu'il s'en dispense.
     """
-    candidates = [d for d in levels if d <= day]
-    if not candidates:
+    jours = keys if keys is not None else sorted(levels)
+    index = bisect_right(jours, day)
+    if index == 0:
         return None
-    best = max(candidates)
+    best = jours[index - 1]
     return best, levels[best]
 
 
@@ -451,8 +472,10 @@ def line_stress(
         row["reason"] = REASON_SOURCE_UNAVAILABLE
         return row
 
-    at_peak = close_on_or_before(native_levels, peak_day)
-    at_trough = close_on_or_before(native_levels, trough_day)
+    # D253 : une seule préparation pour les deux bornes de l'épisode.
+    jours_natifs = dates_triees(native_levels)
+    at_peak = close_on_or_before(native_levels, peak_day, jours_natifs)
+    at_trough = close_on_or_before(native_levels, trough_day, jours_natifs)
     if at_peak is None:
         row["reason"] = reason_no_session(peak_day)
         return row

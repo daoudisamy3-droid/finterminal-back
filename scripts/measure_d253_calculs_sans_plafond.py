@@ -33,10 +33,10 @@ from app.services.xirr import xirr
 PREMIERE_SEANCE = date(2015, 1, 2)
 
 
-def _seances(n: int) -> list[date]:
-    """n séances ouvrées consécutives depuis la première."""
+def _seances(n: int, depart: date | None = None) -> list[date]:
+    """n séances ouvrées consécutives depuis `depart` (par défaut la première)."""
     jours: list[date] = []
-    j = PREMIERE_SEANCE
+    j = depart or PREMIERE_SEANCE
     while len(jours) < n:
         if j.weekday() < 5:
             jours.append(j)
@@ -294,6 +294,122 @@ def mesure_hors_boucle() -> None:
     print("requete voisine d'un temps PROPORTIONNEL au calcul en une constante.")
 
 
+def mesure_deux_balayages_hors_audit() -> None:
+    """Lot 3 — les deux balayages qu'AUCUN des neuf constats ne nomme.
+
+    Trouves en mesurant, pas en relisant l'audit. Le AVANT est recopie ici pour
+    que l'ecart reste rejouable une fois le correctif en place : un chiffre
+    d'avant qui ne vit que dans un document se perime sans qu'on le sache.
+    """
+    from datetime import timedelta
+
+    from app.services.portfolio_performance import (
+        benchmark_eur_levels,
+        risk_free_by_period,
+    )
+
+    def close_naif(serie, quand):
+        if quand in serie:
+            return serie[quand], quand
+        meilleur = None
+        for jour in serie:
+            if jour < quand and (meilleur is None or jour > meilleur):
+                meilleur = jour
+        if meilleur is None:
+            return None, None
+        return serie[meilleur], meilleur
+
+    def risk_free_naif(estr, periodes):
+        serie = {d: v for d, v in estr}
+        sortie = []
+        for debut, fin in periodes:
+            croissance = 1.0
+            curseur = debut
+            while curseur < fin:
+                taux, _ = close_naif(serie, curseur)
+                if taux is None:
+                    return None
+                croissance *= 1.0 + taux / 100.0 / 360.0
+                curseur += timedelta(days=1)
+            sortie.append(croissance - 1.0)
+        return sortie
+
+    def benchmark_naif(calendrier, closes, fx):
+        niveaux = {}
+        for jour in calendrier:
+            prix, _ = close_naif(closes, jour)
+            if prix is None or prix <= 0:
+                continue
+            taux, _ = close_naif(fx, jour)
+            if not taux:
+                continue
+            niveaux[jour] = prix / taux
+        return niveaux
+
+    print("\n=== LOT 3 — deux balayages absents des neuf constats de l'audit ===")
+    print("`risk_free_by_period` (performance) avance JOUR CALENDAIRE par jour,")
+    print("`benchmark_eur_levels` lit DEUX series PAR SEANCE du calendrier.")
+    print()
+    print(f"{'seances':>8} {'avant':>10} {'apres':>10} {'gain':>8}  fonction")
+    for seances in (250, 500, 1000, 2000):
+        jours = _seances(seances, depart=date(2005, 1, 3))
+        estr = [(d, 2.5) for d in jours]
+        periodes = [(jours[0], jours[-1])]
+        avant = _chrono(lambda: risk_free_naif(estr, periodes))
+        apres = _chrono(lambda: risk_free_by_period(estr, periodes))
+        print(
+            f"{seances:>8} {avant:>10.4f} {apres:>10.4f}"
+            f" {avant / apres if apres else 0:>7.0f}x  risk_free_by_period"
+        )
+    print()
+    for seances in (250, 500, 1000, 2000, 4000):
+        jours = _seances(seances, depart=date(2005, 1, 3))
+        closes = {d: 100.0 + i for i, d in enumerate(jours)}
+        fx = {d: 1.1 for i, d in enumerate(jours) if i % 2 == 0}
+        avant = _chrono(lambda: benchmark_naif(jours, closes, fx))
+        apres = _chrono(
+            lambda: benchmark_eur_levels(jours, closes, fx, currency="USD")
+        )
+        print(
+            f"{seances:>8} {avant:>10.4f} {apres:>10.4f}"
+            f" {avant / apres if apres else 0:>7.0f}x  benchmark_eur_levels"
+        )
+    print()
+    print("Le AVANT est la version naive recopiee ici, pas un chiffre d'archive :")
+    print("l'ecart se reverifie a chaque passage.")
+
+
+def mesure_memoire_du_stress() -> None:
+    """F50 — ce que le stress historique GARDE en memoire, par position."""
+    import sys
+
+    print("\n=== F50 — la memoire gardee par position, et rien ne la plafonne ===")
+    print("`/portfolio/stress/historical` charge `period=\"max\"` ENTIER pour")
+    print("chaque position ouverte et garde deux dictionnaires par ligne.")
+    print()
+
+    def poids(d: dict) -> int:
+        total = sys.getsizeof(d)
+        for cle, valeur in d.items():
+            total += sys.getsizeof(cle) + sys.getsizeof(valeur)
+        return total
+
+    print(f"{'seances':>8} {'annees':>7} {'par position':>14} {'50 positions':>14}")
+    for seances in (250, 2520, 6300, 16000):
+        jours = _seances(seances, depart=date(1962, 1, 2))
+        niveaux = {d: 100.0 + i for i, d in enumerate(jours)}
+        par_ligne = poids(niveaux) + poids(dict(niveaux))
+        print(
+            f"{seances:>8} {seances // 250:>7} {par_ligne / 1024:>12.0f} Ko"
+            f" {par_ligne * 50 / 1024 / 1024:>11.0f} Mo"
+        )
+    print()
+    print("`period=\"max\"` n'est PAS a reduire : la premiere seance lue est la")
+    print("premiere seance servie, et c'est la seule raison pour laquelle le")
+    print("payload a le droit d'en deduire `first_session`. La borne qui reste")
+    print("a poser porte donc sur le NOMBRE DE POSITIONS, pas sur la profondeur.")
+
+
 def main() -> None:
     print("Mesure D253 — le coût des calculs de portefeuille sans plafond")
     print("Aucun réseau, aucune base. Fonctions pures, entrées construites ici.")
@@ -303,6 +419,8 @@ def main() -> None:
     mesure_rapprochement()
     mesure_paires()
     mesure_hors_boucle()
+    mesure_deux_balayages_hors_audit()
+    mesure_memoire_du_stress()
     print()
     print("Lire la FORME, pas le chiffre : un « x temps » proche du « x taille »")
     print("est linéaire et se supporte ; un « x temps » proche de son CARRÉ dit")

@@ -55,6 +55,7 @@ from app.config import (
 )
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.services.rate_limiter import RateLimiter
+from app.services.defauts import journaliser_exception
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +159,7 @@ class TwelveDataClient:
             logger.warning("twelvedata %s failed: %s", label, e)
             return None
         except Exception as e:  # noqa: BLE001
-            logger.warning("twelvedata %s unexpected error: %s", label, e)
+            journaliser_exception(logger, e, "twelvedata %s", label)  # D288
             return None
 
     async def get_quote(self, symbol: str) -> dict | None:

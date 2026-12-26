@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 558 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 19 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -859,7 +859,7 @@
     { "ref": "D212-13", "type": "dette", "titre": "Gouvernance : trois intitulés de vote faux chez TETRA", "etat": "LIVRÉ", "pr": "#1265", "note": "La colonne d'à côté du sommaire se collait à l'intitulé. 151 intitulés corrigés dans 84 documents, dont Mastercard." },
     { "ref": "D241", "type": "dette", "titre": "Livre fictif : un aller-retour ne paie qu'UN frais sur les DEUX jambes", "etat": "LIVRÉ", "pr": "#1329", "note": "Fonds fictif : 1 % à la vente aussi, comme tu l'as décidé (#1317). Un aller-retour à prix inchangé coûte 20 € sur 1 000 €, et le taux de réussite se lit après frais, le chiffre avant frais à côté." },
     { "ref": "D241-2", "type": "dette", "titre": "Livre fictif : le rendement du livre séance par séance, net de frais", "etat": "PRÊT", "pr": "—", "note": "Le rendement du fonds jour après jour est encore calculé avant frais : la règle pour les premières lignes se mesure d'abord." },
-    { "ref": "D242", "type": "dette", "titre": "L'UE a fermé l'accès public à sa liste de sanctions (EU Login)", "etat": "PRÊT", "pr": "—", "note": "Tu as décidé de laisser la liste en place (#1316) : on garde celle du 10/12 en affichant sa date et « source injoignable », on retente à chaque passage, et on te repose la question une fois le 15 janvier si c'est toujours fermé." },
+    { "ref": "D242", "type": "dette", "titre": "L'UE a fermé l'accès public à sa liste de sanctions (EU Login)", "etat": "LIVRÉ", "pr": "#1381", "note": "La liste de l'UE est de nouveau mise à jour (16/12, 2 662 lignes). Si un site montre une page de connexion à la place de sa liste, FinTerminal le dit et garde la dernière liste. Question reposée une fois le 15 janvier si l'accès se referme." },
     { "ref": "D212-14", "type": "dette", "titre": "Gouvernance : deux résolutions sur une même ligne du sommaire (Mastercard)", "etat": "LIVRÉ", "pr": "#1269", "note": "Le titre du corps était collé à l'avis du conseil : Mastercard sert maintenant la résolution 2 avec son intitulé et la 4. Aucun avis ne change ; hors Mastercard, aucun document n'avait cette forme parmi les nouveaux." },
     { "ref": "D203-28", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "LIVRÉ", "pr": "#1266", "note": "L'année écrite « Fiscal Year 2025 » ou « FY25 » n'était pas lue : Mirion, Chewy, Agilysys, HomeTrust et deux autres affichaient un tableau vide. Ni détenues ni suivies." },
     { "ref": "D203-29", "type": "dette", "titre": "Gouvernance : les tableaux de paie isolés qui restent", "etat": "LIVRÉ", "pr": "—", "note": "close sans code le 21/12 par la règle d’arrêt (bras B) : aucun chiffre faux servi (tout à `null`, compté par `rows_not_read`), et aucun des douze titres n’est détenu ni suivi. Ce qui gardait de la valeur part en R117." },

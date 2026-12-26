@@ -63,3 +63,124 @@ reléguée hors du tour et on le dit.
   l'inverse.
 - **D258 n'est pas traitée ici** : l'autopsie l'a mesurée **latente**, jamais
   empruntée, et un chemin jamais pris se corrige après ceux qui l'ont été.
+
+## Ce que la mesure a trouvé — D257 avait tort sur la cause
+
+### C1 — la pause était bien TOTALEMENT muette, mais le disque, lui, a parlé 126 fois
+
+Relevé dans `logs/moteur.log`, fenêtre du 21 au 25/12 : **1 326 lignes**, dont
+**553 tours `tour : pause`** et **156 lignes du fil Telegram**. La clause de
+réfutation du critère C1 semblait donc s'appliquer — jusqu'à ce qu'on lise ces
+156 lignes.
+
+| ce que disaient les 156 lignes | occurrences |
+|---|---:|
+| `fil Telegram : [Errno 28] No space left on device` | **126** |
+| `HTTP Error 502: Bad Gateway` | 3 |
+| `gh api … (HTTP 503)` | 2 |
+| divers délais dépassés | ~25 |
+
+Et **zéro ligne mentionnant la pause**, hors des 553 `tour : pause`.
+
+**Donc : le constat de D256 tient entier, et celui de D257 est faux sur sa
+cause.** Le pilote n'était pas aveugle à son disque — il a écrit la cause, par
+son nom, **126 fois**. Ce qui manquait n'était pas une sonde, c'était un
+**canal** : le seul moyen qu'il avait de prévenir était celui que la panne
+cassait.
+
+> Une alarme qui voyage par le canal que la panne coupe n'est pas une alarme.
+
+C'est toute la raison du seuil. Il ne sert pas à constater le disque plein — à
+ce moment-là, plus rien ne part. Il sert à parler **pendant qu'il reste de la
+place pour parler**. Et c'est pourquoi le relevé est placé **en première ligne
+de `un_tour`, avant même le test de pause** : le mettre après le `return
+"pause"` aurait reproduit trait pour trait la panne du 21/12.
+
+### C2 — le seuil, et il vient du relevé
+
+| mesure | valeur | comment |
+|---|---|---|
+| espace libre au 2026-12-26 | **40,6 Gio** sur 236,9 | `shutil.disk_usage('C:/')` |
+| rythme de remplissage | **−2,95 Gio/jour** | 45,0 Go au 25/12 → 40,6 au 26/12 |
+| saturation prévue | **~14 jours** | au rythme ci-dessus |
+
+| seuil | délai restant après l'alerte | verdict |
+|---|---:|---|
+| 5 Gio | 1,7 jour | trop près du point où les écritures de la file Telegram échouent |
+| **10 Gio** | **3,4 jours** | **retenu** |
+| 20 Gio | 6,8 jours | crierait dès aujourd'hui |
+
+Le critère posé d'avance exigeait **au moins 24 h** entre l'avertissement et la
+saturation : 10 Gio en laisse 3,4 jours. Et 20 Gio est écarté pour la raison
+même de D256 — **un seuil qui crie tout de suite s'apprend à s'ignorer**.
+
+**Une seconde raison de parler a été ajoutée après coup : la TENDANCE.** 30 Gio
+libres mais 20 Gio perdus par jour, c'est 1,5 jour et non trois ; sans cette
+règle, un remplissage brutal ne serait annoncé que douze heures avant la panne.
+
+### Et la question que l'autopsie laissait ouverte : la part du pilote
+
+L'autopsie notait que « ce qui a rempli le disque reste inconnu ». Sa part à lui
+est maintenant mesurée :
+
+| ce que le pilote écrit | taille | fichiers | rythme |
+|---|---:|---:|---:|
+| `logs/reveil-*.jsonl` | 3 218 Mio | 2 913 | **78 Mio/jour** |
+| `logs/*.png` | 51 Mio | 239 | 1,3 Mio/jour |
+| `logs/moteur.log` | 0,6 Mio | 2 | 0,1 Mio/jour |
+| `depot/` (clones de travail) | 8 900 Mio | — | — |
+| **total du dossier pilote** | **12 884 Mio** | — | — |
+
+**Le pilote n'est PAS le principal responsable** : ses 78 Mio/jour pèsent **2,6 %**
+des 2,95 Gio/jour mesurés sur le volume. Le reste n'est toujours pas nommé, et
+ce lot ne prétend pas le nommer — **il prévient, il n'accuse pas.**
+
+### C3 — un rappel par jour, et il dit depuis quand
+
+288 tours par jour à `ATTENTE = 300 s`. Sans plafond, un rappel par tour ferait
+**288 messages** dans un fil qui en porte déjà 150 les jours actifs. Plafond
+mesuré en place : **un message par jour au plus**, horloge distincte pour
+chacune des deux veilles — elles ne doivent pas se faire taire l'une l'autre.
+
+Le rappel porte la durée dans l'unité qui convient (minutes, heures, jours) :
+quatre jours et douze minutes appellent deux réactions différentes, et c'est
+toute la différence entre l'incident du 21/12 et un arrêt volontaire.
+
+### C4 — le relevé tient dans le tour
+
+| critère posé d'avance | mesure | verdict |
+|---|---|---|
+| moins de 50 ms par relevé | **0,023 ms** (moyenne sur 200) | **passe** |
+| un an d'historique sous 1 Mio | **317 Kio** | **passe** |
+
+L'historique n'accepte **qu'un point par heure** — 34 points sur 33 h de tours
+simulés — et il est borné à deux semaines. Il est stocké en **liste de paires et
+non d'objets**, parce qu'il traverse le JSON d'état que `charger()` relit sans
+connaître nos classes.
+
+Et le débit reste **`null`** tant qu'il n'y a pas une heure de recul : une pente
+sur deux relevés de la même minute dirait n'importe quoi — **exactement le
+reproche que je me fais sur la mesure d'origine**, deux points à 1,5 jour
+d'écart.
+
+## La décision
+
+| point | décision |
+|---|---|
+| le constat de D256 | **confirmé** : zéro rappel sur 553 tours de pause |
+| le constat de D257 | **corrigé** : le pilote voyait, il ne pouvait pas le dire |
+| seuil | **10 Gio**, pour 3,4 jours de marge au rythme mesuré |
+| seconde règle | la **tendance** : parler si la saturation est sous 72 h, même au-dessus du seuil |
+| cadence | **un message par jour**, deux horloges distinctes |
+| place dans le tour | **avant** le test de pause — sinon la panne du 21/12 se reproduit |
+| ce que le module ne fait pas | il ne supprime rien, ne lève pas la pause, n'émet rien lui-même |
+
+## Ce qui reste
+
+- **D258 n'est pas traitée** : l'autopsie l'a mesurée **latente**, jamais
+  empruntée. Un chemin jamais pris se corrige après ceux qui l'ont été.
+- **Le code est inerte tant que le pilote n'a pas redémarré** : c'est un seul
+  processus, et il tourne. Le redémarrage n'est pas fait dans ce lot.
+- **Ce qui remplit les 97 % restants du disque n'est pas identifié.** Le relevé
+  horodaté que ce lot installe est précisément ce qui permettra de le savoir la
+  prochaine fois.

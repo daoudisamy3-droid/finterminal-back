@@ -5,6 +5,8 @@ Module 100% séparé : ne touche pas au router ticker existant.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import asyncio
 import logging
 from collections.abc import AsyncIterator
@@ -1590,6 +1592,58 @@ async def _risk_positions(request: Request, db: AsyncSession) -> list[dict[str, 
     return await load_positions(request.app.state.yfinance, transactions)
 
 
+# D252 (F25) : version de FORME du payload caché de la projection. Elle
+# entre dans la clé — un changement de forme ne doit pas être servi
+# depuis une entrée écrite sous l'ancienne.
+_DCA_PROJECTION_VERSION = "v1"
+
+
+def _dca_projection_cache_key(
+    series: dict[str, Any],
+    annual_rate_pct: float,
+    monthly_contribution: float,
+    months: int,
+) -> str:
+    """Clé CONTENT-ADRESSÉE de la projection : l'empreinte de ses entrées.
+
+    D252 (F25). Une fonction, et pas six lignes dans la route, parce qu'un défi
+    l'a exigé : remplacer l'empreinte du contenu par la seule date `as_of` ne
+    faisait tomber AUCUN test tant que la construction vivait en ligne — les
+    tests ne pouvaient que grepper la présence de `sha256`, pas vérifier ce
+    qu'on lui donne. **Une clé de cache est de la logique, donc elle se teste
+    comme telle.**
+
+    Pourquoi l'empreinte du CONTENU et pas `as_of` : une transaction saisie
+    aujourd'hui change les rendements sans changer la dernière clôture. Une clé
+    datée aurait servi la projection d'avant la transaction. Une empreinte du
+    contenu ne peut pas être périmée — toute entrée correspond exactement à ses
+    entrées, et c'est ce qui rend le TTL libre de ne borner que
+    l'accumulation.
+
+    La graine et le nombre de tirages y entrent aussi : ce sont des entrées du
+    calcul, et les omettre ferait servir un ancien tirage après leur
+    changement.
+    """
+    empreinte = hashlib.sha256(
+        json.dumps(
+            [
+                sorted((str(k), v) for k, v in series["returns"].items()),
+                series["eur_market_value"],
+                annual_rate_pct,
+                monthly_contribution,
+                months,
+                dca_projection.SEED,
+                dca_projection.DEFAULT_DRAWS,
+            ],
+            default=str,
+            sort_keys=True,
+        ).encode("utf-8")
+    ).hexdigest()
+    return Cache.build_key(
+        "portfolio", "dca_projection", _DCA_PROJECTION_VERSION, empreinte
+    )
+
+
 @router.get("/dca/projection")
 async def get_dca_projection(
     request: Request,
@@ -1614,23 +1668,57 @@ async def get_dca_projection(
     """
     service: RiskService = request.app.state.risk
     positions = await _risk_positions(request, db)
+    # D252 (F24, F53) : LA CONNEXION EST RENDUE ICI, avant l'appel réseau et
+    # avant les 913 ms de calcul. `Depends(get_db)` la tient jusqu'à la
+    # réponse, alors que rien après cette ligne ne touche la base.
+    #
+    # `close()` et non une portée explicite, et c'est un essai raté qui l'a
+    # imposé : remplacer `Depends(get_db)` par un `async with` maison a cassé
+    # trois tests d'un coup, parce que **`Depends` est aussi la couture par
+    # laquelle les tests substituent leur session**. Retirer la dépendance
+    # retire le point de substitution. `close()` rend la connexion à la
+    # réserve sans toucher à la signature, et le `async with` de `get_db`
+    # refermera une session déjà fermée — l'opération est idempotente.
+    #
+    # La garde n'est pas de la prudence décorative : les tests de cette
+    # route substituent `lambda: None`, parce que `_risk_positions` lit les
+    # positions par un chemin qu'ils remplacent entièrement. Une route qui
+    # planterait faute de session serait cassée par sa propre doublure.
+    if db is not None:
+        await db.close()
     try:
         series = await service.compute_eur_series(positions)
     except SourceUnavailableError as e:
         logger.warning("dca/projection : sources indisponibles (%s)", e.reason)
         raise HTTPException(503, "Sources de prix indisponibles")
 
-    try:
-        projection = await asyncio.to_thread(
-            dca_projection.project,
-            series["returns"],
-            annual_rate_pct,
-            present_value=series["eur_market_value"],
-            monthly_contribution=monthly_contribution,
-            months=months,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    # D252 (F25) : le calcul est DÉTERMINISTE (mesuré), donc cachable sans
+    # changer ce qui est servi. La clé est CONTENT-ADRESSÉE — l'empreinte des
+    # rendements servis plus les trois paramètres saisis — donc une entrée ne
+    # peut pas être périmée : elle correspond exactement à ses entrées.
+    # `getattr` et non un accès direct : la doctrine de dégradation
+    # gracieuse du dépôt veut qu'un service absent désactive la
+    # fonctionnalité, jamais le boot ni la route. Et c'est le cas réel ici —
+    # les tests de cette route montent une application sans cache.
+    cache: Cache | None = getattr(request.app.state, "cache", None)
+    cle = _dca_projection_cache_key(
+        series, annual_rate_pct, monthly_contribution, months
+    )
+    projection = await cache.get(cle) if cache is not None else None
+    if projection is None:
+        try:
+            projection = await asyncio.to_thread(
+                dca_projection.project,
+                series["returns"],
+                annual_rate_pct,
+                present_value=series["eur_market_value"],
+                monthly_contribution=monthly_contribution,
+                months=months,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if cache is not None:
+            await cache.set(cle, projection, CACHE_TTL["dca_projection"])
     if series["reason"] is not None:
         # La garde du bloc euro est plus précise que « historique court ».
         projection["unavailable_reason"] = series["reason"]

@@ -271,6 +271,35 @@ TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 # `SEC_LIMITER`, `FRED_LIMITER`, `FINRA_LIMITER`, `CFTC_LIMITER` ni
 # `EIA_LIMITER`. La règle « un limiteur par fournisseur » n'a pas d'exception
 # de commodité, et elle vaut d'autant plus quand la sanction est inconnue.
+# Yahoo Finance — AUCUN plafond publié, et la mesure interdit de borner nos
+# appels (D252, F36).
+#
+# Mesuré le 2026-12-26 : **UN de nos appels émet de UNE à QUATRE requêtes
+# HTTP**, sur deux hôtes (`query1` et `query2`), avec un échange de jeton
+# (`/v1/test/getcrumb`) que `yfinance` déclenche seul.
+#
+# | notre appel | requêtes réellement émises |
+# |---|---:|
+# | `get_quote_snapshot` | **4** |
+# | `get_history` | 2 (la même adresse deux fois) |
+# | `get_financials` | 1 |
+#
+# Un budget posé sur nos méthodes aurait donc rassuré sans borner : à un
+# compteur de un, le trafic réel vaut quatre. **Le budget est posé sur la
+# SESSION** — chaque `get`/`post`/`request` émis par `yfinance` passe par lui,
+# quelle que soit la méthode qui l'a déclenché, et les requêtes internes de
+# `yfinance` comme son échange de jeton sont comptées.
+#
+# 2 req/s rafale 8 : prudence de fournisseur sans contrat, même raisonnement
+# que `MULTPL_LIMITER`. La rafale couvre les quatre requêtes de `.info` plus
+# une marge ; le débit soutenu tient les onze lignes du panel à froid en six
+# secondes, sous le timeout du front.
+#
+# Budget PROPRE, `YAHOO_LIMITER` : jamais `SEC_LIMITER`, `FRED_LIMITER`,
+# `FINRA_LIMITER`, `CFTC_LIMITER`, `EIA_LIMITER` ni `MULTPL_LIMITER`.
+YAHOO_RATE_LIMIT_PER_SEC: float = 2.0
+YAHOO_RATE_BURST: int = 8
+
 MULTPL_BASE_URL: str = "https://www.multpl.com"
 MULTPL_RATE_LIMIT_PER_SEC: float = 0.5
 MULTPL_RATE_BURST: int = 2
@@ -520,6 +549,40 @@ SEC_RATE_LIMIT_PER_SEC: int = 6
 # se borne que par la politique d'éviction de Redis — réglage d'infrastructure,
 # pas de code.
 MAX_CACHED_PAYLOAD_BYTES = 1_048_576
+# D252 — LA RÉSERVE DE CONNEXIONS POSTGRES, réglée explicitement.
+#
+# Mesuré le 2026-12-26 : rien n'était réglé, donc SQLAlchemy appliquait ses
+# défauts — `pool_size=5`, `max_overflow=10`, `pool_timeout=30`. **Quinze
+# connexions simultanées au maximum, et la seizième attend trente secondes
+# avant d'échouer.**
+#
+# Pris isolément ce n'est pas un défaut : le poste est mono-utilisateur. Il le
+# devient parce qu'un second constat s'y compose — **treize routes tiennent
+# leur connexion pendant un appel réseau** (mesure C2), dont
+# `/dca/projection`, qui la tient en plus pendant **913 ms de calcul** en
+# thread. Et la réserve est partagée par les crons Railway, le serveur MCP et
+# le front, qui ne s'attendent pas les uns les autres.
+#
+# Les deux valeurs ne sont pas tirées au sort :
+#
+# - **`pool_timeout` à 10 s et non 30.** Le front abandonne à 20 s. Attendre
+#   trente secondes une connexion pour une requête que personne n'écoute plus
+#   occupe un worker pour rien ; dix secondes laissent la place à l'appel
+#   réseau qui suit dans le même budget.
+# - **`max_overflow` à 20 et non 10.** C'est le levier qui coûte le moins :
+#   une connexion de débordement n'est ouverte que sous charge et refermée
+#   ensuite. Vingt-cinq simultanées couvrent les treize routes mesurées plus
+#   les crons, sans toucher à `pool_size`, qui dimensionne les connexions
+#   GARDÉES ouvertes — et Railway facture au service, pas à la connexion
+#   oisive, mais Postgres les compte dans `max_connections`.
+#
+# Ce que ce réglage NE fait PAS : il ne raccourcit aucune tenue de connexion.
+# Il déplace le point de saturation de 15 à 25 ; les treize routes tiennent
+# toujours. Seule `/dca/projection` est corrigée ici, les douze autres sont
+# inscrites (D290).
+DB_POOL_SIZE: int = 5
+DB_MAX_OVERFLOW: int = 20
+DB_POOL_TIMEOUT: float = 10.0
 
 CACHE_TTL: dict[str, int] = {
     # D252 (F37) — les menus déroulants du screener. 6 h.
@@ -886,6 +949,22 @@ CACHE_TTL: dict[str, int] = {
     # ouverte (`ohlcv_daily_open`) : le payload ne vit pas plus que la série
     # qu'il lit.
     "risk_open": 600,
+    # D252 (F25) — la projection de versements. Mesuré : **913 ms de calcul
+    # pur** (médiane sur cinq tirages, 100 000 chemins, horizon maximal de 120
+    # mois), et le calcul est **DÉTERMINISTE** : deux appels de mêmes entrées
+    # rendent le même payload au bit près, une graine différente en rend un
+    # autre, et la graine est servie. C'est ce qui autorise à le cacher sans
+    # changer ce qui est rendu.
+    #
+    # 900 s et non sept jours : la clé est CONTENT-ADRESSÉE (empreinte des
+    # rendements servis plus les trois paramètres saisis), donc aucune entrée
+    # ne peut être périmée — toute entrée correspond exactement à ses entrées.
+    # Le TTL ne protège donc pas de l'obsolescence, il borne l'ACCUMULATION :
+    # le taux et le versement sont des flottants libres, donc la cardinalité
+    # est ouverte (même famille que D287), et un quart d'heure couvre une
+    # session de réglage au curseur sans laisser un historique de curseurs
+    # s'empiler une semaine.
+    "dca_projection": 900,
     # Stress tests historiques (`/portfolio/stress/historical`). Même mécanique
     # d'invalidation que `risk` — la clé porte `as_of` et l'empreinte des
     # positions — donc le même 7 jours, et une clé PROPRE : une nouvelle

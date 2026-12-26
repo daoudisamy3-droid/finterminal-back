@@ -18,7 +18,8 @@ import yfinance as yf
 from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
-from app.config import CACHE_TTL
+from app.config import CACHE_TTL, YAHOO_RATE_BURST, YAHOO_RATE_LIMIT_PER_SEC
+from app.services.rate_limiter import RateLimiter
 from app.exceptions import (
     HistoryTruncatedError,
     NotAFundError,
@@ -401,6 +402,62 @@ def _eps_bases(ticker: Any) -> dict[str, dict[str, Any]]:
     }
 
 
+# D252 (F36) — LE BUDGET DE DÉBIT YAHOO EST POSÉ SUR LA SESSION, PAS SUR
+# NOS MÉTHODES, et c'est la mesure qui l'impose.
+#
+# Mesuré le 2026-12-26 : **UN de nos appels émet de UNE à QUATRE requêtes
+# HTTP**, sur deux hôtes, avec un échange de jeton que `yfinance` déclenche
+# seul (`/v1/test/getcrumb`). `get_quote_snapshot` en émet quatre,
+# `get_history` deux — la même adresse deux fois — et `get_financials` une.
+# Un limiteur posé sur nos méthodes aurait donc compté un là où le trafic
+# vaut quatre : il aurait rassuré sans borner.
+#
+# La première mesure avait d'ailleurs compté **ZÉRO** requête sur trois
+# appels qui ont pourtant répondu, parce qu'elle n'instrumentait que
+# `session.request` quand `yfinance` passe par `get`. Un faux zéro, et la
+# raison de couvrir les trois verbes ici.
+YAHOO_LIMITER = RateLimiter(YAHOO_RATE_LIMIT_PER_SEC, YAHOO_RATE_BURST)
+
+
+class _SessionMesuree(curl_requests.Session):
+    """Session `curl_cffi` dont CHAQUE requête émise consomme le budget.
+
+    **Une SOUS-CLASSE, et pas un proxy, parce que `yfinance` vérifie le
+    TYPE.** La première version enveloppait la session dans un objet
+    délégant par `__getattr__` ; `yfinance` l'a refusée en clair :
+    « Yahoo API requires curl_cffi session not <class '_SessionMesuree'> ».
+    Un `isinstance` chez le consommateur interdit le duck typing, et aucune
+    lecture du code appelant ne l'avait annoncé — c'est l'essai qui l'a dit.
+
+    `yfinance` est synchrone et tourne sous `asyncio.to_thread` : le budget
+    se prend par `acquire_sync`, qui bloque le thread appelant et jamais la
+    boucle d'événements — exactement la porte des blocs edgartools.
+    """
+
+    def __init__(self, *args: Any, limiter: RateLimiter, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._fin_limiter = limiter
+
+    def request(self, *args: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        """Le point de passage le plus bas de `curl_cffi`.
+
+        Mesuré : `Session.get` ne délègue PAS à `self.request` sur cette
+        version — instrumenter `request` seul comptait **zéro** requête sur
+        trois appels qui ont pourtant répondu. Les deux portes sont donc
+        couvertes, et le compte réel est vérifié par test plutôt que déduit.
+        """
+        self._fin_limiter.acquire_sync()
+        return super().request(*args, **kwargs)
+
+    def get(self, *args: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        self._fin_limiter.acquire_sync()
+        return super().get(*args, **kwargs)
+
+    def post(self, *args: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        self._fin_limiter.acquire_sync()
+        return super().post(*args, **kwargs)
+
+
 class YFinanceService:
     """Wrapper async pour yfinance."""
 
@@ -480,9 +537,14 @@ class YFinanceService:
         "PLATINUM": "PL=F",
     }
 
-    def __init__(self, cache: Cache) -> None:
+    def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
-        self.session = curl_requests.Session(impersonate="chrome124")
+        # Injectable pour les tests ; en prod tout le monde partage
+        # `YAHOO_LIMITER`, comme `SEC_LIMITER` côté SEC.
+        self.limiter = limiter or YAHOO_LIMITER
+        self.session = _SessionMesuree(
+            impersonate="chrome124", limiter=self.limiter
+        )
 
     async def close(self) -> None:
         """Ferme la session curl_cffi."""

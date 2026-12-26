@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 557 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 618 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 558 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -998,7 +998,8 @@
     { "ref": "F162", "type": "lot", "titre": "Front : montrer le taux de réussite avant frais à côté du net, page Fonds", "etat": "LIVRÉ", "pr": "front#315", "note": "Page Fonds : afficher le chiffre avant frais à côté du chiffre après frais, comme tu l'as demandé (#1317)." },
     { "ref": "F163", "type": "lot", "titre": "Front : ne plus déduire la devise des comptes de celle de la cotation (ADR)", "etat": "LIVRÉ", "pr": "front#316", "note": "La fiche de Novo Nordisk affiche ses comptes en dollars alors qu'ils sont en couronnes danoises (7 fois trop)." },
     { "ref": "F163-2", "type": "lot", "titre": "Front : les estimations d'analystes sans devise ne retombent plus sur la cotation (reste de F163)", "etat": "LIVRÉ", "pr": "front#317", "note": "Les prévisions d'analystes d'une société étrangère ne s'affichent plus dans la devise du cours : sans devise sûre, le chiffre sort sans symbole (NVO : 311 Md DKK de CA prévu pour 2026)." },
-    { "ref": "F164", "type": "lot", "titre": "Front : dire pourquoi un ratio manque quand le back le retire pour devises mélangées", "etat": "PRÊT", "pr": "—", "note": "Sur NVO, sept ratios s'affichent « — » sans dire que c'est à cause du mélange dollars/couronnes." },
+    { "ref": "F164", "type": "lot", "titre": "Front : dire pourquoi un ratio manque quand le back le retire pour devises mélangées", "etat": "LIVRÉ", "pr": "front#318", "note": "Sur NVO, huit ratios affichent maintenant « non calculé : cours en USD, comptes en DKK » au lieu d'un tiret muet ; le cas des titres de Londres et Johannesburg reste (F164-2)." },
+    { "ref": "F164-2", "type": "lot", "titre": "Front : présélection mondiale, BPA et actif net par action des titres de Londres et Johannesburg étiquetés en pence", "etat": "PRÊT", "pr": "—", "note": "Sur la présélection mondiale, certains montants de titres de Londres et Johannesburg sont étiquetés dans la mauvaise unité (pence au lieu de livres ou rands)." },
     { "ref": "F165", "type": "lot", "titre": "Front : les dividendes de la fiche (comparaison N-1, « versé », prochain, frise, croissance)", "etat": "PRÊT", "pr": "—", "note": "Plusieurs petites erreurs sur les dividendes d'une action : mauvaise comparaison, « versé » trop tôt, prochain dividende mal choisi." },
     { "ref": "F166", "type": "lot", "titre": "Front : macro, des points affichés en %, deux PIB qui ne se comparent pas, des dates de mois affichées comme des jours", "etat": "PRÊT", "pr": "—", "note": "Des écarts de taux s'affichent en « % » au lieu de « points », et deux chiffres de PIB calculés différemment sont mis côte à côte." },
     { "ref": "F167", "type": "lot", "titre": "Front : la position de l'EUR/USD dans sa plage d'un an est écrite à l'envers", "etat": "PRÊT", "pr": "—", "note": "La page Marchés dit que l'euro est loin de son plus haut de l'année alors qu'il en est proche." },

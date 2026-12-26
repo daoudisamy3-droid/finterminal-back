@@ -1,0 +1,19 @@
+# D289 — le seul fichier du dépôt dont un conflit est MÉCANIQUEMENT résoluble.
+#
+# Mesuré le 2026-12-26 (`docs/phase0/d289-pile-de-branches.md`) : avec N lots
+# ouverts, N−1 demandent une reprise après chaque fusion, parce que tout lot
+# doit éditer la file pour se clore. Le conflit tient en UNE ligne, et c'est un
+# compteur que `scripts/format_etat_chantiers.py` recalcule de toute façon.
+#
+# **Rien n'est déclaré ici sur `text` ni sur `eol`.** Le dépôt est en CRLF pur
+# côté fichiers Python et une normalisation globale réécrirait des milliers de
+# lignes sans rapport avec ce lot.
+#
+# Le pilote est nommé ici, mais `.git/config` n'est PAS versionné : il faut
+# l'enregistrer une fois par clone, et l'outil reste utilisable à la main sans
+# cet enregistrement.
+#
+#     git config merge.etat-chantiers.name "resout les compteurs derives (D289)"
+#     git config merge.etat-chantiers.driver "python -m scripts.resoudre_etat_chantiers %O %A %B"
+#
+docs/etat-chantiers.json merge=etat-chantiers

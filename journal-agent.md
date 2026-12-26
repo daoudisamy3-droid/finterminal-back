@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 00:30 UTC — pilote local (Sonnet) : cinq PR de dettes rendues fusionnables
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage` ouvert, aucune PR front. Cinq PR de dettes ouvertes (#1386, #1388, #1389, #1390, #1392) ; trois (#1388, #1389, #1390) `dirty` après la fusion de #1391, deux (#1386, #1392) `dirty` à leur tour.
+- **Fait** : `main` fusionnée dans chacune. Seul conflit : le compteur `dettes_ouvertes` de `etat-chantiers.json` (+ une insertion de lignes voisine dans `chantiers.md` pour #1386 et #1392). Compteur re-dérivé par `format_etat_chantiers`, lignes de la PR reprises, `--check` vert. Pas de code touché.
+- **Piège** : une branche locale de `depot` peut être en retard ou divergente de `origin/<branche>` (c'est arrivé sur D290) : repartir de `git checkout -B <b> origin/<b>`, jamais de la locale. `git checkout --theirs` sur le JSON efface les lignes de la PR ; les reporter ensuite.
+- **CI** : les cinq tournent encore (pytest en cours à 00:30 UTC). Chaque fusion rendra la suivante `dirty` sur ce même compteur tant que #1389 (pilote de fusion de la file) n'est pas fusionnée : la fusionner en premier.
+- **Prochain réveil** : fusionner #1389, puis #1388, #1390, #1386, #1392 selon la CI ; ensuite F165 (front) ou la ligne back suivante.
+
 ## 2026-12-26 23:00 UTC — pilote local (Sonnet) : réparation des PR rouges #1388 et #1386
 
 - **Entrée** : ni `PAUSE` ni verrou ; trois PR ouvertes (#1386 D290, #1388 D288, #1389 D289), #1386 et #1388 rouges, #1389 en cours. Verrou posé 22:32, retiré à la fin.

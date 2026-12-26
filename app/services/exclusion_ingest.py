@@ -81,6 +81,12 @@ def _http_date(value: str | None) -> date | None:
         return None
 
 
+def _looks_like_html(data: bytes) -> bool:
+    """Le corps commence par un doctype ou une balise `<html` (BOM et blancs écartés)."""
+    tete = data[:512].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    return tete.startswith((b"<!doctype html", b"<html"))
+
+
 class ExclusionIngestService:
     """Rafraîchit les listes d'exclusion. Une instance par exécution."""
 
@@ -115,6 +121,16 @@ class ExclusionIngestService:
         )
         response.raise_for_status()
         data = response.content
+        # Une page de connexion servie en 200 (l'UE a mis sa liste derrière EU
+        # Login le 2026-11-23, D242) n'est pas le fichier attendu : sans ce
+        # contrôle, `ohchr`/`eu_fsf` la lisaient « zéro ligne » ou « XML mal
+        # formé », deux issues qui ne disent pas que la porte s'est fermée. La
+        # source est alors muette (`unreachable`), sa dernière liste reste servie.
+        if _looks_like_html(data):
+            raise ExclusionSourceError(
+                f"{source.key} : page HTML reçue (connexion ?) au lieu du fichier "
+                f"{source.kind} attendu"
+            )
         if len(data) > MAX_BYTES:
             raise ExclusionSourceError(
                 f"{source.key} : {len(data)} octets au-dessus du plafond de {MAX_BYTES}"

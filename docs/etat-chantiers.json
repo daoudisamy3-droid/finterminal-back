@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 559 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -1022,7 +1022,9 @@
     { "ref": "D287", "type": "dette", "titre": "Sécurité : le NOMBRE d'entrées de cache n'est borné par rien", "etat": "BLOQUÉ", "pr": null, "note": "Attend un go : politique d'éviction Redis sur la prod." },
     { "ref": "D288", "type": "dette", "titre": "Un NameError de code sort en « source indisponible »", "etat": "OUVERTE", "pr": null, "note": "Rencontrée pendant D251 : une erreur de code servie comme une panne de fournisseur." },
     { "ref": "D289", "type": "dette", "titre": "Le pilote écrase-fusionne, donc une pile de branches ment en vert", "etat": "OUVERTE", "pr": null, "note": "Faux vert : GitHub dit MERGEABLE CLEAN sur une pile dont le parent a été écrasé-fusionné." },
-    { "ref": "D290", "type": "dette", "titre": "Sécurité : douze routes tiennent leur connexion Postgres pendant un appel réseau", "etat": "PRÊT", "pr": null, "note": "Mesurée par D252 : le réglage de réserve déplace la saturation, il ne raccourcit aucune tenue." },
+    { "ref": "D290", "type": "dette", "titre": "Sécurité : douze routes tiennent leur connexion Postgres pendant un appel réseau", "etat": "LIVRÉ", "pr": null, "note": "Huit routes rendent leur connexion dès leur dernière lecture, par une aide unique. Mesuré en production : 18,03 s tenues sur /watchlist/metrics, 10,52 s sur /portfolio/risk. Elles étaient TREIZE et non douze, et cinq ne sont pas libérables sans déplacer des lectures dans la pile de services — elles portent les deux pires tenues (39,17 s et 20,27 s) et passent en D291. Et /macro-context rend 502 sur un cache froid : D292." },
+    { "ref": "D291", "type": "dette", "titre": "Sécurité : cinq routes ne peuvent pas rendre leur connexion sans déplacer des lectures", "etat": "PRÊT", "pr": null, "note": "Mesurée par D290 le 2026-12-26." },
+    { "ref": "D292", "type": "dette", "titre": "`/macro-context` rend 502 sur un cache froid, et le premier appelant paie pour le suivant", "etat": "PRÊT", "pr": null, "note": "Mesurée par D290 le 2026-12-26." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }

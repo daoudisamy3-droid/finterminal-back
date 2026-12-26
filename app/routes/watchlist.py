@@ -43,7 +43,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.database import get_db
+from app.db.database import get_db, release_session
 from app.db.models import Universe, WatchlistItem
 from app.models.universe import SEARCH_MAX_LENGTH
 from app.services.watchlist import (
@@ -209,6 +209,8 @@ async def list_watchlist(
     symbols = [item["symbol"] for item in kept]
 
     universe = await _read_universe(db, symbols)
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 2,24 s a froid, 0,10 s a chaud.
+    await release_session(db)
     series = await load_series(getattr(request.app.state, "yfinance", None), symbols)
 
     rows = [
@@ -263,6 +265,8 @@ async def watchlist_metrics(
     kept = items[:WATCHLIST_MAX_SYMBOLS]
     symbols = [item["symbol"] for item in kept]
 
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 18,03 s a froid, 0,08 s a chaud — la pire des six.
+    await release_session(db)
     metrics = await load_metrics(
         getattr(request.app.state, "yfinance", None),
         getattr(request.app.state, "risk", None),
@@ -321,6 +325,8 @@ async def watchlist_chart(
     """
     items = await _read_items(db)
     symbols = [item["symbol"] for item in items]
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 0,81 s a froid, 0,11 s a chaud.
+    await release_session(db)
     yfinance = getattr(request.app.state, "yfinance", None)
 
     return await build_chart(
@@ -420,6 +426,8 @@ async def watchlist_filings(
     items = await _read_items(db)
     kept = items[:WATCHLIST_MAX_SYMBOLS]
     symbols = [item["symbol"] for item in kept]
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 0,34 s a froid, 0,09 s a chaud.
+    await release_session(db)
     rows, entries = await filings_service.load_filings(
         getattr(request.app.state, "edgar", None), symbols, now=now, days=days
     )

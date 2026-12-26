@@ -496,6 +496,31 @@ FRED_RATE_BURST: int = 20
 #    déblocage est manuel. 40 % de marge est bon marché face à ça.
 SEC_RATE_LIMIT_PER_SEC: int = 6
 
+# D251 (F45) — plafond d'ÉCRITURE en cache, jamais de réponse.
+#
+# Les énumérations de cette famille sont fermées (9 unités, 16 fréquences, 3
+# agrégations), mais `observation_start`, `observation_end` et `limit` ne le
+# sont PAS. Mesuré sur DGS10, qui commence au 1962-01-02 : 23 734 jours
+# admissibles, donc **281 663 245 couples (début, fin) légaux**, fois 100 000
+# valeurs de `limit`, fois 9 unités — **2,5 × 10^14 identifiants de cache
+# distincts pour UNE série**, et le registre en compte 78.
+#
+# Une observation FRED pèse 101 octets sérialisés : 120 points font 12 Kio,
+# 100 000 en font **9,63 Mio**. Un appelant qui fait varier les dates écrit
+# donc des historiques complets dans Redis sans aucune borne.
+#
+# Le plafond est à 1 Mio, et le chiffre n'est pas tiré au sort : le plafond
+# MCP est de 200 Ko par réponse, donc **rien de ce qu'un agent peut recevoir
+# n'est jamais refusé au cache** ; le tableau de bord écrit des entrées de
+# 12 Kio, soit 85 fois moins ; et 1 Mio couvre ~10 400 observations, c'est-à-
+# dire quarante ans de série quotidienne.
+#
+# CE QUE LE PLAFOND NE FAIT PAS, et il faut le dire : il borne le VOLUME d'une
+# entrée, pas leur NOMBRE. La cardinalité reste infinie par construction et ne
+# se borne que par la politique d'éviction de Redis — réglage d'infrastructure,
+# pas de code.
+MAX_CACHED_PAYLOAD_BYTES = 1_048_576
+
 CACHE_TTL: dict[str, int] = {
     # D252 (F37) — les menus déroulants du screener. 6 h.
     #

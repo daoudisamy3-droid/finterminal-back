@@ -243,5 +243,13 @@ def test_les_DEUX_versions_de_cache_ont_bouge() -> None:
     côté cadres SEC.
     """
     from app.services import relative_value
-    assert sec_frames.SECTOR_FRAMES_CACHE_VERSION == "v2"
-    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v19"
+    # Épinglé par une INÉGALITÉ, pas par une valeur — la leçon que
+    # `test_d277_plan_divisions_sans_prix` a déjà payée une fois : D283,
+    # empilée dessus, a posé `v3`/`v20` pour SA forme, et un test écrit
+    # `== "v2"` tombait alors que rien n'était cassé. Ce que ce test doit
+    # garantir, c'est que les deux versions ont bougé DEPUIS D278, pas
+    # qu'elles valent un nombre que le lot suivant invalidera.
+    cadres = sec_frames.SECTOR_FRAMES_CACHE_VERSION
+    servi = relative_value.RELATIVE_VALUATION_CACHE_VERSION
+    assert int(cadres[1:]) >= 2, "la forme des cadres a changé en D278"
+    assert int(servi[1:]) >= 19, "la forme du payload servi a changé en D278"

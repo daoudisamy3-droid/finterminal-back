@@ -12,9 +12,9 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 560 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 561 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 17 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 18 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -1026,6 +1026,7 @@
     { "ref": "D293", "type": "dette", "titre": "Un moteur de test jete sous la session qui le tient", "etat": "LIVRÉ", "pr": null, "note": "Le constat note etait faux dans ses DEUX moities : il echoue aussi en compagnie, et l'ordre n'y est pour rien. La cause est un ordre de fermeture -- dispose() dans un finally place DANS le bloc de session -- et la version ne decide que de la visibilite (13 echecs sous 2.0.52, 0 sous 2.1.10). Un fichier fautif sur 42 a moteur sqlite ; garde transverse paremetree par fichier. 542 tests passent. Et j'ai annonce 85 fichiers pour 42 : le grep comptait le __pycache__, c'est la garde qui l'a dit." },
     { "ref": "D294", "type": "dette", "titre": "Le poste et la CI ne tournent pas sur la meme version de SQLAlchemy", "etat": "OUVERTE", "pr": null, "note": "sqlalchemy[asyncio]>=2.0 sans borne haute : 2.0.52 sur le poste, 2.1.10 en CI. La CI est la plus tolerante, donc un defaut d'ordre de fermeture y reste invisible -- D293 en a trouve un. Trois options a mesurer avant de choisir ; borner une dependance de PRODUCTION n'est pas un lot de test." },
     { "ref": "D295", "type": "dette", "titre": "file_sortante vit dans le gros fichier d'etat", "etat": "OUVERTE", "pr": null, "note": "Cout d'ecriture QUADRATIQUE mesure : 25 820 octets libres pour en persister 2, et 30,7 Mio ecrits sur une nuit de 104 messages. La sortir dans un fichier propre est un changement de SCHEMA D'ETAT sur un processus qui tourne 24h/24 : trois points a mesurer d'abord, dont ce qui se passe quand les deux fichiers divergent." },
+    { "ref": "D296", "type": "dette", "titre": "Sur un cache froid, /macro-context paie encore ~21 s et sort en 502", "etat": "OUVERTE", "pr": null, "note": "La cause est NOTRE budget : 5,3 requetes HTTP par symbole, 48 pour 9 symboles, et (48-8)/2 = 20,00 s theoriques pour 20,84 s mesurees. La passerelle coupe a 24 s : trois secondes de marge. D292 a cache par symbole, ce qui rend le cas rare mais ne le supprime pas. On ne desserre pas le budget et on ne contourne pas le limiteur : restent diviser les 5,3 requetes (change le payload de 4 snapshots) ou rechauffer par un cron (go requis)." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }

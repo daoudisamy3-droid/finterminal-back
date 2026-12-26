@@ -144,3 +144,83 @@ Et la couverture est totale :
 Trois caches de payload entier, aucun cache de l'unité qu'ils partagent : chaque
 expiration de l'un des trois repaie les neuf lectures pour son propre compte.
 C'est la cause du 502, et elle est structurelle, pas accidentelle.
+
+## LA CAUSE EST LE BUDGET DE DÉBIT YAHOO, et ma phrase ci-dessus était fausse
+
+J'ai écrit plus haut « quelque chose sérialise le travail en aval, très
+probablement la session `curl_cffi` partagée par le service ». **C'est faux**, et
+la mesure qui le montre tient en trois nombres.
+
+`app/config.py` porte un budget propre : `YAHOO_RATE_LIMIT_PER_SEC = 2.0`,
+`YAHOO_RATE_BURST = 8`. En comptant les acquisitions du limiteur pendant un
+chargement de neuf symboles :
+
+| mesure | valeur |
+|---|---:|
+| requêtes HTTP émises pour 9 symboles | **48** |
+| soit par symbole | **5,3** |
+| attente **théorique** : `(48 − 8) / 2,0` | **20,00 s** |
+| durée **mesurée** du chargement | **20,84 s** |
+
+**La théorie et la mesure tombent à la seconde près.** Ce n'est donc ni la
+session, ni Yahoo, ni les threads : **c'est notre propre budget de débit, qui
+fait exactement ce pour quoi il a été posé.** Et c'est aussi pourquoi
+`asyncio.gather` n'apporte rien — le limiteur sérialise par construction, et le
+pool de 12 threads passe son temps bloqué dans `acquire_sync`.
+
+Deux conséquences, et la seconde décide du correctif.
+
+1. **`/macro-context` n'émet pas 11 appels mais ~48 requêtes HTTP.** Le compte
+   d'appels de fonction masquait un facteur 5,3 : une « quote enrichie » est un
+   historique, une cotation et leurs dépendances, pas une requête.
+2. **Le budget ne se desserre pas.** `CLAUDE.md` l'écrit pour FRED et le répète
+   pour chaque régulateur : *« On borne l'appelant, on ne desserre pas le
+   budget. »* Yahoo est un fournisseur sans contrat, et le commentaire du budget
+   dit « prudence de fournisseur sans contrat ». **Le seul correctif légitime est
+   donc de ne plus émettre ces requêtes**, pas de les laisser passer plus vite.
+
+Et c'est exactement ce que C2 rend possible : **les mêmes neuf symboles sont lus
+par la même fonction pour la page Marchés**. Les 48 requêtes sont payées deux
+fois pour un résultat identique au bit près.
+
+## Le correctif, et ce qu'il ne répare pas
+
+**Un cache par symbole sur `get_yahoo_quote_enriched`.** C'est la seule mesure
+qui *supprime* le coût au lieu de le déplacer, et elle sert les trois pages qui
+partagent l'unité.
+
+**Ce qu'il ne répare pas, et il faut le dire plutôt que de l'arrondir : le tout
+premier appelant, sur un cache réellement froid, paie encore ~21 s et reçoit
+encore un 502.** La passerelle abandonne vers 24 s ; la marge est de trois
+secondes. Le cache fait que ce cas devient rare — une seule des trois pages le
+paie, et une seule fois par TTL au lieu de trois — mais il ne le fait pas
+disparaître. C'est inscrit à part plutôt qu'annoncé réparé.
+
+**Le cas du cache froid est inscrit en D296**, avec son sujet déjà mesuré : les
+5,3 requêtes par symbole. Diviser ce facteur — en lisant moins par symbole, ou en
+réchauffant par un cron, ce que le dépôt sait faire — est ce qui ramènerait le
+premier appelant sous la passerelle. Ce n'est pas ce lot : changer ce que lit une
+quote enrichie change le payload des quatre snapshots de la page Marchés.
+
+### C4 — l'empilement des retards, mesuré et nommé
+
+Le dépôt interdit d'empiler deux caches sans mesurer la somme. Elle vaut ici :
+
+| | TTL |
+|---|---:|
+| cache par symbole (neuf) | **300 s** |
+| cache de payload entier (`macro_context:v7`, `markets:indices`, `markets:commodities`) | 300 s |
+| **pire cas pour une donnée servie** | **600 s** |
+
+**C'est deux fois le retard d'aujourd'hui, et c'est assumé pour une raison
+précise** : les quatre versions successives de la clé `macro_context` (`v4` à
+`v7`) ont toutes été posées pour des défauts de **week-end et d'ouverture** —
+une cotation datée du samedi, une variation à 0 % à tort le dimanche — jamais
+pour de la fraîcheur intrajournalière. Ces pages servent un *contexte*, pas un
+carnet d'ordres. Dix minutes de retard sur un indice de référence n'y changent
+aucune lecture, là où un 502 en change toutes.
+
+Le TTL par symbole est `markets` (300 s) et **pas `quote` (60 s)** : à 60 s,
+l'entrée expirerait quatre fois pendant la vie du payload qui la contient, donc
+les 48 requêtes reviendraient quatre fois par TTL externe — le correctif ne
+corrigerait presque rien tout en ajoutant un étage.

@@ -479,6 +479,7 @@ class YFinanceService:
     # forme inchangée : bump quand même, sinon l'entrée fausse vit 24 h.
     # L'absence de version (v1) était l'ancien `history_{period}_{interval}`.
     _ADJUSTED_HISTORY_CACHE_VERSION = "v2"
+    _ENRICHED_QUOTE_CACHE_VERSION = "v1"
     _GROWTH_ESTIMATES_CACHE_VERSION = "v2"
     # Dates de `Ticker.calendar`. Famille neuve : elle expose sa version dès
     # l'écriture, comme l'invariant du dépôt l'exige.
@@ -2048,7 +2049,48 @@ class YFinanceService:
     async def get_yahoo_quote_enriched(
         self, yahoo_ticker: str
     ) -> dict[str, Any] | None:
-        """Quote enrichie : snapshot + perfs 5d/1mo/YTD + 52w + sparkline 30j."""
+        """Quote enrichie : snapshot + perfs 5d/1mo/YTD + 52w + sparkline 30j.
+
+        **Cachée PAR SYMBOLE, et c'est D292.** Mesuré le 2026-12-27 : un
+        chargement de `/macro-context` émet **48 requêtes HTTP pour 9 symboles**
+        (5,3 par symbole — une quote enrichie est un historique, une cotation et
+        leurs dépendances, pas une requête). Sous le budget propre de Yahoo
+        (`YAHOO_RATE_LIMIT_PER_SEC = 2.0`, rafale 8), l'attente théorique vaut
+        `(48 - 8) / 2 = 20,00 s` et la durée mesurée **20,84 s** : la théorie et
+        la mesure tombent à la seconde. La passerelle abandonne vers 24 s, et
+        **ce sont ces trois secondes de marge qui font le 502**.
+
+        Le budget **ne se desserre pas** — « on borne l'appelant, on ne desserre
+        pas le budget », et Yahoo est un fournisseur sans contrat. Le seul
+        correctif légitime est donc de **ne plus émettre ces requêtes**, et il
+        est possible parce que `_market_snapshot` appelle CETTE MÊME fonction
+        pour la page Marchés : **9 des 9 symboles de `/macro-context` sont déjà
+        dans les snapshots indices et commodities**, au bit près. Les 48
+        requêtes étaient payées deux fois pour un résultat identique.
+
+        TTL `markets` (300 s) et **pas `quote` (60 s)** : à 60 s, l'entrée
+        expirerait quatre fois pendant la vie du payload qui la contient, donc
+        les 48 requêtes reviendraient quatre fois par TTL externe — le correctif
+        ne corrigerait presque rien tout en ajoutant un étage. L'empilement est
+        assumé et mesuré : **600 s au pire** pour une donnée servie, contre 300
+        aujourd'hui. Les quatre versions de `macro_context` (`v4` à `v7`) ont
+        toutes été posées pour des défauts de week-end et d'ouverture, jamais
+        pour de la fraîcheur intrajournalière : ces pages servent un contexte,
+        pas un carnet d'ordres.
+
+        **Ce que ce cache ne répare pas** : le tout premier appelant, sur un
+        cache réellement froid, paie encore ~21 s et reçoit encore un 502. Il le
+        rend rare — une page sur trois, une fois par TTL au lieu de trois — il
+        ne le fait pas disparaître. Inscrit en **D296**, et pas annoncé réparé.
+        """
+        cache_key = Cache.build_key(
+            "yfinance",
+            f"enriched_quote_{YFinanceService._ENRICHED_QUOTE_CACHE_VERSION}",
+            yahoo_ticker,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
         try:
             raw = await asyncio.to_thread(
                 self._sync_fetch_market_history, yahoo_ticker
@@ -2066,13 +2108,22 @@ class YFinanceService:
                 yahoo_ticker,
                 len(raw["closes"]),
             )
-        return markets_enrichment.build_enriched_quote(
+        payload = markets_enrichment.build_enriched_quote(
             yahoo_ticker,
             raw["closes"],
             raw["currency"],
             raw.get("quote"),
             raw.get("closes_basis", "daily_bar"),
         )
+        # On ne cache QUE ce qui a abouti : les deux sorties `None` ci-dessus
+        # (échec de lecture, source muette) retournent sans écrire. Sinon une
+        # panne passagère de Yahoo serait servie 300 s à la page Marchés comme
+        # à `/macro-context` — et un échec caché est indiscernable d'un symbole
+        # qui n'existe pas. Même règle que `try_sources_chain` : un échec ne se
+        # mémorise pas.
+        if payload is not None:
+            await self.cache.set(cache_key, payload, CACHE_TTL["markets"])
+        return payload
 
     async def _market_snapshot(
         self, mapping: dict[str, str]

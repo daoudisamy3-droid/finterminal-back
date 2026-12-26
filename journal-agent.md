@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 23:00 UTC — pilote local (Sonnet) : réparation des PR rouges #1388 et #1386
+
+- **Entrée** : ni `PAUSE` ni verrou ; trois PR ouvertes (#1386 D290, #1388 D288, #1389 D289), #1386 et #1388 rouges, #1389 en cours. Verrou posé 22:32, retiré à la fin.
+- **#1388 (D288)** : `docs/inventaire.md` périmé après la fusion de #1387 ; régénéré (`e52c5dd7`), CI verte.
+- **#1386 (D290)** : deux tests D252 lisaient le texte de `/dca/projection` (`db.close()`, `if db is not None:`) ; je les ai réécrits pour l'aide `release_session` (`1d0919b0`). Un autre processus a réécrit la branche entre-temps (`051ad0d9`, « la neuvième garde sa forme ») : mes commits y ont disparu, sa version fait foi, CI en cours.
+- **Leçon** : la branche d'une PR peut être réécrite par un second acteur malgré le verrou ; relire `origin/<branche>` avant de pousser.
+- **Prochain réveil** : fusionner #1388 et #1386 si vertes, puis #1389, puis D291/D292.
+
 ## 2026-12-26 22:10 UTC — pilote local (Opus) : D241-2, PR #1387 verte
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucune PR ni ticket ouverts. Dernière livrée = F164-2 (front), donc ligne back : dette D241-2 (avant D290 dans le tableau). Verrou posé 21:40, retiré à la fin.

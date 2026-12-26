@@ -1,22 +1,37 @@
 """Les motifs de surveillance Railway sont POSITIFS, et cette liste les garde.
 
-**Attention, et c'est le plus important de ce fichier : au 2026-11-15 les motifs
-ne sont PAS honorés par Railway, et la dette D8 est toujours OUVERTE.** Deux
-configurations ont été posées sur les onze crons, écrites puis **relues** par
-l'API, et toutes deux mesurées sans effet :
+**LES MOTIFS SONT HONORÉS, ET CE FICHIER A AFFIRMÉ LE CONTRAIRE PENDANT SIX
+SEMAINES.** Il disait « au 2026-11-15 les motifs ne sont PAS honorés par
+Railway » ; mesuré le 2026-12-27 par l'API, sur les quarante derniers
+déploiements de deux services de cron, **sept commits sortent en `SKIPPED`
+avec `meta.skippedReason` valant mot pour mot `No changes to watched files`**,
+et ce sont exactement les commits qui ne touchent que `docs/`. La liste
+ci-dessous est relue par la plateforme telle qu'elle a été écrite.
 
-| essai | motifs | ce qu'on a mesuré |
-|---|---|---|
-| 1 | `["**", "!docs/**", "!**/*.md"]` | `#229`, qui ne touchait QUE `docs/`, a redéployé les onze à **14:07:14** |
-| 2 | positifs seulement (la liste ci-dessous) | `#230`, qui ne touchait QUE `docs/` et `tests/`, a redéployé les onze à **14:18:05** |
+Ce qui s'était passé le 15/11 n'est pas élucidé et **ne doit pas être écrit
+comme acquis** : l'hypothèse la plus probable est que `serviceInstanceUpdate`
+déclenche lui-même un redéploiement, et que les « onze crons redéployés à
+14:07:14 puis à 14:18:05 » étaient l'effet des deux écritures de configuration
+et non du commit de `docs/`. Les déploiements de novembre sont **hors de portée
+de l'API** (500 déploiements ne remontent qu'au 2026-12-05), et on ne vérifiera
+pas cette hypothèse en réécrivant la configuration : ce serait refaire l'essai
+qui a produit le faux constat.
 
-L'hypothèse non vérifiée est que le champ lu par la plateforme n'est pas celui
-que `serviceInstanceUpdate` écrit. Le prochain pas demande l'interface : poser
-les Watch Paths à la main sur un seul service, puis relire par l'API.
+**D8 reste OUVERTE pour une autre raison, et elle est mesurée** : le projet
+porte **19 services de cron**, pas onze, et **8 n'ont AUCUN motif** — ils
+redéploient sur chaque commit, `docs/` compris. Les onze autres portent tous le
+même jeu, à l'identique : celui de l'essai 2. L'essai 2 a donc fonctionné, il
+n'a simplement jamais été étendu aux services créés après lui. Et le défaut de
+fond subsiste de toute façon : un commit de **code** redéploie les dix-neuf.
+**Les Watch Paths réduisent l'exposition, ils ne la suppriment pas.**
 
-**Ce fichier garde donc une liste qui ne mord pas encore**, et il la garde quand
-même — parce que le jour où elle mordra, le risque qu'elle crée sera pire que le
-défaut qu'elle répare, et il sera trop tard pour s'en souvenir.
+La leçon tient en une ligne, et c'est celle de D293 rencontrée une seconde
+fois : **un constat noté sans sa mesure se périme, et il se périme en mentant.**
+Mesures : `docs/phase0/d8-fusion-manque-un-cron.md`.
+
+**Ce fichier garde cette liste pour une raison qui n'a pas changé**, et elle vaut
+même maintenant qu'on sait qu'elle mord : le risque qu'elle crée est pire que le
+défaut qu'elle répare, et c'est tout l'objet du test ci-dessous.
 
 **Le risque que ce choix crée, et c'est tout l'objet du test.** Une liste
 positive se périme par le haut : le jour où une entrée de premier niveau
@@ -105,3 +120,37 @@ def test_docs_n_est_PAS_surveille_et_c_est_le_coeur_de_D8():
     """La dette D8 se résume à cette ligne : aucun cron ne dépend de `docs/`."""
     assert "docs" in NON_SURVEILLE
     assert "docs" not in SURVEILLE
+
+def test_le_document_porte_la_REFUTATION_et_pas_l_ancienne_hypothese():
+    """Le constat de D8 disait « Railway ne les honore pas » : c'est faux.
+
+    Ce test existe parce que l'affirmation fausse a vécu six semaines dans le
+    docstring de CE fichier. Un document qui porte la mesure est la seule chose
+    qui empêche une hypothèse de se figer en fait.
+    """
+    texte = (RACINE / "docs" / "phase0" / "d8-fusion-manque-un-cron.md").read_text(
+        encoding="utf-8"
+    )
+    for attendu in (
+        "No changes to watched files",  # la preuve, mot pour mot
+        "19 services de cron",  # le compte réel, pas « onze »
+        "8 ont `watchPatterns` vide",  # le vrai manque
+        "2026-12-05",  # la borne de portée de l'API
+        "22 minutes",  # le faux chiffre, nommé comme tel
+    ):
+        assert attendu in texte, f"{attendu!r} absent du document de mesures"
+
+    # Et le document doit dire qu'il N'A PAS tranché C1, plutôt que de laisser
+    # croire que la sonde a été recoupée.
+    assert "non tranché" in texte
+    assert "Un passage programmé ne crée pas de déploiement" in texte
+
+
+def test_le_fichier_n_affirme_PLUS_que_les_motifs_sont_ignores():
+    """La phrase fausse ne doit pas revenir par copier-coller."""
+    source = Path(__file__).read_text(encoding="utf-8")
+    entete = source[: source.index('"""', 3)]
+    assert "ne sont PAS honorés" not in entete.replace(
+        "disait « au 2026-11-15 les motifs ne sont PAS honorés par", ""
+    ), "l'ancienne affirmation est de retour dans le docstring"
+    assert "SKIPPED" in entete, "la mesure qui la réfute doit être dans le docstring"

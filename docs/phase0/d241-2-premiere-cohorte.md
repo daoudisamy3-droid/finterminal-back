@@ -45,6 +45,37 @@ sont COMPTÉES comme frais non prélevés dans le payload, jamais devinés.
 
 Rejouer : `python -m scripts.measure_d241_2_premiere_cohorte`.
 
-## Résultat
+## Résultat — mesuré le 2026-12-26 vers 22:10 UTC, sur le pilote local
 
-(à remplir après la mesure)
+| | entrée | séances valorisées | valeur à l'entrée | coût | écart | C1 | C2 |
+|---|---|---|---|---|---|---|---|
+| A | 20/10 | 20, 21 | 1 000,0000000000001 | 1 000,0000000000001 | 0 | ok | ok |
+| B | 21/10 | 21, 22 | 999,9999999999999 | 999,9999999999999 | 0 | ok | ok |
+| C | 21/10 (reportée du 20, sans fixing) | 21, 22 | 999,9999999999999 | 999,9999999999999 | 0 | ok | ok |
+| D | 19/10 | 19, 21, 22 | 1 000,0000000000001 | 1 000,0000000000001 | 0 | ok | ok |
+| E | 20/10 (euros) | 20, 21 | 1 000,0000000000001 | 1 000,0000000000001 | 0 | ok | ok |
+
+**C1 : 5 sur 5. C2 : 5 sur 5.** L'égalité n'est pas un arrondi : l'écart est
+`0,0` exactement, parce que les deux nombres sont le même produit — quantité ×
+clôture d'entrée × fixing d'entrée — calculé deux fois (`_resolve_entry` puis
+l'étape 3 de `run_evening`, qui valorise la séance d'entrée quand ce n'est pas
+celle du jour). Le scénario D le montre : le job absent deux soirs pose
+l'entrée du 19 en retard ET valorise le 19.
+
+**Ce qui en sort** (`fund_scorecard.chain_linked_returns_net`) :
+
+- l'achat pèse `coût × (1 + f)` au dénominateur de la séance d'entrée ; la
+  première cohorte le paie au premier rendement chaîné, sur la valeur de sa
+  séance d'entrée — qui EST le coût (C2). À frais nul, cette branche rend la
+  valeur de la veille : le brut ne change pas ;
+- la vente pèse `valeur × (1 − f)` au numérateur de la séance de sortie.
+  Conséquence vérifiée en test : un livre d'une seule ligne soldée rend au TWR
+  son rendement réalisé net, au centime ;
+- une ligne dont la séance d'entrée ou de sortie n'est dans aucune paire
+  chaînée (séance écartée, valorisation absente faute de fixing ou de plan de
+  divisions) ne paie pas ce frais-là — on ne sait pas sur quoi le prélever —
+  et elle est COMPTÉE sous `book.fees_not_charged`.
+
+**Ce que la mesure ne couvre pas** : les cas où l'étape 3 n'écrit pas la
+séance d'entrée (`no_split_plan`, fixing absent le jour même de la
+valorisation). La règle ne les devine pas, elle les compte.

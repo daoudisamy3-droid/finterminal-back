@@ -142,3 +142,33 @@ class Cache:
             else:
                 chunks.append(str(p))
         return ":".join(chunks)
+
+
+def payload_exceeds(value: Any, max_bytes: int) -> int | None:
+    """Taille sérialisée de `value` si elle dépasse `max_bytes`, sinon `None`.
+
+    D251 (F38, F45). Le plafond BORNE L'ÉCRITURE, jamais la réponse : un
+    appelant au-dessus du plafond est servi normalement, son résultat
+    n'entre simplement pas en cache. C'est la seule forme de plafond qu'un
+    cache a le droit de porter — refuser d'écrire est permis, refuser de
+    répondre ne l'est pas.
+
+    **Pourquoi une fonction pure et pas un paramètre de `Cache.set`.** Le
+    paramètre a été écrit en premier, et il a cassé **54 tests d'un coup** :
+    chaque doublure de cache des tests réimplémente `set` avec sa propre
+    signature, et aucune ne connaissait le mot-clé. Un paramètre ajouté à
+    une méthode que des dizaines de doublures redéfinissent est un
+    changement de contrat pour toutes ; une fonction pure appelée AVANT
+    `set` ne demande rien à personne. La leçon vaut au-delà de ce lot :
+    **avant d'élargir la signature d'une méthode doublée partout, compter
+    les doublures.**
+
+    Rend la taille plutôt qu'un booléen pour que le refus se JOURNALISE
+    avec son chiffre : « non écrit » sans l'octet est un refus qu'on ne
+    peut pas instruire.
+    """
+    try:
+        taille = len(json.dumps(value, default=str).encode("utf-8"))
+    except (TypeError, ValueError):
+        return None
+    return taille if taille > max_bytes else None

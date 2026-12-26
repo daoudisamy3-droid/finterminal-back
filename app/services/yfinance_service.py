@@ -210,6 +210,30 @@ def last_row_is_closed(rows: list[dict[str, Any]], session: date) -> bool:
     return day <= session
 
 
+def _statement_ttl_key(payload: Any) -> str:
+    """TTL d'un relevé Yahoo : sept jours s'il porte des comptes, 10 min sinon.
+
+    D251 (F67). `_df_to_dict` rend `{}` dans TROIS cas que rien ne distingue :
+    relevé vide, relevé illisible, relevé absent. Mesuré — les trois sont
+    indiscernables — et le dict vide était écrit sous `fundamentals`, donc
+    **gardé SEPT JOURS comme « cet émetteur ne publie pas de comptes »**. Une
+    coupure passagère de la source devenait une absence de comptes pour une
+    semaine, sur l'écran des fondamentaux.
+
+    `input_unavailable` (600 s) existait déjà et porte exactement ce sens :
+    l'entrée n'est pas une mesure, c'est une entrée manquante. Dix minutes
+    suffisent à amortir une rafale d'appels sans figer une panne.
+
+    Ce que ce correctif ne fait PAS, et c'est délibéré : il ne distingue
+    toujours pas le vide de l'illisible. Les séparer demanderait de faire
+    remonter une sentinelle à travers `_get_or_fetch`, donc de changer ce qui
+    est SERVI — et le protocole de D251 l'interdit : un correctif de cache a
+    le droit de refuser d'écrire, jamais de changer la réponse. Le TTL court
+    referme le dommage des deux cas à la fois.
+    """
+    return "fundamentals" if payload else "input_unavailable"
+
+
 def _df_to_dict(df: Any) -> dict[str, Any]:
     """DataFrame → dict (orient='index') avec dates stringifiées."""
     if df is None:
@@ -1025,7 +1049,14 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"financials_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
+        return await self._get_or_fetch(
+            symbol,
+            namespace,
+            "fundamentals",
+            _fetch,
+            ttl_key_of=_statement_ttl_key,
+            fresh=fresh,
+        )
 
     async def get_balance_sheet(
         self, symbol: str, period: str = "annual", *, fresh: bool = False
@@ -1040,7 +1071,14 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"balance_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
+        return await self._get_or_fetch(
+            symbol,
+            namespace,
+            "fundamentals",
+            _fetch,
+            ttl_key_of=_statement_ttl_key,
+            fresh=fresh,
+        )
 
     async def get_cashflow(
         self, symbol: str, period: str = "annual", *, fresh: bool = False
@@ -1051,7 +1089,14 @@ class YFinanceService:
             return _df_to_dict(df)
 
         namespace = f"cashflow_{period}"
-        return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch, fresh=fresh)
+        return await self._get_or_fetch(
+            symbol,
+            namespace,
+            "fundamentals",
+            _fetch,
+            ttl_key_of=_statement_ttl_key,
+            fresh=fresh,
+        )
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux SANS la SEC, forme `/fundamentals/long`.

@@ -25,8 +25,13 @@ from typing import Any
 
 import httpx
 
-from app.cache import Cache
-from app.config import CACHE_TTL, ECB_RATE_BURST, ECB_RATE_LIMIT_PER_SEC
+from app.cache import Cache, payload_exceeds
+from app.config import (
+    CACHE_TTL,
+    ECB_RATE_BURST,
+    ECB_RATE_LIMIT_PER_SEC,
+    MAX_CACHED_PAYLOAD_BYTES,
+)
 from app.services.euro_curve import CURVE_CACHE_VERSION
 from app.services.rate_limiter import RateLimiter
 from app.services.macro_enrichment import (
@@ -307,7 +312,16 @@ class EcbClient:
             params["startPeriod"] = start_period.isoformat()
         payload = await self._fetch_raw(full, last_n=last_n, params=params)
         if payload is not None:
-            await self.cache.set(cache_key, payload, CACHE_TTL["macro"])
+            trop = payload_exceeds(payload, MAX_CACHED_PAYLOAD_BYTES)
+            if trop is None:
+                await self.cache.set(cache_key, payload, CACHE_TTL["macro"])
+            else:
+                logger.info(
+                    "ecb : %s non mis en cache (%d octets > plafond %d)",
+                    cache_key,
+                    trop,
+                    MAX_CACHED_PAYLOAD_BYTES,
+                )
         return payload
 
     @staticmethod

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 20:35 UTC — pilote local (Sonnet) : D242, PR #1381 ouverte
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ouvert ; `front#319` (F164-2) ouverte à 20:11, CI en cours, le pilote la fusionne. Verrou posé 20:20, retiré à la fin.
+- **Choix** : dette D242 (passe devant le lot neuf ; dernière ligne livrée = front F164, donc ligne back).
+- **Mesuré au MCP** : `exclusions_sources` : `eu_fsf` `written` le 26/12, liste du 16/12, 2 662 lignes. L'accès est revenu ; le job a retenté seul.
+- **Fait** : `_download` refuse un corps HTML (page de connexion en 200) : `unreachable` « page HTML reçue », dernière liste gardée. Test neuf, 95 tests d'exclusions verts. Ligne D242 `LIVRÉ`.
+- **Ensuite** : fusion de `front#319`, puis PR back F164 `LIVRÉ` + F164-2 ; sinon prochaine ligne back `PRÊT` (D241-2, R89-1b).
+
 ## 2026-12-26 00:05 UTC — pilote local (Opus) : F164, PR front #318 ouverte
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; verrou posé 23:18 UTC, retiré à la fin. Dernière ligne livrée côté back (D282), donc alternance : F164.

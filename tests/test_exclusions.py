@@ -470,6 +470,47 @@ def test_une_source_MUETTE_garde_sa_derniere_liste_et_le_dit():
     asyncio.run(run())
 
 
+def test_une_PAGE_DE_CONNEXION_servie_en_200_est_une_source_muette_pas_une_liste():
+    """D242 : l'UE a mis sa liste derrière EU Login et rendait 200 `text/html`.
+
+    Un socle qui ne lit que le code HTTP la prenait pour le fichier : « XML mal
+    formé » ou « zéro ligne », deux issues qui ne disent pas que la porte s'est
+    fermée. Elle sort en `unreachable` avec le motif nommé, et la dernière liste
+    reste servie, date de vérification inchangée (le seuil d'âge finira par crier).
+    """
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        await _ingest(factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1))
+        for page in (
+            b"<!DOCTYPE html><html><body>EU Login<br></body></html>",
+            b"\xef\xbb\xbf  \n<HTML lang='en'><body>Sign in</body></HTML>",
+        ):
+            rapport = await _ingest(
+                factory,
+                {url: FakeResponse(page, headers={"content-type": "text/html"})},
+                today=date(2026, 11, 8),
+            )
+            ligne = rapport["sources"]["un_sc"]
+            assert ligne["outcome"] == OUTCOME_UNREACHABLE
+            assert "page HTML" in ligne["error"]
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionEntry))).scalars().all()
+            assert len(rows) == 1  # la liste précédente est INTACTE
+            state = (await session.execute(sa.select(ExclusionSourceState))).scalars().all()[0]
+            assert state.last_outcome == OUTCOME_UNREACHABLE
+            assert state.last_checked_on == date(2026, 11, 1)
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
 def test_un_fichier_qui_a_change_de_FORME_est_refuse_et_ne_vide_rien():
     async def run():
         engine, factory = _engine()

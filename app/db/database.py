@@ -22,6 +22,8 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
+from app.config import DB_MAX_OVERFLOW, DB_POOL_SIZE, DB_POOL_TIMEOUT
+
 logger = logging.getLogger(__name__)
 
 
@@ -47,7 +49,17 @@ engine: AsyncEngine | None = None
 AsyncSessionLocal: async_sessionmaker[AsyncSession] | None = None
 
 if _NORMALIZED_URL:
-    engine = create_async_engine(_NORMALIZED_URL, pool_pre_ping=True, future=True)
+    engine = create_async_engine(
+        _NORMALIZED_URL,
+        pool_pre_ping=True,
+        future=True,
+        # D252 : réglés explicitement, et les valeurs portent leur mesure dans
+        # `app/config.py`. Sans eux, SQLAlchemy appliquait 5 + 10 connexions et
+        # une attente de 30 s — plus longue que le timeout du front.
+        pool_size=DB_POOL_SIZE,
+        max_overflow=DB_MAX_OVERFLOW,
+        pool_timeout=DB_POOL_TIMEOUT,
+    )
     AsyncSessionLocal = async_sessionmaker(
         engine, expire_on_commit=False, class_=AsyncSession
     )
@@ -56,11 +68,36 @@ else:
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """Dépendance FastAPI : fournit une session DB par requête."""
+    """Dépendance FastAPI : fournit une session DB par requête.
+
+    **Elle tient la connexion jusqu'à la RÉPONSE**, appels réseau compris.
+    Mesuré le 2026-12-26 (D252) : treize routes la reçoivent et attendent
+    ensuite un appel réseau, sur une réserve de vingt-cinq connexions. Une
+    route qui lit la base PUIS travaille longtemps doit employer
+    `open_session` et rendre la connexion avant de travailler.
+    """
     if AsyncSessionLocal is None:
         raise RuntimeError("Base de données non configurée : DATABASE_URL absente")
     async with AsyncSessionLocal() as session:
         yield session
+
+
+def open_session() -> Any:
+    """Session DB à portée EXPLICITE, à refermer avant tout appel réseau.
+
+    D252 (F24, F53). `Depends(get_db)` tient la connexion jusqu'à la réponse :
+    une route qui lit la base en 50 ms puis attend un appel réseau et un calcul
+    de 913 ms immobilise une connexion pendant tout ce temps, sur une réserve
+    qui en compte vingt-cinq. `open_session` rend la main dès la sortie du
+    bloc `async with`.
+
+    Même erreur levée que `get_db` quand la base n'est pas configurée : une
+    route qui bascule de l'une à l'autre ne doit pas changer de comportement
+    sur ce point.
+    """
+    if AsyncSessionLocal is None:
+        raise RuntimeError("Base de données non configurée : DATABASE_URL absente")
+    return AsyncSessionLocal()
 
 
 # Tables recréées au boot quand elles sont VIDES, pour absorber une évolution

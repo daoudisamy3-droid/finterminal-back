@@ -58,6 +58,12 @@ NON_SURVEILLE = {
     ".env.example": "un exemple ; les vraies variables vivent chez Railway",
     "README.md": "documentation",
     "AUDIT_DATA.md": "documentation",
+    ".gitattributes": (
+        "outil de depot : il ne declare qu'un pilote de fusion pour "
+        "docs/etat-chantiers.json, et ce pilote n'est actif que sur un clone "
+        "dont le .git/config le declare -- or .git/config n'est pas versionne. "
+        "Rien de ce fichier n'entre dans l'image deployee (D289)."
+    ),
 }
 
 

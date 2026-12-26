@@ -55,7 +55,10 @@ from app.exceptions import SourceUnavailableError
 logger = logging.getLogger(__name__)
 
 # Version de FORME des distributions sectorielles cachées.
-SECTOR_FRAMES_CACHE_VERSION = "v2"
+# v3 (D283) : le compteur de dénominateurs minuscules est désormais ventilé PAR
+# SECTEUR. Sans bump, un cadre déjà chaud servirait le nouveau bloc à `null`
+# pendant les 7 jours du TTL — un endpoint neuf dégradé par un cache ancien.
+SECTOR_FRAMES_CACHE_VERSION = "v3"
 
 USGAAP = "us-gaap"
 

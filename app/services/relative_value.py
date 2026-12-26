@@ -92,7 +92,13 @@ logger = logging.getLogger(__name__)
 # `v15` : le multiple sur douze mois et son percentile entrent (D228).
 # `v16` : `earnings_check` entre sur l'exercice et sur douze mois (D228-3).
 # `v17` : les fondamentaux lus passent en v20 (D234), PepsiCo a ses douze mois.
-RELATIVE_VALUATION_CACHE_VERSION = "v19"
+# `v18` : le plan de divisions n'est plus chargé quand la base de prix est
+#         inutilisable (D277) — ligne ajoutée après coup, D277 avait bumpé sans.
+# `v19` : la limite de `shares_change_pct` est nommée à côté du percentile (D278)
+#         — ligne ajoutée après coup elle aussi.
+# `v20` : le décompte des dénominateurs minuscules est ventilé PAR SECTEUR, et le
+#         caveat porte l'ampleur MESURÉE de leur effet sur le rang (D283).
+RELATIVE_VALUATION_CACHE_VERSION = "v20"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -515,12 +521,26 @@ async def _sector_distributions(
         sectors = {symbol: sector for symbol, sector in rows}
 
     out: dict[str, dict[str, list[float]]] = {}
+    # D283 : le même décompte que `shares_change_population`, VENTILÉ par
+    # secteur. Gratuit — les deux cadres d'actions sont déjà en mémoire et le
+    # mapping sectoriel vient d'être lu. Mesuré sur le cadre 2024 : les 240
+    # émetteurs à moins d'un million d'actions ne sont pas répartis également,
+    # 75 d'entre eux sont dans la SEULE santé (849 émetteurs), d'où le besoin
+    # de le dire là où ça mord et non seulement en global.
+    petits: dict[str, int] = {}
+    tailles: dict[str, int] = {}
     for metric, by_cik in ratios.items():
         for cik, value in by_cik.items():
             ticker = cik_to_ticker.get(cik)
             sector = sectors.get(ticker) if ticker else None
             if sector is None:
                 continue
+            if metric == "shares_change_pct":
+                tailles[sector] = tailles.get(sector, 0) + 1
+                avant = frames["shares_previous"].get(cik)
+                if (avant is not None
+                        and avant < relative_valuation.SMALL_DENOMINATOR_SHARES):
+                    petits[sector] = petits.get(sector, 0) + 1
             out.setdefault(sector, {}).setdefault(metric, []).append(value)
     for sector in out.values():
         for values in sector.values():
@@ -538,6 +558,19 @@ async def _sector_distributions(
         "year": year,
         "taxonomy": sec_frames.USGAAP,
         "shares_change_population": population,
+        # D283 : par secteur, pour que le lecteur d'un secteur sache de quoi SA
+        # distribution est faite. Jamais un filtre, jamais un second percentile :
+        # la mesure a REFUSÉ les deux (C1 et C3 tombent, cf. docs/phase0).
+        "shares_change_small_by_sector": {
+            s: {
+                "issuers": tailles[s],
+                "small_denominator": petits.get(s, 0),
+                "small_denominator_pct": round(
+                    100.0 * petits.get(s, 0) / tailles[s], 4
+                ) if tailles[s] else None,
+            }
+            for s in sorted(tailles)
+        },
         "period_annual": sec_frames.annual_period(year),
         "period_instant": sec_frames.instant_period(year),
         "frames_requested": calls,
@@ -649,6 +682,14 @@ async def get_relative_valuation(
             # percentile, jamais appliquée comme un filtre — les valeurs
             # extrêmes de cette distribution sont RÉELLES.
             "shares_change_population": distributions.get("shares_change_population"),
+            # D283 : et le même décompte pour LE secteur servi. Le global ne
+            # suffit pas — les 240 émetteurs du cadre 2024 ne sont pas répartis
+            # également : 8,83 % de la santé contre 0,00 % des services aux
+            # collectivités. Un lecteur de la santé lit une queue dont un
+            # émetteur sur onze porte un dénominateur minuscule.
+            "shares_change_population_sector": (
+                distributions.get("shares_change_small_by_sector") or {}
+            ).get(sector),
             "metrics": metrics,
         })
 

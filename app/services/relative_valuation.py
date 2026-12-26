@@ -1471,7 +1471,14 @@ SECTOR_METRIC_CAVEATS: dict[str, str | None] = {
         "dépôt (D260). Ampleur MESURÉE sur l'exercice servi, pas estimée — "
         "cf. `population.split_shaped`. La queue de cette distribution vient "
         "surtout d'un DÉNOMINATEUR minuscule, pas d'une division : "
-        "cf. `population.small_denominator`."
+        "cf. `population.small_denominator`, et par secteur "
+        "`population_sector.small_denominator`. Effet MESURÉ de cette queue sur "
+        "le rang servi (D283, cadre 2024) : restreindre la population aux "
+        "émetteurs d'au moins un million d'actions déplace le percentile de "
+        "**4,70 points au plus** (Health Care, variation de +100 %) et la médiane "
+        "de 0,72 point au plus — mais le TROISIÈME QUARTILE de 7,41 points de "
+        "pourcentage (Health Care, 33,39 % contre 25,98 %). Le percentile servi "
+        "porte sur la population RÉELLE et n'est jamais remplacé."
     ),
 }
 

@@ -29,13 +29,22 @@ from scripts.format_etat_chantiers import DERIVED  # noqa: E402
 from scripts.resoudre_etat_chantiers import resoudre_texte  # noqa: E402
 
 
-def _bloc(nous: list[str], eux: list[str]) -> str:
+def _bloc(nous: list[str], eux: list[str], fin: str = "\n") -> str:
+    """Un bloc de conflit, dans la fin de ligne demandée.
+
+    **`fin` existe parce que mes premiers tests ne construisaient que du LF**,
+    alors que `docs/etat-chantiers.json` est sorti du dépôt en CRLF : le
+    résolveur n'avait jamais été éprouvé sur la forme réelle du fichier. Le trou
+    s'est vu le 2026-12-26, quand un script ad hoc écrit sur le même motif a
+    échoué en production sur un `=======\\r\\n` — et je l'avais poussé sans
+    vérifier. Les tests couvrent maintenant les deux formes.
+    """
     return (
-        "avant\n<<<<<<< nous\n"
-        + "".join(l + "\n" for l in nous)
-        + "=======\n"
-        + "".join(l + "\n" for l in eux)
-        + ">>>>>>> eux\napres\n"
+        f"avant{fin}<<<<<<< nous{fin}"
+        + "".join(l + fin for l in nous)
+        + f"======={fin}"
+        + "".join(l + fin for l in eux)
+        + f">>>>>>> eux{fin}apres{fin}"
     )
 
 
@@ -58,6 +67,48 @@ def test_un_conflit_de_COMPTEUR_DERIVE_est_resolu() -> None:
     assert refuses == []
     assert "<<<<<<<" not in texte and ">>>>>>>" not in texte
     assert "avant\n" in texte and "apres\n" in texte, "le hors-conflit est intact"
+
+
+@pytest.mark.parametrize("fin,nom", [("\n", "LF"), ("\r\n", "CRLF")])
+def test_le_resolveur_marche_sur_LES_DEUX_fins_de_ligne(fin: str, nom: str) -> None:
+    """`docs/etat-chantiers.json` sort du dépôt en CRLF, et le dépôt est MIXTE.
+
+    Mes premiers tests ne construisaient que du LF. Le résolveur, lui, était
+    juste — il `rstrip` avant de comparer le `=======` — mais rien ne le
+    prouvait, et un script écrit sur le même motif a échoué en production le
+    jour même. Un test qui ne couvre qu'une forme de fin de ligne ne dit rien
+    de l'autre, et c'est la première ligne de `CLAUDE.md`.
+    """
+    texte, resolus, refuses = resoudre_texte(_bloc([_COMPTEUR_A], [_COMPTEUR_B], fin=fin))
+    assert resolus == ["dettes_ouvertes"], f"en {nom} : {resolus}"
+    assert refuses == []
+    assert "<<<<<<<" not in texte and "=======" not in texte
+
+
+def test_le_resolveur_tient_sur_le_VRAI_fichier_mis_en_conflit() -> None:
+    """La forme réelle, octets compris, et pas une reconstitution.
+
+    On prend `docs/etat-chantiers.json` tel qu'il est sur le disque, on y
+    injecte le bloc de conflit exact qu'une fusion produit, et on vérifie que le
+    résultat est un JSON valide. C'est le seul test qui aurait attrapé le défaut
+    du 2026-12-26.
+    """
+    brut = (ROOT / "docs" / "etat-chantiers.json").read_bytes().decode("utf-8")
+    fin = "\r\n" if "\r\n" in brut else "\n"
+    ligne = next(l for l in brut.splitlines(keepends=True) if '"dettes_ouvertes"' in l)
+    creux = ligne[: len(ligne) - len(ligne.lstrip())]
+    corps = ligne.strip().rstrip(",")
+    conflit = (
+        f"<<<<<<< HEAD{fin}{creux}{corps},{fin}======={fin}"
+        f"{creux}{corps.replace('99999', '0')},{fin}>>>>>>> branche{fin}"
+    )
+    en_conflit = brut.replace(ligne, conflit)
+    assert "<<<<<<<" in en_conflit
+
+    texte, resolus, refuses = resoudre_texte(en_conflit)
+    assert resolus == ["dettes_ouvertes"] and refuses == []
+    assert "<<<<<<<" not in texte
+    json.loads(texte), "le résultat doit être un JSON valide"
 
 
 @pytest.mark.parametrize("cle", DERIVED)

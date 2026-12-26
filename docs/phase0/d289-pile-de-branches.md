@@ -183,3 +183,36 @@ d'une file que tous les lots partagent. Ce lot ne le supprime pas, il le rend
 mécanique — une commande au lieu d'une lecture de marqueurs. La reprise reste à
 faire (`git rebase origin/main`), et c'est seulement sa partie la plus bête qui
 disparaît.
+
+## Un second faux pas, le jour même, et il vaut la peine d'être écrit
+
+Après la fusion de #1387, les quatre PR ouvertes se sont mises à conflicter —
+exactement comme ce lot le prédit. En les reprenant, j'ai réécrit à la volée la
+règle du résolveur dans un script jeté, et **son motif ignorait les CRLF** : le
+fichier porte `=======\r\n`, le motif attendait `=======\n`. Le bloc n'a pas été
+reconnu.
+
+Le pire n'est pas là. Mon enchaînement faisait `git add` **après** l'échec du
+résolveur, sans le vérifier : **j'ai donc poussé des marqueurs de conflit sur
+deux branches**, et il a fallu une seconde reprise pour les retirer.
+
+Deux leçons, et la seconde est la vraie :
+
+1. **Le résolveur du dépôt, lui, était juste** — il `rstrip` avant de comparer le
+   `=======`. Mais **ses tests ne construisaient que du LF**, donc rien ne le
+   prouvait sur la forme réelle du fichier. Deux tests ont été ajoutés : l'un
+   paramétré sur les deux fins de ligne, l'autre qui injecte le bloc de conflit
+   dans **le vrai fichier**, octets compris.
+2. **Un outil juste ne protège de rien tant qu'on le recopie de travers
+   ailleurs.** La règle n'était pas « écrire un résolveur » mais « s'en servir ».
+   Et une vérification sautée dans un enchaînement de reprise coûte exactement
+   ce qu'elle devait éviter.
+
+C'est aussi, en passant, une **troisième face de D289** que la mesure n'avait pas
+vue : après la fusion de #1387, la CI de #1388 est sortie **rouge sur `etat`**
+avec `dettes_ouvertes : 20 écrit dans la barre, 19 dans le tableau`, **sans
+aucun conflit Git** — GitHub annonçait `MERGEABLE`. Un compteur dérivé peut donc
+mentir sans qu'une seule ligne ne s'oppose à une autre, et c'est la CI du
+résultat de fusion qui le dit. Le résolveur ne couvre pas ce cas-là : il faut
+recaler les compteurs après chaque fusion, ce que `format_etat_chantiers` fait
+en une commande.

@@ -71,18 +71,24 @@ def _body(ticker: str | None, isin: str | None, **over: Any) -> dict[str, Any]:
 def _with_db(rows: list[Any], action) -> Any:
     async def _go() -> Any:
         engine = create_async_engine("sqlite+aiosqlite:///:memory:")
-        async with engine.begin() as conn:
-            await conn.run_sync(
-                Base.metadata.create_all,
-                tables=[Transaction.__table__, Universe.__table__],
-            )
-        async with async_sessionmaker(engine, class_=AsyncSession)() as db:
-            db.add_all(rows)
-            await db.commit()
-            try:
+        # D293 : le `finally` est ICI, AUTOUR du bloc de session, et non
+        # dedans. Dedans, `engine.dispose()` fermait la connexion aiosqlite
+        # pendant que la session la tenait encore, et c'est `Session.close`,
+        # au sortir du `async with`, qui levait
+        # `sqlite3.OperationalError: no active connection`. Mesuré :
+        # 13 échecs sur 17 sous SQLAlchemy 2.0.52, 0 sous 2.1.10.
+        try:
+            async with engine.begin() as conn:
+                await conn.run_sync(
+                    Base.metadata.create_all,
+                    tables=[Transaction.__table__, Universe.__table__],
+                )
+            async with async_sessionmaker(engine, class_=AsyncSession)() as db:
+                db.add_all(rows)
+                await db.commit()
                 return await action(db)
-            finally:
-                await engine.dispose()
+        finally:
+            await engine.dispose()
 
     return asyncio.run(_go())
 

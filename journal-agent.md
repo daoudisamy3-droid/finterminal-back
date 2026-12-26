@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 21:45 UTC — pilote local (Sonnet) : F164-2 passe LIVRÉ, PR #1384
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket ni PR ouverts. `front#319` (F164-2) déjà fusionnée à 20:31 UTC, mais la file la disait encore `PRÊT`.
+- **Fait** : PR #1384, `docs/chantiers.md` et `docs/etat-chantiers.json` seuls (559 lots livrés sur 619). Premier essai rouge : j'avais mangé un séparateur de colonne (3 au lieu de 4) ; corrigé, `etat` vert (pytest sauté, docs seules).
+- **Rien fusionné** (mode pilote) : #1384 prête, au pilote.
+- **Suite** : ligne back suivante, puis F165 (dividendes de la fiche) en alternance.
+
 ## 2026-12-26 21:05 UTC — pilote local (Sonnet) : D251, PR #1382 réparée
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ouvert. Deux PR ouvertes : #1381 (D242) verte et propre, #1382 (D251) `dirty`, sans aucun check-run.

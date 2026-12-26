@@ -38,18 +38,33 @@ import pytest
 
 from app.db.database import release_session
 
-# Les huit routes corrigées, et le fichier où chacune vit.
+# Les HUIT routes qui emploient l'aide, et le fichier où chacune vit.
 LIBEREES = {
     "get_risk": "portfolio.py",
     "macro_context": "portfolio.py",
     "get_capital_gains": "portfolio.py",
     "get_dividends_by_country": "portfolio.py",
-    "get_dca_projection": "portfolio.py",
     "list_watchlist": "watchlist.py",
     "watchlist_metrics": "watchlist.py",
     "watchlist_chart": "watchlist.py",
     "watchlist_filings": "watchlist.py",
 }
+
+# **La NEUVIÈME garde sa fermeture en ligne, et c'est CE LOT qui a cédé.**
+# `/dca/projection` est la route où D252 a écrit la fermeture la première
+# fois, et D252 l'a verrouillée PAR TEXTE :
+# `test_la_fermeture_tolere_une_session_ABSENTE` exige `if db is not None:`,
+# `test_la_projection_REND_sa_connexion_avant_le_reseau_et_le_calcul` cherche
+# `await db.close()` avant `compute_eur_series`. Les deux sont tombés sur la
+# première version de ce lot, EN CI et non sur le poste — mon périmètre local
+# filtrait sur `d290` et pas sur `d252`.
+#
+# Le critère C4, posé AVANT la mesure, disait : « si un seul test doit être
+# réécrit pour accommoder le correctif, c'est le correctif qu'on revoit ».
+# Deux devaient l'être. Le comportement est identique dans les deux formes
+# — `release_session(None)` est un no-op — donc rien ne justifiait de toucher
+# aux tests pour gagner une ligne.
+EN_LIGNE = {"get_dca_projection": "portfolio.py"}
 
 # Les cinq nommées plutôt que forcées, et la RAISON de chacune.
 NOMMEES = {
@@ -76,16 +91,40 @@ def _corps(nom: str, fichier: str) -> str:
 
 
 def test_une_SEULE_aide_et_pas_neuf_copies() -> None:
-    """Neuf routes ferment leur session ; une seule ligne décide comment.
+    """Huit routes ferment leur session ; une seule ligne décide comment.
 
     La garde a dû changer deux fois (session absente, puis doublure sans
-    `close`) : à neuf copies, c'étaient dix-huit corrections et une chance sur
-    neuf d'en oublier une.
+    `close`) : à huit copies, c'étaient seize corrections et une chance sur
+    huit d'en oublier une.
+
+    La neuvième, `/dca/projection`, garde sa fermeture en ligne — voir
+    `EN_LIGNE` et sa raison. C'est précisément pour cela qu'un test vérifie
+    qu'elle rend bien sa connexion, par l'autre forme.
     """
     for nom, fichier in LIBEREES.items():
         corps = _corps(nom, fichier)
         assert "await release_session(db)" in corps, f"{nom} ne rend pas sa connexion"
         assert "await db.close()" not in corps, f"{nom} referme à la main au lieu d'employer l'aide"
+
+
+def test_la_route_RESTEE_EN_LIGNE_rend_quand_meme_sa_connexion() -> None:
+    """Céder sur la forme ne doit pas céder sur le fond.
+
+    `/dca/projection` n'emploie pas l'aide, mais elle doit fermer, et fermer
+    AVANT le travail. Sans ce test, « le correctif cède au test » deviendrait
+    un prétexte à ne rien corriger du tout sur cette route.
+    """
+    for nom, fichier in EN_LIGNE.items():
+        corps = _corps(nom, fichier)
+        assert "if db is not None:" in corps
+        assert "await db.close()" in corps
+        assert corps.index("await db.close()") < corps.index("compute_eur_series")
+        # On interdit l'APPEL, pas la mention : le commentaire de la route
+        # nomme `release_session` précisément pour dire pourquoi elle ne
+        # l'emploie pas. Un test qui refuse le mot refuserait l'explication.
+        assert "await release_session(db)" not in corps, (
+            "cette route garde sa forme en ligne : voir EN_LIGNE et D252"
+        )
 
 
 def test_l_aide_tolere_une_session_ABSENTE() -> None:

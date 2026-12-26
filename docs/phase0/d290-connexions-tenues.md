@@ -195,3 +195,51 @@ indentation** de la ligne d'appel, quatre espaces. Il a échoué sur les neuf
 routes d'un coup, ce qui est la bonne façon d'échouer : un test qui se trompe de
 cible **à moitié** aurait été bien plus coûteux. Corrigé en lisant les lignes
 précédentes, et non les octets précédents.
+
+## Post-scriptum — LE CRITÈRE C4 A MORDU, et c'est le correctif qui a cédé
+
+Le lot a d'abord porté la fermeture par l'aide sur **neuf** routes. La CI l'a
+refusé, et elle avait raison :
+
+```
+FAILED tests/test_d252_files_et_reserves.py::test_la_fermeture_tolere_une_session_ABSENTE
+FAILED tests/test_d252_files_et_reserves.py::test_la_projection_REND_sa_connexion_avant_le_reseau_et_le_calcul
+```
+
+**D252 a verrouillé PAR TEXTE la forme de `/dca/projection`** — la route où la
+fermeture a été écrite la première fois. Un test y cherche `if db is not None:`,
+l'autre l'indice de `await db.close()` avant `compute_eur_series`. L'aide est
+comportementalement identique (`release_session(None)` est un no-op), mais elle
+ne porte pas ces deux chaînes.
+
+Le critère C4, posé **avant** la mesure, disait :
+
+> « si un seul test doit être réécrit pour accommoder le correctif, c'est le
+> correctif qu'on revoit ».
+
+Deux devaient l'être. **Donc `/dca/projection` garde sa fermeture en ligne, et
+l'aide sert les huit autres.** Le gain abandonné est d'une ligne ; ce qu'on
+garde, c'est la règle qui empêche de plier un test à un correctif commode. Un
+test de plus vérifie que la route **rend quand même sa connexion, avant le
+travail**, par l'autre forme : céder sur la forme ne doit pas devenir un
+prétexte à ne rien corriger du tout.
+
+### Et pourquoi la CI l'a vu avant moi
+
+Mon périmètre local filtrait sur `-k "… or d290"` et **pas sur `d252`** — alors
+que D252 est précisément le lot dont celui-ci étend le correctif. Le périmètre
+a été choisi sur les noms de routes touchées, pas sur les lots dont le travail
+est repris ; c'est le même défaut, à un étage au-dessus, que l'inventaire dérivé
+oublié après une route neuve.
+
+**La règle qui en sort : le périmètre d'un lot doit inclure les tests du lot
+qu'il prolonge, nommément.** Ici le filtre juste était `or d252 or d290`, et il
+a été ajouté.
+
+### Une troisième correction, et elle est de la même famille
+
+Le test neuf interdisait d'abord le **mot** `release_session` dans le corps de la
+route. Il tombait — parce que le commentaire de la route nomme l'aide
+précisément pour dire pourquoi elle ne l'emploie pas. Un test qui refuse le mot
+refuse l'explication. Il interdit désormais **l'appel**, `await
+release_session(db)`.

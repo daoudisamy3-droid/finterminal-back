@@ -1674,8 +1674,17 @@ async def get_dca_projection(
     # avant les 913 ms de calcul. `Depends(get_db)` la tient jusqu'à la
     # réponse, alors que rien après cette ligne ne touche la base.
     #
-    # `release_session` depuis D290 : la même fermeture était écrite en ligne
-    # ici, et huit autres routes en avaient besoin. Une aide, pas neuf copies.
+    # **CETTE ROUTE GARDE SA FERMETURE EN LIGNE, et c'est D290 qui a cédé.**
+    # L'aide `release_session` est née ici et sert les huit autres routes ;
+    # celle-ci ne l'appelle pas, parce que D252 a VERROUILLÉ PAR TEXTE la
+    # forme de ce bloc : `test_la_fermeture_tolere_une_session_ABSENTE` exige
+    # `if db is not None:` et `test_la_projection_REND_sa_connexion_avant_le_
+    # reseau_et_le_calcul` cherche `await db.close()` avant `compute_eur_series`.
+    # Le critère C4 de D290, posé AVANT la mesure, disait : « si un seul test
+    # doit être réécrit pour accommoder le correctif, c'est le correctif qu'on
+    # revoit ». Deux devaient l'être. Le comportement est identique dans les
+    # deux formes — `release_session(None)` est un no-op — donc rien ne
+    # justifiait de toucher aux tests pour gagner une ligne.
     # Tenue mesurée sur cette route : l'appel réseau, puis 0,913 s de calcul
     # en thread, soit près d'une seconde de connexion prise pour rien.
     #
@@ -1691,7 +1700,8 @@ async def get_dca_projection(
     # route substituent `lambda: None`, parce que `_risk_positions` lit les
     # positions par un chemin qu'ils remplacent entièrement. Une route qui
     # planterait faute de session serait cassée par sa propre doublure.
-    await release_session(db)
+    if db is not None:
+        await db.close()
     try:
         series = await service.compute_eur_series(positions)
     except SourceUnavailableError as e:

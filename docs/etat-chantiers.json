@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 559 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -1021,7 +1021,7 @@
     { "ref": "D279", "type": "dette", "titre": "Pour la famille OAuth, la suite locale n'est pas un garde-fou", "etat": "LIVRÉ", "pr": "#1352", "note": "65 tests sur 155 sont ignorés ici faute de Postgres : la suite disait « tout passe » quand la CI rendait 99 échecs. Garde-fou ajouté, sans base. Et un refus juste ressortait sous une erreur sans rapport, défaut du kit MCP ; les bornes sont intactes." },
     { "ref": "D287", "type": "dette", "titre": "Sécurité : le NOMBRE d'entrées de cache n'est borné par rien", "etat": "BLOQUÉ", "pr": null, "note": "Attend un go : politique d'éviction Redis sur la prod." },
     { "ref": "D288", "type": "dette", "titre": "Un NameError de code sort en « source indisponible »", "etat": "OUVERTE", "pr": null, "note": "Rencontrée pendant D251 : une erreur de code servie comme une panne de fournisseur." },
-    { "ref": "D289", "type": "dette", "titre": "Le pilote écrase-fusionne, donc une pile de branches ment en vert", "etat": "OUVERTE", "pr": null, "note": "Faux vert : GitHub dit MERGEABLE CLEAN sur une pile dont le parent a été écrasé-fusionné." },
+    { "ref": "D289", "type": "dette", "titre": "Le pilote écrase-fusionne, donc une pile de branches ment en vert", "etat": "LIVRÉ", "pr": null, "note": "La mesure réfute les deux moitiés du constat : les branches n'étaient pas empilées (toutes partaient de main), et le facteur est un fichier partagé. Le conflit tient en UNE ligne, un compteur dérivé. Livré : un résolveur qui ne tranche que ce qu'il peut prouver dérivé et refuse tout le reste. La stratégie de fusion du pilote n'est pas touchée." },
     { "ref": "D290", "type": "dette", "titre": "Sécurité : douze routes tiennent leur connexion Postgres pendant un appel réseau", "etat": "PRÊT", "pr": null, "note": "Mesurée par D252 : le réglage de réserve déplace la saturation, il ne raccourcit aucune tenue." },
     { "ref": "D293", "type": "dette", "titre": "Un moteur de test jete sous la session qui le tient", "etat": "LIVRÉ", "pr": null, "note": "Le constat note etait faux dans ses DEUX moities : il echoue aussi en compagnie, et l'ordre n'y est pour rien. La cause est un ordre de fermeture -- dispose() dans un finally place DANS le bloc de session -- et la version ne decide que de la visibilite (13 echecs sous 2.0.52, 0 sous 2.1.10). Un fichier fautif sur 42 a moteur sqlite ; garde transverse paremetree par fichier. 542 tests passent. Et j'ai annonce 85 fichiers pour 42 : le grep comptait le __pycache__, c'est la garde qui l'a dit." },
     { "ref": "D294", "type": "dette", "titre": "Le poste et la CI ne tournent pas sur la meme version de SQLAlchemy", "etat": "OUVERTE", "pr": null, "note": "sqlalchemy[asyncio]>=2.0 sans borne haute : 2.0.52 sur le poste, 2.1.10 en CI. La CI est la plus tolerante, donc un defaut d'ordre de fermeture y reste invisible -- D293 en a trouve un. Trois options a mesurer avant de choisir ; borner une dependance de PRODUCTION n'est pas un lot de test." },

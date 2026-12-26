@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 21:05 UTC — pilote local (Sonnet) : D251, PR #1382 réparée
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ouvert. Deux PR ouvertes : #1381 (D242) verte et propre, #1382 (D251) `dirty`, sans aucun check-run.
+- **Fait** : `main` fusionné dans la branche de #1382. Seul conflit : le compteur « dettes ouvertes » de `docs/etat-chantiers.json` (23 d'un côté, 20 de l'autre) ; rendu par `python -m scripts.format_etat_chantiers` : 22, `--check` d'accord.
+- **CI** : `pytest` et `etat` verts sur `ecdbed34` (pytest : environ 14 min).
+- **Rien fusionné** (mode pilote) : #1381 et #1382 prêtes, au pilote de respecter la fenêtre des crons (D8).
+- **Suite** : première ligne `PRÊT` de la file, en alternant avec le front.
+
 ## 2026-12-26 20:35 UTC — pilote local (Sonnet) : D242, PR #1381 ouverte
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket `arbitrage` ouvert ; `front#319` (F164-2) ouverte à 20:11, CI en cours, le pilote la fusionne. Verrou posé 20:20, retiré à la fin.

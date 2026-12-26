@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-26 22:10 UTC — pilote local (Opus) : D241-2, PR #1387 verte
+
+- **Entrée** : ni `PAUSE`, ni verrou, aucune PR ni ticket ouverts. Dernière livrée = F164-2 (front), donc ligne back : dette D241-2 (avant D290 dans le tableau). Verrou posé 21:40, retiré à la fin.
+- **Mesuré** sur le job du soir (MCP : livre vide en production) : séance d'entrée valorisée 5/5, valeur = coût 5/5 (écart 0,0). Critères poussés avant (`da66af1b`).
+- **Fait** : TWR, drawdown, alpha du livre NETS de frais ; `twr_pct_gross` à côté ; `fees_not_charged` compte au lieu de deviner. 6 tests neufs, 2 assertions changées et justifiées.
+- **CI** : `pytest` et `etat` verts sur `a38518d6`. Rien fusionné (mode pilote).
+- **Note** : branche `dette/d290-connexions-tenues` (critères poussés 21:22) sans PR : D290 déjà entamée par un autre réveil.
+- **Suite** : alternance, F165 (dividendes de la fiche) côté front.
+
 ## 2026-12-26 21:45 UTC — pilote local (Sonnet) : F164-2 passe LIVRÉ, PR #1384
 
 - **Entrée** : ni `PAUSE`, ni verrou, aucun ticket ni PR ouverts. `front#319` (F164-2) déjà fusionnée à 20:31 UTC, mais la file la disait encore `PRÊT`.

@@ -94,6 +94,7 @@ __all__ = [
     "book_levels",
     "build_scorecard",
     "chain_linked_returns",
+    "chain_linked_returns_net",
     "exposed_on",
     "hit_rate_block",
     "horizon_return",
@@ -147,10 +148,18 @@ SCORING_LIBRARY = "finterminal.risk_metrics"
 #: `(1 − f)/(1 + f)` sur toutes les lignes ne change aucun rang).
 FEE_RATE = LIMITS["assumed_fee_rate"]
 
-#: Les grandeurs servies nettes de frais. Le TWR, le drawdown et l'alpha du
-#: livre restent BRUTS : les lignes déjà en place à la première séance chaînée
-#: n'y paieraient jamais leur frais d'entrée, la règle se mesure d'abord (D241-2).
-NET_OF_FEES = ("hit_rate", "hit_rate_vs_benchmark", "mean_realized_return_pct")
+#: Les grandeurs servies nettes de frais. Le livre l'est depuis D241-2 : la
+#: première cohorte paie son achat au premier rendement chaîné, sa séance
+#: d'entrée étant toujours valorisée au coût (mesuré,
+#: `docs/phase0/d241-2-premiere-cohorte.md`).
+NET_OF_FEES = (
+    "hit_rate",
+    "hit_rate_vs_benchmark",
+    "mean_realized_return_pct",
+    "book.twr_pct",
+    "book.drawdown",
+    "book.regression",
+)
 
 
 # --- Le rendement d'une proposition --------------------------------------------
@@ -394,7 +403,7 @@ def book_levels(
 def chain_linked_returns(
     positions: Sequence[Mapping[str, Any]], valuations: Sequence[Mapping[str, Any]]
 ) -> tuple[list[date], list[float]]:
-    """Rendements du livre, CHAÎNÉS sur l'ensemble commun de deux séances.
+    """Rendements BRUTS du livre, chaînés sur l'ensemble commun de deux séances.
 
     `r_t = V_t / (V_{t−1} restreint aux lignes qui continuent + coût des lignes
     qui entrent) − 1`. Une ligne qui entre pèse à son COÛT au dénominateur, une
@@ -403,6 +412,34 @@ def chain_linked_returns(
     C'est la convention mesurée du dépôt — achats au début de séance, ventes à
     la fin — appliquée au livre fictif, et c'est ce qui empêche de lire
     l'activité du comité comme de la performance.
+    """
+    days, returns, _ = chain_linked_returns_net(positions, valuations, 0.0)
+    return days, returns
+
+
+def chain_linked_returns_net(
+    positions: Sequence[Mapping[str, Any]],
+    valuations: Sequence[Mapping[str, Any]],
+    fee_rate: float,
+) -> tuple[list[date], list[float], dict[str, int]]:
+    """Les mêmes rendements chaînés, nets d'un frais `fee_rate` à chaque jambe.
+
+    L'achat pèse `coût × (1 + f)` au dénominateur de sa séance d'entrée, la
+    vente `valeur × (1 − f)` au numérateur de sa séance de sortie — la règle
+    de `realized_return`, si bien qu'un livre d'une seule ligne soldée rend au
+    TWR son rendement réalisé net.
+
+    **La première cohorte** (D241-2) n'a pas de séance d'entrée dans la
+    chaîne : elle est déjà là à la première séance valorisée. Mesuré sur le job
+    (`docs/phase0/d241-2-premiere-cohorte.md`, C1 et C2 à 5 sur 5) : la séance
+    d'entrée est toujours valorisée, et à son coût exact. Une ligne dont la
+    séance `previous` EST la séance d'entrée paie donc son frais au rendement
+    suivant, sur cette valeur — c'est-à-dire sur son coût. À frais nul, la
+    branche rend la valeur de la veille, et le brut ne bouge pas d'un octet.
+
+    Une ligne dont la séance d'entrée (ou de sortie) n'est dans AUCUNE paire
+    chaînée n'a pas de frais devinable : rien n'est prélevé, et elle est
+    COMPTÉE dans le troisième terme rendu, `{"entry": n, "exit": m}`.
     """
     by_position: dict[int, dict[date, float]] = {}
     for row in valuations:
@@ -434,6 +471,9 @@ def chain_linked_returns(
 
     days: list[date] = []
     returns: list[float] = []
+    chained: set[Any] = set()
+    entry_charged: set[Any] = set()
+    exit_charged: set[Any] = set()
     for previous, current in zip(clean, clean[1:]):
         if any(previous < d < current for d in skipped):
             # Un trou entre les deux bornes : le rendement couvrirait une
@@ -442,24 +482,46 @@ def chain_linked_returns(
         exposed_now = [p for p in positions if exposed_on(p, current)]
         numerator = 0.0
         denominator = 0.0
+        entering: set[Any] = set()
+        exiting: set[Any] = set()
         for position in exposed_now:
             pid = position.get("id")
             series = by_position.get(pid, {})
             if current not in series:
                 break
-            numerator += series[current]
+            if position.get("exit_date") == current:
+                numerator += series[current] * (1.0 - fee_rate)
+                exiting.add(pid)
+            else:
+                numerator += series[current]
             if exposed_on(position, previous) and previous in series:
-                denominator += series[previous]
+                if pid not in chained and position.get("entry_date") == previous:
+                    # Première cohorte : `previous` est sa séance d'entrée,
+                    # valorisée au coût (C2) — elle paie son achat ici.
+                    denominator += series[previous] * (1.0 + fee_rate)
+                    entering.add(pid)
+                else:
+                    denominator += series[previous]
             else:
                 cost = costs.get(pid)
                 if cost is None:
                     break
-                denominator += float(cost)
+                denominator += float(cost) * (1.0 + fee_rate)
+                entering.add(pid)
         else:
             if denominator > 0:
                 days.append(current)
                 returns.append(numerator / denominator - 1.0)
-    return days, returns
+                chained.update(p.get("id") for p in exposed_now)
+                entry_charged |= entering
+                exit_charged |= exiting
+
+    exited = {p.get("id") for p in positions if p.get("exit_date") is not None}
+    not_charged = {
+        "entry": len(chained - entry_charged),
+        "exit": len((chained & exited) - exit_charged),
+    }
+    return days, returns, not_charged
 
 
 def _chain_index(
@@ -544,7 +606,11 @@ def _book_block(
     valuations: Sequence[Mapping[str, Any]],
     benchmark_returns: Mapping[date, float],
 ) -> dict[str, Any]:
-    days, returns = chain_linked_returns(positions, valuations)
+    # D241-2 : le TWR, le drawdown et la régression sont NETS des deux frais
+    # (`#1317`), le TWR brut servi à côté. Les séances sont les mêmes dans les
+    # deux chaînes : un frais ne rend jamais une séance incalculable.
+    days, returns, not_charged = chain_linked_returns_net(positions, valuations, FEE_RATE)
+    _, gross = chain_linked_returns(positions, valuations)
     levels, skipped = book_levels(positions, valuations)
     base_day = max((d for d in levels if not days or d < days[0]), default=None)
     index = _chain_index(base_day, days, returns)
@@ -554,6 +620,10 @@ def _book_block(
         "first_session": base_day.isoformat() if base_day else None,
         "last_session": days[-1].isoformat() if days else None,
         "twr_pct": _twr_pct(returns),
+        "twr_pct_gross": _twr_pct(gross),
+        # Les lignes dont la séance d'entrée ou de sortie n'est dans aucune
+        # paire chaînée : leur frais n'est PAS prélevé, et non deviné.
+        "fees_not_charged": not_charged,
         "value_eur": levels[max(levels)] if levels else None,
         "drawdown": drawdown_block(index),
         "regression": _regression_for(days, returns, benchmark_returns),
@@ -705,7 +775,7 @@ def build_scorecard(
                 "fee_basis": "order_amount",
                 "net_of_fees": list(NET_OF_FEES),
                 "gross_suffix": "_gross",
-                "book_returns": "gross_until_D241-2",
+                "book_returns": "net",
                 "decision": "#1317",
             },
         },
@@ -715,10 +785,13 @@ def build_scorecard(
             "de capitalisation réinvestit ses coupons dans son propre cours et "
             "garde donc un avantage que ce lot ne corrige pas.",
             "Frais de courtage supposés : 1 % à l'achat et 1 % à la vente, "
-            "chacun sur le montant de son ordre. Le taux de réussite et le "
-            "rendement moyen réalisé sont nets de ces frais, le brut est servi "
-            "à côté ; le rendement du livre séance par séance est encore brut. "
-            "Aucun écart achat-vente ni impact de marché n'est compté.",
+            "chacun sur le montant de son ordre. Le taux de réussite, le "
+            "rendement moyen réalisé et le rendement du livre séance par séance "
+            "(TWR, drawdown, alpha) sont nets de ces frais, le brut est servi à "
+            "côté. Une ligne dont la séance d'entrée ou de sortie n'est pas "
+            "chaînée ne paie pas ce frais-là, et elle est comptée sous "
+            "`fees_not_charged`. Aucun écart achat-vente ni impact de marché "
+            "n'est compté.",
             "Le livre ne porte que des lignes en euro et en dollar, parce que le "
             "dépôt n'a qu'un seul chemin de change. Une proposition sur une "
             "autre devise est enregistrée et reste en attente d'entrée.",

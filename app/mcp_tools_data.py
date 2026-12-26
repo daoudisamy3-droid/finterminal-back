@@ -3699,7 +3699,10 @@ def register_discovery(server: FastMCP) -> None:
         montant de son ordre (`convention.fees`). `hit_rate`,
         `hit_rate_vs_benchmark` et `mean_realized_return_pct` sont NETS de
         ces frais ; le brut est servi à côté sous le suffixe `_gross`. Le TWR,
-        le drawdown et l'alpha du livre restent bruts (`book_returns`).
+        le drawdown et l'alpha du livre le sont aussi (`book_returns: net`),
+        `book.twr_pct_gross` à côté ; `book.fees_not_charged` compte les
+        lignes dont la séance d'entrée ou de sortie n'est pas chaînée, donc
+        dont le frais n'est pas prélevé.
 
         `caveats` nomme ce que ce livre ne porte pas : aucun écart achat-vente,
         aucun dividende — et la référence est lue en prix elle aussi, donc un

@@ -164,10 +164,14 @@ def test_la_convention_SERT_les_frais_et_ce_qui_en_est_net():
     assert fees["assumed_fee_rate"] == LIMITS["assumed_fee_rate"]
     assert fees["charged_on"] == "buy_and_sell"
     assert fees["fee_basis"] == "order_amount"
+    # D241-2 : le livre séance par séance est net lui aussi, depuis que la
+    # mesure a montré que la première cohorte a toujours sa séance d'entrée
+    # valorisée au coût (`docs/phase0/d241-2-premiere-cohorte.md`).
     assert fees["net_of_fees"] == [
-        "hit_rate", "hit_rate_vs_benchmark", "mean_realized_return_pct"
+        "hit_rate", "hit_rate_vs_benchmark", "mean_realized_return_pct",
+        "book.twr_pct", "book.drawdown", "book.regression",
     ]
-    assert fees["book_returns"] == "gross_until_D241-2"
+    assert fees["book_returns"] == "net"
     assert fees["decision"] == "#1317"
     texte = " ".join(payload["caveats"])
     assert "Aucun frais de courtage" not in texte, "la note « aucun frais » est fausse depuis #1317"
@@ -462,8 +466,18 @@ def test_le_drawdown_porte_sur_l_INDICE_CHAINE_et_pas_sur_la_valeur_du_livre():
         proposals, positions, valuations, {}, as_of=date(2026, 10, 23)
     )["book"]
     assert book["value_eur"] == 1900.0
-    assert book["twr_pct"] == pytest.approx(-10.0)
-    assert book["drawdown"]["max_drawdown_pct"] == pytest.approx(-10.0)
+    assert book["twr_pct_gross"] == pytest.approx(-10.0)
+    # D241-2 : le TWR et le drawdown servis sont NETS. La seconde ligne paie
+    # son achat le 23 (1 000 € × 1,01 au dénominateur) ; la première, dont la
+    # séance d'entrée (le 20) n'est pas valorisée ici, ne paie rien et est
+    # comptée sous `fees_not_charged`.
+    from app.services.fund_limits import LIMITS
+
+    fee = LIMITS["assumed_fee_rate"]
+    net = (0.9 * 1900.0 / (900.0 + 1000.0 * (1 + fee)) - 1.0) * 100
+    assert book["twr_pct"] == pytest.approx(net)
+    assert book["drawdown"]["max_drawdown_pct"] == pytest.approx(net)
+    assert book["fees_not_charged"] == {"entry": 1, "exit": 0}
 
 
 # --- Le scorecard complet ---------------------------------------------------

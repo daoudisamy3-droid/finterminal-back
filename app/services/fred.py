@@ -26,8 +26,9 @@ from typing import Any
 
 import httpx
 
-from app.cache import Cache
+from app.cache import Cache, payload_exceeds
 from app.config import (
+    MAX_CACHED_PAYLOAD_BYTES,
     CACHE_TTL,
     FRED_BASE_URL,
     FRED_RATE_BURST,
@@ -84,6 +85,7 @@ FRED_FREQUENCIES: tuple[str, ...] = (
     "wef", "weth", "wew", "wetu", "wem", "wesu", "wesa", "bwew", "bwem",
 )
 FRED_AGGREGATIONS: tuple[str, ...] = ("avg", "sum", "eop")
+
 # Plafond FRED de `limit` sur `series/observations`.
 FRED_MAX_LIMIT: int = 100_000
 
@@ -261,7 +263,16 @@ class FredClient:
             raise SourceUnavailableError("fred", "réponse non JSON")
 
         if use_cache:
-            await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
+            trop = payload_exceeds(data, MAX_CACHED_PAYLOAD_BYTES)
+            if trop is None:
+                await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
+            else:
+                logger.info(
+                    "fred : %s non mis en cache (%d octets > plafond %d)",
+                    cache_key,
+                    trop,
+                    MAX_CACHED_PAYLOAD_BYTES,
+                )
         return data
 
     @staticmethod

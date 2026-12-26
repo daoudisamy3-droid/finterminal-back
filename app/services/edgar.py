@@ -6,6 +6,7 @@ Mapping ticker → CIK chargé en lazy depuis company_tickers.json et caché.
 
 from __future__ import annotations
 
+import json
 import asyncio
 import logging
 import os
@@ -223,6 +224,31 @@ class EDGARService:
         )
         return table
 
+    @staticmethod
+    def _cache_id(*champs: Any) -> str:
+        """Identifiant de cache SANS AMBIGUÏTÉ pour des champs facultatifs.
+
+        D251 (F59). L'ancienne forme interpolait les champs dans une f-string
+        jointe par deux-points, et `Cache.build_key` met les parts en
+        MAJUSCULES. Un champ absent y devenait `NONE`, exactement comme la
+        valeur `"none"` tapée par un appelant. **Mesuré : deux couples de
+        requêtes sur trois produisaient une clé octet pour octet identique** —
+        chercher le mot « none » dans les dépôts d'Apple servait, et
+        empoisonnait pour 24 heures, l'entrée de la recherche SANS phrase.
+
+        Le troisième couple, lui, ne collisionnait PAS, et la raison mérite
+        d'être dite : écrire `8-K:None:None:0:1` dans la phrase décale le
+        NOMBRE de champs, et deux identifiants de longueurs différentes ne se
+        confondent pas. La faille n'était donc pas une injection de séparateur
+        — c'était la confusion entre l'absence et le mot qui la nomme.
+
+        `json.dumps` tranche les deux d'un coup : un champ absent sérialise en
+        `null` sans guillemets, la chaîne `"none"` AVEC. Les guillemets
+        survivent au passage en majuscules, et la longueur du tableau est
+        portée par sa propre syntaxe.
+        """
+        return json.dumps(list(champs), ensure_ascii=False, separators=(",", ":"))
+
     async def get_cik(self, symbol: str) -> str:
         """Résout le ticker en CIK (10 chiffres, zéros à gauche)."""
         self._ensure_enabled()
@@ -293,9 +319,33 @@ class EDGARService:
         return data
 
     async def get_company_facts(self, symbol: str) -> Any:
+        """Les companyfacts BRUTS, et ils ne vont PAS en cache (D251, F66).
+
+        Mesuré sur un panel de huit émetteurs : le brut pèse **28 fois** la
+        somme de ses deux payloads parsés (médiane 24, JPM à 8,71 Mio contre
+        152 Kio). Chauffer les 7 007 émetteurs du bulk mettrait **30,4 Gio**
+        dans Redis pour une donnée dont la forme utile en pèse un trentième.
+
+        Ce que le cache du brut rapportait, mesuré lui aussi plutôt que
+        supposé : les trois payloads parsés qui le lisent ont **le même TTL de
+        sept jours**, donc son unique bénéfice est le cas « un deuxième parsé
+        devient froid dans la semaine ». Séquence froide complète sur EOG
+        (`fundamentals_long` puis `quarters_10q`) : **2 appels réseau avec le
+        cache du brut, 3 sans — +1 appel, contre 4,16 Mio ramenés à 0,40 Mio,
+        soit 90,4 % de moins.** Un appel SEC de plus par symbole et par
+        semaine, sur un budget de six par seconde, contre près de quatre
+        mégaoctets gardés une semaine : l'arbitrage n'est pas serré.
+
+        Le premier chiffrage de ce coût disait « +0 appel », et il était faux :
+        il comptait les invocations de `_get`, dont l'une était un hit de
+        cache. **C'est le client httpx qu'il faut instrumenter pour compter du
+        réseau**, jamais la fonction qui le précède.
+        """
         cik = await self.get_cik(symbol)
         url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{cik}.json"
-        return await self._get(url, "companyfacts", symbol, "fundamentals")
+        return await self._get(
+            url, "companyfacts", symbol, "fundamentals", skip_cache=True
+        )
 
     async def get_company_facts_by_cik(self, cik: str) -> Any:
         """Companyfacts d'un CIK qu'AUCUN ticker ne désigne dans la table SEC.
@@ -306,7 +356,9 @@ class EDGARService:
         """
         padded = str(cik).zfill(10)
         url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{padded}.json"
-        return await self._get(url, "companyfacts_cik", padded, "fundamentals")
+        return await self._get(
+            url, "companyfacts_cik", padded, "fundamentals", skip_cache=True
+        )
 
     # Version de la DÉCISION de résolution mise en cache (pas du payload).
     # v1 : première version, cf. `app/services/cik_resolution.py`.
@@ -948,7 +1000,9 @@ class EDGARService:
         return await self._get(
             SEC_EDGAR_SEARCH_URL,
             "filings_search",
-            f"{symbol}:{query}:{ciks}:{self._FILINGS_SEARCH_CACHE_VERSION}",
+            self._cache_id(
+                symbol, query, ciks, self._FILINGS_SEARCH_CACHE_VERSION
+            ),
             "filings",
             params={"q": query, "ciks": ciks},
         )
@@ -989,7 +1043,7 @@ class EDGARService:
         return await self._get(
             SEC_EDGAR_SEARCH_URL,
             "filings_search_bounded",
-            f"{symbol}:{query}:{forms}:{start}:{end}:{offset}:{ciks}:v1",
+            self._cache_id(symbol, query, forms, start, end, offset, ciks, "v2"),
             "filings",
             params=params,
         )

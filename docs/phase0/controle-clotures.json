@@ -1,0 +1,543 @@
+{
+ "measured_at": "2026-12-27T15:37:19+00:00",
+ "until": "2026-12-26",
+ "window": 60,
+ "credits_used": 15,
+ "network_errors": 0,
+ "criteria": {
+  "c1_held_roles": [
+   "held"
+  ],
+  "c2_tolerance": 0.001,
+  "c2_min_share": 0.99,
+  "c3_max_one_sided": 2
+ },
+ "per_symbol": {
+  "RIO": {
+   "role": "held",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "RIO"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "RIO",
+     "meta_exchange": "NYSE",
+     "meta_mic": "XNYS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 1.7354302050964776e-08,
+    "abs_rel_p99": 4.615610382785462e-08,
+    "abs_rel_max": 4.615610382785462e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-11-20",
+     "yf": 72.7300033569336,
+     "td": 72.73
+    }
+   }
+  },
+  "EOG": {
+   "role": "held",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "EOG"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "EOG",
+     "meta_exchange": "NYSE",
+     "meta_mic": "XNYS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 1.9244228655068696e-08,
+    "abs_rel_p99": 3.600097564504523e-08,
+    "abs_rel_max": 3.600097564504523e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-12-15",
+     "yf": 135.6300048828125,
+     "td": 135.63
+    }
+   }
+  },
+  "TMDX": {
+   "role": "held",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "TMDX"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "TMDX",
+     "meta_exchange": "NASDAQ",
+     "meta_mic": "XNMS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 2.2705787361410046e-08,
+    "abs_rel_p99": 5.43823817089617e-08,
+    "abs_rel_max": 5.43823817089617e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-11-03",
+     "yf": 67.33999633789062,
+     "td": 67.34
+    }
+   }
+  },
+  "TTAN": {
+   "role": "held",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "TTAN"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "TTAN",
+     "meta_exchange": "NASDAQ",
+     "meta_mic": "XNGS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 2.293161160960011e-08,
+    "abs_rel_p99": 5.43823817089617e-08,
+    "abs_rel_max": 5.43823817089617e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-10-01",
+     "yf": 67.33999633789062,
+     "td": 67.34
+    }
+   }
+  },
+  "AIXA.DE": {
+   "role": "held",
+   "yf_sessions": 254,
+   "yf_currency": "EUR",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "AIXA.DE"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "**symbol** or **figi** parameter is missing or invalid. Please provide a valid symbol according to API documentation: https://twelvedata.com/docs#reference-data",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    },
+    "root_mic": {
+     "params": {
+      "symbol": "AIXA",
+      "mic_code": "XETR"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    }
+   },
+   "covered_by": null,
+   "comparison": null
+  },
+  "NAVN": {
+   "role": "watch",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "NAVN"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "NAVN",
+     "meta_exchange": "NASDAQ",
+     "meta_mic": "XNGS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 1.5006531850492166e-08,
+    "abs_rel_p99": 5.6918084911927735e-08,
+    "abs_rel_max": 5.6918084911927735e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-12-22",
+     "yf": 32.16999816894531,
+     "td": 32.17
+    }
+   }
+  },
+  "6525.T": {
+   "role": "watch",
+   "yf_sessions": 243,
+   "yf_currency": "JPY",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "6525.T"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "**symbol** or **figi** parameter is missing or invalid. Please provide a valid symbol according to API documentation: https://twelvedata.com/docs#reference-data",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    },
+    "root_mic": {
+     "params": {
+      "symbol": "6525",
+      "mic_code": "XJPX"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "This symbol is available starting with the Pro or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    }
+   },
+   "covered_by": null,
+   "comparison": null
+  },
+  "RS": {
+   "role": "watch",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "RS"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "RS",
+     "meta_exchange": "NYSE",
+     "meta_mic": "XNYS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 5.757491150504279e-09,
+    "abs_rel_p99": 1.2516180980526315e-08,
+    "abs_rel_max": 1.2516180980526315e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-12-16",
+     "yf": 390.1199951171875,
+     "td": 390.12
+    }
+   }
+  },
+  "MPWR": {
+   "role": "watch",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "MPWR"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "MPWR",
+     "meta_exchange": "NASDAQ",
+     "meta_mic": "XNGS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 9.238647624698615e-10,
+    "abs_rel_p99": 4.282717958048465e-09,
+    "abs_rel_max": 4.282717958048465e-09,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-10-23",
+     "yf": 1140.1199951171875,
+     "td": 1140.12
+    }
+   }
+  },
+  "KEX": {
+   "role": "watch",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "KEX"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "KEX",
+     "meta_exchange": "NYSE",
+     "meta_mic": "XNYS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 1.935734644797904e-08,
+    "abs_rel_p99": 3.811124482666628e-08,
+    "abs_rel_max": 3.811124482666628e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-11-04",
+     "yf": 128.1199951171875,
+     "td": 128.12
+    }
+   }
+  },
+  "ARDX": {
+   "role": "watch",
+   "yf_sessions": 251,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "ARDX"
+     },
+     "http_status": 200,
+     "network_error": null,
+     "td_status": "ok",
+     "td_code": null,
+     "td_message": null,
+     "meta_symbol": "ARDX",
+     "meta_exchange": "NASDAQ",
+     "meta_mic": "XNMS",
+     "meta_currency": "USD",
+     "sessions": 90
+    }
+   },
+   "covered_by": "yahoo_as_is",
+   "comparison": {
+    "window": [
+     "2026-10-01",
+     "2026-12-24"
+    ],
+    "sessions_yf": 60,
+    "sessions_td": 60,
+    "common": 60,
+    "only_yf": [],
+    "only_td": [],
+    "abs_rel_median": 1.8318472239098327e-08,
+    "abs_rel_p99": 3.973642825894075e-08,
+    "abs_rel_max": 3.973642825894075e-08,
+    "within_tolerance": 60,
+    "share_within_tolerance": 1.0,
+    "worst_session": {
+     "date": "2026-11-06",
+     "yf": 2.880000114440918,
+     "td": 2.88
+    }
+   }
+  },
+  "ISDW.L": {
+   "role": "benchmark",
+   "yf_sessions": 252,
+   "yf_currency": "USD",
+   "forms": {
+    "yahoo_as_is": {
+     "params": {
+      "symbol": "ISDW.L"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "**symbol** or **figi** parameter is missing or invalid. Please provide a valid symbol according to API documentation: https://twelvedata.com/docs#reference-data",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    },
+    "root_mic": {
+     "params": {
+      "symbol": "ISDW",
+      "mic_code": "XLON"
+     },
+     "http_status": 404,
+     "network_error": null,
+     "td_status": "error",
+     "td_code": 404,
+     "td_message": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+     "meta_symbol": null,
+     "meta_exchange": null,
+     "meta_mic": null,
+     "meta_currency": null,
+     "sessions": 0
+    }
+   },
+   "covered_by": null,
+   "comparison": null
+  }
+ },
+ "verdict": {
+  "c1_held_covered": false,
+  "c1_held_uncovered": [
+   "AIXA.DE"
+  ],
+  "c2_agreement": true,
+  "c2_failing": [],
+  "c3_calendar": true,
+  "c3_failing": []
+ }
+}

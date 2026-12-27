@@ -1603,6 +1603,18 @@ def register(server: FastMCP) -> None:
 
         Chaque indicateur porte `unit` (MESURÉE : `millions_usd`,
         `billions_usd`, `percent`…), `frequency` et `history_sampling` :
+        **UN ÉCART N'EST PAS UN TAUX** — les onze séries qui mesurent un
+        écart sur un autre rendement portent `percentage_points`, pas
+        `percent` : les deux écarts de courbe (10-2 et 10-3 mois), les six
+        OAS d'ICE BofA (un option-adjusted spread EST un écart à la courbe
+        du Trésor), les deux écarts Moody's et la prime de terme. Lire
+        « 0,17 percent » sur un écart conduit à 0,17 % DE quelque chose au
+        lieu de 17 points de base. Les points morts d'inflation et le 5y5y
+        restent en `percent` : ils se CALCULENT comme une différence mais se
+        LISENT comme un taux de hausse des prix. **Aucune valeur ne change,
+        seule l'étiquette** ; la variation servie (`change_*_abs`) est elle
+        aussi en points, et `change_*_pct` reste `null` sur toute série de
+        taux.
         l'historique court des séries QUOTIDIENNES est échantillonné à la
         semaine (dernier point), celui des autres est natif.
         `change_*_pct` est `null` sur les taux et spreads : leur variation se

@@ -21,10 +21,15 @@ jours, parce que P21 à P25 ont été ajoutés sans toucher la phrase d'en-tête
 
 | Phase | Lots | Nombre |
 | --- | --- | ---: |
-| Maintenant, en lecture seule | P0, P5, P6, P7, P8, P9, P10, P11, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25 | **21** |
+| Maintenant, en lecture seule | P0, P5, P6, P7, P8, P9, P10, P11, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, **P26, P27, P28, P29** | **25** |
 | Dès la fin de l'Arborescence | P1, P2, P3, P4 | **4** |
 | Bloqué (accord hors code) | P12 | **1** |
-| | **total** | **26** |
+| | **total** | **30** |
+
+> **Mise à jour du 2026-12-27** : la page porte désormais **30 lots** (P0 à P29). P26 à P29 y ont été
+> ajoutés les 19 et 20/12, après cette transcription, et le moteur ne les voyait pas. Ils sont
+> transcrits plus bas, avec la **seconde entrée « P26 »** de la page (l'entrepôt d'analyse DuckDB) :
+> la page donne deux fois le même numéro, ce qui reste à trancher chez elle.
 
 ## Les cinq points tranchés avant tout code
 
@@ -567,6 +572,157 @@ ressources, chacun sur tout son historique, avec source et date de publication, 
 Spécification **S23**.
 **Fini quand** : fiche État complète pour au moins les 40 plus grandes économies, et la
 couverture de chaque indicateur mesurée et affichée.
+
+---
+
+## P26 · Analyse de masse et paniers backtestés — *maintenant*
+
+> Transcrit le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) : le lot a été ajouté à la
+> page le 2026-12-19, **après** la transcription du 2026-12-15 (R95). Il est resté invisible du
+> moteur pendant huit jours.
+
+**Pourquoi** : classer tout l'univers par performance sur n'importe quelle fenêtre et tester une
+règle de panier sur 6 mois à 12 ans, le calcul fait côté back et non dans l'agent.
+
+**Déjà là** : le 19/12/2026, la question « quel panier aurait le mieux performé sur 6 mois » a
+demandé 25 appels `ticker_ohlcv` titre par titre (3 à 9 Ko chacun) et n'a couvert que 25 grandes
+capitalisations sur 305 969 instruments : aucune route transversale de performance n'existe.
+Déjà là : `backtest_family.py` (449 lignes, à ne pas modifier), `bt` + `ffn` retenus (`#1146`),
+S8, S10, S14, S16, FinanceDatabase, plafond MCP de 204 800 octets.
+
+| Candidat | Statut | Ce qu'il apporte |
+| --- | --- | --- |
+| [S24](specs.md#s24--entrepôt-de-prix-en-masse-p26) · Entrepôt de prix en masse | à mesurer | Clôtures ajustées, volumes et titres radiés stockés chez nous. Parquet lu par DuckDB contre table Postgres : choix par la mesure (taille, temps de la requête de référence, mémoire, coût Railway). Vagues : US, puis places Revolut, puis monde. Trou principal : une source gratuite d'historiques de titres radiés. |
+| [S25](specs.md) · `universe_returns` | à analyser | Performance de tout l'univers filtré, liquidité comprise, sur une fenêtre libre, en devise locale et en euros, avec la distribution et les exclusions comptées. Paginé sous le plafond. |
+| [S26](specs.md) · `backtest_rule` | à analyser | Règle de panier (filtres du screener et performances passées), rééquilibrage, pondération, frais et change, point-in-time, fenêtres glissantes, journal des essais et test statistique. Le mode oracle n'est servi que comme borne haute inatteignable. |
+| Outils de calcul en masse à passer en P0 | à vérifier | DuckDB (MIT), Polars (MIT), PyArrow (Apache 2.0), quantstats (Apache 2.0, doublon probable avec ffn). Deux à arbitrer contre l'existant : PyPortfolioOpt ou Riskfolio-Lib, parce que les optimiseurs sont refusés par la doctrine (note pyvar) ; alphalens-reloaded, parce qu'alphalens a déjà été refusé pour ses 24 paquets. Licences à relire dans chaque dépôt. |
+
+**Livrable** : l'entrepôt S24 (vague US), les routes et outils MCP `universe_returns` et
+`backtest_rule`, et `docs/parallele/P26.md` avec les mesures.
+**Fini quand** : la question du 19/12 se répond en deux appels MCP au plus, chacun sous 204 800
+octets, et une règle simple est backtestée en fenêtres glissantes sur 12 ans avec son nombre
+d'essais et son test statistique servis.
+
+**Les « go » que ce lot peut rencontrer** (roadmap, les sept cas) : stocker l'entrepôt sur
+Railway (volume, coût) ou ajouter un service est un cas **hébergement / argent** → la mesure de
+S24 s'arrête à un chiffrage et demande le go avant tout stockage en production.
+
+### La seconde entrée « P26 » de l'artefact : l'entrepôt d'analyse
+
+> **Collision d'identifiant dans la page** : son tableau `LOTS` porte **deux** entrées `P26` à la
+> suite. La seconde est recopiée ici telle quelle ; son numéro reste à trancher dans la page.
+
+**Titre** : Entrepôt d'analyse — toute la donnée du terminal, séance par séance, figée et requêtable.
+
+**Pourquoi** : un socle unique qui range tout l'historique du terminal en tables simples, pour les
+backtests, la bibliothèque de méthodes, l'équipe du fonds et tes analyses.
+
+**Déjà là** : la base Postgres sert l'état du jour aux écrans et au MCP (162 routes, 44 tables,
+19 crons, relevé du 19/12). Beaucoup de données sont lues à la source au moment de la demande et
+ne sont pas gardées. Aucun jeu consolidé ni figé pour la recherche.
+
+| Candidat | Statut | Ce qu'il apporte |
+| --- | --- | --- |
+| Contenant : DuckDB, décidé | à analyser | L'entrepôt est en DuckDB sur des fichiers Parquet. Pas Excel, pas Postgres, pas un Sheet. Excel ne sert qu'aux extraits (dossier exports). La base Postgres reste celle des écrans : l'entrepôt la lit, il ne la remplace pas et n'écrit jamais dedans. Emplacement des fichiers à choisir en P16 ; il doit avoir une copie hors Railway. |
+| Maquette validée par Daoudi le 20/12 | à analyser | Sheet « Entrepôt FinTerminal — maquette des onglets » (artefact `4RUxDuqm4vzUgrrJoNuKNi`, que le moteur ne lit pas) : chaque onglet vert = une table DuckDB, colonnes à reprendre telles quelles, lignes d'exemple réelles (EOG, FINRA, FRED). |
+| Dossier | à analyser | `entrepot/seances_titres/` (partitionné par année et mois) · `entrepot/macro_jours/` · `entrepot/comptes_trimestres/` · `entrepot/evenements/` · `entrepot/instantanes/AAAA-MM/` · `entrepot/exports/` |
+| Table `seances_titres` | à analyser | date, symbole, cloture, var_jour, volume, volume_short_finra, volume_hors_bourse_finra, ratio_short, pe_ttm, statut_halal, connu_le, sources. Le ratio short porte sur le volume hors bourse déclaré à FINRA, pas sur tout le volume : le nom de colonne le dit. |
+| Table `macro_jours` | à analyser | date_valeur, serie, libelle, valeur, unite, publie_le, source. publie_le et la première valeur viennent d'ALFRED (route existante, à stocker). |
+| Table `comptes_trimestres` | à analyser | symbole, fin_periode, depose_le, formulaire, poste, valeur, devise, source. Sans depose_le, une ligne ne sert à aucun backtest. |
+| Tables `evenements` et `instantanes` | à analyser | evenements : date, symbole, type, detail, connu_le, source. instantanes : mois, dossier, tables_figees, lignes, empreinte, cite_par. |
+| Priorité 1 — capturer ce qui se perd | à analyser | Chaque jour, par cron : ratios et multiples du jour (P/E, rendement…), aujourd'hui lus sans être gardés. Aucune source gratuite ne vend ce passé : chaque jour sans capture est perdu. |
+| Priorité 1 — volume short FINRA au-delà d'un an | à analyser | L'API ne garde que 252 séances. Ingérer les fichiers quotidiens du CDN FINRA, depuis août 2018, sans filtre par titre : filtrer à l'ingestion. |
+| Priorité 1 — dates de dépôt des comptes | à analyser | SEC Financial Statement Data Sets (zip trimestriels depuis 2009). Vérifier d'abord si `quarterly_bulk` lit déjà ces jeux ; sinon les ajouter. |
+| Priorité 1 — sociétés sorties de la cote | à analyser | Composition historique du S&P 500 sur GitHub (depuis 1996, licence à vérifier par la grille P0) et FinanceDatabase (MIT, garde les tickers radiés). |
+| Priorité 2 | à analyser | ALFRED stocké ; capture du consensus élargie au-delà des positions et de la watchlist ; capture quotidienne de la volatilité implicite (route existante, lue à la demande). |
+| Photo datée | à analyser | Chaque valeur garde la date à laquelle elle était connue (point-in-time) ; un instantané figé chaque mois, que chaque backtest cite pour être rejoué à l'identique. |
+| Mise à jour | à analyser | Par cron, sans IA ni token : chaque nuit pour le quotidien, à la cadence de la source pour le reste. |
+| Limites écrites | vérifié | Le consensus n'existe que depuis le début de nos captures ; les historiques Yahoo oublient les sociétés disparues (biais du survivant) : chaque table dit depuis quand elle est fiable. |
+| Exports | à analyser | Extraits CSV ou Excel à la demande pour Daoudi, jamais le tout. |
+
+**Livrable** : un entrepôt DuckDB requêtable en SQL, mis à jour seul, avec un instantané mensuel,
+et un outil MCP en lecture seule qui permet à l'équipe du fonds d'y poser des questions. Les neuf
+questions de l'onglet Calculs de la maquette servent de premiers tests.
+**Fini quand** : un backtest de la charte rejoué deux fois sur le même instantané donne exactement
+le même résultat.
+
+**Go** : l'emplacement des fichiers (P16) et une copie hors Railway relèvent du cas
+« hébergement, sauvegardes de production » ; un nouveau cron est un service Railway de plus.
+
+
+---
+
+## P27 · Couche d’analyse : transformer, calculer, montrer, conclure sur l’entrepôt DuckDB — *maintenant*
+
+> Transcrit le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) ; ajouté à la page vers le 2026-12-20 (date non écrite dans la page), après la transcription du 2026-12-15.
+
+**Pourquoi** : Faire parler l’entrepôt P26 : tables dérivées, calculateurs, prévisions honnêtes, visus et conclusions sourcées, avec des outils gratuits. Dépend de P26.
+
+**Déjà là** : Le terminal a déjà des calculs à la demande sur un titre et un historique court : risque, GARCH, étude d’événement, stress tests, DCF. Rien ne tourne sur tout l’univers ni sur toute la profondeur, et aucune conclusion n’est rattachée à un instantané.
+
+| Candidat | Statut | Ce qu'il apporte |
+| --- | --- | --- |
+| 1. Transformer (SQL DuckDB, cron de nuit, sans token) | à analyser | Tables dérivées calculées une fois : rendements par séance, semaine, mois, trimestre, semestre, année ; fenêtres glissantes (moyenne, volatilité, écart standardisé au propre passé du titre) ; rangs et percentiles (titre contre son passé, son secteur, l’univers) ; régime de chaque jour (courbe 10-2 inversée ou non, stress NFCI, inflation en hausse ou en baisse). Les calculs lisent ces tables, plus jamais Yahoo. |
+| 2. Calculateurs | à analyser | Étendre ceux qui existent (risque, GARCH, étude d’événement, stress) à tout l’univers et toute la profondeur. Ajouter : saisonnalité mois par mois et année par année ; performance par régime ; corrélations glissantes ; backtest d’une règle sur instantané ; « que s’est-il passé ensuite » dans les situations semblables. Rapports de performance : QuantStats (Apache 2.0), à passer à la grille P0 avant usage. |
+| 3. Prévoir, honnêtement | vérifié | Jamais un cours cible en point. Seulement : fourchettes (GARCH déjà en place) ; probabilités conditionnelles tirées du passé, toujours écrites sous la forme « sur N situations semblables, X % ont monté à 20 séances, médiane Y, instantané AAAA-MM » ; estimations macro en temps réel déjà servies (GDPNow). Tout modèle validé en walk-forward sur des données qu’il n’a pas vues ; garde-fou McLean & Pontiff (S21) : un signal publié s’affaiblit. |
+| 4. Montrer | à analyser | Six visus de base : grille mois × année colorée par rendement ; courbe base 100 ; bande de percentiles avec le point du jour ; nuage signal contre rendement suivant ; histogramme des issues ; frise d’événements. Rapports rapides hors front : Evidence (MIT, SQL + Markdown, lit DuckDB et Parquet sans serveur), à passer à la grille P0. Les écrans durables restent dans le front. |
+| 5. Conclure | à analyser | L’équipe du fonds (P20) lit l’entrepôt par un outil MCP en lecture seule. Toute conclusion porte quatre éléments : la question, le chiffre, le nombre de cas, l’instantané. Sans eux elle n’est pas publiée. Une note d’analyse mensuelle sort automatiquement. Aucun verdict d’achat. |
+| Témoins gratuits externes | à analyser | Portfolio Visualizer (gratuit : 15 actifs, historique réduit, sans le mois en cours), Koyfin (gratuit : 2 ans de comptes, 1 an d’estimations), graphiques FRED. Servent à recouper nos chiffres, jamais de source. Aucun ne connaît la charte halal ni nos captures. |
+| Premiers tests | à analyser | Les neuf questions de l’onglet Calculs de la maquette P26 (https://claude.ai/artifact/4RUxDuqm4vzUgrrJoNuKNi), dans l’ordre où leurs données deviennent disponibles. |
+
+**Livrable** : Des tables dérivées à jour chaque nuit, une bibliothèque de calculateurs sur tout l’univers, six visus de base, un outil MCP de lecture pour l’équipe du fonds, et une note d’analyse mensuelle sourcée.
+**Fini quand** : Une des neuf questions de la maquette reçoit une réponse avec son chiffre, son nombre de cas et son instantané, et rejouée sur le même instantané elle donne le même chiffre.
+
+---
+
+## P28 · Screener historique et constructeur de paniers d’actions — *maintenant*
+
+> Transcrit le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) ; ajouté à la page vers le 2026-12-20 (date non écrite dans la page), après la transcription du 2026-12-15.
+
+**Pourquoi** : Brancher l’onglet Screener sur l’entrepôt DuckDB (P26) et la couche d’analyse (P27) : filtrer sur le jour et sur l’histoire, tester chaque filtre, puis construire des paniers répartis selon des contraintes, ton portefeuille et des scénarios écrits. Dépend de P26 et P27.
+
+**Déjà là** : Le screener US filtre sur des valeurs du jour (ROE, marges, Piotroski, Altman, ROIC, initiés…) ; le screener monde passe par Yahoo ; « Taille selon la volatilité » répartit déjà en 1/σ avec plafonds ; les écarts sectoriels contre l’ETF de référence existent. Rien n’est historique, rien n’est testé, aucun panier n’est construit.
+
+| Candidat | Statut | Ce qu'il apporte |
+| --- | --- | --- |
+| 1. Filtres jour + histoire | à analyser | Tout filtre lit l’entrepôt. En plus des valeurs du jour : rang du titre dans son propre historique (ex. P/E dans les 20 % les plus bas), Piotroski calculé à la date de dépôt, écart standardisé du ratio short, momentum, régime macro du jour. Chaque écran sauvegardé devient une règle nommée. |
+| 2. Tester chaque filtre | à analyser | Rejouer la règle chaque mois sur les instantanés passés : performance contre ISDW, plus forte baisse, rotation du panier, nombre de titres retenus. Afficher le résultat à côté du filtre. Un filtre qui n’a jamais marché se voit tout de suite. |
+| 3. Construire le panier | vérifié | Répartitions au choix : poids égaux, inverse de la volatilité (existant), parité de risque, variance minimale. Contraintes : charte halal et listes d’exclusion (bloquantes), plafond par ligne et par secteur, devise, liquidité minimale. Préférer des règles simples avec contraintes à une optimisation fine : plus on optimise sur le passé, plus le panier déçoit ensuite. |
+| 4. Partir du portefeuille réel | à analyser | Pour chaque panier : doublons avec les lignes détenues, corrélation avec le portefeuille, écarts sectoriels contre l’indice (existant), effet sur le risque total et sur l’exposition devise. |
+| 5. Scénarios écrits | à analyser | « Ce qu’on pense qui va se passer » = une hypothèse écrite par l’équipe avec une probabilité (ex. taux longs en hausse, 60 %). Le panier est testé sur les périodes passées de même régime. L’hypothèse est notée après coup par le comité (P20). Jamais une prévision de cours. |
+| Règle de décision, confirmée par Daoudi le 20/12 | vérifié | Aucun verdict d’achat. Un panier va d’abord dans le livre fictif (P10), où il est suivi et noté ; Daoudi décide seul ensuite. Chaque panier affiche sa règle, son instantané, son test et ses contraintes. |
+| Nouvelles sources gratuites (grille P0 avant usage) | à analyser | Goyal-Welch : prédicteurs du marché US en annuel, trimestriel et mensuel depuis 1871 (site d’Amit Goyal). Notre Dame SRAF (Loughran-McDonald) : résumés de tous les 10-K/10-Q 1993-2025 avec comptage des mots de sentiment. Survey of Professional Forecasters (Fed de Philadelphie) : prévisions macro trimestrielles depuis 1968, pour mesurer l’erreur des pros. Tiingo (clé gratuite sans carte : 50 requêtes/heure, 1 000/jour, 1 Go/mois) : second fournisseur de cours pour recouper Yahoo, liste de tickers avec dates de début et de fin contre le biais du survivant. |
+
+**Livrable** : Un screener qui filtre sur le jour et l’histoire, un test affiché pour chaque filtre, un constructeur de paniers sous contraintes relié au portefeuille réel, et des scénarios notés — tous les paniers passant par le livre fictif.
+**Fini quand** : Un filtre sauvegardé affiche son test sur instantané ; un panier construit à partir de lui respecte la charte halal et les plafonds, s’inscrit dans le livre fictif, et rejoué sur le même instantané donne la même composition.
+
+---
+
+## P29 · Moteur point-in-time, protocole anti-surapprentissage et suggestion multi-horizons (rapport du 20/12) — *maintenant*
+
+> Transcrit le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) ; ajouté à la page vers le 2026-12-20 (date non écrite dans la page), après la transcription du 2026-12-15.
+
+**Pourquoi** : Feuille de route en 5 phases sur 12 mois, tirée du rapport « FinTerminal : ressources gratuites et feuille de route » apporté par Daoudi le 20/12. Elle encadre P20 et P26 à P28 : d’abord des données datées et un moteur de règles en code pur, ensuite des signaux testés, puis des suggestions en fourchettes, et les agents en dernier, notés seulement en avant.
+
+**Déjà là** : Le consensus est capturé chaque jour depuis le 06/09/2026, les Form 4 et 13F sont datés, et EDGAR companyfacts porte la date de dépôt de chaque chiffre : ce sont trois sources naturellement point-in-time. Il n’y a pas encore de moteur de backtest des règles, de journal de décisions immuable, ni de mesure du surapprentissage.
+
+| Candidat | Statut | Ce qu'il apporte |
+| --- | --- | --- |
+| Règle rouge 1 — ne jamais backtester Claude sur le passé | vérifié | Un modèle de langage « connaît » ce qui s’est passé avant sa date de coupure : rejouer le comité IA sur 2020-2025 donnerait des résultats flatteurs et faux. On backteste uniquement les règles chiffrées, en Python déterministe. Les agents (P20) ne sont évalués qu’en avant, dans le livre fictif. |
+| Phase 0 (0-1 mois) — fondations, rattachée à P26 | à analyser | Table pit_facts (ticker, concept, valeur, période, date de dépôt) alimentée depuis EDGAR companyfacts, avec une route MCP « fondamentaux tels que connus à la date X ». Snapshots quotidiens en Parquet, en ajout seul, de tout ce qui n’est pas révisable ailleurs : consensus, short interest, détenteurs, scores. Macro via les vintages ALFRED. Table decision_log immuable avec une route MCP log_verdict appelée à chaque verdict : date, titre, horizon, probabilité annoncée, fourchette, règles déclenchées, instantané, version des règles et des prompts. Critère : pour 10 titres et 3 dates passées, la route renvoie exactement ce qui était public, vérifié à la main sur 2 ou 3 dépôts 10-K. |
+| Phase 1 (1-3 mois) — moteur de backtest des règles | à analyser | Chaque règle devient une fonction pure (titre, date, données connues à cette date) → score et passe/échoue, avec ses seuils dans un fichier de configuration versionné. Boucle mensuelle, DCA de 150 à 500 €, frais réels, ordre exécuté à la clôture suivante et jamais à celle du signal. Univers incluant les titres sortis de la cote ; sinon univers « watchlist » étiqueté comme biaisé. Walk-forward : calibrer sur 5 ans glissants, tester sur l’année suivante. Deflated Sharpe Ratio et Probability of Backtest Overfitting (PBO) calculés sur toute grille de seuils, avec le nombre d’essais journalisé. Critère : rapport reproductible (même commit = mêmes chiffres), PBO < 0,25, et surperformance hors échantillon après frais face au DCA. Sinon, la conclusion honnête « ces règles n’ajoutent rien » est aussi un résultat. |
+| Phase 2 (3-6 mois) — signaux testés, rattachée à P23 et P27 | à analyser | Un module par signal (révisions à 1 et 3 mois, achats d’initiés opportunistes, accumulation 13F, variation du short interest, F-score, rentabilité brute, momentum 12-1, valorisation relative), avec sa source, son décalage de publication et son papier de référence. Mesure avec alphalens : coefficient d’information par horizon, rendements par quintile, rotation ; résultats dans une table signal_registry. Avant de coder un signal, vérifier dans OSAP et JKP s’il marche, aux États-Unis et en Europe. Attribution du portefeuille réel sur les facteurs French et AQR. Un signal n’entre en production que si son IC est positif et stable sur au moins deux sous-périodes. |
+| Garde-fous signaux (chiffres du rapport, à revérifier dans les papiers originaux avant de figer un seuil) | vérifié | PEAD : quasi disparu sur les grandes capitalisations depuis 2006 (Martineau). F-score : effet concentré sur les petites capitalisations peu suivies, pas sur les méga-caps. Initiés : classer « routinier » un initié qui a traité le même mois les années précédentes et ne garder que les achats opportunistes (Cohen, Malloy, Pomorski). Régimes macro : peu d’épisodes, donc pour dimensionner le risque, jamais pour le timing. Moins on a de données, moins on met de paramètres. |
+| Phase 3 (6-9 mois) — suggestion multi-horizons, rattachée à P28 | à analyser | Classement (LightGBM en walk-forward sur les signaux validés, cible = rendement relatif à 3 et 12 mois, explications SHAP par titre) : un classement, jamais une prévision de cours. Court terme (1-3 mois) : risque et exécution seulement (GARCH, VaR, régime, ordres limites du DCA), aucun signal directionnel. Moyen terme (3-12 mois) : classement avec probabilité calibrée. Long terme (3-10 ans) : qualité, valorisation (DCF inversé, bandes), conformité halal et scénarios. Chaque suggestion affiche une fourchette 10-50-90 et une probabilité de battre le benchmark. Critères : couverture réelle des intervalles à 80 % entre 75 et 85 % hors échantillon ; score de Brier meilleur que le taux de base historique. Taille des positions avec skfolio ou Riskfolio en optimisant la baisse maximale, long seulement, sans levier. |
+| Phase 4 (9-12 mois) — agents, rattachée à P20 | vérifié | Un agent par règle lit les sorties chiffrées du moteur via MCP et rédige explication, contre-arguments et points de vigilance : le chiffre reste celui du moteur. Un avocat du diable est obligatoire avant toute proposition. Chaque sortie va dans decision_log avec la version du prompt et du modèle ; température fixée. Évaluation uniquement en avant, sur 12 à 24 mois de livre fictif, avec score de Brier et courbe de fiabilité : l’agent doit prouver qu’il ajoute de l’information, sinon il reste rédacteur de rapports. Aucun agent ne passe d’ordre. La règle « aucun verdict d’achat, livre fictif d’abord, Daoudi décide » reste valable. |
+| Outils (grille P0 avant installation) | à analyser | À adopter : skfolio (BSD-3, validation croisée native, premier choix pour la taille des positions), alphalens-reloaded et pyfolio-reloaded (forks de Stefan Jansen), quantstats ou empyrical, Riskfolio-Lib (BSD-3, un seul mainteneur), PyPortfolioOpt, Mlfin.py (alternative ouverte aux outils de López de Prado). Avec prudence : vectorbt (Apache 2.0 + Commons Clause), Backtesting.py (AGPL, pour apprendre seulement). À éviter : backtrader (dernière version en avril 2023), mlfinlab (tous droits réservés, pas open source). Inspiration seulement : TradingAgents, Microsoft qlib. À la fréquence mensuelle du terminal, un moteur maison en pandas ou polars de quelques centaines de lignes reste le plus transparent. |
+| Se former (gratuit) | à analyser | QuantConnect Learning Center et BootCamp ; lectures Quantopian archivées (github.com/quantopian/research_public, version Python 3 de QuantRocket) ; code du livre de Stefan Jansen « Machine Learning for Trading » (code MIT, livre payant) ; papiers SSRN : Deflated Sharpe Ratio (2460551), Probability of Backtest Overfitting (2326253), Pseudo-Mathematics and Financial Charlatanism (2308659). Coursera : l’audit gratuit a été remplacé en août 2025 par un aperçu du premier module. |
+| Ce que le terminal peut vraiment apporter | vérifié | D’après le rapport, la prévision de rendement par titre reste très faible, même pour la recherche académique, alors que la prévision du risque est fiable. La valeur réaliste du terminal est d’éviter les erreurs (valorisation extrême, qualité qui se dégrade, révisions en chute, ventes d’initiés opportunistes, non-conformité) et de dimensionner le risque, pas de battre le marché par la prédiction. |
+
+**Livrable** : Une route « telle que connue à la date X », un journal de décisions immuable, un moteur de règles reproductible avec DSR et PBO, une bibliothèque de signaux notés, des suggestions en fourchettes calibrées, et des agents notés en avant seulement.
+**Fini quand** : Phase 0 : pour 10 titres et 3 dates, la route point-in-time rend exactement ce qui était public. Phase 1 : un backtest rejoué au même commit rend les mêmes chiffres, avec sa PBO et sa comparaison au DCA affichées.
+
+**Go à prévoir (P29)** : la phase 4, des agents qui tournent seuls, relève du cas « mise en route automatique de l'équipe du fonds » ; Tiingo (P28) demande un compte à créer par Daoudi.
 
 ---
 

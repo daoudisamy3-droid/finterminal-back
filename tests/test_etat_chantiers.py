@@ -52,6 +52,28 @@ def test_every_state_is_one_of_the_known_words():
         assert row["etat"] in known, f"{row['ref']} porte l'état {row['etat']!r}"
 
 
+def test_every_pr_reference_is_a_string():
+    """Un numéro de PR écrit en ENTIER gèle les annonces du pilote, sans rien casser ici.
+
+    Mesuré le 2026-12-27 : D291 portait `"pr": 1417` au lieu de `"#1417"`. Le
+    fichier restait valide, sa forme et ses compteurs d'accord avec le tableau,
+    la CI verte — et `pilote/moteur.py::_explication` faisait
+    `re.search(r"#(\\d+)", pr or "")` sur un `int`. Résultat : `TypeError`,
+    l'étape d'annonce tombait à CHAQUE tour, `refs_annoncees` n'avançait plus,
+    et plus aucun chantier livré n'était annoncé sur Telegram — six heures et
+    vingt-sept tours, un sur 1 018 lignes.
+
+    Le type d'un champ n'est pas une préférence de style : c'est le contrat que
+    lit un AUTRE programme, et celui-là ne relit pas ce fichier à la main.
+    """
+    for row in _data()["chantiers"]:
+        pr = row.get("pr")
+        assert pr is None or isinstance(pr, str), (
+            f"{row['ref']} porte pr={pr!r} ({type(pr).__name__}) : "
+            'attendu une chaîne comme "#1417", ou `null`'
+        )
+
+
 def _lignes_de_file() -> list[str]:
     chemin = f.ETAT.parent / "chantiers.md"
     return chemin.read_text(encoding="utf-8").splitlines()

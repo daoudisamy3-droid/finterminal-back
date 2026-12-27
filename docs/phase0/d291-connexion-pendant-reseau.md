@@ -57,6 +57,53 @@ cas, la connexion est reprise pour cette seule lecture **et rendue aussitôt** �
 ce qui compte est qu'aucun appel réseau ne parte pendant qu'elle est prise, pas
 que la base soit lue une seule fois.
 
+## Les résultats (mesurés le 2026-12-27, après la pose des critères)
+
+| route | appels réseau avec connexion tenue, AVANT | APRÈS | lectures avant → après |
+|---|---:|---:|---|
+| `get_benchmark` | **41 / 41** | **0 / 41** | 4 → 2 |
+| `get_performance` | **70 / 70** | **0 / 70** | 4 → 2 |
+| `get_relative_valuation` | **11 / 11** | **0 / 11** | 3 → 3 |
+| `sector_fundamentals` | 10 / 18 | **0 / 18** | 2 → 2 |
+| `get_sizing` | 7 / 8 | **0 / 8** | 2 → 2 |
+
+Gels : `d291-connexion-pendant-reseau-avant.json` (code de `main` à `eff4038a`)
+et `-apres.json`.
+
+**C1 — tenu** : zéro sur les cinq routes. Aucune n'était déjà à zéro, donc
+aucune n'a été touchée sans effet mesuré.
+
+**C2 — tenu, après une correction de la MESURE et non du code.** Le premier
+passage donnait une empreinte différente pour `/performance`. Rejoué deux fois
+sur le MÊME code à trois secondes d'écart : seul `computed_at` change, c'est
+l'heure du calcul. La sonde l'écarte désormais de l'empreinte et le dit ; les
+cinq payloads sont alors identiques octet pour octet avant et après. Le relevé
+et la session rendent aussi le même payload de `/benchmark` sur le portefeuille
+réel du 2026-08-23 (`tests/test_d291_connexion_pendant_reseau.py`).
+
+**C3 — tenu** : aucun test existant réécrit (669 passés sur les fichiers qui
+touchent ces routes, D290 et D252 compris).
+
+**C4 — deux lectures ne se remontent pas, et c'est la mesure qui l'a dit.**
+
+- `/benchmark` et `/performance` : les deux seules lectures de leur pile
+  (`transactions`, puis `universe` pour le bloc sectoriel de `/summary`) se
+  remontent en tête. Un relevé (`PortfolioReads`) les fait AVANT le réseau, la
+  route rend sa connexion, et le service lit le relevé au lieu de la base —
+  **ses méthodes ne changent pas**. Effet de bord mesuré : `transactions` était
+  relue TROIS fois par appel, elle l'est une fois.
+- `/sizing` : la file la disait contrainte par l'ordre. **La mesure corrige la
+  file** : la lecture tardive (`universe`, après le risque) ne tenait AUCUN appel
+  réseau — c'étaient les 7 plans de splits de `_risk_positions`, lus AVANT la
+  fermeture de D290, qui partaient connexion tenue. La connexion est maintenant
+  rendue dans `_risk_positions`, entre la lecture et les splits, ce qui corrige
+  aussi `/risk` et `/dca/projection` qui l'appellent.
+- `/relative-valuation` et `/markets/sector-fundamentals` : le secteur de chaque
+  émetteur dépend des CIK que les cadres SEC renvoient, il ne se lit pas avant
+  eux. La connexion est reprise pour cette seule lecture et rendue aussitôt
+  (dans `_sector_distributions`) ; la route de valorisation relative rend la
+  sienne après les pairs et le secteur, avant le cœur EDGAR.
+
 ## Ce que ce lot ne fera pas
 
 - **Aucune écriture, aucune migration, aucun changement de contrat d'API.**

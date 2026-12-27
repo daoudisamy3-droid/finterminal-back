@@ -48,6 +48,7 @@ from sqlalchemy import select
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.db.database import release_session
 from app.db.models import Universe
 from app.exceptions import OutOfCoverageError, TickerNotFoundError
 from app.services import quality, relative_valuation, sec_frames, xbrl_facts
@@ -519,6 +520,12 @@ async def _sector_distributions(
             )
         ).all()
         sectors = {symbol: sector for symbol, sector in rows}
+        # D291 : cette lecture dépend des CIK que les cadres SEC renvoient, elle
+        # ne se remonte pas avant eux. La connexion est donc reprise pour elle
+        # seule et rendue aussitôt : sans cela, `/markets/sector-fundamentals`
+        # gardait sa connexion pendant les cadres de l'exercice précédent et
+        # l'écriture Redis — 10 appels réseau sur 18, mesuré.
+        await release_session(session)
 
     out: dict[str, dict[str, list[float]]] = {}
     # D283 : le même décompte que `shares_change_population`, VENTILÉ par

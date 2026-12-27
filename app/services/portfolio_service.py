@@ -14,6 +14,7 @@ import asyncio
 import logging
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Mapping
 
@@ -751,8 +752,43 @@ def _concentration_by_isin(
     }
 
 
+@dataclass(frozen=True)
+class PortfolioReads:
+    """Tout ce que `/benchmark` et `/performance` lisent en base, lu D'UN COUP.
+
+    D291. Mesuré hors réseau (`scripts/measure_d291_connexion_pendant_reseau.py`) :
+    ces deux routes passaient leur session au service, qui lit `transactions`,
+    appelle le réseau, relit `universe` (le bloc sectoriel de `/summary`), puis
+    rappelle le réseau — **41 appels sur 41** pour `/benchmark`, **70 sur 70**
+    pour `/performance`, partaient avec la connexion tenue. En production,
+    D290 a mesuré **20,27 s** de bout en bout à froid sur `/benchmark`.
+
+    Les deux seules lectures de ces piles sont `_load_transactions` et
+    `load_sector_map` ; ce relevé les fait AVANT le réseau, la route rend sa
+    connexion, et les deux lectures servent ensuite le relevé au lieu de la
+    base. Les méthodes du service ne changent pas : elles reçoivent ce relevé
+    à la place de la session.
+    """
+
+    transactions: tuple[Mapping[str, Any], ...]
+    # Le secteur de CHAQUE ticker de `transactions`, clé = ticker du portefeuille.
+    sectors: Mapping[str, str | None]
+
+
+async def read_portfolio(db: AsyncSession) -> PortfolioReads:
+    """Les deux lectures, et rien d'autre : aucun appel réseau ici."""
+    transactions = await _select_transactions(db)
+    sectors = await load_sector_map(db, [tx["ticker"] for tx in transactions])
+    return PortfolioReads(tuple(transactions), sectors)
+
+
+async def _select_transactions(db: AsyncSession) -> list[dict[str, Any]]:
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    return [tx.to_dict() for tx in result.scalars().all()]
+
+
 async def load_sector_map(
-    db: AsyncSession, tickers: Iterable[str]
+    db: AsyncSession | PortfolioReads, tickers: Iterable[str]
 ) -> dict[str, str | None]:
     """`{ticker PORTEFEUILLE: secteur}`. UNE requête, aucun appel réseau.
 
@@ -776,7 +812,16 @@ async def load_sector_map(
     wanted = list(dict.fromkeys(tickers))
     if not wanted:
         return {}
-    quote_of = {ticker: resolve_quote_ticker(ticker) for ticker in wanted}
+    if isinstance(db, PortfolioReads):
+        # Un ticker absent du relevé n'a jamais été CHERCHÉ : le rendre `None`
+        # le compterait « cherché, pas trouvé », dans la part inconnue. Les
+        # lignes ouvertes viennent toutes de `transactions`, donc ça ne se
+        # produit pas — et si ça se produisait, ça doit se voir.
+        missing = [t for t in wanted if t not in db.sectors]
+        if missing:
+            raise LookupError(f"secteur jamais lu pour {missing}")
+        return {ticker: db.sectors[ticker] for ticker in wanted}
+    quote_of ={ticker: resolve_quote_ticker(ticker) for ticker in wanted}
     rows = (
         (
             await db.execute(
@@ -889,9 +934,14 @@ class PortfolioService:
         self.fx = fx
         self.yfinance = yfinance
 
-    async def _load_transactions(self, db: AsyncSession) -> list[dict[str, Any]]:
-        result = await db.execute(select(Transaction).order_by(Transaction.date))
-        return [tx.to_dict() for tx in result.scalars().all()]
+    async def _load_transactions(
+        self, db: AsyncSession | PortfolioReads
+    ) -> list[dict[str, Any]]:
+        if isinstance(db, PortfolioReads):
+            # Une copie par appel, comme `to_dict` en rendait une : un appelant
+            # qui annote ses lignes ne doit pas annoter celles du suivant.
+            return [dict(tx) for tx in db.transactions]
+        return await _select_transactions(db)
 
     async def _get_quote(self, ticker: str) -> dict[str, Any]:
         """Prix de marché via yfinance, avec de quoi le dater.
@@ -1005,7 +1055,7 @@ class PortfolioService:
         return parse_closes(rows)
 
     async def get_portfolio_history(
-        self, db: AsyncSession, *, until: date | None = None
+        self, db: AsyncSession | PortfolioReads, *, until: date | None = None
     ) -> dict[str, Any]:
         """Courbe de valeur en EUR, une valeur par séance depuis le 1er ordre.
 
@@ -1133,7 +1183,7 @@ class PortfolioService:
         }
 
     async def get_portfolio_benchmark(
-        self, db: AsyncSession, *, valuation_date: date | None = None
+        self, db: AsyncSession | PortfolioReads, *, valuation_date: date | None = None
     ) -> dict[str, Any]:
         """Les mêmes flux, aux mêmes dates, placés dans l'ETF de référence.
 
@@ -1357,7 +1407,7 @@ class PortfolioService:
 
     async def get_portfolio_performance(
         self,
-        db: AsyncSession,
+        db: AsyncSession | PortfolioReads,
         ecb: Any,
         *,
         as_of: date | None = None,
@@ -1589,7 +1639,7 @@ class PortfolioService:
             served_benchmark_twr_pct=bench["twr_cumulative_pct"],
         )
 
-    async def _money_weighted_block(self, db: AsyncSession) -> dict[str, Any]:
+    async def _money_weighted_block(self, db: AsyncSession | PortfolioReads) -> dict[str, Any]:
         """Le XIRR tel que `/summary` le sert — relu, jamais recalculé ici.
 
         **Il sert aussi les DEUX termes dont le MIRR a besoin et que lui seul
@@ -1672,7 +1722,7 @@ class PortfolioService:
         return numerator / denominator
 
     async def get_portfolio_summary(
-        self, db: AsyncSession, *, valuation_date: date | None = None
+        self, db: AsyncSession | PortfolioReads, *, valuation_date: date | None = None
     ) -> dict[str, Any]:
         """Construit le résumé complet du portefeuille en EUR.
 

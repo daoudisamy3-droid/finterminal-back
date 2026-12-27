@@ -429,3 +429,62 @@ d'outils : 49 → **50** (ticker 27 → 28) dans les quatre fichiers de test.
 - Valeurs extrêmes réelles chez les micro-capitalisations (Z″ à −5 000 000,
   accruals à −68 636 sur un actif de quelques milliers de dollars) : servies
   telles quelles, aucune heuristique d'absurdité (doctrine du screener).
+
+<a id="zmijewski"></a>
+<a id="springate"></a>
+<a id="grover"></a>
+
+## Trois modèles de détresse de plus — et cinq qui n'y sont pas (R107)
+
+`CLAUDE.md` n'est pas versionné : ce fichier est l'exemplaire de référence de la
+décision.
+
+Mesures : `docs/phase0/r107-modeles-detresse.md`. Les formules et les
+coefficients sont **recopiés depuis les publications**, jamais le code de
+`FinanceToolkit` — mesuré 15/20 et écarté comme dépendance, son épingle
+`yfinance>=1.6` étant incompatible avec notre `yfinance<0.3`.
+
+| modèle | formule | seuils de référence |
+|---|---|---|
+| **Zmijewski** (1984) | −4,336 − 4,513·(NI/actif) + 5,679·(passif/actif) ± 0,004·(actif courant/passif courant) | 0 |
+| **Springate** (1978) | 1,03·(FdR/actif) + 3,07·(EBIT/actif) + 0,66·(avant impôt/passif courant) + 0,40·(CA/actif) | 0,862 |
+| **Grover** (2001) | 1,650·(FdR/actif) + 3,404·(EBIT/actif) − 0,016·(NI/actif) **+ 0,057** | −0,02 et 0,01 |
+
+### Le signe de Zmijewski est disputé, et il est servi comme tel
+
+Le terme de liquidité porte un coefficient de **0,004**, déclaré non significatif
+dans la publication d'origine, et **les reprises secondaires se contredisent sur
+son signe** : plusieurs écrivent `− 0,004`, d'autres `+ 0,004`.
+
+Le dépôt n'arbitre pas un désaccord de sources par préférence. **Les deux signes
+sont calculés** : `value` porte la variante positive, `value_negative_sign`
+l'autre, et quand les deux placent le score **de part et d'autre du seuil**, la
+`position` sort à **`null`** avec `liquidity_sign_disputed`. Le score reste
+servi — c'est bien un chiffre, et le lecteur doit pouvoir voir de combien le
+désaccord le déplace.
+
+### La constante de Grover n'est pas un détail
+
+**+0,057 fait partie de la formule.** L'omettre déplacerait chaque score de
+0,057, soit **1,9 fois la largeur de la zone grise** (−0,02 à 0,01) : un score
+au milieu de cette zone en sortirait.
+
+### Cinq des huit modèles du lot ne sont PAS servis, et chacun pour une raison
+
+| modèle | ce qui manque |
+|---|---|
+| **CHS** (2008) | capitalisation, volatilité, rendement en excès d'un indice |
+| **Shumway** (2001) | taille relative au marché, rendement en excès, écart-type des résidus |
+| **Taffler** (1983) | un « no-credit interval » qui divise par des charges d'exploitation **journalières** |
+| **Ohlson** (1980) | l'actif déflaté par un **indice de prix du PNB** |
+| **Fulmer** (1984) | **ses neuf coefficients, qu'aucune source consultée ne publie** |
+
+**Aucun n'est approché par un substitut.** Remplacer un rendement en excès par
+autre chose donnerait un nombre qui porte le nom d'un modèle publié sans en être
+un — pire que son absence. Et pour Fulmer, les neuf **termes comptables sont
+disponibles** : c'est la publication qui manque, pas la donnée. Le lot rouvrira
+le jour où elle sera lue, pas avant.
+
+Les deux modèles de marché ne sont pas non plus déplaçables ici par commodité :
+un modèle de marché posé dans un module de scores comptables hériterait d'une
+couverture et d'une date qui ne sont pas les siennes.

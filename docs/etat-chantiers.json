@@ -12,9 +12,9 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 561 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 562 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 18 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 19 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -775,7 +775,7 @@
     { "ref": "R104", "type": "lot", "titre": "P13-5 — GH-11 à GH-31, les sujets GitHub : au plus cinq dépôts par page", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R103**" },
     { "ref": "R105", "type": "lot", "titre": "P8-3 — l'ossature d'une consigne de poste, reprise des deux dépôts retenus", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R98**" },
     { "ref": "R106", "type": "lot", "titre": "P15-3 — le référentiel d'instruments hors ligne, depuis FinanceDatabase", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
-    { "ref": "R107", "type": "lot", "titre": "P23-1 — les huit modèles de détresse absents, formules recopiées", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
+    { "ref": "R107", "type": "lot", "titre": "P23-1 — les huit modèles de détresse absents, formules recopiées", "etat": "LIVRÉ", "pr": "", "note": "Trois modeles servis (Zmijewski, Springate, Grover), cinq nommes avec leur raison. C1 tombe exactement comme predit : Taffler divise par des charges JOURNALIERES, Ohlson deflate par un indice de prix du PNB, CHS et Shumway demandent des entrees de marche. Aucun substitut. C2 replique sur les trois depuis des jeux temoins calcules a la main. FULMER SUSPENDU : ses neuf coefficients ne sont publies par aucune source consultee (S5). Le signe du terme de liquidite de Zmijewski est DISPUTE : les deux sont calcules, la position sort a null quand ils ne s'accordent pas, le score reste servi. C4 REFUTE ma prevision dans le bon sens : Grover 70,5 %, Zmijewski 64,2 %, Springate 49,1 % sur 1 026 emetteurs, contre 9,4 % pour le ROIC temoin -- aucun des trois ne lit les tags de dette courante. Deux corrections : la constante de Grover vaut 1,9 fois la zone grise et non trois, et le mot « faillites » retire du payload sans elargir le test de doctrine. Cache v13 -> v14, et rien ne verrouillait ce bump avant qu'un defi le montre." },
     { "ref": "R108", "type": "lot", "titre": "P22-1 — l'offre et la demande physiques des matières premières, mesurées", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R109", "type": "lot", "titre": "S13-1 — les garde-fous des seize postes, et le jeu d'injection d'instructions", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R110", "type": "lot", "titre": "P13-6 — `goldmansachs/gs-quant` et les dix autres dépôts sortis du tri", "etat": "PRÊT", "pr": "", "note": "PRÊT mais BLOQUÉ PAR R111 : dépendance retournée le 21/12. Cinq des onze candidats sont notés depuis le 15/12 ; les six restants ne sont NOMMÉS nulle part — seul le compte Instagram est connu, et seules les vidéos (R111) peuvent les nommer. « Finova Terminal » n'a aucune trace publique : deux recherches ne rendent que des homonymes. Trouvé en chemin sans être le sujet : FinceptTerminal, terminal libre AGPL-3.0, 34 910 étoiles, avec une édition Enterprise fermée à 15/30/45 $/utilisateur/mois et une édition libre dont le README avoue le coût réel en factures de LLM sans plafond — sixième produit payant caché. Idée seulement, par l'AGPL ET par le payant. Piège évité et nommé : prendre ce dépôt pour le sujet d'IG-22 sur une ressemblance de syllabes." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 06:15 UTC — pilote local (Opus) : F166, macro en points et deux PIB → front#321
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée : R96 (back), donc ligne front : F166.
+- **Mesuré** (MCP, 27/12) : PIB zone euro 1,29 « glissement annuel » contre US 4,30 « trimestriel annualisé », tous deux T3 2026 ; l'identifiant BCE est passé de `I9` (gel de septembre) à `I10`. Le back sert toujours `percent` sur les dix écarts de `/macro/us/extended` (D268 ne les a pas touchés).
+- **Fait** : écarts en points (table qui ne requalifie qu'un `percent`), PIB avec leur mesure et « T3 2026 », dates des tuiles au mois ou au trimestre, Fed Funds « moyenne du mois », « % » et « × » sur la valorisation du marché, variation ON RRP en Md$. 21 tests neufs.
+- **Poste** : build 0, 138/139 `check:*` à 0 (le rouge : le titre Fed Funds épinglé, mis à jour) ; suite relancée 1 393/1 394, le dernier en délai dépassé sous charge (portefeuille, non touché), vert seul ; smoke 0. **CI de front#321 verte** (`verifier`, 07:17 UTC) : prête à fusionner.
+- **À ouvrir côté back** : servir `percentage_points` sur ces dix séries ; la table du front deviendra inerte.
+- **Prochain réveil** : après fusion de front#321, PR back qui passe F166 en `LIVRÉ` (`front#321`) ; puis ligne back : R72-1 (PRÊT après le 28/12) ou la suivante.
+
 ## 2026-12-27 05:10 UTC — pilote local (Sonnet) : #1411 rouge en CI, réparée ; #1412 prête
 
 - **Entrée** : ni `PAUSE` ni ticket `arbitrage`, verrou absent. Deux PR ouvertes : #1412 (F165 `LIVRÉ`, `etat` vert, pytest ignoré car docs seules, `clean`) et #1411 (R104).

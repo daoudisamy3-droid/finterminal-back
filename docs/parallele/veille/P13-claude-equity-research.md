@@ -117,3 +117,47 @@ Rien n'en est porté. Si l'on voulait malgré tout en retenir une miette, ce ser
 - **Provenance non mesurée** : je n'ai pas cherché qui est derrière l'organisation `quant-sentiment-ai`, ni si le README est écrit par un humain. 778 étoiles ne valent pas revue par les pairs.
 - **La transparence sur l'arbitrage** : si l'on avait jugé la porte B ouverte au motif que « une trame de note de recherche est une case », le total aurait tourné autour de **9 à 10 sur 20** (utilité 1/5, licence 3/3, dépendances 3/3, maintenance 2/2, tests et CI 0/2, provenance non mesurée, doublon 0/2, coût réseau 0/1) — soit la tranche « s'inspirer », pas « retenu ». La décision d'écarter ne tient donc pas au barème mais à la porte, et la porte tient à la doctrine : **BUY/SELL/HOLD et fourchette d'allocation imposés.** Le caller peut rouvrir cet arbitrage en connaissance de cause.
 - Le total ci-dessus **n'est pas la note de la fiche** et ne doit pas être cité comme telle : c'est le chiffrage d'une hypothèse écartée.
+
+## Lecture entière par Gitingest — ajoutée le 2026-12-27 (R93)
+
+Cette fiche a été écrite sans le premier des trois outils de la doctrine : elle a
+lu le dépôt **fichier par fichier**. R93 a comblé ce trou. **Le verdict ne bouge
+pas : ÉCARTÉ, porte B fermée** — et la lecture entière retrouve mot pour mot ce
+que la fiche reprochait déjà, le gabarit `**BUY** with $250 price target` dans
+les rapports d'exemple.
+
+```bash
+PYTHONUTF8=1 PYTHONIOENCODING=utf-8 python -m gitingest \
+  https://github.com/quant-sentiment-ai/claude-equity-research -o cer-utf8.txt
+```
+
+Commit lu : `79543f4670087041fa4a2480f9805f377c0e3c41`. **17 fichiers, 32,2k
+jetons, 125 257 octets.**
+
+**Cette fiche nomme chacun des dix-sept fichiers** — jusqu'à
+`scripts/update-star-history.py`, `.github/star-history/stars.json`,
+`config/config.example.json` et les deux rapports d'exemple. Sur un dépôt de cette
+taille, la lecture par `gh api .../contents/` atteint tout, et la lecture entière
+n'a **rien** ajouté à l'inventaire.
+
+Elle a en revanche révélé un défaut de l'outil lui-même. **Sans
+`PYTHONUTF8=1`, Gitingest perd deux fichiers sur dix-sept et annonce quand même
+dix-sept fichiers lus** :
+
+```
+FILE: README.md
+FILE: docs/installation.md
+```
+
+Le README et le fichier d'installation — le premier qu'on lit pour juger un
+dépôt, et celui où une dépendance payante se déclare. Les jetons annoncés passent
+de **27,7k à 32,2k** une fois la variable posée. Mesure et conséquence pour la
+doctrine : `docs/phase0/r93-grille-skills-communaute.md`.
+
+Ce que le README récupéré permet enfin d'affirmer : « **Claude Subscription**:
+Paid subscription required (Pro, Team, or Enterprise) » et « **No API keys
+needed** ». **Aucun produit payant caché** — c'est l'abonnement déjà souscrit, dit
+en clair. La version amputée ne permettait pas de l'écrire.
+
+Aucun code n'a été exécuté, aucun code n'a été recopié, aucun skill n'est
+installé.

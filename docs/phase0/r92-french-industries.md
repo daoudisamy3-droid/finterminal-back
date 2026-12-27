@@ -95,3 +95,153 @@ les scores de qualité, et même raison : un mot sert de garantie dès qu'il est
 - **Aucun rapprochement avec les ETF sectoriels n'est servi**, même en champ
   dérivé. R78 l'a tranché, et un rapprochement « pour information » serait un
   raccordement de fait.
+
+---
+
+# Mesures — 2026-12-27
+
+Protocole poussé au commit `2a545d26`, **avant toute écriture de code**. Deux
+archives lues, 2 s entre les deux, en-tête générique `FinTerminal-research/1.0`,
+aucune coordonnée transmise. Les fichiers sont tombés dans un répertoire vide à
+eux, et aucun code du fournisseur n'a été exécuté.
+
+## Le tableau des prédictions
+
+| critère | ce que j'avais prédit | verdict |
+|---|---|---|
+| **C1** | le millésime a changé | **RÉFUTÉE** |
+| **C2** | le portefeuille le plus lourd tient sous 204 800 octets | confirmée, **23 943** |
+| **C3** | le portefeuille le plus tardif de 48 ne part pas de 1926-07 | confirmée, **1969-07** |
+
+## C1 — le millésime n'a PAS bougé, et c'est contre ma prévision
+
+| | 12 industries | 48 industries |
+|---|---:|---:|
+| HTTP | 200 | 200 |
+| octets | **139 331** | 481 870 |
+| type | `application/x-zip-compressed` | idem |
+| `Last-Modified` | 2026-12-08 21:24:31 | 2026-12-08 21:24:19 |
+| millésime | CRSP **202610** | CRSP **202610** |
+| dernière observation | **2026-10** | **2026-10** |
+| mois | 1 204 | 1 204 |
+| colonnes | 12 | 48 |
+
+R78 avait lu **CRSP 202610** et **2026-10** le 11/12/2026. Seize jours plus tard,
+les deux sont inchangés — alors que les fichiers ont bien été republiés le
+2026-12-08. J'annonçais un changement en invoquant les six semaines de retard
+déjà mesurées ; **le retard ne prédit pas la cadence**. Il y a maintenant près de
+deux mois entre la dernière observation et la lecture, et c'est précisément
+pourquoi le millésime est servi : un lecteur qui compare deux de nos réponses
+doit pouvoir voir qu'elles reposent sur la même base, ou non.
+
+Un écart avec R78 est relevé sans être expliqué : il note « 178 487 octets au
+11/12/2026 » pour « l'archive », nous mesurons **139 331** pour celle des 12
+industries. Les deux chiffres ne portent probablement pas sur le même fichier —
+R78 en a lu seize — et **aucune des deux mesures n'est corrigée sur une
+supposition**.
+
+Le copyright est identique dans les deux fichiers, mot pour mot :
+
+> `Copyright 2026 Eugene F. Fama and Kenneth R. French`
+
+Et **rien d'autre** : aucune condition d'utilisation, comme R78 l'avait tranché.
+
+## C2 — la borne tient, avec deux ordres de grandeur de marge
+
+| | taille servie |
+|---|---:|
+| **le portefeuille le plus lourd (48 industries, `Coal`)** | **23 943 octets** |
+| le plus lourd du découpage en 12 (`Durbl`) | 23 785 octets |
+| l'index du découpage en 12 | **2 227 octets** |
+| l'index du découpage en 48 | 8 285 octets |
+| *plafond* | *204 800* |
+
+1 204 mois tiennent donc **huit fois** sous le plafond. La prédiction est
+confirmée, et R78 l'avait déjà bornée à 21 194 : notre enveloppe ajoute 2 749
+octets de couverture, de millésime et de copyright, ce qui est le prix de ce
+qu'elle promet.
+
+**Ce que la mesure interdit reste interdit** : 10 industries ensemble pèsent
+209 338 octets et 12 en pèsent 251 249. Un découpage entier ne peut donc pas être
+servi avec ses valeurs — d'où l'**index**, qui ne porte que des dates et des
+comptes.
+
+> **Le protocole promettait un 422 ; il y a un index à la place, et c'est mieux.**
+> Il faut le dire plutôt que de le présenter comme prévu : « donne-moi ce
+> découpage » a une réponse juste et bon marché — la liste de ses portefeuilles
+> avec leur profondeur réelle — là où un refus aurait laissé l'appelant deviner
+> les codes. Le refus de servir les **valeurs** d'un découpage entier, lui, est
+> intact : il n'est tout simplement pas exprimable.
+
+## C3 — huit colonnes tardives, là où R78 en nommait quatre
+
+Découpage en 48, début réel de chaque colonne qui ne part pas du fichier :
+
+| colonne | début réel | mois absents **avant** | **après** son début |
+|---|---|---:|---:|
+| **`Hlth`** | **1969-07** | 516 | 0 |
+| `Gold` | 1963-07 | 444 | 0 |
+| `Guns` | 1963-07 | 444 | 0 |
+| `Soda` | 1963-07 | 444 | 0 |
+| **`FabPr`** | **1963-07** | 444 | 0 |
+| `Rubbr` | 1930-07 | 48 | **12** |
+| `Paper` | 1929-07 | 36 | 0 |
+| `PerSv` | 1927-07 | 12 | 0 |
+
+**La prédiction est confirmée** : le plus tardif part de 1969-07, pas de 1926-07.
+Servir « ce portefeuille couvre un siècle » serait faux de **43 ans** sur `Hlth`.
+
+**R78 n'avait pas tort, son énumération était incomplète** — il nomme `Gold`,
+`Guns`, `Soda` (1963-07) et `Hlth` (1969-07), soit les quatre plus tardifs, et
+laisse de côté `FabPr`, `Rubbr`, `Paper` et `PerSv`. Et sa mesure la plus fine
+est **exacte** : « dans 48 et 49, seul `Rubbr` est troué (12 mois) » — c'est
+précisément ce que donne la colonne de droite, et c'est ce qui oblige à compter
+les absences **avant** et **après** le début séparément. Les confondre ferait
+lire 48 trous là où il y en a 12, et ferait disparaître la différence entre « n'a
+pas encore commencé » et « manque au milieu ».
+
+Le découpage en 12, lui, n'a **aucune** colonne tardive et **aucun** trou : c'est
+celui que R78 recommandait, et la mesure le confirme.
+
+## C4 — le copyright est servi, et le mot « licence » n'est nulle part
+
+`copyright` et `vintage` sont dans chaque réponse, dans des champs qui ne
+s'appellent pas `license`. Un test vérifie que ni `license` ni `licence`
+n'apparaissent dans un payload, et que dans la source le mot ne figure que dans
+une phrase qui **dit son absence**.
+
+## C5 — ce qui n'a pas changé
+
+- **Aucune valeur de rendement n'est gelée dans le dépôt.** Les jeux témoins des
+  tests sont écrits à la main, six mois et trois colonnes.
+- **Le lecteur d'archive n'est pas réécrit** : `parse_archive`
+  (`industry_recessions`) est déjà juste, et un test interdit au module neuf
+  d'importer `zipfile` ou de décoder lui-même.
+- **Un seul limiteur pour Dartmouth** : `get_division` partage le client,
+  l'en-tête et `FRENCH_LIMITER` de `get()`. Un limiteur par fournisseur — mais
+  deux limiteurs pour le même fournisseur n'en seraient pas un.
+- **Dégradation gracieuse** : archive muette → 200, `source: "none"` et la raison
+  nommée. 404 seulement sur un découpage ou un portefeuille inconnu, avec la
+  liste des codes.
+- **Aucun changement de schéma, aucune dépendance ajoutée.** Outils MCP : **142 →
+  143** (`list_tools()`), module `data` **86 → 87**, 0 doublon. Huit assertions
+  relevées dans sept fichiers, trouvées **du premier coup** par le balayage par
+  valeur courante **sans filtre**.
+
+## Trois défauts à moi, trouvés par mes propres tests
+
+1. **Une garde bannissait le mot `license` partout dans la source** — elle
+   rougissait sur le docstring qui dit « un champ qui ne s'appelle pas
+   `license` », c'est-à-dire sur la **documentation du défaut au lieu du
+   défaut**. Resserrée sur le payload et sur les noms de champs.
+2. **Une autre bannissait `-99.99`** pour prouver que le lecteur n'était pas
+   réécrit — donc interdisait le commentaire qui explique pourquoi les marqueurs
+   sortent en `null`. Resserrée sur le mécanisme (`zipfile`, `decode(`,
+   `namelist`).
+3. **Et la plus instructive : une tranche de source partait de la PREMIÈRE
+   occurrence de son ancre de fin**, qui se trouve dans le tableau du docstring,
+   **en tête de fichier**. La tranche sortait vide, donc le test passait **à
+   vide** — le faux vert exact que ce dépôt traque, dans la garde censée
+   l'empêcher. C'est la même leçon que D258, D289, R101 et R107, sous une forme
+   de plus : **un test qui balaie un fichier trouve son ancre ailleurs**, et ici
+   il ne gardait plus rien du tout.

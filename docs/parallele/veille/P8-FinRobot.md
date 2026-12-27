@@ -134,3 +134,79 @@ Seuil : ≥ 14 **et** utilité ≥ 3 → **retenu** (17/20, utilité 4).
 - Le schéma GitDiagram est généré par IA. Les deux écarts relevés sont ceux que j'ai pu recouper ; il peut en rester.
 - **Aucune qualité de sortie mesurée** : rien ici ne dit que ces consignes produisent de bonnes analyses, seulement qu'elles sont bien structurées et explicites sur leurs interdits.
 - Rien n'a été modifié, branché ou commité dans `finterminal-back`.
+
+---
+
+## Relecture du 2026-12-27 (R98) — la porte B rouverte, et 111 fichiers perdus
+
+**Cette fiche existait déjà quand R98 a été ouvert**, et la ligne de la file
+disait « jamais mesurés ». Faux : la mesure du 15/12 est ci-dessus. Le même
+défaut qu'en R93, répété au lot suivant — le détail est dans le post-scriptum
+jumeau de `P8-ai-hedge-fund.md`.
+
+### LA PORTE B : LA RELECTURE S'EST TROMPÉE, ET LA FICHE DU 15/12 AVAIT RAISON
+
+C'est le point à retenir de cette relecture, et il est contre elle. R98 a conclu
+**« ÉCARTÉ, porte B fermée »**, au motif que le livrable obligatoire du juge est
+un `BUY` / `HOLD` / `SELL` dont l'abstention est explicitement interdite. Le
+raisonnement a l'air solide, et il est faux pour une raison simple : **la porte B
+juge l'adéquation du dépôt à LA CASE QU'ON SERT, pas la nature de son produit
+fini.** La case P8 demande *la structure des personas* ; ce qu'on en reprend,
+ce sont huit fichiers de consigne et un patron de fabrique. Le juge n'est pas
+repris — la fiche du 15/12 l'écrit déjà noir sur blanc :
+
+> « Le verdict du juge, lui, ne sert pas la case — mais il ne la ferme pas : il
+> sert de contre-exemple nommé. »
+
+Le précédent invoqué par R98 ne s'applique pas : `claude-equity-research` a été
+écarté parce que **le verdict ÉTAIT la chose à reprendre**. Ici il est la pièce
+qu'on laisse. **Le 17/20 et le « retenu » tiennent donc, et ne sont pas
+révisés.**
+
+Ce que la relecture apporte sur ce point est une **formulation**, pas un
+verdict : la contradiction est **interne au dépôt**, et elle mérite d'être dite
+comme telle. Son agent taureau a le droit de rendre une liste d'arguments vide
+(« there is no lower bound… if nothing is supportable, return an empty arguments
+list »), quand son juge n'a pas le droit de ne pas trancher (« There is no
+"review" / "abstain" option », « **Never refuse to call** »). **La couche qui
+rassemble la preuve peut s'abstenir ; celle qui conclut ne peut pas.** C'est
+exactement la ligne de partage entre ce qu'on reprend et ce qu'on laisse.
+
+### Le défaut d'ingestion, et c'est ici qu'il est le plus lourd du dépôt
+
+La lecture du 15/12 s'est faite par `git clone` anonyme (996 fichiers,
+8 983 107 octets) ; celle du 27/12 par gitingest, deux fois, au commit
+`6b1a4f7588b9` :
+
+| | sans `PYTHONUTF8=1` | avec |
+|---|---:|---:|
+| fichiers annoncés | 649 | **649** |
+| erreurs `Error reading file with 'cp1252'` | **111** | **0** |
+| octets | 5 001 028 | **8 186 700** |
+| jetons annoncés | 1,2 M | **1,9 M** |
+
+La commande, et son contrôle — sans lequel rien ne distingue les deux colonnes :
+
+```
+PYTHONUTF8=1 PYTHONIOENCODING=utf-8 python -m gitingest <url> -o <repo>.txt
+grep -c "Error reading file with" <repo>.txt   # doit rendre 0
+```
+
+**Cent onze fichiers remplacés en silence par un message d'erreur, pour le même
+compte annoncé, et 58 % de contenu en moins.** C'est le pire des quatre dépôts
+mesurés (R93 : `pyvar` et `claude-equity-research` ; R98 : celui-ci et
+`ai-hedge-fund`) — **quatre sur quatre**, donc le comportement par défaut de
+l'outil sur cette machine, et non un cas particulier.
+
+Conséquence pour la fiche ci-dessus : **elle n'est pas concernée**, ayant lu par
+`git clone`. C'est même l'enseignement utile — un `git clone` ne perd rien, et
+c'est gitingest qui introduit le défaut.
+
+### Le schéma, recoupé une seconde fois
+
+La fiche du 15/12 relevait déjà que **les huit consignes de poste sont absentes
+du schéma**. La relecture le chiffre : le mot `judge` apparaît **47 fois dans le
+code et zéro fois dans le schéma**, lequel est daté du **2026-11-03** pour un
+dernier commit du **2026-12-24** — sept semaines de retard. S'en tenir au schéma
+aurait fait manquer toute la case P8, et c'est précisément ce que la doctrine
+prévoit quand elle dit de recouper le schéma contre le code.

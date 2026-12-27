@@ -121,3 +121,67 @@ Seuil : ≥ 14 **et** utilité ≥ 3 → **retenu** (18/20, utilité 4).
 - Les 65 121 étoiles ne sont pas un critère de la grille et ne mesurent rien sur la qualité du code ; je les note parce que la fiche d'identité les demande.
 - Le schéma GitDiagram est généré par IA. Les trois écarts relevés plus haut sont ceux que j'ai pu recouper ; il peut en rester.
 - Rien n'a été modifié, branché ou commité dans `finterminal-back`.
+
+---
+
+## Relecture du 2026-12-27 (R98) — deux défauts d'ingestion, et aucune note révisée
+
+**Cette fiche existait déjà quand R98 a été ouvert**, et la ligne de la file
+disait « deux dépôts nommés par le lot P8 et **jamais mesurés** ». C'était faux :
+la mesure du 15/12 est ci-dessus, complète. **Exactement le défaut que R93 avait
+trouvé six jours plus tôt sur les quatre fiches de P13** — et R98 l'a répété au
+lot suivant. La leçon n'est donc pas « vérifier avant d'ouvrir un lot de veille »,
+qui était déjà écrite : c'est qu'**une leçon écrite ne protège de rien tant
+qu'elle n'est pas un contrôle**. Ce qui manque est une garde qui refuse d'ouvrir
+un lot de veille sans avoir listé `docs/parallele/veille/`.
+
+**Aucune note n'est révisée ici.** Le 18/20 ci-dessus tient. Rejouer la grille
+une seconde fois pour faire sortir un autre chiffre serait pire que de ne pas la
+rejouer — c'est la règle que R93 s'était posée, et elle s'applique à son auteur.
+
+### Le `[Binary file]` de `VISION.md` : la fiche du 15/12 avait raison
+
+La relecture a vérifié ce point précis, parce qu'il ressemblait à un défaut
+d'encodage. **Ce n'en est pas un** : `VISION.md` sort en `[Binary file]` avec
+`PYTHONUTF8=1` **comme sans**, à l'identique. Les deux marqueurs de gitingest
+sont distincts et n'ont pas la même cause ; le drapeau ne corrige que le second.
+
+### Le second défaut, lui, se corrige — et il coûtait six fichiers
+
+Mesuré au même commit `4b9a91e472ba`, deux ingestions côte à côte :
+
+| | sans `PYTHONUTF8=1` | avec |
+|---|---:|---:|
+| fichiers annoncés | 136 | **136** |
+| erreurs `Error reading file with 'cp1252'` | **6** | **0** |
+| octets | 990 080 | **1 070 944** |
+
+**Le compte annoncé est le même.** Les six fichiers dont le contenu était
+remplacé par un message d'erreur, à l'intérieur de la sortie :
+
+```
+hedge_fund/README.md
+hedge_fund/tui/home.py
+hedge_fund/tui/paper_view.py
+hedge_fund/tui/shared.py
+hedge_fund/tui/test_paper.py
+hedge_fund/tui/test_paper_view.py
+```
+
+**Un README, une fois de plus.** R93 avait mesuré le même défaut sur
+`claude-equity-research`, où les deux fichiers perdus étaient le README et
+`docs/installation.md`. La commande de la doctrine, corrigée :
+
+```
+PYTHONUTF8=1 PYTHONIOENCODING=utf-8 python -m gitingest <url> -o <repo>.txt
+grep -c "Error reading file with" <repo>.txt   # doit rendre 0
+```
+
+Le `grep` n'est pas décoratif : sans lui, rien ne distingue une ingestion
+complète d'une ingestion amputée.
+
+### Ce que la relecture confirme sans le changer
+
+Le schéma GitDiagram de ce dépôt est produit depuis `4b9a91e` — **le commit même
+qu'ingèrent les deux lectures** — et ses 28 arêtes sont justes sur ce qu'elles
+montrent. C'est le cas favorable : un schéma daté du commit lu.

@@ -92,135 +92,149 @@ portée se mesure, elle aussi.
   acceptation.** Écarté compte autant que retenu — c'est déjà la règle des
   quatre fiches existantes, et un test l'épingle depuis R93.
 
+
 ---
 
-# Résultats, mesurés le 2026-12-27
+# Résultats, mesurés le 2026-12-27 — et le lot s'est trompé deux fois
 
-## Les critères, un par un
+## D'ABORD : LES DEUX FICHES EXISTAIENT DÉJÀ
 
-### C1 — TENUE
+**La ligne de la file disait « deux dépôts nommés par le lot P8 et jamais
+mesurés ». C'était faux.** `docs/parallele/veille/P8-ai-hedge-fund.md` (20 124
+octets, **18/20, retenu**) et `P8-FinRobot.md` (28 191 octets, **17/20, retenu**)
+datent du **15/12/2026**, portent la grille P0 complète, les trois portes, la
+note critère par critère et la liste de ce qui est repris fichier par fichier.
 
-Les deux licences sont explicites et permissives, aucun dépôt n'est archivé :
+**C'est mot pour mot le défaut que R93 avait trouvé six jours plus tôt** — ses
+quatre fiches de P13 existaient déjà, avec leur note et leur verdict. R98 l'a
+répété **au lot suivant**, après l'avoir écrit, documenté et verrouillé par un
+test. La leçon n'est donc pas « vérifier avant d'ouvrir un lot de veille »,
+qui était déjà écrite noir sur blanc : c'est qu'**une leçon écrite ne protège de
+rien tant qu'elle n'est pas un contrôle**. Rien, dans la façon dont un lot de
+veille s'ouvre, n'oblige à lister `docs/parallele/veille/` d'abord.
+
+**Conséquence sur ce lot** : les deux fiches rédigées par R98 ont été
+**supprimées** plutôt que gardées à côté des anciennes, et leurs apports réels
+ont été versés en post-scriptum daté dans les fiches existantes — la forme que
+R93 avait employée. **Aucune note n'a été révisée** : 18/20 et 17/20 tiennent.
+
+## ENSUITE : LA PORTE B DE FINROBOT, OÙ LE LOT S'EST TROMPÉ SUR LE FOND
+
+R98 concluait **« FinRobot ÉCARTÉ, porte B fermée »**, au motif que le livrable
+obligatoire de son juge est un `BUY` / `HOLD` / `SELL` dont l'abstention est
+explicitement interdite. **Le raisonnement est faux**, et la fiche du 15/12
+portait déjà la bonne lecture :
+
+> « Le verdict du juge, lui, ne sert pas la case — mais il ne la ferme pas : il
+> sert de contre-exemple nommé. »
+
+**La porte B juge l'adéquation à LA CASE QU'ON SERT, pas la nature du produit
+fini du dépôt.** La case P8 demande la structure des personas ; ce qu'on en
+reprend, ce sont huit fichiers de consigne et un patron de fabrique de vingt
+lignes. Le juge est la pièce qu'on **laisse**. Le précédent invoqué ne
+s'appliquait pas : `claude-equity-research` a été écarté parce que le verdict
+**était** la chose à reprendre.
+
+**Le 17/20 et le « retenu » tiennent.** Ce que la relecture apporte sur ce point
+est une formulation, pas un verdict : **la contradiction est interne au dépôt**,
+son agent taureau ayant le droit de rendre une liste d'arguments vide quand son
+juge n'a pas le droit de ne pas trancher. C'est exactement la ligne de partage
+entre ce qu'on reprend et ce qu'on laisse.
+
+## CE QUE LE LOT APPORTE RÉELLEMENT : LE DÉFAUT D'INGESTION, MESURÉ DES DEUX CÔTÉS
+
+C1 et C3 ont été tenues, et C3 est le seul apport de fond de ce lot.
+
+### C1 — tenue
 
 | Dépôt | Licence | Archivé | Dernier commit | Étoiles |
 |---|---|---|---|---|
 | `virattt/ai-hedge-fund` | **MIT** | non | 2026-12-08 (`4b9a91e472ba`) | 65 290 |
 | `AI4Finance-Foundation/FinRobot` | **Apache-2.0** | non | 2026-12-24 (`6b1a4f7588b9`) | 8 649 |
 
-Aucun des deux ne tombe dans « idée seulement » pour motif de licence.
+### C3 — tenue sur les deux, et le pire cas est ici
 
-### C2 — TENUE, et plus nettement que prévu
+| Dépôt | fichiers annoncés, sans | avec | **erreurs cp1252, sans** | avec | octets, sans → avec |
+|---|---:|---:|---:|---:|---|
+| `ai-hedge-fund` | 136 | 136 | **6** | 0 | 990 080 → **1 070 944** |
+| `FinRobot` | 649 | 649 | **111** | 0 | 5 001 028 → **8 186 700** |
 
-La prédiction était qu'**au moins un des deux** produit un verdict d'achat.
-**Les deux en produisent**, et l'un l'écrit comme une interdiction de s'abstenir.
+**Le compte annoncé est identique des deux côtés.** Sans le
+`grep -c "Error reading file with"`, rien ne distingue une ingestion complète
+d'une ingestion amputée de 111 fichiers et de 58 % de son contenu.
+
+Les six fichiers perdus sur `ai-hedge-fund` : `hedge_fund/README.md`,
+`hedge_fund/tui/home.py`, `paper_view.py`, `shared.py`, `test_paper.py`,
+`test_paper_view.py`. **Un README, une fois de plus** — R93 avait mesuré le même
+défaut sur `claude-equity-research`, où les deux fichiers perdus étaient le
+README et `docs/installation.md`.
+
+**Quatre dépôts sur quatre** : ce n'est pas un cas particulier, c'est le
+comportement par défaut de l'outil sur cette machine, et **la commande de la
+doctrine le déclenche**.
+
+### Et un second défaut de gitingest, que le drapeau NE corrige PAS
+
+La fiche du 15/12 notait que `VISION.md` sort en `[Binary file]`. La relecture a
+vérifié ce point précis, parce qu'il ressemblait au même défaut : **ce n'en est
+pas un.** Le fichier sort en `[Binary file]` avec `PYTHONUTF8=1` **comme sans**,
+à l'identique. **Les deux marqueurs de gitingest ont des causes distinctes**, et
+le drapeau ne corrige que le second. Un correctif qui aurait été annoncé comme
+réparant « les fichiers perdus » aurait donc été faux d'un cas sur deux.
+
+### C2 — la prédiction était juste sur les faits, fausse sur sa conséquence
+
+La prédiction disait qu'« au moins un des deux produit un verdict d'achat ».
+**Les deux en produisent**, c'est mesuré, et ils se séparent là où ce terminal se
+juge lui-même :
 
 | | `ai-hedge-fund` | `FinRobot` |
 |---|---|---|
-| Vocabulaire de sortie | `bullish` / `neutral` / `bearish`, conviction `[-1, +1]` | **`BUY` / `HOLD` / `SELL`**, conviction `[0, 1]` |
-| L'abstention est-elle permise ? | **OUI, de première classe** : `Signal(value=0.0, metadata.abstained=True)` | **NON, interdite** : « There is no "review" / "abstain" option », « **Never refuse to call** » |
-| Exécution | courtier simulé, « does **not** actually make any trades » | rapport d'analyste |
+| Vocabulaire de sortie | `bullish` / `neutral` / `bearish`, conviction `[-1, +1]` | `BUY` / `HOLD` / `SELL`, conviction `[0, 1]` |
+| L'abstention est-elle permise ? | **OUI, de première classe** : `Signal(value=0.0, metadata.abstained=True)` | **NON, interdite** : « Never refuse to call » |
 
-**C'est la mesure centrale du lot.** Les deux dépôts produisent un verdict, donc
-les deux sont hors doctrine quant au livrable ; mais ils se séparent exactement
-là où ce terminal se juge lui-même : l'un fait de l'abstention un résultat, et
-l'autre l'interdit par écrit.
+**Mais la conséquence que R98 en tirait — fermer la porte B — ne suivait pas**,
+pour la raison dite plus haut. Un fait juste et une conséquence fausse : c'est
+la forme la plus coûteuse d'erreur, parce que la mesure donne confiance dans la
+conclusion.
 
-**Et la contradiction est interne à FinRobot** : son agent taureau a le droit de
-rendre une liste d'arguments **vide** (« there is no lower bound »), tandis que
-son juge n'a pas le droit de ne pas trancher. La couche qui rassemble la preuve
-peut s'abstenir ; la couche qui conclut ne peut pas.
+### C4 — tenue
 
-### C3 — TENUE, sur les deux, et le pire cas est ici
+Aucun code exécuté, aucune dépendance installée, aucun code recopié, dans un
+dossier dédié en lecture seule. Les dépendances payantes sont signalées : pour
+`ai-hedge-fund`, l'unique client de données est `api.financialdatasets.ai`,
+**payant à l'appel** (« Pay Financial Datasets per call with x402 instead of an
+API key », `pyproject.toml`) ; pour `FinRobot`, les quatre clés de fournisseurs
+vivent dans un trousseau **optionnel**, la donnée par défaut étant `yfinance` et
+`edgartools`.
 
-La prédiction était qu'**au moins un** des deux perd des fichiers sans
-`PYTHONUTF8=1`. Les deux en perdent.
+## Le schéma contre le code
 
-| Dépôt | fichiers annoncés, sans | fichiers annoncés, avec | **erreurs cp1252, sans** | avec | jetons, sans → avec |
-|---|---:|---:|---:|---:|---|
-| `ai-hedge-fund` | 136 | 136 | **6** | 0 | 242,7k → **262,7k** |
-| `FinRobot` | 649 | 649 | **111** | 0 | 1,2 M → **1,9 M** |
+La règle « un écart entre GitDiagram et le code tranche pour le code » a mordu
+sur `FinRobot`, et la fiche du 15/12 l'avait déjà relevé — « les 8 consignes de
+poste n'apparaissent nulle part ». La relecture le **chiffre** : le mot `judge`
+apparaît **47 fois dans le code et zéro fois dans le schéma**, lequel est daté du
+**2026-11-03** pour un dernier commit du **2026-12-24**, soit sept semaines de
+retard. Le schéma d'`ai-hedge-fund`, lui, est produit depuis `4b9a91e` — le
+commit même qui a été ingéré — et ses 28 arêtes sont justes.
 
-**Le compte annoncé est identique des deux côtés.** Sans le `grep`, rien ne
-distingue une ingestion complète d'une ingestion amputée de 111 fichiers et de
-58 % de son contenu.
+## Bilan honnête de ce lot
 
-**Quatre dépôts sur quatre, maintenant** : R93 avait mesuré le défaut sur
-`pyvar` et `claude-equity-research`, R98 le mesure sur ces deux-là. La leçon de
-R93 n'était pas un cas particulier — **c'est le comportement par défaut de
-l'outil sur cette machine**, et la commande de la doctrine le déclenche.
+Les trois critères ont été écrits et poussés au commit `888a2b4d` **avant toute
+lecture** : c'est la seule chose que ce lot a faite dans le bon ordre, et c'est
+ce qui rend l'aveu ci-dessus vérifiable plutôt que gracieux.
 
-### C4 — TENUE
+**Ce qu'il apporte** : le défaut d'ingestion mesuré sur deux dépôts de plus, la
+distinction entre les deux marqueurs de gitingest, le chiffrage de l'écart
+schéma/code, et la formulation de la contradiction interne de FinRobot.
 
-Aucun code exécuté, aucune dépendance installée, aucun code recopié. Les deux
-ingestions ont été faites dans un dossier dédié (`ingest98/`), lecture seule.
-Aucune des quatre notes de R93 n'a été retouchée. Les dépendances payantes sont
-signalées en tête de chaque porte A.
+**Ce qu'il a coûté** : deux fiches écrites en doublon de fiches existantes, et un
+verdict erroné sur la porte B, l'un et l'autre corrigés avant publication.
 
-## Ce que la règle de décision a changé
-
-**« Un écart entre GitDiagram et le code tranche pour le code. »** Elle a mordu,
-et elle a sauvé la conclusion du lot.
-
-Le schéma de FinRobot est daté du **2026-11-03**, soit **sept semaines avant le
-dernier commit**. Il voit les trois générations et `engine/orchestrator.py`
-existe là où il l'annonce — mais il s'arrête à « Lead agent → Research
-pipelines » et **ne nomme aucun des huit agents du moteur**. Le mot `judge`
-apparaît **47 fois dans le code** et **zéro fois dans le schéma**.
-
-Autrement dit : **le schéma manque précisément ce que ce lot cherchait.** S'en
-tenir à lui aurait rendu une fiche disant que FinRobot est un pipeline de
-recherche, sans voir ni le débat contradictoire, ni l'interdiction de
-s'abstenir, c'est-à-dire sans voir le motif qui l'écarte.
-
-Le schéma de `ai-hedge-fund`, lui, est produit depuis `4b9a91e` — **le commit
-même qui a été lu ici** — et il est juste sur ses 28 arêtes.
-
-## Les deux notes
-
-| Dépôt | Note | Porte A | Porte B | Porte C | Décision |
-|---|---|---|---|---|---|
-| `virattt/ai-hedge-fund` | **15 / 20** | fermée sur la donnée | fermée sur le livrable | MIT | **RETENU — structure seulement** |
-| `AI4Finance-Foundation/FinRobot` | **15 / 20** | **ouverte** | **FERMÉE** | Apache-2.0 | **ÉCARTÉ** |
-
-**Deux notes identiques, deux décisions opposées.** C'est exactement ce que la
-règle écrite avant la mesure annonçait : *une note mesure l'intérêt, les portes
-décident.* FinRobot a la meilleure porte A des deux — données gratuites par
-défaut, `yfinance` et `edgartools`, les clés payantes reléguées à un trousseau
-optionnel — et c'est pourtant lui qui est écarté.
-
-## Ce que le lot rapporte, et ce qu'il refuse
-
-**Quatre règles retenues, par transcription** :
-
-1. **Un modèle n'écrit aucun chiffre lui-même** ; il cite un identifiant de
-   preuve et la couche de rendu remplit la valeur (FinRobot). La garantie la plus
-   forte contre un nombre inventé que la veille ait produite.
-2. **Un avis déclare son horizon, et il est jugé à cet horizon-là**
-   (`ai-hedge-fund`). Nouveau : notre `fund_committee` n'attache aucun horizon à
-   un avis, donc rien ne dit à quelle échéance il serait jugé.
-3. **Une affirmation de valorisation nomme l'hypothèse porteuse** derrière son
-   chiffre, faute de quoi elle est tautologique (FinRobot). Nouveau : `/dcf` sert
-   ses hypothèses, mais rien n'oblige un commentaire à les nommer.
-4. **Une donnée cassée ne devient jamais un avis neutre** (`ai-hedge-fund`).
-   Confirmation d'une règle que nous avons déjà sur quatre chemins.
-
-**Et refuse** : la donnée de `ai-hedge-fund` (payante à l'appel, option de
-paiement crypto), le livrable des deux (un verdict d'achat), et tout code de
-l'un comme de l'autre.
-
-## Le défaut que ce lot n'a pas commis, et pourquoi il faut le dire
-
-Le défaut récurrent de ce chantier est **la conclusion écrite avant la mesure**.
-Ici, trois prédictions ont été écrites et poussées (`888a2b4d`) avant la moindre
-lecture, et les trois sont tombées du bon côté — mais **deux ont été plus
-sévères que prévu** (les deux dépôts produisent un verdict, les deux perdent des
-fichiers), et aucune n'a été relâchée après coup.
-
-En revanche, **le protocole s'est trompé sur le nom de ses propres portes** : il
-annonçait « porte A = licence, porte B = verdict », alors que la grille en
-service depuis les quatre fiches de R93 est **A = clé et coût, B = adéquation au
-cas, C = licence**. La grille réelle a été reprise telle quelle et le protocole
-n'a pas été réécrit pour masquer l'écart. **C'est la cinquième fois qu'un
-protocole de ce chantier décrit de mémoire un état qu'il n'a pas relu** — et la
-leçon est la même qu'en R91 : *une contrainte citée n'est pas une contrainte
-mesurée*, y compris quand la contrainte est la sienne.
+**Et les deux défauts ont la même racine** : *une contrainte citée n'est pas une
+contrainte mesurée.* Le protocole a nommé ses propres portes de mémoire
+(« A = licence, B = verdict ») au lieu de relire la grille en service, et c'est
+cette lecture de mémoire qui a produit le verdict faux. La même phrase a été
+écrite en R91, puis en R93, puis ici. **Tant qu'elle reste une phrase et non un
+contrôle, elle se répétera** — et la garde qui manque est nommée : refuser
+d'ouvrir un lot de veille sans avoir listé `docs/parallele/veille/`.

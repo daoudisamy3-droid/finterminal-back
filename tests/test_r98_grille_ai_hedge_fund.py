@@ -1,11 +1,11 @@
-"""R98 — les deux depots passes a la grille, et ce que les mesures epinglent.
+"""R98 — ce que la relecture du 27/12 a mesure, et les DEUX erreurs du lot.
 
-Ce fichier ne teste pas du code : il verrouille des MESURES ecrites dans trois
-documents. Un lot de veille dont les chiffres peuvent etre effaces sans qu'un
-test tombe n'est pas un lot mesure, c'est un lot raconte.
+Ce fichier ne teste pas du code : il verrouille des MESURES, et surtout deux
+aveux. Un lot qui s'est trompe et dont l'aveu peut etre efface sans qu'un test
+tombe n'a rien appris -- c'est le defaut meme que ce lot documente.
 
-La prose de ce depot est coupee a 80 colonnes : toute phrase un peu longue
-traverse un retour a la ligne. D'ou `_plat`, deja necessaire en R93.
+La prose du depot est coupee a 80 colonnes : toute phrase un peu longue traverse
+un retour a la ligne. D'ou `_plat`, deja necessaire en R93.
 """
 
 from pathlib import Path
@@ -14,8 +14,9 @@ import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
 MESURES = RACINE / "docs" / "phase0" / "r98-grille-ai-hedge-fund.md"
-FICHE_AHF = RACINE / "docs" / "parallele" / "veille" / "P13-ai-hedge-fund.md"
-FICHE_FR = RACINE / "docs" / "parallele" / "veille" / "P13-finrobot.md"
+VEILLE = RACINE / "docs" / "parallele" / "veille"
+FICHE_AHF = VEILLE / "P8-ai-hedge-fund.md"
+FICHE_FR = VEILLE / "P8-FinRobot.md"
 
 
 def _plat(chemin: Path) -> str:
@@ -23,219 +24,229 @@ def _plat(chemin: Path) -> str:
     return " ".join(chemin.read_text(encoding="utf-8").split())
 
 
-def test_les_trois_documents_existent():
-    for chemin in (MESURES, FICHE_AHF, FICHE_FR):
-        assert chemin.exists(), f"document absent : {chemin}"
-        assert chemin.stat().st_size > 3000, f"document trop court : {chemin}"
-
-
 # --------------------------------------------------------------------------
-# La doctrine des trois outils, dans CHAQUE fiche
+# LE DEFAUT CENTRAL DU LOT : les fiches existaient deja
 # --------------------------------------------------------------------------
 
-@pytest.mark.parametrize("fiche", [FICHE_AHF, FICHE_FR])
-def test_chaque_fiche_porte_les_trois_outils_de_la_doctrine(fiche):
-    plat = _plat(fiche)
-    assert "Gitingest" in plat, "le premier outil de la doctrine n'est pas nomme"
-    assert "gitdiagram.com/" in plat, "le schema n'est pas cite par son URL"
-    assert "gh api" in plat, "la fiche d'identite n'est pas attribuee a `gh api`"
+def test_le_lot_n_a_PAS_cree_de_fiche_en_doublon():
+    """Le coeur de l'affaire : une seule fiche par depot, celle du 15/12.
 
-
-@pytest.mark.parametrize("fiche", [FICHE_AHF, FICHE_FR])
-def test_chaque_fiche_nomme_le_commit_lu(fiche):
-    """Une lecture qui ne dit pas ce qu'elle a lu ne se rejoue pas."""
-    plat = _plat(fiche)
-    assert "Commit lu" in plat
-    assert ("4b9a91e472ba" in plat) or ("6b1a4f7588b9" in plat)
-
-
-@pytest.mark.parametrize("fiche", [FICHE_AHF, FICHE_FR])
-def test_chaque_fiche_jure_n_avoir_rien_execute(fiche):
-    plat = _plat(fiche)
-    assert "n'a été exécuté" in plat, (
-        "l'interdit central de la doctrine de Daoudi -- ne jamais lancer le code "
-        "d'un depot ingere -- doit etre affirme dans la fiche, pas seulement tenu"
+    R98 en avait ecrit deux de plus sous le prefixe P13. Elles ont ete
+    supprimees et leurs apports verses en post-scriptum. Ce test interdit
+    qu'elles reviennent -- par ce nom-la ou par un autre prefixe.
+    """
+    noms = {p.name.lower() for p in VEILLE.glob("*.md")}
+    doublons = {n for n in noms
+                if ("ai-hedge-fund" in n or "finrobot" in n)
+                and not n.startswith("p8-")}
+    assert not doublons, (
+        f"fiche(s) en doublon des fiches P8 du 15/12 : {sorted(doublons)}"
     )
 
 
+def test_les_deux_fiches_du_15_12_sont_la_avec_leur_note():
+    plat_a, plat_f = _plat(FICHE_AHF), _plat(FICHE_FR)
+    assert "retenu (18/20)" in plat_a
+    assert "retenu (17/20)" in plat_f
+    assert "15/12/2026" in plat_a and "15/12/2026" in plat_f
+
+
+def test_le_document_de_mesures_avoue_que_les_fiches_existaient():
+    plat = _plat(MESURES)
+    assert "LES DEUX FICHES EXISTAIENT DÉJÀ" in plat
+    assert "jamais mesurés" in plat, "la phrase fausse de la file doit etre citee"
+    assert "C'était faux" in plat
+
+
+def test_l_aveu_nomme_le_lot_qui_avait_DEJA_trouve_ce_defaut():
+    """Repeter un defaut qu'on vient de documenter est l'information utile."""
+    plat = _plat(MESURES)
+    assert "R93" in plat
+    assert "au lot suivant" in plat
+
+
+def test_la_lecon_est_qu_une_lecon_ecrite_n_est_pas_un_controle():
+    plat = _plat(MESURES)
+    assert "une leçon écrite ne protège de rien tant qu'elle n'est pas un contrôle" in plat
+    assert "lister `docs/parallele/veille/`" in plat, (
+        "la garde qui manque doit etre NOMMEE, sinon l'aveu ne sert a rien"
+    )
+
+
+@pytest.mark.parametrize("fiche", [FICHE_AHF, FICHE_FR])
+def test_chaque_fiche_porte_le_post_scriptum_date(fiche):
+    plat = _plat(fiche)
+    assert "Relecture du 2026-12-27 (R98)" in plat
+
+
+def test_aucune_note_n_a_ete_revisee():
+    plat = _plat(MESURES)
+    assert "Aucune note n'a été révisée" in plat
+    plat_f = _plat(FICHE_FR)
+    assert "ne sont pas\nrévisés" in FICHE_FR.read_text(encoding="utf-8") \
+        or "ne sont pas révisés" in plat_f
+
+
 # --------------------------------------------------------------------------
-# LA COMMANDE CORRIGEE. Le piege de R93 : la seule VARIABLE est aussi citee
-# dans la prose, donc une garde qui la cherche n'importe ou ne prouve rien.
-# On epingle la commande ENTIERE, et le controle qui l'accompagne.
+# LA SECONDE ERREUR : la porte B, et pourquoi la fiche du 15/12 avait raison
 # --------------------------------------------------------------------------
 
-def test_la_commande_d_ingestion_porte_le_drapeau_mesure_par_r93():
+def test_l_erreur_sur_la_porte_b_est_ecrite_et_non_effacee():
+    plat = _plat(MESURES)
+    assert "LA PORTE B DE FINROBOT, OÙ LE LOT S'EST TROMPÉ SUR LE FOND" in plat
+    assert "Le raisonnement est faux" in plat
+
+
+def test_la_regle_qui_corrige_l_erreur_est_enoncee():
+    """Sans cette phrase, l'aveu n'apprend rien a la prochaine fiche."""
+    for chemin in (MESURES, FICHE_FR):
+        plat = _plat(chemin)
+        assert "la case qu'on sert" in plat.lower(), (
+            f"{chemin.name} : la porte B juge l'adequation A LA CASE, pas la "
+            "nature du produit fini du depot"
+        )
+
+
+def test_la_citation_du_15_12_qui_avait_raison_est_reprise():
+    for chemin in (MESURES, FICHE_FR):
+        plat = _plat(chemin)
+        assert "sert de contre-exemple nommé" in plat
+
+
+def test_le_precedent_mal_invoque_est_nomme_et_distingue():
+    plat = _plat(MESURES)
+    assert "claude-equity-research" in plat
+    assert "le verdict" in plat and "la chose à reprendre" in plat
+
+
+def test_la_contradiction_interne_de_finrobot_reste_nommee():
+    """Le seul apport de R98 sur ce point : une formulation, pas un verdict."""
+    plat = _plat(FICHE_FR)
+    assert "Never refuse to call" in plat
+    assert 'There is no "review" / "abstain" option' in plat
+    assert "there is no lower bound" in plat
+
+
+# --------------------------------------------------------------------------
+# L'APPORT REEL : le defaut d'ingestion, et ses DEUX marqueurs distincts
+# --------------------------------------------------------------------------
+
+def test_la_commande_d_ingestion_porte_le_drapeau_mesure():
     plat = _plat(FICHE_AHF)
     assert "PYTHONUTF8=1 PYTHONIOENCODING=utf-8 python -m gitingest" in plat, (
-        "la commande doit porter PYTHONUTF8=1 EN TETE : sans lui, Gitingest "
-        "remplace en silence le contenu de certains fichiers"
+        "la commande entiere doit etre epinglee : la seule VARIABLE est aussi "
+        "citee dans la prose, donc une garde qui la cherche ne prouve rien"
     )
 
 
 def test_le_controle_du_defaut_est_une_commande_et_non_une_intention():
-    for chemin in (FICHE_AHF, MESURES):
+    for chemin in (FICHE_AHF, FICHE_FR, MESURES):
         plat = _plat(chemin)
         assert 'grep -c "Error reading file with"' in plat, (
-            f"{chemin.name} : le controle doit etre la COMMANDE qui mesure le "
-            "defaut, pas une phrase qui le decrit"
+            f"{chemin.name} : le controle doit etre la COMMANDE qui mesure"
         )
 
 
-def test_le_compte_annonce_est_identique_des_deux_cotes_et_c_est_dit():
-    """Le fait central : rien ne distingue les deux ingestions sans le grep."""
+def test_le_defaut_cp1252_est_chiffre_sur_les_deux_depots():
+    plat = _plat(MESURES)
+    assert "| `ai-hedge-fund` | 136 | 136 | **6** | 0 |" in plat
+    assert "| `FinRobot` | 649 | 649 | **111** | 0 |" in plat
+
+
+def test_le_compte_annonce_identique_est_la_raison_d_etre_du_controle():
     plat = _plat(MESURES)
     assert "Le compte annoncé est identique des deux côtés" in plat
 
 
-# --------------------------------------------------------------------------
-# C3 : les chiffres du defaut, dans la table des mesures
-# --------------------------------------------------------------------------
-
-def test_le_defaut_cp1252_est_chiffre_sur_les_deux_depots():
+def test_les_six_fichiers_perdus_sont_NOMMES():
+    """Un defaut chiffre sans ses fichiers ne se rejoue pas."""
     plat = _plat(MESURES)
-    # ai-hedge-fund : 136 fichiers annonces, 6 erreurs sans, 0 avec
-    assert "| `ai-hedge-fund` | 136 | 136 | **6** | 0 |" in plat
-    # FinRobot : 649 annonces, 111 erreurs sans, 0 avec
-    assert "| `FinRobot` | 649 | 649 | **111** | 0 |" in plat
+    for f in ("hedge_fund/README.md", "paper_view.py", "test_paper_view.py"):
+        assert f in plat, f"fichier perdu non nomme : {f}"
+    assert "Un README, une fois de plus" in plat
 
 
-def test_le_volume_perdu_par_finrobot_est_chiffre():
-    plat = _plat(FICHE_FR)
-    assert "5 001 028" in plat and "8 186 700" in plat, (
-        "les octets des deux ingestions doivent etre servis : c'est la mesure "
-        "du volume perdu, 58 % du contenu"
-    )
-    assert "111" in plat
+def test_LE_SECOND_MARQUEUR_DE_GITINGEST_N_EST_PAS_CORRIGE_PAR_LE_DRAPEAU():
+    """La nuance qui empeche d'annoncer un correctif plus large qu'il n'est.
+
+    `VISION.md` sort en `[Binary file]` AVEC le drapeau comme SANS. La fiche du
+    15/12 l'avait note, et elle avait raison : les deux marqueurs ont des causes
+    distinctes.
+    """
+    for chemin in (MESURES, FICHE_AHF):
+        plat = _plat(chemin)
+        assert "[Binary file]" in plat
+        assert "ne corrige que le second" in plat, (
+            f"{chemin.name} : il faut dire que le drapeau ne repare PAS ce cas"
+        )
+    plat = _plat(FICHE_AHF)
+    assert "la fiche du 15/12 avait raison" in plat.lower()
 
 
 def test_le_defaut_est_compte_sur_QUATRE_depots_sur_quatre():
-    """La portee de la lecon de R93 se MESURE, elle ne se suppose pas."""
     plat = _plat(MESURES)
     assert "Quatre dépôts sur quatre" in plat
-    assert "pyvar" in plat and "claude-equity-research" in plat, (
-        "les deux depots de R93 doivent etre nommes : c'est ce qui fait de "
-        "quatre-sur-quatre une mesure et non une impression"
-    )
+    assert "pyvar" in plat and "claude-equity-research" in plat
 
 
-# --------------------------------------------------------------------------
-# C2 : la porte du verdict, et la contradiction interne de FinRobot
-# --------------------------------------------------------------------------
-
-def test_l_interdiction_de_s_abstenir_est_citee_mot_pour_mot():
-    """Le motif exact qui ecarte FinRobot. Sans la citation, c'est une opinion."""
+def test_le_git_clone_ne_perd_rien_et_c_est_dit():
+    """La fiche du 15/12 a lu par clone : elle n'est donc pas concernee."""
     plat = _plat(FICHE_FR)
-    assert "Never refuse to call" in plat
-    assert 'There is no "review" / "abstain" option' in plat
-
-
-def test_la_contradiction_interne_de_finrobot_est_nommee():
-    plat = _plat(FICHE_FR)
-    assert "there is no lower bound" in plat, (
-        "l'agent taureau a le droit de rendre une liste vide : c'est la moitie "
-        "de la contradiction"
-    )
-    assert "n'a pas le droit de s'abstenir" in plat
-
-
-def test_le_contrat_d_abstention_de_ahf_est_cite_mot_pour_mot():
-    plat = _plat(FICHE_AHF)
-    assert "a broken snapshot must never" in plat
-    assert "metadata.abstained=True" in plat
-
-
-def test_la_table_de_c2_oppose_les_deux_depots_sur_l_abstention():
-    plat = _plat(MESURES)
-    assert "L'abstention est-elle permise ?" in plat
-    assert "**OUI, de première classe**" in plat
-    assert "**NON, interdite**" in plat
+    assert "git clone" in plat
+    assert "ne perd rien" in plat
 
 
 # --------------------------------------------------------------------------
-# Les portes, les notes, et la regle qui les separe
-# --------------------------------------------------------------------------
-
-def test_les_deux_notes_sont_identiques_et_les_decisions_opposees():
-    plat = _plat(MESURES)
-    assert "| `virattt/ai-hedge-fund` | **15 / 20** |" in plat
-    assert "| `AI4Finance-Foundation/FinRobot` | **15 / 20** |" in plat
-    assert "**RETENU — structure seulement**" in plat
-    assert "**ÉCARTÉ**" in plat
-
-
-def test_la_regle_qui_separe_la_note_de_la_decision_est_ecrite():
-    plat = _plat(MESURES)
-    assert "une note mesure l'intérêt, les portes décident" in plat
-
-
-def test_finrobot_est_ecarte_malgre_la_MEILLEURE_porte_a_des_deux():
-    """Le point contre-intuitif du lot : la porte A de l'ecarte est l'ouverte."""
-    plat = _plat(MESURES)
-    assert "FinRobot a la meilleure porte A des deux" in plat
-    plat_fiche = _plat(FICHE_FR)
-    assert "yfinance" in plat_fiche and "edgartools" in plat_fiche
-
-
-def test_la_dependance_payante_de_ahf_est_citee_mot_pour_mot():
-    plat = _plat(FICHE_AHF)
-    assert "Pay Financial Datasets" in plat and "per call" in plat, (
-        "la doctrine de Daoudi impose de signaler toute dependance a un service "
-        "payant ; ici elle est ecrite dans le pyproject.toml du depot"
-    )
-
-
-# --------------------------------------------------------------------------
-# La regle de decision ecrite AVANT la mesure, et ce qu'elle a change
+# Le schema contre le code, et les deux dependances payantes
 # --------------------------------------------------------------------------
 
 def test_l_ecart_entre_le_schema_et_le_code_est_chiffre():
-    """La regle « le code tranche » a mordu : elle doit porter sa mesure."""
     for chemin in (FICHE_FR, MESURES):
         plat = _plat(chemin)
-        assert "47 fois" in plat, f"{chemin.name} : le compte des `judge` manque"
-        assert "zéro" in plat and "schéma" in plat
+        assert "47 fois" in plat
+        assert "2026-11-03" in plat and "2026-12-24" in plat
 
 
-def test_la_peremption_du_schema_de_finrobot_est_datee():
-    plat = _plat(FICHE_FR)
-    assert "2026-11-03" in plat
-    assert "2026-12-24" in plat, "la date du dernier commit doit etre a cote"
-    assert "sept semaines" in plat
-
-
-def test_le_schema_de_ahf_est_credite_du_commit_qui_a_ete_LU():
-    """Un schema produit depuis le commit lu est verifiable ; les autres, non."""
-    plat = _plat(FICHE_AHF)
+def test_le_schema_de_ahf_est_credite_du_commit_INGERE():
+    plat = _plat(MESURES)
     assert "4b9a91e" in plat
-    assert "le même que celui lu ici" in plat
+    assert "le commit même qui a été ingéré" in plat
+
+
+def test_les_deux_portes_a_sont_opposees_et_mesurees():
+    plat = _plat(MESURES)
+    assert "Pay Financial Datasets per call" in plat, (
+        "la dependance payante a l'appel doit etre citee mot pour mot"
+    )
+    assert "trousseau" in plat and "optionnel" in plat
+    assert "yfinance" in plat and "edgartools" in plat
 
 
 # --------------------------------------------------------------------------
-# Les quatre interdits, et l'aveu
+# Le bilan, et l'anteriorite du protocole
 # --------------------------------------------------------------------------
 
-def test_le_lot_dit_ce_qu_il_refuse_de_reprendre():
+def test_le_bilan_dit_ce_que_le_lot_a_COUTE():
     plat = _plat(MESURES)
-    assert "une formule publiée se transcrit, du code ne se recopie pas" in plat \
-        or "Et refuse" in plat
-    assert "un verdict d'achat" in plat
+    assert "Ce qu'il a coûté" in plat
+    assert "deux fiches écrites en doublon" in plat
+    assert "un verdict erroné" in plat
 
 
-def test_aucune_note_existante_n_a_ete_revisee():
+def test_la_racine_commune_des_deux_defauts_est_nommee():
     plat = _plat(MESURES)
-    assert "Aucune des quatre notes de R93 n'a été retouchée" in plat
-
-
-def test_le_protocole_avoue_s_etre_trompe_sur_le_nom_de_ses_portes():
-    """Le defaut du lot est ecrit, pas efface. C'est la regle du chantier."""
-    plat = _plat(MESURES)
-    assert "le protocole s'est trompé sur le nom de ses propres portes" in plat
     assert "une contrainte citée n'est pas une contrainte mesurée" in plat
+    assert "R91" in plat and "R93" in plat
 
 
-def test_les_trois_criteres_ont_ete_poses_avant_toute_lecture():
+def test_les_criteres_ont_ete_poses_avant_toute_lecture():
     plat = _plat(MESURES)
     assert "888a2b4d" in plat, (
-        "le commit du protocole doit etre nomme : c'est la seule preuve que les "
+        "le commit du protocole doit etre nomme : seule preuve que les "
         "predictions precedent la mesure"
     )
+
+
+def test_c2_est_classee_juste_sur_le_fait_et_fausse_sur_la_consequence():
+    plat = _plat(MESURES)
+    assert "Un fait juste et une conséquence fausse" in plat

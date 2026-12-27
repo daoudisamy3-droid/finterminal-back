@@ -56,7 +56,12 @@ def test_every_series_says_its_start_its_source_and_its_frequency() -> None:
               *data["rolling_returns"].values()]
     assert len(series) == 7
     for s in series:
-        assert s["source"] == "yfinance" and s["frequency"] in ("monthly", "weekly")
+        # `annual_last` est arrivé avec R89-1b : quatre horizons glissants au
+        # mois pesaient 52 % de la réponse. Cette assertion a échoué au
+        # passage, et elle a bien fait son travail — une fréquence neuve ne
+        # doit pas entrer sans que personne la voie.
+        assert s["source"] == "yfinance"
+        assert s["frequency"] in ("monthly", "weekly", "annual_last")
         assert s["first"] == s["points"][0][0] and s["last"] == s["points"][-1][0]
 
 
@@ -93,8 +98,29 @@ def test_a_rolling_return_is_annualised_between_two_month_ends() -> None:
     assert block["first"] == "2001-12"
     assert points["2026-11"] == round(((ends["2026-11"] / ends["2023-11"]) ** (1 / 3) - 1) * 100, 4)
     assert block["latest"] == {"month": "2026-11", "value_pct": points["2026-11"]}
-    assert block["min"]["value_pct"] == min(points.values())
-    assert block["negative"] == sum(v < 0 for v in points.values())
+
+    # **CES DEUX ASSERTIONS DISAIENT L'INVERSE, ET C'EST TOUT L'OBJET DE
+    # R89-1b.** Elles comparaient `min` et `negative` aux POINTS SERVIS ; depuis
+    # que la série est échantillonnée à l'année, les points servis sont 19 des
+    # 216 mois calculés, et ce test ne passerait que si les statistiques avaient
+    # été recalculées sur eux. Mesuré au moment de la bascule : le pire
+    # rendement glissant à 3 ans vaut **−38,1365 % sur tous les mois** contre
+    # **−34,9349 % sur les seuls décembres** — un écart de 3,2 points sur le
+    # chiffre le plus lu du bloc.
+    tous = {
+        m: round(((ends[m] / ends[f"{int(m[:4]) - 3}{m[4:]}"]) ** (1 / 3) - 1) * 100, 4)
+        for m in ends
+        if f"{int(m[:4]) - 3}{m[4:]}" in ends
+    }
+    assert block["months_computed"] == len(tous) > len(points), (
+        "les statistiques portent sur plus de mois que la série n'en sert"
+    )
+    assert block["min"]["value_pct"] == min(tous.values())
+    assert block["min"]["value_pct"] != min(points.values()), (
+        "si les deux coïncidaient, ce test ne prouverait rien sur ce jeu"
+    )
+    assert block["negative"] == sum(v < 0 for v in tous.values())
+    assert block["negative"] != sum(v < 0 for v in points.values())
 
 
 def test_a_horizon_longer_than_the_history_is_empty_and_named() -> None:

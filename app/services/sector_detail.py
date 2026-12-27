@@ -29,6 +29,14 @@ from app.services.sector_performance import BASIS, PANEL, clean_rows
 SOURCE = "yfinance"
 HISTORY_PERIOD = "max"
 ROLLING_YEARS: tuple[int, ...] = (1, 3, 5, 10)
+#: R89-1b — dit CE QUI EST SERVI, puisque ce n'est pas ce qui est calculé.
+#: Même règle que `history_sampling` de la macro : « une sparkline hebdomadaire
+#: étiquetée quotidienne serait un graphique faux ».
+SAMPLING_ANNUAL = (
+    "une fin d'année civile par point, plus le mois le plus récent ; les "
+    "statistiques (min, médiane, max, négatifs, latest) restent calculées sur "
+    "tous les mois, voir months_computed"
+)
 REASON_INSUFFICIENT_HISTORY = "insufficient_history"
 
 SEASONALITY_NOTE = (
@@ -67,8 +75,43 @@ def _extreme(points: list[list[Any]], pick: Any) -> dict[str, Any] | None:
     return {"month": month, "value_pct": value}
 
 
+def _annual_last(points: list[list[Any]]) -> list[list[Any]]:
+    """Un point par fin d'année civile, PLUS le mois le plus récent, toujours.
+
+    R89-1b. Quatre horizons glissants servis au mois pèsent **52 % de la
+    réponse** et portent `^GSPC` à 172 922 octets, contre un plafond de
+    102 400 : c'est le seul bloc dont la granularité mensuelle n'est pas le
+    sujet du champ — un rendement annualisé sur dix ans ne change pas de sens
+    d'un mois à l'autre.
+
+    **Le dernier mois est gardé en plus de la dernière fin d'année**, et ce
+    n'est pas un ornement : sans lui, une lecture de novembre finirait sur
+    décembre de l'an passé, soit un rendement vieux de onze mois servi sous un
+    champ `latest` qui promet le contraire. Même défaut que les dates « à
+    venir » du calendrier de dividendes, qui portaient la dernière date connue.
+
+    La règle est **uniforme, sans seuil d'ancienneté** : un seuil donnerait
+    deux formes au même champ selon l'indice, et « une règle unique appliquée
+    partout n'a pas de jour de bascule ».
+    """
+    if not points:
+        return []
+    gardes = [p for p in points if p[0][5:7] == "12"]
+    if not gardes or gardes[-1][0] != points[-1][0]:
+        gardes.append(points[-1])
+    return gardes
+
+
 def _rolling(ends: dict[int, float], years: int) -> dict[str, Any]:
-    """Rendement annualisé sur `years` ans, à chaque fin de mois qui a son départ."""
+    """Rendement annualisé sur `years` ans, à chaque fin de mois qui a son départ.
+
+    **Les cinq statistiques sont calculées sur TOUS les mois, jamais sur les
+    points servis**, et c'est le point bloquant de R89-1b : le pire rendement
+    glissant à dix ans lu sur 97 décembres n'est pas le pire des 1 158 mois.
+    Les calculer sur la série échantillonnée changerait leur sens sans rien
+    dire. `months_computed` porte le compte réel, à côté du `n` des points
+    servis, pour que l'écart se lise dans le payload.
+    """
     points = [
         [_month(i), round(((close / ends[i - 12 * years]) ** (1 / years) - 1) * 100, 4)]
         for i, close in ends.items()
@@ -76,7 +119,9 @@ def _rolling(ends: dict[int, float], years: int) -> dict[str, Any]:
     ]
     values = [v for _, v in points]
     return {
-        **_series(points, "monthly", "% par an"),
+        **_series(_annual_last(points), "annual_last", "% par an"),
+        "sampling": SAMPLING_ANNUAL,
+        "months_computed": len(points),
         "latest": {"month": points[-1][0], "value_pct": points[-1][1]} if points else None,
         "min": _extreme(points, min),
         "median_pct": round(statistics.median(values), 4) if values else None,

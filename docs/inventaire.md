@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 165 |
 | Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 197 |
+| Modules de `app/services/` | 198 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 12 |
+| Modules sans fiche de décision (`docs/*.md`) | 13 |
 
 ## Routes HTTP
 
@@ -372,6 +372,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cvm_facts` |
 | `app.services.dca_projection` |
 | `app.services.dcf` |
+| `app.services.defauts` |
 | `app.services.discovery_metrics` |
 | `app.services.dividend_calendar` |
 | `app.services.dividend_reconciliation` |
@@ -614,6 +615,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.auth` | — |
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
+| `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |

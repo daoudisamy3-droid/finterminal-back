@@ -16,6 +16,7 @@ import httpx
 from app.cache import Cache
 from app.config import CACHE_TTL, FINNHUB_BASE_URL
 from app.exceptions import RateLimitError, SourceUnavailableError
+from app.services.defauts import journaliser_exception
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +77,10 @@ class FinnhubClient:
             logger.warning("finnhub %s failed: %s", label, e)
             return None
         except Exception as e:  # noqa: BLE001
-            logger.warning("finnhub %s unexpected error: %s", label, e)
+            # D288 : `_safe` n'entoure qu'UNE instruction, mais cette instruction
+            # est l'await de tout le travail du client — la largeur de la garde en
+            # lignes ne dit rien, c'est ce que l'appel fait qui compte.
+            journaliser_exception(logger, e, "finnhub %s", label)
             return None
 
     async def get_company_news(

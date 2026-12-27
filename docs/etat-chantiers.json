@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 581 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 628 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 582 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 632 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 18 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -22,7 +22,11 @@
     { "ref": "1", "type": "lot", "titre": "Portefeuille fictif noté", "etat": "LIVRÉ", "pr": "#177", "note": "noté par le moteur du portefeuille réel ; les deux bibliothèques du plan refusées" },
     { "ref": "2", "type": "lot", "titre": "Listes d'exclusion éthique", "etat": "LIVRÉ", "pr": "#178", "note": "sept listes ; name_clean refusé sur les quatre listes de sanctions" },
     { "ref": "2 bis", "type": "lot", "titre": "universe.isin et isin_exact", "etat": "LIVRÉ", "pr": "#179", "note": "AFSC rapproché à 97,25 % contre 56,47 % par ticker" },
-    { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "PRÊT", "pr": "—", "note": "Les méthodes MSCI et S&P en vigueur sont déposées : le filtre halal par secteur peut être codé." },
+    { "ref": "3-0", "type": "lot", "titre": "Filtre sectoriel charia — les chiffres dont les méthodes MSCI et S&P ont besoin sont-ils disponibles ?", "etat": "LIVRÉ", "pr": "#PR30", "note": "Mesuré sur 11 titres : les ratios MSCI se calculent sur les 11, ceux de S&P sur 9 (TTAN et NAVN sont cotés depuis moins de trois ans). Sur TMDX, la dette pèse 48,6 % de l'actif mais 14,8 % de la valeur en bourse : les deux méthodes ne disent pas la même chose." },
+    { "ref": "3-1", "type": "lot", "titre": "Filtre sectoriel charia — les ratios MSCI et S&P servis côte à côte", "etat": "PRÊT", "pr": "—", "note": "Les cinq ratios des deux méthodes, chaque seuil cité avec sa page, jamais mélangés." },
+    { "ref": "3-2", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, une table par classement d'industries", "etat": "PRÊT", "pr": "—", "note": "Les activités exclues par MSCI et S&P, recopiées avec leur page, pour chacun des trois classements d'industries servis." },
+    { "ref": "3-3", "type": "lot", "titre": "Filtre sectoriel charia — appliqué dans les deux screeners", "etat": "PRÊT", "pr": "—", "note": "Après 3-2 : écarter pendant la recherche côté US, vérifier sur la fiche côté monde." },
+    { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé le 2026-12-27 en 3-0 (mesure), 3-1 (ratios), 3-2 (activités), 3-3 (screeners)." },
     { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "LIVRÉ", "pr": "#186", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
     { "ref": "5a", "type": "lot", "titre": "Concentration par ISIN", "etat": "LIVRÉ", "pr": "#187 (b3a0a50)", "note": "AIXA et AIXA.DE regroupées : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954" },
     { "ref": "5b", "type": "lot", "titre": "VaR et CVaR sur les poids actuels", "etat": "LIVRÉ", "pr": "#188 (7053176)", "note": "VaR et CVaR 95 % sur 456 rendements communs aux poids actuels ; le 99 % sort null tant qu'il manque 47 séances (TTAN)" },

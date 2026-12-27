@@ -93,6 +93,90 @@ mesure pas ce que sert l'API et rien ne se conclut.
   aucune source servie ne donne le revenu des activités interdites. Seule la
   part des intérêts, qui en est un minorant, peut être servie, et sous ce nom.
 
-## 2. Résultats
+## 2. Résultats — lus le 2026-12-27 vers 22:51 UTC, gel `docs/phase0/filtre-sectoriel.json`
 
-*(rempli après la lecture)*
+**R0 tient** : sur `EOG`, les sept lignes et l'exercice lus par la sonde égalent
+le payload MCP, écart 0. La sonde mesure donc ce que sert `ticker_fundamentals`.
+
+| critère | résultat | issue |
+|---|---|---|
+| C1 — entrées MSCI (actif total) | **11/11** | passe |
+| C2 — 36 mois de capitalisation | **9/11** | **échoue** |
+| C2b — capitalisation dérivée contre la fiche | 11/11, écart 0,0000 | passe, **mais ne prouve rien** (§2.2) |
+| C3 — produits d'intérêts et chiffre d'affaires | **10/11** | passe |
+
+### 2.1 Les ratios, tels qu'ils se calculent (aucun verdict)
+
+Dernier exercice servi ; MSCI divise par l'actif total, S&P par la
+capitalisation moyenne de décembre 2023 à novembre 2026.
+
+| titre | exercice | MSCI dette | MSCI cash | MSCI créances + cash | S&P dette | S&P cash | intérêts / (CA + intérêts) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| RIO | 2025-12-31 | 18,36 % | 5,82 % | 7,89 % | 19,31 % | 6,12 % | 0,12 % |
+| AIXA.DE | 2025-12-31 | 0,45 % | 21,60 % | 34,17 % | 0,17 % | 8,34 % | 0,17 % |
+| EOG | 2025-12-31 | 16,23 % | 6,56 % | 11,73 % | 12,05 % | 4,87 % | 0,92 % |
+| TMDX | 2025-12-31 | **48,60 %** | 45,71 % | 53,60 % | **14,84 %** | 13,96 % | `null` |
+| TTAN | 2026-01-31 | 2,94 % | 24,57 % | 27,78 % | `null` | `null` | 1,97 % |
+| BSX | 2025-12-31 | 26,19 % | 4,50 % | 11,20 % | 9,89 % | 1,70 % | 0,14 % |
+| ADBE | 2025-11-30 | 22,54 % | 22,36 % | 30,31 % | 3,92 % | 3,89 % | 1,10 % |
+| PODD | 2025-12-31 | 29,75 % | 22,45 % | 38,47 % | 5,96 % | 4,49 % | 1,27 % |
+| NAVN | 2026-01-31 | 10,20 % | 43,34 % | 55,97 % | `null` | `null` | 1,30 % |
+| RS | 2025-12-31 | 16,77 % | 2,09 % | 16,93 % | 10,24 % | 1,28 % | 0,03 % |
+| MPWR | 2025-12-31 | 0,48 % | 29,96 % | 36,05 % | 0,04 % | 2,80 % | 1,03 % |
+
+**Le même bilan se lit très différemment selon le dénominateur.** `TMDX` : sa
+dette pèse 48,60 % de son actif total, et 14,84 % de sa capitalisation moyenne.
+Les seuils publiés sont 33,33 % chez MSCI (p. 7) et 30 % chez S&P (p. 7) : sur
+cette ligne détenue, les deux méthodes ne disent pas la même chose. C'est
+exactement pourquoi le lot sert les deux lectures côte à côte et jamais un
+mélange — et pourquoi aucune des deux n'est « la bonne ».
+
+### 2.2 Ce que la mesure a trouvé et que le protocole ne prévoyait pas
+
+1. **C2 échoue pour une raison de calendrier, pas de données.** `TTAN` (24 mois)
+   et `NAVN` (14 mois) sont cotés depuis décembre 2024 et octobre 2025 : il
+   n'existe pas 36 mois de capitalisation. Le passage S&P transcrit (p. 7) ne
+   dit pas comment il traite une société plus jeune. **Décision appliquée (§1)** :
+   dénominateur S&P `null`, raison « moins de 36 mois de cotation », jamais la
+   capitalisation du jour ; et relire le PDF S&P déposé pour ce cas avant 3-1.
+2. **C2b est une tautologie** : la fiche Yahoo calcule `marketCap` avec le même
+   nombre d'actions que `get_shares_full` sert en dernier, d'où 0,0000 sur les
+   onze. Le contrôle ne compare pas deux sources. Il dit au moins ce que Yahoo
+   compte : pour `RIO`, 1 626 millions d'actions, soit Rio Tinto plc **et** Ltd
+   (le `sharesOutstanding` de la même fiche n'en porte que 1 255, plc seule) ;
+   pour `TTAN`, 97,3 millions, toutes classes (85,0 dans `sharesOutstanding`).
+   La capitalisation dérivée est donc celle du GROUPE, valorisée au cours de la
+   cotation lue.
+3. **`get_shares_full` sert des pointes.** `RIO` : 1 996 millions d'actions les
+   22/01 et 04/02/2026, entre 1 625 et 1 661 avant et après ; c'est la dernière
+   valeur de janvier, donc ce mois est gonflé de 22,8 %, et la moyenne 36 mois
+   de **+0,78 %**. `TMDX` porte trois relevés en pointe (47,5 millions le
+   29/10/2024 pour une médiane de 33,6), `ADBE` et `MPWR` un chacun ; aucun ne
+   tombe sur une fin de mois cette fois. Règle rendue par la sonde (`spikes`) :
+   une « marche » de relevés à moins de 0,1 % l'un de l'autre, à plus de 10 % de
+   ses DEUX voisines, est une pointe et s'écarte. Le lot codé la reprend, en
+   test sur ce gel.
+4. **La ligne « cash » change le ratio sur 5 titres sur 11** (`RIO`,
+   `AIXA.DE`, `ADBE`, `NAVN`, `MPWR`) : `Cash And Cash Equivalents` y diffère
+   de `Cash Cash Equivalents And Short Term Investments`. Les deux textes
+   visent le cash **et** les titres porteurs d'intérêts : la seconde ligne est
+   retenue, et la réponse doit nommer la ligne lue.
+5. **`Total Debt` de Yahoo compte les loyers capitalisés** (`EOG` : 7 819
+   millions de dette long terme + 589 de contrats de location = 8 408). Les
+   passages transcrits ne disent pas si MSCI ou S&P les incluent : à relire
+   dans les deux PDF avant 3-1, et à nommer dans la réponse.
+6. **`TMDX` n'a pas de produits d'intérêts servis** (ni `Interest Income`, ni
+   `Interest Income Non Operating`), alors que la société détient 45,71 % de son
+   actif en cash et placements : la part des intérêts sort `null`, jamais 0.
+
+### 2.3 Ce que cela décide pour la suite
+
+- **3-1** peut coder les trois ratios MSCI et les deux ratios S&P sur ce qui est
+  servi, la capitalisation 36 mois dérivée chez nous (clôtures mensuelles ×
+  actions à la même échelle de division, pointes écartées), `null` nommé pour
+  les sociétés de moins de 36 mois de cotation.
+- La **tolérance de 5 %** sur le revenu des activités interdites ne se
+  calcule pas : seule la part des produits d'intérêts est servie, sous ce nom.
+- Le côté ACTIVITÉ reste celui d'`equipe-fonds.md` §5 : une table explicite par
+  vocabulaire, chaque ligne citant sa page (3-2), puis les deux points
+  d'application (3-3).

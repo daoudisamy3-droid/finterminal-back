@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 07:34 UTC — pilote local (Opus) : F166 passée LIVRÉ dans la file → #1416
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. front#321 (F166) fusionnée à 07:23 UTC, la file la portait encore `PRÊT`.
+- **Fait** : PR back #1416 : F166 `LIVRÉ` (`front#321`), et dette **D300** ouverte (le back sert les écarts de `/macro/us/extended` en `percent` ; neuf séries relues dans `macro_extended.py`, la PR front en compte dix). Compteurs : lots livrés 579, dettes ouvertes 22.
+- **Vérifié** : `format_etat_chantiers --check` à 0, trois fichiers de test de la file 20/20. CI de #1416 à relire par le pilote.
+- **Prochain réveil** : ligne back (alternance après F166) — R72-1 n'est prête qu'après le 28/12, donc R89-2 ou D300.
+
 ## 2026-12-27 06:15 UTC — pilote local (Opus) : F166, macro en points et deux PIB → front#321
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée : R96 (back), donc ligne front : F166.

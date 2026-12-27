@@ -316,9 +316,13 @@ def _serie(cle: str, **params):
 
 def test_la_route_sert_unit_served_A_COTE_de_unit():
     """Sans transformation, les deux coincident : le contrat ne bouge pas."""
-    body = _serie("HIGH_YIELD_SPREAD")
+    body = _serie("TREASURY_10Y")
     assert body["unit"] == "percent"
     assert body["unit_served"] == "percent"
+    # D300 : et la coincidence vaut aussi quand l'unite EST deja des points.
+    ecart = _serie("HIGH_YIELD_SPREAD")
+    assert ecart["unit"] == "percentage_points"
+    assert ecart["unit_served"] == "percentage_points"
 
 
 def test_une_transformation_pc1_CHANGE_l_unite_servie():
@@ -335,9 +339,16 @@ def test_une_transformation_pc1_CHANGE_l_unite_servie():
 
 def test_une_transformation_chg_sur_un_TAUX_rend_des_POINTS():
     """Le croisement des deux regles, servi par la route."""
-    body = _serie("HIGH_YIELD_SPREAD", units="chg")
+    # D300 : `HIGH_YIELD_SPREAD` servait d'exemple de TAUX ici -- c'est un
+    # ECART, et il porte desormais des points des l'origine. L'exemple devient
+    # un vrai rendement, et le cas de l'ecart est verifie juste apres : la
+    # regle est STABLE, des points moins des points en font encore.
+    body = _serie("TREASURY_10Y", units="chg")
     assert body["unit"] == "percent"
     assert body["unit_served"] == "percentage_points"
+    ecart = _serie("HIGH_YIELD_SPREAD", units="chg")
+    assert ecart["unit"] == "percentage_points"
+    assert ecart["unit_served"] == "percentage_points"
 
 
 def test_une_serie_sans_unite_declaree_ne_fait_pas_AFFIRMER_une_unite():

@@ -17,12 +17,28 @@ Ce que ce module sert, et ce qu'il refuse de servir :
   **nommées** dans chaque point (`facilities`), donc la somme se vérifie sans
   refaire l'appel.
 
-- **Les volumes sont FRACTIONNAIRES, et rien ne les arrondit.** 61,8 % des
-  lignes du consolidé portent un `short_volume` non entier (AAPL :
-  5 853 520,655614). Un nombre d'actions entier serait plus joli et faux :
-  la cause n'a pas été mesurée, donc elle n'est pas expliquée ici, et surtout
-  elle n'est pas corrigée. `Decimal` en interne, `float` en sortie — même
-  convention que les montants de `edgar_smart_money`.
+- **Les volumes sont FRACTIONNAIRES, la cause est MESURÉE, et rien ne les
+  arrondit.** 61,8 % des lignes du consolidé portent un `short_volume` non
+  entier (AAPL : 5 853 520,655614). **R101 a daté la cause au jour** : les
+  fichiers consolidés du CDN de FINRA sont entiers à **0,0 %** le vendredi
+  2026-02-20 et fractionnaires à **62,8 %** le lundi **2026-02-23**, et le
+  guide utilisateur de FINRA confirme cette date, ces trois champs et ces six
+  décimales. **Ce n'est donc pas une dérive du courtage fractionné** — les
+  fichiers de 2019 et de 2024 sont à 0,0 % — **mais un changement de
+  déclaration**, dont la notice de FINRA impose de porter la quantité
+  « exactly as calculated up to six digits after the decimal, without rounding
+  up ». Arrondir contredirait le régulateur sur le champ même qu'il publie.
+  Mesuré sur 19 524 valeurs : **toujours exactement six décimales**, partie
+  décimale **uniforme** sur [0, 1) à 1,73 point près, **0 incohérence**
+  `short > total`. `Decimal` en interne, `float` en sortie — même convention
+  que les montants de `edgar_smart_money`.
+
+- **La fenêtre d'un an a CHEVAUCHÉ cette frontière**, de février 2026 à
+  février 2027 : une série qui l'enjambe mêle des entiers arrondis et des
+  quantités fractionnaires. `coverage.crosses_fractional_boundary` et
+  `coverage.sessions_before_fractional` le disent, et rien ne les réconcilie —
+  arrondir la partie récente détruirait de la donnée réelle, et les fractions
+  du passé ont été perdues à la déclaration.
 
 - **`short_ratio` est de l'ARITHMÉTIQUE, jamais un verdict.** C'est
   `short_volume / total_volume`, servi à six décimales. Aucun mot de jugement
@@ -80,6 +96,15 @@ MAX_SESSIONS = 252
 # une limite que nous posons : une requête sans borne de date rend exactement
 # les mêmes 252 séances.
 MEASURED_API_WINDOW_DAYS = 365
+
+# R101 : la date EXACTE à partir de laquelle FINRA publie des quantités
+# fractionnaires. Trouvée par dichotomie sur les fichiers consolidés de son CDN
+# — 0,0 % de lignes fractionnaires le vendredi 2026-02-20, **62,8 % le lundi
+# 2026-02-23** — puis confirmée par le guide utilisateur de FINRA : les trois
+# champs de volume peuvent porter des décimales à partir de cette date, à six
+# décimales pour les titres NMS. Ce n'est donc PAS une dérive progressive du
+# courtage fractionné : les fichiers de 2019 et de 2024 sont à 0,0 %.
+FRACTIONAL_FROM = date(2026, 2, 23)
 
 # Heure de publication mesurée sur trois séances consécutives, à la date de
 # séance elle-même : 22:17:52, 22:18:04 et 22:18:16 UTC les 8, 9 et 10/12/2026.
@@ -229,6 +254,28 @@ def _business_days(start: date, end: date) -> list[str]:
     return jours
 
 
+def _traverse_la_frontiere(series: list[Mapping[str, Any]]) -> bool:
+    """La série demandée chevauche-t-elle le 2026-02-23 ?
+
+    **La fenêtre de l'API est une année glissante, donc elle a chevauché cette
+    frontière de février 2026 à février 2027.** Une série qui l'enjambe mêle
+    deux régimes de déclaration : des entiers arrondis avant, des quantités
+    fractionnaires après. Le guide de FINRA avertit lui-même qu'il faut en
+    tenir compte pour comparer de part et d'autre.
+
+    On le DIT plutôt que de le corriger : arrondir la partie récente pour
+    l'aligner sur la partie ancienne détruirait de la donnée réelle, et
+    reconstituer les fractions du passé est impossible — elles ont été perdues
+    à la déclaration. C'est le même contrat que les ruptures de série du short
+    interest, où le signal est nommé et le lecteur décide.
+    """
+    if not series:
+        return False
+    premier = date.fromisoformat(series[0]["date"])
+    dernier = date.fromisoformat(series[-1]["date"])
+    return premier < FRACTIONAL_FROM <= dernier
+
+
 def build_short_volume(
     rows: Iterable[Mapping[str, Any]],
     *,
@@ -299,6 +346,13 @@ def build_short_volume(
             "oldest_available": plancher.isoformat(),
             "window_truncated": tronquee,
             "facilities_measured": list(_MEASURED_FACILITIES),
+            "fractional_from": FRACTIONAL_FROM.isoformat(),
+            "crosses_fractional_boundary": _traverse_la_frontiere(series),
+            "sessions_before_fractional": sum(
+                1
+                for point in series
+                if date.fromisoformat(point["date"]) < FRACTIONAL_FROM
+            ),
             "archive_beyond_api": (
                 "Au-delà d'un an, FINRA ne publie plus par titre : seuls les "
                 "fichiers quotidiens de son CDN remontent à août 2018, et ils "
@@ -309,8 +363,14 @@ def build_short_volume(
         "notes": {
             "fractional_volumes": (
                 "Les volumes sont servis tels que FINRA les publie, virgule "
-                "comprise : 61,8 % des lignes du consolidé ne sont pas "
-                "entières. La cause n'a pas été mesurée, donc rien n'arrondit."
+                "comprise. LA CAUSE EST MESURÉE (R101) : depuis le "
+                "2026-02-23, FINRA publie les quantités d'actions "
+                "FRACTIONNAIRES, à six décimales, et sa propre notice de "
+                "déclaration impose de porter la quantité entière « exactly "
+                "as calculated up to six digits after the decimal, without "
+                "rounding up ». Arrondir contredirait donc le régulateur sur "
+                "le champ même qu'il publie. Avant cette date les mêmes "
+                "fichiers sont entiers à 0,0 %."
             ),
             "no_verdict": (
                 "Un volume short déclaré n'est ni un pari baissier ni une "

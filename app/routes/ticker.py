@@ -1747,8 +1747,17 @@ async def get_short_volume(
     somme se vérifie sans refaire l'appel.
 
     **Les volumes sont fractionnaires** et servis tels quels : 61,8 % des
-    lignes du consolidé ne sont pas entières. La cause n'a pas été mesurée,
-    donc rien n'arrondit.
+    lignes du consolidé ne sont pas entières. **La cause est mesurée (R101)** :
+    depuis le **2026-02-23**, FINRA publie les quantités **fractionnaires** à
+    six décimales, et sa notice de déclaration impose de les porter « without
+    rounding up ». Les fichiers du 2026-02-20 — comme ceux de 2019 et de 2024 —
+    sont entiers à 0,0 % : la bascule tient en une séance.
+
+    **Une série longue peut enjamber cette frontière**, la fenêtre de FINRA
+    étant une année glissante : jusqu'en février 2027 elle mêle des entiers
+    arrondis et des quantités fractionnaires.
+    `coverage.crosses_fractional_boundary` et
+    `coverage.sessions_before_fractional` le disent, et rien ne les réconcilie.
 
     **Aucun verdict.** Un volume short déclaré n'est ni un pari baissier ni une
     vente — FINRA ne publie pas le sens des échanges, et cette famille serait

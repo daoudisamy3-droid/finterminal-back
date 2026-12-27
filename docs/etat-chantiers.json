@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 559 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 560 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -769,7 +769,7 @@
     { "ref": "R98", "type": "lot", "titre": "P8-2 — `virattt/ai-hedge-fund` et FinRobot, passés à la grille sur 20", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R99", "type": "lot", "titre": "P9-1 — l'espace de travail de l'équipe : quatre candidats mesurés", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R100", "type": "lot", "titre": "P10-1 — le compte fictif à 10 000 € : ce qui existe déjà, mesuré", "etat": "PRÊT", "pr": "#1160", "note": "**PRÊT**" },
-    { "ref": "R101", "type": "lot", "titre": "P7-3 — pourquoi les volumes Reg SHO sont fractionnaires", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
+    { "ref": "R101", "type": "lot", "titre": "P7-3 — pourquoi les volumes Reg SHO sont fractionnaires", "etat": "LIVRÉ", "pr": "", "note": "Cause datee AU JOUR et hypothese de depart REFUTEE : 0,0 % de lignes fractionnaires en 2019, 2024 et jusqu'au vendredi 2026-02-20, puis 62,8 % le lundi 2026-02-23. La bascule tient en UNE seance, donc ce n'est pas le courtage fractionne mais un changement de declaration. FINRA impose de ne PAS arrondir. Structure verifiee : 6 decimales toujours, partie decimale uniforme a 1,73 point pres, 0 incoherence. Second defaut trouve : la fenetre d'un an enjambe la frontiere jusqu'en fevrier 2027, c'est desormais SERVI dans coverage. C2 (le prix) non mesure, et ecrit comme tel." },
     { "ref": "R102", "type": "lot", "titre": "P13-3 — les 107 vidéos de la Veille, triées sur leur légende", "etat": "LIVRÉ", "pr": "", "note": "**LIVRÉ** — `docs/parallele/veille-tri.md` : 107 interrogés, **103 résolus, 4 refusés par Instagram** (IG-69, IG-81, IG-89, IG-95). **68 sur 107 sans rien de mesurable.** Restent **11 dépôts** à passer à la grille P0 — dont `goldmansachs/gs-quant`, qui n'était" },
     { "ref": "R103", "type": "lot", "titre": "P13-4 — GH-6 à GH-10, les cinq dépôts jamais lus, passés à la grille sur 20", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
     { "ref": "R104", "type": "lot", "titre": "P13-5 — GH-11 à GH-31, les sujets GitHub : au plus cinq dépôts par page", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R103**" },

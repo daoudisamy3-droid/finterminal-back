@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 05:10 UTC — pilote local (Sonnet) : #1411 rouge en CI, réparée ; #1412 prête
+
+- **Entrée** : ni `PAUSE` ni ticket `arbitrage`, verrou absent. Deux PR ouvertes : #1412 (F165 `LIVRÉ`, `etat` vert, pytest ignoré car docs seules, `clean`) et #1411 (R104).
+- **Mesuré** : #1411 rouge sur UN test sur 13 140 : `test_la_feuille_existe_et_elle_est_en_CRLF`, « 0 CRLF » en CI. Le dépôt stocke du LF ; Windows (autocrlf) extrait du CRLF, Linux du LF. Vert au poste, rouge en CI.
+- **Fait** : le test garde l'homogénéité des fins de ligne, pas une forme (9/9 au poste). Poussé sur `lot/r104-sujets-github`, CI à relire (environ 14 min).
+- **Prochain réveil** : fusion de #1412 puis #1411 si verte (hors fenêtre des crons), puis R72-1 (ligne back, alternance après F165).
+
 ## 2026-12-27 02:08 UTC — pilote local (Opus) : F165, dividendes de la fiche → front#320
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée : R93 (back), donc ligne front : F165.

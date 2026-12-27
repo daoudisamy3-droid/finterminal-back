@@ -62,7 +62,10 @@ logger = logging.getLogger(__name__)
 # critère de Piotroski, son exercice 2025 étant rangé en 2026.
 # v13 : les fondamentaux lus passent en v18 (D224-2) : la dette de Wolfspeed était
 # comptée deux fois.
-QUALITY_CACHE_VERSION = "v13"
+# v14 (R107) : trois blocs de plus par exercice -- zmijewski, springate,
+# grover. La forme du payload change, donc tout emetteur deja chaud aurait
+# servi un payload SANS les trois pendant les 24 h du TTL.
+QUALITY_CACHE_VERSION = "v14"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

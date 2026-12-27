@@ -381,6 +381,44 @@ class FrenchClient:
             return None
         return r.status_code, r.content, r.headers.get("Last-Modified")
 
+    async def get_division(self, archive: str, key_part: str, ttl: int,
+                           block: str) -> tuple[dict[str, Any] | None, str | None]:
+        """UNE archive de découpage sectoriel, lue et cachée (R92).
+
+        Partage le client, le limiteur et l'en-tête générique de `get()` : la
+        bibliothèque de Dartmouth n'est ni la SEC, ni FINRA, ni la CFTC, et
+        **un limiteur par fournisseur n'admet pas d'exception de commodité** —
+        mais deux limiteurs pour le MÊME fournisseur n'en seraient pas un.
+        """
+        cle = Cache.build_key("french", key_part, SHAPE_VERSION)
+        async with self._lock:
+            cache = await self.cache.get(cle)
+            if cache is not None:
+                return cache, None
+            url = f"{FRENCH_FTP_URL}/{archive}"
+            reponse = await self._download(url)
+            if reponse is None:
+                return None, "network_error"
+            status, body, last_modified = reponse
+            if status != 200:
+                logger.warning("french %s HTTP %s", archive, status)
+                return None, f"http_{status}"
+            lu = await asyncio.to_thread(parse_archive, body, block)
+            if lu is None:
+                return None, "file_unexpected_shape"
+            out = {
+                **lu,
+                "source": {
+                    "name": "Kenneth R. French Data Library", "url": url,
+                    "vintage": lu["vintage"], "copyright": lu["copyright"],
+                    "last_modified": last_modified, "bytes": len(body),
+                },
+                "source_page": FRENCH_PAGE_URL,
+                "read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            }
+            await self.cache.set(cle, out, ttl)
+            return out, None
+
     async def get(self) -> tuple[dict[str, Any] | None, str | None]:
         """Rendements des douze industries et du marché, ou `(None, raison)`."""
         key = Cache.build_key("french", "industries12", SHAPE_VERSION)

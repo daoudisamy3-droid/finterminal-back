@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 165 |
-| Outils MCP (`list_tools()`) | 142 |
-| Modules de `app/services/` | 198 |
+| Routes HTTP | 166 |
+| Outils MCP (`list_tools()`) | 143 |
+| Modules de `app/services/` | 199 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
 | Modules sans fiche de décision (`docs/*.md`) | 13 |
@@ -61,6 +61,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/forex` | GET | `app.routes.markets` |
+| `/api/v1/markets/french-industries/{division}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/indices` | GET | `app.routes.markets` |
 | `/api/v1/markets/industries/{key}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/industry-recessions` | GET | `app.routes.discovery` |
@@ -227,6 +228,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_series` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_forex` | `app.mcp_tools_data` |
+| `markets_french_industries` | `app.mcp_tools_data` |
 | `markets_indices` | `app.mcp_tools_data` |
 | `markets_industry_recessions` | `app.mcp_tools_data` |
 | `markets_industry` | `app.mcp_tools_data` |
@@ -409,6 +411,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fraction_inputs` |
 | `app.services.fred` |
 | `app.services.fred_search` |
+| `app.services.french_industries` |
 | `app.services.fund_book` |
 | `app.services.fund_compliance` |
 | `app.services.fund_journal` |

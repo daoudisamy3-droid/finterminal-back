@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 08:15 UTC — pilote local (Opus) : D291, plus aucun appel réseau avec une connexion tenue → #1417
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Dernière livrée F166 (front), donc ligne back : D291, première `PRÊT` (D244 et D253 `EN COURS` attendent Daoudi).
+- **Mesuré** (sonde hors réseau, critères poussés avant au commit `e1742d73`) : 139 appels réseau sur 148 partaient avec la connexion Postgres prise — `/benchmark` 41/41, `/performance` 70/70, `/relative-valuation` 11/11, `/sector-fundamentals` 10/18, `/sizing` 7/8. Après : **0 sur 148**, payloads identiques (sha256 hors `computed_at`, seul champ qui bouge sur le même code).
+- **Trouvé** : sur `/sizing` la file se trompait de cause — c'étaient les plans de splits de `_risk_positions` (corrige aussi `/risk` et `/dca/projection`). Et C2 a d'abord mordu sur la MESURE (`computed_at`), pas sur le code.
+- **Vérifié** : 669 tests des fichiers touchés, aucun réécrit ; CI de #1417 verte (pytest 07:51 → 08:08 UTC), prête à fusionner par le pilote.
+- **Prochain réveil** : ligne front (alternance) : F167. Après déploiement de #1417, relire au MCP la durée de `/benchmark` à froid.
+
 ## 2026-12-27 07:34 UTC — pilote local (Opus) : F166 passée LIVRÉ dans la file → #1416
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. front#321 (F166) fusionnée à 07:23 UTC, la file la portait encore `PRÊT`.

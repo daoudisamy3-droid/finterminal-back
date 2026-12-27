@@ -66,6 +66,7 @@ from app.services import (
     isin_annotation,
     multpl,
     sec_exchange,
+    index_detail,
     sector_detail,
     sector_distribution,
     sector_performance,
@@ -342,6 +343,63 @@ async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
     if data is None:
         return _unavailable("empty_series", symbol=normalised)
     return {"source": "yfinance", "adjustment_rule": rule, "data": data}
+
+
+# --- Un indice de cours en detail (R89-1c) -----------------------------------
+
+
+@router.get("/markets/indices/{symbol}")
+async def index_detail_route(symbol: str, request: Request) -> dict[str, Any]:
+    """Un indice de cours depuis sa premiere seance : courbe, baisses, saisons (R89-1c).
+
+    Mesures : `docs/phase0/detail-indice.md` (R89-1) et
+    `docs/phase0/r89-1b-decoupage-detail-indice.md` (R89-1b). Meme forme que la
+    vue d'un secteur, et le meme moteur (`app/services/market_detail.py`), mais
+    **la base de cloture n'est PAS la meme** : un indice de cours ne reinvestit
+    rien. C0 l'a verifie plutot que suppose -- 24 850 seances comparees sur
+    `^GSPC` entre ajuste et non ajuste, **0 ecart**.
+
+    Le symbole s'ecrit avec ou sans son accent circonflexe : `%5EGSPC` comme
+    `GSPC`. La normalisation est sans ambiguite -- aucun des douze ne porte un
+    nom qui collisionnerait -- et elle evite d'imposer un caractere encode dans
+    une URL.
+
+    `^VIX` est REFUSE comme les autres symboles hors panel : c'est une
+    volatilite implicite, pas le prix d'un panier, donc un rendement mensuel ou
+    une baisse depuis le plus haut n'y ont pas de sens.
+
+    Indice hors des douze -> 422 AVANT tout appel ; source muette -> 200,
+    `source: "none"` et sa raison.
+    """
+    normalised = symbol.strip().upper()
+    if not normalised.startswith("^"):
+        normalised = f"^{normalised}"
+    if normalised not in index_detail.PANEL:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_index",
+                "detail": f"Indice de cours inconnu : {symbol}",
+                "valid_symbols": list(index_detail.PANEL),
+            },
+        )
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return _unavailable("yfinance_not_configured", symbol=normalised)
+    # `_etf_series` est GENERIQUE malgre son nom : il lit l'historique de
+    # n'importe quel symbole. Le reutiliser evite une seconde lecture a tenir en
+    # phase avec la premiere.
+    series = await _etf_series(yfsvc, normalised, index_detail.HISTORY_PERIOD)
+    if "rows" not in series:
+        return _unavailable(series["unavailable_reason"], symbol=normalised)
+    data = index_detail.build(normalised, series["rows"], series["partial_last"])
+    if data is None:
+        return _unavailable("empty_series", symbol=normalised)
+    return {
+        "source": "yfinance",
+        "adjustment_rule": adjustment_rule_block("1d", "yfinance"),
+        "data": data,
+    }
 
 
 # --- Douze industries pendant les récessions (French et NBER) ------------------

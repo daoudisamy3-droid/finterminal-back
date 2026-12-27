@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 559 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 560 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -754,7 +754,7 @@
     { "ref": "R88", "type": "lot", "titre": "Relire en ligne la page de détail d'un secteur", "etat": "LIVRÉ", "pr": "#1213", "note": "Relue sur la technologie : cotation depuis le 22/12/1998, pire baisse -82,05 %, comme attendu. Rien à corriger." },
     { "ref": "R89", "type": "lot", "titre": "P14-4 — la vue détaillée, les sept familles restantes", "etat": "BLOQUÉ", "pr": "", "note": "Découpée le 21/12 en six étapes, famille par famille : indices, devises, matières premières, puis taux et séries macro." },
     { "ref": "R89-1", "type": "lot", "titre": "Vue détaillée d'un indice boursier : mesures préalables", "etat": "LIVRÉ", "pr": "#1321", "note": "Douze indices mesurés depuis leur premier jour. Le S&P 500 remonte à 1928 : la vue entière est trop lourde, il faut l'alléger avant de la servir (R89-1b)." },
-    { "ref": "R89-1b", "type": "lot", "titre": "Vue détaillée d'un indice : un découpage qui tient sous le plafond", "etat": "PRÊT", "pr": "", "note": "**PRÊT**" },
+    { "ref": "R89-1b", "type": "lot", "titre": "Vue détaillée d'un indice : un découpage qui tient sous le plafond", "etat": "LIVRÉ", "pr": "", "note": "rolling_returns est le bloc le plus lourd des DOUZE indices (44 a 52 %), et exactement deux depassaient : ^GSPC 172 922 et ^N225 109 056. Decoupage retenu : une fin d'annee civile par point PLUS le mois le plus recent, uniforme et sans seuil, echantillonnage nomme dans le payload. C3 bloquant passe : 240 comparaisons, 0 ecart, les cinq statistiques restent sur TOUS les mois. ^GSPC tombe a 92 799 (91 % du plafond). Un test du depot affirmait l'inverse et a eu raison d'echouer : 3,2 points d'ecart sur le pire rendement a 3 ans de XLK. level N'A PAS ete touche, le plafond passant sans. Aucun secteur ne grossit, 0 statistique bouge sur 220 comparaisons. La route reste un lot a part." },
     { "ref": "R89-1c", "type": "lot", "titre": "Vue détaillée d'un indice : la route et l'outil MCP", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-1b**" },
     { "ref": "R89-2", "type": "lot", "titre": "Vue détaillée d'une devise : mesures préalables", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-1c**" },
     { "ref": "R89-3", "type": "lot", "titre": "Vue détaillée d'une matière première : mesures préalables", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-2**" },

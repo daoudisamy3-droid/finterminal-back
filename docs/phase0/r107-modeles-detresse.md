@@ -103,3 +103,134 @@ payload seraient illisibles.
 - Le lot livre **ce qui passe C1 et C2**, et **nomme le reste** — il ne se
   déclare pas fini en ayant servi huit noms dont la moitié seraient des
   approximations.
+
+## C1 — quatre sur huit, et la prédiction n'est PAS réfutée
+
+Vérification terme à terme contre les 37 concepts de `xbrl_facts` :
+
+| modèle | termes comptables | ce qui manque | verdict |
+|---|---:|---|---|
+| **Zmijewski** (1984) | 3 | — | **calculable** |
+| **Springate** (1978) | 4 | — | **calculable** |
+| **Grover** (2001) | 3 | — | **calculable** |
+| **Fulmer** (1984) | 9 | — | **calculable (puis suspendu, voir C2)** |
+| **Taffler** (1983) | 3 | `X4`, un « no-credit interval » qui divise par des charges d'exploitation **journalières** | incomplet |
+| **Ohlson** (1980) | 5 | `X1`, l'actif déflaté par un **indice de prix du PNB** | incomplet |
+| **CHS** (2008) | 3 | rendement mensuel en excès, volatilité à 3 mois, capitalisation relative, valeur de marché des fonds propres | **hors de portée** |
+| **Shumway** (2001) | 2 | taille relative au marché, rendement annuel en excès, écart-type des résidus de régression | **hors de portée** |
+
+La prédiction du protocole — quatre calculables, deux à trancher, deux non
+calculables — **tombe exactement**, modèle par modèle.
+
+**Aucun des quatre écartés n'est approché par un substitut.** Remplacer un
+rendement en excès par autre chose donnerait un nombre qui porte le nom d'un
+modèle publié sans en être un, ce qui est pire que son absence. Et les deux
+modèles de marché ne sont pas déplaçables ici par commodité : posés dans un
+module de scores comptables, ils hériteraient d'une couverture et d'une date qui
+ne sont pas les leurs.
+
+## C2 — trois répliqués, et FULMER EST SUSPENDU
+
+Le critère bloquant. Chaque terme du jeu témoin est écrit, et le résultat attendu
+est calculé **à la main depuis la formule publiée** — pas produit par le code puis
+comparé à lui-même.
+
+| modèle | attendu | obtenu |
+|---|---:|---:|
+| **Springate** — 1,03(0,20) + 3,07(0,16) + 0,66(0,56) + 0,40(1,20) | **1,5468** | 1,5468 |
+| **Grover** — 1,650(0,20) + 3,404(0,16) − 0,016(0,10) + 0,057 | **0,930040** | 0,930040 |
+| **Zmijewski** X(+) — socle −1,3799, terme +0,008 | **−1,3719** | −1,3719 |
+| **Zmijewski** X(−) — même socle, terme −0,008 | **−1,3879** | −1,3879 |
+
+### Fulmer n'est pas servi, et c'est une décision
+
+Son modèle à neuf facteurs porte neuf coefficients, et **aucune source consultée
+ne les publie.** Les écrire de mémoire dans un terminal financier serait
+exactement le défaut que ce dépôt traque — une conclusion posée avant la mesure.
+S5 le nomme : « aucun modèle servi sans validation ». Statut
+`coefficients_not_replicated`.
+
+Ce qui manque est **la publication, pas la donnée** : les neuf termes comptables
+sont tous disponibles, et le lot rouvrira le jour où elle sera lue. Écrire le
+contraire serait plus confortable et faux.
+
+### Le signe de Zmijewski est disputé, et il est SERVI comme tel
+
+Le terme de liquidité porte un coefficient de **0,004**, déclaré non significatif
+dans la publication d'origine, et **les reprises secondaires se contredisent sur
+son signe** : plusieurs écrivent `− 0,004 × (actif courant / passif courant)`,
+d'autres `+ 0,004`.
+
+Le dépôt n'arbitre pas un désaccord de sources par préférence. **Les deux signes
+sont calculés** — `value` porte la variante positive, `value_negative_sign`
+l'autre — et quand les deux placent le score **de part et d'autre du seuil**, la
+`position` sort à **`null`** avec `liquidity_sign_disputed`.
+
+> **Le score, lui, reste servi.** C'est un chiffre, et le lecteur doit pouvoir
+> voir de combien le désaccord le déplace. Mesuré sur un cas extrême — actif
+> courant 950, passif courant 1 — les deux variantes tombent à **+3,80** et
+> **−3,80**, de part et d'autre de zéro.
+
+### Et une correction, faite dans le code avant d'être écrite ici
+
+J'avais annoté la constante de Grover comme valant « près de trois fois la
+largeur de la zone grise ». **Le quotient dit 1,9** : 0,057 / 0,03. Le chiffre a
+été corrigé dans le module et un test le verrouille. L'annotation était plausible
+et fausse, ce qui est précisément le cas où personne ne la vérifie.
+
+## C4 — MA PRÉVISION EST RÉFUTÉE, et dans le bon sens
+
+Mesuré sur l'archive `companyfacts.zip` déjà présente sur le disque (datée du
+**2026-09-18**, aucun appel réseau), **échantillon d'une entrée sur 15** :
+
+| modèle | notés | couverture |
+|---|---:|---:|
+| **Grover** (2001) | 723 | **70,5 %** |
+| **Zmijewski** (1984) | 659 | **64,2 %** |
+| **Springate** (1978) | 504 | **49,1 %** |
+| *Altman Z″ (témoin)* | 567 | *55,3 %* |
+| *ROIC (témoin)* | 96 | *9,4 %* |
+
+Sur **1 026** émetteurs portant au moins un exercice, dont **14,7 %** à bilan non
+classé (la documentation en annonce ~16 % : l'ordre de grandeur se recoupe).
+
+**Le protocole annonçait une couverture « basse, comme le ROIC à 13,6 % et
+Beneish à ~7 % ». Elle est de 3 à 7 fois supérieure, et la raison est
+mesurable** : aucun des trois ne lit les tags de **dette courante**, absents chez
+57 % des émetteurs à bilan classé, et ce sont eux qui coulent le ROIC — 9,4 % sur
+ce même échantillon, à côté de 70,5 % pour Grover.
+
+L'ordre des trois s'explique de la même façon : Grover ne demande que l'actif, le
+couple courant, le résultat opérationnel et le résultat net ; Zmijewski ajoute le
+passif total ; Springate ajoute en plus le résultat avant impôt **et** le chiffre
+d'affaires. Chaque terme supplémentaire coûte des émetteurs.
+
+**Le périmètre est nommé, et il n'est pas celui des chiffres documentés
+ailleurs** : ce sont les entrées de l'archive elle-même, pas le périmètre
+d'ingestion (émetteurs US vivants de `universe`), qui aurait demandé la base. Le
+témoin ROIC le montre — 9,4 % ici contre 13,6 % documenté. Les deux mesures
+répondent à deux questions, et c'est pourquoi le témoin est dans le tableau.
+
+## C5 — ce qui n'a pas changé
+
+| contrôle | résultat |
+|---|---|
+| schéma de base | **inchangé**, aucun `ALTER TABLE` — les scores se calculent à la lecture |
+| dépendances | **aucune ajoutée** ; `FinanceToolkit` n'est pas installé |
+| bilan non classé | **`not_applicable`** sur les trois, le critère restant dans la donnée |
+| statuts | **aucun neuf** — les quatre existants suffisent |
+| vocabulaire | **aucun verdict** ; le test de doctrine passe **sans avoir été élargi** |
+
+Ce dernier point a mordu : `calibration_population` portait « 40 faillites et 800
+survivants », et le mot `faillite` est dans la liste interdite du test. Réécrit en
+« 40 sociétés en défaut et 800 appariées ». Le test a eu raison, et l'élargir
+aurait été le geste à ne pas faire.
+
+## Vérifications
+
+| contrôle | résultat |
+|---|---|
+| tests du lot | **14 passent** |
+| `tests/test_quality_scores.py` | **56 passent** |
+| périmètre `quality` | **98 passent** |
+| appels réseau | **0** — archive déjà sur le disque |

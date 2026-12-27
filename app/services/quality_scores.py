@@ -84,6 +84,69 @@ ALTMAN_Z2_THRESHOLDS = (1.10, 2.60)
 MANUFACTURING_SIC = (2000, 3999)
 
 # Beneish (1999), modèle à 8 variables.
+# R107 — trois modèles de détresse de plus, FORMULES ET COEFFICIENTS RECOPIÉS
+# DEPUIS LES PUBLICATIONS, jamais le code de `FinanceToolkit` (mesuré 15/20,
+# écarté comme dépendance : il exige `yfinance>=1.6` contre notre `yfinance<0.3`).
+#
+# **Cinq des huit modèles du lot ne sont PAS ici, et chacun pour une raison
+# mesurée** : CHS (2008) et Shumway (2001) demandent une capitalisation, une
+# volatilité et un rendement en excès d'un indice — des entrées de MARCHÉ, et un
+# modèle de marché posé dans un module de scores comptables hériterait d'une
+# couverture et d'une date qui ne sont pas les siennes ; Taffler (1983) divise
+# par des charges d'exploitation JOURNALIÈRES, que le XBRL ne publie pas ;
+# Ohlson (1980) déflate l'actif par un indice de prix du PNB, série macro dont
+# le choix déplacerait le score ; **Fulmer (1984) est SUSPENDU** (voir plus bas).
+# Aucun n'est approché par un substitut : un nombre qui porte le nom d'un modèle
+# publié sans en être un serait pire que son absence.
+ZMIJEWSKI_INTERCEPT = Decimal("-4.336")
+ZMIJEWSKI_COEFFICIENTS = {
+    "roa": Decimal("-4.513"),
+    "leverage": Decimal("5.679"),
+    "liquidity": Decimal("0.004"),
+}
+#: **LE SIGNE DE CE TERME EST DISPUTÉ, et ce n'est pas une incertitude de ma
+#: part : les sources secondaires se contredisent.** Plusieurs reprises donnent
+#: `− 0,004 × (actif courant / passif courant)` là où d'autres donnent `+`. Le
+#: coefficient est petit et déclaré non significatif dans la publication
+#: d'origine, mais le dépôt n'arbitre pas un désaccord de sources par
+#: préférence. Les DEUX signes sont donc calculés, et quand ils placent le score
+#: de part et d'autre du seuil, **la position sort à `null`** avec
+#: `liquidity_sign_disputed` — le score, lui, reste servi.
+ZMIJEWSKI_DISPUTED_TERM = "liquidity"
+ZMIJEWSKI_THRESHOLD = 0.0
+
+# Springate (1978). Seuil 0,862, et les quatre entrées sont celles de la reprise
+# la plus répandue : fonds de roulement/actif, EBIT/actif, résultat avant
+# impôt/passif courant, chiffre d'affaires/actif.
+SPRINGATE_COEFFICIENTS = {
+    "a": Decimal("1.03"),
+    "b": Decimal("3.07"),
+    "c": Decimal("0.66"),
+    "d": Decimal("0.40"),
+}
+SPRINGATE_THRESHOLD = 0.862
+
+# Grover (2001), reprise du Z d'Altman. **La constante +0,057 fait partie de la
+# formule** : l'omettre déplace chaque score de 0,057, soit **1,9 fois la largeur
+# de la zone grise** (−0,02 à 0,01), mesuré. J'avais d'abord écrit « près de trois
+# fois » ici, avant de poser le quotient : 0,057 / 0,03 = 1,9.
+GROVER_COEFFICIENTS = {
+    "x1": Decimal("1.650"),
+    "x3": Decimal("3.404"),
+    "roa": Decimal("-0.016"),
+}
+GROVER_INTERCEPT = Decimal("0.057")
+GROVER_THRESHOLDS = (-0.02, 0.01)
+
+#: **FULMER (1984) EST SUSPENDU, ET C'EST UNE DÉCISION, PAS UN OUBLI.** Son
+#: modèle à neuf facteurs porte neuf coefficients, et **aucune source consultée
+#: ne les publie**. Les écrire de mémoire dans un terminal financier serait
+#: exactement le défaut que ce dépôt traque — une conclusion posée avant la
+#: mesure. S5 le nomme : « aucun modèle servi sans validation ». Les neuf termes
+#: comptables, eux, SONT disponibles : c'est la publication qui manque, pas la
+#: donnée, et le lot rouvrira le jour où elle sera lue.
+FULMER_SUSPENDED_REASON = "coefficients_not_replicated"
+
 BENEISH_INTERCEPT = Decimal("-4.84")
 BENEISH_COEFFICIENTS = {
     "dsri": Decimal("0.920"), "gmi": Decimal("0.528"), "aqi": Decimal("0.404"),
@@ -131,6 +194,9 @@ REFERENCES = {
     "altman_z": "Altman (1968), Journal of Finance 23(4)",
     "altman_z2": "Altman (1995) ; Altman & Hotchkiss (2006)",
     "beneish": "Beneish (1999), Financial Analysts Journal 55(5)",
+    "zmijewski": "Zmijewski (1984), Journal of Accounting Research 22",
+    "springate": "Springate (1978), Simon Fraser University",
+    "grover": "Grover (2001), reprise du Z d'Altman (1968)",
     "sloan": "Sloan (1996), The Accounting Review 71(3)",
     "solvency": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et "
                 "Fundamentals of Credit Analysis (dette / EBITDA)",
@@ -180,6 +246,30 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
         "inputs": ["assets_current[t]", "liabilities_current[t]", "retained_earnings[t]",
                    "operating_income[t]", "stockholders_equity[t]", "liabilities[t]",
                    "assets[t]"],
+    },
+    "zmijewski": {
+        "formula": "−4,336 − 4,513·(NI/actif) + 5,679·(passif/actif) ± 0,004·(actif courant/passif courant)",
+        "inputs": ["net_income[t]", "assets[t]", "liabilities[t]",
+                   "assets_current[t]", "liabilities_current[t]"],
+        "reference_thresholds": [ZMIJEWSKI_THRESHOLD],
+        "calibration_population": "40 sociétés en défaut et 800 appariées, 1972-1978",
+        "known_limits": ("le signe du terme de liquidité est disputé entre "
+                         "reprises secondaires ; les deux sont calculés, et la "
+                         "position sort à null quand ils ne s'accordent pas"),
+    },
+    "springate": {
+        "formula": "1,03·(FdR/actif) + 3,07·(EBIT/actif) + 0,66·(avant impôt/passif courant) + 0,40·(CA/actif)",
+        "inputs": ["assets_current[t]", "liabilities_current[t]", "operating_income[t]",
+                   "pretax_income[t]", "revenues[t]", "assets[t]"],
+        "reference_thresholds": [SPRINGATE_THRESHOLD],
+        "calibration_population": "40 sociétés canadiennes, 1978",
+    },
+    "grover": {
+        "formula": "1,650·(FdR/actif) + 3,404·(EBIT/actif) − 0,016·(NI/actif) + 0,057",
+        "inputs": ["assets_current[t]", "liabilities_current[t]", "operating_income[t]",
+                   "net_income[t]", "assets[t]"],
+        "reference_thresholds": list(GROVER_THRESHOLDS),
+        "calibration_population": "reprise du panel d'Altman (1968)",
     },
     "beneish": {
         "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI "
@@ -1158,6 +1248,100 @@ def _parse_splits(raw: Any) -> list[tuple[date, Decimal]]:
     return sorted(out)
 
 
+def _detresse_termes(series: _Series, year: int) -> tuple[_Inputs, dict[str, Decimal | None]]:
+    """Les termes comptables communs aux trois modèles, lus UNE fois.
+
+    Les trois partagent fonds de roulement / actif et EBIT / actif : les lire
+    séparément ferait trois listes de `missing_inputs` qui divergeraient sur le
+    même trou de données.
+    """
+    g = _Inputs(series, year)
+    actif = g("assets")
+    courant, passif_courant = g("assets_current"), g("liabilities_current")
+    fdr = None if courant is None or passif_courant is None else courant - passif_courant
+    return g, {
+        "assets": actif,
+        "working_capital_to_assets": _div(fdr, actif),
+        "ebit_to_assets": _div(g("operating_income"), actif),
+        "roa": _div(g("net_income"), actif),
+        "current_ratio": _div(courant, passif_courant),
+        "liabilities_to_assets": _div(g("liabilities"), actif),
+        "pretax_to_current_liabilities": _div(g("pretax_income"), passif_courant),
+        "sales_to_assets": _div(g("revenues"), actif),
+    }
+
+
+def zmijewski(series: _Series, year: int, classified: bool) -> dict[str, Any]:
+    """X-score (1984), et le signe disputé est SERVI comme tel.
+
+    Le terme de liquidité porte un coefficient de 0,004, déclaré non
+    significatif dans la publication, et **les reprises secondaires se
+    contredisent sur son signe**. Les deux sont calculés : quand ils placent le
+    score de part et d'autre du seuil, la POSITION sort à `null` — le score,
+    lui, reste servi, parce que c'est bien un chiffre et que le lecteur doit
+    pouvoir voir de combien le désaccord le déplace.
+    """
+    if not classified:
+        return _not_applicable("zmijewski", position=None, value_negative_sign=None,
+                               liquidity_sign_disputed=True)
+    g, t = _detresse_termes(series, year)
+    c = ZMIJEWSKI_COEFFICIENTS
+    socle = None
+    if t["roa"] is not None and t["liabilities_to_assets"] is not None:
+        socle = (ZMIJEWSKI_INTERCEPT + c["roa"] * t["roa"]
+                 + c["leverage"] * t["liabilities_to_assets"])
+    terme = None if t["current_ratio"] is None else c["liquidity"] * t["current_ratio"]
+    plus = None if socle is None or terme is None else socle + terme
+    moins = None if socle is None or terme is None else socle - terme
+    pos_plus = _position(_f(plus), ZMIJEWSKI_THRESHOLD)
+    pos_moins = _position(_f(moins), ZMIJEWSKI_THRESHOLD)
+    accord = pos_plus is not None and pos_plus == pos_moins
+    return _block(
+        plus, g, "zmijewski",
+        reason=None if accord or plus is None else "liquidity_sign_disputed",
+        value_negative_sign=_f(moins),
+        position=pos_plus if accord else None,
+        liquidity_sign_disputed=True,
+        signs_agree=accord if plus is not None else None,
+    )
+
+
+def springate(series: _Series, year: int, classified: bool) -> dict[str, Any]:
+    """S-score (1978), quatre termes, seuil 0,862."""
+    if not classified:
+        return _not_applicable("springate", position=None)
+    g, t = _detresse_termes(series, year)
+    c = SPRINGATE_COEFFICIENTS
+    noms = ("working_capital_to_assets", "ebit_to_assets",
+            "pretax_to_current_liabilities", "sales_to_assets")
+    value = None
+    if all(t[n] is not None for n in noms):
+        value = (c["a"] * t[noms[0]] + c["b"] * t[noms[1]]
+                 + c["c"] * t[noms[2]] + c["d"] * t[noms[3]])
+    return _block(value, g, "springate",
+                  position=_position(_f(value), SPRINGATE_THRESHOLD))
+
+
+def grover(series: _Series, year: int, classified: bool) -> dict[str, Any]:
+    """G-score (2001). **La constante +0,057 fait partie de la formule.**
+
+    L'omettre déplacerait chaque score de 0,057, soit **1,9 fois la largeur de la
+    zone grise** (−0,02 à 0,01) : un score dans la zone grise en sortirait, et
+    ce n'est pas un détail de transcription.
+    """
+    if not classified:
+        return _not_applicable("grover", position=None)
+    g, t = _detresse_termes(series, year)
+    c = GROVER_COEFFICIENTS
+    noms = ("working_capital_to_assets", "ebit_to_assets", "roa")
+    value = None
+    if all(t[n] is not None for n in noms):
+        value = (c["x1"] * t[noms[0]] + c["x3"] * t[noms[1]]
+                 + c["roa"] * t[noms[2]] + GROVER_INTERCEPT)
+    return _block(value, g, "grover",
+                  position=_position(_f(value), *GROVER_THRESHOLDS))
+
+
 def compute_quality(
     fundamentals: dict[str, Any],
     market: dict[str, Any] | None = None,
@@ -1209,6 +1393,9 @@ def compute_quality(
             ),
             "altman": altman(series, year, classified, period_end, market, currency, sic),
             "beneish": beneish(series, year, classified),
+            "zmijewski": zmijewski(series, year, classified),
+            "springate": springate(series, year, classified),
+            "grover": grover(series, year, classified),
             "sloan": sloan(series, year, classified),
             "solvency": solvency(series, year, classified),
         }
@@ -1221,6 +1408,9 @@ def compute_quality(
             ("altman_z", row["altman"]["z"]),
             ("altman_z2", row["altman"]["z_double_prime"]),
             ("beneish", row["beneish"]),
+            ("zmijewski", row["zmijewski"]),
+            ("springate", row["springate"]),
+            ("grover", row["grover"]),
             ("sloan_cash_flow", row["sloan"]["cash_flow"]),
             ("sloan_balance_sheet", row["sloan"]["balance_sheet"]),
             *((name, row["solvency"][name]) for name in SOLVENCY_RATIOS),

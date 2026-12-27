@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 01:00 UTC — pilote local (Sonnet) : #1386 de nouveau `dirty`, réparée ; #1394 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. Deux PR ouvertes : #1386 (D290) `dirty` après les fusions de #1388 et #1396, #1394 (D292) en attente de pytest.
+- **Fait** : `main` fusionnée dans #1386 (repartie de `origin/<branche>`). Seul conflit : `etat-chantiers.json`. Repris `main`, puis D290 livrée + D291 + D292 reportées par script, compteurs re-dérivés par `format_etat_chantiers` (`--check` vert). Aucun code touché. Sections « Pour Daoudi » ajoutées aux deux PR (elles n'en avaient pas).
+- **CI** : #1386 (`9cb2cd7`) pytest + état verts ; #1394 pytest + état verts.
+- **Ordre de fusion** : #1386 d'abord. #1394 portera alors sans doute le même conflit sur le compteur : `main` dans la branche + formateur, rien d'autre.
+- **Prochain réveil** : fusion des deux, puis F165 (front) ou R89-1c (back) — la dernière ligne livrée est une dette back, donc F165 d'abord.
+
 ## 2026-12-27 00:30 UTC — pilote local (Sonnet) : cinq PR de dettes rendues fusionnables
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage` ouvert, aucune PR front. Cinq PR de dettes ouvertes (#1386, #1388, #1389, #1390, #1392) ; trois (#1388, #1389, #1390) `dirty` après la fusion de #1391, deux (#1386, #1392) `dirty` à leur tour.

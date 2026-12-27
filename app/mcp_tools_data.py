@@ -2963,6 +2963,49 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get("/api/v1/markets/industry-recessions")
 
     @server.tool()
+    async def markets_french_industries(
+        division: Literal["5", "10", "12", "17", "30", "38", "48", "49"],
+        portfolio: str | None = None,
+    ) -> dict[str, Any]:
+        """Rendements mensuels d'UN portefeuille sectoriel de Kenneth French.
+
+        Huit découpages par code SIC (5 à 49 industries), en mensuel, depuis
+        **1926-07**. Ce ne sont NI des cours NI des secteurs GICS : des
+        rendements de portefeuilles pondérés par la capitalisation, dont le
+        découpage diffère de celui de `markets_sector*`. **Aucun rapprochement
+        avec les ETF sectoriels n'est servi, même pour information.**
+
+        `portfolio` ABSENT rend l'INDEX du découpage — les codes, leur début
+        réel, leurs trous, **aucune valeur**. Ce n'est pas une économie : un
+        découpage entier pèse 209 338 (10 industries) à 251 249 octets (12),
+        contre un plafond de 200 Ko, et un extrait ressemblerait trait pour
+        trait à une série complète. Un portefeuille seul pèse au plus 24 Ko.
+
+        **LA PROFONDEUR N'EST PAS LA MÊME POUR TOUTES LES COLONNES.** Dans les
+        découpages 38, 48 et 49, certaines commencent bien plus tard que le
+        fichier : mesuré sur 48, `Hlth` part de 1969-07 et sept autres de
+        1927 à 1963, contre 1926-07 pour le fichier. `coverage.start` est le
+        début RÉEL, `coverage.file_start` celui du fichier, et
+        `starts_after_file_start` dit lequel regarder.
+
+        Les marqueurs d'absence de la bibliothèque sont des `null` comptés,
+        jamais des rendements : servis tels quels ils se liraient comme
+        **-99,99 %**, chiffre plausible pour un secteur en 1929 ou en 2008.
+
+        La bibliothèque **ne publie aucune condition d'utilisation, seulement
+        un copyright** — servi dans `copyright`. Et **le passé se réécrit à
+        chaque millésime CRSP** : `vintage` le nomme, et deux millésimes ne se
+        comparent pas valeur à valeur.
+
+        Unité : pourcentage par mois, rendement SIMPLE, jamais composé.
+        404 sur un découpage ou un portefeuille inconnu, avec la liste.
+        """
+        chemin = f"/api/v1/markets/french-industries/{division}"
+        if portfolio is not None:
+            chemin += f"?portfolio={portfolio}"
+        return await relay_get(chemin)
+
+    @server.tool()
     async def markets_industry(
         key: Annotated[
             str,

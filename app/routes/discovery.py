@@ -10,6 +10,7 @@ Quatre familles, quatre sources, quatre contrats de fraîcheur :
 |---|---|---|---|
 | `/markets/sectors[/{key}]`, `/markets/industries/{key}` | Yahoo (API INTERNE) | 24 h | aucun `rating`, aucun rapport d'analyste |
 | `/markets/sector-fundamentals` | cadres SEC `frames` | 7 j | aucun multiple (pas de cours dans `frames`) |
+| `/markets/french-industries/{division}` | archives de Kenneth French | 24 h | aucun raccordement aux ETF, aucune condition d'utilisation inventée |
 | `/markets/valuation-history` | multpl (HTML scrapé) + FRED | 24 h | aucun verdict sur le niveau |
 | `/search` | Yahoo (API INTERNE) | 7 j | aucun ISIN (mesuré faux hors US) |
 
@@ -54,7 +55,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import get_db
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
+from app.config import CACHE_TTL
 from app.services import (
+    french_industries,
     industry_recessions,
     multpl,
     sec_exchange,
@@ -378,6 +381,93 @@ async def industry_recessions_route(request: Request) -> dict[str, Any]:
         },
     }
     return {"source": "french_data_library", "data": data}
+
+
+# --- Portefeuilles sectoriels de Kenneth French, un par un (R92) -------------
+
+
+@router.get("/markets/french-industries/{division}")
+async def french_industries_route(
+    request: Request,
+    division: str,
+    portfolio: str | None = Query(
+        None,
+        description=(
+            "Code du portefeuille a servir, tel que la bibliotheque l'ecrit "
+            "(NoDur, Enrgy, Gold...). Absent : l'INDEX du decoupage, qui ne "
+            "porte que des dates et des comptes -- R78 a mesure qu'un "
+            "decoupage entier pese 209 338 a 251 249 octets contre un plafond "
+            "de 204 800, donc ses valeurs ne peuvent pas etre servies "
+            "ensemble, et un extrait ressemblerait a une serie complete."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Rendements mensuels d'UN portefeuille sectoriel de Kenneth French (R92).
+
+    Profondeur **1926-07**, mais pas pour toutes les colonnes : dans les
+    decoupages 38, 48 et 49, certaines commencent bien plus tard (`Hlth`
+    en 1969-07, mesure). Le debut REEL est servi a cote de celui du fichier.
+
+    Les marqueurs d'absence de la bibliotheque (-99.99, -999) sont des `null`
+    comptes, jamais des rendements : servis tels quels ils se liraient comme
+    -99,99 %, chiffre plausible pour un secteur en 1929 ou en 2008.
+
+    **Ce ne sont pas des cours et ils ne se raccordent pas aux ETF
+    sectoriels** : des rendements de portefeuilles definis par code SIC, dont
+    le decoupage differe du GICS. Aucun rapprochement n'est servi.
+
+    La bibliotheque **ne publie aucune condition d'utilisation, seulement un
+    copyright**, servi dans `copyright`. Et **le passe se reecrit a chaque
+    millesime CRSP** : le millesime est servi avec la serie.
+
+    Toujours 200 pour une source muette ; 404 pour un decoupage ou un
+    portefeuille inconnu, avec la liste des codes.
+    """
+    archive = french_industries.DIVISIONS.get(division)
+    if archive is None:
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "error": "unknown_division",
+                "division": division,
+                "known_divisions": sorted(french_industries.DIVISIONS, key=int),
+            },
+        )
+    client = getattr(request.app.state, "french", None)
+    if client is None:
+        return _unavailable("french_not_configured", division=division)
+    lu, raison = await client.get_division(
+        archive, f"industries{division}", CACHE_TTL["french_industries"],
+        french_industries.BLOCK,
+    )
+    if lu is None:
+        return _unavailable(f"french_{raison}", division=division)
+    commun = {
+        "division": division,
+        "vintage": lu["vintage"],
+        "copyright": lu["copyright"],
+        "source_detail": lu["source"],
+        "source_page": lu["source_page"],
+        "read_at": lu["read_at"],
+        "block": french_industries.BLOCK,
+    }
+    if portfolio is None:
+        return {
+            "source": "french_data_library",
+            "data": {**commun, **french_industries.index_of(lu)},
+        }
+    servi = french_industries.serve(lu, portfolio)
+    if servi is None:
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "error": "unknown_portfolio",
+                "division": division,
+                "portfolio": portfolio,
+                "known_portfolios": list(lu["columns"]),
+            },
+        )
+    return {"source": "french_data_library", "data": {**commun, **servi}}
 
 
 # --- Distributions sectorielles de fondamentaux (cadres SEC) -----------------

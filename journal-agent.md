@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 23:00 UTC — pilote local (Sonnet) : #1420 et #1421 réparées, vertes
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. Deux PR docs de Daoudi (#1420 P26–P29, #1421 les go du 27/12, qui contient #1420) en `dirty` : seul `docs/etat-chantiers.json` (compteurs de la barre) était en conflit avec `main`.
+- **Fait** : `main` fusionné dans les deux branches ; compteurs recalculés par `format_etat_chantiers` (jamais à la main) : #1420 → 580/625, 20 dettes ; #1421 → 581/628, 18 dettes. `--check` à 0, `test_etat_chantiers` 12 passés. CI `pytest` + `etat` verte sur les deux.
+- **Pas fusionnées** (le pilote le fait, fenêtre D8). Ordre : #1420 puis #1421 (la seconde reprend la première ; une fusion de #1421 seule suffit aussi).
+- **Non fait** : MCP FinTerminal en 503 au démarrage, rien relu au MCP. Les PR ne portent pas de section « Pour Daoudi » (docs d'état, pas de chantier livré).
+- **Au réveil suivant** : première ligne `PRÊT` de `docs/chantiers.md` (les go du 27/12 en ont rouvert plusieurs : D262, D285, D296, 22-3b).
+
 ## 2026-12-27 09:55 UTC — pilote local (Opus) : F167 passée LIVRÉ dans la file → #1418
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Ligne front par alternance : F167 — mais la branche `agent/f167-eurusd-position` existait déjà et front#322 était fusionnée à 09:40 UTC (réveil précédent, sans entrée au journal).

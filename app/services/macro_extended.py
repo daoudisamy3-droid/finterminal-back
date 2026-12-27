@@ -156,6 +156,53 @@ EPU_REAL_ZERO_NOTE = (
     "article sur le sujet ce mois-la est une mesure, pas une absence."
 )
 
+#: D300 — les series de ce registre qui sont des ECARTS, donc en POINTS.
+#:
+#: Onze, et le compte s'etablit en relisant les QUARANTE series en `percent`
+#: une par une, pas par un mot-cle : un balayage sur « spread / oas / ecart »
+#: en avait manque DEUX, parce qu'elles vivent dans un SECOND registre
+#: (`CORE_IN_GROUPS`) et portent un libelle vide. Une absence constatee sur un
+#: sous-ensemble n'est pas une absence.
+#:
+#: Chacune mesure un ecart SUR un autre taux : les deux ecarts de courbe
+#: (T10Y3M, T10Y2Y), les six OAS d'ICE BofA — un option-adjusted spread EST un
+#: ecart a la courbe du Tresor —, les deux ecarts Moody's, et la prime de terme
+#: de Kim-Wright, qui est le rendement ajuste moins le rendement neutre au
+#: risque. D300 en nommait neuf : `HIGH_YIELD_SPREAD` et `TERM_PREMIUM_10Y`
+#: sont venues de la relecture.
+#:
+#: **Aucune valeur ne change.** Seule l'etiquette, et elle passe par
+#: `unit_labels.difference_unit`, jamais par une chaine recopiee.
+#:
+#: Volontairement DEHORS, et ce n'est pas un oubli — les points morts
+#: d'inflation (`BREAKEVEN_5Y`, `BREAKEVEN_10Y`), l'inflation anticipee
+#: (`FORWARD_INFLATION_5Y5Y`) et les deux soldes SLOOS. Les trois premieres se
+#: CALCULENT comme une difference (T10YIE = DGS10 - DFII10) mais se LISENT
+#: comme un taux : « inflation anticipee a 2,3 % » est un pourcentage de prix,
+#: pas un ecart entre deux rendements. Les deux SLOOS sont des soldes nets de
+#: banques (part qui durcit moins part qui assouplit), donc des indices de
+#: diffusion : la question est reelle et elle est inscrite a la file plutot que
+#: tranchee ici, parce que changer leur etiquette change ce que le front
+#: affiche.
+SPREAD_SERIES: frozenset[str] = frozenset(
+    {
+        "SPREAD_10Y_3M",
+        "SPREAD_10Y_2Y",
+        "IG_OAS",
+        "BBB_OAS",
+        "CCC_OAS",
+        "EM_CORP_OAS",
+        "EURO_HY_OAS",
+        "HIGH_YIELD_SPREAD",
+        "BAA_SPREAD_10Y",
+        "AAA_SPREAD_10Y",
+        "TERM_PREMIUM_10Y",
+    }
+)
+
+#: L'unite d'un ecart de deux taux, DERIVEE et non recopiee.
+SPREAD_UNIT = unit_labels.difference_unit("percent")
+
 EXTENDED_SERIES: dict[str, SeriesSpec] = {
     # --- Courbe nominale ---------------------------------------------------
     "TREASURY_1M": SeriesSpec("DGS1MO", "Rendement du Trésor US à 1 mois", "percent", "daily", "rates", True),
@@ -166,14 +213,14 @@ EXTENDED_SERIES: dict[str, SeriesSpec] = {
     "TREASURY_5Y": SeriesSpec("DGS5", "Rendement du Trésor US à 5 ans", "percent", "daily", "rates", True),
     "TREASURY_7Y": SeriesSpec("DGS7", "Rendement du Trésor US à 7 ans", "percent", "daily", "rates", True),
     "TREASURY_20Y": SeriesSpec("DGS20", "Rendement du Trésor US à 20 ans", "percent", "daily", "rates", True),
-    "SPREAD_10Y_3M": SeriesSpec("T10Y3M", "Écart de rendement Trésor US 10 ans - 3 mois", "percent", "daily", "rates", True),
+    "SPREAD_10Y_3M": SeriesSpec("T10Y3M", "Écart de rendement Trésor US 10 ans - 3 mois", SPREAD_UNIT, "daily", "rates", True),
     # --- Taux directeurs quotidiens -----------------------------------------
     "EFFR": SeriesSpec("EFFR", "Taux effectif des fonds fédéraux (quotidien, NY Fed)", "percent", "daily", "rates", True),
     "SOFR": SeriesSpec("SOFR", "SOFR, taux au jour le jour garanti (NY Fed)", "percent", "daily", "rates", True),
     "IORB": SeriesSpec("IORB", "Taux de rémunération des réserves (IORB)", "percent", "daily", "rates", True),
     "FED_TARGET_UPPER": SeriesSpec("DFEDTARU", "Fourchette cible des Fed funds : borne haute", "percent", "daily", "rates", True),
     "FED_TARGET_LOWER": SeriesSpec("DFEDTARL", "Fourchette cible des Fed funds : borne basse", "percent", "daily", "rates", True),
-    "TERM_PREMIUM_10Y": SeriesSpec("THREEFYTP10", "Prime de terme du Trésor US à 10 ans (modèle Kim-Wright)", "percent", "daily", "rates", True, TERM_PREMIUM_NOTE),
+    "TERM_PREMIUM_10Y": SeriesSpec("THREEFYTP10", "Prime de terme du Trésor US à 10 ans (modèle Kim-Wright)", SPREAD_UNIT, "daily", "rates", True, TERM_PREMIUM_NOTE),
     # --- Taux réels et inflation anticipée -----------------------------------
     "TIPS_5Y": SeriesSpec("DFII5", "Taux réel 5 ans (TIPS)", "percent", "daily", "real_rates", True),
     "TIPS_10Y": SeriesSpec("DFII10", "Taux réel 10 ans (TIPS)", "percent", "daily", "real_rates", True),
@@ -182,15 +229,15 @@ EXTENDED_SERIES: dict[str, SeriesSpec] = {
     "BREAKEVEN_10Y": SeriesSpec("T10YIE", "Point mort d'inflation 10 ans", "percent", "daily", "real_rates", True),
     "FORWARD_INFLATION_5Y5Y": SeriesSpec("T5YIFR", "Inflation anticipée 5 ans dans 5 ans (5y5y)", "percent", "daily", "real_rates", True),
     # --- Crédit ----------------------------------------------------------------
-    "IG_OAS": SeriesSpec("BAMLC0A0CM", "Spread ICE BofA US Corporate investment grade (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
-    "BBB_OAS": SeriesSpec("BAMLC0A4CBBB", "Spread ICE BofA US Corporate BBB (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
-    "CCC_OAS": SeriesSpec("BAMLH0A3HYC", "Spread ICE BofA US High Yield CCC et moins (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
-    "EM_CORP_OAS": SeriesSpec("BAMLEMCBPIOAS", "Spread ICE BofA Emerging Markets Corporate Plus (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
-    "EURO_HY_OAS": SeriesSpec("BAMLHE00EHYIOAS", "Spread ICE BofA Euro High Yield (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "IG_OAS": SeriesSpec("BAMLC0A0CM", "Spread ICE BofA US Corporate investment grade (OAS)", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
+    "BBB_OAS": SeriesSpec("BAMLC0A4CBBB", "Spread ICE BofA US Corporate BBB (OAS)", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
+    "CCC_OAS": SeriesSpec("BAMLH0A3HYC", "Spread ICE BofA US High Yield CCC et moins (OAS)", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
+    "EM_CORP_OAS": SeriesSpec("BAMLEMCBPIOAS", "Spread ICE BofA Emerging Markets Corporate Plus (OAS)", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
+    "EURO_HY_OAS": SeriesSpec("BAMLHE00EHYIOAS", "Spread ICE BofA Euro High Yield (OAS)", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
     "MOODYS_BAA": SeriesSpec("DBAA", "Rendement des obligations Moody's Baa", "percent", "daily", "credit", True),
     "MOODYS_AAA": SeriesSpec("DAAA", "Rendement des obligations Moody's Aaa", "percent", "daily", "credit", True),
-    "BAA_SPREAD_10Y": SeriesSpec("BAA10Y", "Écart Moody's Baa - Trésor 10 ans", "percent", "daily", "credit", True),
-    "AAA_SPREAD_10Y": SeriesSpec("AAA10Y", "Écart Moody's Aaa - Trésor 10 ans", "percent", "daily", "credit", True),
+    "BAA_SPREAD_10Y": SeriesSpec("BAA10Y", "Écart Moody's Baa - Trésor 10 ans", SPREAD_UNIT, "daily", "credit", True),
+    "AAA_SPREAD_10Y": SeriesSpec("AAA10Y", "Écart Moody's Aaa - Trésor 10 ans", SPREAD_UNIT, "daily", "credit", True),
     "SLOOS_CI_LARGE": SeriesSpec("DRTSCILM", "SLOOS : banques durcissant le crédit aux grandes et moyennes entreprises (solde net)", "percent", "quarterly", "credit", True),
     "SLOOS_CI_SMALL": SeriesSpec("DRTSCIS", "SLOOS : banques durcissant le crédit aux petites entreprises (solde net)", "percent", "quarterly", "credit", True),
     # --- Liquidité Fed -----------------------------------------------------------
@@ -294,8 +341,8 @@ CORE_IN_GROUPS: dict[str, SeriesSpec] = {
     "TREASURY_2Y": SeriesSpec("DGS2", "", "percent", "daily", "rates", True),
     "TREASURY_10Y": SeriesSpec("DGS10", "", "percent", "daily", "rates", True),
     "TREASURY_30Y": SeriesSpec("DGS30", "", "percent", "daily", "rates", True),
-    "SPREAD_10Y_2Y": SeriesSpec("T10Y2Y", "", "percent", "daily", "rates", True),
-    "HIGH_YIELD_SPREAD": SeriesSpec("BAMLH0A0HYM2", "", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "SPREAD_10Y_2Y": SeriesSpec("T10Y2Y", "", SPREAD_UNIT, "daily", "rates", True),
+    "HIGH_YIELD_SPREAD": SeriesSpec("BAMLH0A0HYM2", "", SPREAD_UNIT, "daily", "credit", True, ICE_LICENSE_NOTE),
 }
 
 GROUP_LABELS: dict[str, str] = {

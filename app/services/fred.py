@@ -92,7 +92,7 @@ FRED_MAX_LIMIT: int = 100_000
 
 # Version des payloads étendus cachés : groupes de `/macro/us/extended`,
 # courbe, liquidité nette, calendrier. Entre dans chaque clé.
-EXTENDED_CACHE_VERSION = "v1"
+EXTENDED_CACHE_VERSION = "v2"  # D300 : onze etiquettes d'unite changent dans un payload CACHE
 
 # Profondeur lue pour le tableau de bord et les groupes étendus. 400 points :
 # ~1,6 an de quotidien, 7,7 ans d'hebdomadaire, 33 ans de mensuel — assez pour

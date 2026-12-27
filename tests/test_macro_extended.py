@@ -349,7 +349,10 @@ def test_indicators_carry_series_id_label_unit_frequency_and_note():
     hy = credit["high_yield_spread"]
     assert hy["series_id"] == "BAMLH0A0HYM2"
     assert hy["label"] == FredClient.LABELS["HIGH_YIELD_SPREAD"]
-    assert hy["unit"] == "percent" and hy["frequency"] == "daily"
+    # D300 : un ECART, donc des POINTS. `HIGH_YIELD_SPREAD` vit dans le SECOND
+    # registre (`CORE_IN_GROUPS`) avec un libelle vide : c'est pour cela qu'un
+    # balayage par mot-cle sur le premier registre l'avait manquee.
+    assert hy["unit"] == "percentage_points" and hy["frequency"] == "daily"
     assert "licence ICE" in hy["note"]
     assert "note" not in credit["moodys_baa"]
 
@@ -360,7 +363,9 @@ def test_the_term_premium_is_served_as_a_model_estimate_with_its_measured_gap():
     rates = run(client.get_extended_group("rates"))["indicators"]
     tp = rates["term_premium_10y"]
     assert tp["series_id"] == "THREEFYTP10"
-    assert tp["unit"] == "percent" and tp["frequency"] == "daily"
+    # D300 : une PRIME DE TERME est le rendement ajuste moins le rendement
+    # neutre au risque, donc des points. D300 ne la nommait pas.
+    assert tp["unit"] == "percentage_points" and tp["frequency"] == "daily"
     assert tp["value"] is not None
     assert "non observable sur le marché" in tp["note"]
     assert "79,11 %" in tp["note"] and "100 %" in tp["note"]
@@ -416,8 +421,10 @@ def test_group_cache_key_carries_a_version():
     cache = MemoryCache()
     tc = make_app(FredReplay(), cache=cache)
     tc.get("/api/v1/macro/us/extended?groups=stress")
-    assert "fred:EXTENDED:V1:STRESS" in cache.store
-    assert fred_module.EXTENDED_CACHE_VERSION == "v1"
+    assert "fred:EXTENDED:V2:STRESS" in cache.store
+    # D300 : bumpe parce que onze etiquettes d'unite changent DANS un payload
+    # cache -- la valeur ne bouge pas, le contenu servi si.
+    assert fred_module.EXTENDED_CACHE_VERSION == "v2"
 
 
 # --- Liquidité nette -----------------------------------------------------------
@@ -654,6 +661,6 @@ def test_series_route_serves_extended_keys_with_their_metadata():
     oas = tc.get("/api/v1/macro/us/series/IG_OAS").json()
     assert "licence ICE" in oas["note"]
     hy = tc.get("/api/v1/macro/us/series/HIGH_YIELD_SPREAD").json()
-    assert "licence ICE" in hy["note"] and hy["unit"] == "percent"
+    assert "licence ICE" in hy["note"] and hy["unit"] == "percentage_points"
     cpi = tc.get("/api/v1/macro/us/series/CPI").json()
     assert cpi["unit"] is None and cpi["note"] is None

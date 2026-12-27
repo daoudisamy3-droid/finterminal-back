@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 09:55 UTC — pilote local (Opus) : F167 passée LIVRÉ dans la file → #1418
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Ligne front par alternance : F167 — mais la branche `agent/f167-eurusd-position` existait déjà et front#322 était fusionnée à 09:40 UTC (réveil précédent, sans entrée au journal).
+- **Fait** : PR back #1418 : F167 `LIVRÉ` (`front#322`, `7d011e8`) ; `lots_livres` 579 → 580 par `format_etat_chantiers`, `--check` à 0.
+- **Non relu au MCP** : connecteur FinTerminal en 503 à 09:55 UTC ; chiffres repris de la PR front (gel `/markets/forex` : 1,0830 dans 1,0821-1,2044 → 0,7 depuis le plus bas).
+- **CI de #1418 non démarrée** : `etat` en `failure` en 3 s (09:52:26 → 09:52:29), annotation « recent account payments have failed or your spending limit needs to be increased » ; `pytest` sauté. Facturation GitHub, pas un test : rien à réparer dans le code, Daoudi doit passer par Settings › Billing & plans, puis relancer la CI de #1418.
+- **Prochain réveil** : si la facturation est réglée, relancer la CI de #1418 ; puis ligne back (alternance après F167) : D292 ou la première back `PRÊT`. Relire au MCP la position EUR/USD servie si le connecteur revient.
+
 ## 2026-12-27 08:15 UTC — pilote local (Opus) : D291, plus aucun appel réseau avec une connexion tenue → #1417
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Dernière livrée F166 (front), donc ligne back : D291, première `PRÊT` (D244 et D253 `EN COURS` attendent Daoudi).

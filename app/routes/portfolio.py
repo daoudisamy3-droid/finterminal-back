@@ -68,6 +68,7 @@ from app.services.portfolio_service import (
     load_positions,
     load_sector_map,
     load_split_map,
+    read_portfolio,
 )
 from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
@@ -1306,7 +1307,11 @@ async def get_benchmark(
     `caveats` porte les trois asymétries, toutes en faveur du benchmark — pas
     de frais, distributions réinvesties brutes, flux supposés identiques.
     """
-    return await service.get_portfolio_benchmark(db)
+    reads = await read_portfolio(db)
+    # D291 : lire tout, RENDRE, puis appeler. Mesuré : 41 appels réseau sur 41
+    # partaient avec la connexion tenue, 20,27 s de bout en bout à froid (D290).
+    await release_session(db)
+    return await service.get_portfolio_benchmark(reads)
 
 
 @router.get("/benchmark/composition")
@@ -1447,8 +1452,12 @@ async def get_performance(
     **200 avec `unavailable_reason`**, jamais 404 ni 503 : même contrat que
     `/history` et `/benchmark`. Payload non caché, reconstruit à chaque appel.
     """
+    reads = await read_portfolio(db)
+    # D291 : même pile que `/benchmark`, et pire — 70 appels réseau sur 70
+    # partaient avec la connexion tenue (0,16 s à froid mesurés par D290).
+    await release_session(db)
     return await service.get_portfolio_performance(
-        db,
+        reads,
         getattr(request.app.state, "ecb", None),
         mirr_finance_rate=mirr_finance_rate,
         mirr_reinvestment_rate=mirr_reinvestment_rate,
@@ -1587,6 +1596,13 @@ async def get_risk(
 async def _risk_positions(request: Request, db: AsyncSession) -> list[dict[str, Any]]:
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # D291 : rendue ICI, entre la lecture et les plans de splits. Mesuré sur
+    # `/sizing` : 7 appels réseau sur 8 partaient avec la connexion tenue, parce
+    # que la fermeture de D290 venait APRÈS cette fonction. Les trois routes
+    # qui l'appellent gardent leur fermeture : idempotente, elle reste la
+    # garantie que leurs tests vérifient, y compris quand ceux-ci remplacent
+    # cette fonction entière.
+    await release_session(db)
     # Meme raison qu'au `/summary` : `close_native` vient d'un historique
     # retro-ajuste, `quantity` de la base. Sans le plan de splits,
     # `market_value_usd` et donc les POIDS de la covariance seraient faux sur
@@ -1806,7 +1822,10 @@ async def get_sizing(
     risk = await get_risk(request, db)
     positions = risk.get("positions") or []
     tickers = [p["ticker"] for p in positions]
+    # D291 : cette lecture dépend des lignes que le risque renvoie, elle ne se
+    # remonte pas. La connexion est reprise pour elle seule et rendue aussitôt.
     sectors = await load_sector_map(db, tickers)
+    await release_session(db)
     sigma_pct = {
         p["ticker"]: (p.get("volatility_annualized_pct") or {}).get("native")
         for p in positions

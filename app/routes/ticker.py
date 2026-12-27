@@ -21,7 +21,7 @@ from app.utils.symbol_guard import est_un_symbole_sur, pour_journal
 from app.config_portfolio import MARKET_INDEX_RULE, index_display_name
 from app.config_routing import ROUTING_POLICY
 from app.db import database as db_module
-from app.db.database import get_db
+from app.db.database import get_db, release_session
 from app.db.models import DiscoveryMetrics, Universe
 from app.exceptions import (
     DataIncompleteError,
@@ -3201,6 +3201,10 @@ async def get_relative_valuation(
             select(Universe.sector).where(Universe.symbol == symbol_u)
         )
     ).scalar_one_or_none()
+    # D291 : les pairs et le secteur sont lus, la connexion est RENDUE avant le
+    # cœur EDGAR, les pairs et les cadres SEC. Mesuré : 11 appels réseau sur 11
+    # partaient avec elle, 39,17 s de bout en bout à froid en production (D290).
+    await release_session(session)
 
     data = await relative_value.get_relative_valuation(
         symbol, peer_symbols, sector, edgar, yfsvc, session, peer_selection_block

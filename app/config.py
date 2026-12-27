@@ -373,6 +373,18 @@ FRENCH_FTP_URL: str = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/f
 FRENCH_RATE_LIMIT_PER_SEC: float = 1.0
 FRENCH_RATE_LIMIT_BURST: int = 2
 
+# R91 — ESEF : filings.xbrl.org et GLEIF sont DEUX fournisseurs, donc DEUX
+# budgets. Aucun des deux ne chiffre de plafond — filings.xbrl.org se réserve
+# seulement d'en poser — donc on reste prudent. Jamais le limiteur de la SEC,
+# de FINRA, de la CFTC ni de Dartmouth : un limiteur par fournisseur.
+ESEF_FILINGS_URL: str = "https://filings.xbrl.org/api"
+ESEF_ABOUT_URL: str = "https://filings.xbrl.org/docs/about"
+ESEF_RATE_LIMIT_PER_SEC: float = 1.0
+ESEF_RATE_LIMIT_BURST: int = 2
+GLEIF_RECORDS_URL: str = "https://api.gleif.org/api/v1/lei-records"
+GLEIF_RATE_LIMIT_PER_SEC: float = 1.0
+GLEIF_RATE_LIMIT_BURST: int = 2
+
 ATLANTAFED_GDPNOW_XLSX_URL: str = (
     "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/"
     "research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
@@ -859,6 +871,10 @@ CACHE_TTL: dict[str, int] = {
     "gpr": 21600,
     # Industries de French : fichiers refaits une fois par mois.
     "french_industries": 86400,
+    # R91 : un dépôt ESEF indexé ne bouge plus, et le délai médian entre la
+    # clôture et l'indexation est de 119 à 137 jours (R80). 24 h est déjà
+    # généreux pour une donnée dont la fraîcheur se compte en mois.
+    "esef_filings": 86400,
     "markets": 300,
     # D149 : instantané dont un contrat à terme manque par une lecture ratée.
     "markets_partial": 60,

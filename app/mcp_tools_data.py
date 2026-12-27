@@ -4353,3 +4353,65 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(
             "/api/v1/short-positions/aggregated", params=params, narrow_with="limit"
         )
+
+    @server.tool()
+    async def markets_esef_filings(lei: str, years: int | None = None) -> dict[str, Any]:
+        """Rapports annuels europeens balises (ESEF) d'un emetteur, et POURQUOI il en manque.
+
+        Source `filings.xbrl.org`, sans cle ; sa page « about » declare « At
+        present, there are no restrictions on the ways that the data can be
+        used ». Mesures : `docs/phase0/r91-esef-filings.md`.
+
+        **LA SOURCE DECLARE ELLE-MEME NE PAS ETRE COMPLETE** — « the repository
+        is not complete. These countries include: Germany Ireland ». Donc **une
+        liste vide ne veut PAS dire que cet emetteur n'a rien publie**, et
+        `window.empty_means_unknown` le dit. `issuer_coverage.state` nomme
+        laquelle des CINQ situations on regarde :
+
+        - `indexed` : des depots existent ;
+        - `country_not_collected` : propriete DU DEPOT, pas de l'emetteur ;
+        - `country_coverage_stopped` : le pays l'etait et ne l'est plus, avec sa
+          derniere annee (Pologne : 297 depots en 2022, 6 en 2024, 0 en 2025) ;
+        - `country_coverage_collapsing` : encore collecte, mais sous le dixieme
+          de son pic (Ukraine 2 624 -> 5, Luxembourg 62 -> 3) ;
+        - `issuer_not_indexed` : **le seul cas ou « on ne sait pas » est la
+          bonne reponse**.
+
+        **LA DERNIERE ANNEE N'EST JAMAIS JUGEE** : 119 a 137 jours de delai
+        median entre la cloture et l'indexation, donc 2026 est a zero ou presque
+        pour TOUS les pays (Royaume-Uni 167 contre 548 en 2025).
+
+        **LE DOCUMENT N'EST JAMAIS SERVI**, seulement lie : un xBRL-JSON pese
+        jusqu'a 5,4 Mo. **AUCUN MONTANT N'EST SERVI** — la PRESENCE des concepts
+        a ete mesuree, jamais leur exactitude.
+
+        **LA CLE EST LE LEI, PAS LE TICKER** : `universe` n'a aucune colonne
+        ISIN. La juridiction vient de GLEIF et jamais du prefixe de l'ISIN —
+        Rio Tinto plc depose en GB et porte `US7672041008`.
+
+        LEI mal forme -> 422. Source muette -> 200 avec `source: "none"`.
+        """
+        params: dict[str, Any] = {}
+        if years is not None:
+            params["years"] = years
+        return await relay_get(
+            f"/api/v1/markets/esef-filings/{lei}", params=params, narrow_with="years"
+        )
+
+    @server.tool()
+    async def markets_esef_coverage(country: str | None = None) -> dict[str, Any]:
+        """Couverture pays de `filings.xbrl.org`, MESUREE et DATEE.
+
+        Sans `country`, les trente pays avec leur etat ; avec, un seul. **C'est
+        une mesure datee et non une lecture en direct** : relire les sept index
+        de la source couterait 14 Mo par appel, et `measured_on` le dit dans
+        chaque bloc.
+
+        Dix-neuf pays collectes, **sept arretes** (CY, CZ, EE, HR, LV, PL, RO),
+        **deux effondres** (LU, UA) et **deux jamais collectes** (DE, IE,
+        declares par la source). Aucun appel sortant.
+        """
+        params: dict[str, Any] = {}
+        if country is not None:
+            params["country"] = country
+        return await relay_get("/api/v1/markets/esef-coverage", params=params)

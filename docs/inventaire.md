@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 166 |
-| Outils MCP (`list_tools()`) | 143 |
-| Modules de `app/services/` | 199 |
+| Routes HTTP | 169 |
+| Outils MCP (`list_tools()`) | 146 |
+| Modules de `app/services/` | 201 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 13 |
+| Modules sans fiche de décision (`docs/*.md`) | 15 |
 
 ## Routes HTTP
 
@@ -60,6 +60,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
+| `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
+| `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/forex` | GET | `app.routes.markets` |
 | `/api/v1/markets/french-industries/{division}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/indices` | GET | `app.routes.markets` |
@@ -136,6 +138,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/ticker/{symbol}/earnings-documents` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/earnings-surprises` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/equity-valuation` | GET | `app.routes.ticker` |
+| `/api/v1/ticker/{symbol}/esef-filings` | GET | `app.routes.discovery` |
 | `/api/v1/ticker/{symbol}/estimate-revisions` | GET | `app.routes.estimate_revisions` |
 | `/api/v1/ticker/{symbol}/event-study` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/fails-to-deliver` | GET | `app.routes.fails_to_deliver` |
@@ -227,6 +230,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_search` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
+| `markets_esef_coverage` | `app.mcp_tools_data` |
+| `markets_esef_filings` | `app.mcp_tools_data` |
 | `markets_forex` | `app.mcp_tools_data` |
 | `markets_french_industries` | `app.mcp_tools_data` |
 | `markets_indices` | `app.mcp_tools_data` |
@@ -284,6 +289,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_earnings_documents` | `app.mcp_tools_ticker` |
 | `ticker_earnings_surprises` | `app.mcp_tools_ticker` |
 | `ticker_equity_valuation` | `app.mcp_tools_ticker` |
+| `ticker_esef_filings` | `app.mcp_tools_ticker` |
 | `ticker_estimate_revisions` | `app.mcp_tools_ticker` |
 | `ticker_event_study` | `app.mcp_tools_ticker` |
 | `ticker_fails_to_deliver` | `app.mcp_tools_ticker` |
@@ -387,6 +393,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eia` |
 | `app.services.eia_energy` |
 | `app.services.equity_models` |
+| `app.services.esef_client` |
+| `app.services.esef_filings` |
 | `app.services.estimate_revisions` |
 | `app.services.estimates_snapshot` |
 | `app.services.eur_equivalent` |
@@ -619,6 +627,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
+| `app.services.esef_client` | — |
+| `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |

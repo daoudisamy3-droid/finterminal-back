@@ -53,11 +53,15 @@ def _epingle(paquet: str) -> tuple[int, ...]:
     return tuple(int(x) for x in trouve.group(1).split("."))
 
 
-def test_la_feuille_existe_et_elle_est_en_CRLF() -> None:
+def test_la_feuille_existe_et_ses_fins_de_ligne_sont_homogenes() -> None:
+    """Le dépôt stocke du LF (index) ; Windows (autocrlf) extrait du CRLF, la
+    CI Linux extrait du LF -- mesuré sur #1411 : 0 CRLF en CI, vert au poste.
+    Ce qui se garde, c'est l'absence de mélange, pas l'une des deux formes."""
     octets = FEUILLE.read_bytes()
+    lignes = octets.count(b"\n")
     crlf = octets.count(b"\r\n")
-    assert crlf > 150, f"{crlf} CRLF seulement"
-    assert octets.count(b"\n") - crlf == 0, "des LF seuls se sont glissés dans la feuille"
+    assert lignes > 150, f"{lignes} lignes seulement"
+    assert crlf in (0, lignes), "fins de ligne mélangées dans la feuille"
 
 
 def test_les_dix_neuf_sujets_sont_TOUS_nommes() -> None:

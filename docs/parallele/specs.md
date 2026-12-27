@@ -42,6 +42,9 @@ le compte des lots.
 | S21 | Fiche de méthode et organisation de la bibliothèque | P23 |
 | S22 | Onglet Pays : fiche, comparateur et carte | P24 |
 | S23 | Sous-onglet État : budget, dette, réserves et ressources | P25 |
+| S24 | Entrepôt de prix en masse | P26 |
+| S25 | Performances transversales de l'univers, `universe_returns` | P26 |
+| S26 | Backtest de panier par règle, `backtest_rule` | P26 |
 
 ---
 
@@ -734,3 +737,76 @@ avec **les mêmes identifiants, le même stockage et les mêmes règles de sourc
 
 **Tests** : la somme des dépenses par fonction recompose le total publié ; un pays sans donnée
 récente affiche sa dernière date ; l'or en tonnes et en valeur concorde avec le cours du jour.
+
+---
+
+> S24 à S26 transcrites le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) : ajoutées à la page le 2026-12-19, après la transcription du 2026-12-15. Lot **P26**.
+
+## S24 · Entrepôt de prix en masse (P26)
+
+**But** : tout calcul de masse lit une donnée stockée chez nous, jamais la source à la volée. **Poste** : data officer. **Origine** : le 19/12/2026, 25 appels `ticker_ohlcv` de 3 à 9 Ko chacun ont saturé l'agent avant 30 titres. Le goulot n'est pas le calcul, c'est le transport.
+
+- **Contenu** par instrument et par séance : clôture ajustée (rendement total), clôture brute, volume, devise, place, source, `fetched_at` ; table des titres radiés (date, dernier cours) ; événements S16.
+- **Format tranché par la mesure** : fichiers Parquet partitionnés par place et par année lus par DuckDB, contre une table dans la base Postgres existante. Mesures qui décident : taille disque, temps de la requête de référence « rendement 19/06 → 18/12/2026 sur tout l'univers US », mémoire, coût Railway. Si Railway ne tient pas le remplissage initial, mesurer un remplissage sur le poste puis un envoi des fichiers.
+- **Vagues** : V1 émetteurs US (environ 7 000 au screener SEC) en quotidien, le plus long historique gratuit ; V2 les places où Revolut a ajouté des titres (XETRA, Tokyo, Australie) ; V3 le reste du monde, d'abord en hebdomadaire ou mensuel. Ordre de grandeur indicatif de V1 : 7 000 × 252 × 12 ≈ 21 millions de lignes, **à mesurer, pas à croire**.
+- **Collecte** par lots multi-titres, à un rythme mesuré, avec reprise ; un 200 ne prouve rien ; tests S10 à l'entrée, quarantaine S14.
+- **Titres radiés** : c'est le trou principal du lot. Si aucune source gratuite n'existe, l'écrire, et chaque backtest porte « biais du survivant non corrigé ».
+
+**Tests** : SNDK porte une division 8:1 sur la barre hebdomadaire du 16/11/2026, et la série ajustée reste continue (aucun saut de facteur 8) ; REGN, clôture ajustée du 19/06/2026 égale à 608,61 $ à la tolérance de la source ; un titre radié reste interrogeable.
+
+## S25 · Performances transversales de l'univers, `universe_returns` (P26)
+
+**But** : classer tout l'univers par performance sur une fenêtre, en un appel. Route REST et outil MCP. **Observation seulement, aucun verdict.**
+
+```
+universe_returns(
+  start, end | horizon (1m 3m 6m 1y 2y 5y 10y 12y), end par défaut = dernière séance complète,
+  filtres : pays, place, secteur, capitalisation min, volume quotidien moyen min en € (liquidité),
+            include_delisted,
+  currency : local | EUR (change de chaque date, source servie),
+  sort (rendement | volatilité | drawdown), order, limit, offset, mode (full | summary)
+) → {
+  en-tête : taille de l'univers filtré, lignes sans donnée avec leur raison,
+            distribution (médiane, percentiles 5/25/75/95, part en hausse),
+            rendement à parts égales de l'univers filtré, dates des instantanés,
+  lignes  : symbole, nom, place, devise, première et dernière séance utilisées,
+            prix début et fin, rendement local, rendement €, change utilisé,
+            drawdown max et volatilité sur la fenêtre, volume moyen €,
+            drapeaux (division dans la fenêtre, prix figé, trou, incomplet)
+}
+```
+
+- Rendement total. Un titre sans cours à la date de début est exclu et **compté**, jamais interpolé.
+- Pagination sous 204 800 octets ; le mode `summary` ne sert que l'en-tête et le top N.
+
+**Tests** : REGN du 19/06 au 18/12/2026 à +69,2 % en USD (mesuré le 19/12 : 608,61 → 1 029,90) ; SNDK à −66,2 % sans artefact de division ; servies + exclues + sans donnée = taille de l'univers filtré.
+
+## S26 · Backtest de panier par règle, `backtest_rule` (P26)
+
+**But** : tester une règle de construction de panier sur le passé, sans se mentir. Outil générique dont S8 est un cas particulier. **Poste** : quant, validé par le validateur de modèles (S5).
+
+```
+backtest_rule(
+  rule      : filtres du screener + performances passées issues de S25
+              (ex. « les 50 meilleurs rendements sur 6 mois »),
+  start, end, rebalance (aucun | mensuel | trimestriel | annuel), n_lines,
+  weighting : parts égales | capitalisation | inverse de la volatilité | plafond par ligne,
+  capital_eur, fees (fonction : barème Revolut à mesurer, barème XTB observé),
+  benchmark : ISDW | S&P 500 | univers à parts égales,
+  mode      : rule | oracle
+) → {
+  composition à chaque rééquilibrage (titre, poids, prix d'entrée),
+  courbe de valeur en € (hebdomadaire), rendement total, annualisé au-delà d'un an seulement,
+  volatilité, drawdown max et récupération, Sharpe, rotation, frais totaux,
+  écart à l'indice et contribution par ligne,
+  essais déjà journalisés pour cette famille de règles, test statistique (démontré | non démontré),
+  avertissements (survivant non corrigé, couverture partielle, frais estimés)
+}
+```
+
+- **Moteur** : `bt` + `ffn` ; le test statistique et le journal des essais de `backtest_family.py` sont réutilisés, et ce fichier n'est pas modifié.
+- **Point-in-time, non négociable** : fondamentaux lus à leur date de dépôt (champ `filed` du XBRL), univers tel qu'il existait à chaque date, décision sur la clôture J, exécution selon une règle écrite en J+1.
+- **Mode oracle** : les N meilleures performances de la fenêtre, classées après coup. Servi **uniquement** avec la mention « borne haute, inatteignable, jamais une stratégie » ; son seul usage est de mesurer l'écart entre une règle et le maximum théorique.
+- **Fenêtres glissantes** formation puis test, sur 6 mois, 1, 2, 5 et 12 ans.
+
+**Tests** : une règle qui lit un prix de J+1 pour décider en J est rejetée ; « tout l'univers à parts égales » retrouve le rendement à parts égales de S25 ; l'oracle avec N = 1 sur 19/06 → 18/12/2026 est au moins égal à REGN (+69,2 %), sinon l'univers est incomplet ; les frais d'un panier de 50 lignes à 4 000 € sont visibles.

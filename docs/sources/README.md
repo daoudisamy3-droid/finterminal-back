@@ -35,6 +35,8 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 | `xtb-table-frais-commissions-2026-05-29.pdf` | XTB, barème officiel du 29/05/2026 | lot 8c, le coût complet d'un ordre (`xtb-table-frais-commissions-2026-05-29.md`) |
 | `chicagofed-nfci-calendrier-2026-11-15.md` (page web, HTML non déposé, empreinte citée) | Chicago Fed, calendrier de publication du NFCI | lot 6b-2, le délai de publication que rejoue le backtest |
 | `msci-islamic-index-series-methodology-2016-05.pdf` | MSCI, méthodologie des indices islamiques, **mai 2016** | lot 3, le filtre sectoriel charia (`msci-islamic-index-series-methodology-2016-05.md`) — **matériau de Phase 0 seulement, son actualité n'est pas établie** |
+| `msci-islamic-index-series-methodology-2025-12.pdf` | MSCI, méthodologie des indices islamiques, **décembre 2025**, version en vigueur au 2026-12-27 | lot 3, le filtre sectoriel charia (`msci-islamic-index-series-methodology-2025-12.md`) — remplace 2016 |
+| `sp-shariah-indices-methodology-2026-12.pdf` | S&P DJI, méthodologie des indices Shariah, **décembre 2026** (imprimée en PDF, le site refuse le téléchargement) | lot 3, le filtre sectoriel charia (`sp-shariah-indices-methodology-2026-12.md`) |
 | `sec-form-8-k.pdf` | SEC, formulaire 8-K (« SEC 873 (02-25) ») | lot 12-1, la liste fermée de 24 événements (`sec-form-8-k.md`) |
 | `impots-brochure-ir-2026-rcm.pdf` | impots.gouv.fr, brochure IR 2026, capitaux mobiliers (folios 121-136) | lot 27, la fiche fiscale : 12,8 %, dispense, IFU, 2778-DIV (`impots-brochure-ir-2026-rcm.md`) |
 | `impots-brochure-ir-2026-nouveautes.pdf` | impots.gouv.fr, brochure IR 2026, nouveautés | lot 27, la CSG à 10,6 % sur les produits de placement depuis le 1.1.2026 (`impots-brochure-ir-2026-nouveautes.md`) |

@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 571 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 574 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 619 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1000,7 +1000,7 @@
     { "ref": "F163-2", "type": "lot", "titre": "Front : les estimations d'analystes sans devise ne retombent plus sur la cotation (reste de F163)", "etat": "LIVRÉ", "pr": "front#317", "note": "Les prévisions d'analystes d'une société étrangère ne s'affichent plus dans la devise du cours : sans devise sûre, le chiffre sort sans symbole (NVO : 311 Md DKK de CA prévu pour 2026)." },
     { "ref": "F164", "type": "lot", "titre": "Front : dire pourquoi un ratio manque quand le back le retire pour devises mélangées", "etat": "LIVRÉ", "pr": "front#318", "note": "Sur NVO, huit ratios affichent maintenant « non calculé : cours en USD, comptes en DKK » au lieu d'un tiret muet ; le cas des titres de Londres et Johannesburg reste (F164-2)." },
     { "ref": "F164-2", "type": "lot", "titre": "Front : présélection mondiale, BPA et actif net par action des titres de Londres et Johannesburg étiquetés en pence", "etat": "LIVRÉ", "pr": "front#319", "note": "Sur la présélection mondiale, le bénéfice et l'actif net par action des titres de Londres et Johannesburg s'écrivent en livres ou rands, plus en pence (RIO : 5,60 livres, plus 5,60 pence)." },
-    { "ref": "F165", "type": "lot", "titre": "Front : les dividendes de la fiche (comparaison N-1, « versé », prochain, frise, croissance)", "etat": "PRÊT", "pr": "—", "note": "Plusieurs petites erreurs sur les dividendes d'une action : mauvaise comparaison, « versé » trop tôt, prochain dividende mal choisi." },
+    { "ref": "F165", "type": "lot", "titre": "Front : les dividendes de la fiche (comparaison N-1, « versé », prochain, frise, croissance)", "etat": "LIVRÉ", "pr": "front#320", "note": "Sur la fiche d'une action, un dividende se compare au même versement un an plus tôt (RIO : +42,6 % au lieu de −16,9 %), et « versé » n'apparaît qu'après le jour du paiement." },
     { "ref": "F166", "type": "lot", "titre": "Front : macro, des points affichés en %, deux PIB qui ne se comparent pas, des dates de mois affichées comme des jours", "etat": "PRÊT", "pr": "—", "note": "Des écarts de taux s'affichent en « % » au lieu de « points », et deux chiffres de PIB calculés différemment sont mis côte à côte." },
     { "ref": "F167", "type": "lot", "titre": "Front : la position de l'EUR/USD dans sa plage d'un an est écrite à l'envers", "etat": "PRÊT", "pr": "—", "note": "La page Marchés dit que l'euro est loin de son plus haut de l'année alors qu'il en est proche." },
     { "ref": "F168", "type": "lot", "titre": "Front : portefeuille, des chiffres juxtaposés sans libellé et des « — » sans raison", "etat": "PRÊT", "pr": "—", "note": "Le portefeuille est juste, mais certains écrans mettent côte à côte des chiffres qui ne mesurent pas la même chose, ou affichent « — » sans dire pourquoi." },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 02:08 UTC — pilote local (Opus) : F165, dividendes de la fiche → front#320
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée : R93 (back), donc ligne front : F165.
+- **Mesuré** (vraie route + MCP, 27/12) : « Δ vs N-1 » comparait au versement précédent sur Yahoo ; RIO affichait −16,9 % (solde d'août contre acompte de mars) au lieu de +42,6 % (solde contre solde). Règle retenue : un an plus tôt, à 45 jours près.
+- **Fait** : `utils/dividendCalendar.js` (jour et non instant, plus proche à venir, « versé » après paiement, frise, fréquence FR), `adjDividend` d'abord, dernier dividende de Valorisation sans les annoncés. `check:dividendes-fiche` (29, 3 rouges avant), 8 tests de rendu.
+- **Poste** : build 0, 138/139 `check:*` à 0, `check:unit` à 1 sur neuf délais sous charge, tous verts relancés seuls ; smoke 105/105.
+- **Prochain réveil** : après fusion de front#320, PR back qui passe F165 en `LIVRÉ` (`front#320`) ; puis ligne back : R72-1.
+
 ## 2026-12-27 01:00 UTC — pilote local (Sonnet) : #1386 de nouveau `dirty`, réparée ; #1394 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. Deux PR ouvertes : #1386 (D290) `dirty` après les fusions de #1388 et #1396, #1394 (D292) en attente de pytest.

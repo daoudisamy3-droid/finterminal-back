@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-27 23:15 UTC — pilote local (Opus) : lot 3 découpé, Phase 0 3-0 → #1426
+
+- **Entrée** : ni `PAUSE` ni verrou (retiré 22:45), aucun ticket `arbitrage`. PR ouvertes : #1424 et #1420 vertes, #1425 (D300) CI en cours. Dernière livrée F167 (front), donc ligne back : lot 3, première `PRÊT` du tableau.
+- **Découpé** : 3-0 (mesure) / 3-1 (ratios MSCI et S&P côte à côte) / 3-2 (activités, une table par vocabulaire) / 3-3 (les deux screeners).
+- **Mesuré** (protocole `32ca239e` poussé avant ; gel Yahoo, R0 EOG = payload MCP, écart 0) : C1 11/11, C2 9/11 (TTAN, NAVN cotés depuis moins de 36 mois), C2b tautologique (dit), C3 10/11 (TMDX sans produits d'intérêts). TMDX : dette 48,60 % de l'actif contre 14,84 % de la capitalisation moyenne.
+- **Trouvé** : pointes de `get_shares_full` (RIO janvier 2026, +0,78 % sur la moyenne) ; « cash » diffère selon la ligne sur 5/11 ; `Total Debt` compte les loyers ; tolérance de 5 % du revenu non calculable.
+- **Prochain réveil** : ligne front (alternance). Puis 3-1, après relecture des PDF (société de moins de 36 mois chez S&P, loyers dans la dette).
+
 ## 2026-12-27 23:00 UTC — pilote local (Sonnet) : #1420 et #1421 réparées, vertes
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. Deux PR docs de Daoudi (#1420 P26–P29, #1421 les go du 27/12, qui contient #1420) en `dirty` : seul `docs/etat-chantiers.json` (compteurs de la barre) était en conflit avec `main`.

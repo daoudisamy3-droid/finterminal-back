@@ -157,3 +157,36 @@ Et l'attribution Apache-2.0 est à porter dans notre code.
 - **La justesse des 50 formules n'est pas vérifiée.** Je rapporte ce que le dépôt dit de lui-même, y compris ses aveux. Un aveu n'est pas un audit : les 44 fonctions **sans** bloc `Note:` ne sont pas pour autant validées — elles n'ont simplement pas été signalées. Avant de porter la formule de Brinson, il faudra la recouper sur une source indépendante (Bacon 2008, que le dépôt cite lui-même pour une fonction voisine).
 - **Provenance faible, assumée** : 2 étoiles et 7 mois d'existence. Rien de ce que ce dépôt affirme n'a été relu par une communauté. Sa transparence sur ses propres défauts est un indice de sérieux, pas une garantie.
 - Le périmètre « 26 fonctions exploitables » résulte de **mon** classement doublon / refusé / nouveau, fondé sur la liste d'outils MCP donnée dans la mission. Je n'ai pas ouvert le code de `portfolio_risk` du FinTerminal pour confirmer, fonction par fonction, que nos Sharpe/Sortino/Euler sont bien calculés comme les siens : « doublon » veut dire « même grandeur servie », pas « même formule vérifiée ».
+
+## Lecture entière par Gitingest — ajoutée le 2026-12-27 (R93)
+
+Cette fiche a été écrite sans le premier des trois outils de la doctrine : elle a
+lu le dépôt **fichier par fichier**, par `gh api .../contents/`. R93 a comblé ce
+trou. **Le verdict ne bouge pas : RETENU (14/20), formules seulement.**
+
+```bash
+PYTHONUTF8=1 PYTHONIOENCODING=utf-8 python -m gitingest \
+  https://github.com/fibtecltd/pyvar -o pyvar-utf8.txt -i "*SKILL.md"
+```
+
+Commit lu : `1329fa847f74b4c0fd7a1cbf3b0975edd4306dd6`. **26 fichiers, 108,9k
+jetons, 423 191 octets.** Les 26 chemins `SKILL.md` de cette fiche sont confirmés
+un pour un, et les **13 noms** du frontmatter aussi.
+
+Deux remarques, dans cet ordre d'importance :
+
+1. **Sans `PYTHONUTF8=1`, Gitingest ne rend que douze noms sur treize.** Il
+   annonce pourtant « 26 files analyzed » et remplace en silence le contenu des
+   deux `arch-observability/SKILL.md` par
+   `Error reading file with 'cp1252': 'charmap' codec can't decode byte 0x90`.
+   **Le compte de cette fiche était juste et c'est l'outil qui se trompait** —
+   mesure et conséquence pour la doctrine dans
+   `docs/phase0/r93-grille-skills-communaute.md`.
+2. **L'ingestion de tout le markdown du dépôt pèse 1,2 million de jetons** pour
+   287 fichiers. C'est pourquoi la doctrine impose de cibler au-delà de 100k, et
+   c'est aussi pourquoi la lecture fichier par fichier s'était imposée ici : sur
+   ce dépôt, « lire entier » n'est pas une option, quelle que soit la variable
+   d'environnement.
+
+Aucun code n'a été exécuté, aucun code n'a été recopié, aucun skill n'est
+installé.

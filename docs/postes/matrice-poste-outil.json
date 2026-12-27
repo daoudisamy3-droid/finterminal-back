@@ -1,0 +1,321 @@
+{
+  "_source": "Transcrit le 2026-12-27 depuis l'artefact « Équipe du fonds FinTerminal » (version 1794760160-befa, datée du 1er novembre 2026, recrutements du 15 novembre). LE PILOTE NE LIT PAS LES ARTEFACTS (#1096) : cette transcription est la raison d'être du fichier. Les outils listés sont ceux des COLONNES « Outils MCP » des tableaux de cadence, poste par poste — PAS ceux des encarts « à venir / en prod », qui annoncent une arrivée et non une lecture.",
+  "postes": {
+    "gerant-principal": {
+      "office": "gestion",
+      "cadences": {
+        "quotidien-07h30": [
+          "portfolio_summary"
+        ],
+        "samedi-06h30": [
+          "portfolio_summary",
+          "macro_calendar"
+        ],
+        "mensuel": []
+      }
+    },
+    "fo-strategiste-macro": {
+      "office": "front",
+      "cadences": {
+        "quotidien-07h00": [
+          "macro_calendar",
+          "macro_us_dashboard",
+          "markets_indices",
+          "markets_forex",
+          "markets_commodities"
+        ],
+        "samedi-05h00": [
+          "macro_us_extended",
+          "macro_us_series",
+          "macro_us_curve",
+          "macro_us_net_liquidity",
+          "macro_eu_dashboard",
+          "macro_eu_series",
+          "macro_eu_curve",
+          "cftc_positioning",
+          "energy_petroleum_status",
+          "energy_gas_storage",
+          "markets_valuation_history",
+          "portfolio_macro_context"
+        ],
+        "mensuel": [
+          "macro_us_series"
+        ]
+      }
+    },
+    "fo-screening": {
+      "office": "front",
+      "cadences": {
+        "quotidien-07h15": [
+          "markets_movers",
+          "screener_insider_cluster_buys",
+          "watchlist_calendar"
+        ],
+        "samedi-05h00": [
+          "screener",
+          "screener_options",
+          "screener_global",
+          "screener_global_options",
+          "markets_sectors",
+          "markets_sector",
+          "markets_industry",
+          "markets_ipo_calendar",
+          "symbol_search",
+          "watchlist",
+          "watchlist_metrics"
+        ],
+        "mensuel": []
+      }
+    },
+    "fo-analyste-actions": {
+      "office": "front",
+      "cadences": {
+        "quotidien-07h15": [
+          "ticker_earnings_calendar",
+          "ticker_filing_alerts",
+          "ticker_news",
+          "ticker_estimate_revisions"
+        ],
+        "samedi-05h30": [
+          "ticker_profile",
+          "ticker_ratios",
+          "ticker_fundamentals",
+          "ticker_fundamentals_long",
+          "ticker_quality",
+          "ticker_shareholder_returns",
+          "ticker_dcf",
+          "ticker_cost_of_capital",
+          "ticker_valuation_bands",
+          "ticker_relative_valuation",
+          "ticker_peers",
+          "markets_sector_fundamentals",
+          "ticker_analyst_estimates",
+          "ticker_growth_estimates",
+          "ticker_analyst_actions",
+          "ticker_recommendations",
+          "ticker_analyst_grades",
+          "ticker_price_target",
+          "ticker_earnings_surprises",
+          "ticker_calendar_dates",
+          "ticker_filings",
+          "ticker_filings_search",
+          "ticker_governance"
+        ],
+        "mensuel-et-apres-resultats": [
+          "ticker_profile",
+          "ticker_ratios",
+          "ticker_fundamentals",
+          "ticker_fundamentals_long",
+          "ticker_quality",
+          "ticker_shareholder_returns",
+          "ticker_dcf",
+          "ticker_cost_of_capital",
+          "ticker_valuation_bands",
+          "ticker_relative_valuation",
+          "ticker_peers",
+          "markets_sector_fundamentals",
+          "ticker_analyst_estimates",
+          "ticker_growth_estimates",
+          "ticker_analyst_actions",
+          "ticker_recommendations",
+          "ticker_analyst_grades",
+          "ticker_price_target",
+          "ticker_earnings_surprises",
+          "ticker_calendar_dates",
+          "ticker_filings",
+          "ticker_filings_search",
+          "ticker_governance"
+        ]
+      }
+    },
+    "fo-smart-money": {
+      "office": "front",
+      "cadences": {
+        "quotidien-07h15": [
+          "ticker_insiders",
+          "ticker_ownership_filings"
+        ],
+        "samedi-05h30": [
+          "ticker_insiders",
+          "ticker_holders",
+          "ticker_ownership_filings",
+          "ticker_short_interest",
+          "screener_insider_cluster_buys",
+          "cftc_positioning"
+        ],
+        "trimestriel": [
+          "ticker_holders"
+        ]
+      }
+    },
+    "fo-haussier-baissier": {
+      "office": "front",
+      "cadences": {
+        "samedi-06h00": [
+          "ticker_news",
+          "ticker_filing_alerts",
+          "ticker_analyst_actions"
+        ]
+      }
+    },
+    "fo-quant": {
+      "office": "front",
+      "cadences": {
+        "quotidien-07h00": [
+          "ticker_ohlcv",
+          "portfolio_history"
+        ],
+        "samedi-06h00": [
+          "ticker_volatility",
+          "ticker_volatility_cones",
+          "ticker_implied_volatility",
+          "ticker_risk_metrics",
+          "ticker_ohlcv"
+        ],
+        "mensuel": [
+          "ticker_ohlcv"
+        ]
+      }
+    },
+    "fo-trader": {
+      "office": "front",
+      "cadences": {
+        "samedi-06h15": [
+          "ticker_quote",
+          "portfolio_fx_eurusd",
+          "portfolio_transactions",
+          "ticker_ohlcv"
+        ]
+      }
+    },
+    "mo-risque": {
+      "office": "middle",
+      "cadences": {
+        "quotidien-07h00": [
+          "portfolio_risk",
+          "portfolio_summary",
+          "ticker_risk_metrics"
+        ],
+        "samedi-06h30": [
+          "portfolio_historical_stress",
+          "portfolio_macro_context",
+          "ticker_volatility",
+          "ticker_volatility_cones",
+          "ticker_implied_volatility"
+        ],
+        "mensuel": [
+          "portfolio_historical_stress"
+        ]
+      }
+    },
+    "mo-conformite": {
+      "office": "middle",
+      "cadences": {
+        "quotidien-07h30": [
+          "ticker_profile",
+          "portfolio_summary",
+          "ticker_halal_status"
+        ],
+        "samedi-05h15-et-06h30": [
+          "ticker_profile",
+          "ticker_filing_alerts",
+          "ticker_governance"
+        ],
+        "mensuel": [
+          "ticker_dividends_splits",
+          "portfolio_dividends_calendar",
+          "ticker_fundamentals_long"
+        ]
+      }
+    },
+    "mo-controleur-performance": {
+      "office": "middle",
+      "cadences": {
+        "samedi-06h45": [
+          "portfolio_performance",
+          "portfolio_benchmark",
+          "portfolio_history"
+        ],
+        "mensuel": [
+          "portfolio_dca",
+          "portfolio_performance"
+        ]
+      }
+    },
+    "bo-data-officer": {
+      "office": "back",
+      "cadences": {
+        "quotidien-06h30": [
+          "health"
+        ],
+        "vendredi-22h30": [
+          "health"
+        ]
+      },
+      "filtres": {
+        "health": "deep=true"
+      }
+    },
+    "bo-middle-back-ops": {
+      "office": "back",
+      "cadences": {
+        "quotidien-06h45": [
+          "portfolio_transactions",
+          "portfolio_summary",
+          "portfolio_dividends_calendar",
+          "ticker_dividends_splits",
+          "portfolio_fx_eurusd"
+        ],
+        "mensuel": [
+          "portfolio_transactions",
+          "portfolio_summary",
+          "portfolio_dividends_calendar",
+          "ticker_dividends_splits",
+          "portfolio_fx_eurusd"
+        ]
+      }
+    },
+    "bo-reporting-client": {
+      "office": "back",
+      "cadences": {
+        "quotidien-07h30": [
+          "portfolio_summary",
+          "watchlist_calendar",
+          "portfolio_dividends_calendar",
+          "macro_calendar"
+        ],
+        "samedi-07h00": [
+          "portfolio_performance",
+          "portfolio_benchmark"
+        ],
+        "mensuel": [
+          "portfolio_performance",
+          "portfolio_benchmark"
+        ]
+      }
+    },
+    "bo-controleur-rapports": {
+      "office": "back",
+      "cadences": {
+        "quotidien-07h45": [],
+        "samedi-07h30": []
+      },
+      "outils_par_reference": "« Les outils cités, rappelés » : ce poste ne nomme AUCUN outil, il rejoue ceux que les autres ont cités. Sa liste est donc l'UNION des listes des autres postes, et elle n'est pas écrite en propre."
+    },
+    "bo-preparateur-fiscal": {
+      "office": "back",
+      "cadences": {
+        "mensuel": [
+          "portfolio_transactions",
+          "ticker_dividends_splits",
+          "portfolio_fx_eurusd"
+        ],
+        "janvier": [
+          "portfolio_transactions",
+          "portfolio_fx_eurusd"
+        ],
+        "echeances": []
+      }
+    }
+  }
+}

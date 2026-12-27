@@ -82,6 +82,42 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
+async def release_session(db: Any) -> None:
+    """Rend la connexion à la réserve AVANT un appel réseau. Une seule fois écrit.
+
+    D290. Mesuré en production le 2026-12-26 : une route tient sa connexion
+    jusqu'à la réponse, donc sa durée de bout en bout **est** la tenue —
+    **10,5 s** sur `/portfolio/risk`, **18,0 s** sur `/watchlist/metrics`,
+    sur une réserve de vingt-cinq connexions. Rendre la connexion dès la
+    dernière lecture la ramène à quelques millisecondes.
+
+    **Une aide et non douze lignes recopiées**, pour deux raisons mesurées :
+
+    1. la garde `is not None` n'est pas décorative — les tests de plusieurs de
+       ces routes substituent `lambda: None` par `dependency_overrides`, et une
+       fermeture naïve ferait planter la route par sa propre doublure (vu sur
+       `/dca/projection`, trois tests tombés d'un coup) ;
+    2. `Depends(get_db)` doit RESTER dans chaque signature, parce que c'est par
+       lui que ces doublures entrent. Le retirer retire le point de
+       substitution.
+
+    Idempotent : le `async with` de `get_db` refermera une session déjà fermée.
+    Et elle ne commite rien — **à n'employer que sur un chemin de LECTURE**.
+
+    **Elle tolère une doublure SANS `close`, et ce n'est pas de la
+    complaisance.** Le critère posé d'avance (`docs/phase0/d290-connexions-tenues.md`,
+    C4) disait : « si un seul test doit être réécrit pour accommoder le
+    correctif, c'est le correctif qu'on revoit ». Huit tests de
+    `macro-context` substituent un objet qui n'expose que `execute` — leur
+    doublure dit exactement ce que la route utilise, et c'est une bonne
+    doublure. Exiger `close` d'elle reviendrait à faire porter par les tests
+    le coût d'un détail d'infrastructure qui ne les concerne pas.
+    """
+    fermer = getattr(db, "close", None)
+    if callable(fermer):
+        await fermer()
+
+
 def open_session() -> Any:
     """Session DB à portée EXPLICITE, à refermer avant tout appel réseau.
 

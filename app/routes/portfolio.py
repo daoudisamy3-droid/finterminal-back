@@ -29,7 +29,7 @@ from app.config_portfolio import (
     get_commodities_for_ticker,
     index_display_name,
 )
-from app.db.database import get_db
+from app.db.database import get_db, release_session
 from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import (
     DataIncompleteError,
@@ -1574,6 +1574,8 @@ async def get_risk(
     """
     service: RiskService = request.app.state.risk
     positions = await _risk_positions(request, db)
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 10,52 s de bout en bout a froid, 0,10 s a chaud.
+    await release_session(db)
 
     try:
         return await service.compute(positions)
@@ -1671,6 +1673,20 @@ async def get_dca_projection(
     # D252 (F24, F53) : LA CONNEXION EST RENDUE ICI, avant l'appel réseau et
     # avant les 913 ms de calcul. `Depends(get_db)` la tient jusqu'à la
     # réponse, alors que rien après cette ligne ne touche la base.
+    #
+    # **CETTE ROUTE GARDE SA FERMETURE EN LIGNE, et c'est D290 qui a cédé.**
+    # L'aide `release_session` est née ici et sert les huit autres routes ;
+    # celle-ci ne l'appelle pas, parce que D252 a VERROUILLÉ PAR TEXTE la
+    # forme de ce bloc : `test_la_fermeture_tolere_une_session_ABSENTE` exige
+    # `if db is not None:` et `test_la_projection_REND_sa_connexion_avant_le_
+    # reseau_et_le_calcul` cherche `await db.close()` avant `compute_eur_series`.
+    # Le critère C4 de D290, posé AVANT la mesure, disait : « si un seul test
+    # doit être réécrit pour accommoder le correctif, c'est le correctif qu'on
+    # revoit ». Deux devaient l'être. Le comportement est identique dans les
+    # deux formes — `release_session(None)` est un no-op — donc rien ne
+    # justifiait de toucher aux tests pour gagner une ligne.
+    # Tenue mesurée sur cette route : l'appel réseau, puis 0,913 s de calcul
+    # en thread, soit près d'une seconde de connexion prise pour rien.
     #
     # `close()` et non une portée explicite, et c'est un essai raté qui l'a
     # imposé : remplacer `Depends(get_db)` par un `async with` maison a cassé
@@ -2026,6 +2042,8 @@ async def get_dividends_by_country(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 0,09 s, mais A CHAUD seulement — son cout a froid n'est pas mesure.
+    await release_session(db)
     paid = [
         t for t in transactions if str(t["transaction_type"]).upper() == "DIVIDEND"
     ]
@@ -2071,6 +2089,8 @@ async def get_capital_gains(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 0,08 s, mais A CHAUD seulement — son cout a froid n'est pas mesure.
+    await release_session(db)
     orders = [
         t for t in transactions if str(t["transaction_type"]).upper() in ("BUY", "SELL")
     ]
@@ -2196,6 +2216,8 @@ async def macro_context(
 
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # D290 : la connexion est RENDUE ici. Mesuré en production : 24 s a froid, et la passerelle rend 502 avant la fin.
+    await release_session(db)
     # Pas de plan de splits ici, et c'est delibere : `/macro-context` ne lit que
     # `ticker`, `company` et `currency` — aucune quantite, aucun prix. Aller
     # chercher les splits couterait un appel reseau par ligne pour un champ que

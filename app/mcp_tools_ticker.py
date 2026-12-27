@@ -1807,7 +1807,18 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         LES VOLUMES SONT FRACTIONNAIRES et servis tels quels : 61,8 % des
         lignes du consolidé ne sont pas entières (AAPL : 5 853 520,655614).
-        La cause n'a pas été mesurée, donc rien n'arrondit.
+        LA CAUSE EST MESURÉE (R101) : depuis le 2026-02-23, FINRA publie les
+        quantités FRACTIONNAIRES à six décimales, et sa notice de déclaration
+        impose de les porter sans arrondir. Les fichiers de 2019 et de 2024
+        sont entiers à 0,0 %, et ceux du 2026-02-20 aussi : la bascule tient
+        en une séance, elle ne vient pas du courtage fractionné.
+
+        LA SÉRIE PEUT ENJAMBER CETTE FRONTIÈRE. La fenêtre de FINRA est une
+        année glissante : jusqu'en février 2027, une série longue mêle des
+        entiers arrondis et des quantités fractionnaires.
+        `coverage.crosses_fractional_boundary` et
+        `coverage.sessions_before_fractional` le disent ; rien ne les
+        réconcilie, les fractions du passé ayant été perdues à l'origine.
 
         AUCUN VERDICT. Un volume short déclaré n'est ni un pari baissier ni une
         vente : FINRA ne publie pas le sens des échanges, et un teneur de

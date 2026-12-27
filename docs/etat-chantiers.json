@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 580 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 628 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 19 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -927,7 +927,7 @@
     { "ref": "D225", "type": "dette", "titre": "Prévisions des analystes : mauvaise devise hors des États-Unis", "etat": "LIVRÉ", "pr": "#1273", "note": "3 sociétés sur 16 mesurées avaient leurs prévisions étiquetées dans la monnaie des comptes (VALE3.SA, INFY.NS, TSM) ; la monnaie des prévisions est maintenant celle que la source donne, ou vide." },
     { "ref": "D226", "type": "dette", "titre": "Comptes longs : un exercice de 52 ou 53 semaines en écrase un autre", "etat": "LIVRÉ", "pr": "#1274", "note": "228 sociétés qui clôturent début janvier retrouvent leurs années de comptes : Snap-on 2025, Johnson & Johnson 2022. Aucune autre ne bouge. Le filtre d'actions suivra à sa mise à jour manuelle." },
     { "ref": "D226-2", "type": "dette", "titre": "Comptes longs : le résultat net de Booking n'est plus lu depuis 2015", "etat": "LIVRÉ", "pr": "#1276", "note": "Le bénéfice de Booking est de nouveau lu (5,4 Md$ en 2025) ; 4 sociétés encore cotées étaient dans ce cas sur 20 609. Le filtre d'actions suivra à sa mise à jour manuelle." },
-    { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "EN COURS", "pr": "—", "note": "La mise à jour des ratios du filtre est en cours." },
+    { "ref": "D227", "type": "dette", "titre": "Filtre d'actions : des ratios en retard d'un exercice, relance manuelle attendue", "etat": "LIVRÉ", "pr": "—", "note": "Les ratios du screener sont recalculés sur les derniers comptes." },
     { "ref": "D228", "type": "dette", "titre": "Valorisation relative : le multiple « courant » est celui du dernier exercice clos", "etat": "LIVRÉ", "pr": "#1281", "note": "Le PER existe maintenant aussi sur les douze derniers mois, avec sa place dans l'histoire du titre : EOG passe de 15,5 à 9,4. Pas encore à l'écran (F153)." },
     { "ref": "D228-2", "type": "dette", "titre": "Valorisation relative : comparer aux pairs sur douze mois, et signaler l'exceptionnel", "etat": "LIVRÉ", "pr": "#1283", "note": "La comparaison aux sociétés voisines existe aussi sur les douze derniers mois : EOG paraissait 25 % plus chère que ses voisines (valeur d'entreprise sur résultat brut), elle est au même prix. Pas encore à l'écran (F154)." },
     { "ref": "D228-3", "type": "dette", "titre": "Valorisation relative : signaler un bénéfice porté par un élément exceptionnel", "etat": "LIVRÉ", "pr": "#1286", "note": "Le back dit quand le bénéfice dépasse le résultat de l'activité. Alphabet : 235,7 Md$ pour 157,0. Pas encore à l'écran (F155)." },

@@ -37,6 +37,12 @@ HELD_FORM_FAMILIES = frozenset({
     # Rangé en base sous le symbole saisi ou suivi.
     "estimate-revisions", "fails-to-deliver", "halal", "islamic-funds",
     "presented-statements", "revenue-segments", "tenk-sections",
+    # `esef-filings` (R91) : un rapport annuel DÉPOSÉ par l'émetteur, donc
+    # une forme détenue, au même titre que `filings` et `governance`. Et le
+    # choix se fait sur la DONNÉE : la route part du symbole SAISI pour aller
+    # chercher son ISIN dans `universe`, donc traduire `AIXA` en `AIXA.DE`
+    # ferait chercher une ligne qui n'existe pas sous ce nom.
+    "esef-filings",
     # Documents SEC / FINRA, certains avec un bloc rangé en base.
     "comment-letters", "earnings-documents", "filing-alerts", "filings",
     "filings/search", "governance", "insiders", "off-exchange",

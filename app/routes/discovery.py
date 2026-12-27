@@ -51,12 +51,15 @@ from datetime import date, datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import get_db
+from app.db.models import Universe
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
 from app.config import CACHE_TTL
 from app.services import (
+    esef_filings,
     french_industries,
     industry_recessions,
     multpl,
@@ -880,4 +883,191 @@ async def movers(
         "universe": yahoo_discovery.UNIVERSE,
         "disclaimer": _YAHOO_DISCLAIMER,
         "data": data,
+    }
+
+
+# --- Rapports annuels europeens balises (ESEF) ------------------------------
+
+
+@router.get("/markets/esef-filings/{lei}")
+async def esef_filings_route(
+    request: Request,
+    lei: str,
+    years: int | None = Query(None, ge=1, le=40),
+) -> dict[str, Any]:
+    """Les rapports annuels ESEF d'un emetteur europeen, et POURQUOI il en manque.
+
+    Source : `filings.xbrl.org`, sans cle, et sa page « about » declare « At
+    present, there are no restrictions on the ways that the data can be used ».
+    Mesures : `docs/phase0/r91-esef-filings.md` ; Phase 0 de la source :
+    `docs/phase0/filings-xbrl.md` (R80).
+
+    LA SOURCE DECLARE ELLE-MEME NE PAS ETRE COMPLETE — « the repository is not
+    complete. These countries include: Germany Ireland » — et c'est ce qui
+    gouverne toute la forme de cette reponse. Une liste vide n'y veut PAS dire
+    « cet emetteur n'a rien publie » : `window.empty_means_unknown` le dit, et
+    `issuer_coverage` nomme laquelle des CINQ situations on regarde.
+
+    - `indexed` : des depots existent ;
+    - `country_not_collected` : le pays n'est pas collecte, et c'est une
+      propriete DU DEPOT, pas de l'emetteur. Servir « aucun depot » pour une
+      societe allemande serait exact et trompeur a la fois ;
+    - `country_coverage_stopped` : le pays etait collecte et ne l'est plus,
+      avec sa derniere annee (Pologne : 297 depots en 2022, 6 en 2024, 0 en
+      2025) ;
+    - `country_coverage_collapsing` : encore collecte, mais sous le dixieme de
+      son propre pic (Ukraine 2 624 -> 5, Luxembourg 62 -> 3). Les ranger avec
+      les pays sains serait aussi faux que les declarer arretes ;
+    - `issuer_not_indexed` : le pays est collecte, l'emetteur non — LE SEUL CAS
+      ou « on ne sait pas » est la bonne reponse.
+
+    LA DERNIERE ANNEE N'EST JAMAIS JUGEE. Le delai median entre la cloture et
+    l'indexation va de 119 a 137 jours : 2026 est a zero ou presque POUR TOUS
+    LES PAYS — le Royaume-Uni y compte 167 depots contre 548 en 2025, sans que
+    rien n'ait change. La lire comme un arret classerait les vingt-huit pays
+    comme arretes.
+
+    LE DOCUMENT N'EST JAMAIS SERVI. Le xBRL-JSON d'un rapport pese jusqu'a
+    5,4 Mo (RIO 2025) : chaque ligne porte son lien et `document_served: false`.
+    Un extrait d'un document de 5,4 Mo ressemble trait pour trait a un document
+    complet — meme regle que le plafond MCP, qui refuse au lieu de tronquer.
+
+    AUCUN MONTANT N'EST SERVI. R80 a mesure la PRESENCE des concepts XBRL,
+    jamais leur exactitude, et aucun recoupement n'a ete fait : servir un
+    chiffre d'affaires depuis cette source serait une conclusion posee avant la
+    mesure.
+
+    LA CLE EST LE LEI, PAS LE TICKER, et c'est une borne de structure nommee :
+    `universe` n'a aucune colonne ISIN, donc un ticker ne s'y resout pas. La
+    poser demanderait un `ALTER TABLE` sur une table peuplee, que ce depot ne
+    sait pas migrer sans Alembic. La juridiction vient de GLEIF et JAMAIS du
+    prefixe de l'ISIN : Rio Tinto plc depose en GB et porte `US7672041008`.
+
+    Source muette -> 200, `source: "none"`, raison nommee. 422 sur un LEI mal
+    forme : la requete est alors fautive, pas la ressource absente.
+    """
+    code = (lei or "").strip().upper()
+    # La CLE, pas la forme : vingt caracteres alphanumeriques ne suffisent pas
+    # — `XXXXXXXXXXXXXXXXXXXX` les a tous. Les deux derniers chiffres sont une
+    # cle mod-97, et un chiffre interverti n'echoue que la.
+    if not esef_filings.is_valid_lei(code):
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "malformed_lei",
+                "detail": (
+                    "Un LEI fait 20 caracteres alphanumeriques majuscules et "
+                    "porte une cle mod-97 (ISO 17442)."
+                ),
+                "lei": lei,
+            },
+        )
+    svc = getattr(request.app.state, "esef", None)
+    if svc is None:
+        return _unavailable("service_not_configured", lei=code)
+    lu, raison = await svc.get(code)
+    if lu is None:
+        return _unavailable(raison or "source_unreachable", lei=code)
+    return {
+        "source": "filings.xbrl.org",
+        "source_page": "https://filings.xbrl.org/docs/about",
+        "data": esef_filings.serve(
+            code, lu.get("jurisdiction"), lu.get("filings") or [], years=years
+        ),
+    }
+
+
+@router.get("/markets/esef-coverage")
+async def esef_coverage_route(country: str | None = Query(None, min_length=2, max_length=2)) -> dict[str, Any]:
+    """La couverture pays de `filings.xbrl.org`, mesuree et datee.
+
+    Sans `country`, les vingt-huit pays de l'index avec leur etat. Avec, un
+    seul. C'est une MESURE DATEE et non une lecture en direct : relire les sept
+    index couterait 14 Mo par appel, et `measured_on` le dit dans chaque bloc.
+
+    Aucun appel sortant : ce bloc repond depuis la table mesuree.
+    """
+    if country:
+        code = country.upper()
+        return {"source": "filings.xbrl.org", "data": {code: esef_filings.country_coverage(code)}}
+    codes = sorted(esef_filings.FILINGS_BY_COUNTRY) + list(esef_filings.NOT_COLLECTED)
+    return {
+        "source": "filings.xbrl.org",
+        "data": {c: esef_filings.country_coverage(c) for c in codes},
+    }
+
+
+@router.get("/ticker/{symbol}/esef-filings")
+async def esef_filings_by_ticker(
+    request: Request,
+    symbol: str,
+    years: int | None = Query(None, ge=1, le=40),
+    session: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Les rapports ESEF d'un TICKER : trois sauts, et chacun peut manquer.
+
+    `ticker -> ISIN` (notre table `universe`) `-> LEI` (GLEIF) `-> depots`
+    (filings.xbrl.org). Chaque saut rend sa propre raison d'echec dans
+    `resolution`, parce que « rien trouve » ne veut pas dire la meme chose selon
+    l'etage ou la chaine s'est rompue.
+
+    LA COLONNE `isin` EXISTE, et ce lot a failli affirmer le contraire. Son
+    protocole citait une note du depot — « `universe` n'a aucune colonne ou
+    poser l'ISIN » — qui etait vraie quand elle a ete ecrite et fausse depuis le
+    2026-11-01, ou un lot l'a ajoutee (`docs/phase0/universe-isin.md`). Une
+    contrainte CITEE n'est pas une contrainte MESUREE.
+
+    **Couverture de la colonne : 74,54 %** (mesuree par ce lot-la). Un quart
+    des lignes n'a donc aucun ISIN en amont, et sort en
+    `resolution.isin: null` avec `symbol_has_no_isin` — jamais une liste vide
+    muette.
+
+    Un ISIN qui designe PLUSIEURS fiches LEI (ADR, classes d'actions) ne rend
+    AUCUN LEI : `isin_maps_to_several_leis`. Servir le premier venu donnerait
+    les depots d'une entite pour une autre, et le payload serait bien forme.
+
+    Pour le reste — les cinq etats de couverture, la derniere annee jamais
+    jugee, le document lie et jamais servi, aucun montant — voir
+    `markets_esef_filings`, dont cette route partage le bloc `data`.
+    """
+    symbol_u = (symbol or "").upper()
+    svc = getattr(request.app.state, "esef", None)
+    if svc is None:
+        return _unavailable("service_not_configured", symbol=symbol_u)
+
+    resolution: dict[str, Any] = {"symbol": symbol_u, "isin": None, "lei": None,
+                                  "isin_source": "universe", "lei_source": "gleif"}
+    if session is None:
+        return _unavailable("database_unavailable", symbol=symbol_u, resolution=resolution)
+    ligne = (
+        await session.execute(select(Universe).where(Universe.symbol == symbol_u))
+    ).scalar_one_or_none()
+    if ligne is None:
+        resolution["failed_at"] = "symbol"
+        return _unavailable("symbol_not_in_universe", symbol=symbol_u, resolution=resolution)
+    if not ligne.isin:
+        resolution["failed_at"] = "isin"
+        # 74,54 % de couverture : l'absence est frequente et NOMMEE.
+        return _unavailable("symbol_has_no_isin", symbol=symbol_u, resolution=resolution)
+    resolution["isin"] = ligne.isin
+
+    lei, raison = await svc.lei_from_isin(ligne.isin)
+    if lei is None:
+        resolution["failed_at"] = "lei"
+        return _unavailable(raison or "lei_unresolved", symbol=symbol_u, resolution=resolution)
+    resolution["lei"] = lei
+
+    lu, raison = await svc.get(lei)
+    if lu is None:
+        resolution["failed_at"] = "filings"
+        return _unavailable(raison or "source_unreachable", symbol=symbol_u,
+                            resolution=resolution)
+    return {
+        "source": "filings.xbrl.org",
+        "source_page": "https://filings.xbrl.org/docs/about",
+        "symbol": symbol_u,
+        "resolution": resolution,
+        "data": esef_filings.serve(
+            lei, lu.get("jurisdiction"), lu.get("filings") or [], years=years
+        ),
     }

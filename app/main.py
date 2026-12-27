@@ -87,6 +87,7 @@ from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.log_redaction import install_secret_redaction
+from app.services.esef_client import EsefClient
 from app.services.yahoo_discovery import YahooDiscoveryService
 from app.services.yahoo_splits import YahooSplitsClient
 from app.services.yahoo_global_screener import YahooGlobalScreener
@@ -176,6 +177,11 @@ async def lifespan(app: FastAPI):
     # Splits à venir (R57-1) : calendrier interne de Yahoo, cookie + `crumb`,
     # session `curl_cffi` paresseuse, ne lève jamais.
     app.state.yahoo_splits = YahooSplitsClient(cache=cache)
+    # ESEF (R91) : rapports annuels européens balisés, aucune clé. DEUX
+    # fournisseurs dans un seul service — filings.xbrl.org et GLEIF —, donc
+    # DEUX limiteurs, jamais celui d'un régulateur. Session paresseuse, ne
+    # lève jamais, en-tête générique sans aucune coordonnée.
+    app.state.esef = EsefClient(cache=cache)
     # multpl : HTML scrapé, aucune clé, budget de débit propre.
     app.state.multpl = MultplClient(cache=cache)
 
@@ -288,6 +294,7 @@ async def lifespan(app: FastAPI):
     await app.state.yahoo_discovery.close()
     await app.state.yahoo_global_screener.close()
     await app.state.yahoo_splits.close()
+    await app.state.esef.close()
     await app.state.multpl.close()
     await app.state.fx.close()
     await close_db()

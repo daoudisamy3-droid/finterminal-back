@@ -3148,8 +3148,40 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
     # rend telles quelles) : les ramasser ici évite une liste recopiée à la
     # main, qu'un outil ajouté oublierait. Un test confronte ce dictionnaire
     # aux outils réellement enregistrés.
+    @server.tool()
+    async def ticker_esef_filings(symbol: str, years: int | None = None) -> dict[str, Any]:
+        """Rapports annuels ESEF d'un TICKER : trois sauts, et chacun peut manquer.
+
+        `ticker -> ISIN` (notre table `universe`) `-> LEI` (GLEIF) `-> depots`
+        (`filings.xbrl.org`). Le bloc `resolution` nomme l'etage ou la chaine
+        s'est rompue : « rien trouve » ne veut pas dire la meme chose selon
+        qu'on n'a pas l'ISIN, pas le LEI, ou pas le depot.
+
+        **La colonne `isin` d'`universe` couvre 74,54 % des lignes** : un quart
+        sort en `symbol_has_no_isin`, nomme et jamais muet. Un ISIN qui designe
+        PLUSIEURS fiches LEI (ADR, classes d'actions) ne rend AUCUN LEI
+        (`isin_maps_to_several_leis`) : servir le premier venu donnerait les
+        depots d'une entite pour une autre, et le payload serait bien forme.
+
+        **CE N'EST PAS UNE ROUTE US-ONLY** : elle sert precisement les emetteurs
+        europeens que les familles adossees a la SEC refusent en 404. Mais la
+        source declare elle-meme ne pas etre complete, et **l'Allemagne et
+        l'Irlande ne sont pas collectees** — voir `markets_esef_filings` pour
+        les cinq etats de couverture, que cette route partage.
+
+        **LE DOCUMENT N'EST JAMAIS SERVI**, seulement lie (jusqu'a 5,4 Mo), et
+        **aucun montant n'est servi**.
+        """
+        params: dict[str, Any] = {}
+        if years is not None:
+            params["years"] = years
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/esef-filings", params=params, narrow_with="years"
+        )
+
     return {
         name: fn
         for name, fn in locals().items()
         if name.startswith("ticker_") and callable(fn)
     }
+

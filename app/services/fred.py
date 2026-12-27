@@ -44,6 +44,7 @@ from app.services.macro_enrichment import (
     shift_months,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.defauts import journaliser_exception
 
 logger = logging.getLogger(__name__)
 
@@ -358,12 +359,10 @@ class FredClient:
             )
             return None
         except Exception as e:  # noqa: BLE001
-            logger.warning(
-                "fred observations %s unexpected: %s: %s",
-                series_id,
-                type(e).__name__,
-                str(e) or repr(e),
-            )
+            # D288 : un NameError sortait d'ici en WARNING, exactement comme une
+            # coupure de FRED. Mesuré, et c'est ce défaut-ci qui a coûté
+            # quarante-quatre échecs de test pour une ligne d'import.
+            journaliser_exception(logger, e, "fred observations %s", series_id)
             return None
 
     async def get_series_info(self, series_id: str, ttl_key: str = "macro") -> dict | None:
@@ -384,9 +383,7 @@ class FredClient:
             logger.warning("fred series %s failed: %s: %s", series_id, type(e).__name__, e)
             return None
         except Exception as e:  # noqa: BLE001
-            logger.warning(
-                "fred series %s unexpected: %s: %s", series_id, type(e).__name__, str(e) or repr(e)
-            )
+            journaliser_exception(logger, e, "fred series %s", series_id)  # D288
             return None
         rows = payload.get("seriess") if isinstance(payload, dict) else None
         first = rows[0] if isinstance(rows, list) and rows else None
@@ -689,11 +686,7 @@ class FredClient:
                 )
                 return None
             except Exception as e:  # noqa: BLE001
-                logger.warning(
-                    "fred releases/dates unexpected: %s: %s",
-                    type(e).__name__,
-                    str(e) or repr(e),
-                )
+                journaliser_exception(logger, e, "fred releases/dates")  # D288
                 return None
             if not isinstance(payload, dict):
                 return None
@@ -747,12 +740,7 @@ class FredClient:
             )
             return None, "fred_unavailable"
         except Exception as e:  # noqa: BLE001
-            logger.warning(
-                "fred realtime %s unexpected: %s: %s",
-                series_id,
-                type(e).__name__,
-                str(e) or repr(e),
-            )
+            journaliser_exception(logger, e, "fred realtime %s", series_id)  # D288
             return None, "fred_unavailable"
         if not isinstance(payload, dict):
             return None, "fred_unavailable"

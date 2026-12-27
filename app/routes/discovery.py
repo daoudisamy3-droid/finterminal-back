@@ -54,14 +54,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.database import get_db
-from app.db.models import Universe
+from app.db.database import get_db, open_session
+from app.db.models import InstrumentReference, Universe
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
 from app.config import CACHE_TTL
 from app.services import (
     esef_filings,
     french_industries,
     industry_recessions,
+    instrument_reference,
+    isin_annotation,
     multpl,
     sec_exchange,
     sector_detail,
@@ -746,16 +748,28 @@ async def search_symbols(
     identifiant d'emetteur. C'est une HEURISTIQUE, nommee dans `grouping` :
     deux societes homonymes du meme secteur seraient fusionnees a tort.
 
-    AUCUN ISIN N'EST SERVI, et c'est mesure plutot que prudent.
+    L'ISIN EST SERVI, ET IL NE VIENT PAS DE YAHOO (R106). Le refus
+    d'hier ne portait pas sur l'ISIN mais sur sa source :
     `yfinance.Ticker.isin` n'interroge pas Yahoo mais `businessinsider.com`, et
     quand il ne trouve pas le ticker exact il prend la PREMIERE ligne des
     resultats : `ASML.AS` rend un ISIN ARGENTIN, `MC.PA` (LVMH) un ISIN
     CANADIEN, `AIXA.DE` et `RIO.L` rien du tout. Les deux faux passent la
     validation par cle de controle — ce sont de vrais ISIN, d'autres societes.
     Un identifiant faux qui passe son propre controle d'integrite ne se
-    rattrape pas : chaque cotation porte donc `isin: null` et
-    `isin_unavailable_reason`, pour que l'absence soit nommee plutot que
-    comblee par erreur un jour.
+    rattrape pas. Mais NOTRE referentiel hors ligne (FinanceDatabase,
+    MIT, lu sans aucun paquet ajoute) a ete mesure sur ces memes cas le
+    2026-12-27 et les rend TOUS justes : `ASML.AS` -> NL0010273215,
+    `MC.PA` -> FR0000121014, `AIXA.DE` -> DE000A0WMPJ6, `RIO.L` ->
+    GB0007188757. C'est donc une AUTRE source, verifiee sur les cas qui
+    avaient disqualifie la premiere, et non un trou comble a la legere.
+
+    L'ISIN servi est celui de la COTATION, pas de l'emetteur : `NVO`
+    rend l'ISIN de l'ADR americain. Chaque absence porte toujours sa
+    raison, et les QUATRE raisons ne se confondent pas —
+    une classe d'actifs sans colonne ISIN en amont, un symbole que la
+    source laisse vide, un symbole hors referentiel, et un referentiel
+    illisible. « Je n'ai pas pu regarder » n'est pas « j'ai regarde et
+    il n'y est pas ».
 
     LA PLACE DECLAREE A LA SEC (R30-1b) : chaque cotation porte
     `sec_exchange` (libelle SEC tel qu'ecrit : `NYSE`, `Nasdaq`, `OTC`, `CBOE`,
@@ -785,19 +799,79 @@ async def search_symbols(
     if data is None:
         return _unavailable("yahoo_search_unreachable", query=q)
     sec_block = await _attach_sec_exchange(request, data)
+    isin_block = await _attach_isin(request, data)
     return {
         "source": "yahoo",
         "source_kind": yahoo_discovery.SOURCE_KIND,
         "disclaimer": _YAHOO_DISCLAIMER,
         "isin_policy": (
-            "Aucun ISIN n'est servi : `yfinance.Ticker.isin` scrape "
-            "businessinsider.com et rend un ISIN d'une AUTRE societe hors US "
-            "(mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui "
-            "passe pourtant la validation par cle de controle."
+            "ISIN servi depuis NOTRE referentiel hors ligne "
+            "(FinanceDatabase, MIT), jamais depuis `yfinance.Ticker.isin`, "
+            "qui scrape businessinsider.com et rend l'ISIN d'une AUTRE "
+            "societe hors US (mesure R30 : ASML.AS -> ISIN argentin, "
+            "MC.PA -> ISIN canadien). Les memes cas, relus dans le "
+            "referentiel le 2026-12-27, sont TOUS justes. C'est l'ISIN de "
+            "la COTATION demandee et non celui de l'emetteur ; une absence "
+            "porte toujours l'une des quatre raisons de `isin_source`."
         ),
+        "isin_source": isin_block,
         "sec_exchange": sec_block,
         "data": data,
     }
+
+
+async def _attach_isin(request: Request, data: dict[str, Any]) -> dict[str, Any]:
+    """Pose l'ISIN sur chaque cotation, depuis NOTRE referentiel (R106).
+
+    Deux tables, parce que l'ISIN vit a deux endroits et qu'aucune ne doit
+    redoubler l'autre : `universe` porte les actions (74,54 % de couverture
+    mesuree) et `instrument_reference` les six autres classes, dont les ETF
+    (79,2 % des vivants). Les cinq classes restantes n'ont pas d'ISIN en
+    amont, et leurs lignes portent la raison plutot qu'un trou.
+
+    LA CONNEXION EST RENDUE AVANT TOUT TRAVAIL (D252). L'appel Yahoo a deja
+    eu lieu quand cette aide est appelee, et `open_session` rend la main a la
+    sortie du bloc — `Depends(get_db)` la tiendrait jusqu'a la reponse.
+
+    Une base injoignable ne fait JAMAIS tomber la recherche : chaque ligne
+    porte alors `offline_reference_unavailable`, et la reponse Yahoo reste
+    servie. Meme regle qu'une table SEC illisible.
+    """
+    demandes = isin_annotation.symboles(data)
+    if not demandes:
+        return isin_annotation.annotate(data, {})
+    index: dict[str, tuple[str | None, str | None]] = {}
+    try:
+        async with open_session() as session:
+            actions = await session.execute(
+                select(Universe.symbol, Universe.isin).where(
+                    Universe.symbol.in_(demandes)
+                )
+            )
+            for symbole, isin in actions.all():
+                index[str(symbole).upper()] = (
+                    isin or None,
+                    None if isin else instrument_reference.ISIN_SYMBOLE_SANS_VALEUR,
+                )
+            autres = await session.execute(
+                select(
+                    InstrumentReference.symbol,
+                    InstrumentReference.isin,
+                    InstrumentReference.isin_unavailable_reason,
+                ).where(InstrumentReference.symbol.in_(demandes))
+            )
+            for symbole, isin, raison in autres.all():
+                cle = str(symbole).upper()
+                # Une action deja trouvee dans `universe` gagne : c'est la
+                # table de reference de sa classe, et ce referentiel-ci ne
+                # porte pas les actions. La garde existe pour le symbole
+                # homonyme d'une AUTRE classe.
+                if cle not in index:
+                    index[cle] = (isin or None, raison)
+    except Exception as exc:  # base absente, injoignable, table pas encore creee
+        logger.warning("Referentiel ISIN illisible : %s", exc)
+        return isin_annotation.annotate(data, None)
+    return isin_annotation.annotate(data, index)
 
 
 async def _attach_sec_exchange(request: Request, data: dict[str, Any]) -> dict[str, Any]:

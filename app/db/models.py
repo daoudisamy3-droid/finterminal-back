@@ -3007,3 +3007,80 @@ class YahooLineWatch(Base):
     # dont la lecture a LEVÉ, nommés — sans eux, une panne de réseau sur trois
     # titres se relirait plus tard comme trois lignes perdues chez Yahoo.
     read_errors = Column(Text, nullable=False, default="[]")
+
+
+class InstrumentReference(Base):
+    """Référentiel d'instruments hors ligne : LES SIX CLASSES QUE `universe` N'A PAS.
+
+    R106 (P15-3). Source : `JerBouma/FinanceDatabase`, fichiers
+    `compression/<classe>.bz2`, lus avec `bz2` et `csv` de la bibliothèque
+    standard — **zéro paquet ajouté**, mesuré. Lecture :
+    `app/services/instrument_reference.py`. Ingestion :
+    `scripts/refresh_instrument_reference.py`, **manuelle**, jamais au boot.
+
+    **LES ACTIONS NE SONT PAS ICI, ET C'EST LA DÉCISION D'ARCHITECTURE.** La
+    table `universe` porte déjà les 123 555 actions de la même source, avec leur
+    ISIN (74,54 % de couverture mesurée au 2026-11-01). Les redoubler ici
+    donnerait **deux sources de vérité pour les mêmes lignes**, ce que ce dépôt
+    refuse partout ailleurs — et les deux divergeraient au premier
+    rafraîchissement décalé, sans qu'aucun test ne le dise. D'où le périmètre :
+
+    | classe | lignes mesurées le 2026-12-27 | ISIN |
+    | --- | ---: | --- |
+    | `indices` | 82 455 | **pas de colonne** |
+    | `funds` | 57 761 | **pas de colonne** |
+    | `etfs` | 32 534 | 79,2 % des vivants |
+    | `cryptos` | 6 177 | **pas de colonne** |
+    | `currencies` | 2 516 | **pas de colonne** |
+    | `moneymarkets` | 1 225 | **pas de colonne** |
+    | **total** | **182 668** | |
+
+    Donc **une seule des six classes porte un ISIN**, et c'est celle qui compte :
+    les ETF. Les cinq autres n'ont pas la colonne, et un indice ou une paire de
+    devises n'a pas d'ISIN par nature — `isin_unavailable_reason` le dit par
+    ligne plutôt que de laisser lire un trou.
+
+    **`delisted` est NULLABLE, contrairement à `universe`.** Seules les deux
+    classes `equities` et `etfs` portent l'information en amont : déclarer les
+    quatre autres vivantes serait une affirmation que la source ne fait pas.
+    C'est la doctrine `null ≠ 0` appliquée à un booléen.
+
+    Ce que la source **n'a pas** : ni contrats à terme, ni obligations. Deux des
+    six classes de R12 restent donc ouvertes après ce lot, et c'est écrit
+    (`CLASSES_ABSENTES_DE_LA_SOURCE`) plutôt que tu.
+    """
+
+    __tablename__ = "instrument_reference"
+    __table_args__ = (
+        UniqueConstraint("symbol", "asset_class", name="uq_instrument_reference_line"),
+    )
+
+    # Clé composite : un même symbole peut exister dans deux classes (mesuré sur
+    # les suffixes de place), donc `symbol` seul ne peut pas être la clé comme
+    # dans `universe`, qui ne porte qu'une classe.
+    symbol = Column(String, primary_key=True)
+    asset_class = Column(String, primary_key=True, index=True)
+
+    name = Column(String, nullable=True)
+    currency = Column(String, nullable=True, index=True)
+    exchange = Column(String, nullable=True, index=True)
+    mic = Column(String, nullable=True, index=True)
+
+    # Indexé : c'est la question que ce référentiel existe pour répondre —
+    # `/search` cherche l'ISIN d'une cotation, pas l'inverse, mais l'index sert
+    # aussi la recherche par ISIN que la table `universe` rend déjà possible.
+    isin = Column(String, nullable=True, index=True)
+    # JAMAIS une chaîne vide : trois raisons distinctes, nommées dans
+    # `app/services/instrument_reference.py`. Une classe sans colonne, un
+    # symbole sans valeur, et — côté appelant — un symbole hors référentiel.
+    isin_unavailable_reason = Column(String, nullable=True)
+
+    delisted = Column(Boolean, nullable=True, index=True)
+
+    # Quand la source a été LUE, et ce qu'elle portait à ce moment-là. Les deux,
+    # parce qu'ils répondent à deux questions : `snapshot_date` date NOTRE
+    # lecture, `source_commit` date LA SOURCE. Les confondre ferait passer un
+    # référentiel relu hier sur des données de la semaine dernière pour un
+    # référentiel frais.
+    snapshot_date = Column(Date, nullable=False)
+    source_commit = Column(String, nullable=True)

@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 169 |
 | Outils MCP (`list_tools()`) | 146 |
-| Modules de `app/services/` | 201 |
+| Modules de `app/services/` | 203 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 46 |
-| Modules sans fiche de décision (`docs/*.md`) | 15 |
+| Tables (`app/db/models.py`) | 47 |
+| Modules sans fiche de décision (`docs/*.md`) | 17 |
 
 ## Routes HTTP
 
@@ -437,7 +437,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.industry_recessions` |
 | `app.services.industry_reference` |
 | `app.services.info_amounts` |
+| `app.services.instrument_reference` |
 | `app.services.intraday_volatility` |
+| `app.services.isin_annotation` |
 | `app.services.isin_ticker` |
 | `app.services.islamic_funds` |
 | `app.services.listing_metadata` |
@@ -601,6 +603,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_valuation` | `FundValuation` |
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |
+| `instrument_reference` | `InstrumentReference` |
 | `macro_regime_stress` | `MacroRegimeStress` |
 | `mcp_call_log` | `McpCallLog` |
 | `oauth_authorization_codes` | `OAuthAuthorizationCode` |
@@ -632,6 +635,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
+| `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
+| `app.services.isin_annotation` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |

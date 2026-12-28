@@ -998,6 +998,93 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Chaque séance, les multiples et la volatilité implicite (P26, R132) --
+    "valuation_multiples": Job(
+        name="valuation_multiples",
+        dataset="valuation_multiples_capture",
+        steps=(("scripts.refresh_capture_multiples",),),
+        min_interval_days=1,
+        where="railway",
+        cron="40 22 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 21,
+        purpose=(
+            "Ratios et multiples du jour (/ratios) et volatilité implicite à "
+            "la monnaie par échéance (/implied-volatility), positions puis "
+            "titres suivis : lus à la demande et jamais gardés, et aucune "
+            "source gratuite n'en revend le passé."
+        ),
+        notes=(
+            "22:40 UTC du lundi au vendredi : après la clôture US dans les "
+            "deux régimes d'heure d'été, 40 min après `estimates` (22:00) et "
+            "avant `discovery_market` (23:00). Passage mesuré le 2026-12-28 : "
+            "11 titres, 286 lectures Yahoo, 139 s — le limiteur de 2 req/s "
+            "fixe la durée.",
+            "Aucune clé, aucun service payant. Un titre sans AUCUNE valeur lue "
+            "fait sortir le job en 1, ses lignes à `null` écrites quand même.",
+        ),
+    ),
+    # --- Quotidien, Eurostat par pays (P24, R130) ---------------------------
+    "eurostat": Job(
+        name="eurostat",
+        dataset="eurostat_observations",
+        steps=(("scripts.refresh_eurostat",),),
+        min_interval_days=1,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 24,
+        purpose=(
+            "Inflation, chômage, PIB et production industrielle de toutes les "
+            "zones publiées par Eurostat (38 à 46 selon le jeu), quatre appels "
+            "filtrés de ~200 Ko : complément sur une fenêtre de révision, "
+            "écriture idempotente, aucune suppression."
+        ),
+        notes=(
+            (
+                "10:30 UTC : Eurostat publie à 11:00 heure de Bruxelles (10:00 "
+                "UTC l'hiver, 09:00 l'été) ; aucun autre job de la grille ne "
+                "déclenche à cette minute."
+            ),
+            (
+                "**Le seuil d'âge porte sur `captured_on`**, le jour de la "
+                "lecture. L'âge de la dernière PÉRIODE est servi par la route, "
+                "et le job sort en 1 s'il dépasse le seuil de l'indicateur (jeu "
+                "figé, comme `prc_hicp_manr` arrêté à 2025-12)."
+            ),
+
+            "Aucune clé, aucune variable d'environnement à poser.",
+        ),
+    ),
+    # --- Quotidien, le Trésor américain (P25/R127) ---------------------------
+    "treasury_fiscal": Job(
+        name="treasury_fiscal",
+        dataset="treasury_fiscal",
+        steps=(("scripts.refresh_treasury",),),
+        min_interval_days=0,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        # Clé tirée du numéro de ligne de la file (R127) et non du rang : six
+        # branches ajoutent un job en parallèle, un rang se heurterait.
+        lock_key=_LOCK_BASE + 127,
+        purpose=(
+            "La dette fédérale quotidienne (depuis 1993) et la charge "
+            "d'intérêts mensuelle (depuis 2010) du Trésor américain, Fiscal "
+            "Data. Sans clé ; deux appels par passage."
+        ),
+        notes=(
+            "10:30 UTC chaque jour : la dette d'un jour ouvré paraît le jour "
+            "ouvré suivant ; le passage du matin la prend avant l'ouverture "
+            "américaine. Aucun autre job de la grille à cette minute.",
+            "`min_interval_days` 0 : le passage coûte deux appels et c'est "
+            "`captured_on` (valeur neuve ou changée) qui date le jeu, pas le "
+            "passage — un jour sans publication ne le rajeunit pas.",
+            "Les adjudications ne sont PAS branchées (rien publié depuis le "
+            "2026-10-15 à la mesure, 117 champs par ligne) ; le TGA non plus "
+            "(FRED le sert déjà).",
+        ),
+    ),
 }
 
 

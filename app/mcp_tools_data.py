@@ -2133,6 +2133,45 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/soma/holdings")
 
     @server.tool()
+    async def macro_us_treasury_fiscal(
+        dataset: Literal["debt", "interest"],
+        start: str | None = None,
+    ) -> dict[str, Any]:
+        """Dette fédérale américaine (quotidienne) ou charge d'intérêts (mensuelle),
+        Trésor américain, Fiscal Data. Sans verdict.
+
+        LECTURE SEULE d'une table remplie par un job quotidien (10:30 UTC),
+        jamais d'appel au Trésor à la requête.
+
+        `dataset="debt"` : trois séries en DOLLARS, jours ouvrés, depuis
+        1993-04-01 — `debt_total` (dette totale), `debt_held_public`,
+        `debt_intragov`. Les deux parts sont publiées `"null"` par la source
+        avant 1997-09-30 puis par intermittence jusqu'au 2005-03-30 : ces
+        jours-là le point sort `value: null` avec `absent_reason`, jamais 0.
+
+        `dataset="interest"` : une série par ligne publiée (~38 par mois, depuis
+        2010-05-31), montant DU MOIS en dollars. Certaines lignes sont
+        négatives (primes amorties). `computed_totals` : le total du mois et sa
+        répartition par catégorie, **CALCULÉS PAR FINTERMINAL**
+        (`computed_by: "finterminal"`, `published_by_source: false`) — le jeu
+        ne publie aucun total ; la somme inclut les comptes intragouvernementaux.
+
+        Chaque série porte `source`, `unit`, `frequency` ; chaque point sa
+        date. `last_value_age_days` et `stale` disent si la SOURCE a publié
+        récemment (seuil 7 j pour la dette, 62 j pour les intérêts).
+
+        `start` (ISO) : première date servie. Défaut 365 jours (dette) ou
+        731 (intérêts). Plafond de transport : ~4 ans de dette, ~8 ans
+        d'intérêts. Table vide : `source: "none"`, `unavailable_reason`.
+        """
+        params = {"start": start} if start is not None else None
+        return await relay_get(
+            f"/api/v1/macro/us/treasury/{dataset}",
+            params,
+            narrow_with="un `start` plus récent",
+        )
+
+    @server.tool()
     async def macro_chokepoints() -> dict[str, Any]:
         """Passages des navires dans les 28 détroits et canaux (FMI PortWatch), sans verdict.
 
@@ -2822,6 +2861,44 @@ def register(server: FastMCP) -> None:
             "/api/v1/screener/insider-cluster-buys",
             params,
             narrow_with="un `limit` plus petit ou un `min_buyers` plus élevé",
+        )
+
+    # --- Eurostat par pays (lot P24, R130) ---------------------------------
+    @server.tool()
+    async def macro_eurostat(
+        indicator: Literal["inflation", "unemployment", "gdp", "industrial_production"],
+        geo: str | None = None,
+        start: str | None = None,
+    ) -> dict[str, Any]:
+        """Inflation, chômage, PIB ou production industrielle PAR PAYS (Eurostat).
+
+        `inflation` = IPCH glissement annuel (`prc_hicp_minr`, TOTAL, RCH_A) ;
+        `unemployment` = chômage CVS en % de la population active
+        (`une_rt_m`) ; `gdp` = PIB en volume, variation sur un an, CVS-CJO
+        (`namq_10_gdp`, trimestriel) ; `industrial_production` = indice
+        2021=100 hors construction, CVS-CJO (`sts_inpr_m`).
+
+        LECTURE de la base, écrite chaque jour par le job `eurostat` : jamais
+        d'appel à Eurostat. Sans `geo` : la dernière valeur de chaque zone
+        publiée (38 à 46). `geo` (codes séparés par des virgules, au plus 10,
+        ex. `FR,DE,EA21`) ajoute l'historique de ces zones, depuis `start`
+        (AAAA-MM ou AAAA-Qn). Codes d'origine : `EA20` ≠ `EA21`, jamais
+        fusionnés ; la zone euro agrégée reste servie par `macro_eu_dashboard`
+        (BCE). Une zone sans ligne est nommée dans `unknown_geos`.
+
+        Chaque valeur porte période, unité, fréquence, source et drapeau
+        (`p` provisoire, `b` rupture, `d` définition différente, `e` estimé,
+        `i` imputé). Deux âges : `captured_age_days` (le job tourne-t-il ?) et
+        `last_period_age_days` (`period_stale` : jeu peut-être figé). Sans
+        ligne : `source: "none"`, `unavailable_reason: "no_rows"`. Mention
+        obligatoire : « Source : Eurostat ».
+        """
+        optional = {"geo": geo, "start": start}
+        params = {k: v for k, v in optional.items() if v is not None}
+        return await relay_get(
+            f"/api/v1/macro/eurostat/{indicator}",
+            params or None,
+            narrow_with="moins de zones dans `geo` ou un `start` plus récent",
         )
 
 

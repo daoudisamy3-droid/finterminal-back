@@ -849,7 +849,11 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     # La saisie à la main (lot 26-1) apporte la NEUVIÈME valeur : 21 jours,
     # rejoués sur le carnet réel, sans cadence de cron à encadrer.
     assert t["transactions_entry"] == 21
-    assert len(set(t.values())) == 9
+    # Capture des multiples (R132, P26) : 5 jours, cadence de jours ouvrés (1 < 3 < 5) — valeur NEUVE.
+    assert t["valuation_multiples_capture"] == 5
+    # Trésor américain (R127, P25) : 7 jours, daté par l'arrivée d'une valeur neuve — valeur NEUVE.
+    assert t["treasury_fiscal"] == 7
+    assert len(set(t.values())) == 11
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -1001,6 +1005,15 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # donc c'est notre passage qu'il faut dater, pas la publication de
         # l'émetteur. Colonne qu'aucun autre jeu ne partage.
         "yahoo_line_watch",
+        # Capture quotidienne des multiples (R132, P26) : entrée EN MÊME TEMPS
+        # que sa table, datée par `capture_date`.
+        "valuation_multiples_capture",
+        # Eurostat par pays (R130, P24), daté par le jour de lecture `captured_on`.
+        "eurostat_observations",
+        # Trésor américain, Fiscal Data (P25/R127) : entré EN MÊME TEMPS que sa
+        # table et son job quotidien. Daté par `treasury_fiscal_values.captured_on`
+        # (valeur neuve ou changée), colonne qu'aucun autre jeu ne partage.
+        "treasury_fiscal",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

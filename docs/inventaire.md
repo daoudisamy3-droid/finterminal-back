@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 172 |
-| Outils MCP (`list_tools()`) | 149 |
-| Modules de `app/services/` | 208 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 47 |
-| Modules sans fiche de décision (`docs/*.md`) | 18 |
+| Routes HTTP | 174 |
+| Outils MCP (`list_tools()`) | 151 |
+| Modules de `app/services/` | 212 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 23 |
+| Tables (`app/db/models.py`) | 50 |
+| Modules sans fiche de décision (`docs/*.md`) | 21 |
 
 ## Routes HTTP
 
@@ -41,6 +41,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/eu/curve` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/dashboard` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/series/{series_key}` | GET | `app.routes.macro` |
+| `/api/v1/macro/eurostat/{indicator}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings/{meeting_date}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings` | GET | `app.routes.macro` |
 | `/api/v1/macro/geopolitical-risk` | GET | `app.routes.macro` |
@@ -59,6 +60,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/revisions/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
+| `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
@@ -216,6 +218,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_eu_curve` | `app.mcp_tools_data` |
 | `macro_eu_dashboard` | `app.mcp_tools_data` |
 | `macro_eu_series` | `app.mcp_tools_data` |
+| `macro_eurostat` | `app.mcp_tools_data` |
 | `macro_fed_holdings` | `app.mcp_tools_data` |
 | `macro_fomc_documents` | `app.mcp_tools_data` |
 | `macro_fomc_meetings` | `app.mcp_tools_data` |
@@ -232,6 +235,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_revisions` | `app.mcp_tools_data` |
 | `macro_us_search` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
+| `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
@@ -406,6 +410,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eur_equivalent` |
 | `app.services.euro_curve` |
 | `app.services.euro_curve_service` |
+| `app.services.eurostat` |
+| `app.services.eurostat_read` |
 | `app.services.event_study` |
 | `app.services.exchange_sessions` |
 | `app.services.exclusion_ingest` |
@@ -464,6 +470,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.meeting_votes` |
 | `app.services.mirr` |
 | `app.services.morning_note` |
+| `app.services.multiples_capture` |
 | `app.services.multpl` |
 | `app.services.news_name_search` |
 | `app.services.normalize` |
@@ -530,6 +537,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.ticker_mapping` |
 | `app.services.total_return` |
 | `app.services.transactions_contract` |
+| `app.services.treasury` |
 | `app.services.truncated_history` |
 | `app.services.twelvedata` |
 | `app.services.unit_labels` |
@@ -578,6 +586,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `foreign_reports` | `foreign_reports` | `0 5 * * 2` | railway |
 | `revenue_segments` | `revenue_segments` | `0 5 * * 1` | railway |
 | `tenk_sections` | `tenk_sections` | `0 5 * * 6` | railway |
+| `valuation_multiples` | `valuation_multiples_capture` | `40 22 * * 1-5` | railway |
+| `eurostat` | `eurostat_observations` | `30 10 * * *` | railway |
+| `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -599,6 +610,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `compliance_override` | `ComplianceOverride` |
 | `cvm_financial_metrics` | `CvmFinancialMetrics` |
 | `discovery_metrics` | `DiscoveryMetrics` |
+| `eurostat_observations` | `EurostatObservation` |
 | `exclusion_entry` | `ExclusionEntry` |
 | `exclusion_match` | `ExclusionMatch` |
 | `exclusion_source_state` | `ExclusionSourceState` |
@@ -629,7 +641,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `tenk_sections` | `TenKSection` |
 | `thirteenf_breadth` | `ThirteenFBreadth` |
 | `transactions` | `Transaction` |
+| `treasury_fiscal_values` | `TreasuryFiscalValue` |
 | `universe` | `Universe` |
+| `valuation_multiples_capture` | `ValuationMultiplesCapture` |
 | `watchlist` | `WatchlistItem` |
 | `yahoo_line_watch` | `YahooLineWatch` |
 
@@ -643,12 +657,15 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
+| `app.services.eurostat` | — |
+| `app.services.eurostat_read` | — |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
+| `app.services.multiples_capture` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |

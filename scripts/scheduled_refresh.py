@@ -92,6 +92,7 @@ from app.db.models import (
     AnalystEstimatesCapture,
     CvmFinancialMetrics,
     DiscoveryMetrics,
+    EurostatObservation,
     ExclusionSourceState,
     FailsToDeliverFile,
     FinancialMetrics,
@@ -105,7 +106,9 @@ from app.db.models import (
     SchedulerRun,
     TenKSectionCheck,
     ThirteenFBreadth,
+    TreasuryFiscalValue,
     Universe,
+    ValuationMultiplesCapture,
     YahooLineWatch,
 )
 from app.log_redaction import install_secret_redaction
@@ -151,6 +154,9 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
+    "eurostat_observations": EurostatObservation.captured_on,
+    "treasury_fiscal": TreasuryFiscalValue.captured_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

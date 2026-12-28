@@ -84,10 +84,12 @@ class Transaction(Base):
     # = un ticker » n'existent qu'en Postgres
     # (`ddl_if`) ; son extension est créée juste avant la table (événement
     # sous la classe), jamais sur la base peuplée où la table existe déjà.
+    # Lot 22-3b : les six règles du brut et de la retenue (22-3a), déclarées
+    # une fois leur DDL passé en production (2026-12-27, script → 0).
     __table_args__ = (
         *(
             CheckConstraint(sql, name=tx_contract.check_name(name))
-            for name, sql in tx_contract.CHECKS
+            for name, sql in (*tx_contract.CHECKS, *tx_contract.DIVIDEND_CHECKS)
         ),
         UniqueConstraint(
             *tx_contract.NATURAL_KEY,
@@ -122,7 +124,12 @@ class Transaction(Base):
     net_cash_flow = Column(Float, nullable=True)
     fx_rate_to_eur = Column(Float, nullable=True)  # 1 unité native -> EUR (EUR=1.0)
     fx_rate_source = Column(String, default="auto")  # auto | auto_bce | auto_cours | manual
-    dividend_amount = Column(Float, nullable=True)  # montant du dividende (devise native)
+    dividend_amount = Column(Float, nullable=True)  # NET reçu (devise native), mesuré à 22-0
+    # Lot 22-3 : brut et retenue à la source, lus sur le relevé (devise native).
+    # `NULL` = pas encore saisi ; une retenue de 0 est une mesure (RIO). Le reçu
+    # n'est pas brut − retenue : EOG tronque le centime, RIO paie des frais.
+    dividend_gross_amount = Column(Float, nullable=True)
+    dividend_withholding_tax = Column(Float, nullable=True)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=_utcnow)
 
@@ -143,6 +150,8 @@ class Transaction(Base):
             "fx_rate_to_eur": self.fx_rate_to_eur,
             "fx_rate_source": self.fx_rate_source,
             "dividend_amount": self.dividend_amount,
+            "dividend_gross_amount": self.dividend_gross_amount,
+            "dividend_withholding_tax": self.dividend_withholding_tax,
             "notes": self.notes,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }

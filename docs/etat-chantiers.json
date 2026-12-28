@@ -12,9 +12,9 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 600 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 653 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 22 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 605 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 654 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [

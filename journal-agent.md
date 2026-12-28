@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 05:10 UTC — pilote local (Opus) : F168-3 (portefeuille, points 7 à 10) → front#327
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-2b (back, #1434), donc ligne front : F168-3 (débloquée par F168-2).
+- **Fait** : rapport reçu / brut à deux décimales quand il s'arrondirait au seuil (0,814) sans l'égaler ; ligne `PENDING_ENTRY` du fonds : « Coût » « — » et « montant proposé » nommé (le back sert `notional_eur` sous `cost_eur`) ; `toEur` refuse un frais, montant ou taux absent, `feesFooter` écarte et compte ; `formatPercent` signe la valeur arrondie, « — » sur un infini.
+- **Décision** : `check:analysts` épinglait « +0,00 % » sur +0,0046 % — passe à « 0,00 % », raison écrite.
+- **Vérifié** : 15 tests, 10 rouges avant ; build 0, 138/139 `check:*` (check:unit vert seul, 1 440/1 440), smoke 0. Prod MCP : rapports 0,9782 / 0,7323 / 0,7239 / 0,8277, aucun dans le cas ambigu.
+- **Pas fait** : la couleur d'une cellule « 0,00 % » reste celle de l'appelant.
+- **Au réveil suivant** : après fusion de front#327, PR back de la file (F168-3 LIVRÉ) ; ligne back ensuite : 3-3.
+
 ## 2026-12-28 04:35 UTC — pilote local (Opus) : F168-2 (portefeuille, points 4 à 6) → front#326
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-2a (back), donc ligne front : F168-2.

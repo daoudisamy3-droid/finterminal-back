@@ -784,6 +784,13 @@ Ajouté le 2026-12-28 à la demande de Daoudi. Étiquette Telegram : **[SECTEUR 
 
 **Fini quand** : étape 1, Monde et Europe en production de bout en bout, vue US inchangée ; étape 2, France en production puis chaque pays suivant, capture quotidienne passée une fois seule ; par marché, 3 performances recoupées avec une source externe, MCP = écran, aucun autre lot cassé, tests verts back et front, dépôt et artefact à jour et relus.
 
+**Statut au 2026-12-28 (soir)** : **étape 1 LIVRÉE** — back `#1460`, front `#336`, en production. Lignes de file : R133 (mesures et plan, LIVRÉ), R134 (étape 1, LIVRÉ), R135 (étape 2, EN COURS).
+
+- **Mesures vérifiées** (115 appels Yahoo, lecture seule) : sociétés retenues Paris 530, Xetra 348, Londres 911, Tokyo plus de 2 138, Sydney 1 500, Riyad 364 ; 404 cotations étrangères à Xetra ; Japon sous XJPX ; 13 secteurs avec une société au-dessus de 50 % ; Énergie à Xetra 3 sociétés ; 7 % de sociétés classées autrement par Yahoo et par `universe`.
+- **Décisions** : accord de Daoudi le 28/12 ; **STMicroelectronics reste en France** ; Monde = Xtrackers MSCI World (GICS), Europe = iShares STOXX Europe 600 (ICB, dit à l'écran) ; Immobilier Monde et 4 supersecteurs européens absents avec leur raison ; pays par performance pondérée et capture quotidienne (aucun ETF sectoriel gratuit par pays).
+- **Vérification de l'étape 1** : Deutsche Börse au 23/12, XDWT +0,99 / +7,59 / +2,50 % et EXV1 +1,07 / +6,29 / −1,54 % (jour, semaine, mois) ; XLK mois +6,83 % sur stockanalysis ; écran = route ; vue US inchangée, testée.
+- **Reste** : le connecteur MCP de claude.ai sert l'ancien schéma tant qu'il n'est pas rafraîchi ; étape 2 (France d'abord, puis Allemagne, Royaume-Uni, Japon, Australie, Arabie saoudite).
+
 ## P1 · Connexion sécurisée au terminal — *après*
 
 > **Un des sept cas qui demandent un « go »** : la connexion sécurisée, les accès et la rotation

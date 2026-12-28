@@ -998,6 +998,32 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Chaque séance, les multiples et la volatilité implicite (P26, R132) --
+    "valuation_multiples": Job(
+        name="valuation_multiples",
+        dataset="valuation_multiples_capture",
+        steps=(("scripts.refresh_capture_multiples",),),
+        min_interval_days=1,
+        where="railway",
+        cron="40 22 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 21,
+        purpose=(
+            "Ratios et multiples du jour (/ratios) et volatilité implicite à "
+            "la monnaie par échéance (/implied-volatility), positions puis "
+            "titres suivis : lus à la demande et jamais gardés, et aucune "
+            "source gratuite n'en revend le passé."
+        ),
+        notes=(
+            "22:40 UTC du lundi au vendredi : après la clôture US dans les "
+            "deux régimes d'heure d'été, 40 min après `estimates` (22:00) et "
+            "avant `discovery_market` (23:00). Passage mesuré le 2026-12-28 : "
+            "11 titres, 286 lectures Yahoo, 139 s — le limiteur de 2 req/s "
+            "fixe la durée.",
+            "Aucune clé, aucun service payant. Un titre sans AUCUNE valeur lue "
+            "fait sortir le job en 1, ses lignes à `null` écrites quand même.",
+        ),
+    ),
 }
 
 

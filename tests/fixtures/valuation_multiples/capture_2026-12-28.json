@@ -1,0 +1,328 @@
+{
+ "captured_on": "2026-12-28T12:42:50+00:00",
+ "how": "Vrai appel du 2026-12-28 par YFinanceService.get_quote_snapshot et RiskService.compute_implied_volatility (scripts/refresh_capture_multiples.capture), reduit : cles de /ratios + devise + cours ; trois premieres echeances de la structure par terme.",
+ "quote": {
+  "EOG": {
+   "dividendYield": 2.98,
+   "payoutRatio": 0.2634,
+   "beta": 0.299,
+   "trailingPE": 9.3552885,
+   "forwardPE": 8.909014,
+   "priceToSalesTrailing12Months": 2.6252997,
+   "currency": "USD",
+   "profitMargins": 0.28059,
+   "priceToBook": 2.3203065,
+   "pegRatio": 0.39,
+   "enterpriseToRevenue": 2.712,
+   "enterpriseToEbitda": 4.925,
+   "quickRatio": 1.638,
+   "currentRatio": 1.899,
+   "debtToEquity": 24.96,
+   "returnOnAssets": 0.11903,
+   "returnOnEquity": 0.25829,
+   "grossMargins": 0.62984,
+   "operatingMargins": 0.3547,
+   "financialCurrency": "USD",
+   "symbol": "EOG",
+   "regularMarketTime": 1798135202,
+   "regularMarketPrice": 147.72
+  },
+  "AIXA.DE": {
+   "dividendYield": 0.5,
+   "payoutRatio": 0.2083,
+   "beta": 0.833,
+   "trailingPE": 41.708332,
+   "forwardPE": 19.039951,
+   "priceToSalesTrailing12Months": 6.2129745,
+   "currency": "EUR",
+   "profitMargins": 0.14767,
+   "priceToBook": 3.3263183,
+   "pegRatio": 12.41,
+   "enterpriseToRevenue": 5.23,
+   "enterpriseToEbitda": 22.244,
+   "quickRatio": 2.669,
+   "currentRatio": 3.614,
+   "debtToEquity": 34.67,
+   "returnOnAssets": 0.04868,
+   "returnOnEquity": 0.08507,
+   "grossMargins": 0.42375,
+   "operatingMargins": 0.20005,
+   "financialCurrency": "EUR",
+   "symbol": "AIXA.DE",
+   "regularMarketTime": 1798460676,
+   "regularMarketPrice": 30.03
+  },
+  "TTAN": {
+   "dividendYield": 0.0,
+   "beta": 0.282,
+   "forwardPE": 39.216797,
+   "priceToSalesTrailing12Months": 6.074833,
+   "currency": "USD",
+   "profitMargins": -0.1108,
+   "priceToBook": 4.1111307,
+   "enterpriseToRevenue": 5.633,
+   "enterpriseToEbitda": -90.556,
+   "quickRatio": 4.376,
+   "currentRatio": 4.71,
+   "debtToEquity": 2.877,
+   "returnOnAssets": -0.0437,
+   "returnOnEquity": -0.078260005,
+   "grossMargins": 0.71331,
+   "operatingMargins": -0.11526,
+   "financialCurrency": "USD",
+   "symbol": "TTAN",
+   "regularMarketTime": 1798135200,
+   "regularMarketPrice": 69.4
+  },
+  "NAVN": {
+   "dividendYield": 0.0,
+   "forwardPE": 65.50874,
+   "priceToSalesTrailing12Months": 9.551463,
+   "currency": "USD",
+   "profitMargins": -0.14581999,
+   "priceToBook": 6.1803064,
+   "enterpriseToRevenue": 8.928,
+   "enterpriseToEbitda": -102.15,
+   "quickRatio": 3.636,
+   "currentRatio": 4.064,
+   "debtToEquity": 14.062,
+   "returnOnAssets": -0.04073,
+   "returnOnEquity": -0.10090999,
+   "grossMargins": 0.74146,
+   "operatingMargins": -0.13522,
+   "financialCurrency": "USD",
+   "symbol": "NAVN",
+   "regularMarketTime": 1798135200,
+   "regularMarketPrice": 32.7
+  }
+ },
+ "implied_volatility": {
+  "EOG": {
+   "symbol": "EOG",
+   "resolved_symbol": "EOG",
+   "classification": "options_served",
+   "unavailable_reason": null,
+   "computed_at": "2026-12-28T12:40:48Z",
+   "expirations_measured_count": 15,
+   "term_structure": {
+    "points": [
+     {
+      "expiration": "2026-12-31",
+      "days_to_expiry": 3,
+      "call_at_the_money": {
+       "contract": "EOG261231C00148000",
+       "strike": 148.0,
+       "implied_volatility": 0.007822421875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.007822421875,
+       "as_of": "2026-12-24T16:55:22Z"
+      },
+      "put_at_the_money": {
+       "contract": "EOG261231P00147000",
+       "strike": 147.0,
+       "implied_volatility": 0.015634843750000002,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.015634843750000002,
+       "as_of": "2026-12-24T17:34:30Z"
+      }
+     },
+     {
+      "expiration": "2027-01-08",
+      "days_to_expiry": 11,
+      "call_at_the_money": {
+       "contract": "EOG270108C00148000",
+       "strike": 148.0,
+       "implied_volatility": 0.0039162109375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0039162109375,
+       "as_of": "2026-12-23T18:21:30Z"
+      },
+      "put_at_the_money": {
+       "contract": "EOG270108P00146000",
+       "strike": 146.0,
+       "implied_volatility": 0.015634843750000002,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.015634843750000002,
+       "as_of": "2026-12-23T18:21:31Z"
+      }
+     },
+     {
+      "expiration": "2027-01-15",
+      "days_to_expiry": 18,
+      "call_at_the_money": {
+       "contract": "EOG270115C00148000",
+       "strike": 148.0,
+       "implied_volatility": 0.0039162109375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0039162109375,
+       "as_of": "2026-12-23T19:16:54Z"
+      },
+      "put_at_the_money": {
+       "contract": "EOG270115P00147000",
+       "strike": 147.0,
+       "implied_volatility": 0.007822421875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.007822421875,
+       "as_of": "2026-12-22T18:26:06Z"
+      }
+     }
+    ]
+   }
+  },
+  "AIXA.DE": {
+   "symbol": "AIXA.DE",
+   "resolved_symbol": "AIXA.DE",
+   "classification": "known_without_listed_options",
+   "unavailable_reason": "no_listed_options_on_this_quotation",
+   "computed_at": "2026-12-28T12:40:44Z",
+   "expirations_measured_count": 0,
+   "term_structure": {
+    "points": []
+   }
+  },
+  "TTAN": {
+   "symbol": "TTAN",
+   "resolved_symbol": "TTAN",
+   "classification": "options_served",
+   "unavailable_reason": null,
+   "computed_at": "2026-12-28T12:41:20Z",
+   "expirations_measured_count": 7,
+   "term_structure": {
+    "points": [
+     {
+      "expiration": "2027-01-15",
+      "days_to_expiry": 18,
+      "call_at_the_money": {
+       "contract": "TTAN270115C00070000",
+       "strike": 70.0,
+       "implied_volatility": 0.015634843750000002,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.015634843750000002,
+       "as_of": "2026-12-24T17:58:43Z"
+      },
+      "put_at_the_money": {
+       "contract": "TTAN270115P00065000",
+       "strike": 65.0,
+       "implied_volatility": 0.062509375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.062509375,
+       "as_of": "2026-12-24T17:59:03Z"
+      }
+     },
+     {
+      "expiration": "2027-02-19",
+      "days_to_expiry": 53,
+      "call_at_the_money": {
+       "contract": "TTAN270219C00070000",
+       "strike": 70.0,
+       "implied_volatility": 0.007822421875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.007822421875,
+       "as_of": "2026-12-17T15:38:51Z"
+      },
+      "put_at_the_money": {
+       "contract": "TTAN270219P00065000",
+       "strike": 65.0,
+       "implied_volatility": 0.0312596875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0312596875,
+       "as_of": "2026-12-23T19:45:57Z"
+      }
+     },
+     {
+      "expiration": "2027-04-16",
+      "days_to_expiry": 109,
+      "call_at_the_money": {
+       "contract": "TTAN270416C00070000",
+       "strike": 70.0,
+       "implied_volatility": 0.0039162109375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0039162109375,
+       "as_of": "2026-12-18T15:14:36Z"
+      },
+      "put_at_the_money": {
+       "contract": "TTAN270416P00065000",
+       "strike": 65.0,
+       "implied_volatility": 0.0312596875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0312596875,
+       "as_of": "2026-12-24T15:12:08Z"
+      }
+     }
+    ]
+   }
+  },
+  "NAVN": {
+   "symbol": "NAVN",
+   "resolved_symbol": "NAVN",
+   "classification": "options_served",
+   "unavailable_reason": null,
+   "computed_at": "2026-12-28T12:42:24Z",
+   "expirations_measured_count": 7,
+   "term_structure": {
+    "points": [
+     {
+      "expiration": "2027-01-15",
+      "days_to_expiry": 18,
+      "call_at_the_money": {
+       "contract": "NAVN270115C00035000",
+       "strike": 35.0,
+       "implied_volatility": 0.062509375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.062509375,
+       "as_of": "2026-12-24T17:58:36Z"
+      },
+      "put_at_the_money": {
+       "contract": "NAVN270115P00030000",
+       "strike": 30.0,
+       "implied_volatility": 0.12500875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.12500875,
+       "as_of": "2026-12-23T20:09:47Z"
+      }
+     },
+     {
+      "expiration": "2027-02-19",
+      "days_to_expiry": 53,
+      "call_at_the_money": {
+       "contract": "NAVN270219C00035000",
+       "strike": 35.0,
+       "implied_volatility": 0.062509375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.062509375,
+       "as_of": "2026-12-24T17:38:59Z"
+      },
+      "put_at_the_money": {
+       "contract": "NAVN270219P00030000",
+       "strike": 30.0,
+       "implied_volatility": 0.062509375,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.062509375,
+       "as_of": "2026-12-23T20:36:08Z"
+      }
+     },
+     {
+      "expiration": "2027-04-16",
+      "days_to_expiry": 109,
+      "call_at_the_money": {
+       "contract": "NAVN270416C00035000",
+       "strike": 35.0,
+       "implied_volatility": 0.0312596875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0312596875,
+       "as_of": "2026-12-24T16:50:55Z"
+      },
+      "put_at_the_money": {
+       "contract": "NAVN270416P00030000",
+       "strike": 30.0,
+       "implied_volatility": 0.0312596875,
+       "implied_volatility_unavailable_reason": null,
+       "implied_volatility_source": 0.0312596875,
+       "as_of": "2026-12-23T18:00:59Z"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

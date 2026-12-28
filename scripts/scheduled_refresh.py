@@ -106,6 +106,7 @@ from app.db.models import (
     TenKSectionCheck,
     ThirteenFBreadth,
     Universe,
+    ValuationMultiplesCapture,
     YahooLineWatch,
 )
 from app.log_redaction import install_secret_redaction
@@ -151,6 +152,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

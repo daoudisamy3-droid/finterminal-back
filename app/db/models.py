@@ -3093,3 +3093,35 @@ class InstrumentReference(Base):
     # référentiel frais.
     snapshot_date = Column(Date, nullable=False)
     source_commit = Column(String, nullable=True)
+
+
+class ValuationMultiplesCapture(Base):
+    """Capture quotidienne des multiples et de la volatilite implicite (P26, R132).
+
+    Une ligne par VALEUR : (jour de capture, symbole, champ, echeance). Ajout ou
+    remplacement idempotent du meme jour, jamais de suppression. Table NEUVE,
+    aucune table existante touchee ; les positions et la watchlist ne sont lues
+    qu'en LECTURE pour fixer le perimetre.
+
+    `expiration` vaut `""` hors volatilite implicite, et pas NULL : une colonne
+    NULL dans une cle primaire ne declenche jamais le conflit de l'upsert sous
+    Postgres. `value` NULL porte toujours `unavailable_reason` ; jamais de 0
+    de remplissage. `value_as_of` date la VALEUR (cotation, dernier echange du
+    contrat), `fetched_at` date la LECTURE.
+    """
+
+    __tablename__ = "valuation_multiples_capture"
+
+    capture_date = Column(Date, primary_key=True)
+    symbol = Column(String, primary_key=True)
+    field = Column(String, primary_key=True)
+    expiration = Column(String, primary_key=True, default="")
+
+    quote_symbol = Column(String, nullable=False)
+    value = Column(Float, nullable=True)
+    unit = Column(String, nullable=True)
+    value_as_of = Column(DateTime(timezone=True), nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)
+    fetched_at = Column(DateTime(timezone=True), nullable=False)

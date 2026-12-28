@@ -73,12 +73,18 @@ def build(
     bars: list[dict[str, Any]],
     partial_last: str | None,
     close_basis: str | None,
+    market: str = "us",
 ) -> dict[str, Any] | None:
     """Le bloc `data` de la route ; `None` si aucune séance complète n'est lisible.
 
     `partial_last` est la séance en cours nommée par `partial_candles` : sa
     clôture est écartée, mais elle prouve que le mois d'avant est fini.
+
+    `market` hors `us` (P30) : l'ETF vient du panneau de ce marché, la même
+    forme sort, plus le secteur, sa classification et la fiche `etf`.
     """
+    if market != "us":
+        return _build_market(symbol, bars, partial_last, close_basis, market)
     c = compute(symbol, bars, partial_last, SEASONALITY_NOTE)
     if c is None:
         return None
@@ -106,5 +112,61 @@ def build(
             "recent_performance_and_weight": "/api/v1/markets/sector-performance",
             "sector_fundamentals": "/api/v1/markets/sector-fundamentals",
             "sp500_valuation_history": "/api/v1/markets/valuation-history",
+        },
+    }
+
+
+def _build_market(
+    symbol: str,
+    bars: list[dict[str, Any]],
+    partial_last: str | None,
+    close_basis: str | None,
+    market: str,
+) -> dict[str, Any] | None:
+    """La vue détaillée d'un ETF Monde ou Europe (P30 étape 1)."""
+    from app.services import sector_markets as M
+
+    prow = M.row_for(market, symbol)
+    c = compute(symbol, bars, partial_last, M.SEASONALITY_NOTE)
+    if c is None or prow is None:
+        return None
+    adjusted = close_basis == "source_adj_close"
+    etf = dict(prow["etf"])
+    # Ici la série est lue en `max` : la première séance est celle de CETTE
+    # lecture, pas la mesure figée du panneau.
+    etf["history_start_served"] = c["first_session"]
+    etf["history_start_basis"] = "première séance de la série lue par cette réponse (period=max)"
+    meta = M.META[market]
+    q = f"?market={market}"
+    return {
+        "symbol": c["symbol"],
+        "gics_sector": prow["label"] if market == "world" else None,
+        "first_session": c["first_session"],
+        "as_of": c["as_of"],
+        "sessions": c["sessions"],
+        "excluded_partial": c["excluded_partial"],
+        "dropped_rows": c["dropped_rows"],
+        "basis": BASIS if adjusted else None,
+        "basis_unavailable_reason": None if adjusted
+        else f"close_basis_not_adjusted:{close_basis}",
+        "month_definition": MONTH_DEFINITION,
+        "level": c["level"],
+        "monthly_returns": c["monthly_returns"],
+        "running_month": c["running_month"],
+        "rolling_returns": c["rolling_returns"],
+        "drawdown": c["drawdown"],
+        "seasonality": c["seasonality"],
+        "distribution": c["distribution"],
+        "market": market,
+        "market_label": meta["market_label"],
+        "classification": meta["classification"],
+        "calendar_mic": meta["calendar_mic"],
+        "sector_key": prow["sector_key"],
+        "sector_label": prow["label"],
+        **({"icb_code": prow["icb_code"]} if market == "europe" else {}),
+        "classification_note": prow["classification_note"],
+        "etf": etf,
+        "related": {
+            "recent_performance": f"/api/v1/markets/sector-performance{q}",
         },
     }

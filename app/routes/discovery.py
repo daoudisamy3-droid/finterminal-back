@@ -69,6 +69,7 @@ from app.services import (
     index_detail,
     sector_detail,
     sector_distribution,
+    sector_markets,
     sector_performance,
     yahoo_discovery,
 )
@@ -259,8 +260,49 @@ async def _etf_series(
     return {"rows": bars, "partial_last": partial}
 
 
+def _check_market(market: str) -> str:
+    """P30 : `us` (défaut), `world` ou `europe` ; autre chose -> 422 AVANT tout appel."""
+    normalised = market.strip().lower()
+    if normalised not in sector_markets.MARKETS:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_market",
+                "detail": f"Marché inconnu : {market}",
+                "valid_markets": list(sector_markets.MARKETS),
+            },
+        )
+    return normalised
+
+
+async def _sector_performance_market(request: Request, market: str) -> dict[str, Any]:
+    """Vue Monde ou Europe (P30 étape 1) : ETF Xetra, séance close sur XETR."""
+    root = sector_markets.root_fields(market)
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return {**_unavailable("yfinance_not_configured"), **root}
+    symbols = sector_markets.symbols(market)
+    now = _utcnow()
+    settled = sector_markets.settled(market, now)
+    # En séquence, pas en `gather` : dix-neuf lectures simultanées sur un quota
+    # partagé, sans mesure qui dise qu'elles tiennent, ce serait parier.
+    series_list = [
+        await _etf_series(yfsvc, s, settled_day=settled, now=now) for s in symbols
+    ]
+    rule = adjustment_rule_block("1d", "yfinance")
+    data = sector_markets.build(
+        market, dict(zip(symbols, series_list)), (rule or {}).get("default")
+    )
+    if data["served"] == 0:
+        return {**_unavailable("no_etf_series_served", data=data), **root}
+    return {"source": "yfinance", **root, "adjustment_rule": rule, "data": data}
+
+
 @router.get("/markets/sector-performance")
-async def sector_performance_route(request: Request) -> dict[str, Any]:
+async def sector_performance_route(
+    request: Request,
+    market: str = Query("us", description="us (défaut), world ou europe (P30)"),
+) -> dict[str, Any]:
     """Performance des onze ETF sectoriels SPDR sur une seance, une semaine,
     un mois et un an, avec le poids Yahoo du secteur apparie (F12-1).
 
@@ -273,7 +315,15 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
 
     Toujours 200 : un ETF muet est une ligne `served: false` avec sa raison ;
     aucun ETF servi -> `source: "none"`.
+
+    `market=world|europe` (P30 étape 1) : ETF Xtrackers MSCI World (GICS) ou
+    iShares STOXX Europe 600 (ICB), cotés à Xetra, séance close sur XETR ;
+    secteurs sans ETF fiable dans `absent`. Mesures :
+    `docs/phase0/p30-etf-sectoriels.md`. `us` ou absent : réponse inchangée.
     """
+    market = _check_market(market)
+    if market != "us":
+        return await _sector_performance_market(request, market)
     yfsvc = getattr(request.app.state, "yfinance", None)
     if yfsvc is None:
         return _unavailable("yfinance_not_configured")
@@ -308,7 +358,11 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
 
 
 @router.get("/markets/sector-performance/{symbol}")
-async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
+async def sector_detail_route(
+    symbol: str,
+    request: Request,
+    market: str = Query("us", description="us (défaut), world ou europe (P30)"),
+) -> dict[str, Any]:
     """Un secteur depuis la cotation de son ETF SPDR : courbe, baisses, saisons (R79).
 
     Mesures : `docs/phase0/detail-secteur.md`. Une seule lecture, la serie
@@ -319,8 +373,14 @@ async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
 
     ETF hors des onze -> 422 AVANT tout appel ; source muette -> 200,
     `source: "none"` et sa raison.
+
+    `market=world|europe` (P30) : l'ETF doit être du panneau de ce marché
+    (`XDWT.DE`, `EXV1.DE`…), sinon 422 avec la liste valide.
     """
+    market = _check_market(market)
     normalised = symbol.strip().upper()
+    if market != "us":
+        return await _sector_detail_market(request, normalised, symbol, market)
     if normalised not in sector_performance.PANEL:
         raise HTTPException(
             status_code=422,
@@ -343,6 +403,36 @@ async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
     if data is None:
         return _unavailable("empty_series", symbol=normalised)
     return {"source": "yfinance", "adjustment_rule": rule, "data": data}
+
+
+async def _sector_detail_market(
+    request: Request, normalised: str, symbol: str, market: str
+) -> dict[str, Any]:
+    valid = sector_markets.symbols(market)
+    if normalised not in valid:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_sector_etf",
+                "detail": f"ETF sectoriel inconnu pour le marché {market} : {symbol}",
+                "valid_symbols": valid,
+            },
+        )
+    root = sector_markets.root_fields(market)
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return {**_unavailable("yfinance_not_configured", symbol=normalised), **root}
+    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD)
+    if "rows" not in series:
+        return {**_unavailable(series["unavailable_reason"], symbol=normalised), **root}
+    rule = adjustment_rule_block("1d", "yfinance")
+    data = sector_detail.build(
+        normalised, series["rows"], series["partial_last"], (rule or {}).get("default"),
+        market=market,
+    )
+    if data is None:
+        return {**_unavailable("empty_series", symbol=normalised), **root}
+    return {"source": "yfinance", **root, "adjustment_rule": rule, "data": data}
 
 
 # --- Un indice de cours en detail (R89-1c) -----------------------------------

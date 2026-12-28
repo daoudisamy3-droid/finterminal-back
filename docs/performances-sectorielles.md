@@ -44,3 +44,22 @@
   demi-seconde. Conséquence : si Yahoo tombe, la vue tombe avec lui.
 - Le poids, les fondamentaux et la valorisation du marché **ne sont pas recopiés** :
   `related` donne leurs routes.
+
+## P30 étape 1 — Monde et Europe (2026-12-28)
+
+`app/services/sector_markets.py` (pur), servi par les mêmes route et outil avec
+`market=world|europe` ; `us` ou absent rend la réponse d'avant, à l'octet (test
+sur la vraie réponse capturée avant la modification). Mesures :
+`docs/phase0/p30-etf-sectoriels.md`.
+
+- **Monde = dix Xtrackers MSCI World (GICS), Europe = dix-neuf iShares STOXX
+  Europe 600 (ICB)**, tous cotés à Xetra en EUR : séance close lue sur XETR.
+- **ICB n'est pas GICS** : la réponse le dit (`classification`), la table
+  code ICB → libellé est testée, et chaque supersecteur est servi OU absent.
+- **Un secteur sans ETF fiable est dans `absent` avec sa raison** : immobilier
+  Monde ; en Europe, le supersecteur 4520 (aucun ETF) et les trois que seuls des
+  indices HISTORIQUES approchent (6010, 4510, 4020) — ces trois ETF sont servis
+  sous leur propre nom, sans code ICB.
+- **Pas de poids Yahoo hors US** : c'est une part du marché américain.
+- **Lectures en séquence**, pas en `gather` : dix-neuf appels simultanés sur un
+  quota partagé n'ont pas été mesurés.

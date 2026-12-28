@@ -73,6 +73,15 @@ NON_SURVEILLE = {
     ".env.example": "un exemple ; les vraies variables vivent chez Railway",
     "README.md": "documentation",
     "AUDIT_DATA.md": "documentation",
+    "recherche": (
+        "carnets marimo de l'equipe (R124), lances a la main dans un venv a "
+        "part ; aucun module de app/ ni de scripts/ ne les importe "
+        "(tests/test_recherche_note_livre.py le tient)"
+    ),
+    "requirements-research.txt": (
+        "epingle de marimo pour le venv de recherche (R124) ; Nixpacks "
+        "n'installe que requirements.txt, donc rien n'en entre dans l'image"
+    ),
     ".gitattributes": (
         "outil de depot : il ne declare qu'un pilote de fusion pour "
         "docs/etat-chantiers.json, et ce pilote n'est actif que sur un clone "

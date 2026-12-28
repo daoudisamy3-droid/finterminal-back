@@ -130,8 +130,9 @@ def _filled(monkeypatch: pytest.MonkeyPatch, *, with_fr: bool = False) -> TestCl
 def test_the_real_xetra_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "GER" and report["listed"] == len(rows) == 1341
-    assert report["retained"] == 349
-    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 404, M.EXCLUDED_UNKNOWN: 588}
+    assert report["retained"] == 341
+    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 404, M.EXCLUDED_UNKNOWN: 588,
+                                  M.EXCLUDED_SHARE_CLASS: 8}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 0
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
@@ -209,6 +210,139 @@ def test_france_is_unchanged_when_both_places_share_the_table(monkeypatch) -> No
     c = _filled(monkeypatch, with_fr=True)
     assert c.get(f"{P}?market=fr").json() == FR_EXPECTED["list"]
     assert c.get(f"{P}?market=de").json() == EXPECTED["list"]
+
+
+# --- Une société par émetteur : les catégories d'actions -----------------------------
+
+#: Les huit émetteurs mesurés le 28/12 à Xetra : (ligne gardée, ligne écartée).
+SHARE_CLASSES = [
+    ("VOW3.DE", "VOW.DE"), ("HEN3.DE", "HEN.DE"), ("SRT3.DE", "SRT.DE"),
+    ("FPE3.DE", "FPE.DE"), ("SIX2.DE", "SIX3.DE"), ("KSB.DE", "KSB3.DE"),
+    ("DRW3.DE", "DRW8.DE"), ("BYW.DE", "BYW6.DE"),
+]
+
+
+@pytest.mark.parametrize("kept,dropped", SHARE_CLASSES)
+def test_two_share_classes_of_one_issuer_count_once(kept, dropped) -> None:
+    rows = {r["symbol"]: r for r in _rows()[0]}
+    k, d = rows[kept], rows[dropped]
+    assert k["isin"] != d["isin"]  # deux ISIN : le dédoublonnage par ISIN ne les voyait pas
+    assert M.issuer_key(k["name"]) == M.issuer_key(d["name"])
+    assert k["excluded_reason"] is None and d["excluded_reason"] == M.EXCLUDED_SHARE_CLASS
+    assert k["market_cap"] >= d["market_cap"]  # la plus forte capitalisation est gardée
+
+
+def test_exactly_the_eight_measured_issuers_are_deduplicated() -> None:
+    dropped = {r["symbol"] for r in _rows()[0]
+               if r["excluded_reason"] == M.EXCLUDED_SHARE_CLASS}
+    assert dropped == {d for _, d in SHARE_CLASSES}
+
+
+def test_issuer_key_drops_legal_forms_and_class_suffixes_only() -> None:
+    assert M.issuer_key("Henkel AG & Co. KGaA") == M.issuer_key("HENKEL AG+CO.KGAA VZO") == "henkel"
+    assert M.issuer_key("Drägerwerk AG & Co. KGaA") == "dragerwerk"
+    assert M.issuer_key("Sartorius Aktiengesellschaft") == M.issuer_key("Sartorius AG Vz") == "sartorius"
+    assert M.issuer_key("Deutsche Bank AG") != M.issuer_key("Deutsche Börse AG")
+    assert M.issuer_key("AG") is None and M.issuer_key(None) is None
+
+
+def test_same_name_but_another_domicile_is_not_the_same_issuer() -> None:
+    # Le cas réel où deux domiciles cohabitent parmi les retenues : l'exception
+    # nommée de Paris (STMicroelectronics, domicile Pays-Bas). Une ligne
+    # française qui porterait le même nom reste une autre société.
+    pages = {p["sector"]: p["quotes"] for p in FR_SCREEN["pages"] if p["offset"] == 0}
+    st = next(q for q in pages["Technology"] if q["symbol"] == "STMPA.PA")
+    other = next(q for q in pages["Technology"]
+                 if FR_UNIVERSE.get(q["symbol"], {}).get("country") == "France")
+    twin = {**other, "longName": st["longName"]}
+    universe = {st["symbol"]: FR_UNIVERSE[st["symbol"]], other["symbol"]: FR_UNIVERSE[other["symbol"]]}
+    rows, _ = M.capture_rows([("Technology", [st, twin])], universe, session_date=DAY,
+                             captured_at=FR_CAPTURED_AT, market="fr")
+    assert all(r["excluded_reason"] is None for r in rows)
+    same = {**universe, other["symbol"]: {**universe[other["symbol"]], "country": "Netherlands"}}
+    rows, _ = M.capture_rows([("Technology", [st, twin])], same, session_date=DAY,
+                             captured_at=FR_CAPTURED_AT, market="fr")
+    # domicile Pays-Bas hors exception : étrangère, écartée avant le dédoublonnage
+    assert {r["symbol"]: r["excluded_reason"] for r in rows}[other["symbol"]] == M.EXCLUDED_FOREIGN
+
+
+def test_without_capitalisation_the_larger_volume_is_kept() -> None:
+    (sector, quotes), = [p for p in _pages(SCREEN) if p[0] == "Consumer Defensive"][:1]
+    pair = {q["symbol"]: q for q in quotes if q["symbol"] in ("HEN.DE", "HEN3.DE")}
+    small = {**pair["HEN3.DE"], "marketCap": None, "regularMarketVolume": 10}
+    large = {**pair["HEN.DE"], "marketCap": None, "regularMarketVolume": 1000}
+    rows, _ = M.capture_rows([(sector, [small, large])], UNIVERSE, session_date=DAY,
+                             captured_at=CAPTURED_AT, market="de")
+    by = {r["symbol"]: r["excluded_reason"] for r in rows}
+    assert by == {"HEN.DE": None, "HEN3.DE": M.EXCLUDED_SHARE_CLASS}
+
+
+def test_henkel_counted_once_now_weighs_over_half_of_staples(monkeypatch) -> None:
+    rows = {r["sector_key"]: r
+            for r in _filled(monkeypatch).get(f"{P}?market=de").json()["data"]["sectors"]}
+    staples = rows["consumer-staples"]
+    assert staples["top_company"]["symbol"] == "HEN3.DE" and staples["top_over_half"] is True
+
+
+def test_in_france_only_robertet_has_extra_share_classes() -> None:
+    pages: dict[str, list[dict[str, Any]]] = {}
+    for p in FR_SCREEN["pages"]:
+        pages.setdefault(p["sector"], []).extend(p["quotes"])
+    rows, report = M.capture_rows(list(pages.items()), FR_UNIVERSE, session_date=DAY,
+                                  captured_at=FR_CAPTURED_AT, market="fr")
+    dropped = {r["symbol"] for r in rows if r["excluded_reason"] == M.EXCLUDED_SHARE_CLASS}
+    assert dropped == {"CBE.PA", "CBR.PA"}  # certificats de Robertet, RBT.PA gardée
+    assert {r["symbol"]: r["excluded_reason"] for r in rows}["RBT.PA"] is None
+    assert report["excluded"][M.EXCLUDED_SHARE_CLASS] == 2
+
+
+# --- La fraîcheur, place par place --------------------------------------------------
+
+
+def _health_sector(captures: dict[str, date]) -> dict[str, Any]:
+    from sqlalchemy import insert
+
+    import app.routes.health as health_module
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for venue, day in captures.items():
+                await conn.execute(insert(SectorConstituentSnapshot).values(
+                    session_date=day, venue=venue, symbol=f"X.{venue}",
+                    yahoo_sector="Energy", sector_key="energy", source="yahoo_screener",
+                    captured_at=CAPTURED_AT))
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness(now=CAPTURED_AT)
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    return asyncio.run(scenario())["sector_constituent_snapshot"]
+
+
+def test_health_serves_each_place_and_a_late_one_is_stale() -> None:
+    entry = _health_sector({"PAR": date(2026, 12, 18), "GER": DAY})
+    assert entry["venues"]["XPAR"]["snapshot_date"] == "2026-12-18"
+    assert entry["venues"]["XPAR"]["stale"] is True and entry["venues"]["XPAR"]["age_days"] == 10
+    assert entry["venues"]["XETR"]["stale"] is False and entry["venues"]["XETR"]["age_days"] == 0
+    assert (entry["snapshot_date"], entry["stale"], entry["max_age_days"]) == ("2026-12-18", True, 5)
+
+
+def test_health_both_places_fresh_is_fresh() -> None:
+    entry = _health_sector({"PAR": DAY, "GER": date(2026, 12, 23)})
+    assert (entry["age_days"], entry["stale"]) == (5, False)
+    assert entry["venues_never_captured"] == []
+
+
+def test_health_a_place_never_captured_forbids_saying_fresh() -> None:
+    entry = _health_sector({"PAR": DAY})
+    assert entry["stale"] is None and entry["unavailable_reason"] == "venue_never_captured"
+    assert entry["venues_never_captured"] == ["XETR"]
+    assert entry["venues"]["XETR"]["unavailable_reason"] == "no_rows"
 
 
 def test_no_capture_yet_for_germany_is_named(monkeypatch) -> None:

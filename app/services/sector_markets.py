@@ -461,8 +461,10 @@ EXCLUDED_UNKNOWN = "unknown_in_universe"
 EXCLUDED_FOREIGN = "foreign_domicile"
 EXCLUDED_DOMICILE_MISSING = "domicile_missing"
 EXCLUDED_DUPLICATE_ISIN = "duplicate_isin"
+EXCLUDED_SHARE_CLASS = "share_class_duplicate"
 EXCLUSION_REASONS: tuple[str, ...] = (
     EXCLUDED_FOREIGN, EXCLUDED_DOMICILE_MISSING, EXCLUDED_UNKNOWN, EXCLUDED_DUPLICATE_ISIN,
+    EXCLUDED_SHARE_CLASS,
 )
 
 MIN_COMPANIES = 5
@@ -562,6 +564,31 @@ COUNTRY: dict[str, dict[str, Any]] = {
 }
 
 
+#: Les mots retirés d'un nom de société pour reconnaître un même émetteur
+#: (formes juridiques, catégories d'actions). Mesure du 28/12 à Xetra : huit
+#: émetteurs cotent deux catégories (ordinaires et préférentielles : VOW/VOW3,
+#: HEN/HEN3, SRT/SRT3, FPE/FPE3, SIX2/SIX3, KSB/KSB3, DRW3/DRW8, BYW/BYW6),
+#: deux ISIN, et Yahoo donne à chaque ligne une capitalisation proche de celle
+#: de la société : sans ce dédoublonnage, ~94 Md EUR étaient comptés deux fois.
+_ISSUER_NOISE: frozenset[str] = frozenset({
+    "ag", "se", "kgaa", "co", "kg", "gmbh", "aktiengesellschaft", "vz", "vzo",
+    "pref", "prf", "st", "inh", "sa", "nv", "plc", "spa", "sca", "sas",
+})
+
+
+def issuer_key(name: str | None) -> str | None:
+    """Le nom d'émetteur normalisé : minuscules, sans accents, sans ponctuation,
+    sans formes juridiques ni suffixes de catégorie. `None` si rien ne reste."""
+    import re
+    import unicodedata
+
+    if not name:
+        return None
+    flat = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    words = [w for w in re.split(r"[^a-z0-9]+", flat) if w and w not in _ISSUER_NOISE]
+    return " ".join(words) or None
+
+
 def attachment_reason(universe_row: dict[str, Any] | None, market: str = "fr") -> str | None:
     """`None` si la cotation compte pour le pays, sinon la raison de l'exclusion."""
     c = COUNTRY[market]
@@ -619,6 +646,7 @@ def capture_rows(
 
     venue = COUNTRY[market]["venue"]
     rows: dict[str, dict[str, Any]] = {}
+    volumes: dict[str, float | None] = {}
     repeated: list[str] = []
     for yahoo_sector, quotes in pages:
         key = YAHOO_SCREENER_SECTORS[yahoo_sector]
@@ -630,6 +658,7 @@ def capture_rows(
                 repeated.append(symbol)
                 continue
             u = universe.get(symbol)
+            volumes[symbol] = _num(q.get("regularMarketVolume"))
             currency = q.get("currency")
             stamp = _num(q.get("regularMarketTime"))
             rows[symbol] = {
@@ -665,6 +694,23 @@ def capture_rows(
         if r["isin"] in seen:
             r["excluded_reason"] = EXCLUDED_DUPLICATE_ISIN
         seen.add(r["isin"])
+    # Une société par ÉMETTEUR : même nom normalisé ET même domicile = une
+    # seule société. La ligne gardée est celle de plus forte capitalisation, à
+    # défaut de plus fort volume, puis le symbole ; les autres catégories sont
+    # écrites `share_class_duplicate`.
+    issuers: set[tuple[str, str | None]] = set()
+    by_size = sorted(
+        (r for r in kept if r["excluded_reason"] is None),
+        key=lambda r: (-(r["market_cap"] or -1.0), -(volumes.get(r["symbol"]) or -1.0),
+                       r["symbol"]),
+    )
+    for r in by_size:
+        key = issuer_key(r["name"])
+        if key is None:
+            continue
+        if (key, r["domicile"]) in issuers:
+            r["excluded_reason"] = EXCLUDED_SHARE_CLASS
+        issuers.add((key, r["domicile"]))
     out = list(rows.values())
     retained = [r for r in out if r["excluded_reason"] is None]
     report = {
@@ -1021,6 +1067,6 @@ __all__ = [
     "GICS_SECTORS", "ICB_SUPERSECTORS", "MARKETS", "META", "SEASONALITY_NOTE",
     "WORLD_ABSENT", "WORLD_PANEL", "YAHOO_SCREENER_SECTORS", "attachment_reason",
     "build", "build_country", "build_country_detail", "build_fr", "build_fr_detail",
-    "capture_rows", "panel", "ref_capture",
+    "capture_rows", "issuer_key", "panel", "ref_capture",
     "root_fields", "row_for", "settled", "symbols", "weighted_return",
 ]

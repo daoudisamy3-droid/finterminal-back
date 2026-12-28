@@ -22,15 +22,16 @@
 ],
 "as_of": "2026-12-28",
 "listed": 602,
-"retained": 537,
+"retained": 535,
 "excluded": {
 "foreign_domicile": 39,
 "domicile_missing": 20,
 "unknown_in_universe": 6,
-"duplicate_isin": 0
+"duplicate_isin": 0,
+"share_class_duplicate": 2
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 2
+"retained_without_market_cap": 1
 },
 "data": {
 "as_of": "2026-12-28",
@@ -57,13 +58,13 @@
 "gics_sector": "Matériaux",
 "yahoo_sector_name": "Basic Materials",
 "method": "calcul",
-"companies_count": 26,
-"market_cap_total": 137744614188.0,
+"companies_count": 24,
+"market_cap_total": 136349454892.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "AI.PA",
 "name": "L'Air Liquide S.A.",
-"weight": 0.857735
+"weight": 0.866512
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -693,15 +694,16 @@
 ],
 "as_of": "2026-12-28",
 "listed": 602,
-"retained": 537,
+"retained": 535,
 "excluded": {
 "foreign_domicile": 39,
 "domicile_missing": 20,
 "unknown_in_universe": 6,
-"duplicate_isin": 0
+"duplicate_isin": 0,
+"share_class_duplicate": 2
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 2
+"retained_without_market_cap": 1
 },
 "sector_key": "information-technology",
 "data": {

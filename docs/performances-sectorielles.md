@@ -122,8 +122,19 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
 - **Énergie : 3 sociétés** → `sample_too_small`, jamais de performance. SAP
   pèse 67 % de la Technologie et Deutsche Telekom 80 % de la Communication →
   `top_over_half`.
-- **Limite connue, non corrigée** : deux catégories d'actions d'un même
-  émetteur (Volkswagen VOW/VOW3, Henkel, Sartorius, Fuchs, Sixt, KSB, Dräger,
-  BayWa : 8 émetteurs) ont deux ISIN et comptent pour deux sociétés ; Yahoo
-  leur donne à chacune une capitalisation proche, d'où ~94 Md EUR comptés
-  deux fois. Le dédoublonnage par émetteur attend un arbitrage.
+- **Mesure du 28/12, après dédoublonnage par émetteur** : 341 retenues.
+- **Une société par ÉMETTEUR** (`share_class_duplicate`) : deux catégories
+  d'actions d'un même émetteur ont deux ISIN, et Yahoo leur donne à chacune
+  une capitalisation proche (~94 Md EUR comptés deux fois avant correction).
+  Règle : même nom normalisé (`sector_markets.issuer_key` : formes juridiques
+  et suffixes de catégorie retirés) ET même domicile = une société ; la plus
+  forte capitalisation est gardée, à défaut le plus fort volume. Xetra : 8
+  lignes écartées (VOW, HEN, SRT, FPE, SIX3, KSB3, DRW8, BYW6) ; Henkel, compté
+  une fois, pèse 65 % de la Consommation de base (`top_over_half`). Paris :
+  2 lignes écartées, les certificats de Robertet (CBE.PA, CBR.PA), RBT.PA
+  gardée ; Matériaux passe de 26 à 24 sociétés, retenues 537 → 535.
+- **Fraîcheur par place** : `/health` sert, sous `sector_constituent_snapshot`,
+  la dernière séance capturée de chaque place (`venues.XPAR`, `venues.XETR`),
+  chacune au seuil de 5 jours ; la ligne commune prend la plus vieille des
+  deux, et une place jamais capturée interdit de dire « frais »
+  (`venue_never_captured`).

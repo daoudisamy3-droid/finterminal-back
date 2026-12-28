@@ -17,12 +17,13 @@
 "exceptions": [],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 349,
+"retained": 341,
 "excluded": {
 "foreign_domicile": 404,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
-"duplicate_isin": 0
+"duplicate_isin": 0,
+"share_class_duplicate": 8
 },
 "retained_without_price": 0,
 "retained_without_market_cap": 0
@@ -52,13 +53,13 @@
 "gics_sector": "Matériaux",
 "yahoo_sector_name": "Basic Materials",
 "method": "calcul",
-"companies_count": 23,
-"market_cap_total": 131773203132.0,
+"companies_count": 22,
+"market_cap_total": 126854153404.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "BAS.DE",
 "name": "BASF SE",
-"weight": 0.339239
+"weight": 0.352394
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -276,13 +277,13 @@
 "gics_sector": "Industrie",
 "yahoo_sector_name": "Industrials",
 "method": "calcul",
-"companies_count": 74,
-"market_cap_total": 671219279664.0,
+"companies_count": 71,
+"market_cap_total": 666745362928.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "SIE.DE",
 "name": "Siemens Aktiengesellschaft",
-"weight": 0.301601
+"weight": 0.303625
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -388,15 +389,15 @@
 "gics_sector": "Consommation de base",
 "yahoo_sector_name": "Consumer Defensive",
 "method": "calcul",
-"companies_count": 10,
-"market_cap_total": 86336890274.0,
+"companies_count": 9,
+"market_cap_total": 54313184674.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "HEN3.DE",
 "name": "Henkel AG & Co. KGaA",
-"weight": 0.408148
+"weight": 0.648797
 },
-"top_over_half": false,
+"top_over_half": true,
 "sample_too_small": false,
 "currency": "EUR",
 "horizons": {
@@ -556,13 +557,13 @@
 "gics_sector": "Santé",
 "yahoo_sector_name": "Healthcare",
 "method": "calcul",
-"companies_count": 34,
-"market_cap_total": 293382110380.0,
+"companies_count": 32,
+"market_cap_total": 274921508012.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "MRK.DE",
 "name": "Merck KGaA",
-"weight": 0.231851
+"weight": 0.24742
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -612,13 +613,13 @@
 "gics_sector": "Consommation discrétionnaire",
 "yahoo_sector_name": "Consumer Cyclical",
 "method": "calcul",
-"companies_count": 50,
-"market_cap_total": 306862048484.0,
+"companies_count": 49,
+"market_cap_total": 272773971172.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "P911.DE",
 "name": "Dr. Ing. h.c. F. Porsche AG",
-"weight": 0.140541
+"weight": 0.158104
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -683,12 +684,13 @@
 "exceptions": [],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 349,
+"retained": 341,
 "excluded": {
 "foreign_domicile": 404,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
-"duplicate_isin": 0
+"duplicate_isin": 0,
+"share_class_duplicate": 8
 },
 "retained_without_price": 0,
 "retained_without_market_cap": 0
@@ -2105,12 +2107,13 @@
 "exceptions": [],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 349,
+"retained": 341,
 "excluded": {
 "foreign_domicile": 404,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
-"duplicate_isin": 0
+"duplicate_isin": 0,
+"share_class_duplicate": 8
 },
 "retained_without_price": 0,
 "retained_without_market_cap": 0

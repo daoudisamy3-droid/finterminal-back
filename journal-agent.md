@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 19:50 UTC — pilote local (Opus) : R118 (entrepôt de prix, la mesure) → #1468, go au ticket #1467
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1441` sans réponse, pas de relance. front#339 (F171-3) ouverte et verte, laissée au pilote : tour front en vol → ligne back. R85 exige `railway run` (hors de ce mode) → R118.
+- **Mesuré** (poste, échantillon 1/20 de 6 026 émetteurs US) : 9,45 o/ligne Parquet ZSTD, V1 ≈ 12,7 M lignes et 120 Mo ; requête « 19/06 → 18/12 » 0,3 s à la taille V1, sous 16 Mo. REGN 608,61 $ et +69,22 % comme S24.
+- **Trouvé** : le 19/06/2026 est férié (égalité stricte : 303/303 exclus) → séance = dernière ≤ date ; Yahoo `Close` déjà corrigé des divisions (SNDK) ; aucun cours radié chez Yahoo.
+- **Fait** : `#1468` (sonde, `docs/parallele/P26.md`, R118 LIVRÉ, R119 BLOQUÉ) ; ticket `#1467` (stocker sur un volume Railway, ≈ 0,02 $/mois, option 1 par défaut).
+- **Au réveil suivant** : si front#339 est fusionnée, la PR back qui la consigne ; sinon une ligne `F…` (F172).
+
 ## 2026-12-28 17:22 UTC — pilote local (Sonnet) : #1453 réparée de nouveau, verte
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1441` sans réponse, pas de relance. Seule PR back ouverte : `#1453`, `dirty` (`#1464` a bougé les compteurs).

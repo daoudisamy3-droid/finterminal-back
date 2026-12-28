@@ -95,3 +95,35 @@ du secteur (`/markets/sector-performance/financials?market=fr`).
   (`sample_too_small`). Première société au-delà de 50 % : `top_over_half`.
 - **Devise** : Paris cote en euros, valeur locale = valeur en euros, aucun taux
   n'entre dans le calcul (Londres et ses GBp viendront avec leur conversion).
+
+## P30 étape 2 — Allemagne, le même calcul sur Xetra (2026-12-28)
+
+`market=de` : même route, mêmes outils, même forme de réponse que la France ;
+place Yahoo `GER`, calendrier XETR, euros. **Un seul job** (`sector_markets`)
+capture Paris puis Xetra ; chaque place a son tout ou rien, une place illisible
+n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
+
+- **Mesure du 28/12** (12 appels, l'industrie passe 250 lignes) : 1 341
+  cotations, **349 retenues**, 404 émetteurs étrangers (Apple, Microsoft,
+  Nvidia, ASML…), 588 inconnues de `universe`, 0 domicile absent, 0 doublon
+  d'ISIN, 0 sans cours, 0 sans capitalisation.
+- **Les 588 inconnues** viennent d'un `universe` ingéré sur `GER.csv` de
+  novembre (1 291 lignes ; le fichier amont en porte 2 212 depuis le 18/12).
+  Recoupées avec FinanceDatabase du 27/12 : **46 sont allemandes** (ISIN DE ou
+  domicile Allemagne), 9,1 Md EUR de capitalisation contre 2 666 Md EUR
+  retenus (0,3 %) ; les autres sont des cotations étrangères (302 américaines).
+  Elles restent exclues et comptées. Une ingestion de `universe` les rendrait
+  connues ; la règle « ISIN du pays quand le domicile manque » n'y changerait
+  rien aujourd'hui (aucune ligne retenue n'a de domicile absent).
+- **Aucune exception nommée** pour l'Allemagne (`DE_ATTACHMENT_EXCEPTIONS`
+  vide) : Qiagen, Aroundtown, Redcare, Befesa, Grand City… sont domiciliées
+  hors d'Allemagne et exclues comme étrangères tant qu'une décision ne les
+  nomme pas.
+- **Énergie : 3 sociétés** → `sample_too_small`, jamais de performance. SAP
+  pèse 67 % de la Technologie et Deutsche Telekom 80 % de la Communication →
+  `top_over_half`.
+- **Limite connue, non corrigée** : deux catégories d'actions d'un même
+  émetteur (Volkswagen VOW/VOW3, Henkel, Sartorius, Fuchs, Sixt, KSB, Dräger,
+  BayWa : 8 émetteurs) ont deux ISIN et comptent pour deux sociétés ; Yahoo
+  leur donne à chacune une capitalisation proche, d'où ~94 Md EUR comptés
+  deux fois. Le dédoublonnage par émetteur attend un arbitrage.

@@ -1,0 +1,295 @@
+"""P30 étape 2, Allemagne : le calcul France étendu à Xetra, sur de VRAIES réponses.
+
+Fixtures de `tests/fixtures/p30_sectors/germany/`, toutes lues le 2026-12-28 :
+
+- `screener_ger_2026-12-28.json` : les douze pages de l'écran Yahoo de la place
+  GER (onze secteurs, l'industrie en deux pages), lues par
+  `refresh_sector_markets.yahoo_fetch` après la clôture de Xetra, réduites aux
+  clés que la capture lit (`shortName` gardé seulement sans `longName`) ;
+- `universe_ger_2026-12-28.json` : ce que `universe` porte en production pour
+  ces symboles — FinanceDatabase `GER.csv` aux deux commits ingérés (02/08 et
+  17/11), recoupé avec le screener de production (1 291 lignes GER) ;
+- `route_de_2026-12-28.json` : la sortie de la vraie route sur une base SQLite
+  locale remplie par le script sur ces pages (liste, Technologie, Énergie).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.db import database as db_module
+from app.db.database import Base
+from app.db.models import SectorConstituentSnapshot, Universe
+from app.routes import discovery as routes
+from app.services import sector_markets as M
+from app.services.scheduled_refresh import JOBS, next_run_after
+from scripts import refresh_sector_markets as job
+
+ROOT = Path(__file__).resolve().parent / "fixtures" / "p30_sectors"
+FIX = ROOT / "germany"
+P = "/api/v1/markets/sector-performance"
+DAY = date(2026, 12, 28)
+
+
+def _load(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+SCREEN = _load(FIX / "screener_ger_2026-12-28.json")
+UNIVERSE = _load(FIX / "universe_ger_2026-12-28.json")["rows"]
+EXPECTED = _load(FIX / "route_de_2026-12-28.json")
+CAPTURED_AT = datetime.fromisoformat(SCREEN["captured_at"])
+FR_SCREEN = _load(ROOT / "france" / "screener_par_2026-12-28.json")
+FR_UNIVERSE = _load(ROOT / "france" / "universe_par_2026-12-28.json")["rows"]
+FR_EXPECTED = _load(ROOT / "france" / "route_fr_2026-12-28.json")
+FR_CAPTURED_AT = datetime.fromisoformat(FR_SCREEN["captured_at"])
+
+
+def _pages(screen: dict[str, Any]) -> list[tuple[str, list[dict[str, Any]]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for p in screen["pages"]:
+        out.setdefault(p["sector"], []).extend(p["quotes"])
+    return list(out.items())
+
+
+def _rows() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return M.capture_rows(_pages(SCREEN), UNIVERSE, session_date=DAY,
+                          captured_at=CAPTURED_AT, market="de")
+
+
+def _replay(screen: dict[str, Any]) -> tuple[job.Fetch, list[tuple[str, int]]]:
+    asked: list[tuple[str, int]] = []
+    by = {(p["sector"], p["offset"]): p for p in screen["pages"]}
+
+    async def fetch(sector: str, offset: int) -> dict[str, Any]:
+        asked.append((sector, offset))
+        p = by[(sector, offset)]
+        return {"kind": p["kind"], "total": p["total"], "quotes": p["quotes"]}
+
+    return fetch, asked
+
+
+def _factory() -> Any:
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+
+    async def init() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        maker = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+        async with maker() as s, s.begin():
+            for sym, u in {**FR_UNIVERSE, **UNIVERSE}.items():
+                s.add(Universe(symbol=sym, name=u["name"], country=u["country"],
+                               isin=u["isin"], industry=u["industry"], delisted=False,
+                               snapshot_date=DAY, snapshot_date_source="github_commit"))
+
+    asyncio.run(init())
+    return async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+
+
+def _venues(factory: Any) -> dict[str, int]:
+    async def go() -> dict[str, int]:
+        async with factory() as s:
+            rows = (await s.execute(select(SectorConstituentSnapshot.venue))).scalars().all()
+        out: dict[str, int] = {}
+        for v in rows:
+            out[v] = out.get(v, 0) + 1
+        return out
+    return asyncio.run(go())
+
+
+def _client(monkeypatch: pytest.MonkeyPatch, factory: Any) -> TestClient:
+    monkeypatch.setattr(db_module, "AsyncSessionLocal", factory)
+    app = FastAPI()
+    app.include_router(routes.router)
+    return TestClient(app)
+
+
+def _filled(monkeypatch: pytest.MonkeyPatch, *, with_fr: bool = False) -> TestClient:
+    factory = _factory()
+    asyncio.run(job.run(now=CAPTURED_AT, dry_run=False, fetch=_replay(SCREEN)[0],
+                        session_factory=factory, pause=0, market="de"))
+    if with_fr:
+        asyncio.run(job.run(now=FR_CAPTURED_AT, dry_run=False, fetch=_replay(FR_SCREEN)[0],
+                            session_factory=factory, pause=0, market="fr"))
+    return _client(monkeypatch, factory)
+
+
+# --- La règle de rattachement, mesurée sur Xetra -----------------------------------
+
+
+def test_the_real_xetra_capture_counts_each_exclusion_reason() -> None:
+    rows, report = _rows()
+    assert report["venue"] == "GER" and report["listed"] == len(rows) == 1341
+    assert report["retained"] == 349
+    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 404, M.EXCLUDED_UNKNOWN: 588}
+    assert report["retained_without_price"] == 0
+    assert report["retained_without_market_cap"] == 0
+    assert report["listed"] == report["retained"] + sum(report["excluded"].values())
+    assert report["repeated_symbols"] == []
+    expected = EXPECTED["list"]["attachment"]
+    assert {k: report["excluded"].get(k, 0) for k in M.EXCLUSION_REASONS} == expected["excluded"]
+    assert all(r["venue"] == "GER" for r in rows)
+
+
+def test_german_domicile_is_kept_and_foreign_secondary_listings_are_excluded() -> None:
+    by = {r["symbol"]: r["excluded_reason"] for r in _rows()[0]}
+    for german in ("SAP.DE", "SIE.DE", "DTE.DE", "ALV.DE", "VOW3.DE"):
+        assert by[german] is None, german
+    for foreign in ("APC.DE", "MSF.DE", "NVD.DE", "ASME.DE", "AIR.DE"):
+        assert by[foreign] == M.EXCLUDED_FOREIGN, foreign
+    assert M.attachment_reason(UNIVERSE["SAP.DE"], "de") is None
+    assert M.attachment_reason(None, "de") == M.EXCLUDED_UNKNOWN
+    assert M.attachment_reason({"country": None, "isin": None}, "de") == M.EXCLUDED_DOMICILE_MISSING
+
+
+def test_the_france_exception_does_not_travel_to_germany() -> None:
+    st = FR_UNIVERSE["STMPA.PA"]
+    assert M.attachment_reason(st, "fr") is None
+    assert M.attachment_reason(st, "de") == M.EXCLUDED_FOREIGN
+    assert M.DE_ATTACHMENT_EXCEPTIONS == {}
+    assert M.attachment_reason(UNIVERSE["SAP.DE"], "fr") == M.EXCLUDED_FOREIGN
+
+
+# --- La route ----------------------------------------------------------------------
+
+
+def test_the_de_response_is_the_one_served_on_the_capture_day(monkeypatch) -> None:
+    c = _filled(monkeypatch)
+    assert c.get(f"{P}?market=de").json() == EXPECTED["list"]
+    for key in ("information-technology", "energy"):
+        assert c.get(f"{P}/{key}?market=de").json() == EXPECTED[f"detail_{key}"]
+
+
+def test_the_root_names_germany_xetra_and_its_calendar(monkeypatch) -> None:
+    body = _filled(monkeypatch).get(f"{P}?market=DE").json()
+    assert (body["market"], body["market_label"], body["calendar_mic"], body["venue"]) == (
+        "de", "Allemagne", "XETR", "GER")
+    assert body["classification"] == "GICS" and body["method"] == "calcul"
+    assert body["data"]["currency"] == "EUR" and "Xetra" in body["data"]["currency_note"]
+    assert body["attachment"]["exceptions"] == [] and body["absent"] == []
+    assert len(body["data"]["sectors"]) == 11
+    for row in body["data"]["sectors"]:
+        for h in row["horizons"].values():
+            assert h["value"] is None and h["unavailable_reason"] == "capture_too_recent"
+
+
+def test_energy_is_too_small_and_sap_and_telekom_weigh_over_half(monkeypatch) -> None:
+    rows = {r["sector_key"]: r
+            for r in _filled(monkeypatch).get(f"{P}?market=de").json()["data"]["sectors"]}
+    assert rows["energy"]["companies_count"] == 3 and rows["energy"]["sample_too_small"] is True
+    tech, comm = rows["information-technology"], rows["communication-services"]
+    assert tech["top_company"]["symbol"] == "SAP.DE" and tech["top_over_half"] is True
+    assert comm["top_company"]["symbol"] == "DTE.DE" and comm["top_over_half"] is True
+    assert rows["industrials"]["top_company"]["symbol"] == "SIE.DE"
+    assert rows["industrials"]["top_over_half"] is False
+
+
+def test_a_sample_too_small_never_gets_a_performance_even_with_a_reference() -> None:
+    rows = [r for r in _rows()[0] if r["excluded_reason"] is None and r["sector_key"] == "energy"]
+    d0 = date(2026, 12, 23)
+    by_date = {d0: [{**r, "session_date": d0} for r in rows], DAY: rows}
+    body = M.build_country("de", [d0, DAY], by_date)
+    energy = next(s for s in body["data"]["sectors"] if s["sector_key"] == "energy")
+    day = energy["horizons"]["day"]
+    assert day["ref_date"] == "2026-12-23" and day["value"] is None
+    assert day["unavailable_reason"] == "sample_too_small"
+
+
+def test_france_is_unchanged_when_both_places_share_the_table(monkeypatch) -> None:
+    c = _filled(monkeypatch, with_fr=True)
+    assert c.get(f"{P}?market=fr").json() == FR_EXPECTED["list"]
+    assert c.get(f"{P}?market=de").json() == EXPECTED["list"]
+
+
+def test_no_capture_yet_for_germany_is_named(monkeypatch) -> None:
+    body = _client(monkeypatch, _factory()).get(f"{P}?market=de").json()
+    assert body["unavailable_reason"] == "no_capture_yet" and body["data"] is None
+    assert body["market"] == "de" and body["venue"] == "GER"
+    r = _client(monkeypatch, None).get(f"{P}/XLK?market=de")
+    assert r.status_code == 422 and r.json()["detail"]["error"] == "unknown_sector"
+
+
+def test_de_payloads_stay_under_the_mcp_ceiling_and_carry_no_judgement() -> None:
+    for body in EXPECTED.values():
+        text = json.dumps(body, ensure_ascii=False)
+        assert len(text.encode()) < 204_800
+        for word in ("meilleur", "pire", "surperform", "sous-perform", "acheter", "vendre"):
+            assert word not in text.lower()
+
+
+def test_the_mcp_tools_take_de() -> None:
+    import inspect
+
+    from app import mcp_tools_data
+
+    src = inspect.getsource(mcp_tools_data)
+    for tool in ("async def markets_sector_performance(", "async def markets_sector_detail("):
+        start = src.index(tool)
+        assert '"us", "world", "europe", "fr", "de"' in src[start:src.index('"""', start)]
+
+
+# --- Le script : un job, deux places -------------------------------------------------
+
+
+def test_xetra_is_read_in_twelve_sequential_calls_and_written_idempotently() -> None:
+    fetch, asked = _replay(SCREEN)
+    factory = _factory()
+    code, report = asyncio.run(job.run(now=CAPTURED_AT, dry_run=False, fetch=fetch,
+                                       session_factory=factory, pause=0, market="de"))
+    assert code == job.EXIT_OK and report["written"] and report["market"] == "de"
+    assert report["calls"] == 12 and asked[7:9] == [("Industrials", 0), ("Industrials", 250)]
+    assert _venues(factory) == {"GER": 1341}
+    asyncio.run(job.run(now=CAPTURED_AT, dry_run=False, fetch=_replay(SCREEN)[0],
+                        session_factory=factory, pause=0, market="de"))
+    assert _venues(factory) == {"GER": 1341}
+
+
+def test_one_job_captures_both_places_and_one_failure_spares_the_other() -> None:
+    fr_inner, _ = _replay(FR_SCREEN)
+
+    async def fr_broken(sector: str, offset: int) -> dict[str, Any]:
+        if sector == "Utilities":
+            return {"kind": "unavailable", "http_status": 429}
+        return await fr_inner(sector, offset)
+
+    slept: list[float] = []
+
+    async def sleep(x: float) -> None:
+        slept.append(x)
+
+    factory = _factory()
+    now = max(CAPTURED_AT, FR_CAPTURED_AT)
+    code, reports = asyncio.run(job.run_all(
+        now=now, dry_run=False, pause=0.5, sleep=sleep, session_factory=factory,
+        fetch={"fr": fr_broken, "de": _replay(SCREEN)[0]}))
+    assert job.MARKETS == ("fr", "de") and list(reports) == ["fr", "de"]
+    assert code == job.EXIT_PARTIAL and reports["fr"]["failed_sectors"] == ["Utilities"]
+    assert reports["de"]["written"] and slept == [0.5]
+    assert _venues(factory) == {"GER": 1341}
+
+
+def test_a_saturday_reads_nothing_on_either_place() -> None:
+    fetches = {"fr": _replay(FR_SCREEN), "de": _replay(SCREEN)}
+    code, reports = asyncio.run(job.run_all(
+        now=datetime.fromisoformat("2026-12-26T19:00:00+00:00"), dry_run=False, pause=0,
+        session_factory=_factory(), fetch={k: v[0] for k, v in fetches.items()}))
+    assert code == job.EXIT_OK
+    assert {r["reason"] for r in reports.values()} == {"no_settled_session"}
+    assert all(asked == [] for _, asked in fetches.values())
+
+
+def test_the_cron_runs_an_hour_after_the_xetra_bell_in_both_time_regimes() -> None:
+    cron = JOBS["sector_markets"].cron
+    for start in ("2026-12-28T00:00:00+00:00", "2027-07-05T00:00:00+00:00"):
+        run_at = next_run_after(cron, datetime.fromisoformat(start))
+        assert M.settled("de", run_at) == run_at.date()

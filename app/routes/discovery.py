@@ -261,7 +261,7 @@ async def _etf_series(
 
 
 def _check_market(market: str) -> str:
-    """P30 : `us` (défaut), `world`, `europe` ou `fr` ; autre chose -> 422 AVANT tout appel."""
+    """P30 : `us` (défaut), `world`, `europe`, `fr` ou `de` ; autre chose -> 422 AVANT tout appel."""
     normalised = market.strip().lower()
     if normalised not in sector_markets.MARKETS:
         raise HTTPException(
@@ -298,24 +298,25 @@ async def _sector_performance_market(request: Request, market: str) -> dict[str,
     return {"source": "yfinance", **root, "adjustment_rule": rule, "data": data}
 
 
-def _fr_unavailable(reason: str, **extra: Any) -> dict[str, Any]:
-    """`market=fr` sans capture lisible : la racine du marché, la raison, pas de chiffre."""
+def _fr_unavailable(reason: str, market: str = "fr", **extra: Any) -> dict[str, Any]:
+    """`market=fr|de` sans capture lisible : la racine du marché, la raison, pas de chiffre."""
+    c = sector_markets.COUNTRY[market]
     return {
         "source": "none",
         "unavailable_reason": reason,
-        "market": "fr",
-        "market_label": sector_markets.FR_META["market_label"],
-        "classification": sector_markets.FR_META["classification"],
-        "calendar_mic": sector_markets.FR_MIC,
-        "venue": sector_markets.FR_VENUE,
+        "market": market,
+        "market_label": c["market_label"],
+        "classification": c["classification"],
+        "calendar_mic": c["calendar_mic"],
+        "venue": c["venue"],
         "method": "calcul",
         **extra,
         "data": None,
     }
 
 
-async def _fr_captures() -> tuple[Any, str | None]:
-    """Les captures utiles au calcul France (P30 étape 2), lues dans notre base.
+async def _fr_captures(market: str = "fr") -> tuple[Any, str | None]:
+    """Les captures utiles au calcul d'un pays (P30 étape 2), lues dans notre base.
 
     D (la dernière séance capturée) et les captures de référence des quatre
     horizons, plus les divisions annoncées dans la plus longue fenêtre. Aucune
@@ -329,7 +330,7 @@ async def _fr_captures() -> tuple[Any, str | None]:
     factory = db_module.AsyncSessionLocal
     if factory is None:
         return None, "store_unreachable"
-    venue = sector_markets.FR_VENUE
+    venue = sector_markets.COUNTRY[market]["venue"]
     try:
         async with factory() as session:
             dates = sorted(
@@ -354,7 +355,7 @@ async def _fr_captures() -> tuple[Any, str | None]:
                 )
             )).all()
     except Exception as exc:  # noqa: BLE001
-        logger.warning("secteurs France : base illisible (%s)", type(exc).__name__)
+        logger.warning("secteurs %s : base illisible (%s)", market, type(exc).__name__)
         return None, "store_unreachable"
     cols = [c.name for c in T.__table__.columns]
     by_date: dict[date, list[dict[str, Any]]] = {x: [] for x in need}
@@ -370,7 +371,7 @@ async def _fr_captures() -> tuple[Any, str | None]:
 @router.get("/markets/sector-performance")
 async def sector_performance_route(
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe ou fr (P30)"),
+    market: str = Query("us", description="us (défaut), world, europe, fr ou de (P30)"),
 ) -> dict[str, Any]:
     """Performance des onze ETF sectoriels SPDR sur une seance, une semaine,
     un mois et un an, avec le poids Yahoo du secteur apparie (F12-1).
@@ -393,14 +394,15 @@ async def sector_performance_route(
     `market=fr` (P30 étape 2) : pas d'ETF, un CALCUL sur les captures de la
     place de Paris (`sector_constituent_snapshot`) — performance pondérée par
     la capitalisation de début de période ; absente, avec sa raison, tant
-    qu'il n'y a pas de capture de référence.
+    qu'il n'y a pas de capture de référence. `market=de` : même calcul sur
+    les captures de Xetra (place Yahoo `GER`, calendrier XETR).
     """
     market = _check_market(market)
-    if market == "fr":
-        found, reason = await _fr_captures()
+    if market in sector_markets.COUNTRY:
+        found, reason = await _fr_captures(market)
         if found is None:
-            return _fr_unavailable(reason or "no_capture_yet")
-        return sector_markets.build_fr(*found)
+            return _fr_unavailable(reason or "no_capture_yet", market)
+        return sector_markets.build_country(market, *found)
     if market != "us":
         return await _sector_performance_market(request, market)
     yfsvc = getattr(request.app.state, "yfinance", None)
@@ -440,7 +442,7 @@ async def sector_performance_route(
 async def sector_detail_route(
     symbol: str,
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe ou fr (P30)"),
+    market: str = Query("us", description="us (défaut), world, europe, fr ou de (P30)"),
 ) -> dict[str, Any]:
     """Un secteur depuis la cotation de son ETF SPDR : courbe, baisses, saisons (R79).
 
@@ -456,26 +458,26 @@ async def sector_detail_route(
     `market=world|europe` (P30) : l'ETF doit être du panneau de ce marché
     (`XDWT.DE`, `EXV1.DE`…), sinon 422 avec la liste valide.
 
-    `market=fr` : `symbol` est la clé GICS du secteur (`materials`…) ; la
+    `market=fr|de` : `symbol` est la clé GICS du secteur (`materials`…) ; la
     réponse sert sa ligne, ses industries, puis ses sociétés (une ligne par
     société, avec son symbole pour ouvrir la fiche).
     """
     market = _check_market(market)
-    if market == "fr":
+    if market in sector_markets.COUNTRY:
         key = symbol.strip().lower()
         if key not in sector_markets.GICS_SECTORS:
             raise HTTPException(
                 status_code=422,
                 detail={
                     "error": "unknown_sector",
-                    "detail": f"Secteur inconnu pour le marché fr : {symbol}",
+                    "detail": f"Secteur inconnu pour le marché {market} : {symbol}",
                     "valid_symbols": list(sector_markets.GICS_SECTORS),
                 },
             )
-        found, reason = await _fr_captures()
+        found, reason = await _fr_captures(market)
         if found is None:
-            return _fr_unavailable(reason or "no_capture_yet", sector_key=key)
-        return sector_markets.build_fr_detail(key, *found)
+            return _fr_unavailable(reason or "no_capture_yet", market, sector_key=key)
+        return sector_markets.build_country_detail(market, key, *found)
     normalised = symbol.strip().upper()
     if market != "us":
         return await _sector_detail_market(request, normalised, symbol, market)

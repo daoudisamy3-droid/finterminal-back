@@ -48,8 +48,9 @@ from app.services.sector_performance import (
 )
 
 #: Marchés servis. `us` est la vue d'origine, servie par `sector_performance` ;
-#: `fr` (étape 2) est un CALCUL sur les captures de la place de Paris.
-MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr")
+#: `fr` et `de` (étape 2) sont un CALCUL sur les captures de la place de Paris
+#: et de Xetra.
+MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de")
 
 MEASURED_ON = "2026-12-28"
 
@@ -298,7 +299,7 @@ def row_for(market: str, symbol: str) -> dict[str, Any] | None:
 
 def settled(market: str, now: datetime) -> date | None:
     """La séance du jour sur la place du marché, close depuis une heure (D146)."""
-    m = FR_META if market == "fr" else META[market]
+    m = COUNTRY[market] if market in COUNTRY else META[market]
     return settled_evening(now, mic=m["calendar_mic"], tz=m["timezone"])
 
 
@@ -489,14 +490,87 @@ FR_META: dict[str, Any] = {
 }
 
 
-def attachment_reason(universe_row: dict[str, Any] | None) -> str | None:
-    """`None` si la cotation compte pour la France, sinon la raison de l'exclusion."""
+# --- Étape 2, deuxième pays : l'Allemagne, place Xetra (28/12/2026) ------------
+#
+# Même règle que la France, mêmes motifs d'exclusion, même calcul. Mesure du
+# 28/12 sur l'écran Yahoo de la place `GER` (1 340 cotations) rejouée contre
+# ce que `universe` porte en production (FinanceDatabase `GER.csv`, 1 291
+# lignes) : 404 cotations d'émetteurs étrangers (Apple, Microsoft, Nvidia…)
+# et 588 lignes inconnues de la base, dont 46 seulement sont des sociétés
+# allemandes (ISIN DE ou domicile Allemagne dans FinanceDatabase du 27/12),
+# 9,1 Md EUR de capitalisation contre 2 666 Md EUR retenus : elles sont
+# exclues et comptées, comme à Paris. Aucune exception nommée : aucune n'a été
+# décidée pour l'Allemagne (Qiagen, Aroundtown, Redcare… : domicile étranger,
+# exclues comme étrangères tant qu'une décision ne les nomme pas).
+
+DE_VENUE = "GER"
+DE_MIC = "XETR"
+DE_TZ = "Europe/Berlin"
+DE_DOMICILE = "Germany"
+
+#: Aucune exception décidée pour l'Allemagne : la table existe pour qu'une
+#: décision s'y écrive en une ligne, comme STMicroelectronics pour la France.
+DE_ATTACHMENT_EXCEPTIONS: dict[str, str] = {}
+
+DE_META: dict[str, Any] = {
+    "market_label": "Allemagne",
+    "classification": "GICS",
+    "classification_note": FR_META["classification_note"],
+    "calendar_mic": DE_MIC,
+    "timezone": DE_TZ,
+    "venue": DE_VENUE,
+    "attachment_rule": (
+        "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée "
+        "pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne ou "
+        "si elle figure dans la table d'exceptions nommées (vide) ; cotations "
+        "d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` "
+        "et doublons d'ISIN : exclus et comptés"
+    ),
+}
+
+#: Les pays servis par calcul : la place, son domicile, ses exceptions et les
+#: phrases qui nomment le pays. Un pays de plus = une entrée ici.
+COUNTRY: dict[str, dict[str, Any]] = {
+    "fr": {
+        **FR_META,
+        "domicile": FR_DOMICILE,
+        "currency": FR_CURRENCY,
+        "exceptions": FR_ATTACHMENT_EXCEPTIONS,
+        "absent_reason": (
+            "aucune société retenue pour la France dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cotations en euros à Paris : la valeur en devise locale et la valeur en "
+            "euros sont la même, aucun taux de change n'entre dans le calcul ; une "
+            "ligne cotée dans une autre devise est écartée et comptée (`currency_not_eur`)"
+        ),
+    },
+    "de": {
+        **DE_META,
+        "domicile": DE_DOMICILE,
+        "currency": "EUR",
+        "exceptions": DE_ATTACHMENT_EXCEPTIONS,
+        "absent_reason": (
+            "aucune société retenue pour l'Allemagne dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cotations en euros à Xetra : la valeur en devise locale et la valeur en "
+            "euros sont la même, aucun taux de change n'entre dans le calcul ; une "
+            "ligne cotée dans une autre devise est écartée et comptée (`currency_not_eur`)"
+        ),
+    },
+}
+
+
+def attachment_reason(universe_row: dict[str, Any] | None, market: str = "fr") -> str | None:
+    """`None` si la cotation compte pour le pays, sinon la raison de l'exclusion."""
+    c = COUNTRY[market]
     if universe_row is None:
         return EXCLUDED_UNKNOWN
-    if universe_row.get("isin") in FR_ATTACHMENT_EXCEPTIONS:
+    if universe_row.get("isin") in c["exceptions"]:
         return None
     country = universe_row.get("country")
-    if country == FR_DOMICILE:
+    if country == c["domicile"]:
         return None
     return EXCLUDED_DOMICILE_MISSING if not country else EXCLUDED_FOREIGN
 
@@ -532,7 +606,7 @@ def capture_rows(
     *,
     session_date: date,
     captured_at: datetime,
-    venue: str = FR_VENUE,
+    market: str = "fr",
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Les lignes à écrire pour une séance, retenues ET écartées, et leur compte.
 
@@ -543,6 +617,7 @@ def capture_rows(
     """
     from app.services.yahoo_global_screener import market_cap_unit
 
+    venue = COUNTRY[market]["venue"]
     rows: dict[str, dict[str, Any]] = {}
     repeated: list[str] = []
     for yahoo_sector, quotes in pages:
@@ -567,7 +642,7 @@ def capture_rows(
                 "sector_key": key,
                 "industry": (u or {}).get("industry"),
                 "domicile": (u or {}).get("country"),
-                "excluded_reason": attachment_reason(u),
+                "excluded_reason": attachment_reason(u, market),
                 "market_cap": _num(q.get("marketCap")),
                 "market_cap_unit": market_cap_unit(currency)[0],
                 "currency": currency,
@@ -633,6 +708,7 @@ def weighted_return(
     start_date: date,
     end_date: date,
     splits: dict[str, list[date]] | None = None,
+    currency: str = FR_CURRENCY,
 ) -> dict[str, Any]:
     """Rendement de cours pondéré par la capitalisation de DÉBUT de période.
 
@@ -656,7 +732,7 @@ def weighted_return(
             excluded["no_price"] += 1
         elif s["price_unit"] != e["price_unit"]:
             excluded["price_unit_changed"] += 1
-        elif e["currency"] != FR_CURRENCY:
+        elif e["currency"] != currency:
             excluded["currency_not_eur"] += 1
         elif any(start_date < x <= end_date for x in (splits or {}).get(s["symbol"], [])):
             excluded["split_in_window"] += 1
@@ -697,6 +773,7 @@ def _group_row(
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]],
     started: date,
+    currency: str = FR_CURRENCY,
 ) -> dict[str, Any]:
     top, total = _top(members)
     n = len(members)
@@ -720,18 +797,19 @@ def _group_row(
         else:
             start = [r for r in by_date[ref]
                      if r["excluded_reason"] is None and group_of(r) == group]
-            res = weighted_return(start, end, start_date=ref, end_date=d, splits=splits)
+            res = weighted_return(start, end, start_date=ref, end_date=d, splits=splits,
+                                  currency=currency)
             res["unavailable_detail"] = None
             horizons[h] = res
     return {
         "method": "calcul",
         "companies_count": n,
         "market_cap_total": total,
-        "market_cap_unit": FR_CURRENCY,
+        "market_cap_unit": currency,
         "top_company": top,
         "top_over_half": None if top is None else top["weight"] > TOP_OVER_HALF,
         "sample_too_small": n < MIN_COMPANIES,
-        "currency": FR_CURRENCY,
+        "currency": currency,
         "horizons": horizons,
     }
 
@@ -747,29 +825,32 @@ def _industry_of(r: dict[str, Any]) -> str:
     return r["industry"] or _INDUSTRY_UNKNOWN
 
 
-def _fr_root(dates: list[date], d: date, rows_d: list[dict[str, Any]]) -> dict[str, Any]:
+def _country_root(
+    market: str, dates: list[date], d: date, rows_d: list[dict[str, Any]]
+) -> dict[str, Any]:
+    c = COUNTRY[market]
     retained = [r for r in rows_d if r["excluded_reason"] is None]
     present = {r["sector_key"] for r in retained}
     return {
-        "market": "fr",
-        "market_label": FR_META["market_label"],
-        "classification": FR_META["classification"],
-        "classification_note": FR_META["classification_note"],
-        "calendar_mic": FR_MIC,
-        "venue": FR_VENUE,
+        "market": market,
+        "market_label": c["market_label"],
+        "classification": c["classification"],
+        "classification_note": c["classification_note"],
+        "calendar_mic": c["calendar_mic"],
+        "venue": c["venue"],
         "method": "calcul",
         "capture_started_on": dates[0].isoformat(),
         "captures_count": len(dates),
         "survivorship_note": None,
         "absent": [
             {"sector_key": k, "label": GICS_SECTORS[k],
-             "reason": "aucune société retenue pour la France dans ce secteur à cette séance"}
+             "reason": c["absent_reason"]}
             for k in GICS_SECTORS if k not in present
         ],
         "attachment": {
-            "rule": FR_META["attachment_rule"],
+            "rule": c["attachment_rule"],
             "exceptions": [{"isin": k, "reason": v}
-                           for k, v in FR_ATTACHMENT_EXCEPTIONS.items()],
+                           for k, v in c["exceptions"].items()],
             "as_of": d.isoformat(),
             "listed": len(rows_d),
             "retained": len(retained),
@@ -782,7 +863,8 @@ def _fr_root(dates: list[date], d: date, rows_d: list[dict[str, Any]]) -> dict[s
     }
 
 
-def _fr_data(d: date) -> dict[str, Any]:
+def _country_data(market: str, d: date) -> dict[str, Any]:
+    c = COUNTRY[market]
     return {
         "as_of": d.isoformat(),
         "unit": "ratio (0,0185 = +1,85 %)",
@@ -804,14 +886,10 @@ def _fr_data(d: date) -> dict[str, Any]:
         },
         "d_definition": (
             "séance de la dernière capture, prise une heure au moins après la "
-            f"cloche du calendrier {FR_MIC}"
+            f"cloche du calendrier {c['calendar_mic']}"
         ),
-        "currency": FR_CURRENCY,
-        "currency_note": (
-            "cotations en euros à Paris : la valeur en devise locale et la valeur en "
-            "euros sont la même, aucun taux de change n'entre dans le calcul ; une "
-            "ligne cotée dans une autre devise est écartée et comptée (`currency_not_eur`)"
-        ),
+        "currency": c["currency"],
+        "currency_note": c["currency_note"],
         "min_companies": MIN_COMPANIES,
         "source": SCREENER_SOURCE,
         "source_note": (
@@ -821,16 +899,18 @@ def _fr_data(d: date) -> dict[str, Any]:
     }
 
 
-def build_fr(
+def build_country(
+    market: str,
     dates: list[date],
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]] | None = None,
 ) -> dict[str, Any]:
-    """La réponse `market=fr` : racine, puis un bloc `data` par secteur GICS.
+    """La réponse `market=fr|de` : racine, puis un bloc `data` par secteur GICS.
 
-    `dates` : toutes les séances capturées ; `by_date` : les lignes de D (la
-    dernière) et des captures de référence. Aucun appel, aucune horloge.
+    `dates` : toutes les séances capturées de la place ; `by_date` : les lignes
+    de D (la dernière) et des captures de référence. Aucun appel, aucune horloge.
     """
+    currency = COUNTRY[market]["currency"]
     dates = sorted(dates)
     d = dates[-1]
     rows_d = by_date[d]
@@ -846,10 +926,19 @@ def build_fr(
             "gics_sector": label,
             "yahoo_sector_name": members[0]["yahoo_sector"],
             **_group_row(members, _sector_of, key, d=d, dates=dates, by_date=by_date,
-                         splits=splits or {}, started=dates[0]),
+                         splits=splits or {}, started=dates[0], currency=currency),
         })
-    return {"source": "database", **_fr_root(dates, d, rows_d),
-            "data": {**_fr_data(d), "sectors": sectors}}
+    return {"source": "database", **_country_root(market, dates, d, rows_d),
+            "data": {**_country_data(market, d), "sectors": sectors}}
+
+
+def build_fr(
+    dates: list[date],
+    by_date: dict[date, list[dict[str, Any]]],
+    splits: dict[str, list[date]] | None = None,
+) -> dict[str, Any]:
+    """La réponse `market=fr` (étape 2, France)."""
+    return build_country("fr", dates, by_date, splits)
 
 
 def _iso_utc(value: datetime | None) -> str | None:
@@ -859,14 +948,16 @@ def _iso_utc(value: datetime | None) -> str | None:
     return (value if value.tzinfo else value.replace(tzinfo=UTC)).isoformat()
 
 
-def build_fr_detail(
+def build_country_detail(
+    market: str,
     sector_key: str,
     dates: list[date],
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]] | None = None,
 ) -> dict[str, Any]:
     """Le détail d'un secteur : sa ligne, ses industries, puis ses sociétés."""
-    full = build_fr(dates, by_date, splits)
+    currency = COUNTRY[market]["currency"]
+    full = build_country(market, dates, by_date, splits)
     dates = sorted(dates)
     d = dates[-1]
     members = [r for r in by_date[d]
@@ -881,7 +972,7 @@ def build_fr_detail(
             "industry_unavailable_reason": "industry_missing_in_universe"
             if name == _INDUSTRY_UNKNOWN else None,
             **_group_row(sub, _industry_of, name, d=d, dates=dates, by_date=by_date,
-                         splits=splits or {}, started=dates[0]),
+                         splits=splits or {}, started=dates[0], currency=currency),
         })
     industries.sort(key=lambda x: (-(x["market_cap_total"] or 0.0), x["industry"] or ""))
     companies = [
@@ -914,10 +1005,22 @@ def build_fr_detail(
             "data": data}
 
 
+def build_fr_detail(
+    sector_key: str,
+    dates: list[date],
+    by_date: dict[date, list[dict[str, Any]]],
+    splits: dict[str, list[date]] | None = None,
+) -> dict[str, Any]:
+    """Le détail d'un secteur France (étape 2)."""
+    return build_country_detail("fr", sector_key, dates, by_date, splits)
+
+
 __all__ = [
+    "COUNTRY", "DE_ATTACHMENT_EXCEPTIONS", "DE_META",
     "EUROPE_ABSENT", "EUROPE_PANEL", "FR_ATTACHMENT_EXCEPTIONS", "FR_META",
     "GICS_SECTORS", "ICB_SUPERSECTORS", "MARKETS", "META", "SEASONALITY_NOTE",
     "WORLD_ABSENT", "WORLD_PANEL", "YAHOO_SCREENER_SECTORS", "attachment_reason",
-    "build", "build_fr", "build_fr_detail", "capture_rows", "panel", "ref_capture",
+    "build", "build_country", "build_country_detail", "build_fr", "build_fr_detail",
+    "capture_rows", "panel", "ref_capture",
     "root_fields", "row_for", "settled", "symbols", "weighted_return",
 ]

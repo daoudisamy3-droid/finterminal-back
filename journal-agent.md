@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 10:35 UTC — pilote local (Sonnet) : F171-1 consignée dans la file → #1444
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucune PR back ouverte ; ticket `#1441` (plan TwelveData payant) toujours sans réponse, chantier bloqué, pas de second ticket.
+- **Trouvé** : front#330 (F171-1, Z1-7 à Z1-11) fusionnée à 10:10 UTC mais la file ne le disait pas (F171 encore « PRÊT » en bloc).
+- **Fait** : #1444, docs seulement : ligne `F171-1` LIVRÉ, F171 garde les vingt constats restants, compteurs 599/646 par `format_etat_chantiers`. CI : `etat` vert, `pytest` ignoré (docs).
+- **Suite** : F171-2 (Z1-12 et suivants, cinq au plus) côté front.
+
 ## 2026-12-28 09:38 UTC — pilote local (Opus) : 20-2 (clôtures du portefeuille contre TwelveData) → #1443
 
 - **Entrée** : ni `PAUSE` ni verrou ; front#330 (F171-1) ouverte, CI en cours, fusion laissée au pilote ; ticket `#1441` sans réponse (20-2 ne l'attend pas). F171 en vol côté front → ligne back : 20-2.

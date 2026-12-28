@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 08:20 UTC — pilote local (Sonnet) : F170 (« Prochains résultats » vide sur les titres US) → front#329
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-3c (back) → première ligne `F…` `PRÊT` : F170.
+- **Mesuré au MCP** (`ticker_earnings_calendar` EOG) : la route sert `estimatedEarning` et `revenueEstimate` ; les cartes lisaient `epsEstimated` / `revenueEstimated`, noms de la route des surprises.
+- **Fait** : `earningsEstimates` dans `tickerData.js` lit les deux jeux de noms (`??`, un zéro reste un zéro) ; test sur le corps de la vraie route, 4 rouges sur 5 avant. `build` + 139 `check:*` + smoke : 141 sorties à 0.
+- **PR front #329 ouverte, non fusionnée** (le pilote la fusionne). Page à capturer : `/actions/EOG/evenements/calendrier`.
+- **Reste** : après fusion de #329, PR back qui passe F170 à `LIVRÉ` (`front#329`) dans `chantiers.md` et `etat-chantiers.json`.
+- **Au réveil suivant** : dernière livrée F170 (F) → première ligne back `PRÊT` (20-0 ou 22-3b selon l'ordre du tableau).
+
 ## 2026-12-28 07:55 UTC — pilote local (Opus) : 3-3c (vérification sur la fiche, screener mondial) → #1439
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F169 (front) → ligne back 3-3c.

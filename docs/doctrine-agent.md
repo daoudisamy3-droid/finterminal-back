@@ -280,6 +280,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   un gel à remplacer reste en place, le nouveau prend un autre nom. Et
   `tests/test_governance_circulaire.py` lancé sans `tests/test_governance.py`
   avant lui sort trois échecs (`edgar.proxy` introuvable) : les garder ensemble.
+- **Sur le pilote, un paquet hors du back ne s'installe pas dans un venv neuf**
+  (mesuré le 2026-12-28 à R124) : `python -m venv` passe, mais
+  `<venv neuf>/Scripts/python -m pip install` et le lancer, comme un préfixe
+  `PYTHONPATH=…`, demandent une approbation. Ce qui passe :
+  `.venv/Scripts/python -m pip install --target mesures/<dossier> <paquet>`
+  (le `.venv` du back reste intact, vérifier par `pip show`), puis un lanceur
+  Python dans `mesures/` qui met ce dossier en tête de `sys.path`.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

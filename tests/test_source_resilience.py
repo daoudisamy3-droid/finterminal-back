@@ -849,7 +849,10 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     # La saisie à la main (lot 26-1) apporte la NEUVIÈME valeur : 21 jours,
     # rejoués sur le carnet réel, sans cadence de cron à encadrer.
     assert t["transactions_entry"] == 21
-    assert len(set(t.values())) == 9
+    # La capture quotidienne des multiples (R132, P26) apporte la DIXIÈME : 5 jours,
+    # qui encadrent une cadence de jours ouvrés (1 < 3 < 5).
+    assert t["valuation_multiples_capture"] == 5
+    assert len(set(t.values())) == 10
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -1001,6 +1004,9 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # donc c'est notre passage qu'il faut dater, pas la publication de
         # l'émetteur. Colonne qu'aucun autre jeu ne partage.
         "yahoo_line_watch",
+        # Capture quotidienne des multiples (R132, P26) : entrée EN MÊME TEMPS
+        # que sa table, datée par `capture_date`.
+        "valuation_multiples_capture",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

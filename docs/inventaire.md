@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 172 |
 | Outils MCP (`list_tools()`) | 149 |
-| Modules de `app/services/` | 208 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 47 |
-| Modules sans fiche de décision (`docs/*.md`) | 18 |
+| Modules de `app/services/` | 209 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 21 |
+| Tables (`app/db/models.py`) | 48 |
+| Modules sans fiche de décision (`docs/*.md`) | 19 |
 
 ## Routes HTTP
 
@@ -464,6 +464,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.meeting_votes` |
 | `app.services.mirr` |
 | `app.services.morning_note` |
+| `app.services.multiples_capture` |
 | `app.services.multpl` |
 | `app.services.news_name_search` |
 | `app.services.normalize` |
@@ -578,6 +579,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `foreign_reports` | `foreign_reports` | `0 5 * * 2` | railway |
 | `revenue_segments` | `revenue_segments` | `0 5 * * 1` | railway |
 | `tenk_sections` | `tenk_sections` | `0 5 * * 6` | railway |
+| `valuation_multiples` | `valuation_multiples_capture` | `40 22 * * 1-5` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -630,6 +632,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `thirteenf_breadth` | `ThirteenFBreadth` |
 | `transactions` | `Transaction` |
 | `universe` | `Universe` |
+| `valuation_multiples_capture` | `ValuationMultiplesCapture` |
 | `watchlist` | `WatchlistItem` |
 | `yahoo_line_watch` | `YahooLineWatch` |
 
@@ -649,6 +652,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
+| `app.services.multiples_capture` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |

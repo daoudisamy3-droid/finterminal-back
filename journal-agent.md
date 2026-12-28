@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 03:45 UTC — pilote local (Opus) : 3-2 découpée, 3-2a (les activités exclues MSCI et S&P) → #1432
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée F168-1 (front), donc ligne back : 3-2.
+- **Découpage** : 3-2a = les deux vocabulaires fermés des screeners ; 3-2b (PRÊT) = le vocabulaire ouvert des fiches, Phase 0 d'abord (orthographes FMP / Yahoo) ; 3-3 passe « après 3-2b ».
+- **PDF relus** (`pypdf`) : MSCI p. 4-5 dix activités, S&P p. 6-7 neuf ; **S&P ne cite ni la défense ni les hôtels** ; une mine d'or n'est pas « l'or à terme différé ».
+- **Fait** : `app/services/shariah_activities.py` pur ; 14/69 industries FinanceDatabase et 29/145 libellés Yahoo rattachés, portée `whole`/`part`, raison et exceptions servies ; liste vide ≠ conforme, libellé inconnu = `null`.
+- **Vérifié** : 23 tests (dont citations retrouvées sur leur page et listes recoupées avec yfinance), 95 avec inventaire et cohérence de la file ; MCP en 503, rien de servi à relire.
+- **Au réveil suivant** : ligne front (alternance) : F168-2 ; côté back ensuite 3-2b.
+
 ## 2026-12-28 02:30 UTC — pilote local (Sonnet) : F168-1 livrée dans la file, F168 découpée → #1431
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR back ouverte. `front#325` (F168-1) fusionnée à 02:05 UTC par le pilote : étape = la PR back de clôture.

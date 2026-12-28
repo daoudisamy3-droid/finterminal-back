@@ -100,6 +100,7 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
@@ -163,6 +164,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # Banque mondiale, WDI (R131) : le jour de CAPTURE, réécrit sur chaque
     # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
     "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    "ofr_observations": OfrObservation.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

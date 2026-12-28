@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 178 |
-| Outils MCP (`list_tools()`) | 155 |
-| Modules de `app/services/` | 214 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 25 |
-| Tables (`app/db/models.py`) | 53 |
-| Modules sans fiche de décision (`docs/*.md`) | 24 |
+| Routes HTTP | 179 |
+| Outils MCP (`list_tools()`) | 156 |
+| Modules de `app/services/` | 215 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 26 |
+| Tables (`app/db/models.py`) | 54 |
+| Modules sans fiche de décision (`docs/*.md`) | 25 |
 
 ## Routes HTTP
 
@@ -47,6 +47,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/fomc/meetings/{meeting_date}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings` | GET | `app.routes.macro` |
 | `/api/v1/macro/geopolitical-risk` | GET | `app.routes.macro` |
+| `/api/v1/macro/ofr/series` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/chokepoints` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/ports/{port_id}` | GET | `app.routes.macro` |
 | `/api/v1/macro/primary-dealers/positions` | GET | `app.routes.macro` |
@@ -229,6 +230,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_fomc_documents` | `app.mcp_tools_data` |
 | `macro_fomc_meetings` | `app.mcp_tools_data` |
 | `macro_geopolitical_risk` | `app.mcp_tools_data` |
+| `macro_ofr_series` | `app.mcp_tools_data` |
 | `macro_port_traffic` | `app.mcp_tools_data` |
 | `macro_primary_dealers` | `app.mcp_tools_data` |
 | `macro_regime_inflation_liquidity` | `app.mcp_tools_data` |
@@ -486,6 +488,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.nyfed` |
 | `app.services.oauth_provider` |
 | `app.services.off_exchange` |
+| `app.services.ofr` |
 | `app.services.ohlcv_intervals` |
 | `app.services.option_chain` |
 | `app.services.order_ticket` |
@@ -601,6 +604,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
 | `bis` | `bis` | `20 7 * * *` | railway |
 | `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
+| `ofr` | `ofr_observations` | `0 16 * * 1-5` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -645,6 +649,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `mcp_call_log` | `McpCallLog` |
 | `oauth_authorization_codes` | `OAuthAuthorizationCode` |
 | `oauth_tokens` | `OAuthToken` |
+| `ofr_observations` | `OfrObservation` |
 | `portfolio_settings` | `PortfolioSettings` |
 | `presented_statements` | `PresentedStatements` |
 | `proxy_contest_checks` | `ProxyContestCheck` |
@@ -683,6 +688,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
 | `app.services.multiples_capture` | — |
+| `app.services.ofr` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |

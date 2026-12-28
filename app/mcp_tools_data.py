@@ -2901,6 +2901,44 @@ def register(server: FastMCP) -> None:
             narrow_with="moins de zones dans `geo` ou un `start` plus récent",
         )
 
+    @server.tool()
+    async def macro_ofr_series(
+        series: list[str] | None = None, points: int | None = None
+    ) -> dict[str, Any]:
+        """Noyau OFR (Office of Financial Research, Trésor américain), lu dans
+        notre base, jamais à la source : l'indice de stress quotidien OFR FSI
+        (`OFR_FSI`, 0 = stress moyen, positif = au-dessus) et ses contributions
+        (5 catégories : crédit, valorisation actions, actifs sûrs, financement,
+        volatilité ; 3 régions : États-Unis, autres avancés, émergents), un
+        taux moyen et un volume par segment du repo (tri-party, DVP, GCF —
+        PRÉLIMINAIRES, non conformes IOSCO), le repo des fonds monétaires
+        (mensuel) et le levier des 10 plus gros hedge funds avec l'actif brut
+        des hedge funds qualifiés (Form PF, trimestriel, ~70 jours de retard).
+
+        MESURE, jamais un verdict ni un conseil. Chaque série porte `source`,
+        `unit`, `frequency`, `last_date` (date de la valeur) et `checked_on`
+        (dernière lecture du job). Une valeur absente chez la source sort
+        `null` avec `missing_reason` (`disclosure_edit` = masquage de
+        confidentialité ; `no_value_published`), jamais 0. `latest_non_null`
+        donne la dernière valeur publiée.
+
+        `series` : identifiants (défaut : les 18 ; `catalog` les liste), un
+        identifiant inconnu est nommé dans `unknown_series`. `points` :
+        observations par série, les plus récentes (défaut 60, au plus
+        10 000). Table vide → `source: "none"`, `unavailable_reason:
+        "no_rows"`.
+        """
+        params: dict[str, Any] = {}
+        if series:
+            params["series"] = ",".join(series)
+        if points is not None:
+            params["points"] = points
+        return await relay_get(
+            "/api/v1/macro/ofr/series",
+            params or None,
+            narrow_with="un `points` plus petit ou moins de `series`",
+        )
+
 
 def register_discovery(server: FastMCP) -> None:
     """Sept outils de DÉCOUVERTE PAR LE HAUT — chantier `sectors-and-discovery`.

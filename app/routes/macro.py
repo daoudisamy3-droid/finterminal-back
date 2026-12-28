@@ -1797,3 +1797,185 @@ async def world_bank_compare(
     if not series:
         out["unavailable_reason"] = "unknown_entities"
     return out
+
+
+# --- OFR : stress financier et financement de court terme (R128, P14) -------
+#
+# Lecture de `ofr_observations`, jamais de la source à la requête : la table est
+# remplie par `scripts/refresh_ofr.py` (job `ofr`, jours ouvrés 16:00 UTC).
+# Défaut 60 points par série : 18 séries × 60 points ≈ 35 Ko. Le FSI entier
+# (6 830 jours × 9 séries) dépasse le plafond MCP : refusé, jamais tronqué.
+OFR_DEFAULT_POINTS = 60
+OFR_MAX_POINTS = 10_000
+
+
+def _ofr_point(row: Any) -> dict[str, Any]:
+    return {
+        "date": row.obs_date.isoformat(),
+        "value": row.value,
+        "missing_reason": row.missing_reason,
+        "unit": row.unit,
+        "frequency": row.frequency,
+        "source": row.source,
+    }
+
+
+@router.get("/ofr/series")
+async def macro_ofr_series(
+    series: str | None = Query(
+        None,
+        description=(
+            "Identifiants séparés par des virgules (cf. `catalog`). "
+            "Défaut : les 18 séries du noyau."
+        ),
+    ),
+    points: int = Query(
+        OFR_DEFAULT_POINTS,
+        ge=1,
+        le=OFR_MAX_POINTS,
+        description=(
+            f"Observations servies par série, les plus récentes. Défaut "
+            f"{OFR_DEFAULT_POINTS}, au plus {OFR_MAX_POINTS}."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Noyau OFR : FSI (indice, 5 catégories, 3 régions), repo par segment
+    (préliminaire), repo des fonds monétaires, levier des hedge funds.
+
+    Une valeur absente chez la source sort `null` avec `missing_reason`, jamais
+    0. Table vide → `no_rows` ; base injoignable → `store_unreachable` ; les
+    deux en 200, `source: "none"`. Identifiant inconnu → nommé dans
+    `unknown_series` ; aucun identifiant connu → 422.
+    """
+    from datetime import UTC
+
+    from sqlalchemy import func as sa_func
+
+    from app.db.models import OfrObservation
+    from app.services import ofr as ofr_module
+
+    if series is None:
+        wanted = list(ofr_module.SERIES)
+        unknown: list[str] = []
+    else:
+        asked = [s.strip() for s in series.split(",") if s.strip()]
+        wanted = [s for s in asked if s in ofr_module.SERIES]
+        unknown = [s for s in asked if s not in ofr_module.SERIES]
+        if not wanted:
+            raise HTTPException(
+                422,
+                f"aucune série OFR connue dans {asked} ; catalogue : "
+                f"{', '.join(ofr_module.SERIES)}",
+            )
+    catalog = {
+        sid: {
+            "label": spec.label,
+            "dataset": spec.dataset,
+            "unit": spec.unit,
+            "frequency": spec.frequency,
+            "preliminary": spec.preliminary,
+        }
+        for sid, spec in ofr_module.SERIES.items()
+    }
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    today = datetime.now(UTC).date()
+    try:
+        async with factory() as session:
+            stats = {
+                sid: (n, first, last, checked)
+                for sid, n, first, last, checked in (
+                    await session.execute(
+                        select(
+                            OfrObservation.series_id,
+                            sa_func.count(),
+                            sa_func.min(OfrObservation.obs_date),
+                            sa_func.max(OfrObservation.obs_date),
+                            sa_func.max(OfrObservation.checked_on),
+                        )
+                        .where(OfrObservation.series_id.in_(wanted))
+                        .group_by(OfrObservation.series_id)
+                    )
+                ).all()
+            }
+            blocks: list[dict[str, Any]] = []
+            for sid in wanted:
+                if sid not in stats:
+                    continue
+                rows = list(
+                    (
+                        await session.execute(
+                            select(OfrObservation)
+                            .where(OfrObservation.series_id == sid)
+                            .order_by(OfrObservation.obs_date.desc())
+                            .limit(points)
+                        )
+                    ).scalars()
+                )
+                latest_valid = (
+                    await session.execute(
+                        select(OfrObservation)
+                        .where(
+                            OfrObservation.series_id == sid,
+                            OfrObservation.value.is_not(None),
+                        )
+                        .order_by(OfrObservation.obs_date.desc())
+                        .limit(1)
+                    )
+                ).scalar_one_or_none()
+                spec = ofr_module.SERIES[sid]
+                n, first, last, checked = stats[sid]
+                rows.reverse()
+                blocks.append(
+                    {
+                        "series_id": sid,
+                        "label": spec.label,
+                        "dataset": spec.dataset,
+                        "source": ofr_module.SOURCE,
+                        "unit": spec.unit,
+                        "frequency": spec.frequency,
+                        "preliminary": spec.preliminary,
+                        "note": spec.note,
+                        "first_date": first.isoformat(),
+                        "last_date": last.isoformat(),
+                        "last_date_age_days": (today - last).days,
+                        "checked_on": checked.isoformat(),
+                        "checked_age_days": (today - checked).days,
+                        "latest": _ofr_point(rows[-1]),
+                        "latest_non_null": (
+                            _ofr_point(latest_valid) if latest_valid is not None else None
+                        ),
+                        "points_total": n,
+                        "points_served": len(rows),
+                        "points": [[r.obs_date.isoformat(), r.value] for r in rows],
+                        "missing": {
+                            r.obs_date.isoformat(): r.missing_reason
+                            for r in rows
+                            if r.value is None
+                        },
+                    }
+                )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/ofr/series indisponible : %s", type(exc).__name__)
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    if not blocks:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "no_rows",
+            "unknown_series": unknown,
+            "catalog": catalog,
+        }
+    return {
+        "source": ofr_module.SOURCE,
+        "served_from": "database",
+        "attribution": ofr_module.ATTRIBUTION,
+        "data": {
+            "series": blocks,
+            "series_without_rows": [s for s in wanted if s not in stats],
+            "unknown_series": unknown,
+            "points_requested": points,
+        },
+        "catalog": catalog,
+    }

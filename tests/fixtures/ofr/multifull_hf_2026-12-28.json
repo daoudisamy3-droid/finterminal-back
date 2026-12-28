@@ -1,0 +1,134 @@
+{
+ "FPF-ALLQHF_GAVN10_LEVERAGERATIO_AVERAGE": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2013-03-31",
+     15.551
+    ],
+    [
+     "2013-06-30",
+     21.908
+    ],
+    [
+     "2026-03-31",
+     23.722
+    ],
+    [
+     "2026-06-30",
+     19.249
+    ],
+    [
+     "2026-09-30",
+     15.329
+    ]
+   ]
+  },
+  "metadata": {
+   "mnemonic": "FPF-ALLQHF_GAVN10_LEVERAGERATIO_AVERAGE",
+   "description": {
+    "notes": "The data are aggregated responses to SEC Form PF. Blank or null values are intentional to avoid potential disclosure of proprietary information of individual filers. Only responses from Qualifying Hedge Funds are included. Leverage is the ratio of gross assets to net assets based on SEC Form PF questions 8 and 9, respectively. The ratio is a simple average across individual hedge funds. Size cohorts are based on hedge funds\u2019 quarterly ranking by gross assets. See additional definitions and methodology on the SEC Form PF Data Sets page of the Hedge Fund Monitor.",
+    "name": "Top 10 largest funds: leverage (equal-weighted average ratio)",
+    "description": "",
+    "vintage_approach": "Current vintage, as of last update",
+    "subsetting": "None",
+    "subtype": "None"
+   },
+   "schedule": {
+    "observation_period": "End of Quarter",
+    "observation_frequency": "Quarterly",
+    "start_date": "2013-03-31",
+    "last_update": "2026-12-09 14:54:01"
+   },
+   "rights": {
+    "description": ""
+   },
+   "parents": [],
+   "release": {
+    "long_name": "Hedge Fund Aggregated Statistics from SEC Form PF Filings",
+    "href": "/hedge-fund-monitor/datasets/fpf/",
+    "frequency": "Quarterly",
+    "short_name": "Form PF Statistics"
+   },
+   "children": [],
+   "unit": {
+    "display_magnitude": 0,
+    "magnitude": 0,
+    "type": "Value",
+    "name": "Equal-weighted average ratio",
+    "precision": 1
+   }
+  }
+ },
+ "FPF-ALLQHF_GAV_SUM": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2013-03-31",
+     3883000000000.0
+    ],
+    [
+     "2013-06-30",
+     3996000000000.0
+    ],
+    [
+     "2026-03-31",
+     12783000000000.0
+    ],
+    [
+     "2026-06-30",
+     13868000000000.0
+    ],
+    [
+     "2026-09-30",
+     13869000000000.0
+    ]
+   ]
+  },
+  "metadata": {
+   "mnemonic": "FPF-ALLQHF_GAV_SUM",
+   "description": {
+    "notes": "The data are aggregated responses to SEC Form PF. Blank or null values are intentional to avoid potential disclosure of proprietary information of individual filers. Only responses from Qualifying Hedge Funds are included. Gross assets are based on SEC Form PF question 8. Gross assets reflect the market value of balance sheet assets. See additional definitions and methodology on the SEC Form PF Data Sets page of the Hedge Fund Monitor.",
+    "name": "Qualifying Hedge Funds: gross assets (U.S. dollars)",
+    "description": "",
+    "vintage_approach": "Current vintage, as of last update",
+    "subsetting": "None",
+    "subtype": "None"
+   },
+   "schedule": {
+    "observation_period": "End of Quarter",
+    "observation_frequency": "Quarterly",
+    "start_date": "2013-03-31",
+    "last_update": "2026-12-09 14:54:01"
+   },
+   "rights": {
+    "description": ""
+   },
+   "parents": [],
+   "release": {
+    "long_name": "Hedge Fund Aggregated Statistics from SEC Form PF Filings",
+    "href": "/hedge-fund-monitor/datasets/fpf/",
+    "frequency": "Quarterly",
+    "short_name": "Form PF Statistics"
+   },
+   "children": [
+    "FPF-STRATEGY_CREDIT_GAV_SUM",
+    "FPF-STRATEGY_EQUITY_GAV_SUM",
+    "FPF-STRATEGY_EVENT_GAV_SUM",
+    "FPF-STRATEGY_FOF_GAV_SUM",
+    "FPF-STRATEGY_FUTURES_GAV_SUM",
+    "FPF-STRATEGY_MACRO_GAV_SUM",
+    "FPF-STRATEGY_MULTI_GAV_SUM",
+    "FPF-STRATEGY_OTHER_GAV_SUM",
+    "FPF-STRATEGY_RV_GAV_SUM"
+   ],
+   "unit": {
+    "display_magnitude": 0,
+    "magnitude": 0,
+    "type": "Value",
+    "name": "U.S. dollars",
+    "precision": 0
+   }
+  }
+ }
+}

@@ -3038,8 +3038,19 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/sectors/{key}")
 
     @server.tool()
-    async def markets_sector_performance() -> dict[str, Any]:
-        """Performance des onze ETF sectoriels SPDR : séance, semaine, mois, un an.
+    async def markets_sector_performance(
+        market: Annotated[
+            Literal["us", "world", "europe"],
+            Field(description=(
+                "us (défaut) : onze SPDR, GICS ; world : dix Xtrackers MSCI World, "
+                "GICS, immobilier absent ; europe : iShares STOXX Europe 600, ICB "
+                "(pas GICS). world et europe : cotés à Xetra en EUR, séance close "
+                "sur XETR, secteurs sans ETF fiable dans `absent` avec leur raison, "
+                "fiche `etf` par ligne, pas de poids Yahoo."
+            )),
+        ] = "us",
+    ) -> dict[str, Any]:
+        """Performance des ETF sectoriels : séance, semaine, mois, un an.
 
         XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY — un par secteur
         GICS. Clôture AJUSTÉE (`source_adj_close`) : c'est un **rendement,
@@ -3064,8 +3075,13 @@ def register_discovery(server: FastMCP) -> None:
 
         AUCUN CLASSEMENT, AUCUN VERDICT : des nombres et leurs dates. Environ
         8 Ko (8 247 o au gel de F12-0). Un ETF muet est une ligne `served: false` avec sa raison.
+        Ce qui précède décrit `market=us` (défaut) ; `world` et `europe` : P30.
         """
-        return await relay_get("/api/v1/markets/sector-performance")
+        if market == "us":
+            return await relay_get("/api/v1/markets/sector-performance")
+        return await relay_get(
+            "/api/v1/markets/sector-performance", params={"market": market}
+        )
 
     @server.tool()
     async def markets_sector_detail(
@@ -3073,9 +3089,25 @@ def register_discovery(server: FastMCP) -> None:
             Literal[
                 "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU",
                 "XLV", "XLY",
+                # P30, market=world (Xtrackers MSCI World, Xetra)
+                "XDWM.DE", "XWTS.DE", "XDW0.DE", "XDWF.DE", "XDWI.DE", "XDWT.DE",
+                "XDWS.DE", "XDWU.DE", "XDWH.DE", "XDWC.DE",
+                # P30, market=europe (iShares STOXX Europe 600, Xetra)
+                "EXV3.DE", "EXV2.DE", "EXV4.DE", "EXV1.DE", "EXH2.DE", "EXH5.DE",
+                "EXI5.DE", "EXV5.DE", "EXH6.DE", "EXH8.DE", "EXV9.DE", "EXV8.DE",
+                "EXH4.DE", "EXV6.DE", "EXV7.DE", "EXH9.DE", "EXH1.DE", "EXH3.DE",
+                "EXH7.DE",
             ],
-            Field(description="ETF sectoriel SPDR (XLK : technologies de l'information)."),
+            Field(description=(
+                "ETF sectoriel SPDR (XLK : technologies de l'information) pour "
+                "market=us ; sinon un symbole du panneau du marché "
+                "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…)."
+            )),
         ],
+        market: Annotated[
+            Literal["us", "world", "europe"],
+            Field(description="us (défaut), world (MSCI World, GICS) ou europe (STOXX Europe 600, ICB)."),
+        ] = "us",
     ) -> dict[str, Any]:
         """Un secteur sur toute sa cotation : courbe, rendements glissants, baisses, saisons.
 
@@ -3099,7 +3131,11 @@ def register_discovery(server: FastMCP) -> None:
         AUCUNE PRÉVISION, AUCUN VERDICT. Un secteur entier, finance et alcool
         compris : observation, pas un instrument filtré.
         """
-        return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
+        if market == "us":
+            return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
+        return await relay_get(
+            f"/api/v1/markets/sector-performance/{symbol}", params={"market": market}
+        )
 
     @server.tool()
     async def markets_index_detail(

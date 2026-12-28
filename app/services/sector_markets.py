@@ -48,9 +48,9 @@ from app.services.sector_performance import (
 )
 
 #: Marchés servis. `us` est la vue d'origine, servie par `sector_performance` ;
-#: `fr` et `de` (étape 2) sont un CALCUL sur les captures de la place de Paris
-#: et de Xetra.
-MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk")
+#: `fr`, `de`, `uk` et `jp` (étape 2) sont un CALCUL sur les captures de la
+#: place de Paris, de Xetra, de Londres et de Tokyo.
+MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk", "jp")
 
 MEASURED_ON = "2026-12-28"
 
@@ -298,9 +298,12 @@ def row_for(market: str, symbol: str) -> dict[str, Any] | None:
 
 
 def settled(market: str, now: datetime) -> date | None:
-    """La séance du jour sur la place du marché, close depuis une heure (D146)."""
+    """La séance du jour sur la place du marché, close depuis une heure (D146).
+
+    « Du jour » se lit à l'heure de la place, sauf `settle_tz` (Tokyo : UTC).
+    """
     m = COUNTRY[market] if market in COUNTRY else META[market]
-    return settled_evening(now, mic=m["calendar_mic"], tz=m["timezone"])
+    return settled_evening(now, mic=m["calendar_mic"], tz=m.get("settle_tz", m["timezone"]))
 
 
 def root_fields(market: str) -> dict[str, Any]:
@@ -643,6 +646,72 @@ UK_FX: dict[str, Any] = {
 }
 
 
+# --- Étape 2, quatrième pays : le Japon, place de Tokyo (28/12/2026) ------------
+#
+# Mesure du 28/12 à 21:10 UTC sur l'écran Yahoo de la place `JPX` (21 appels en
+# séquence, 3 772 cotations, aucune coupe de capitalisation : la plus grosse
+# place, l'industrie à 980 lignes, tient en quatre pages), rejouée contre
+# FinanceDatabase `JPX.csv` (commit 7b13b90 du 27/12, celui que l'ingestion de
+# `universe` du 28/12 à 20:24 UTC a lu : 4 196 lignes). Trois faits propres à
+# Tokyo :
+#
+# - **le yen n'a pas de sous-unité** : cours et capitalisation en JPY, les 3 772
+#   lignes ; une ligne cotée dans une autre devise serait écartée et comptée
+#   (`currency_not_local`), aucune ce jour-là ;
+# - **la séance se termine à 15:30 heure de Tokyo, 06:30 UTC** (calendrier
+#   `XTKS`, le seul nom que la bibliothèque `exchange_calendars` connaisse pour
+#   la Bourse de Tokyo ; `XJPX` est le code de l'opérateur, Japan Exchange
+#   Group). À 18:15 UTC, minute du job, il est 03:15 le lendemain à Tokyo :
+#   la règle « séance du jour à l'heure de la place » ne verrait jamais de
+#   séance. Elle se lit donc en UTC (`settle_tz`) : la séance close le même
+#   jour UTC, une heure au moins avant, soit de 07:30 à 24:00 UTC — la séance
+#   suivante n'ouvre qu'à 00:00 UTC, et le cours capturé est bien la clôture ;
+# - **le fixing BCE est arrêté APRÈS la clôture de Tokyo** (14:15 CET contre
+#   07:30 CET) : l'écart d'heure est assumé, dans l'autre sens qu'à Londres.
+
+JP_VENUE = "JPX"
+JP_MIC = "XTKS"
+JP_TZ = "Asia/Tokyo"
+JP_DOMICILE = "Japan"
+JP_CURRENCY = "JPY"
+
+JP_EXCLUSION_REASONS: tuple[str, ...] = EXCLUSION_REASONS + (EXCLUDED_CURRENCY_NOT_LOCAL,)
+
+JP_META: dict[str, Any] = {
+    "market_label": "Japon",
+    "classification": "GICS",
+    "classification_note": FR_META["classification_note"],
+    "calendar_mic": JP_MIC,
+    "timezone": JP_TZ,
+    "settle_tz": "UTC",
+    "venue": JP_VENUE,
+    "attachment_rule": (
+        "une société par ISIN, cotée à Tokyo (écran Yahoo, place JPX), comptée "
+        "pour le Japon si son domicile (`universe.country`) est le Japon ; "
+        "sociétés du pays cotées dans une autre devise que le yen, cotations "
+        "d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` "
+        "et doublons : exclus et comptés ; domicile absent mais ISIN JP : "
+        "comptée (`attached_by_isin`)"
+    ),
+}
+
+#: La convention de change de la performance en euros (Tokyo) : celle de Londres.
+JP_FX: dict[str, Any] = {
+    "currency": "JPY",
+    "source": "ecb_reference_rate",
+    "series": "EXR.D.JPY.EUR.SP00.A",
+    "max_age_days": 5,
+    "convention": (
+        "performance en yens convertie en euros par le fixing de référence BCE "
+        "(yens pour un euro) : le dernier fixing publié au plus tard à la séance "
+        "de début, et le dernier au plus tard à la séance de fin, chacun de moins "
+        "de cinq jours ; valeur en euros = (1 + valeur en yens) × taux de début "
+        "/ taux de fin − 1. Le fixing est arrêté à 14:15 CET, après la clôture de "
+        "Tokyo (15:30 heure de Tokyo, 07:30 CET) : l'écart d'heure est assumé"
+    ),
+}
+
+
 #: Les pays servis par calcul : la place, son domicile, ses exceptions et les
 #: phrases qui nomment le pays. Un pays de plus = une entrée ici.
 COUNTRY: dict[str, dict[str, Any]] = {
@@ -707,6 +776,39 @@ COUNTRY: dict[str, dict[str, Any]] = {
             "en livres (`value`) et en euros (`value_eur`, fixing BCE, convention "
             "dans `fx_convention`) ; une société du pays cotée dans une autre devise "
             "est écartée et comptée (`currency_not_local`)"
+        ),
+    },
+    "jp": {
+        **JP_META,
+        "domicile": JP_DOMICILE,
+        "isin_prefix": "JP",
+        "currency": JP_CURRENCY,
+        "exceptions": {},
+        # Les noms anglais se répètent entre sociétés distinctes : « Daiwa Co.,
+        # Ltd. » (8247.T, grand magasin) et Daiwa Industries (6459.T), Toho
+        # (8142.T, épicerie ; 9602.T, cinéma), Shinwa, TOA, JTEC — cinq paires
+        # mesurées le 28/12, cinq ISIN d'émetteurs différents. Une catégorie
+        # d'actions garde les neuf premiers caractères de l'ISIN (JP3 + code
+        # société : SoftBank 9434.T JP3732000009, ses actions de préférence
+        # 94345.T JP3732000108 et 94346.T JP3732000116 ; Ito En, INFRONEER,
+        # Japan Airlines).
+        "issuer_isin_chars": 9,
+        "quote_currencies": ("JPY",),
+        "currency_reason": EXCLUDED_CURRENCY_NOT_LOCAL,
+        "exclusion_reasons": JP_EXCLUSION_REASONS,
+        "fx": JP_FX,
+        "price_unit_note": (
+            "`price`, `market_cap` et `market_cap_total` en JPY (yen, aucune "
+            "sous-unité)"
+        ),
+        "absent_reason": (
+            "aucune société retenue pour le Japon dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cours et capitalisations en yens (JPY) à Tokyo, aucune sous-unité. "
+            "Valeur en yens (`value`) et en euros (`value_eur`, fixing BCE, "
+            "convention dans `fx_convention`) ; une société du pays cotée dans une "
+            "autre devise est écartée et comptée (`currency_not_local`)"
         ),
     },
 }
@@ -1004,7 +1106,7 @@ def capture_rows(
                     and primary_listing_attached(
                         u, listings.get(symbol, []), country["domicile"])):
                 reason = None
-            if "exclusion_reasons" in country and is_iob(q, u):
+            if EXCLUDED_IOB in country.get("exclusion_reasons", ()) and is_iob(q, u):
                 reason = EXCLUDED_IOB
             elif (reason is None and "quote_currencies" in country
                   and currency not in country["quote_currencies"]):
@@ -1045,8 +1147,10 @@ def capture_rows(
     # Une société par ÉMETTEUR : même nom normalisé ET même domicile = une
     # seule société. La ligne gardée est celle de plus forte capitalisation, à
     # défaut de plus fort volume, puis le symbole ; les autres catégories sont
-    # écrites `share_class_duplicate`.
-    issuers: set[tuple[str, str | None]] = set()
+    # écrites `share_class_duplicate`. À Tokyo (`issuer_isin_chars`), le nom ne
+    # suffit pas : l'émetteur se lit AUSSI dans l'ISIN (JP3 + code société).
+    isin_chars = country.get("issuer_isin_chars")
+    issuers: set[tuple[str, str | None, str | None]] = set()
     by_size = sorted(
         (r for r in kept if r["excluded_reason"] is None),
         key=lambda r: (-(r["market_cap"] or -1.0), -(volumes.get(r["symbol"]) or -1.0),
@@ -1056,9 +1160,10 @@ def capture_rows(
         key = issuer_key(r["name"])
         if key is None:
             continue
-        if (key, r["domicile"]) in issuers:
+        issuer = (key, r["domicile"], (r["isin"] or "")[:isin_chars] if isin_chars else None)
+        if issuer in issuers:
             r["excluded_reason"] = EXCLUDED_SHARE_CLASS
-        issuers.add((key, r["domicile"]))
+        issuers.add(issuer)
     # Une ligne hors devise d'une société dont une AUTRE ligne est gardée (même
     # ISIN : DGED.L en dollars, DGE.L en pence) est un doublon, pas une société
     # écartée pour sa devise.
@@ -1442,8 +1547,18 @@ def build_country_detail(
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]] | None = None,
     fx: dict[str, float] | None = None,
+    *,
+    companies_offset: int = 0,
+    companies_limit: int | None = None,
 ) -> dict[str, Any]:
-    """Le détail d'un secteur : sa ligne, ses industries, puis ses sociétés."""
+    """Le détail d'un secteur : sa ligne, ses industries, puis ses sociétés.
+
+    `companies_limit` (outil MCP) : une page de sociétés, dans l'ordre des
+    capitalisations, et `companies_page` dit laquelle sur combien. Mesuré à
+    Tokyo le 28/12 : l'industrie (975 sociétés) pèse 393 ko entière, plus que
+    le plafond MCP ; les poids restent ceux du secteur entier. Sans limite, la
+    réponse est celle d'avant, octet pour octet.
+    """
     currency = COUNTRY[market]["currency"]
     full = build_country(market, dates, by_date, splits, fx)
     dates = sorted(dates)
@@ -1482,12 +1597,20 @@ def build_country_detail(
         }
         for r in sorted(members, key=lambda r: (-(r["market_cap"] or -1.0), r["symbol"]))
     ]
+    page: dict[str, Any] | None = None
+    if companies_limit is not None:
+        page = {"offset": companies_offset, "limit": companies_limit,
+                "total": len(companies),
+                "order": "capitalisation décroissante, puis symbole ; poids sur le secteur entier"}
+        companies = companies[companies_offset:companies_offset + companies_limit]
+        page["returned"] = len(companies)
     data = {
         **full["data"],
         "sector": row,
         "industry_source": "universe.industry (FinanceDatabase)",
         "industries": industries,
         "companies": companies,
+        **({"companies_page": page} if page is not None else {}),
     }
     data.pop("sectors")
     return {**{k: v for k, v in full.items() if k != "data"}, "sector_key": sector_key,
@@ -1515,6 +1638,9 @@ __all__ = [
     "FR_META",
     "GICS_SECTORS",
     "ICB_SUPERSECTORS",
+    "JP_EXCLUSION_REASONS",
+    "JP_FX",
+    "JP_META",
     "MARKETS",
     "META",
     "SEASONALITY_NOTE",

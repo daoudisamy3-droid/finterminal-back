@@ -187,6 +187,51 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   avec `fx_unavailable`, jamais la valeur en livres recopiée. Le fixing (14:15
   CET) précède la clôture de Londres : l'écart d'heure est assumé.
 
+## P30 étape 2 — Japon, le même calcul sur Tokyo (2026-12-28)
+
+`market=jp` : même route, mêmes outils, même forme de réponse que Londres ;
+place Yahoo `JPX`, calendrier `XTKS` (le nom que `exchange_calendars` donne à
+la Bourse de Tokyo ; `XJPX` est le code de l'opérateur), yens. Le même job
+(`sector_markets`, cron `15 18 * * 1-5` inchangé) capture Tokyo après Londres.
+
+- **Pagination mesurée le 28/12 à 21:10 UTC** : 3 772 lignes, **21 appels**
+  séquentiels de 250 (Industrie 980 lignes en 4 pages, Technologie 708 et
+  Conso cyclique 640 en 3, Matériaux, Communication, Conso de base en 2, le
+  reste en 1). Sous le plafond de 60 : **aucun seuil de capitalisation**,
+  l'écran est lu entier.
+- **Comptes** : **3 747 retenues**, 5 émetteurs étrangers (Singapour 2,
+  États-Unis, Hong Kong, Malaisie), 15 inconnues de `universe` (introductions
+  récentes `xxxA.T` et fonds d'infrastructure, 0,02 % de la capitalisation
+  listée), 5 catégories d'actions (`share_class_duplicate`), 0 hors yen,
+  1 sans capitalisation. Domicile Japon et ISIN JP sur toutes les retenues
+  (18 sans ISIN dans FinanceDatabase).
+- **Homonymes** : les noms anglais se répètent entre sociétés distinctes
+  (Daiwa, Toho, Shinwa, TOA, JTEC — cinq paires, cinq émetteurs). À Tokyo, une
+  catégorie d'actions doit AUSSI partager les neuf premiers caractères de
+  l'ISIN (JP3 + code société) : SoftBank (deux actions de préférence), Ito En,
+  INFRONEER, Japan Airlines.
+- **Premières sociétés** : Shin-Etsu 17,6 % des Matériaux, SoftBank Group
+  20,3 % de la Communication, Inpex 36,3 % de l'Énergie, MUFG 17,5 % de la
+  Finance, Hitachi 8,5 % de l'Industrie, Sony 11,7 % de la Technologie, Japan
+  Tobacco 17,1 % de la Conso de base, Mitsubishi Estate 12,5 % de
+  l'Immobilier, Kansai Electric 19,6 % des Services aux collectivités, Chugai
+  14,8 % de la Santé, Toyota 21,9 % de la Conso discrétionnaire. Aucune au-delà
+  de 50 %.
+- **Séance** : Tokyo clôt à 06:30 UTC. À 18:15 UTC il est 03:15 le lendemain à
+  Tokyo, et la règle « séance du jour à l'heure de la place » ne verrait jamais
+  rien : la séance se lit sur le jour UTC (`settle_tz`), une heure au moins
+  après la cloche et avant l'ouverture suivante (00:00 UTC). Le cron actuel
+  convient, sans nouvelle minute.
+- **Euros** : la convention de Londres, fixing BCE `EXR.D.JPY.EUR.SP00.A`
+  (yens pour un euro). Le fixing (14:15 CET) SUIT la clôture de Tokyo (07:30
+  CET) : l'écart d'heure est assumé.
+- **Plafond MCP** : le détail de l'Industrie pèse 393 ko entier (975
+  sociétés), la Technologie 272 ko, la Conso discrétionnaire 261 ko. La route
+  accepte `companies_limit` et `companies_offset` (bloc `companies_page`,
+  poids sur le secteur entier) ; l'outil `markets_sector_detail` demande des
+  pages de 250 (Industrie : 149 ko). Sans ces paramètres, la réponse REST
+  est celle d'avant.
+
 ## Cotation d'origine : « cotée d'abord ici » compte pour le pays de la place (2026-12-28)
 
 Décision de Daoudi du 28/12 : les sociétés cotées d'abord à Xetra mais

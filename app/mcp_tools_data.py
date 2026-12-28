@@ -3040,7 +3040,7 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def markets_sector_performance(
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de", "uk"],
+            Literal["us", "world", "europe", "fr", "de", "uk", "jp"],
             Field(description=(
                 "us (défaut) : onze SPDR, GICS ; world : dix Xtrackers MSCI World, "
                 "GICS, immobilier absent ; europe : iShares STOXX Europe 600, ICB "
@@ -3053,7 +3053,8 @@ def register_discovery(server: FastMCP) -> None:
                 "n'y a pas de capture de référence (`capture_started_on`). de : le "
                 "même calcul sur les sociétés de Xetra (Allemagne, calendrier XETR). "
                 "uk : Londres (calendrier XLON), cours en pence, valeur en livres "
-                "(`value`) et en euros (`value_eur`, fixing BCE)."
+                "(`value`) et en euros (`value_eur`, fixing BCE). jp : Tokyo "
+                "(calendrier XTKS), valeur en yens et en euros (fixing BCE)."
             )),
         ] = "us",
     ) -> dict[str, Any]:
@@ -3088,6 +3089,7 @@ def register_discovery(server: FastMCP) -> None:
         sociétés retenues et exclues par motif dans `attachment`. `de` : la
         même forme pour Xetra (Allemagne). `uk` : Londres, plus `value_eur`
         et ses deux fixings BCE par horizon (`fx`, convention `fx_convention`).
+        `jp` : Tokyo, la forme de Londres, en yens.
         """
         if market == "us":
             return await relay_get("/api/v1/markets/sector-performance")
@@ -3118,18 +3120,25 @@ def register_discovery(server: FastMCP) -> None:
                 "ETF sectoriel SPDR (XLK : technologies de l'information) pour "
                 "market=us ; sinon un symbole du panneau du marché "
                 "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…) ; "
-                "pour market=fr, de ou uk, la clé GICS du secteur (materials, financials…)."
+                "pour market=fr, de, uk ou jp, la clé GICS du secteur (materials, financials…)."
             )),
         ],
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de", "uk"],
+            Literal["us", "world", "europe", "fr", "de", "uk", "jp"],
             Field(description=(
                 "us (défaut), world (MSCI World, GICS), europe (STOXX Europe 600, "
-                "ICB), fr (place de Paris), de (Xetra) ou uk (Londres) : calcul sur "
-                "captures, la "
+                "ICB), fr (place de Paris), de (Xetra), uk (Londres) ou jp (Tokyo) : "
+                "calcul sur captures, la "
                 "ligne du secteur, ses industries puis ses sociétés, une par société."
             )),
         ] = "us",
+        companies_offset: Annotated[
+            int,
+            Field(ge=0, description=(
+                "fr, de, uk, jp : première société de la page (250 par page, "
+                "capitalisation décroissante ; `companies_page.total` donne le compte)."
+            )),
+        ] = 0,
     ) -> dict[str, Any]:
         """Un secteur sur toute sa cotation : courbe, rendements glissants, baisses, saisons.
 
@@ -3155,6 +3164,14 @@ def register_discovery(server: FastMCP) -> None:
         """
         if market == "us":
             return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
+        if market in ("fr", "de", "uk", "jp"):
+            # P30 : 250 sociétés par page ; l'industrie de Tokyo (975) pèse
+            # 393 ko entière, plus que le plafond de 204 800 octets.
+            return await relay_get(
+                f"/api/v1/markets/sector-performance/{symbol}",
+                params={"market": market, "companies_offset": companies_offset,
+                        "companies_limit": 250},
+            )
         return await relay_get(
             f"/api/v1/markets/sector-performance/{symbol}", params={"market": market}
         )

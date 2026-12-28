@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 16:20 UTC — pilote local (Sonnet) : F171-2 inscrit livré → #1462
+
+- **Entrée** : ni `PAUSE` ni verrou. `#1460` et `#1453` : CI relancée à 16:06 par la fusion de main, encore en cours, non jugées prêtes. `#1441` sans réponse, pas de relance.
+- **Constat** : front#331 (F171-2 : Z1-12, Z1-17, Z2-6, Z5-5, Z2-9) fusionnée à 13:52 UTC, mais la file back ne le disait pas.
+- **Fait** : `#1462` met la file et l'état à jour (F171-2 LIVRÉ, F171 garde quinze constats). Rien d'autre.
+- **Reste** : F171 (Z2-7 en tête, détail à retrouver dans le front), puis F172 à F178.
+
 ## 2026-12-28 13:55 UTC — pilote local (Opus) : D33 (le passif reconstruit, Z″ d'EOG et Kirby) → #1454
 
 - **Entrée** : ni `PAUSE` ni verrou ; front#331 (F171-2) ouverte, CI en cours, laissée au pilote — le tour front est en vol, donc ligne back ; première dette `PRÊT` : D33 (option A, `#1421`). `#1441` sans réponse, pas de relance.

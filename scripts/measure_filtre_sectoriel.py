@@ -17,6 +17,8 @@ import math
 import sys
 from datetime import date
 
+from app.services import shariah_ratios as SR
+
 GEL = "docs/phase0/filtre-sectoriel.json"
 PANEL = ("RIO", "AIXA.DE", "EOG", "TMDX", "TTAN", "BSX", "ADBE", "PODD", "NAVN", "RS", "MPWR")
 BALANCE = (
@@ -96,43 +98,20 @@ def fetch_one(symbol: str) -> dict:
     return out
 
 
-def split_factor_after(splits: dict[str, float], day: str) -> float:
-    f = 1.0
-    for d, r in splits.items():
-        if d > day:
-            f *= r
-    return f
-
-
 def shares_at(row: dict, month: str):
-    """Dernier nombre d'actions connu au plus tard le dernier jour du mois, à l'échelle des cours."""
-    end = f"{month}-31"
-    known = [d for d in row["shares"] if d <= end]
-    if not known:
-        return None
-    d = max(known)
-    return row["shares"][d] * split_factor_after(row["splits"], d)
+    """Dernier nombre d'actions connu au plus tard le dernier jour du mois, à l'échelle des cours.
+
+    Depuis 3-1a, la règle vit dans le module servi et la sonde l'importe.
+    """
+    return SR.shares_at(row["shares"], row["splits"], month)
 
 
-def spikes(row: dict, tolerance: float = 0.10) -> list[str]:
+def spikes(row: dict, tolerance: float = SR.SPIKE_TOLERANCE) -> list[str]:
     """Constat hors critère (§2.2 point 3) : les relevés à plus de 10 % de LEURS DEUX voisins.
 
-    Les relevés à moins de 0,1 % l'un de l'autre forment une même marche : deux
-    relevés hauts de suite (RIO, 22/01 et 04/02/2026) sont UNE pointe.
+    Depuis 3-1a, la règle vit dans `app/services/shariah_ratios.py` et la sonde l'importe.
     """
-    days = sorted(row["shares"])
-    runs: list[list[str]] = []
-    for d in days:
-        if runs and abs(row["shares"][d] / row["shares"][runs[-1][-1]] - 1) < 0.001:
-            runs[-1].append(d)
-        else:
-            runs.append([d])
-    out = []
-    for i in range(1, len(runs) - 1):
-        v = row["shares"][runs[i][0]]
-        if all(abs(v / row["shares"][runs[j][0]] - 1) > tolerance for j in (i - 1, i + 1)):
-            out.extend(runs[i])
-    return out
+    return SR.spikes(row["shares"], tolerance)
 
 
 def spike_effect(row: dict) -> tuple[list[str], float | None]:

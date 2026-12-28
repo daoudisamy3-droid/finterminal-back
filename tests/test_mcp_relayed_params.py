@@ -26,7 +26,10 @@ def _sample(schema: dict):
     if schema.get("type") == "array":
         return [_sample(schema.get("items", {}))]
     if pattern := schema.get("pattern"):
-        return "port1" if "port" in pattern else "2026-01-02"
+        if "port" in pattern:
+            return "port1"
+        # Banque mondiale (#1451) : un code pays de 2 à 3 caractères, pas une date.
+        return "US" if "A-Za-z0-9" in pattern else "2026-01-02"
     if (minimum := schema.get("minimum")) is not None:
         return minimum
     sample = _SAMPLES[schema.get("type", "string")]

@@ -30,6 +30,8 @@ jours, parce que P21 à P25 ont été ajoutés sans toucher la phrase d'en-tête
 > ajoutés les 19 et 20/12, après cette transcription, et le moteur ne les voyait pas. Ils sont
 > transcrits plus bas, avec la **seconde entrée « P26 »** de la page (l'entrepôt d'analyse DuckDB) :
 > la page donne deux fois le même numéro, ce qui reste à trancher chez elle.
+>
+> **Tranché le 2026-12-28** : la page a **fusionné** les deux entrées en un seul **P26 « Entrepôt DuckDB, analyse de masse et paniers backtestés »** (30 lots, P0 à P29). Contenant décidé : DuckDB sur Parquet (Daoudi, 20/12) ; la mesure de S24 sert à dimensionner, plus à choisir. Le numéro P30 envisagé le même jour n'est pas utilisé.
 
 ## Les cinq points tranchés avant tout code
 
@@ -575,7 +577,7 @@ couverture de chaque indicateur mesurée et affichée.
 
 ---
 
-## P26 · Analyse de masse et paniers backtestés — *maintenant*
+## P26 · Entrepôt DuckDB, analyse de masse et paniers backtestés — *maintenant*
 
 > Transcrit le 2026-12-27 depuis l'artefact (version `1798220149-8d36`) : le lot a été ajouté à la
 > page le 2026-12-19, **après** la transcription du 2026-12-15 (R95). Il est resté invisible du
@@ -607,10 +609,9 @@ d'essais et son test statistique servis.
 Railway (volume, coût) ou ajouter un service est un cas **hébergement / argent** → la mesure de
 S24 s'arrête à un chiffrage et demande le go avant tout stockage en production.
 
-### La seconde entrée « P26 » de l'artefact : l'entrepôt d'analyse
+### Partie « entrepôt d'analyse » du P26 (ex-seconde entrée, fusionnée le 2026-12-28)
 
-> **Collision d'identifiant dans la page** : son tableau `LOTS` porte **deux** entrées `P26` à la
-> suite. La seconde est recopiée ici telle quelle ; son numéro reste à trancher dans la page.
+> La page a fusionné cette entrée dans P26 le 2026-12-28. Recopiée ici telle quelle.
 
 **Titre** : Entrepôt d'analyse — toute la donnée du terminal, séance par séance, figée et requêtable.
 
@@ -723,6 +724,37 @@ le même résultat.
 **Fini quand** : Phase 0 : pour 10 titres et 3 dates, la route point-in-time rend exactement ce qui était public. Phase 1 : un backtest rejoué au même commit rend les mêmes chiffres, avec sa PBO et sa comparaison au DCA affichées.
 
 **Go à prévoir (P29)** : la phase 4, des agents qui tournent seuls, relève du cas « mise en route automatique de l'équipe du fonds » ; Tiingo (P28) demande un compte à créer par Daoudi.
+
+---
+
+# Vague 1 des nouvelles sources (consigne de Daoudi du 2026-12-28)
+
+> Go de Daoudi le 2026-12-28 pour **cinq sources sans clé**, branchées de bout en bout (client, stockage
+> de l'historique, route, outil MCP, écran, tests, production, contrôle sur le site). Mesures faites le
+> 2026-12-28 par cinq agents en parallèle : `docs/parallele/vague1/mesure-*.md`. Pas de lot neuf : chaque
+> source est rattachée à un lot existant. Aucune vague suivante sans nouveau go.
+
+| Source | Verdict mesuré | Ce qu'elle ajoute | Écarté | Lot |
+| --- | --- | --- | --- | --- |
+| Trésor américain (Fiscal Data) | à brancher | dette totale au jour près depuis 1993, charge d'intérêts mensuelle depuis 2010, adjudications avec seuil d'âge (rien depuis le 15/10) | trésorerie de l'État : doublon de FRED `WDTGAL` | P25 |
+| OFR | à brancher, noyau ciblé | indice de stress quotidien (5 catégories, 3 régions), repo par segment, levier des hedge funds, repo des fonds monétaires | `nypd`, `tyld`, `tff` déjà servis ; NFCI reste le socle de `macro_regime_stress` ; corrélation FSI/NFCI à mesurer avant d'annoncer une lecture différente | P14 |
+| BRI | à brancher par les fichiers complets (API en 503 pendant la mesure) | taux directeurs de 49 zones depuis 1945, crédit total et écart crédit/PIB trimestriels | — garder FRED et BCE pour US et zone euro | P24, P25 |
+| Eurostat | à brancher | inflation (`prc_hicp_minr`, le jeu `prc_hicp_manr` est arrêté fin 2025), chômage, PIB, production industrielle pour 38 à 46 zones | rien de neuf sur la zone euro elle-même ; codes de zone différents d'un jeu à l'autre (`EA21` ≠ `EA20`) | P24 |
+| Banque mondiale (Indicators) | à brancher, en étendant `app/services/worldbank.py` | croissance, inflation, population, 1960-2025, 200+ pays, comparateur | dette publique (`GC.DOD`) : 13 pays remplis en 2025, à prendre au FMI WEO (P25) | P24 |
+
+**Pour chaque source, fini quand** : la vraie donnée s'affiche en production ; trois valeurs recoupées à
+la main avec le producteur ; l'outil MCP rend les mêmes chiffres que l'écran ; la tâche planifiée a tourné
+une fois seule ; `/health` montre sa fraîcheur avec un seuil ; tests back et front verts. Chaque valeur
+garde date de la valeur, date de publication si elle existe, date de capture et source, dans un format
+que P26 pourra exporter en Parquet ; on n'écrit pas dans l'entrepôt dans cette vague.
+
+**En parallèle, priorité 1 de P26** : capturer chaque jour multiples de valorisation et volatilité
+implicite, positions et watchlist d'abord, table en ajout seul, sans écran.
+
+**Exécution** : le code des cinq sources avance en même temps, chacun dans sa copie du dépôt, à côté du
+pilote ; les fusions et mises en production se font **une source à la fois**, jamais dans les 10 minutes
+avant une minute de cron. Les lignes R127 à R132 sont tenues par une session locale (état EN COURS), pour
+que le moteur ne les prenne pas en double.
 
 ---
 

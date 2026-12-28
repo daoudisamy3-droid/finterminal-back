@@ -186,6 +186,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
     assert set(references()) == {
         "b3_market_cap",
         "b3_universe",
+        "bis",
         "cvm_bresil",
         "discovery_insiders",
         "discovery_market",

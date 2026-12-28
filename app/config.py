@@ -1334,6 +1334,12 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 #   place à une exécution manquée rattrapée le lendemain, et pas une de plus :
 #   servir un jour de bourse un cours vieux de cinq jours, c'est servir un faux
 #   chiffre plausible, exactement ce que le dépôt refuse ailleurs.
+# BRI (R129) : fichiers complets `data.bis.org/static/bulk/*_csv_col.zip`, trois
+# téléchargements par jour au plus (< 1,2 Mo). Aucun quota publié ni mesuré :
+# même prudence que `BUNDESBANK_LIMITER`, un appel par seconde.
+BIS_RATE_LIMIT_PER_SEC: float = 1.0
+BIS_RATE_BURST: int = 3
+
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
     # Rejoué sur 187 jours (`docs/phase0/saisie-fraicheur.md` §2) : 21 est le
@@ -1471,6 +1477,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # long trou attendu est un pont de quatre jours (5 jours mesurés au
     # 2026-12-28, Noël compris). Invariant : `min_interval_days` 0 < 1 < 7.
     "treasury_fiscal": 7,
+    # BRI (R129) : job QUOTIDIEN (`20 7 * * *`). Le seuil porte sur le jour de
+    # la VÉRIFICATION (`bis_series.checked_on`), jamais sur la dernière valeur :
+    # le fichier avait 6 jours au 2026-12-28, le crédit ~6 mois. Invariant :
+    # `min_interval_days` 1 <= cadence 1 < 3.
+    "bis": 3,
 }
 
 if FMP_API_KEY is None:

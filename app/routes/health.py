@@ -180,6 +180,7 @@ from app.db.models import (
     YahooLineWatch,
 )
 from app.db.models import EurostatObservation
+from app.db.models import BisSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -313,6 +314,9 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # ou CHANGÉE est arrivée, jamais le passage du cron — une source figée
     # vieillit donc ici. Entré EN MÊME TEMPS que la table et son job.
     "treasury_fiscal": TreasuryFiscalValue.captured_on,
+    # BRI (R129) : le jour de la VÉRIFICATION des séries, jamais la dernière
+    # valeur (crédit à ~6 mois). Entré EN MÊME TEMPS que les tables et le job.
+    "bis": BisSeries.checked_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

@@ -111,6 +111,7 @@ from app.db.models import (
     ValuationMultiplesCapture,
     YahooLineWatch,
 )
+from app.db.models import BisSeries
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -157,6 +158,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
     "eurostat_observations": EurostatObservation.captured_on,
     "treasury_fiscal": TreasuryFiscalValue.captured_on,
+    "bis": BisSeries.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

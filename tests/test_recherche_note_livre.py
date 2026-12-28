@@ -97,7 +97,9 @@ def test_marimo_reste_hors_de_l_image_servie_et_epingle():
 
 
 def test_l_application_n_importe_rien_de_la_recherche():
-    for chemin in (RACINE / "app").rglob("*.py"):
+    """`tests/test_railway_watch_paths.py` range `recherche/` hors de la
+    surveillance Railway sur cette garantie : ni le code servi ni les crons."""
+    for chemin in [*(RACINE / "app").rglob("*.py"), *(RACINE / "scripts").rglob("*.py")]:
         assert "recherche" not in re.findall(
             r"^\s*(?:from|import)\s+(\w+)", chemin.read_text(encoding="utf-8"), re.M
         ), chemin

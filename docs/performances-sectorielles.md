@@ -138,3 +138,47 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   chacune au seuil de 5 jours ; la ligne commune prend la plus vieille des
   deux, et une place jamais capturée interdit de dire « frais »
   (`venue_never_captured`).
+
+## P30 étape 2 — Royaume-Uni, le même calcul sur Londres (2026-12-28)
+
+`market=uk` : même route, mêmes outils, même forme de réponse ; place Yahoo
+`LSE`, calendrier XLON, livres. Le même job (`sector_markets`, cron
+`15 18 * * 1-5`) capture Paris, Xetra puis Londres.
+
+- **Mesure du 28/12** (12 appels, la finance passe 250 lignes) : 1 415
+  cotations, **920 retenues**, 299 émetteurs étrangers, 183 inconnues de
+  `universe` (35 Md GBP en pence), 10 sociétés britanniques cotées dans une
+  autre devise (`currency_not_local`), 3 doublons d'émetteur, 0 IOB, 4 sans
+  capitalisation. Londres était FERMÉE le 28/12 (jour férié qui remplace le
+  lendemain de Noël) : la séance des cours est le 24/12, et le job n'écrit
+  rien un jour fermé.
+- **Pence et livres.** Le cours est en `GBp` (918 lignes retenues) ou en `GBP`
+  (2), la capitalisation toujours en GBP. Une performance est un rapport de
+  deux cours de la même ligne : le facteur 100 s'annule ; une ligne qui change
+  d'unité entre deux captures est écartée (`price_unit_changed`), jamais
+  ré-échelonnée ; toute somme ne porte que des capitalisations en GBP.
+- **Autres devises** : Compass (CPG.L), InterContinental (IHG.L), la ligne
+  dollar de Diageo (DGED.L, DGE.L en pence est gardée), Baltic Classifieds,
+  Metlen… sont britanniques mais cotées en USD ou EUR : écartées et comptées.
+  Compass et IHG manquent donc à la Consommation discrétionnaire (≈ 87 Md USD,
+  capitalisation servie dans la devise de cotation).
+- **IOB** : Yahoo sert le carnet international sous `.IL`, hors de l'écran
+  `LSE` (champ `exchange` = `LSE` sur les 1 415). Le motif
+  `international_order_book` existe (code Yahoo `IOB`, suffixe `.IL` ou ligne
+  `universe` IOB) et vaut 0. Les 84 codes `0xxx.L` (lignes internationales en
+  dollars ou euros) tombent en `unknown_in_universe` (69) ou étrangères (15).
+- **Dépendances de la Couronne** (Jersey 25, Guernesey 27, île de Man 11) :
+  domiciles étrangers dans FinanceDatabase, donc écartées par la règle
+  actuelle (63 lignes, 37 Md GBP). Variante MESURÉE, non appliquée, à
+  arbitrer : comptées au Royaume-Uni, 974 retenues (+54, dont 9 cotées en
+  dollars ou euros passent en `currency_not_local`), Finance 215 → 235,
+  Énergie 49 → 57, Matériaux 101 → 113 ; les premières sociétés ne changent pas.
+- **Premières sociétés** : Rio Tinto 50 % des Matériaux (sous le seuil de
+  `top_over_half`, à 0,5 près), Shell 68 % de l'Énergie, AstraZeneca 61 % de la
+  Santé (`top_over_half`).
+- **Euros** : `value_eur` = (1 + `value`) × taux de début / taux de fin − 1,
+  taux = fixing de référence BCE `EXR.D.GBP.EUR.SP00.A` (livres pour un euro),
+  le dernier publié au plus tard à chaque séance et de moins de 5 jours ; les
+  deux fixings sont servis par horizon (`fx`). BCE muette : `value_eur` absente
+  avec `fx_unavailable`, jamais la valeur en livres recopiée. Le fixing (14:15
+  CET) précède la clôture de Londres : l'écart d'heure est assumé.

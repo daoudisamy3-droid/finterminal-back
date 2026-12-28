@@ -50,7 +50,7 @@ from app.services.sector_performance import (
 #: Marchés servis. `us` est la vue d'origine, servie par `sector_performance` ;
 #: `fr` et `de` (étape 2) sont un CALCUL sur les captures de la place de Paris
 #: et de Xetra.
-MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de")
+MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk")
 
 MEASURED_ON = "2026-12-28"
 
@@ -466,6 +466,10 @@ EXCLUSION_REASONS: tuple[str, ...] = (
     EXCLUDED_FOREIGN, EXCLUDED_DOMICILE_MISSING, EXCLUDED_UNKNOWN, EXCLUDED_DUPLICATE_ISIN,
     EXCLUDED_SHARE_CLASS,
 )
+#: Les motifs servis pour Londres : ceux de Paris et Xetra, plus deux.
+UK_EXCLUSION_REASONS: tuple[str, ...] = EXCLUSION_REASONS + (
+    "international_order_book", "currency_not_local",
+)
 
 MIN_COMPANIES = 5
 TOP_OVER_HALF = 0.5
@@ -530,6 +534,78 @@ DE_META: dict[str, Any] = {
     ),
 }
 
+# --- Étape 2, troisième pays : le Royaume-Uni, place de Londres (28/12/2026) ---
+#
+# Mesure du 28/12 sur l'écran Yahoo de la place `LSE` (12 appels, 1 415
+# cotations), rejouée contre ce que `universe` porte en production
+# (FinanceDatabase `LSE.csv`, commits bf0a6c1 puis 363c907 : 2 876 lignes
+# vivantes, comme le screener de production). Trois faits propres à Londres :
+#
+# - **le cours est en PENCE (`GBp`), la capitalisation en LIVRES (`GBP`)** :
+#   une performance est un rapport de deux cours de la même ligne, le facteur
+#   100 s'annule ; une somme ne porte que des capitalisations, toutes en GBP ;
+# - **des lignes cotent dans une autre devise** (106 en USD, 19 en EUR, 3 en
+#   JPY, 1 en DKK, 1 en SEK) : une société du pays cotée ainsi est écartée et
+#   comptée (`currency_not_local`), jamais convertie en silence ;
+# - **Yahoo ne marque aucune ligne IOB** sur cette place (champ `exchange` =
+#   `LSE` sur les 1 415, aucun symbole `.IL`) : le motif
+#   `international_order_book` existe et vaut 0 ce jour-là ; il se déclenche
+#   sur `exchange == "IOB"`, un symbole `.IL` ou une ligne `universe` IOB.
+#
+# Le domicile suit la règle actuelle (pays = `universe.country`) : Jersey,
+# Guernesey et l'île de Man sont des pays distincts dans FinanceDatabase, donc
+# leurs sociétés sont écartées comme étrangères tant qu'une décision ne les
+# compte pas au Royaume-Uni (`CROWN_DEPENDENCIES`, mesurées, pas appliquées).
+
+UK_VENUE = "LSE"
+UK_MIC = "XLON"
+UK_TZ = "Europe/London"
+UK_DOMICILE = "United Kingdom"
+UK_CURRENCY = "GBP"
+
+#: Les dépendances de la Couronne, telles que FinanceDatabase les écrit. Elles
+#: ne sont PAS comptées au Royaume-Uni : la liste sert la mesure à arbitrer.
+CROWN_DEPENDENCIES: tuple[str, ...] = ("Jersey", "Guernsey", "Isle of Man")
+
+EXCLUDED_IOB = "international_order_book"
+EXCLUDED_CURRENCY_NOT_LOCAL = "currency_not_local"
+
+UK_ATTACHMENT_EXCEPTIONS: dict[str, str] = {}
+
+UK_META: dict[str, Any] = {
+    "market_label": "Royaume-Uni",
+    "classification": "GICS",
+    "classification_note": FR_META["classification_note"],
+    "calendar_mic": UK_MIC,
+    "timezone": UK_TZ,
+    "venue": UK_VENUE,
+    "attachment_rule": (
+        "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée "
+        "pour le Royaume-Uni si son domicile (`universe.country`) est le "
+        "Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles "
+        "étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que "
+        "la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes "
+        "absentes de `universe` et doublons : exclus et comptés"
+    ),
+}
+
+#: La convention de change de la performance en euros (Londres seulement).
+UK_FX: dict[str, Any] = {
+    "currency": "GBP",
+    "source": "ecb_reference_rate",
+    "series": "EXR.D.GBP.EUR.SP00.A",
+    "max_age_days": 5,
+    "convention": (
+        "performance en livres convertie en euros par le fixing de référence BCE "
+        "(livres pour un euro) : le dernier fixing publié au plus tard à la séance "
+        "de début, et le dernier au plus tard à la séance de fin, chacun de moins "
+        "de cinq jours ; valeur en euros = (1 + valeur en livres) × taux de début "
+        "/ taux de fin − 1. Le fixing est arrêté à 14:15 CET, avant la clôture de "
+        "Londres (16:30) : l'écart d'heure est assumé"
+    ),
+}
+
+
 #: Les pays servis par calcul : la place, son domicile, ses exceptions et les
 #: phrases qui nomment le pays. Un pays de plus = une entrée ici.
 COUNTRY: dict[str, dict[str, Any]] = {
@@ -559,6 +635,35 @@ COUNTRY: dict[str, dict[str, Any]] = {
             "cotations en euros à Xetra : la valeur en devise locale et la valeur en "
             "euros sont la même, aucun taux de change n'entre dans le calcul ; une "
             "ligne cotée dans une autre devise est écartée et comptée (`currency_not_eur`)"
+        ),
+    },
+    "uk": {
+        **UK_META,
+        "domicile": UK_DOMICILE,
+        "currency": UK_CURRENCY,
+        "exceptions": UK_ATTACHMENT_EXCEPTIONS,
+        # Les devises de cotation de la livre : la pence (`GBp`, presque toutes
+        # les lignes) et la livre (`GBP`, deux lignes le 28/12). Un rendement se
+        # lit sur la même ligne, et une ligne qui change d'unité est écartée
+        # (`price_unit_changed`) : le facteur 100 n'est jamais appliqué.
+        "quote_currencies": ("GBp", "GBP"),
+        "currency_reason": EXCLUDED_CURRENCY_NOT_LOCAL,
+        "exclusion_reasons": UK_EXCLUSION_REASONS,
+        "fx": UK_FX,
+        "price_unit_note": (
+            "`price` des sociétés dans `price_unit` (GBp : pence, ou GBP) ; "
+            "`market_cap` et `market_cap_total` en GBP"
+        ),
+        "absent_reason": (
+            "aucune société retenue pour le Royaume-Uni dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cours en pence (GBp) à Londres, capitalisations en livres (GBP) : une "
+            "performance est un rapport de cours de la même ligne, le facteur 100 "
+            "s'annule, et toute somme porte des capitalisations en livres. Valeur "
+            "en livres (`value`) et en euros (`value_eur`, fixing BCE, convention "
+            "dans `fx_convention`) ; une société du pays cotée dans une autre devise "
+            "est écartée et comptée (`currency_not_local`)"
         ),
     },
 }
@@ -600,6 +705,19 @@ def attachment_reason(universe_row: dict[str, Any] | None, market: str = "fr") -
     if country == c["domicile"]:
         return None
     return EXCLUDED_DOMICILE_MISSING if not country else EXCLUDED_FOREIGN
+
+
+def is_iob(quote: dict[str, Any], universe_row: dict[str, Any] | None) -> bool:
+    """Une ligne du carnet international de Londres (IOB, certificats étrangers).
+
+    Trois marques, chacune suffit : le code place de Yahoo, le suffixe Yahoo
+    `.IL`, le code place de FinanceDatabase. Mesuré le 28/12 : aucune des 1 415
+    lignes de la place `LSE` n'en porte une (Yahoo sert l'IOB sous `.IL`, hors
+    de cet écran).
+    """
+    return (quote.get("exchange") == "IOB"
+            or str(quote.get("symbol") or "").endswith(".IL")
+            or (universe_row or {}).get("exchange") == "IOB")
 
 
 def _num(value: Any) -> float | None:
@@ -644,7 +762,8 @@ def capture_rows(
     """
     from app.services.yahoo_global_screener import market_cap_unit
 
-    venue = COUNTRY[market]["venue"]
+    country = COUNTRY[market]
+    venue = country["venue"]
     rows: dict[str, dict[str, Any]] = {}
     volumes: dict[str, float | None] = {}
     repeated: list[str] = []
@@ -661,6 +780,12 @@ def capture_rows(
             volumes[symbol] = _num(q.get("regularMarketVolume"))
             currency = q.get("currency")
             stamp = _num(q.get("regularMarketTime"))
+            reason = attachment_reason(u, market)
+            if "exclusion_reasons" in country and is_iob(q, u):
+                reason = EXCLUDED_IOB
+            elif (reason is None and "quote_currencies" in country
+                  and currency not in country["quote_currencies"]):
+                reason = country["currency_reason"]
             rows[symbol] = {
                 "session_date": session_date,
                 "venue": venue,
@@ -671,7 +796,7 @@ def capture_rows(
                 "sector_key": key,
                 "industry": (u or {}).get("industry"),
                 "domicile": (u or {}).get("country"),
-                "excluded_reason": attachment_reason(u, market),
+                "excluded_reason": reason,
                 "market_cap": _num(q.get("marketCap")),
                 "market_cap_unit": market_cap_unit(currency)[0],
                 "currency": currency,
@@ -755,6 +880,8 @@ def weighted_return(
     end_date: date,
     splits: dict[str, list[date]] | None = None,
     currency: str = FR_CURRENCY,
+    quote_currencies: tuple[str, ...] | None = None,
+    currency_reason: str = "currency_not_eur",
 ) -> dict[str, Any]:
     """Rendement de cours pondéré par la capitalisation de DÉBUT de période.
 
@@ -778,8 +905,8 @@ def weighted_return(
             excluded["no_price"] += 1
         elif s["price_unit"] != e["price_unit"]:
             excluded["price_unit_changed"] += 1
-        elif e["currency"] != currency:
-            excluded["currency_not_eur"] += 1
+        elif e["currency"] not in (quote_currencies or (currency,)):
+            excluded[currency_reason] += 1
         elif any(start_date < x <= end_date for x in (splits or {}).get(s["symbol"], [])):
             excluded["split_in_window"] += 1
         else:
@@ -809,6 +936,45 @@ def _top(members: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, float | 
     return {"symbol": top["symbol"], "name": top["name"], "weight": w}, total
 
 
+def fx_rate_on(fx: dict[str, float] | None, day: date, max_age_days: int = 5
+               ) -> tuple[date, float] | None:
+    """Le dernier fixing publié au plus tard à `day`, s'il a moins de `max_age_days`."""
+    best = None
+    for iso, rate in (fx or {}).items():
+        when = date.fromisoformat(iso)
+        fresh = when <= day and (day - when).days <= max_age_days and rate and rate > 0
+        if fresh and (best is None or when > best[0]):
+            best = (when, float(rate))
+    return best
+
+
+def to_eur(res: dict[str, Any], fx: dict[str, float] | None, conv: dict[str, Any],
+           start_date: date, end_date: date) -> dict[str, Any]:
+    """La valeur en euros d'un rendement en devise locale, et les deux fixings.
+
+    `fx` : `{date ISO: devise pour un euro}` (BCE). Valeur en euros =
+    (1 + valeur) × taux de début / taux de fin − 1. Un fixing manquant :
+    `value_eur` absente, avec sa raison, jamais la valeur locale recopiée.
+    """
+    res = dict(res)
+    if res.get("value") is None:
+        res.update(value_eur=None, value_eur_unavailable_reason=None, fx=None)
+        return res
+    a = fx_rate_on(fx, start_date, conv["max_age_days"])
+    b = fx_rate_on(fx, end_date, conv["max_age_days"])
+    if a is None or b is None:
+        res.update(value_eur=None, value_eur_unavailable_reason="fx_unavailable", fx=None)
+        return res
+    res.update(
+        value_eur=round((1.0 + res["value"]) * a[1] / b[1] - 1.0, 6),
+        value_eur_unavailable_reason=None,
+        fx={"source": conv["source"], "unit": f"{conv['currency']} pour 1 EUR",
+            "start_date": a[0].isoformat(), "start_rate": a[1],
+            "end_date": b[0].isoformat(), "end_rate": b[1]},
+    )
+    return res
+
+
 def _group_row(
     members: list[dict[str, Any]],
     group_of: Any,
@@ -820,7 +986,11 @@ def _group_row(
     splits: dict[str, list[date]],
     started: date,
     currency: str = FR_CURRENCY,
+    market: str = "fr",
+    fx: dict[str, float] | None = None,
 ) -> dict[str, Any]:
+    c = COUNTRY[market]
+    conv = c.get("fx")
     top, total = _top(members)
     n = len(members)
     end = {r["symbol"]: r for r in by_date[d] if r["excluded_reason"] is None}
@@ -844,9 +1014,15 @@ def _group_row(
             start = [r for r in by_date[ref]
                      if r["excluded_reason"] is None and group_of(r) == group]
             res = weighted_return(start, end, start_date=ref, end_date=d, splits=splits,
-                                  currency=currency)
+                                  currency=currency,
+                                  quote_currencies=c.get("quote_currencies"),
+                                  currency_reason=c.get("currency_reason", "currency_not_eur"))
+            if conv is not None:
+                res = to_eur(res, fx, conv, ref, d)
             res["unavailable_detail"] = None
             horizons[h] = res
+        if conv is not None and "fx" not in horizons[h]:
+            horizons[h].update(value_eur_unavailable_reason=None, fx=None)
     return {
         "method": "calcul",
         "companies_count": n,
@@ -901,7 +1077,7 @@ def _country_root(
             "listed": len(rows_d),
             "retained": len(retained),
             "excluded": {k: sum(1 for r in rows_d if r["excluded_reason"] == k)
-                         for k in EXCLUSION_REASONS},
+                         for k in c.get("exclusion_reasons") or EXCLUSION_REASONS},
             "retained_without_price": sum(1 for r in retained if r["price"] is None),
             "retained_without_market_cap": sum(
                 1 for r in retained if r["market_cap"] is None),
@@ -936,6 +1112,8 @@ def _country_data(market: str, d: date) -> dict[str, Any]:
         ),
         "currency": c["currency"],
         "currency_note": c["currency_note"],
+        **({"price_unit_note": c["price_unit_note"],
+            "fx_convention": dict(c["fx"])} if "fx" in c else {}),
         "min_companies": MIN_COMPANIES,
         "source": SCREENER_SOURCE,
         "source_note": (
@@ -950,11 +1128,13 @@ def build_country(
     dates: list[date],
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]] | None = None,
+    fx: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """La réponse `market=fr|de` : racine, puis un bloc `data` par secteur GICS.
+    """La réponse `market=fr|de|uk` : racine, puis un bloc `data` par secteur GICS.
 
     `dates` : toutes les séances capturées de la place ; `by_date` : les lignes
-    de D (la dernière) et des captures de référence. Aucun appel, aucune horloge.
+    de D (la dernière) et des captures de référence ; `fx` (Londres) : les
+    fixings BCE `{date ISO: livres pour un euro}`. Aucun appel, aucune horloge.
     """
     currency = COUNTRY[market]["currency"]
     dates = sorted(dates)
@@ -972,7 +1152,8 @@ def build_country(
             "gics_sector": label,
             "yahoo_sector_name": members[0]["yahoo_sector"],
             **_group_row(members, _sector_of, key, d=d, dates=dates, by_date=by_date,
-                         splits=splits or {}, started=dates[0], currency=currency),
+                         splits=splits or {}, started=dates[0], currency=currency,
+                         market=market, fx=fx),
         })
     return {"source": "database", **_country_root(market, dates, d, rows_d),
             "data": {**_country_data(market, d), "sectors": sectors}}
@@ -1000,10 +1181,11 @@ def build_country_detail(
     dates: list[date],
     by_date: dict[date, list[dict[str, Any]]],
     splits: dict[str, list[date]] | None = None,
+    fx: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Le détail d'un secteur : sa ligne, ses industries, puis ses sociétés."""
     currency = COUNTRY[market]["currency"]
-    full = build_country(market, dates, by_date, splits)
+    full = build_country(market, dates, by_date, splits, fx)
     dates = sorted(dates)
     d = dates[-1]
     members = [r for r in by_date[d]
@@ -1018,7 +1200,8 @@ def build_country_detail(
             "industry_unavailable_reason": "industry_missing_in_universe"
             if name == _INDUSTRY_UNKNOWN else None,
             **_group_row(sub, _industry_of, name, d=d, dates=dates, by_date=by_date,
-                         splits=splits or {}, started=dates[0], currency=currency),
+                         splits=splits or {}, started=dates[0], currency=currency,
+                         market=market, fx=fx),
         })
     industries.sort(key=lambda x: (-(x["market_cap_total"] or 0.0), x["industry"] or ""))
     companies = [
@@ -1062,11 +1245,41 @@ def build_fr_detail(
 
 
 __all__ = [
-    "COUNTRY", "DE_ATTACHMENT_EXCEPTIONS", "DE_META",
-    "EUROPE_ABSENT", "EUROPE_PANEL", "FR_ATTACHMENT_EXCEPTIONS", "FR_META",
-    "GICS_SECTORS", "ICB_SUPERSECTORS", "MARKETS", "META", "SEASONALITY_NOTE",
-    "WORLD_ABSENT", "WORLD_PANEL", "YAHOO_SCREENER_SECTORS", "attachment_reason",
-    "build", "build_country", "build_country_detail", "build_fr", "build_fr_detail",
-    "capture_rows", "issuer_key", "panel", "ref_capture",
-    "root_fields", "row_for", "settled", "symbols", "weighted_return",
+    "COUNTRY",
+    "CROWN_DEPENDENCIES",
+    "DE_ATTACHMENT_EXCEPTIONS",
+    "DE_META",
+    "EUROPE_ABSENT",
+    "EUROPE_PANEL",
+    "FR_ATTACHMENT_EXCEPTIONS",
+    "FR_META",
+    "GICS_SECTORS",
+    "ICB_SUPERSECTORS",
+    "MARKETS",
+    "META",
+    "SEASONALITY_NOTE",
+    "UK_EXCLUSION_REASONS",
+    "UK_FX",
+    "UK_META",
+    "WORLD_ABSENT",
+    "WORLD_PANEL",
+    "YAHOO_SCREENER_SECTORS",
+    "attachment_reason",
+    "build",
+    "build_country",
+    "build_country_detail",
+    "build_fr",
+    "build_fr_detail",
+    "capture_rows",
+    "fx_rate_on",
+    "is_iob",
+    "issuer_key",
+    "panel",
+    "ref_capture",
+    "root_fields",
+    "row_for",
+    "settled",
+    "symbols",
+    "to_eur",
+    "weighted_return",
 ]

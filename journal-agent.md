@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 04:35 UTC — pilote local (Opus) : F168-2 (portefeuille, points 4 à 6) → front#326
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-2a (back), donc ligne front : F168-2.
+- **Mesuré dans le back** : `totals.dividends_eur` ne somme que les lignes ouvertes (prod : 0,95 €, VOXR vendue 0,10 $ hors total) ; `/history` sert `complete` et `complete_points`, lus nulle part ; le Treynor est servi en fraction (sans × 100).
+- **Fait** : libellé « Dividendes perçus (lignes détenues) » + lignes vendues nommées en devise ; point rouge, légende et phrase sur les séances partielles ; Treynor en `fraction` (« +25,21 % »).
+- **Vérifié** : fixture de la vraie route `/history` (trou de 30 j : 135/149 complètes) et de `relative_block` (AAPL/SPY) ; 11 tests, 4 rouges avant ; build 0, 139/139 `check:*` 0, smoke 0.
+- **Au réveil suivant** : après fusion de front#326, PR back de la file (F168-2 LIVRÉ) ; ligne back ensuite : 3-2b.
+
 ## 2026-12-28 03:45 UTC — pilote local (Opus) : 3-2 découpée, 3-2a (les activités exclues MSCI et S&P) → #1432
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). Dernière livrée F168-1 (front), donc ligne back : 3-2.

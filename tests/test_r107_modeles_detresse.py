@@ -49,6 +49,10 @@ class _Temoin:
     def value(self, concept: str, year: int) -> Decimal | None:
         return self.vals.get(concept)
 
+    def reconstructed_value(self, concept: str, year: int) -> Decimal | None:
+        # D33 : aucun passif reconstruit dans ces exercices, tout est publié.
+        return None
+
 
 BASE = dict(assets=1000, assets_current=400, liabilities_current=200,
             operating_income=160, pretax_income=112, revenues=1200,

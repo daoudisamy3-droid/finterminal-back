@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 172 |
-| Outils MCP (`list_tools()`) | 149 |
-| Modules de `app/services/` | 209 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 21 |
-| Tables (`app/db/models.py`) | 48 |
-| Modules sans fiche de décision (`docs/*.md`) | 19 |
+| Routes HTTP | 173 |
+| Outils MCP (`list_tools()`) | 150 |
+| Modules de `app/services/` | 211 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 22 |
+| Tables (`app/db/models.py`) | 49 |
+| Modules sans fiche de décision (`docs/*.md`) | 21 |
 
 ## Routes HTTP
 
@@ -41,6 +41,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/eu/curve` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/dashboard` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/series/{series_key}` | GET | `app.routes.macro` |
+| `/api/v1/macro/eurostat/{indicator}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings/{meeting_date}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings` | GET | `app.routes.macro` |
 | `/api/v1/macro/geopolitical-risk` | GET | `app.routes.macro` |
@@ -216,6 +217,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_eu_curve` | `app.mcp_tools_data` |
 | `macro_eu_dashboard` | `app.mcp_tools_data` |
 | `macro_eu_series` | `app.mcp_tools_data` |
+| `macro_eurostat` | `app.mcp_tools_data` |
 | `macro_fed_holdings` | `app.mcp_tools_data` |
 | `macro_fomc_documents` | `app.mcp_tools_data` |
 | `macro_fomc_meetings` | `app.mcp_tools_data` |
@@ -406,6 +408,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eur_equivalent` |
 | `app.services.euro_curve` |
 | `app.services.euro_curve_service` |
+| `app.services.eurostat` |
+| `app.services.eurostat_read` |
 | `app.services.event_study` |
 | `app.services.exchange_sessions` |
 | `app.services.exclusion_ingest` |
@@ -580,6 +584,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `revenue_segments` | `revenue_segments` | `0 5 * * 1` | railway |
 | `tenk_sections` | `tenk_sections` | `0 5 * * 6` | railway |
 | `valuation_multiples` | `valuation_multiples_capture` | `40 22 * * 1-5` | railway |
+| `eurostat` | `eurostat_observations` | `30 10 * * *` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -601,6 +606,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `compliance_override` | `ComplianceOverride` |
 | `cvm_financial_metrics` | `CvmFinancialMetrics` |
 | `discovery_metrics` | `DiscoveryMetrics` |
+| `eurostat_observations` | `EurostatObservation` |
 | `exclusion_entry` | `ExclusionEntry` |
 | `exclusion_match` | `ExclusionMatch` |
 | `exclusion_source_state` | `ExclusionSourceState` |
@@ -646,6 +652,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
+| `app.services.eurostat` | — |
+| `app.services.eurostat_read` | — |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |

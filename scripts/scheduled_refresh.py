@@ -92,6 +92,7 @@ from app.db.models import (
     AnalystEstimatesCapture,
     CvmFinancialMetrics,
     DiscoveryMetrics,
+    EurostatObservation,
     ExclusionSourceState,
     FailsToDeliverFile,
     FinancialMetrics,
@@ -153,6 +154,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
     "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
+    "eurostat_observations": EurostatObservation.captured_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

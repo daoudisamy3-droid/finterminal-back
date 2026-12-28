@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 09:45 UTC — pilote local (Opus, relance après escalade) : F171-1 (audit d'affichage, Z1-7 à Z1-11) → front#330
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, ticket `#1441` sans réponse (20-2 ne l'attend pas). Dernière livrée 20-0 (back) → première ligne `F…` `PRÊT` : F171 (25 constats, « par lots de cinq au plus ») → lot 1.
+- **Mesuré au MCP** : EOG `implied_volatility` sert des strikes call et put différents sur 15 échéances sur 15 (17/12/2027 : 150 / 135) — Z1-9 atteint sur une ligne détenue ; NESN.SW `pair_consistent: false` ; NOVO-B.CO refusé 404 sur la forme du symbole ; 20 symboles aux exclusions, aucun doublon d'une même source (Z1-10 reste incertain).
+- **Fait** : phrase « paiement avant détachement » dans Dates clés ; refus des alertes par `refusalView` ; `strikeCellText` ; « sur N listes » lu dans `sources_hit` ; `netAssetsShareText` (« 0,004 % »).
+- **Vérifié** : 12 tests, 10 rouges avant ; build 0, 139 `check:*` à 0, smoke 105/105. Passe des `check:*` coupée une fois par la limite de 10 min de l'outil (`check:unit` = 551 s) : relancée sur les 9 restants.
+- **Reste** : après fusion de front#330, PR back qui découpe F171 (F171-1 `LIVRÉ` `front#330`, F171-2… `PRÊT` avec les 20 constats restants) dans `chantiers.md` et `etat-chantiers.json`.
+- **Au réveil suivant** : la PR back de tenue F171-1 si front#330 est fusionnée ; puis alternance → ligne back : 20-2 (contrôle des clôtures).
+
 ## 2026-12-28 08:50 UTC — pilote local (Sonnet) : 20-0 (conclure la mesure TwelveData) → #1442
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F170 (front) → première ligne back `PRÊT` : 20-0.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 06:45 UTC — pilote local (Opus) : F169 (fiche action, performance et en-tête) → front#328
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-3b (back) → première ligne `F…` `PRÊT` : F169.
+- **Fait** : tableau de performance nommé « cours corrigés » d'après `adjustment_rule` ; « 3 ans »/« 5 ans » à « — » quand l'historique ne couvre pas la fenêtre (tolérance 7 j) ; raison sous la croissance du CA quand `Total Revenue` est absente ; excès breadth en « pt » ; en-tête `formatSignedCurrency` et « Mis à jour » lu dans `priced_at`.
+- **Mesuré** : `source_adj_close` sur EOG, RIO, VOXR (MCP) ; CRWV servi depuis le 28/03/2025 (vraie route, gel neuf) ; EOG `Total Revenue` absent en prod le 28/12 ; cotations yfinance sans `timestamp`.
+- **Vérifié** : 13 tests dont 8 rouges avant ; build 0, 139/139 `check:*` à 0, smoke 0. CI front en file à 06:44.
+- **Au réveil suivant** : si front#328 fusionnée, PR back F169 `LIVRÉ` `front#328` ; puis alternance → ligne back (3-3c, ou 20-0).
+
 ## 2026-12-28 06:20 UTC — pilote local (Opus) : 3-3b (clause `exclude_activities` sur `/screener`) → #1437
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F168-3 (front) → ligne back 3-3b.

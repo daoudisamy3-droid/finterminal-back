@@ -7,7 +7,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 171 |
 | Outils MCP (`list_tools()`) | 148 |
-| Modules de `app/services/` | 206 |
+| Modules de `app/services/` | 207 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 47 |
 | Modules sans fiche de décision (`docs/*.md`) | 17 |
@@ -508,6 +508,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sector_detail` |
 | `app.services.sector_distribution` |
 | `app.services.sector_performance` |
+| `app.services.shariah_activities` |
 | `app.services.shariah_ratios` |
 | `app.services.shelf_registration` |
 | `app.services.short_interest` |

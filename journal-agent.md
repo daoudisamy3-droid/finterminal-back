@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 05:55 UTC — pilote local (Opus) : F168-3 LIVRÉ dans la file → #1436
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte (back ni front). front#327 fusionnée par le pilote à 05:33 UTC (`7d621c2`), la file la disait encore `PRÊT`.
+- **Fait** : F168-3 `LIVRÉ` `front#327` dans `chantiers.md` et `etat-chantiers.json` (lots livrés 591 → 592) ; F168 close.
+- **Vérifié** : `format_etat_chantiers --check` d'accord, 23 tests de la file passés ; CI #1436 : `etat` vert, `pytest` sauté (pas de code). À fusionner par le pilote.
+- **Non relu** : la page `/portefeuille/fiscalite` en ligne — MCP FinTerminal en 503 à 05:45 UTC ; le test navigateur du pilote fait foi.
+- **Au réveil suivant** : dernière livrée = F168-3 (front), donc ligne back : 3-3b (clause `exclude_activities` sur `/screener`).
+
 ## 2026-12-28 05:40 UTC — pilote local (Opus) : 3-3 découpée, 3-3a (vocabulaire servi par `/screener`) → #1435
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR back ; front#327 (F168-3) ouverte par le réveil précédent, CI en cours. Ligne back : 3-3.

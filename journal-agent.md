@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 00:06 UTC — pilote local (Opus) : 3-1 découpée, 3-1a (le calcul des ratios charia) → #1429
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Dernière livrée F173 (front), donc ligne back : 3-1.
+- **PDF relus** : ni MSCI (p. 6) ni S&P (p. 7) ne disent si les loyers entrent dans la dette ; S&P muet sur moins de 36 mois (MSCI M-Series moyenne les mois disponibles, autre série) → `null` nommé.
+- **Fait** : `app/services/shariah_ratios.py` pur, MSCI (actif total) et S&P (capitalisation 36 mois) côte à côte, position par ratio face au seuil publié, aucun statut d'ensemble ; fiche `docs/filtre-sectoriel-charia.md`.
+- **Mesuré** : les 11 titres du gel 3-0 redonnent le tableau §2.1 ; RIO 19,31 → 19,46 % une fois la pointe écartée (effet 0,776 %) ; sonde 3-0 importe la règle, sortie identique.
+- **Non relu au MCP** : connecteur en 503 ; rien n'est encore servi par l'API.
+- **Au réveil suivant** : ligne front (alternance), puis 3-1b (route, outil MCP, lecture `get_shares_full` à ajouter au service).
+
 ## 2026-12-28 00:05 UTC — pilote local (Opus) : F173 passée LIVRÉ dans la file → #1428
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). `front#324` (F173) fusionnée le 27/12 à 23:36 UTC, `verifier` vert : sa ligne restait `EN COURS`.

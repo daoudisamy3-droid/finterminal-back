@@ -2952,6 +2952,51 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
 
     @server.tool()
+    async def markets_index_detail(
+        symbol: Annotated[
+            Literal[
+                "^GSPC", "^IXIC", "^DJI", "^RUT", "^FCHI", "^GDAXI", "^FTSE",
+                "^STOXX50E", "^N225", "^HSI", "^KS11", "^AXJO",
+            ],
+            Field(description="Indice de cours (^GSPC : S&P 500). ^VIX n'en est pas un."),
+        ],
+    ) -> dict[str, Any]:
+        """Un indice de cours sur tout son historique : courbe, rendements glissants, baisses, saisons.
+
+        Le pas suivant après `markets_indices`, pour UN des douze indices de
+        cours. Profondeur réelle : `^GSPC` remonte à **1928**, `^N225` à 1965,
+        `^AXJO` à 1992. Même forme que `markets_sector_detail` et même moteur.
+
+        **LA BASE N'EST PAS CELLE DES ETF SECTORIELS**, et c'est le piège de
+        cette famille : un indice de cours est servi « cours de l'indice,
+        **dividendes non réinvestis** ». Le total return du S&P 500 est une
+        AUTRE série (`^SP500TR`), que cet outil ne sert pas. Mesuré avant
+        d'écrire la route : 24 850 séances comparées entre clôture ajustée et
+        non ajustée sur `^GSPC`, **0 écart** — il n'y a rien à ajuster.
+
+        `level` (base 100 à la première séance), `monthly_returns` et
+        `rolling_returns` (1, 3, 5 et 10 ans, annualisés) sont MENSUELS ;
+        `drawdown` est calculé sur les séances et sa courbe est hebdomadaire.
+        Mois ENTIERS seulement, le mois en cours à part (`running_month`).
+
+        **`rolling_returns` ne sert PAS tous ses points** : une fin d'année
+        civile par point, plus le mois le plus récent — `sampling` le dit et
+        `months_computed` donne le compte réel. Les cinq statistiques (min,
+        médiane, max, négatifs, latest) restent calculées sur TOUS les mois :
+        le pire rendement à dix ans lu sur 97 décembres n'est pas le pire des
+        1 066 mois. Sans cet échantillonnage, `^GSPC` pèse 172 922 octets.
+
+        Les fenêtres glissantes se CHEVAUCHENT : 300 points sur 5 ans ne sont
+        pas 300 observations indépendantes. `seasonality` porte sa note : six
+        indices sur douze s'écartent du hasard au seuil de 5 %, mais ces douze
+        essais ne sont pas indépendants — les indices bougent ensemble.
+
+        Environ 93 Ko au plus lourd (`^GSPC`), sous le plafond de 200 Ko.
+        AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
+        """
+        return await relay_get(f"/api/v1/markets/indices/{symbol.lstrip('^')}")
+
+    @server.tool()
     async def markets_industry_recessions() -> dict[str, Any]:
         """Douze industries américaines pendant les récessions, l'écart au marché.
 

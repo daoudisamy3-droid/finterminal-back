@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 169 |
-| Outils MCP (`list_tools()`) | 146 |
-| Modules de `app/services/` | 203 |
+| Routes HTTP | 170 |
+| Outils MCP (`list_tools()`) | 147 |
+| Modules de `app/services/` | 205 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 47 |
-| Modules sans fiche de décision (`docs/*.md`) | 16 |
+| Modules sans fiche de décision (`docs/*.md`) | 17 |
 
 ## Routes HTTP
 
@@ -64,6 +64,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/forex` | GET | `app.routes.markets` |
 | `/api/v1/markets/french-industries/{division}` | GET | `app.routes.discovery` |
+| `/api/v1/markets/indices/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/indices` | GET | `app.routes.markets` |
 | `/api/v1/markets/industries/{key}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/industry-recessions` | GET | `app.routes.discovery` |
@@ -234,6 +235,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_esef_filings` | `app.mcp_tools_data` |
 | `markets_forex` | `app.mcp_tools_data` |
 | `markets_french_industries` | `app.mcp_tools_data` |
+| `markets_index_detail` | `app.mcp_tools_data` |
 | `markets_indices` | `app.mcp_tools_data` |
 | `markets_industry_recessions` | `app.mcp_tools_data` |
 | `markets_industry` | `app.mcp_tools_data` |
@@ -434,6 +436,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.halal_etf_costs` |
 | `app.services.halal_status` |
 | `app.services.holders` |
+| `app.services.index_detail` |
 | `app.services.industry_recessions` |
 | `app.services.industry_reference` |
 | `app.services.info_amounts` |
@@ -449,6 +452,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.macro_prewarm` |
 | `app.services.macro_regime` |
 | `app.services.market_cap_basis` |
+| `app.services.market_detail` |
 | `app.services.market_news` |
 | `app.services.market_session` |
 | `app.services.markets_enrichment` |
@@ -634,6 +638,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_sanity` | — |
+| `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |

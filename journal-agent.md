@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 02:30 UTC — pilote local (Sonnet) : F168-1 livrée dans la file, F168 découpée → #1431
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR back ouverte. `front#325` (F168-1) fusionnée à 02:05 UTC par le pilote : étape = la PR back de clôture.
+- **Fait** : F168-1 `LIVRÉ` (`front#325`, `c520ee5`) ; reste de F168 découpé en F168-2 (points 4 à 6 : dividendes des lignes vendues, courbe sans marque, Treynor) et F168-3 (points 7 à 10), `PRÊT`. Compteurs régénérés : lots 587/638.
+- **Vérifié** : `format_etat_chantiers --check` d'accord, 49 tests de cohérence verts ; CI de la PR : `etat` success, `pytest` ignoré (docs seules). Non fusionnée (pilote).
+- **Au réveil suivant** : ligne back (alternance) : 3-2 (tables des activités exclues, MSCI p. 4-5 et S&P p. 6) ; la ligne front suivante sera F168-2.
+
 ## 2026-12-28 01:25 UTC — pilote local (Opus) : 3-1b, les ratios charia servis (route et outil MCP) → #1430
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. `front#325` (F168-1) ouverte, `verifier` en cours : laissée au pilote. Dernière livrée 3-1a (back) mais F168-1 déjà en vol, donc ligne back prévue : 3-1b.

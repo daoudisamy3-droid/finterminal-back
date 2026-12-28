@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 07:06 UTC — pilote local (Opus) : F169 passée `LIVRÉ` → #1438
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte (back et front). front#328 fusionnée à 06:55 UTC.
+- **Fait** : PR back de tenue seule, F169 `LIVRÉ` `front#328` dans `chantiers.md` et `etat-chantiers.json` (lots livrés 593 → 594, `--check` vert).
+- **Vérifié** : CI `etat` verte, `pytest` sauté (docs seules). Non relu au MCP : connecteur FinTerminal en 503 pendant tout le réveil.
+- **Au réveil suivant** : #1438 fusionnée par le pilote ; alternance → ligne back : 3-3c (vérification sur la fiche, screener mondial), sinon 20-0.
+
 ## 2026-12-28 06:45 UTC — pilote local (Opus) : F169 (fiche action, performance et en-tête) → front#328
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-3b (back) → première ligne `F…` `PRÊT` : F169.

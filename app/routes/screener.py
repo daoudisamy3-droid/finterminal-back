@@ -90,6 +90,12 @@ from app.models.universe import (
 )
 from app.services.market_cap_basis import capitalisation_basis
 from app.services.discovery_metrics import SIC_DIVISIONS
+from app.services.shariah_activities import (
+    FINANCEDATABASE_LABELS,
+    REVENUE_TOLERANCE,
+    SOURCES as ACTIVITY_SOURCES,
+    labels_naming,
+)
 from app.services.fama_french import (
     FF48_INDUSTRIES,
     FF48_SOURCE,
@@ -1008,6 +1014,126 @@ async def count_total_and_scope(
     return total, None
 
 
+# --- Lot 3-3b : écarter les industries que MSCI ou S&P excluent --------------
+#
+# UNE méthodologie par appel, jamais les deux mêlées : leurs listes d'activités
+# diffèrent (S&P ne cite ni la défense ni les hôtels, `docs/filtre-sectoriel-
+# charia.md` 3-2a). Seule la portée `whole` est retirée — le libellé NE désigne
+# que l'activité exclue (`Banks`, `Tobacco`). Une portée `part` (`Beverages`,
+# `Hospitality & Leisure`) regroupe l'activité avec d'autres : la retirer
+# écarterait les sodas avec l'alcool. Elle reste, et elle est COMPTÉE.
+#
+# Une ligne sans industrie, ou d'un libellé hors du vocabulaire, reste aussi :
+# `industry NOT IN (…)` vaut `UNKNOWN` sur `NULL`, d'où le `IS NULL` explicite —
+# sans lui, une absence de classement deviendrait une exclusion, la règle MSCI
+# (p. 4) que le dépôt refuse (`null ≠ 0`).
+ACTIVITY_METHODOLOGIES = ("msci", "sp")
+ACTIVITY_VOCABULARY = "financedatabase"
+
+
+def activity_labels(methodology: str) -> tuple[list[str], list[str]]:
+    """Les libellés retirés (`whole`) et ceux gardés mais nommés (`part` seul)."""
+    whole = labels_naming(ACTIVITY_VOCABULARY, methodology, "whole")
+    part = [
+        label for label in labels_naming(ACTIVITY_VOCABULARY, methodology, "part")
+        if label not in whole
+    ]
+    return whole, part
+
+
+def activity_exclusion_clause(methodology: str) -> ColumnElement[bool]:
+    """La clause WHERE qui retire les industries `whole` de `methodology`."""
+    whole, _part = activity_labels(methodology)
+    return or_(Universe.industry.is_(None), Universe.industry.not_in(whole))
+
+
+async def activity_exclusion_counts(
+    session: AsyncSession,
+    methodology: str,
+    *,
+    scope: list[ColumnElement[bool]],
+) -> dict[str, Any]:
+    """Le bloc servi : ce que la clause a retiré, et ce qu'elle a gardé sans savoir.
+
+    UNE requête, sur le périmètre SANS la clause (filtres catégoriels et
+    bornes) : le compte des retirées ne se lit pas sur une réponse qui les a
+    déjà ôtées. Les quatre comptes de « gardées » se lisent sur le même
+    parcours, par `FILTER`, comme `count_total_and_scope`.
+    """
+    whole, part = activity_labels(methodology)
+    industry = Universe.industry
+    row = (
+        await session.execute(
+            select(
+                func.count().filter(industry.in_(whole)).label("removed"),
+                func.count().filter(industry.in_(part)).label("part"),
+                func.count().filter(industry.is_(None)).label("no_industry"),
+                func.count()
+                .filter(
+                    industry.is_not(None),
+                    industry.not_in(sorted(FINANCEDATABASE_LABELS)),
+                )
+                .label("unknown"),
+            )
+            .select_from(Universe)
+            .outerjoin(FinancialMetrics, METRICS_JOIN)
+            .outerjoin(CvmFinancialMetrics, CVM_JOIN)
+            .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
+            .where(*scope)
+        )
+    ).one()
+    return activity_exclusion_block(
+        methodology,
+        removed=row.removed,
+        kept_part=row.part,
+        kept_without_industry=row.no_industry,
+        kept_label_not_in_vocabulary=row.unknown,
+    )
+
+
+def activity_exclusion_block(
+    methodology: str,
+    *,
+    removed: int,
+    kept_part: int,
+    kept_without_industry: int,
+    kept_label_not_in_vocabulary: int,
+) -> dict[str, Any]:
+    """La forme servie, séparée de la requête pour se tester sans base."""
+    whole, part = activity_labels(methodology)
+    return {
+        "methodology": methodology,
+        "source": ACTIVITY_SOURCES[methodology],
+        "vocabulary": ACTIVITY_VOCABULARY,
+        "column": "universe.industry",
+        "labels_removed": whole,
+        "labels_kept_part": part,
+        "rows_removed": removed,
+        "rows_kept_part": kept_part,
+        "rows_kept_without_industry": kept_without_industry,
+        "rows_kept_label_not_in_vocabulary": kept_label_not_in_vocabulary,
+        "revenue_tolerance": REVENUE_TOLERANCE,
+        "not_served": {
+            "overall_status": (
+                "an industry label classifies; the 5% revenue tolerance, the "
+                "financial ratios and the review history decide, none of which "
+                "is read here"
+            ),
+            "published_exceptions": (
+                "Islamic financial institutions (MSCI p. 4, S&P p. 6) and hotels "
+                "in predominantly Islamic countries (MSCI p. 5, note 7) are "
+                "exempt; an industry label cannot tell them apart, so they are "
+                "removed with the rest of their industry"
+            ),
+            "kept_rows": (
+                "a kept row is NOT compliant: its label names no listed activity "
+                "as its whole business, or names one among others (`part`), or "
+                "is missing"
+            ),
+        },
+    }
+
+
 def financial_filters_coverage(
     applied: list[str],
     rows_without_metrics: int | None = None,
@@ -1193,6 +1319,19 @@ async def screen(
             "`ff48_industries` dans `/options`. Dérivée du code SIC de la SEC."
         ),
     ),
+    exclude_activities: str | None = Query(
+        None,
+        pattern="^(msci|sp)$",
+        description=(
+            "Retire les industries que la liste d'activités exclues de `msci` "
+            "(MSCI Islamic, p. 4-5) ou de `sp` (S&P Shariah, p. 6-7) désigne EN "
+            "ENTIER (banques, assurance, tabac…). Une seule méthodologie, jamais "
+            "les deux mêlées. Les industries mixtes (`Beverages`), les lignes "
+            "sans industrie et les libellés inconnus RESTENT, et le bloc "
+            "`activity_exclusion` les compte : une ligne gardée n'est pas "
+            "conforme. La tolérance de 5 % du revenu n'est pas calculée."
+        ),
+    ),
     sort: str | None = Query(
         None, description=f"Tri sur une métrique : {', '.join(sorted(ALL_SORTABLE))}"
     ),
@@ -1329,8 +1468,18 @@ async def screen(
             "min_net_income_cagr_3y": min_net_income_cagr_3y,
     }
     metric_filters = build_metric_filters(metric_bounds)
-    filters = categorical + metric_filters
     applied_financial = sorted(k for k, v in metric_bounds.items() if v is not None)
+
+    # Le compte des retirées se lit AVANT la clause, sur le même périmètre ;
+    # la clause rejoint ensuite les catégoriels, donc le total, la page et
+    # `rows_without_metrics_in_scope` portent tous sur ce qui reste.
+    activity_exclusion = None
+    if exclude_activities is not None:
+        activity_exclusion = await activity_exclusion_counts(
+            session, exclude_activities, scope=categorical + metric_filters
+        )
+        categorical = categorical + [activity_exclusion_clause(exclude_activities)]
+    filters = categorical + metric_filters
 
     total, rows_without_metrics = await count_total_and_scope(
         session, categorical=categorical, metric_filters=metric_filters
@@ -1388,6 +1537,7 @@ async def screen(
         financial_filters=financial_filters_coverage(
             applied_financial, rows_without_metrics, non_us_market_cap
         ),
+        activity_exclusion=activity_exclusion,
         **discovery,
     )
 

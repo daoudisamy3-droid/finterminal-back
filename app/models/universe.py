@@ -534,6 +534,10 @@ class ScreenerResponse(BaseModel):
     # métriques viennent des companyfacts SEC. Détail et raison :
     # `app/routes/screener.financial_filters_coverage`.
     financial_filters: dict[str, Any] | None = None
+    # Lot 3-3b : présent seulement avec `exclude_activities`. Ce que la clause a
+    # retiré, et ce qu'elle a GARDÉ sans pouvoir trancher (industries mixtes,
+    # sans industrie, libellé inconnu) — `app/routes/screener.activity_exclusion_block`.
+    activity_exclusion: dict[str, Any] | None = None
 
 
 class MetricBounds(BaseModel):

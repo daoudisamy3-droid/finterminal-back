@@ -201,7 +201,9 @@ def test_the_screener_exposes_every_parameter_of_the_route(tools: dict):
 
     # 36 depuis R62-1 : `ff48` (industrie Fama-French) ajouté à la route ET à
     # l'outil — un filtre de la route absent de l'outil serait inatteignable.
-    assert len(props) == 36
+    # 37 depuis 3-3b : `exclude_activities`, même raison.
+    assert len(props) == 37
+    assert props["exclude_activities"]["anyOf"][0]["enum"] == ["msci", "sp"]
     for expected in ("sector", "min_roe", "max_roe", "sort", "order", "limit", "offset"):
         assert expected in props
     # Les treize filtres de découverte, nommés un par un : un paramètre ajouté

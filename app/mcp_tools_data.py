@@ -2491,6 +2491,7 @@ def register(server: FastMCP) -> None:
         sic: int | None = None,
         sic_division: str | None = None,
         ff48: str | None = None,
+        exclude_activities: Literal["msci", "sp"] | None = None,
         sort: str | None = None,
         order: str = "desc",
         limit: int = 50,
@@ -2645,6 +2646,17 @@ def register(server: FastMCP) -> None:
         rangé dans aucune industrie nommée). Libellés et comptes dans
         `screener_options` (`ff48_industries`).
 
+        `exclude_activities` ("msci" ou "sp", jamais les deux mêlées) RETIRE
+        les industries dont le libellé désigne EN ENTIER une activité exclue
+        par la méthodologie publiée (banques, assurance, crédit, tabac ; les
+        hôtels côté MSCI seul). Ce n'est PAS un filtre de conformité : les
+        industries mixtes (`Beverages`, `Hospitality & Leisure`), les lignes
+        sans industrie et les libellés inconnus RESTENT, et le bloc
+        `activity_exclusion` de la réponse les compte (`rows_kept_part`,
+        `rows_kept_without_industry`, `rows_kept_label_not_in_vocabulary`) à
+        côté de `rows_removed`. La tolérance de 5 % du revenu et les ratios
+        financiers ne sont pas lus ici (`ticker_shariah_ratios` pour ceux-ci).
+
         SIX DATES DE SNAPSHOT EN PLUS dans la réponse (`market_snapshot_date`,
         `quality_snapshot_date`, `classification_snapshot_date`,
         `insider_snapshot_date`, `cvm_snapshot_date`, `cvm_source_snapshot`) :
@@ -2693,6 +2705,7 @@ def register(server: FastMCP) -> None:
             "sic": sic,
             "sic_division": sic_division,
             "ff48": ff48,
+            "exclude_activities": exclude_activities,
             "sort": sort,
         }
         # `None` retiré plutôt que transmis : un `sector=None` en query string

@@ -191,3 +191,25 @@ Mesuré le 2026-12-28 au MCP avant d'écrire la clause de 3-3b
   n'est pas un « conforme ».
 - Ce lot ne touche à aucune route : la clause est 3-3b, la vérification sur la
   fiche pour le screener mondial 3-3c.
+
+## 3-3b — la clause de `/screener`
+
+`exclude_activities=msci` ou `sp` sur `/screener` et l'outil `screener`
+(`app/routes/screener.py`, `activity_exclusion_clause`).
+
+- **Seule la portée `whole` est retirée**, une méthodologie à la fois (toute
+  autre valeur : 422 avant la base). `part` regroupe l'activité avec d'autres :
+  retirer `Beverages` écarterait Coca-Cola (KO) avec les brasseurs.
+- **Ce qui reste est compté, pas blanchi** : bloc `activity_exclusion` —
+  `rows_removed`, `rows_kept_part`, `rows_kept_without_industry`,
+  `rows_kept_label_not_in_vocabulary`. Comptés sur le périmètre de la requête
+  (filtres et bornes compris), avant la clause, en une requête `FILTER`.
+- **`industry IS NULL OR industry NOT IN (…)`** : sans le premier terme,
+  `NULL NOT IN` vaut `UNKNOWN` et une ligne non classée tombait — l'exclusion
+  par défaut d'information de MSCI (p. 4), que le dépôt ne reprend pas.
+- **Non servi, et dit** : la tolérance de 5 % du revenu, les ratios
+  (`ticker_shariah_ratios`), les exceptions publiées (institutions financières
+  islamiques, MSCI p. 4 et S&P p. 6 ; hôtels des pays à majorité musulmane,
+  MSCI p. 5 note 7), qu'un libellé ne distingue pas.
+- Attendu sur le périmètre US par défaut (mesure 3-3a) : 2 337 lignes retirées
+  côté MSCI, 2 292 côté S&P — à relire au MCP après déploiement.

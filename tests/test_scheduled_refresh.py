@@ -855,6 +855,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (P26, R132). Premier passage
     # attendu le lundi 2026-12-28 a 22:40 UTC si le service existe.
     "valuation_multiples": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (P24 / R130). Premier passage
+    # attendu le 2026-12-29 à 10:30 UTC.
+    "eurostat": date(2026, 12, 28),
 }
 
 

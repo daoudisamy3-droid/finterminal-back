@@ -1530,3 +1530,63 @@ async def pink_sheet_series(
             "definitions_joined_to_series": False,
         },
     }
+
+
+# --- Eurostat par pays (lot P24, R130) ---------------------------------------
+from app.services import eurostat as eurostat_module
+from app.services import eurostat_read
+
+
+@router.get("/eurostat/{indicator}")
+async def macro_eurostat(
+    indicator: str,
+    geo: str | None = Query(
+        None,
+        description=(
+            "Zones dont servir l'historique, codes Eurostat séparés par des "
+            f"virgules (FR,DE,EA21), au plus {eurostat_read.MAX_GEOS}. Sans "
+            "`geo` : la dernière valeur de chaque zone seulement."
+        ),
+    ),
+    start: str | None = Query(
+        None,
+        pattern=r"^\d{4}-(\d{2}|Q[1-4])$",
+        description="Première période de l'historique (AAAA-MM ou AAAA-Qn).",
+    ),
+) -> dict[str, Any]:
+    """Inflation, chômage, PIB ou production industrielle par pays, lus dans la base.
+
+    Jamais d'appel à Eurostat à la requête : le job `eurostat` écrit chaque
+    jour. Indicateur inconnu → 400. Aucune ligne → 200 `no_rows` ; base
+    injoignable → 200 `store_unreachable`. « Source : Eurostat ».
+    """
+    key = indicator.lower()
+    if key not in eurostat_module.INDICATORS:
+        raise HTTPException(
+            400,
+            f"indicateur inconnu : {indicator}. Valides : "
+            + ", ".join(eurostat_module.INDICATORS),
+        )
+    geos = None
+    if geo:
+        geos = list(dict.fromkeys(g.strip().upper() for g in geo.split(",") if g.strip()))
+        if len(geos) > eurostat_read.MAX_GEOS:
+            raise HTTPException(
+                422, f"{len(geos)} zones demandées, {eurostat_read.MAX_GEOS} au plus."
+            )
+    unavailable = {"source": "none", "data": None, "attribution": eurostat_module.ATTRIBUTION}
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return {**unavailable, "unavailable_reason": "store_unreachable"}
+    try:
+        async with factory() as session:
+            data = await eurostat_read.read_indicator(
+                session, key, geos=geos, start=start,
+                today=eurostat_read.today_utc(),
+            )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/eurostat/%s indisponible : %s", key, type(exc).__name__)
+        return {**unavailable, "unavailable_reason": "store_unreachable"}
+    if data is None:
+        return {**unavailable, "unavailable_reason": "no_rows"}
+    return eurostat_read.envelope(data)

@@ -1007,6 +1007,8 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # Capture quotidienne des multiples (R132, P26) : entrée EN MÊME TEMPS
         # que sa table, datée par `capture_date`.
         "valuation_multiples_capture",
+        # Eurostat par pays (R130, P24), daté par le jour de lecture `captured_on`.
+        "eurostat_observations",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

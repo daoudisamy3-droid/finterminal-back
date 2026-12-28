@@ -413,6 +413,15 @@ BUNDESBANK_BASE_URL: str = "https://api.statistiken.bundesbank.de/rest/data"
 BUNDESBANK_RATE_LIMIT_PER_SEC: float = 2.0
 BUNDESBANK_RATE_BURST: int = 5
 
+# Eurostat (lot P24, R130) : budget PROPRE, `EUROSTAT_LIMITER`
+# (`app/services/eurostat.py`). Aucune limite écrite dans le guide de l'API
+# (lu le 2026-12-28) ; le job fait quatre appels par passage.
+EUROSTAT_BASE_URL: str = (
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+)
+EUROSTAT_RATE_LIMIT_PER_SEC: float = 2.0
+EUROSTAT_RATE_BURST: int = 4
+
 # Budget PROPRE de la BCE, `ECB_LIMITER` (dans `app/services/ecb.py`) — D252
 # (F64). Jamais celui de la Bundesbank, même si c'est d'elle que le débit est
 # repris : deux hôtes, deux sanctions possibles.
@@ -1432,6 +1441,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # un 10-K a jusqu'à douze mois, un émetteur à 20-F n'en dépose aucun.
     # Même invariant : 5 < 7 < 10.
     "tenk_sections": 10,
+    # Eurostat par pays (P24, R130) : job QUOTIDIEN (`30 10 * * *`). Le seuil
+    # porte sur le jour de la LECTURE (`eurostat_observations.captured_on`) ;
+    # l'âge de la dernière PÉRIODE de chaque indicateur est servi à part par
+    # la route, et le job sort en 1 s'il dépasse son seuil (jeu figé).
+    # Invariant : `min_interval_days` 1 <= cadence 1 < 4.
+    "eurostat_observations": 4,
 }
 
 if FMP_API_KEY is None:

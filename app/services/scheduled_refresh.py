@@ -998,6 +998,38 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Quotidien, Eurostat par pays (P24, R130) ---------------------------
+    "eurostat": Job(
+        name="eurostat",
+        dataset="eurostat_observations",
+        steps=(("scripts.refresh_eurostat",),),
+        min_interval_days=1,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 24,
+        purpose=(
+            "Inflation, chômage, PIB et production industrielle de toutes les "
+            "zones publiées par Eurostat (38 à 46 selon le jeu), quatre appels "
+            "filtrés de ~200 Ko : complément sur une fenêtre de révision, "
+            "écriture idempotente, aucune suppression."
+        ),
+        notes=(
+            (
+                "10:30 UTC : Eurostat publie à 11:00 heure de Bruxelles (10:00 "
+                "UTC l'hiver, 09:00 l'été) ; aucun autre job de la grille ne "
+                "déclenche à cette minute."
+            ),
+            (
+                "**Le seuil d'âge porte sur `captured_on`**, le jour de la "
+                "lecture. L'âge de la dernière PÉRIODE est servi par la route, "
+                "et le job sort en 1 s'il dépasse le seuil de l'indicateur (jeu "
+                "figé, comme `prc_hicp_manr` arrêté à 2025-12)."
+            ),
+
+            "Aucune clé, aucune variable d'environnement à poser.",
+        ),
+    ),
 }
 
 

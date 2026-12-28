@@ -2824,6 +2824,44 @@ def register(server: FastMCP) -> None:
             narrow_with="un `limit` plus petit ou un `min_buyers` plus élevé",
         )
 
+    # --- Eurostat par pays (lot P24, R130) ---------------------------------
+    @server.tool()
+    async def macro_eurostat(
+        indicator: Literal["inflation", "unemployment", "gdp", "industrial_production"],
+        geo: str | None = None,
+        start: str | None = None,
+    ) -> dict[str, Any]:
+        """Inflation, chômage, PIB ou production industrielle PAR PAYS (Eurostat).
+
+        `inflation` = IPCH glissement annuel (`prc_hicp_minr`, TOTAL, RCH_A) ;
+        `unemployment` = chômage CVS en % de la population active
+        (`une_rt_m`) ; `gdp` = PIB en volume, variation sur un an, CVS-CJO
+        (`namq_10_gdp`, trimestriel) ; `industrial_production` = indice
+        2021=100 hors construction, CVS-CJO (`sts_inpr_m`).
+
+        LECTURE de la base, écrite chaque jour par le job `eurostat` : jamais
+        d'appel à Eurostat. Sans `geo` : la dernière valeur de chaque zone
+        publiée (38 à 46). `geo` (codes séparés par des virgules, au plus 10,
+        ex. `FR,DE,EA21`) ajoute l'historique de ces zones, depuis `start`
+        (AAAA-MM ou AAAA-Qn). Codes d'origine : `EA20` ≠ `EA21`, jamais
+        fusionnés ; la zone euro agrégée reste servie par `macro_eu_dashboard`
+        (BCE). Une zone sans ligne est nommée dans `unknown_geos`.
+
+        Chaque valeur porte période, unité, fréquence, source et drapeau
+        (`p` provisoire, `b` rupture, `d` définition différente, `e` estimé,
+        `i` imputé). Deux âges : `captured_age_days` (le job tourne-t-il ?) et
+        `last_period_age_days` (`period_stale` : jeu peut-être figé). Sans
+        ligne : `source: "none"`, `unavailable_reason: "no_rows"`. Mention
+        obligatoire : « Source : Eurostat ».
+        """
+        optional = {"geo": geo, "start": start}
+        params = {k: v for k, v in optional.items() if v is not None}
+        return await relay_get(
+            f"/api/v1/macro/eurostat/{indicator}",
+            params or None,
+            narrow_with="moins de zones dans `geo` ou un `start` plus récent",
+        )
+
 
 def register_discovery(server: FastMCP) -> None:
     """Sept outils de DÉCOUVERTE PAR LE HAUT — chantier `sectors-and-discovery`.

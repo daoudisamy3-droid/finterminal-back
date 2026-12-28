@@ -3093,3 +3093,44 @@ class InstrumentReference(Base):
     # référentiel frais.
     snapshot_date = Column(Date, nullable=False)
     source_commit = Column(String, nullable=True)
+
+
+class EurostatObservation(Base):
+    """Une valeur publiée par Eurostat : un indicateur, une zone, une période (P24, R130).
+
+    Inflation (`prc_hicp_minr`), chômage (`une_rt_m`), PIB (`namq_10_gdp`) et
+    production industrielle (`sts_inpr_m`), toutes zones publiées. Écrite par
+    `scripts/refresh_eurostat.py` seul, en ajout ou mise à jour IDEMPOTENTE sur
+    la clé `(dataset, geo, period)` : jamais de suppression. Une valeur révisée
+    par Eurostat remplace l'ancienne, `captured_on` dit quand elle a été lue.
+
+    `geo` est le code D'ORIGINE du jeu : `EA20` et `EA21` sont deux lignes,
+    jamais fusionnées (inflation 2026-11 : 3,6 contre 3,7). Une période absente
+    de la réponse n'a PAS de ligne : jamais de 0 ni de `null` inventé.
+    Format plat, une ligne par valeur, exportable tel quel en Parquet.
+    """
+
+    __tablename__ = "eurostat_observations"
+
+    dataset = Column(String, primary_key=True)
+    geo = Column(String, primary_key=True)
+    # La période telle qu'Eurostat l'écrit (`2026-11`, `2026-Q3`), et son
+    # premier jour pour trier et borner sans reparser.
+    period = Column(String, primary_key=True)
+    period_start = Column(Date, nullable=False, index=True)
+    indicator = Column(String, nullable=False, index=True)
+    geo_label = Column(String, nullable=True)
+    value = Column(Float, nullable=False)
+    unit = Column(String, nullable=False)
+    unit_label = Column(String, nullable=True)
+    frequency = Column(String, nullable=False)
+    # Drapeau de la valeur (`p`, `b`, `d`, `e`, `i`), `null` sans drapeau.
+    status = Column(String, nullable=True)
+    # Date de mise à jour du JEU (`updated` de la réponse) : Eurostat ne publie
+    # pas de date par valeur. C'est la date de publication disponible.
+    dataset_updated = Column(DateTime(timezone=True), nullable=True)
+    # Premier et dernier jour où la valeur a été lue. `captured_on` est la
+    # colonne que lit `/health` : le jour du dernier passage du job.
+    first_captured_on = Column(Date, nullable=False)
+    captured_on = Column(Date, nullable=False, index=True)
+    source = Column(String, nullable=False, default="eurostat")

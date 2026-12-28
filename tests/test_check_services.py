@@ -190,6 +190,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "discovery_insiders",
         "discovery_market",
         "estimates",
+        "eurostat",  # P24 / R130, quotidien 10:30 UTC
         "exclusions",
         "fails_to_deliver",
         "foreign_reports",

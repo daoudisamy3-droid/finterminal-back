@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 07:55 UTC — pilote local (Opus) : 3-3c (vérification sur la fiche, screener mondial) → #1439
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F169 (front) → ligne back 3-3c.
+- **Mesuré** (protocole poussé avant lecture, Yahoo depuis le poste) : 25 premières lignes de fr/de/gb/jp/sa ; **119/125 fiches classées** (6 obligations Crédit Agricole sans industrie) ; 125 `.info` en 7,31 s à 8 en parallèle → `limit` ≤ 100 ; 22 retirées par méthodologie, dont 8 banques saoudiennes (Al Rajhi, Alinma, Albilad : exception islamique illisible sur un libellé).
+- **Fait** : `exclude_activities=msci|sp` sur `/screener/global` et `screener_global` ; `fiche_exclusion` pur ; chaque ligne retirée NOMMÉE, `part`/sans industrie/inconnue/illisible gardées et listées. §15 de `global-screener.md` (le test des chiffres servis l'exigeait). F175 ajoutée (l'écran).
+- **Vérifié** : 7 tests neufs sur page PAR et fiches figées ; 179 tests ciblés verts ; suite locale trop lente (arrêtée), CI verte (`pytest`, `etat`) sur `077bb33`. À fusionner par le pilote.
+- **Reste** : relire au MCP après déploiement `screener_global(exchange="PAR", limit=25, exclude_activities="msci")` → BNP, AXA, GLE, ACA retirées.
+- **Au réveil suivant** : dernière livrée = 3-3c (back) → première ligne `F…` `PRÊT` (F170) ; le lot 3 est clos côté back.
+
 ## 2026-12-28 07:06 UTC — pilote local (Opus) : F169 passée `LIVRÉ` → #1438
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte (back et front). front#328 fusionnée à 06:55 UTC.

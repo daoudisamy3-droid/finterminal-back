@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 09:38 UTC — pilote local (Opus) : 20-2 (clôtures du portefeuille contre TwelveData) → #1443
+
+- **Entrée** : ni `PAUSE` ni verrou ; front#330 (F171-1) ouverte, CI en cours, fusion laissée au pilote ; ticket `#1441` sans réponse (20-2 ne l'attend pas). F171 en vol côté front → ligne back : 20-2.
+- **Trouvé** : S10-1 (`close_verification`, `check_fund_closes`) contrôle déjà le FONDS fictif (vide) ; le manque était le PORTEFEUILLE réel. Les deux seuils mesurés divergent (1 bp S10-1, 10 bp décidés au §2 de 20-0) : le §2 s'applique au portefeuille, le défaut du fonds ne bouge pas.
+- **Fait** : `GET /portfolio/close-check` + `portfolio_close_check` (149 outils, 91 data) ; `time_series_attempt` rend le 404 d'un refus ; une forme de symbole par ligne (racine + MIC pour `.DE`) ; cache 6 h sauf source muette. F176 ajoutée (l'écran).
+- **Vérifié** : 18 tests neufs, 425 ciblés verts ; CI verte sur `e27874b7` (`pytest`, `etat`), PR `clean`, à fusionner par le pilote ; suite locale arrêtée à 45 % sans échec ; MCP : lignes ouvertes RIO, AIXA.DE, EOG, TMDX, TTAN. **Non vérifiable ici** (pas de clé TwelveData) : relire `portfolio_close_check` après déploiement → 4 `checked: true`, AIXA.DE `second_source_not_covered`.
+- **Au réveil suivant** : PR back de tenue F171-1 si front#330 est fusionnée ; relire le payload de #1443 ; dernière livrée 20-2 (back) → première ligne `F…` `PRÊT`.
+
 ## 2026-12-28 09:45 UTC — pilote local (Opus, relance après escalade) : F171-1 (audit d'affichage, Z1-7 à Z1-11) → front#330
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, ticket `#1441` sans réponse (20-2 ne l'attend pas). Dernière livrée 20-0 (back) → première ligne `F…` `PRÊT` : F171 (25 constats, « par lots de cinq au plus ») → lot 1.

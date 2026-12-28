@@ -861,6 +861,8 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (P25/R127). Premier passage
     # attendu le lendemain de sa fusion, à 10:30 UTC.
     "treasury_fiscal": date(2026, 12, 28),
+    # R129, la BRI : le jour du commit qui ajoute le `Job`.
+    "bis": date(2026, 12, 28),
 }
 
 

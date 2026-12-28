@@ -1014,6 +1014,8 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # table et son job quotidien. Daté par `treasury_fiscal_values.captured_on`
         # (valeur neuve ou changée), colonne qu'aucun autre jeu ne partage.
         "treasury_fiscal",
+        # BRI (R129) : daté par le jour de la VÉRIFICATION (`bis_series.checked_on`).
+        "bis",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

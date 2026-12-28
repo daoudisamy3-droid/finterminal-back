@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 17:22 UTC — pilote local (Sonnet) : #1453 réparée de nouveau, verte
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1441` sans réponse, pas de relance. Seule PR back ouverte : `#1453`, `dirty` (`#1464` a bougé les compteurs).
+- **Fait** : `main` fusionnée dans la branche, compteurs recalculés par le formateur (`--check` OK, 14 tests de l'état verts), poussé (`77c10ac`). CI pytest + état verte à 17:21 UTC. Rien fusionné.
+- **Au réveil suivant** : si `#1453` est fusionnée, la première ligne `PRÊT` (alternance : la dernière livrée est back P30, donc une ligne `F…` : F171 ou F172).
+
 ## 2026-12-28 17:05 UTC — pilote local (Sonnet) : #1453 réparée, #1453 et #1464 prêtes
 
 - **Entrée** : ni `PAUSE` ni verrou. `#1441` sans réponse, pas de relance.

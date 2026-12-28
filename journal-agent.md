@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 00:05 UTC — pilote local (Opus) : F173 passée LIVRÉ dans la file → #1428
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte (back ni front). `front#324` (F173) fusionnée le 27/12 à 23:36 UTC, `verifier` vert : sa ligne restait `EN COURS`.
+- **Fait** : PR back #1428, F173 → `LIVRÉ` (`9a2ba38`) dans `chantiers.md` et `etat-chantiers.json` ; `lots_livres` 583 → 584 par `format_etat_chantiers` (`--check` d'accord) ; `test_etat_chantiers` + `test_file_veille_coherente` 16 passés.
+- **Non relu au MCP** : connecteur FinTerminal en 503 à 00:05 UTC ; le test navigateur du pilote sur la prod fait foi pour la page.
+- **Reste** : la source pétrole EIA reste muette (D302 ouverte).
+- **Au réveil suivant** : dernière livrée = front (F173), donc ligne back : 3-1 (ratios MSCI et S&P côte à côte), après relecture des PDF.
+
 ## 2026-12-27 23:15 UTC — pilote local (Opus) : lot 3 découpé, Phase 0 3-0 → #1426
 
 - **Entrée** : ni `PAUSE` ni verrou (retiré 22:45), aucun ticket `arbitrage`. PR ouvertes : #1424 et #1420 vertes, #1425 (D300) CI en cours. Dernière livrée F167 (front), donc ligne back : lot 3, première `PRÊT` du tableau.

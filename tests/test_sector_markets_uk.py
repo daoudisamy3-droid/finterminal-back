@@ -111,9 +111,12 @@ def _filled(monkeypatch: pytest.MonkeyPatch) -> TestClient:
 def test_the_real_london_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "LSE" and report["listed"] == len(rows) == 1415
-    assert report["retained"] == 920
-    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 299, M.EXCLUDED_UNKNOWN: 183,
-                                  M.EXCLUDED_CURRENCY_NOT_LOCAL: 9,
+    # 920 britanniques + 54 de Jersey, Guernesey et l'île de Man (décision du 28/12)
+    assert report["retained"] == 974
+    assert report["attached"] == {M.ATTACHED_BY_ISIN: 0, "named_exception": 0,
+                                  M.ATTACHED_CROWN: 54}
+    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 236, M.EXCLUDED_UNKNOWN: 183,
+                                  M.EXCLUDED_CURRENCY_NOT_LOCAL: 18,
                                   M.EXCLUDED_DUPLICATE_ISIN: 1,
                                   M.EXCLUDED_SHARE_CLASS: 3}
     assert report["retained_without_price"] == 0
@@ -170,24 +173,39 @@ def test_no_iob_line_on_the_lse_screen_and_the_marks_are_tested() -> None:
     assert rows[0]["excluded_reason"] == M.EXCLUDED_IOB
 
 
-def test_crown_dependencies_are_foreign_under_the_current_rule() -> None:
+def test_crown_dependencies_count_for_the_uk_but_keep_the_currency_rule() -> None:
     rows = _rows()[0]
     crown = [r for r in rows if r["domicile"] in M.CROWN_DEPENDENCIES]
     assert {d: sum(r["domicile"] == d for r in crown) for d in M.CROWN_DEPENDENCIES} == {
         "Jersey": 25, "Guernsey": 27, "Isle of Man": 11}
-    assert all(r["excluded_reason"] == M.EXCLUDED_FOREIGN for r in crown)
-
-
-def test_counting_crown_dependencies_in_the_uk_is_measured_not_applied() -> None:
-    # La variante à arbitrer : Jersey, Guernesey et l'île de Man comptés au
-    # Royaume-Uni. Mesurée ici pour que le chiffre du rapport soit rejouable.
+    kept = [r for r in crown if r["excluded_reason"] is None]
+    assert len(kept) == 54  # Jersey 22, Guernesey 21, île de Man 11
+    assert all(r["currency"] in ("GBp", "GBP") for r in kept)
+    # Une ligne en dollars ou en euros reste écartée pour sa devise : 3 + 6.
+    left = [r for r in crown if r["excluded_reason"] is not None]
+    assert len(left) == 9
+    assert all(r["excluded_reason"] == M.EXCLUDED_CURRENCY_NOT_LOCAL for r in left)
+    assert all(r["currency"] not in ("GBp", "GBP") for r in left)
+    # La lecture d'avant (domicile remplacé par le Royaume-Uni) donne le même compte.
     alt = {s: ({**u, "country": M.UK_DOMICILE} if u.get("country") in M.CROWN_DEPENDENCIES
                else u) for s, u in UNIVERSE.items()}
-    _, report = _rows(alt)
-    assert report["retained"] == 974
-    assert report["excluded"][M.EXCLUDED_FOREIGN] == 236
-    assert report["excluded"][M.EXCLUDED_CURRENCY_NOT_LOCAL] == 18
-    assert _rows()[1]["retained"] == 920  # la règle servie, elle, ne bouge pas
+    assert _rows(alt)[1]["retained"] == _rows()[1]["retained"] == 974
+
+
+def test_a_crown_isin_counts_only_when_the_domicile_is_absent() -> None:
+    jersey = next(u for u in UNIVERSE.values() if u.get("country") == "Jersey")
+    assert jersey["isin"][:2] == "JE"
+    assert M.attachment_reason(jersey, "uk") is None
+    assert M.attachment_reason({**jersey, "country": None}, "uk") is None
+    for prefix in ("GG", "IM"):
+        assert M.attachment_reason({**jersey, "country": None,
+                                    "isin": prefix + jersey["isin"][2:]}, "uk") is None
+    assert M.attachment_reason({**jersey, "country": "Ireland"}, "uk") == M.EXCLUDED_FOREIGN
+    assert M.attachment_reason({**jersey, "country": None, "isin": "IE" + jersey["isin"][2:]},
+                               "uk") == M.EXCLUDED_DOMICILE_MISSING
+    # Hors de Londres, Jersey reste un domicile étranger.
+    assert M.attachment_reason(jersey, "de") == M.EXCLUDED_FOREIGN
+    assert M.attachment_reason(jersey, "fr") == M.EXCLUDED_FOREIGN
 
 
 # --- La route ----------------------------------------------------------------------
@@ -354,10 +372,11 @@ def test_the_primary_listing_rule_is_measured_not_applied_in_london() -> None:
     listings = M.listings_for(cand, listing_rows)
     rows, report = M.capture_rows(_pages(), UNIVERSE, session_date=SESSION,
                                   captured_at=CAPTURED_AT, market="uk", listings=listings)
-    assert report["retained"] == 920
+    assert report["retained"] == 974
     assert M.EXCLUDED_ATTACHED_PRIMARY not in report["attached"]
     would = M.primary_listing_candidates(rows, UNIVERSE, listings, "uk")
-    assert len(would) == 111
-    crown = [r for r in would if r["domicile"] in M.CROWN_DEPENDENCIES]
-    assert len(crown) == 28  # Jersey 13, Guernesey 9, île de Man 6
+    # 111 avant le 28/12, dont 28 de Jersey, Guernesey et l'île de Man : comptées
+    # désormais au Royaume-Uni, elles ne sont plus candidates.
+    assert len(would) == 83
+    assert not [r for r in would if r["domicile"] in M.CROWN_DEPENDENCIES]
     assert "CAN.L" in {r["symbol"] for r in would}  # Canal+, cotée d'abord à Londres

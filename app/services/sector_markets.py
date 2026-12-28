@@ -584,10 +584,11 @@ DE_META: dict[str, Any] = {
 #   `international_order_book` existe et vaut 0 ce jour-là ; il se déclenche
 #   sur `exchange == "IOB"`, un symbole `.IL` ou une ligne `universe` IOB.
 #
-# Le domicile suit la règle actuelle (pays = `universe.country`) : Jersey,
-# Guernesey et l'île de Man sont des pays distincts dans FinanceDatabase, donc
-# leurs sociétés sont écartées comme étrangères tant qu'une décision ne les
-# compte pas au Royaume-Uni (`CROWN_DEPENDENCIES`, mesurées, pas appliquées).
+# Jersey, Guernesey et l'île de Man sont des pays distincts dans
+# FinanceDatabase ; décision de Daoudi du 28/12/2026 : leurs sociétés comptent
+# au Royaume-Uni (`CROWN_DEPENDENCIES`, motif de rattachement `crown_dependency`),
+# par le domicile, ou par l'ISIN JE/GG/IM quand le domicile est absent. La
+# règle de devise s'applique toujours (`currency_not_local`).
 
 UK_VENUE = "LSE"
 UK_MIC = "XLON"
@@ -595,9 +596,12 @@ UK_TZ = "Europe/London"
 UK_DOMICILE = "United Kingdom"
 UK_CURRENCY = "GBP"
 
-#: Les dépendances de la Couronne, telles que FinanceDatabase les écrit. Elles
-#: ne sont PAS comptées au Royaume-Uni : la liste sert la mesure à arbitrer.
+#: Les dépendances de la Couronne, telles que `universe.country` les écrit
+#: (vérifié en production le 28/12 : Jersey 157, Guernsey 128, Isle of Man 62
+#: lignes), et leurs préfixes ISIN. Comptées au Royaume-Uni (décision du 28/12).
 CROWN_DEPENDENCIES: tuple[str, ...] = ("Jersey", "Guernsey", "Isle of Man")
+CROWN_ISIN_PREFIXES: tuple[str, ...] = ("JE", "GG", "IM")
+ATTACHED_CROWN = "crown_dependency"
 
 EXCLUDED_IOB = "international_order_book"
 EXCLUDED_CURRENCY_NOT_LOCAL = "currency_not_local"
@@ -614,8 +618,8 @@ UK_META: dict[str, Any] = {
     "attachment_rule": (
         "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée "
         "pour le Royaume-Uni si son domicile (`universe.country`) est le "
-        "Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles "
-        "étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que "
+        "Royaume-Uni, ou Jersey, Guernesey, l'île de Man (`crown_dependency`, "
+        "domicile ou, à défaut, ISIN JE/GG/IM) ; lignes IOB, sociétés du pays cotées dans une autre devise que "
         "la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes "
         "absentes de `universe` et doublons : exclus et comptés ; domicile absent "
         "mais ISIN GB : comptée (`attached_by_isin`)"
@@ -678,6 +682,7 @@ COUNTRY: dict[str, dict[str, Any]] = {
         **UK_META,
         "domicile": UK_DOMICILE,
         "isin_prefix": "GB",
+        "crown_dependencies": True,
         "currency": UK_CURRENCY,
         "exceptions": UK_ATTACHMENT_EXCEPTIONS,
         # Les devises de cotation de la livre : la pence (`GBp`, presque toutes
@@ -740,7 +745,7 @@ def attachment_reason(universe_row: dict[str, Any] | None, market: str = "fr") -
     if universe_row.get("isin") in c["exceptions"]:
         return None
     country = universe_row.get("country")
-    if country == c["domicile"]:
+    if country == c["domicile"] or _is_crown(universe_row, market):
         return None
     if country:
         return EXCLUDED_FOREIGN
@@ -748,6 +753,17 @@ def attachment_reason(universe_row: dict[str, Any] | None, market: str = "fr") -
     if str(universe_row.get("isin") or "")[:2] == c["isin_prefix"]:
         return None
     return EXCLUDED_DOMICILE_MISSING
+
+
+def _is_crown(universe_row: dict[str, Any], market: str) -> bool:
+    """Vrai à Londres pour Jersey, Guernesey, l'île de Man : par le domicile, ou
+    par l'ISIN JE/GG/IM quand le domicile est absent (`crown_dependency`)."""
+    if not COUNTRY[market].get("crown_dependencies"):
+        return False
+    country = universe_row.get("country")
+    if country:
+        return country in CROWN_DEPENDENCIES
+    return str(universe_row.get("isin") or "")[:2] in CROWN_ISIN_PREFIXES
 
 
 def is_iob(quote: dict[str, Any], universe_row: dict[str, Any] | None) -> bool:
@@ -1273,10 +1289,16 @@ def _attached_counts(retained: list[dict[str, Any]], market: str) -> dict[str, i
     c = COUNTRY[market]
     other = [r for r in retained if r["domicile"] != c["domicile"]]
     named = sum(1 for r in other if r["isin"] in c["exceptions"])
-    by_isin = sum(1 for r in other if r["isin"] not in c["exceptions"] and not r["domicile"])
+    rest = [r for r in other if r["isin"] not in c["exceptions"]]
+    crown = [r for r in rest
+             if _is_crown({"country": r["domicile"], "isin": r["isin"]}, market)]
+    by_isin = sum(1 for r in rest if not r["domicile"]) - sum(
+        1 for r in crown if not r["domicile"])
     out = {ATTACHED_BY_ISIN: by_isin, "named_exception": named}
+    if c.get("crown_dependencies"):
+        out[ATTACHED_CROWN] = len(crown)
     if c.get("primary_listing_rule"):
-        out[EXCLUDED_ATTACHED_PRIMARY] = len(other) - named - by_isin
+        out[EXCLUDED_ATTACHED_PRIMARY] = len(rest) - by_isin - len(crown)
     return out
 
 

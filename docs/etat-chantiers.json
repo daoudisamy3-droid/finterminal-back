@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 605 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 653 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 654 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 21 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -812,6 +812,7 @@
     { "ref": "R130", "type": "lot", "titre": "V1-4 — Eurostat : inflation, chômage, PIB et production industrielle par pays", "etat": "LIVRÉ", "pr": "#1448", "note": "Inflation, chômage, PIB et production par pays européen sont en ligne, sous Macro, Inflation et activité." },
     { "ref": "R131", "type": "lot", "titre": "V1-5 — Banque mondiale : croissance, inflation, population, comparaison entre pays", "etat": "LIVRÉ", "pr": "#1451", "note": "La page Macro, Pays compare croissance, inflation et population de 33 pays et agrégats." },
     { "ref": "R132", "type": "lot", "titre": "P26-0 — capturer chaque jour multiples et volatilité implicite (priorité 1 de l'entrepôt)", "etat": "EN COURS", "pr": "#1447", "note": "Le code est en ligne ; la première capture des multiples et de la volatilité se fait ce soir à 23h40." },
+    { "ref": "R133", "type": "lot", "titre": "P30-0 — Secteurs par marché : mesures et plan", "etat": "EN COURS", "pr": "", "note": "Les mesures par pays et par secteur sont en cours ; rien ne sera codé avant ton accord." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },

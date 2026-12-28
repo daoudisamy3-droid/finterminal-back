@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 589 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 590 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 640 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -27,7 +27,7 @@
     { "ref": "3-1b", "type": "lot", "titre": "Filtre sectoriel charia — les ratios servis à l'API et au MCP", "etat": "LIVRÉ", "pr": "#1430", "note": "Les ratios charia MSCI et S&P se lisent pour n'importe quelle action, côte à côte. Relu en vrai : TMDX, dette 48,6 % de l'actif et 14,8 % de la valeur en bourse. Rien à l'écran encore." },
     { "ref": "3-1", "type": "lot", "titre": "Filtre sectoriel charia — les ratios MSCI et S&P servis côte à côte", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-1a (le calcul) et 3-1b (route et outil MCP)." },
     { "ref": "3-2a", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, classements des deux screeners", "etat": "LIVRÉ", "pr": "#1432", "note": "Les activités exclues par MSCI (dix) et S&P (neuf), recopiées avec leur page, rattachées aux industries des deux screeners. S&P n'exclut ni la défense ni les hôtels. Rien à l'écran encore." },
-    { "ref": "3-2b", "type": "lot", "titre": "Filtre sectoriel charia — le classement des fiches société", "etat": "PRÊT", "pr": "—", "note": "Relever d'abord les libellés d'industrie que les fiches servent vraiment, puis les rattacher aux activités exclues." },
+    { "ref": "3-2b", "type": "lot", "titre": "Filtre sectoriel charia — le classement des fiches société", "etat": "LIVRÉ", "pr": "#1434", "note": "31 fiches relevées par le MCP : 30 FMP, 1 yfinance. 19 libellés FMP, 10 rattachés aux activités exclues ; vocabulaire observé, pas fermé (liste FMP illisible). Une fiche yfinance se lit par sa clé." },
     { "ref": "3-2", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, une table par classement d'industries", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-2a (les deux screeners) et 3-2b (les fiches)." },
     { "ref": "3-3", "type": "lot", "titre": "Filtre sectoriel charia — appliqué dans les deux screeners", "etat": "PRÊT", "pr": "—", "note": "Après 3-2b : écarter pendant la recherche côté US, vérifier sur la fiche côté monde." },
     { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé le 2026-12-27 en 3-0 (mesure), 3-1 (ratios), 3-2 (activités), 3-3 (screeners)." },

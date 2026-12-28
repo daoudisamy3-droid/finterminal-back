@@ -131,8 +131,33 @@ retrouve le début et la fin de chacune sur sa page.
   (Banks 495, Capital Markets 576, Insurance 159, Consumer Finance 86,
   Thrifts 11, Tobacco 4 ; les deux autres n'y étaient pas comptées).
 
-**3-2b, à faire** : le vocabulaire des fiches (`/profile`) est ouvert et ne
-s'écrit pas comme les deux autres — `Banks - Regional` (fiche) n'est pas
-`Banks Regional` (screener), et `Medical - Devices` (FMP) n'est pas
-`Medical Devices` (Yahoo). Il faut d'abord relever les libellés que FMP et
-Yahoo servent réellement.
+## 3-2b — le vocabulaire des fiches (`/profile`)
+
+Relevé le 2026-12-28 par le MCP sur 31 fiches (`docs/phase0/filtre-sectoriel-fiches.json`,
+rejouable : `python -m scripts.measure_fiches_industries`) : le panel est le
+portefeuille, la watchlist, puis le plus gros titre US par activité exclue.
+
+- **30 fiches sur 31 viennent de FMP**, une seule de yfinance (`AIXA.DE`, hors
+  couverture FMP). FMP écrit à sa façon : `Banks - Diversified`,
+  `Gambling, Resorts & Casinos`, `Travel Lodging`, `Beverages - Alcoholic`,
+  `Medical - Devices` — aucun n'est un libellé du screener Yahoo ni une
+  industrie FinanceDatabase. 19 libellés vus, table `FMP_PROFILE` (10 rattachés,
+  9 sans activité nommée, dont `Software - Application`, `Steel`, `Medical -
+  Devices`).
+- **Ce vocabulaire est OBSERVÉ, pas fermé.** La liste que FMP publie
+  (`available-industries`) n'a pas pu être lue : 403 sur la page, 401 sur
+  l'API sans clé. Un libellé FMP absent rend `label_known: false` et
+  `activities: null` (on ne sait pas) — `Banks - Regional` ou `Insurance -
+  Property & Casualty` y sont tant qu'une fiche ne les a pas servis. Pour
+  fermer la liste : la coller depuis le navigateur ou une clé FMP.
+- **Une fiche yfinance se lit par sa clé, pas par son nom** : `.info["industry"]`
+  vaut `Semiconductor Equipment & Materials`, le screener déclare
+  `Semiconductor Equipment Materials`. `industryKey`
+  (`semiconductor-equipment-materials`) = libellé du screener en minuscules,
+  séparateurs en tirets : `yahoo_label_from_key`, unique sur les 145
+  libellés ; vérifié en vrai sur une seule fiche, `AIXA.DE`. Les 29
+  rattachements du screener s'appliquent alors tels quels.
+- **Portées FMP** : `Travel Lodging` = hôtels, `whole` (comme `Lodging`) ;
+  `Gambling, Resorts & Casinos` = `part` (casinos et complexes hôteliers, comme
+  `Resorts & Casinos`) ; `Beverages - Alcoholic` = `whole` ; `Aerospace &
+  Defense` = `part`, MSCI seul.

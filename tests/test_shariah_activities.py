@@ -207,3 +207,51 @@ def test_screen_is_small():
         for label in labels:
             size = len(json.dumps(sa.activity_screen(vocabulary, label), separators=(",", ":")))
             assert size < 8_000, (vocabulary, label, size)
+
+
+# --- Lot 3-2b : le vocabulaire des fiches ----------------------------------
+
+FICHES = json.loads((ROOT / "docs/phase0/filtre-sectoriel-fiches.json").read_text(encoding="utf-8"))["fiches"]
+
+
+def test_fmp_labels_are_exactly_the_ones_the_profiles_served():
+    seen = {f["industry"] for f in FICHES if f["source"] == "fmp"}
+    assert sa.FMP_PROFILE_LABELS == seen
+    assert len(seen) == 19
+
+
+def test_fmp_spelling_is_not_the_screener_spelling():
+    # `Banks - Diversified` (fiche FMP) n'est ni `Banks Diversified` (screener) ni une
+    # industrie FinanceDatabase : une normalisation de chaines mentirait.
+    assert "Banks - Diversified" in sa.FMP_PROFILE_LABELS
+    assert "Banks - Diversified" not in sa.YAHOO_SCREENER_LABELS
+    assert "Banks Diversified" not in sa.FMP_PROFILE_LABELS
+
+
+def test_fmp_gambling_is_part_not_whole_and_lodging_is_whole():
+    g = sa.activity_screen("fmp_profile", "Gambling, Resorts & Casinos")
+    assert {a["scope"] for a in g["msci"]["activities"]} == {"part"}
+    assert [a["activity"] for a in g["sp"]["activities"]] == ["gambling"]
+    lodging = sa.activity_screen("fmp_profile", "Travel Lodging")
+    assert [(a["activity"], a["scope"]) for a in lodging["msci"]["activities"]] == [("hotels", "whole")]
+    assert lodging["sp"]["activities"] == []
+
+
+def test_fmp_unlisted_label_names_nothing_and_unknown_label_is_null():
+    software = sa.activity_screen("fmp_profile", "Software - Application")
+    assert software["label_known"] and software["msci"]["activities"] == []
+    unknown = sa.activity_screen("fmp_profile", "Banks - Regional")
+    assert unknown["label_known"] is False and unknown["msci"]["activities"] is None
+
+
+def test_yahoo_key_maps_to_the_screener_label():
+    aixa = next(f for f in FICHES if f["source"] == "yfinance")
+    assert sa.yahoo_label_from_key(aixa["industryKey"]) == "Semiconductor Equipment Materials"
+    assert sa.yahoo_label_from_key("banks-regional") == "Banks Regional"
+    assert sa.yahoo_label_from_key("beverages-wineries-distilleries") == "Beverages - Wineries & Distilleries"
+    assert sa.yahoo_label_from_key("furnishings-fixtures-appliances") == "Furnishings, Fixtures & Appliances"
+    assert sa.yahoo_label_from_key(None) is None and sa.yahoo_label_from_key("nope") is None
+
+
+def test_yahoo_keys_are_unique_over_the_145_labels():
+    assert len(sa._YAHOO_LABEL_BY_KEY) == len(sa.YAHOO_SCREENER_LABELS) == 145

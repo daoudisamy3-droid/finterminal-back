@@ -167,6 +167,7 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
@@ -174,9 +175,14 @@ from app.db.models import (
     TenKSectionCheck,
     ThirteenFBreadth,
     Transaction,
+    TreasuryFiscalValue,
     Universe,
+    ValuationMultiplesCapture,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
+from app.db.models import EurostatObservation
+from app.db.models import BisSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -303,6 +309,26 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Multiples et volatilité implicite (P26, R132) : le jour de CAPTURE, écrit
+    # même quand la source est muette (lignes à `null` avec leur raison).
+    "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
+    # Trésor américain, Fiscal Data (P25/R127) : le jour où une valeur NEUVE
+    # ou CHANGÉE est arrivée, jamais le passage du cron — une source figée
+    # vieillit donc ici. Entré EN MÊME TEMPS que la table et son job.
+    "treasury_fiscal": TreasuryFiscalValue.captured_on,
+    # BRI (R129) : le jour de la VÉRIFICATION des séries, jamais la dernière
+    # valeur (crédit à ~6 mois). Entré EN MÊME TEMPS que les tables et le job.
+    "bis": BisSeries.checked_on,
+    # Banque mondiale, WDI (R131, lot P24) : le jour de CAPTURE
+    # (`worldbank_indicator_values.captured_on`), réécrit sur chaque ligne
+    # relue, jamais l'année de la valeur — l'année N paraît en décembre N+1.
+    # Entré EN MÊME TEMPS que la table et son job. Colonne qu'aucun autre jeu
+    # ne partage.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
+    # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
+    # va bien. Entré EN MÊME TEMPS que la table et son job.
+    "ofr_observations": OfrObservation.checked_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187
@@ -311,6 +337,9 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # novembre un versement de mars, ou restaurer un export, rajeunirait
     # l'écriture sans mettre le carnet à jour. LECTURE seule.
     "transactions_entry": Transaction.date,
+    # Eurostat par pays (P24, R130) : le jour de la LECTURE. L'âge de la
+    # dernière période publiée est servi par `/macro/eurostat/{indicator}`.
+    "eurostat_observations": EurostatObservation.captured_on,
 }
 
 _ENTRY_DATASET = "transactions_entry"

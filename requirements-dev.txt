@@ -75,7 +75,7 @@ rapidfuzz>=3.0
 # qui lit `reading.titles` atterrit sur un processus ou le cas qui l'initialise
 # n'est jamais passe, d'ou `AttributeError`. Ce n'est pas un defaut de xdist :
 # c'est un couplage d'ordre REEL entre cas de test, que la serie masquait
-# depuis toujours et que la parallelisation a revele. Inscrit en D304.
+# depuis toujours et que la parallelisation a revele. Inscrit en D305.
 #
 # **Le gain est plafonne par le PLUS GROS FICHIER, pas par le nombre de
 # coeurs** : `test_governance.py` pese 253 s a lui seul (1 189 tests, 70 % du

@@ -852,6 +852,23 @@ _DECLARED_ON_MEASURED = {
     # UTC ; le 28 en heure de Paris, refusé par la CI comme une date future).
     # Premier passage attendu le dimanche 2026-11-29 à 05:00 UTC.
     "discovery_insiders": date(2026, 11, 27),
+    # Le jour du commit qui ajoute le `Job` (P26, R132). Premier passage
+    # attendu le lundi 2026-12-28 a 22:40 UTC si le service existe.
+    "valuation_multiples": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (P24 / R130). Premier passage
+    # attendu le 2026-12-29 à 10:30 UTC.
+    "eurostat": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (P25/R127). Premier passage
+    # attendu le lendemain de sa fusion, à 10:30 UTC.
+    "treasury_fiscal": date(2026, 12, 28),
+    # R129, la BRI : le jour du commit qui ajoute le `Job`.
+    "bis": date(2026, 12, 28),
+    # Le jour UTC du commit qui ajoute le `Job` (R131, lot P24). Premier
+    # passage attendu le mercredi 2026-12-30 à 04:30 UTC.
+    "worldbank_wdi": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (R128, noyau OFR). Premier passage
+    # attendu le lundi 2026-12-28 à 16:00 UTC, jugé à partir du lendemain.
+    "ofr": date(2026, 12, 28),
 }
 
 

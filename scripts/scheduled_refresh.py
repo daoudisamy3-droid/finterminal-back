@@ -92,6 +92,7 @@ from app.db.models import (
     AnalystEstimatesCapture,
     CvmFinancialMetrics,
     DiscoveryMetrics,
+    EurostatObservation,
     ExclusionSourceState,
     FailsToDeliverFile,
     FinancialMetrics,
@@ -99,15 +100,20 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
     TenKSectionCheck,
     ThirteenFBreadth,
+    TreasuryFiscalValue,
     Universe,
+    ValuationMultiplesCapture,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
+from app.db.models import BisSeries
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -151,6 +157,14 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
+    "eurostat_observations": EurostatObservation.captured_on,
+    "treasury_fiscal": TreasuryFiscalValue.captured_on,
+    "bis": BisSeries.checked_on,
+    # Banque mondiale, WDI (R131) : le jour de CAPTURE, réécrit sur chaque
+    # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    "ofr_observations": OfrObservation.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

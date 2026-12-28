@@ -998,6 +998,189 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Chaque séance, les multiples et la volatilité implicite (P26, R132) --
+    "valuation_multiples": Job(
+        name="valuation_multiples",
+        dataset="valuation_multiples_capture",
+        steps=(("scripts.refresh_capture_multiples",),),
+        min_interval_days=1,
+        where="railway",
+        cron="40 22 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 21,
+        purpose=(
+            "Ratios et multiples du jour (/ratios) et volatilité implicite à "
+            "la monnaie par échéance (/implied-volatility), positions puis "
+            "titres suivis : lus à la demande et jamais gardés, et aucune "
+            "source gratuite n'en revend le passé."
+        ),
+        notes=(
+            "22:40 UTC du lundi au vendredi : après la clôture US dans les "
+            "deux régimes d'heure d'été, 40 min après `estimates` (22:00) et "
+            "avant `discovery_market` (23:00). Passage mesuré le 2026-12-28 : "
+            "11 titres, 286 lectures Yahoo, 139 s — le limiteur de 2 req/s "
+            "fixe la durée.",
+            "Aucune clé, aucun service payant. Un titre sans AUCUNE valeur lue "
+            "fait sortir le job en 1, ses lignes à `null` écrites quand même.",
+        ),
+    ),
+    # --- Quotidien, Eurostat par pays (P24, R130) ---------------------------
+    "eurostat": Job(
+        name="eurostat",
+        dataset="eurostat_observations",
+        steps=(("scripts.refresh_eurostat",),),
+        min_interval_days=1,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 24,
+        purpose=(
+            "Inflation, chômage, PIB et production industrielle de toutes les "
+            "zones publiées par Eurostat (38 à 46 selon le jeu), quatre appels "
+            "filtrés de ~200 Ko : complément sur une fenêtre de révision, "
+            "écriture idempotente, aucune suppression."
+        ),
+        notes=(
+            (
+                "10:30 UTC : Eurostat publie à 11:00 heure de Bruxelles (10:00 "
+                "UTC l'hiver, 09:00 l'été) ; aucun autre job de la grille ne "
+                "déclenche à cette minute."
+            ),
+            (
+                "**Le seuil d'âge porte sur `captured_on`**, le jour de la "
+                "lecture. L'âge de la dernière PÉRIODE est servi par la route, "
+                "et le job sort en 1 s'il dépasse le seuil de l'indicateur (jeu "
+                "figé, comme `prc_hicp_manr` arrêté à 2025-12)."
+            ),
+
+            "Aucune clé, aucune variable d'environnement à poser.",
+        ),
+    ),
+    # --- Quotidien, le Trésor américain (P25/R127) ---------------------------
+    "treasury_fiscal": Job(
+        name="treasury_fiscal",
+        dataset="treasury_fiscal",
+        steps=(("scripts.refresh_treasury",),),
+        min_interval_days=0,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        # Clé tirée du numéro de ligne de la file (R127) et non du rang : six
+        # branches ajoutent un job en parallèle, un rang se heurterait.
+        lock_key=_LOCK_BASE + 127,
+        purpose=(
+            "La dette fédérale quotidienne (depuis 1993) et la charge "
+            "d'intérêts mensuelle (depuis 2010) du Trésor américain, Fiscal "
+            "Data. Sans clé ; deux appels par passage."
+        ),
+        notes=(
+            "10:30 UTC chaque jour : la dette d'un jour ouvré paraît le jour "
+            "ouvré suivant ; le passage du matin la prend avant l'ouverture "
+            "américaine. Aucun autre job de la grille à cette minute.",
+            "`min_interval_days` 0 : le passage coûte deux appels et c'est "
+            "`captured_on` (valeur neuve ou changée) qui date le jeu, pas le "
+            "passage — un jour sans publication ne le rajeunit pas.",
+            "Les adjudications ne sont PAS branchées (rien publié depuis le "
+            "2026-10-15 à la mesure, 117 champs par ligne) ; le TGA non plus "
+            "(FRED le sert déjà).",
+        ),
+    ),
+    # --- Quotidien, la BRI (taux directeurs, crédit, écart crédit/PIB) -------
+    "bis": Job(
+        name="bis",
+        dataset="bis",
+        steps=(("scripts.refresh_bis",),),
+        min_interval_days=1,
+        where="railway",
+        cron="20 7 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 129,
+        purpose=(
+            "Les fichiers complets de la BRI (R129, lots P24 et P25) : taux "
+            "directeurs de 49 zones (en changements), crédit au secteur privé "
+            "non financier en % du PIB et écart crédit/PIB. Trois archives "
+            "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503."
+        ),
+        notes=(
+            "**Quotidien** : la cadence de publication du fichier n'est pas "
+            "mesurée (un seul `Last-Modified` vu, le 22/12, pour une valeur du "
+            "21/12). Relire un fichier inchangé ne réécrit aucune valeur ; "
+            "seul `checked_on` avance.",
+            "07:20 UTC : aucune autre minute de la grille, et après "
+            "`cron-watchdog` (06:00), qui verra donc le passage de la veille.",
+            "**Un jeu illisible n'efface rien** : ses séries gardent leur "
+            "`checked_on` d'avant, son âge monte et le job sort en 1. Aucune "
+            "clé, aucune variable requise.",
+        ),
+    ),
+    # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------
+    "worldbank_wdi": Job(
+        name="worldbank_wdi",
+        dataset="worldbank_wdi",
+        steps=(("scripts.refresh_worldbank",),),
+        min_interval_days=5,
+        where="railway",
+        cron="30 4 * * 3",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 131,
+        purpose=(
+            "Croissance du PIB, inflation et population de la Banque mondiale "
+            "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
+            "année, stockées en base (R131). Trois appels, ~1 s chacun."
+        ),
+        notes=(
+            (
+                "**Hebdomadaire** alors que la série est annuelle : la base WDI se "
+                "met à jour sans date annoncée (`lastupdated` 2026-12-16 à la "
+                "mesure) et révise les années récentes. Le complément relit les "
+                "dix dernières années ; le premier passage charge tout "
+                "l'historique."
+            ),
+            (
+                "Mercredi 04:30 UTC : aucun autre job de la grille à cette minute, "
+                "et `cron-watchdog` (06:00) passe après."
+            ),
+            (
+                "Aucune clé, aucun compte. Un indicateur muet n'écrit rien et le "
+                "job sort en 1 ; les deux autres sont écrits quand même."
+            ),
+        ),
+    ),
+    # --- Quotidien (jours ouvrés), le noyau OFR -----------------------------
+    "ofr": Job(
+        name="ofr",
+        dataset="ofr_observations",
+        steps=(("scripts.refresh_ofr",),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 16 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 128,
+        purpose=(
+            "Le noyau OFR (R128, P14) : l'indice de stress quotidien OFR FSI "
+            "(indice, 5 catégories, 3 régions), un taux et un volume par "
+            "segment du repo (préliminaires), le repo des fonds monétaires et "
+            "le levier des hedge funds (Form PF). Trois appels, sans clé."
+        ),
+        notes=(
+            (
+                "**16:00 UTC les jours ouvrés** : `fsi.csv` porte un "
+                "`Last-Modified` vers 15:00 UTC et l'API repo un `last_update` "
+                "entre 13:05 et 15:12 UTC (mesuré le 2026-12-28). Aucun autre job "
+                "de la grille ne tourne à cette heure."
+            ),
+            (
+                "**Le seuil d'âge porte sur le jour de la LECTURE** "
+                "(`ofr_observations.checked_on`), pas sur la donnée : invariant "
+                "`min_interval_days` 1 <= écart min 1, écart max 3 < 4."
+            ),
+            (
+                "**Un accès muet n'efface rien** : ce qui a répondu est écrit, le "
+                "job sort en 1. Clé de verrou `+128`, numéro de la ligne de file, "
+                "pour ne heurter aucun chantier parallèle."
+            ),
+        ),
+    ),
 }
 
 

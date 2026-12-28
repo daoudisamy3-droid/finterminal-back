@@ -1,0 +1,43 @@
+{
+ "data": [
+  {
+   "record_date": "1997-09-26",
+   "debt_held_public_amt": "null",
+   "intragov_hold_amt": "null",
+   "tot_pub_debt_out_amt": "5387382191644.62",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "1997",
+   "record_fiscal_quarter": "4",
+   "record_calendar_year": "1997",
+   "record_calendar_quarter": "3",
+   "record_calendar_month": "09",
+   "record_calendar_day": "26"
+  },
+  {
+   "record_date": "1997-09-29",
+   "debt_held_public_amt": "null",
+   "intragov_hold_amt": "null",
+   "tot_pub_debt_out_amt": "5388315809652.79",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "1997",
+   "record_fiscal_quarter": "4",
+   "record_calendar_year": "1997",
+   "record_calendar_quarter": "3",
+   "record_calendar_month": "09",
+   "record_calendar_day": "29"
+  }
+ ],
+ "meta": {
+  "count": 2,
+  "total-count": 4,
+  "total-pages": 2
+ },
+ "links": {
+  "self": "&page%5Bnumber%5D=1&page%5Bsize%5D=2",
+  "first": "&page%5Bnumber%5D=1&page%5Bsize%5D=2",
+  "prev": null,
+  "next": "&page%5Bnumber%5D=2&page%5Bsize%5D=2",
+  "last": "&page%5Bnumber%5D=2&page%5Bsize%5D=2"
+ },
+ "_captured": "2026-12-28, appel reel api.fiscaldata.treasury.gov (meta.labels/dataTypes/dataFormats retires)"
+}

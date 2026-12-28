@@ -40,6 +40,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -3093,3 +3094,273 @@ class InstrumentReference(Base):
     # référentiel frais.
     snapshot_date = Column(Date, nullable=False)
     source_commit = Column(String, nullable=True)
+
+
+class ValuationMultiplesCapture(Base):
+    """Capture quotidienne des multiples et de la volatilite implicite (P26, R132).
+
+    Une ligne par VALEUR : (jour de capture, symbole, champ, echeance). Ajout ou
+    remplacement idempotent du meme jour, jamais de suppression. Table NEUVE,
+    aucune table existante touchee ; les positions et la watchlist ne sont lues
+    qu'en LECTURE pour fixer le perimetre.
+
+    `expiration` vaut `""` hors volatilite implicite, et pas NULL : une colonne
+    NULL dans une cle primaire ne declenche jamais le conflit de l'upsert sous
+    Postgres. `value` NULL porte toujours `unavailable_reason` ; jamais de 0
+    de remplissage. `value_as_of` date la VALEUR (cotation, dernier echange du
+    contrat), `fetched_at` date la LECTURE.
+    """
+
+    __tablename__ = "valuation_multiples_capture"
+
+    capture_date = Column(Date, primary_key=True)
+    symbol = Column(String, primary_key=True)
+    field = Column(String, primary_key=True)
+    expiration = Column(String, primary_key=True, default="")
+
+    quote_symbol = Column(String, nullable=False)
+    value = Column(Float, nullable=True)
+    unit = Column(String, nullable=True)
+    value_as_of = Column(DateTime(timezone=True), nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)
+    fetched_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class EurostatObservation(Base):
+    """Une valeur publiée par Eurostat : un indicateur, une zone, une période (P24, R130).
+
+    Inflation (`prc_hicp_minr`), chômage (`une_rt_m`), PIB (`namq_10_gdp`) et
+    production industrielle (`sts_inpr_m`), toutes zones publiées. Écrite par
+    `scripts/refresh_eurostat.py` seul, en ajout ou mise à jour IDEMPOTENTE sur
+    la clé `(dataset, geo, period)` : jamais de suppression. Une valeur révisée
+    par Eurostat remplace l'ancienne, `captured_on` dit quand elle a été lue.
+
+    `geo` est le code D'ORIGINE du jeu : `EA20` et `EA21` sont deux lignes,
+    jamais fusionnées (inflation 2026-11 : 3,6 contre 3,7). Une période absente
+    de la réponse n'a PAS de ligne : jamais de 0 ni de `null` inventé.
+    Format plat, une ligne par valeur, exportable tel quel en Parquet.
+    """
+
+    __tablename__ = "eurostat_observations"
+
+    dataset = Column(String, primary_key=True)
+    geo = Column(String, primary_key=True)
+    # La période telle qu'Eurostat l'écrit (`2026-11`, `2026-Q3`), et son
+    # premier jour pour trier et borner sans reparser.
+    period = Column(String, primary_key=True)
+    period_start = Column(Date, nullable=False, index=True)
+    indicator = Column(String, nullable=False, index=True)
+    geo_label = Column(String, nullable=True)
+    value = Column(Float, nullable=False)
+    unit = Column(String, nullable=False)
+    unit_label = Column(String, nullable=True)
+    frequency = Column(String, nullable=False)
+    # Drapeau de la valeur (`p`, `b`, `d`, `e`, `i`), `null` sans drapeau.
+    status = Column(String, nullable=True)
+    # Date de mise à jour du JEU (`updated` de la réponse) : Eurostat ne publie
+    # pas de date par valeur. C'est la date de publication disponible.
+    dataset_updated = Column(DateTime(timezone=True), nullable=True)
+    # Premier et dernier jour où la valeur a été lue. `captured_on` est la
+    # colonne que lit `/health` : le jour du dernier passage du job.
+    first_captured_on = Column(Date, nullable=False)
+    captured_on = Column(Date, nullable=False, index=True)
+    source = Column(String, nullable=False, default="eurostat")
+
+
+class TreasuryFiscalValue(Base):
+    """Une valeur publiée par le Trésor américain, Fiscal Data (P25/R127).
+
+    Écrite par `scripts/refresh_treasury.py` (job quotidien `treasury_fiscal`),
+    lue par `GET /api/v1/macro/us/treasury/{dataset}`. Deux jeux :
+    `debt_to_penny` (séries `debt_total`, `debt_held_public`, `debt_intragov`)
+    et `interest_expense` (une série par ligne publiée).
+
+    Une ligne par (série, date de la valeur). Ajout ou mise à jour en place,
+    jamais de suppression. Une valeur que la source publie `"null"` n'est PAS
+    écrite : l'absence se lit par la route, jamais comme un zéro.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    Forme étroite, exportable telle quelle en Parquet.
+    """
+
+    __tablename__ = "treasury_fiscal_values"
+    __table_args__ = (
+        UniqueConstraint(
+            "series_id", "value_date", name="uq_treasury_fiscal_series_date"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    dataset = Column(String, nullable=False, index=True)
+    series_id = Column(String, nullable=False)
+    value_date = Column(Date, nullable=False, index=True)
+    # Fiscal Data ne publie AUCUNE date de publication par ligne : `null`
+    # tant que ce n'est pas le cas, jamais recopié de `captured_on`.
+    published_on = Column(Date, nullable=True)
+    # LE JOUR OÙ LA VALEUR EST ARRIVÉE OU A CHANGÉ, et c'est la colonne que lit
+    # le bloc `freshness` de `/api/v1/health`. Une relecture qui retrouve la
+    # même valeur ne la touche pas : son âge mesure donc la SOURCE (rien de
+    # neuf depuis N jours), pas seulement le passage du cron.
+    captured_on = Column(Date, nullable=False, index=True)
+    # Montants au cent près : la dette dépasse 4e13 $, au-delà de ce qu'un
+    # flottant garde exactement à deux décimales.
+    value = Column(Numeric(24, 2), nullable=False)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)
+
+
+class BisSeries(Base):
+    """Une série de la BRI lue par le job `bis` : sa description et sa vérification.
+
+    Écrite par `scripts/refresh_bis.py` (R129, lots P24 et P25). `checked_on`
+    est la colonne que lit `/health` : le JOUR DE LA VÉRIFICATION, jamais la
+    dernière valeur — le crédit trimestriel a ~6 mois de retard publié, et un
+    seuil sur la valeur mesurerait le calendrier de la BRI, pas notre cron.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "bis_series"
+
+    dataset = Column(String, primary_key=True)  # WS_CBPOL, WS_TC, WS_CREDIT_GAP
+    series_key = Column(String, primary_key=True)  # clé BRI telle quelle, « D:US »
+    ref_area = Column(String, nullable=False, index=True)
+    ref_area_name = Column(String, nullable=False)
+    measure = Column(String, nullable=False, index=True)
+    frequency = Column(String, nullable=False)
+    unit = Column(String, nullable=False)
+    title = Column(Text, nullable=True)
+    method_note = Column(Text, nullable=True)  # colonne COMPILATION, citée
+    # `true` : seuls la première valeur, les changements et la dernière
+    # observation sont écrits (taux directeurs quotidiens).
+    compacted = Column(Boolean, nullable=False, default=False)
+    first_period = Column(String, nullable=True)
+    last_period = Column(String, nullable=True)
+    last_value_date = Column(Date, nullable=True)
+    file_url = Column(String, nullable=False)
+    file_last_modified = Column(DateTime(timezone=True), nullable=True)
+    checked_on = Column(Date, nullable=False, index=True)
+    checked_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class BisObservation(Base):
+    """Une valeur publiée par la BRI. Ajout ou mise à jour, jamais de suppression.
+
+    Une ligne par (jeu, série, date de la valeur). `published_at` est le
+    `Last-Modified` du fichier qui a apporté (ou révisé) la valeur ; la BRI ne
+    date pas ses valeurs une à une. `captured_at` est l'heure de NOTRE lecture,
+    mise à jour seulement quand la valeur change : relire le même fichier ne
+    réécrit rien. Format plat, exportable tel quel en Parquet.
+    """
+
+    __tablename__ = "bis_observations"
+
+    dataset = Column(String, primary_key=True)
+    series_key = Column(String, primary_key=True)
+    value_date = Column(Date, primary_key=True)  # jour, ou fin de trimestre
+    period = Column(String, nullable=False)  # tel que publié : « 2026-Q2 », « 2026-12-21 »
+    ref_area = Column(String, nullable=False, index=True)
+    measure = Column(String, nullable=False)
+    value = Column(Float, nullable=False)  # jamais écrite pour une case vide ou NaN
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    published_at = Column(DateTime(timezone=True), nullable=True)
+    captured_at = Column(DateTime(timezone=True), nullable=False)
+    source = Column(String, nullable=False, default="bis")
+
+
+class WorldBankIndicatorValue(Base):
+    """Banque mondiale, API Indicators v2 (WDI) : une ligne par VALEUR publiée.
+
+    R131, lot P24. Logique : `app/services/wdi.py` ; client :
+    `app/services/worldbank.py` ; ingestion : `scripts/refresh_worldbank.py`.
+    Trois indicateurs (croissance du PIB, inflation, population), toutes les
+    entités de `/v2/country` (217 pays et 79 agrégats), 1960 → dernière année.
+    Mesuré : 52 668 lignes au premier chargement, environ 4 Mo.
+
+    **Une case vide de la source est une ligne**, `value` à `null` et
+    `unavailable_reason = "null_in_source"` : « la Banque mondiale publie une
+    case vide » n'est pas « on n'a pas lu », et seule une ligne écrite les
+    distingue. Ajout ou mise à jour en place sur la clé (indicateur, entité,
+    année), **jamais de suppression** : une année que la source retirerait
+    resterait servie avec sa date de capture, qui cesse alors d'avancer.
+
+    Format plat, une colonne par champ, exportable tel quel en Parquet.
+    """
+
+    __tablename__ = "worldbank_indicator_values"
+    __table_args__ = (
+        UniqueConstraint(
+            "indicator_code", "entity_code", "period", name="uq_worldbank_indicator_value"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # Le code WDI (`NY.GDP.MKTP.KD.ZG`), la série au sens de la source.
+    indicator_code = Column(String, nullable=False, index=True)
+    # L'identifiant à trois lettres de `/v2/country` (`FRA`, `HIC`) — jamais
+    # `countryiso3code`, VIDE sur cinq agrégats (mesuré).
+    entity_code = Column(String, nullable=False, index=True)
+    entity_name = Column(String, nullable=False)
+    # `country` ou `aggregate`, lu sur `region.value == "Aggregates"`.
+    entity_kind = Column(String, nullable=False)
+    # L'année telle que publiée (`"2025"`), et la date de la valeur : le
+    # dernier jour de l'année couverte.
+    period = Column(String, nullable=False)
+    value_date = Column(Date, nullable=False)
+    value = Column(Float, nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)
+    # La date de publication : `lastupdated` de la réponse, commune à toute la
+    # base WDI (2026-12-16 à la mesure). Pas de date par valeur à la source.
+    source_last_updated = Column(Date, nullable=True)
+    # La date de CAPTURE, réécrite à chaque relecture de la ligne : c'est la
+    # colonne que lit le bloc `freshness` de `/api/v1/health`.
+    captured_on = Column(Date, nullable=False, index=True)
+    captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+
+
+class OfrObservation(Base):
+    """Une valeur d'une série OFR (R128, P14) : FSI, repo par segment, fonds
+    monétaires, Form PF. Table longue, une ligne par (série, date de valeur),
+    exportable telle quelle en Parquet.
+
+    Écrite par `scripts/refresh_ofr.py` : ajout ou mise à jour en place,
+    **jamais de suppression**. Une valeur absente chez la source reste `value`
+    `null` avec `missing_reason` — jamais 0.
+
+    Trois dates, trois questions :
+
+    - `obs_date` : la date de la valeur, telle que la source la donne ;
+    - `published_on` : la date de publication, `null` — ni le CSV ni l'API ne
+      la donnent par observation ;
+    - `first_captured_at` / `captured_at` : première capture, et dernière
+      capture où la valeur a CHANGÉ (révision d'un préliminaire) ;
+    - `checked_on` : le dernier jour où le job a relu la valeur. C'est la
+      colonne de `/api/v1/health` : un FSI à deux jours ouvrés ou un Form PF à
+      70 jours ne disent pas si le JOB tourne.
+    """
+
+    __tablename__ = "ofr_observations"
+    __table_args__ = (
+        UniqueConstraint("series_id", "obs_date", name="uq_ofr_observations_series_date"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    source = Column(String, nullable=False, default="ofr")
+    dataset = Column(String, nullable=False)
+    series_id = Column(String, nullable=False, index=True)
+    obs_date = Column(Date, nullable=False)
+    value = Column(Float, nullable=True)
+    missing_reason = Column(String, nullable=True)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    published_on = Column(Date, nullable=True)
+    first_captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    checked_on = Column(Date, nullable=False, index=True)

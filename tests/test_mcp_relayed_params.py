@@ -27,10 +27,21 @@ def _sample(schema: dict):
     if schema.get("type") == "array":
         return [_sample(schema.get("items", {}))]
     if pattern := schema.get("pattern"):
-        # Mesuré le 2026-12-28 : `macro_world_bank_country.code` (motif de 2 à 3
-        # caractères) recevait « 2026-01-02 » et la CI de #1453 sortait rouge.
-        # On prend le premier échantillon que le motif de l'outil accepte.
-        return next(s for s in ("port1", "2026-01-02", "US") if re.search(pattern, s))
+        # Deux corrections du MEME defaut se sont croisees : #1451 (main) lisait
+        # l'ORTHOGRAPHE du motif (`"A-Za-z0-9" in pattern`), #1459 (ici) confronte
+        # l'echantillon au motif lui-meme. On garde la seconde : elle couvre le cas
+        # de #1451 sans le nommer, et un motif neuf n'aura pas besoin d'une branche.
+        # Mesure du 2026-12-28 : `macro_world_bank_country.code` (motif de 2 a 3
+        # caracteres) recevait « 2026-01-02 » et la CI de #1453 sortait rouge.
+        # `re.search` et non `fullmatch` : JSON Schema et Pydantic valident `pattern`
+        # en recherche partielle, le test doit donc juger comme la route juge.
+        for echantillon in ("port1", "2026-01-02", "US"):
+            if re.search(pattern, echantillon):
+                return echantillon
+        raise AssertionError(
+            f"aucun echantillon du test n'est accepte par le motif {pattern!r} : "
+            "en ajouter un plutot que laisser le test echouer sur un StopIteration"
+        )
     if (minimum := schema.get("minimum")) is not None:
         return minimum
     sample = _SAMPLES[schema.get("type", "string")]

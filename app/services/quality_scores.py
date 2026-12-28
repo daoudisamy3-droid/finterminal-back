@@ -363,9 +363,19 @@ class _Series:
         # La moyenne diluée relaie un nombre de clôture arrêté (D166).
         self.diluted_count_confirmed = bool(
             (coverage.get("stopped_shares_check") or {}).get("confirmed"))
+        # D33 : le passif reconstruit, lu seulement quand le total publié manque.
+        rebuilt = (fundamentals or {}).get("liabilities_reconstructed") or {}
+        self.reconstructed: dict[str, dict[int, Decimal]] = {"liabilities": {
+            p["year"]: Decimal(str(p["value"]))
+            for p in rebuilt.get("series") or []
+            if isinstance(p.get("year"), int) and p.get("value") is not None
+        }}
 
     def value(self, concept: str, year: int) -> Decimal | None:
         return self.values.get(concept, {}).get(year)
+
+    def reconstructed_value(self, concept: str, year: int) -> Decimal | None:
+        return self.reconstructed.get(concept, {}).get(year)
 
     def point(self, concept: str, year: int) -> dict[str, Any] | None:
         return self.points.get(concept, {}).get(year)
@@ -381,10 +391,18 @@ class _Inputs:
         self.series = series
         self.year = year
         self.missing: list[str] = []
+        self.reconstructed: list[str] = []
 
     def __call__(self, concept: str, offset: int = 0) -> Decimal | None:
         year = self.year - offset
         value = self.series.value(concept, year)
+        if value is None:
+            value = self.series.reconstructed_value(concept, year)
+            if value is not None:
+                label = f"{concept}[{year}]"
+                if label not in self.reconstructed:
+                    self.reconstructed.append(label)
+                return value
         if value is None:
             label = f"{concept}[{year}]"
             if label not in self.missing:
@@ -432,6 +450,9 @@ def _block(
         "status": status,
         "reason": reason,
         "missing_inputs": missing,
+        # D33 : les entrées lues dans `liabilities_reconstructed` et non dans
+        # un total publié. Vide quand tout est publié.
+        "reconstructed_inputs": list(inputs.reconstructed) if inputs is not None else [],
         "definition": definition,
     }
     out.update(extra)
@@ -982,6 +1003,7 @@ def altman(
     assets = inputs("assets")
     liabilities = inputs("liabilities")
     shared_missing = list(inputs.missing)
+    shared_reconstructed = list(inputs.reconstructed)
 
     guard = None
     if assets is not None and assets <= 0:
@@ -996,6 +1018,7 @@ def altman(
     # Z″ — fonds propres comptables.
     in2 = _Inputs(series, year)
     in2.missing = list(shared_missing)
+    in2.reconstructed = list(shared_reconstructed)
     equity = in2("stockholders_equity")
     if in2.missing or guard:
         z2 = _block(None, in2, "altman_z2", reason=guard, **empty_z2)
@@ -1011,6 +1034,7 @@ def altman(
     # Z d'origine — capitalisation, et population d'estimation.
     in1 = _Inputs(series, year)
     in1.missing = list(shared_missing)
+    in1.reconstructed = list(shared_reconstructed)
     rev = in1("revenues")
     in1("shares_outstanding_end")
     mve = None
@@ -1265,7 +1289,6 @@ def _detresse_termes(series: _Series, year: int) -> tuple[_Inputs, dict[str, Dec
         "ebit_to_assets": _div(g("operating_income"), actif),
         "roa": _div(g("net_income"), actif),
         "current_ratio": _div(courant, passif_courant),
-        "liabilities_to_assets": _div(g("liabilities"), actif),
         "pretax_to_current_liabilities": _div(g("pretax_income"), passif_courant),
         "sales_to_assets": _div(g("revenues"), actif),
     }
@@ -1285,6 +1308,9 @@ def zmijewski(series: _Series, year: int, classified: bool) -> dict[str, Any]:
         return _not_applicable("zmijewski", position=None, value_negative_sign=None,
                                liquidity_sign_disputed=True)
     g, t = _detresse_termes(series, year)
+    # Lu ici et non dans les termes communs : Springate et Grover n'ont pas de
+    # passif total, et ne doivent ni le réclamer ni se dire reconstruits (D33).
+    t["liabilities_to_assets"] = _div(g("liabilities"), t["assets"])
     c = ZMIJEWSKI_COEFFICIENTS
     socle = None
     if t["roa"] is not None and t["liabilities_to_assets"] is not None:
@@ -1450,6 +1476,11 @@ def compute_quality(
         "ratios_unit": "fraction (0.25 = 25 %)",
         "definitions": DEFINITIONS,
         "input_tags": _tag_ranges(series),
+        # D33 : la règle et sa précision mesurée, pour lire `reconstructed_inputs`.
+        "liabilities_reconstruction": {
+            k: v for k, v in (fundamentals.get("liabilities_reconstructed") or {}).items()
+            if k not in ("series", "withheld")
+        } or None,
         "years": rows,
         # `scores_computed` compte les exercices où chaque score a une valeur,
         # sur TOUS les exercices disponibles — même quand `years` coupe la

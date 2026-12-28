@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 171 |
-| Outils MCP (`list_tools()`) | 148 |
-| Modules de `app/services/` | 207 |
+| Routes HTTP | 172 |
+| Outils MCP (`list_tools()`) | 149 |
+| Modules de `app/services/` | 208 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 47 |
-| Modules sans fiche de décision (`docs/*.md`) | 17 |
+| Modules sans fiche de décision (`docs/*.md`) | 18 |
 
 ## Routes HTTP
 
@@ -85,6 +85,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/portfolio/benchmark/sector-gaps` | GET | `app.routes.portfolio` |
 | `/api/v1/portfolio/benchmark` | GET | `app.routes.portfolio` |
 | `/api/v1/portfolio/capital-gains` | GET | `app.routes.portfolio` |
+| `/api/v1/portfolio/close-check` | GET | `app.routes.portfolio` |
 | `/api/v1/portfolio/dca/projection` | GET | `app.routes.portfolio` |
 | `/api/v1/portfolio/dca/target` | PUT | `app.routes.portfolio` |
 | `/api/v1/portfolio/dca` | GET | `app.routes.portfolio` |
@@ -253,6 +254,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_volatility` | `app.mcp_tools_data` |
 | `portfolio_benchmark` | `app.mcp_tools_data` |
 | `portfolio_capital_gains` | `app.mcp_tools_data` |
+| `portfolio_close_check` | `app.mcp_tools_data` |
 | `portfolio_dca_projection` | `app.mcp_tools_data` |
 | `portfolio_dca` | `app.mcp_tools_data` |
 | `portfolio_dividends_by_country` | `app.mcp_tools_data` |
@@ -478,6 +480,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.pnl_attribution` |
 | `app.services.portfolio_benchmark` |
 | `app.services.portfolio_cash` |
+| `app.services.portfolio_close_check` |
 | `app.services.portfolio_dca` |
 | `app.services.portfolio_engine` |
 | `app.services.portfolio_history` |
@@ -635,7 +638,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
-| `app.services.close_verification` | `docs/phase0/ipv-cloture.md` |
+| `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |
@@ -647,6 +650,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
+| `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.texte_libre` | — |

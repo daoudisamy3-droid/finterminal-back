@@ -135,7 +135,9 @@ class TwelveDataClient:
         if resp.status_code in (401, 403):
             raise SourceUnavailableError("twelvedata", "clé invalide")
         if resp.status_code >= 400:
-            raise SourceUnavailableError("twelvedata", f"HTTP {resp.status_code}")
+            raise SourceUnavailableError(
+                "twelvedata", f"HTTP {resp.status_code}", http_status=resp.status_code
+            )
 
         try:
             data = resp.json()
@@ -147,7 +149,10 @@ class TwelveDataClient:
             message = data.get("message", "erreur API")
             if "limit" in str(message).lower() or data.get("code") == 429:
                 raise RateLimitError("twelvedata")
-            raise SourceUnavailableError("twelvedata", str(message))
+            code = data.get("code")
+            raise SourceUnavailableError(
+                "twelvedata", str(message), http_status=code if isinstance(code, int) else None
+            )
 
         await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
@@ -213,6 +218,37 @@ class TwelveDataClient:
             ),
             f"time_series {symbol}",
         )
+
+    async def time_series_attempt(
+        self, params: dict[str, str], outputsize: int
+    ) -> tuple[dict | None, int | None]:
+        """Une série quotidienne, et POURQUOI elle manque quand elle manque.
+
+        20-2 : `get_time_series` rend `None` pour un refus du symbole comme
+        pour une panne de réseau, et le contrôle des clôtures doit les
+        distinguer — un titre que TwelveData ne couvre pas n'est pas une
+        source muette. Rend `(payload, None)` ou `(None, http_status)` ;
+        `http_status` vaut `None` pour une panne sans statut (réseau, clé
+        absente, débit). Mesuré le 2026-12-27 : un symbole refusé sort en
+        HTTP 404. `params` porte `symbol` et, au besoin, `mic_code`.
+        """
+        size = max(1, min(int(outputsize), self.MAX_OUTPUTSIZE))
+        cache_id = ":".join([*(params[k] for k in sorted(params)), "1day", str(size)])
+        try:
+            payload = await self._get(
+                "/time_series",
+                {**params, "interval": "1day", "outputsize": size},
+                "time_series",
+                cache_id,
+                "ohlcv_daily",
+            )
+        except (SourceUnavailableError, RateLimitError) as e:
+            logger.warning("twelvedata time_series %s failed: %s", params, e)
+            return None, getattr(e, "http_status", None)
+        except Exception as e:  # noqa: BLE001
+            journaliser_exception(logger, e, "twelvedata time_series %s", params)  # D288
+            return None, None
+        return payload, None
 
     async def _snapshot(self, mapping: dict[str, str]) -> dict[str, Any]:
         labels = list(mapping.keys())

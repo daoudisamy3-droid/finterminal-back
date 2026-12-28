@@ -108,3 +108,35 @@ sur `twelvedata.com/pricing` le 2026-12-28 (usage personnel) : **Grow 29 $/mois
 service, **Pro 99 $/mois (82 $ en annuel)** pour Tokyo. La couverture réelle
 d'un plan Grow n'est **pas mesurée** : aucun plan n'est acheté sans cette
 mesure, et l'option par défaut est de ne rien payer. 20-2 ne l'attend pas.
+
+## 5. 20-2 livré — ce que la décision est devenue dans le code
+
+`GET /api/v1/portfolio/close-check`, outil MCP `portfolio_close_check`
+(`app/services/portfolio_close_check.py`). Par ligne OUVERTE du portefeuille :
+
+- **référence** : la série même de `/portfolio/history`
+  (`PortfolioService._load_close_series`, yfinance, ajustée des splits et pas
+  des dividendes), bornée à `last_closed_session_date()`, ses 60 dernières
+  séances ;
+- **second avis** : `/time_series` de TwelveData, 90 séances, **une seule
+  forme par symbole** — racine + MIC pour un suffixe mesuré (`.DE`, `.L`,
+  `.T`), le symbole tel quel sinon. La forme Yahoo d'un suffixe n'a rien servi
+  au §4 ; une seconde forme coûterait un crédit et quinze secondes de plus au
+  débit de 4 appels par minute ;
+- **seuil** : 10 points de base, servi (`tolerance_bps`), l'écart brut sur
+  chaque séance signalée. Le fonds garde son 1 bp (S10-1) : le module commun
+  prend le seuil en paramètre, son défaut n'a pas bougé ;
+- **refus** : un HTTP 404 de TwelveData (`TwelveDataClient.time_series_attempt`,
+  qui rend le statut au lieu de l'avaler) donne `checked: false`,
+  `second_source_not_covered` ; une autre absence `second_source_silent` ;
+  sans clé `second_source_unconfigured`. Jamais une troisième source ;
+- **cache** : six heures, clé = date + lignes ouvertes, jamais quand une source
+  s'est tue. Le client ne met pas les refus en cache : sans celui-ci, chaque
+  appel repaierait le crédit d'AIXA.DE.
+
+Coût au pire, cache froid : 5 crédits sur 800, la cinquième requête attendant
+environ 15 s le régulateur partagé (plafond MCP : 30 s).
+
+**Non vérifié depuis le pilote** : il n'a pas `TWELVEDATA_API_KEY`. Le payload
+se relit au MCP après déploiement : attendu, 4 lignes `checked: true` (RIO,
+EOG, TMDX, TTAN) et AIXA.DE `second_source_not_covered`.

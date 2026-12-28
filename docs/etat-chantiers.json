@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 597 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 644 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 598 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 645 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -110,7 +110,7 @@
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "LIVRÉ", "pr": "#730", "note": "Découpée le 2026-11-30 en 19-0 (mesure, #728), 19-1 (servi, #730)." },
     { "ref": "20-0", "type": "lot", "titre": "Équipe : un contrôle indépendant — une seconde source confirme-t-elle nos cours de clôture ?", "etat": "LIVRÉ", "pr": "#1442", "note": "TwelveData donne les mêmes cours que Yahoo sur les 9 titres américains (60 séances sur 60) mais ne couvre pas AIXA.DE avec le plan gratuit. Plan payant demandé à Daoudi (#1441)." },
     { "ref": "20-1", "type": "lot", "titre": "Équipe : un contrôle indépendant — refaire chaque valorisation du portefeuille fictif au centime", "etat": "LIVRÉ", "pr": "#734", "note": "Chaque valorisation du portefeuille fictif se refait au centime et toute ligne fausse est nommée, sans rien modifier. Le portefeuille fictif est vide aujourd'hui (0 ligne) : rien à signaler pour l'instant." },
-    { "ref": "20-2", "type": "lot", "titre": "Équipe : un contrôle indépendant — les cours de clôture recoupés par une seconde source", "etat": "PRÊT", "pr": "—", "note": "Mesure 20-0 rendue : contrôler les titres couverts, AIXA.DE servie sans valeur avec sa raison." },
+    { "ref": "20-2", "type": "lot", "titre": "Équipe : un contrôle indépendant — les cours de clôture recoupés par une seconde source", "etat": "LIVRÉ", "pr": "#1443", "note": "Les cours de clôture de tes lignes sont recoupés par TwelveData sur 60 séances ; tout écart au-delà de 0,1 % est nommé. AIXTRON est dite non vérifiée (pas couverte en gratuit). Rien à l'écran pour l'instant : ligne F176." },
     { "ref": "20-3", "type": "lot", "titre": "Équipe : un contrôle indépendant — rapprochement avec ton export XTB", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB (lot 21)." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 20-0 (mesure), 20-1 (recalcul du portefeuille fictif), 20-2 (cours recoupés), 20-3 (export XTB)." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
@@ -1033,6 +1033,7 @@
     { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
     { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "PRÊT", "pr": "—", "note": "Quand une page plante, l'écran dit « une nouvelle version est peut-être sortie, rechargez ». C'était faux pendant huit jours : recharger n'y changeait rien. À ne dire que lorsque c'est vraiment un morceau de code disparu après un déploiement." },
     { "ref": "F175", "type": "lot", "titre": "Front : présélection mondiale, écarter les activités exclues et montrer lesquelles", "etat": "PRÊT", "pr": "—", "note": "Une case « écarter les activités exclues (MSCI / S&P) » sur le filtre mondial, et la liste nommée des lignes écartées, banques islamiques comprises." },
+    { "ref": "F176", "type": "lot", "titre": "Front : page Portefeuille, les cours vérifiés par une seconde source", "etat": "PRÊT", "pr": "—", "note": "Montrer, ligne par ligne, si les cours de clôture concordent avec la seconde source, les séances qui s'écartent, et les lignes non vérifiées avec leur raison." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

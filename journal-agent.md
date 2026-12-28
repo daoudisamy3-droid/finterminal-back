@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 23:10 UTC — pilote local (Opus) : F171-4 (Marchés, Z4-5/7/8/9) → front#341
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = R124 (back) → première `F…` `PRÊT` = F171-4.
+- **Mesuré** : unités des 9 contrats contre la Banque mondiale (MCP, nov. 2026) : cuivre 5,48 $/livre × 2 204,62 = 12 081 contre 13 109 $/t ; blé USX 537,5 → 5,375 $/bu → 197 $/t. Le Nikkei sans séance récente : cas dérivé, historique amputé de 2 lignes (Yahoo s'arrêtait au 25/12, en couper 1 ne créait pas de trou).
+- **Vérifs** : build, 139 `check:*` et smoke à 0. `check:unit` : 4 dépassements de 5 s sur 1609, deux fois, jamais les mêmes fichiers, chacun vert relancé seul. Machine chargée, pas une régression ; la CI tranche.
+- **Au réveil suivant** : si front#341 est fusionnée, PR back de suivi (F171-4 → `LIVRÉ`, `pr` = `front#341`) ; dernière livrée = front → première ligne back `PRÊT`.
+
 ## 2026-12-28 20:35 UTC — pilote local (Opus) : R124 (carnet marimo du livre fictif) → #1472
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse (pas de relance). Dernière livrée = F171-3 (front) → ligne back ; R85 exige `railway run` (hors de ce mode) → R124.

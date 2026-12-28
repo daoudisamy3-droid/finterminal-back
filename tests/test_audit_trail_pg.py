@@ -42,6 +42,7 @@ from app.db.models import (
     McpCallLog,
 )
 from app.services import audit_trail as at
+from scripts import fund_position_ddl
 from scripts.audit_trail_ddl import read_state
 from scripts.audit_trail_verify import SNAPSHOT_SQL, read_and_verify
 from tests.db_guard import make_engine
@@ -336,6 +337,91 @@ def test_fund_position_ses_quatre_updates_passent_une_reecriture_non(engine):
         engine, update(FundPosition).where(where).values(symbol="EOG"), "audit_write_once"
     )
     _refused(engine, FundPosition.__table__.delete().where(where))
+
+
+def test_le_motif_de_sortie_bouge_tant_que_la_sortie_n_est_pas_posee(engine):
+    """D285-a : la colonne passée par `scripts.fund_position_ddl`, puis les
+    écritures que D285-b fera — motif posé, changé, effacé avec la sortie —
+    et le refus une fois la sortie posée. La colonne n'est pas mappée (l'ordre
+    22-3a / 22-3b) : tout passe ici par du SQL brut."""
+
+    async def _ddl_state():
+        async with engine.connect() as conn:
+            await conn.execute(text(f'SET search_path TO "{SCHEMA}"'))
+            return fund_position_ddl.check_state(**await fund_position_ddl.read_state(conn))
+
+    avant = run(_ddl_state())
+    assert avant[0] == "ddl_required" and avant[2] == ["exit_pending_reason"]
+
+    async def _alter():
+        async with engine.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            raw = (await conn.get_raw_connection()).driver_connection
+            # Le DDL rendu, sans son BEGIN / COMMIT : la transaction est ici.
+            for statement in fund_position_ddl.required_ddl().split(";\n\n")[1:-1]:
+                await raw.execute(statement)
+
+    run(_alter())
+    run(_alter())  # `IF NOT EXISTS` : rejouable sans erreur
+    assert run(_ddl_state()) == ("ok", [], [])
+
+    table = f'"{SCHEMA}".fund_position'
+
+    async def _lifecycle():
+        async with engine.begin() as conn:
+            buy = await _new_proposal(conn, "EOG")
+            exit_id = await _new_proposal(conn, "EOG")
+            pos = (
+                await conn.execute(
+                    insert(FundPosition)
+                    .values(
+                        proposal_id=buy,
+                        symbol="EOG",
+                        quote_symbol="EOG",
+                        currency="USD",
+                        entry_date=date(2026, 11, 27),
+                        entry_price=112.4,
+                        entry_fx_rate_to_eur=0.95,
+                        quantity=8.9,
+                        exit_proposal_id=exit_id,
+                    )
+                    .returning(FundPosition.id)
+                )
+            ).scalar_one()
+        for reason in ("no_session_after_proposal", "fx_rate_unavailable"):
+            async with engine.begin() as conn:
+                await conn.execute(
+                    text(
+                        f"UPDATE {table} SET exit_pending_reason = :r "
+                        "WHERE id = :id AND exit_price IS NULL"
+                    ),
+                    {"r": reason, "id": pos},
+                )
+        async with engine.begin() as conn:  # la sortie efface le motif
+            await conn.execute(
+                text(
+                    f"UPDATE {table} SET exit_date = :d, exit_price = 118.0, "
+                    "exit_fx_rate_to_eur = 0.95, exit_pending_reason = NULL "
+                    "WHERE id = :id AND exit_price IS NULL"
+                ),
+                {"d": date(2026, 11, 30), "id": pos},
+            )
+        async with engine.connect() as conn:
+            row = (
+                await conn.execute(
+                    text(f"SELECT exit_price, exit_pending_reason FROM {table} WHERE id = :id"),
+                    {"id": pos},
+                )
+            ).one()
+        return pos, row
+
+    pos, row = run(_lifecycle())
+    assert tuple(row) == (118.0, None)
+    assert "exit_pending_reason" in _refused(
+        engine,
+        text(f"UPDATE {table} SET exit_pending_reason = 'price_unavailable' WHERE id = {pos}"),
+        "audit_write_once",
+    )
 
 
 def _verified_after(eng, *statements: str) -> dict:

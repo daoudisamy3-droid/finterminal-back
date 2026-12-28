@@ -14,7 +14,9 @@ Deux garanties, posées DANS POSTGRES et non dans le code qui écrit :
    porte `entry_price IS NULL`, `exit_price IS NULL` ou `exit_proposal_id IS
    NULL` dans son `WHERE` ; son trigger refuse qu'une colonne déjà posée
    change, et laisse `pending_reason` bouger tant que l'entrée n'est pas
-   posée — exactement ce que fait `_set_pending`.
+   posée — exactement ce que fait `_set_pending` — et `exit_pending_reason`
+   tant que la sortie ne l'est pas (D285 ; colonne posée à la main par
+   `scripts.fund_position_ddl`, absente, elle n'apparaît jamais dans la boucle).
 2. **Chaque ligne insérée dans un registre chaîné entre dans `audit_chain`**
    avec `sha256(maillon précédent, table, ligne)`, calculé par Postgres : un
    processus qui calculerait sa propre chaîne pourrait la recalculer.
@@ -125,6 +127,12 @@ BEGIN
     -- seulement jusque-là (`fund_book._set_pending`).
     IF col = 'pending_reason' THEN
       IF old_row ->> 'entry_price' IS NULL THEN
+        CONTINUE;
+      END IF;
+    -- Même règle pour la sortie (D285) : son motif bouge tant que la sortie
+    -- n'est pas posée, et l'UPDATE qui la pose l'efface.
+    ELSIF col = 'exit_pending_reason' THEN
+      IF old_row ->> 'exit_price' IS NULL THEN
         CONTINUE;
       END IF;
     ELSIF jsonb_typeof(old_row -> col) = 'null' THEN

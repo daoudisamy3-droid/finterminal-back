@@ -25,10 +25,14 @@ Trois invariants de cette route, tous issus d'une mesure :
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from app.services.shariah_activities import fiche_exclusion
 from app.services.sort_comparability import sort_comparability
+from app.services.watchlist import SERIES_CONCURRENCY
 
 from app.models.global_screener import (
     GlobalScreenerOptions,
@@ -84,10 +88,17 @@ PCT_ALIASES: frozenset[str] = frozenset({
 
 ACCEPTED_QUERY_NAMES: frozenset[str] = frozenset({
     "region", "exchange", "sector", "industry",
-    "limit", "offset", "sort", "order",
+    "limit", "offset", "sort", "order", "exclude_activities",
     *CRITERIA,
     *PCT_ALIASES,
 })
+
+#: Lot 3-3c : la page la plus longue que la vérification sur la fiche accepte.
+#: Mesuré le 2026-12-28 (`docs/phase0/filtre-sectoriel-mondial.json`) : 125
+#: lectures `.info` à froid en 7,31 s à huit en parallèle, 95e centile d'une
+#: lecture 0,74 s. Cent lignes tiennent donc sous dix secondes à froid, loin du
+#: délai de 20 s du front ; 250 en demanderaient une quinzaine.
+ACTIVITY_CHECK_LIMIT_MAX = 100
 
 SOURCE_UNAVAILABLE_DETAIL = (
     "Le screener mondial de Yahoo Finance est injoignable. C'est une API "
@@ -101,6 +112,39 @@ def _service(request: Request) -> YahooGlobalScreener:
     if service is None:  # pragma: no cover - câblage de `main`
         raise HTTPException(status_code=503, detail=SOURCE_UNAVAILABLE_DETAIL)
     return service
+
+
+async def read_fiches(yfsvc: Any, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """La fiche yfinance de chaque ligne de la page, huit à la fois.
+
+    `get_info` (cache 7 jours, TTL `profile`) : l'industrie d'une société ne
+    bouge pas d'une semaine à l'autre. Une fiche qui ne répond pas est
+    NOMMÉE (`unreadable_reason`) et la ligne reste servie : on ne retire pas
+    une ligne faute d'information.
+    """
+    semaphore = asyncio.Semaphore(SERIES_CONCURRENCY)
+
+    async def one(item: dict[str, Any]) -> dict[str, Any]:
+        symbol = item["symbol"]
+        entry = {"symbol": symbol, "name": item.get("name"),
+                 "industry_key": None, "unreadable_reason": None}
+        if yfsvc is None:
+            entry["unreadable_reason"] = "yfinance_service_absent"
+            return entry
+        async with semaphore:
+            try:
+                info = await yfsvc.get_info(symbol)
+            except Exception as e:  # noqa: BLE001 — nommée dans le bloc, jamais muette
+                logger.warning("screener mondial : fiche %s illisible (%s)", symbol, type(e).__name__)
+                entry["unreadable_reason"] = f"fiche_illisible:{type(e).__name__}"
+                return entry
+        if not info:
+            entry["unreadable_reason"] = "fiche_vide"
+        else:
+            entry["industry_key"] = info.get("industryKey")
+        return entry
+
+    return list(await asyncio.gather(*(one(item) for item in items)))
 
 
 def collect_bounds(values: dict[str, float | None]) -> dict[str, float]:
@@ -406,6 +450,24 @@ async def screen_global(
         ),
     ),
     order: str = Query("desc", pattern="^(asc|desc)$", description="`asc` ou `desc`."),
+    exclude_activities: str | None = Query(
+        None,
+        pattern="^(msci|sp)$",
+        description=(
+            "Lot 3-3c. APRÈS la recherche, lit la fiche de chaque ligne de la "
+            "page (`industryKey` de yfinance) et retire celles dont l'industrie "
+            "est EN ENTIER une activité exclue par `msci` (MSCI Islamic, p. 4-5) "
+            "ou `sp` (S&P Shariah, p. 6-7) : banques, assurance, tabac… Le "
+            "screener mondial ne sait pas les écarter lui-même (ces industries "
+            "y rendent zéro ligne). Chaque ligne retirée est NOMMÉE dans "
+            "`activity_exclusion.removed` — une banque islamique est retirée "
+            "avec les autres banques, l'exception publiée ne se lisant pas sur "
+            "un libellé. Industries mixtes, fiches sans industrie ou illisibles : "
+            "gardées et comptées, ce qui n'en fait pas des titres conformes. "
+            f"`limit` au plus {ACTIVITY_CHECK_LIMIT_MAX} ; la page servie peut "
+            "donc être plus courte que `limit`."
+        ),
+    ),
     request: Request = None,  # type: ignore[assignment]
     service: YahooGlobalScreener = Depends(_service),
 ) -> GlobalScreenerResponse:
@@ -454,6 +516,15 @@ async def screen_global(
     if total_debt_to_equity_pct_max is not None:
         total_debt_to_equity_max = total_debt_to_equity_pct_max
 
+    if exclude_activities is not None and limit > ACTIVITY_CHECK_LIMIT_MAX:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"`exclude_activities` lit la fiche de chaque ligne : `limit` au "
+                f"plus {ACTIVITY_CHECK_LIMIT_MAX} (mesuré : 125 fiches en 7,3 s "
+                f"à froid), {limit} demandé."
+            ),
+        )
     if sort not in SORT_FIELDS:
         raise HTTPException(
             status_code=422,
@@ -525,8 +596,17 @@ async def screen_global(
             zero_reason=None,
             unavailable_reason=str(out.get("kind") or "unavailable"),
         )
+    items = out["items"]
+    activity_exclusion = None
+    if exclude_activities is not None:
+        yfsvc = getattr(request.app.state, "yfinance", None) if request is not None else None
+        removed, activity_exclusion = fiche_exclusion(
+            exclude_activities, await read_fiches(yfsvc, items)
+        )
+        items = [item for item in items if item["symbol"] not in removed]
     return GlobalScreenerResponse(
-        items=out["items"],
+        items=items,
+        activity_exclusion=activity_exclusion,
         total=out["total"],
         limit=limit,
         offset=offset,
@@ -539,7 +619,7 @@ async def screen_global(
         # Un périmètre peut être mono-devise (`exchange=PAR`) ou en mélanger
         # quatre (`exchange=LSE`, mesuré) : la question ne se tranche pas avant
         # l'appel, parce que le tri a lieu chez la source.
-        sort_comparability=sort_comparability(sort, out["items"]),
+        sort_comparability=sort_comparability(sort, items),
         zero_reason=out["zero_reason"],
     )
 

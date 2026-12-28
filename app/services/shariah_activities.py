@@ -44,6 +44,9 @@ octobre — 45 neuves, d'un second vocabulaire FinanceDatabase. Le vocabulaire
 `financedatabase` est l'union des deux relevés (114) ; sans les neuves, une
 clause de portée `whole` laissait passer 238 des 2 337 lignes qu'elle doit
 retirer côté MSCI sur le périmètre US par défaut.
+
+Lot 3-3c : `fiche_exclusion`, la vérification sur la fiche de chaque ligne du
+screener mondial, qui ne sait pas écarter ces industries lui-même.
 """
 
 from __future__ import annotations
@@ -64,6 +67,7 @@ __all__ = [
     "YAHOO_SCREENER_EMPTY_LABELS",
     "YAHOO_SCREENER_LABELS",
     "activity_screen",
+    "fiche_exclusion",
     "labels_naming",
 ]
 
@@ -627,6 +631,92 @@ def activity_screen(vocabulary: str, label: str) -> dict[str, Any]:
                              "not that the company is free of it",
     }
     return out
+
+
+def fiche_exclusion(methodology: str, fiches: list[dict[str, Any]]) -> tuple[set[str], dict[str, Any]]:
+    """Lot 3-3c — la vérification sur la fiche, ligne par ligne, pour le screener mondial.
+
+    `fiches` : une entrée par ligne de la page, dans l'ordre servi —
+    `{"symbol", "name", "industry_key", "unreadable_reason"}`. La clé vient de
+    `.info["industryKey"]` (`yahoo_label_from_key`), jamais du nom affiché.
+
+    Rend les symboles à retirer (portée `whole`) et le bloc servi. Rien n'est
+    retiré en silence : chaque ligne retirée est NOMMÉE avec son libellé, parce
+    que l'exception publiée des institutions financières islamiques ne se lit
+    pas sur un libellé — mesuré le 2026-12-28 : sur `region=sa`, 8 des 25
+    premières lignes sont des `Banks Regional`, dont Al Rajhi (1120.SR),
+    Alinma (1150.SR) et Albilad (1140.SR). Une fiche illisible, sans
+    industrie ou au libellé inconnu est GARDÉE et nommée, jamais retirée.
+    """
+    if methodology not in ACTIVITIES:
+        raise ValueError(f"méthodologie inconnue : {methodology!r}")
+    removed: list[dict[str, Any]] = []
+    kept_part: list[dict[str, Any]] = []
+    without_industry: list[str] = []
+    unknown: list[dict[str, Any]] = []
+    unreadable: list[dict[str, Any]] = []
+    named: set[str] = set()
+    for f in fiches:
+        symbol = f["symbol"]
+        if f.get("unreadable_reason"):
+            unreadable.append({"symbol": symbol, "reason": f["unreadable_reason"]})
+            continue
+        key = f.get("industry_key")
+        if not key:
+            without_industry.append(symbol)
+            continue
+        label = yahoo_label_from_key(key)
+        if label is None:
+            unknown.append({"symbol": symbol, "industry_key": key})
+            continue
+        matches = [(k, s) for m, k, s, _w in YAHOO_SCREENER.get(label, ()) if m == methodology]
+        whole = sorted({k for k, s in matches if s == _W})
+        if whole:
+            removed.append({"symbol": symbol, "name": f.get("name"), "label": label, "activities": whole})
+            named.update(whole)
+        elif matches:
+            part = sorted({k for k, _s in matches})
+            kept_part.append({"symbol": symbol, "label": label, "activities": part})
+            named.update(part)
+    block = {
+        "methodology": methodology,
+        "source": SOURCES[methodology],
+        "vocabulary": "yahoo_screener",
+        "read_from": "yfinance .info industryKey (fiche de chaque ligne, cache 7 jours)",
+        "counted_on": "page",
+        "rows_checked": len(fiches),
+        "rows_removed": len(removed),
+        "rows_kept_part": len(kept_part),
+        "rows_kept_without_industry": len(without_industry),
+        "rows_kept_label_not_in_vocabulary": len(unknown),
+        "rows_kept_fiche_unreadable": len(unreadable),
+        "removed": removed,
+        "kept_part": kept_part,
+        "kept_without_industry": without_industry,
+        "kept_label_not_in_vocabulary": unknown,
+        "kept_fiche_unreadable": unreadable,
+        "activities": {
+            key: {
+                "pages": list(ACTIVITIES[methodology][key]["pages"]),
+                "text": ACTIVITIES[methodology][key]["text"],
+                "exceptions": list(ACTIVITIES[methodology][key]["exceptions"]),
+            }
+            for key in sorted(named)
+        },
+        "revenue_tolerance": REVENUE_TOLERANCE,
+        "not_served": {
+            "overall_status": "an industry label classifies; the 5% revenue tolerance, the financial "
+                              "ratios and the review history decide, none of which is read here",
+            "published_exceptions": "Islamic financial institutions (MSCI p. 4, S&P p. 6) and hotels in "
+                                    "predominantly Islamic countries (MSCI p. 5, note 7) are exempt; a label "
+                                    "cannot tell them apart, so every removed row is listed in `removed`",
+            "kept_rows": "a kept row is NOT compliant: its label names no listed activity as its whole "
+                         "business, or names one among others (`part`), or is missing or unreadable",
+            "beyond_the_page": "only the rows of this page are checked; `total` and `scope_total` are "
+                               "the source's counts BEFORE the check",
+        },
+    }
+    return {r["symbol"] for r in removed}, block
 
 
 def labels_naming(vocabulary: str, methodology: str, scope: str | None = None) -> list[str]:

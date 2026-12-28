@@ -3540,6 +3540,13 @@ def register_discovery(server: FastMCP) -> None:
             ),
         ] = 50,
         offset: Annotated[int, Field(description="Décalage de page.", ge=0)] = 0,
+        exclude_activities: Annotated[
+            Literal["msci", "sp"] | None,
+            Field(description=(
+                "Retire de la page les lignes dont la fiche porte une industrie "
+                "exclue EN ENTIER par MSCI ou S&P ; `limit` au plus 100."
+            )),
+        ] = None,
     ) -> dict[str, Any]:
         """Présélection MONDIALE hors US, par le levier et la rentabilité.
 
@@ -3636,11 +3643,29 @@ def register_discovery(server: FastMCP) -> None:
         aussi lourde que la plus lourde mesurée, la réponse tient.
         Mesure : `docs/phase0/global-screener.md` §13.
 
+        `exclude_activities` ("msci" ou "sp", jamais les deux mêlées) : le
+        screener mondial ne sait pas écarter banques, assurances, alcool ni
+        défense (ces industries y rendent zéro ligne). La route lit donc,
+        APRÈS la recherche, la fiche yfinance de chaque ligne de la page
+        (`industryKey`) et retire celles dont l'industrie est EN ENTIER une
+        activité exclue. Mesuré le 2026-12-28 sur les 25 premières lignes de
+        cinq régions : 119 fiches sur 125 classées, les 6 autres sont des
+        obligations cotées comme actions. **Chaque ligne retirée est nommée**
+        dans `activity_exclusion.removed` : une banque islamique (Al Rajhi,
+        1120.SR) tombe avec les autres banques, l'exception publiée ne se
+        lisant pas sur un libellé. Les lignes gardées (industrie mixte comme
+        Airbus, sans industrie, fiche illisible) sont listées et ne sont PAS
+        conformes pour autant. La vérification porte sur la PAGE : la page
+        servie peut être plus courte que `limit`, et `total` reste le compte
+        de la source avant vérification. `limit` au plus 100 avec ce paramètre.
+
         AUCUN VERDICT. Un screener PRÉSÉLECTIONNE : il n'y a ici ni score
         composite, ni classement par qualité, ni recommandation.
         """
         params: dict[str, Any] = {"sort": sort, "order": order,
                                   "limit": limit, "offset": offset}
+        if exclude_activities is not None:
+            params["exclude_activities"] = exclude_activities
         # Convention du dépôt : `X | None = None` puis `if v is not None`. Un
         # paramètre absent ne doit PAS partir en chaîne vide — la route refuse
         # désormais tout nom qu'elle ne connaît pas, et une valeur vide

@@ -213,3 +213,35 @@ Mesuré le 2026-12-28 au MCP avant d'écrire la clause de 3-3b
   MSCI p. 5 note 7), qu'un libellé ne distingue pas.
 - Attendu sur le périmètre US par défaut (mesure 3-3a) : 2 337 lignes retirées
   côté MSCI, 2 292 côté S&P — à relire au MCP après déploiement.
+
+## 3-3c — la vérification sur la fiche, pour le screener mondial
+
+`exclude_activities=msci` ou `sp` sur `/screener/global` et l'outil
+`screener_global` (`app/routes/screener_global.py`, `read_fiches` ;
+`shariah_activities.fiche_exclusion`). Mesure :
+`docs/phase0/global-screener.md` §15, gel
+`docs/phase0/filtre-sectoriel-mondial.json`.
+
+- **Après la recherche, ligne par ligne.** Le screener mondial ne sait pas
+  écarter les banques, assurances, brasseurs ni la défense (industries
+  déclarées mais vides chez Yahoo). La route lit la fiche yfinance de chaque
+  ligne de la page (`industryKey`, cache 7 jours, huit à la fois) et la passe
+  par `yahoo_label_from_key` à la table `YAHOO_SCREENER` : un seul
+  vocabulaire, fermé, celui du screener lui-même — pas la table FMP, observée
+  et non fermée.
+- **Mesuré le 2026-12-28** sur 125 lignes de cinq régions : 119 fiches
+  classées (95,2 %), les 6 autres sont des obligations cotées comme actions ;
+  22 lignes retirées par méthodologie ; 125 fiches en 7,31 s à froid.
+- **Rien n'est retiré en silence.** Les 8 banques saoudiennes du haut de
+  `region=sa` comprennent Al Rajhi, Alinma et Albilad, que l'exception publiée
+  des institutions financières islamiques exempte ; un libellé ne les
+  distingue pas. Chaque ligne retirée est donc NOMMÉE (`removed` : symbole,
+  nom, libellé, activités) avec le texte et les exceptions de chaque activité.
+- **Gardées et nommées, jamais retirées** : portée `part` (Airbus, Safran,
+  Thales côté MSCI), fiche sans industrie, libellé inconnu, fiche illisible.
+- **La page, pas le périmètre.** `total` et `scope_total` restent les comptes
+  de la source avant vérification ; la page servie peut être plus courte que
+  `limit`. `limit` au plus 100 avec ce paramètre (422 sinon, avant tout appel).
+- Attendu après déploiement : `screener_global(exchange="PAR", limit=25,
+  exclude_activities="msci")` retire BNP, AXA, Société Générale et Crédit
+  Agricole et les nomme.

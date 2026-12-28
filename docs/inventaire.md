@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 174 |
-| Outils MCP (`list_tools()`) | 151 |
-| Modules de `app/services/` | 212 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 23 |
-| Tables (`app/db/models.py`) | 50 |
-| Modules sans fiche de décision (`docs/*.md`) | 21 |
+| Routes HTTP | 179 |
+| Outils MCP (`list_tools()`) | 156 |
+| Modules de `app/services/` | 215 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 26 |
+| Tables (`app/db/models.py`) | 54 |
+| Modules sans fiche de décision (`docs/*.md`) | 25 |
 
 ## Routes HTTP
 
@@ -32,6 +32,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/fund/scorecard` | GET | `app.routes.fund` |
 | `/api/v1/goal/simulate` | GET | `app.routes.goal` |
 | `/api/v1/health` | GET | `app.routes.health` |
+| `/api/v1/macro/bis/credit` | GET | `app.routes.macro_bis` |
+| `/api/v1/macro/bis/policy-rates` | GET | `app.routes.macro_bis` |
 | `/api/v1/macro/cftc/positioning` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
@@ -45,6 +47,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/fomc/meetings/{meeting_date}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings` | GET | `app.routes.macro` |
 | `/api/v1/macro/geopolitical-risk` | GET | `app.routes.macro` |
+| `/api/v1/macro/ofr/series` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/chokepoints` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/ports/{port_id}` | GET | `app.routes.macro` |
 | `/api/v1/macro/primary-dealers/positions` | GET | `app.routes.macro` |
@@ -61,6 +64,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
+| `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
+| `/api/v1/macro/world-bank/country/{code}` | GET | `app.routes.macro` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
@@ -213,6 +218,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_scorecard` | `app.mcp_tools_data` |
 | `goal_simulator` | `app.mcp_tools_data` |
 | `health` | `app.mcp_server` |
+| `macro_bis_credit` | `app.mcp_tools_data` |
+| `macro_bis_policy_rates` | `app.mcp_tools_data` |
 | `macro_calendar` | `app.mcp_tools_data` |
 | `macro_chokepoints` | `app.mcp_tools_data` |
 | `macro_eu_curve` | `app.mcp_tools_data` |
@@ -223,6 +230,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_fomc_documents` | `app.mcp_tools_data` |
 | `macro_fomc_meetings` | `app.mcp_tools_data` |
 | `macro_geopolitical_risk` | `app.mcp_tools_data` |
+| `macro_ofr_series` | `app.mcp_tools_data` |
 | `macro_port_traffic` | `app.mcp_tools_data` |
 | `macro_primary_dealers` | `app.mcp_tools_data` |
 | `macro_regime_inflation_liquidity` | `app.mcp_tools_data` |
@@ -236,6 +244,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_search` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
 | `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
+| `macro_world_bank_compare` | `app.mcp_tools_data` |
+| `macro_world_bank_country` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
@@ -365,6 +375,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.b3_universe` |
 | `app.services.backtest_family` |
 | `app.services.benchmark_composition` |
+| `app.services.bis` |
 | `app.services.bundesbank` |
 | `app.services.calendar_dates` |
 | `app.services.canonical_json` |
@@ -477,6 +488,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.nyfed` |
 | `app.services.oauth_provider` |
 | `app.services.off_exchange` |
+| `app.services.ofr` |
 | `app.services.ohlcv_intervals` |
 | `app.services.option_chain` |
 | `app.services.order_ticket` |
@@ -551,6 +563,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.watchlist_chart` |
 | `app.services.watchlist_filings` |
 | `app.services.watchlist_metrics` |
+| `app.services.wdi` |
 | `app.services.worldbank` |
 | `app.services.xbrl_facts` |
 | `app.services.xbrl_quarters` |
@@ -589,6 +602,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `valuation_multiples` | `valuation_multiples_capture` | `40 22 * * 1-5` | railway |
 | `eurostat` | `eurostat_observations` | `30 10 * * *` | railway |
 | `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
+| `bis` | `bis` | `20 7 * * *` | railway |
+| `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
+| `ofr` | `ofr_observations` | `0 16 * * 1-5` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -599,6 +615,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `analyst_estimates_capture` | `AnalystEstimatesCapture` |
 | `analyst_estimates_snapshot` | `AnalystEstimatesSnapshot` |
 | `audit_chain` | `AuditChain` |
+| `bis_observations` | `BisObservation` |
+| `bis_series` | `BisSeries` |
 | `committee_claim_draw` | `CommitteeClaimDraw` |
 | `committee_claim_risk` | `CommitteeClaimRisk` |
 | `committee_claim` | `CommitteeClaim` |
@@ -631,6 +649,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `mcp_call_log` | `McpCallLog` |
 | `oauth_authorization_codes` | `OAuthAuthorizationCode` |
 | `oauth_tokens` | `OAuthToken` |
+| `ofr_observations` | `OfrObservation` |
 | `portfolio_settings` | `PortfolioSettings` |
 | `presented_statements` | `PresentedStatements` |
 | `proxy_contest_checks` | `ProxyContestCheck` |
@@ -645,6 +664,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `universe` | `Universe` |
 | `valuation_multiples_capture` | `ValuationMultiplesCapture` |
 | `watchlist` | `WatchlistItem` |
+| `worldbank_indicator_values` | `WorldBankIndicatorValue` |
 | `yahoo_line_watch` | `YahooLineWatch` |
 
 ## Modules sans fiche de décision (`docs/*.md`)
@@ -652,6 +672,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
+| `app.routes.macro_bis` | — |
+| `app.services.bis` | — |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
@@ -666,11 +688,13 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
 | `app.services.multiples_capture` | — |
+| `app.services.ofr` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.texte_libre` | — |
+| `app.services.wdi` | — |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification

@@ -55,11 +55,13 @@ from typing import Any, Literal
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
+from sqlalchemy import func
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.db import database as db_module
 from app.db.models import MacroRegimeStress
+from app.db.models import WorldBankIndicatorValue
 from app.models.responses import ErrorResponse
 from app.services import alfred_revisions as alfred
 from app.services import cot_positioning as cot
@@ -69,6 +71,7 @@ from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import fred_search
 from app.services import unit_labels
+from app.services import wdi
 from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
 from app.services import macro_inflation_liquidity as mil
@@ -1590,3 +1593,389 @@ async def macro_eurostat(
     if data is None:
         return {**unavailable, "unavailable_reason": "no_rows"}
     return eurostat_read.envelope(data)
+
+
+# --- Banque mondiale, API Indicators v2 (WDI), R131 / lot P24 ---------------
+#
+# Les deux routes LISENT `worldbank_indicator_values`, écrite par
+# `scripts/refresh_worldbank.py` ; aucune n'appelle la Banque mondiale à la
+# requête. Table vide → `no_rows` en 200 (le job n'a jamais écrit) ; base
+# injoignable → `store_unreachable`. Jamais un 0 ni une valeur inventée.
+
+
+def _wdi_codes(raw: str) -> list[str]:
+    seen: list[str] = []
+    for part in raw.replace(";", ",").split(","):
+        code = part.strip().upper()
+        if code and code not in seen:
+            seen.append(code)
+    return seen
+
+
+def _wdi_indicator_or_422(raw: str) -> str:
+    code = wdi.resolve_indicator(raw)
+    if code is not None:
+        return code
+    excluded = wdi.EXCLUDED_INDICATORS.get(raw.strip().upper())
+    detail = f"indicateur hors périmètre : {raw!r}. Permis : " + ", ".join(
+        f"{c} ({m['key']})" for c, m in wdi.INDICATORS.items()
+    )
+    if excluded:
+        detail += f". {raw.strip().upper()} est écarté : {excluded}"
+    raise HTTPException(422, detail)
+
+
+async def _wdi_read(
+    indicators: list[str], entities: list[str], from_year: int | None
+) -> tuple[list[WorldBankIndicatorValue] | None, dict[str, int], str | None]:
+    """Les lignes demandées, et le compte de lignes par indicateur dans TOUTE la table."""
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return None, {}, "store_unreachable"
+    try:
+        async with factory() as session:
+            totals = dict(
+                (
+                    await session.execute(
+                        select(
+                            WorldBankIndicatorValue.indicator_code,
+                            func.count(),
+                        )
+                        .where(WorldBankIndicatorValue.indicator_code.in_(indicators))
+                        .group_by(WorldBankIndicatorValue.indicator_code)
+                    )
+                ).all()
+            )
+            query = select(WorldBankIndicatorValue).where(
+                WorldBankIndicatorValue.indicator_code.in_(indicators),
+                WorldBankIndicatorValue.entity_code.in_(entities),
+            )
+            if from_year is not None:
+                query = query.where(WorldBankIndicatorValue.period >= f"{from_year:04d}")
+            rows = list((await session.execute(query)).scalars().all())
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/world-bank indisponible : %s", type(exc).__name__)
+        return None, {}, "store_unreachable"
+    return rows, totals, None
+
+
+def _wdi_group(rows: list[WorldBankIndicatorValue]) -> dict[tuple[str, str], list]:
+    grouped: dict[tuple[str, str], list] = {}
+    for row in rows:
+        grouped.setdefault((row.indicator_code, row.entity_code), []).append(row)
+    return grouped
+
+
+def _wdi_entity(row: WorldBankIndicatorValue) -> dict[str, str]:
+    return {"code": row.entity_code, "name": row.entity_name, "kind": row.entity_kind}
+
+
+@router.get("/world-bank/country/{code}")
+async def world_bank_country(
+    code: str,
+    indicators: str | None = Query(
+        None,
+        description=(
+            "Indicateurs séparés par des virgules, code WDI ou clé courte "
+            "(gdp_growth, inflation, population). Défaut : les trois."
+        ),
+    ),
+    from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
+) -> dict[str, Any]:
+    """Une entité (pays ou agrégat) : croissance du PIB, inflation, population, 1960 →.
+
+    Code à trois lettres de la Banque mondiale (`FRA`, `HIC` pour « High
+    income », `WLD` pour le monde). `entity_kind` dit pays ou agrégat. Chaque
+    valeur porte source, date, unité, fréquence, date de publication et de
+    capture ; une case vide de la source est servie `null` avec
+    `unavailable_reason`. Source : Banque mondiale (WDI), CC BY 4.0.
+    """
+    wanted = (
+        [_wdi_indicator_or_422(k) for k in _wdi_codes(indicators)]
+        if indicators
+        else list(wdi.INDICATORS)
+    )
+    entity = code.strip().upper()
+    rows, totals, reason = await _wdi_read(wanted, [entity], from_year)
+    if rows is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    if not totals:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    if not rows:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "unknown_entity" if from_year is None else "no_rows_in_window",
+        }
+    grouped = _wdi_group(rows)
+    series = []
+    missing: dict[str, str] = {}
+    for indicator in wanted:
+        lines = grouped.get((indicator, entity))
+        if not lines:
+            missing[indicator] = "not_loaded" if indicator not in totals else "no_rows_for_entity"
+            continue
+        series.append(wdi.serve_series(indicator, _wdi_entity(lines[0]), lines))
+    return {
+        "source": wdi.SOURCE,
+        "data": {
+            "entity": _wdi_entity(rows[0]),
+            "series": series,
+            "missing_indicators": missing,
+            "attribution": {
+                "citation": wdi.CITATION,
+                "license": wdi.LICENSE,
+                "license_url": wdi.LICENSE_URL,
+                "original_producers": {
+                    s["indicator"]: wdi.INDICATORS[s["indicator"]]["original_producer"]
+                    for s in series
+                },
+            },
+            "excluded_indicators": wdi.EXCLUDED_INDICATORS,
+        },
+    }
+
+
+@router.get("/world-bank/compare")
+async def world_bank_compare(
+    indicator: str = Query(
+        ..., description="Un indicateur : gdp_growth, inflation ou population (ou son code WDI)."
+    ),
+    countries: str = Query(
+        ...,
+        description=(
+            f"Codes Banque mondiale séparés par des virgules, {wdi.MAX_COMPARE_ENTITIES} "
+            "au plus (ex. FRA,USA,DEU,JPN,SAU,MYS). Agrégats permis (WLD, HIC, EUU)."
+        ),
+    ),
+    from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
+) -> dict[str, Any]:
+    """Un indicateur, plusieurs entités, côte à côte. 10 entités au plus par appel.
+
+    Un code inconnu est NOMMÉ dans `unknown_entities` au lieu de faire échouer
+    l'appel. Pays et agrégats ne s'additionnent pas : `entity_kind` le dit par
+    série. Source : Banque mondiale (WDI), CC BY 4.0.
+    """
+    code = _wdi_indicator_or_422(indicator)
+    entities = _wdi_codes(countries)
+    if not entities:
+        raise HTTPException(422, "countries attendu : au moins un code.")
+    if len(entities) > wdi.MAX_COMPARE_ENTITIES:
+        raise HTTPException(
+            422,
+            f"{len(entities)} entités demandées, {wdi.MAX_COMPARE_ENTITIES} au plus par appel "
+            "(plafond de transport MCP).",
+        )
+    rows, totals, reason = await _wdi_read([code], entities, from_year)
+    if rows is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    if not totals:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    grouped = _wdi_group(rows)
+    series = []
+    unknown = []
+    for entity in entities:
+        lines = grouped.get((code, entity))
+        if not lines:
+            unknown.append(entity)
+            continue
+        series.append(wdi.serve_series(code, _wdi_entity(lines[0]), lines))
+    spec = wdi.INDICATORS[code]
+    out: dict[str, Any] = {
+        "source": wdi.SOURCE if series else "none",
+        "data": {
+            "indicator": code,
+            "key": spec["key"],
+            "label": spec["label"],
+            "unit": spec["unit"],
+            "frequency": wdi.FREQUENCY,
+            "series": series,
+            "unknown_entities": unknown,
+            "attribution": wdi.attribution(code),
+        },
+    }
+    if not series:
+        out["unavailable_reason"] = "unknown_entities"
+    return out
+
+
+# --- OFR : stress financier et financement de court terme (R128, P14) -------
+#
+# Lecture de `ofr_observations`, jamais de la source à la requête : la table est
+# remplie par `scripts/refresh_ofr.py` (job `ofr`, jours ouvrés 16:00 UTC).
+# Défaut 60 points par série : 18 séries × 60 points ≈ 35 Ko. Le FSI entier
+# (6 830 jours × 9 séries) dépasse le plafond MCP : refusé, jamais tronqué.
+OFR_DEFAULT_POINTS = 60
+OFR_MAX_POINTS = 10_000
+
+
+def _ofr_point(row: Any) -> dict[str, Any]:
+    return {
+        "date": row.obs_date.isoformat(),
+        "value": row.value,
+        "missing_reason": row.missing_reason,
+        "unit": row.unit,
+        "frequency": row.frequency,
+        "source": row.source,
+    }
+
+
+@router.get("/ofr/series")
+async def macro_ofr_series(
+    series: str | None = Query(
+        None,
+        description=(
+            "Identifiants séparés par des virgules (cf. `catalog`). "
+            "Défaut : les 18 séries du noyau."
+        ),
+    ),
+    points: int = Query(
+        OFR_DEFAULT_POINTS,
+        ge=1,
+        le=OFR_MAX_POINTS,
+        description=(
+            f"Observations servies par série, les plus récentes. Défaut "
+            f"{OFR_DEFAULT_POINTS}, au plus {OFR_MAX_POINTS}."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Noyau OFR : FSI (indice, 5 catégories, 3 régions), repo par segment
+    (préliminaire), repo des fonds monétaires, levier des hedge funds.
+
+    Une valeur absente chez la source sort `null` avec `missing_reason`, jamais
+    0. Table vide → `no_rows` ; base injoignable → `store_unreachable` ; les
+    deux en 200, `source: "none"`. Identifiant inconnu → nommé dans
+    `unknown_series` ; aucun identifiant connu → 422.
+    """
+    from datetime import UTC
+
+    from sqlalchemy import func as sa_func
+
+    from app.db.models import OfrObservation
+    from app.services import ofr as ofr_module
+
+    if series is None:
+        wanted = list(ofr_module.SERIES)
+        unknown: list[str] = []
+    else:
+        asked = [s.strip() for s in series.split(",") if s.strip()]
+        wanted = [s for s in asked if s in ofr_module.SERIES]
+        unknown = [s for s in asked if s not in ofr_module.SERIES]
+        if not wanted:
+            raise HTTPException(
+                422,
+                f"aucune série OFR connue dans {asked} ; catalogue : "
+                f"{', '.join(ofr_module.SERIES)}",
+            )
+    catalog = {
+        sid: {
+            "label": spec.label,
+            "dataset": spec.dataset,
+            "unit": spec.unit,
+            "frequency": spec.frequency,
+            "preliminary": spec.preliminary,
+        }
+        for sid, spec in ofr_module.SERIES.items()
+    }
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    today = datetime.now(UTC).date()
+    try:
+        async with factory() as session:
+            stats = {
+                sid: (n, first, last, checked)
+                for sid, n, first, last, checked in (
+                    await session.execute(
+                        select(
+                            OfrObservation.series_id,
+                            sa_func.count(),
+                            sa_func.min(OfrObservation.obs_date),
+                            sa_func.max(OfrObservation.obs_date),
+                            sa_func.max(OfrObservation.checked_on),
+                        )
+                        .where(OfrObservation.series_id.in_(wanted))
+                        .group_by(OfrObservation.series_id)
+                    )
+                ).all()
+            }
+            blocks: list[dict[str, Any]] = []
+            for sid in wanted:
+                if sid not in stats:
+                    continue
+                rows = list(
+                    (
+                        await session.execute(
+                            select(OfrObservation)
+                            .where(OfrObservation.series_id == sid)
+                            .order_by(OfrObservation.obs_date.desc())
+                            .limit(points)
+                        )
+                    ).scalars()
+                )
+                latest_valid = (
+                    await session.execute(
+                        select(OfrObservation)
+                        .where(
+                            OfrObservation.series_id == sid,
+                            OfrObservation.value.is_not(None),
+                        )
+                        .order_by(OfrObservation.obs_date.desc())
+                        .limit(1)
+                    )
+                ).scalar_one_or_none()
+                spec = ofr_module.SERIES[sid]
+                n, first, last, checked = stats[sid]
+                rows.reverse()
+                blocks.append(
+                    {
+                        "series_id": sid,
+                        "label": spec.label,
+                        "dataset": spec.dataset,
+                        "source": ofr_module.SOURCE,
+                        "unit": spec.unit,
+                        "frequency": spec.frequency,
+                        "preliminary": spec.preliminary,
+                        "note": spec.note,
+                        "first_date": first.isoformat(),
+                        "last_date": last.isoformat(),
+                        "last_date_age_days": (today - last).days,
+                        "checked_on": checked.isoformat(),
+                        "checked_age_days": (today - checked).days,
+                        "latest": _ofr_point(rows[-1]),
+                        "latest_non_null": (
+                            _ofr_point(latest_valid) if latest_valid is not None else None
+                        ),
+                        "points_total": n,
+                        "points_served": len(rows),
+                        "points": [[r.obs_date.isoformat(), r.value] for r in rows],
+                        "missing": {
+                            r.obs_date.isoformat(): r.missing_reason
+                            for r in rows
+                            if r.value is None
+                        },
+                    }
+                )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/ofr/series indisponible : %s", type(exc).__name__)
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    if not blocks:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "no_rows",
+            "unknown_series": unknown,
+            "catalog": catalog,
+        }
+    return {
+        "source": ofr_module.SOURCE,
+        "served_from": "database",
+        "attribution": ofr_module.ATTRIBUTION,
+        "data": {
+            "series": blocks,
+            "series_without_rows": [s for s in wanted if s not in stats],
+            "unknown_series": unknown,
+            "points_requested": points,
+        },
+        "catalog": catalog,
+    }

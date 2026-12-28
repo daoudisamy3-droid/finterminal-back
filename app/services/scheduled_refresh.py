@@ -1085,6 +1085,102 @@ JOBS: dict[str, Job] = {
             "(FRED le sert déjà).",
         ),
     ),
+    # --- Quotidien, la BRI (taux directeurs, crédit, écart crédit/PIB) -------
+    "bis": Job(
+        name="bis",
+        dataset="bis",
+        steps=(("scripts.refresh_bis",),),
+        min_interval_days=1,
+        where="railway",
+        cron="20 7 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 129,
+        purpose=(
+            "Les fichiers complets de la BRI (R129, lots P24 et P25) : taux "
+            "directeurs de 49 zones (en changements), crédit au secteur privé "
+            "non financier en % du PIB et écart crédit/PIB. Trois archives "
+            "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503."
+        ),
+        notes=(
+            "**Quotidien** : la cadence de publication du fichier n'est pas "
+            "mesurée (un seul `Last-Modified` vu, le 22/12, pour une valeur du "
+            "21/12). Relire un fichier inchangé ne réécrit aucune valeur ; "
+            "seul `checked_on` avance.",
+            "07:20 UTC : aucune autre minute de la grille, et après "
+            "`cron-watchdog` (06:00), qui verra donc le passage de la veille.",
+            "**Un jeu illisible n'efface rien** : ses séries gardent leur "
+            "`checked_on` d'avant, son âge monte et le job sort en 1. Aucune "
+            "clé, aucune variable requise.",
+        ),
+    ),
+    # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------
+    "worldbank_wdi": Job(
+        name="worldbank_wdi",
+        dataset="worldbank_wdi",
+        steps=(("scripts.refresh_worldbank",),),
+        min_interval_days=5,
+        where="railway",
+        cron="30 4 * * 3",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 131,
+        purpose=(
+            "Croissance du PIB, inflation et population de la Banque mondiale "
+            "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
+            "année, stockées en base (R131). Trois appels, ~1 s chacun."
+        ),
+        notes=(
+            (
+                "**Hebdomadaire** alors que la série est annuelle : la base WDI se "
+                "met à jour sans date annoncée (`lastupdated` 2026-12-16 à la "
+                "mesure) et révise les années récentes. Le complément relit les "
+                "dix dernières années ; le premier passage charge tout "
+                "l'historique."
+            ),
+            (
+                "Mercredi 04:30 UTC : aucun autre job de la grille à cette minute, "
+                "et `cron-watchdog` (06:00) passe après."
+            ),
+            (
+                "Aucune clé, aucun compte. Un indicateur muet n'écrit rien et le "
+                "job sort en 1 ; les deux autres sont écrits quand même."
+            ),
+        ),
+    ),
+    # --- Quotidien (jours ouvrés), le noyau OFR -----------------------------
+    "ofr": Job(
+        name="ofr",
+        dataset="ofr_observations",
+        steps=(("scripts.refresh_ofr",),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 16 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 128,
+        purpose=(
+            "Le noyau OFR (R128, P14) : l'indice de stress quotidien OFR FSI "
+            "(indice, 5 catégories, 3 régions), un taux et un volume par "
+            "segment du repo (préliminaires), le repo des fonds monétaires et "
+            "le levier des hedge funds (Form PF). Trois appels, sans clé."
+        ),
+        notes=(
+            (
+                "**16:00 UTC les jours ouvrés** : `fsi.csv` porte un "
+                "`Last-Modified` vers 15:00 UTC et l'API repo un `last_update` "
+                "entre 13:05 et 15:12 UTC (mesuré le 2026-12-28). Aucun autre job "
+                "de la grille ne tourne à cette heure."
+            ),
+            (
+                "**Le seuil d'âge porte sur le jour de la LECTURE** "
+                "(`ofr_observations.checked_on`), pas sur la donnée : invariant "
+                "`min_interval_days` 1 <= écart min 1, écart max 3 < 4."
+            ),
+            (
+                "**Un accès muet n'efface rien** : ce qui a répondu est écrit, le "
+                "job sort en 1. Clé de verrou `+128`, numéro de la ligne de file, "
+                "pour ne heurter aucun chantier parallèle."
+            ),
+        ),
+    ),
 }
 
 

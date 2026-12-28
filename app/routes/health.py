@@ -167,6 +167,7 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
@@ -177,9 +178,11 @@ from app.db.models import (
     TreasuryFiscalValue,
     Universe,
     ValuationMultiplesCapture,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
 from app.db.models import EurostatObservation
+from app.db.models import BisSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -313,6 +316,19 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # ou CHANGÉE est arrivée, jamais le passage du cron — une source figée
     # vieillit donc ici. Entré EN MÊME TEMPS que la table et son job.
     "treasury_fiscal": TreasuryFiscalValue.captured_on,
+    # BRI (R129) : le jour de la VÉRIFICATION des séries, jamais la dernière
+    # valeur (crédit à ~6 mois). Entré EN MÊME TEMPS que les tables et le job.
+    "bis": BisSeries.checked_on,
+    # Banque mondiale, WDI (R131, lot P24) : le jour de CAPTURE
+    # (`worldbank_indicator_values.captured_on`), réécrit sur chaque ligne
+    # relue, jamais l'année de la valeur — l'année N paraît en décembre N+1.
+    # Entré EN MÊME TEMPS que la table et son job. Colonne qu'aucun autre jeu
+    # ne partage.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
+    # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
+    # va bien. Entré EN MÊME TEMPS que la table et son job.
+    "ofr_observations": OfrObservation.checked_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

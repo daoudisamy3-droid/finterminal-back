@@ -1,4 +1,7 @@
-"""Client Banque mondiale — le classeur « Pink Sheet » des matières premières.
+"""Client Banque mondiale — la « Pink Sheet » (P14) et l'API Indicators v2 (WDI, P24).
+
+La partie WDI (R131) est en fin de classe : `get_wdi_countries`,
+`get_wdi_indicator`, même limiteur et même contrat d'erreur.
 
 Chantier **Parallèle, lot P14**. Logique pure dans
 `app/services/pink_sheet.py`. Mesures : `docs/phase0/parallele-pink-sheet.md`.
@@ -77,6 +80,7 @@ from app.config import (
     WORLDBANK_RATE_LIMIT_PER_SEC,
 )
 from app.services import pink_sheet as ps
+from app.services import wdi
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -104,6 +108,9 @@ class WorldBankClient:
         self.limiter = limiter or WORLDBANK_LIMITER
         self._client: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
+        # Liste des entités WDI gardée en mémoire : le job lit trois indicateurs
+        # d'affilée, sans Redis, et ne doit pas relire `/v2/country` trois fois.
+        self._wdi_entities: dict[str, dict[str, Any]] | None = None
 
     def _http(self) -> httpx.AsyncClient:
         if self._client is None:
@@ -202,3 +209,87 @@ class WorldBankClient:
             }
             await self.cache.set(key, parsed, CACHE_TTL["worldbank_pink_sheet"])
             return parsed, None
+
+    # --- API Indicators v2 (WDI), R131 / lot P24 ---------------------------
+    #
+    # Même limiteur, même contrat : ne lève jamais, `(None, raison)` nommée.
+    # Logique pure dans `app/services/wdi.py`. Mesure :
+    # `docs/parallele/vague1/mesure-banque-mondiale.md`. Aucun quota publié,
+    # 20 appels d'affilée mesurés sans 429 : le job en fait quatre.
+
+    async def _get_wdi_json(
+        self, url: str, params: dict[str, Any]
+    ) -> tuple[Any | None, str | None]:
+        try:
+            await self.limiter.acquire()
+            r = await self._http().get(url, params=params)
+        except Exception as e:  # noqa: BLE001 - nommé, jamais muet
+            logger.warning("worldbank wdi erreur réseau: %s", type(e).__name__)
+            return None, "network_error"
+        if r.status_code != 200:
+            logger.warning("worldbank wdi HTTP %s", r.status_code)
+            return None, f"http_{r.status_code}"
+        try:
+            return r.json(), None
+        except ValueError:
+            logger.warning("worldbank wdi réponse non JSON (%s octets)", len(r.content))
+            return None, "not_json"
+
+    async def get_wdi_countries(self) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
+        """`/v2/country` parsé, indexé par ISO2 Banque mondiale, caché 24 h."""
+        key = Cache.build_key("worldbank", "wdi_countries", WORLDBANK_CACHE_VERSION)
+        if self._wdi_entities is not None:
+            return self._wdi_entities, None
+        cached = await self.cache.get(key)
+        if cached is not None:
+            self._wdi_entities = cached
+            return cached, None
+        payload, reason = await self._get_wdi_json(
+            f"{wdi.API_BASE}/country", {"format": "json", "per_page": 400}
+        )
+        if payload is None:
+            return None, reason
+        entities, reason = wdi.parse_countries(payload)
+        if entities is None:
+            logger.warning("worldbank wdi liste des entités illisible: %s", reason)
+            return None, reason
+        await self.cache.set(key, entities, CACHE_TTL["worldbank_wdi_countries"])
+        self._wdi_entities = entities
+        return entities, None
+
+    async def get_wdi_indicator(
+        self, indicator: str, *, years: tuple[int, int] | None = None
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        """Un indicateur, TOUTES les entités, en un appel. Jamais caché (4 Mo).
+
+        `years=None` : tout l'historique (1960 →). Sinon `date=a:b`, mesuré
+        accepté (2 660 lignes pour `2016:2026` sur la population). **Le 200 ne
+        prouve rien** : un code faux répond 200 avec un message d'erreur, que
+        `wdi.parse_indicator` nomme `api_error:120 Invalid value`.
+        """
+        if indicator not in wdi.INDICATORS:
+            return None, "indicator_out_of_scope"
+        entities, reason = await self.get_wdi_countries()
+        if entities is None:
+            return None, f"countries_unavailable:{reason}"
+        params: dict[str, Any] = {"format": "json", "per_page": wdi.PER_PAGE}
+        if years is not None:
+            params["date"] = f"{years[0]}:{years[1]}"
+        payload, reason = await self._get_wdi_json(
+            f"{wdi.API_BASE}/country/all/indicator/{indicator}", params
+        )
+        if payload is None:
+            return None, reason
+        parsed, reason = wdi.parse_indicator(payload, indicator, entities)
+        if parsed is None:
+            logger.warning("worldbank wdi %s illisible: %s", indicator, reason)
+            return None, reason
+        if parsed["unknown_entities"]:
+            # Une entité absente de `/v2/country` n'est pas stockée : on ne
+            # saurait dire si c'est un pays ou un agrégat. Nommée, pas tue.
+            logger.warning(
+                "worldbank wdi %s : entités hors /v2/country ignorées : %s",
+                indicator,
+                ", ".join(parsed["unknown_entities"]),
+            )
+        return parsed, None

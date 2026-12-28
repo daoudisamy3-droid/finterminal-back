@@ -2901,6 +2901,44 @@ def register(server: FastMCP) -> None:
             narrow_with="moins de zones dans `geo` ou un `start` plus récent",
         )
 
+    @server.tool()
+    async def macro_ofr_series(
+        series: list[str] | None = None, points: int | None = None
+    ) -> dict[str, Any]:
+        """Noyau OFR (Office of Financial Research, Trésor américain), lu dans
+        notre base, jamais à la source : l'indice de stress quotidien OFR FSI
+        (`OFR_FSI`, 0 = stress moyen, positif = au-dessus) et ses contributions
+        (5 catégories : crédit, valorisation actions, actifs sûrs, financement,
+        volatilité ; 3 régions : États-Unis, autres avancés, émergents), un
+        taux moyen et un volume par segment du repo (tri-party, DVP, GCF —
+        PRÉLIMINAIRES, non conformes IOSCO), le repo des fonds monétaires
+        (mensuel) et le levier des 10 plus gros hedge funds avec l'actif brut
+        des hedge funds qualifiés (Form PF, trimestriel, ~70 jours de retard).
+
+        MESURE, jamais un verdict ni un conseil. Chaque série porte `source`,
+        `unit`, `frequency`, `last_date` (date de la valeur) et `checked_on`
+        (dernière lecture du job). Une valeur absente chez la source sort
+        `null` avec `missing_reason` (`disclosure_edit` = masquage de
+        confidentialité ; `no_value_published`), jamais 0. `latest_non_null`
+        donne la dernière valeur publiée.
+
+        `series` : identifiants (défaut : les 18 ; `catalog` les liste), un
+        identifiant inconnu est nommé dans `unknown_series`. `points` :
+        observations par série, les plus récentes (défaut 60, au plus
+        10 000). Table vide → `source: "none"`, `unavailable_reason:
+        "no_rows"`.
+        """
+        params: dict[str, Any] = {}
+        if series:
+            params["series"] = ",".join(series)
+        if points is not None:
+            params["points"] = points
+        return await relay_get(
+            "/api/v1/macro/ofr/series",
+            params or None,
+            narrow_with="un `points` plus petit ou moins de `series`",
+        )
+
 
 def register_discovery(server: FastMCP) -> None:
     """Sept outils de DÉCOUVERTE PAR LE HAUT — chantier `sectors-and-discovery`.
@@ -4387,6 +4425,80 @@ def register_discovery(server: FastMCP) -> None:
             params={"keys": keys, "months": months},
         )
 
+    # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
+
+    @server.tool()
+    async def macro_world_bank_country(
+        code: Annotated[str, Field(pattern=r"^[A-Za-z0-9]{2,3}$")],
+        indicators: Annotated[str | None, Field(max_length=120)] = None,
+        from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Croissance du PIB, inflation et population d'un pays, 1960 → dernière année.
+
+        LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la
+        requête. `code` : code Banque mondiale à trois lettres (`FRA`, `SAU`,
+        `MYS`) ; les agrégats sont permis (`WLD` monde, `HIC` revenu élevé,
+        `EUU` Union européenne) et `entity_kind` dit pays ou agrégat.
+        `indicators` : `gdp_growth`, `inflation`, `population` (ou leur code
+        WDI), séparés par des virgules ; défaut les trois.
+
+        **ANNUEL, avec un an de délai** : l'année N paraît en décembre N+1.
+        Chaque valeur porte `source`, `date` (31/12 de l'année), `unit`
+        (`percent` ou `persons`), `frequency`, `published_on` (mise à jour de
+        la base WDI) et `captured_on`. **Une case vide de la source est
+        `null` avec `unavailable_reason`, jamais 0** (ex. inflation
+        américaine 2025, absente à la source au 28/12/2026).
+
+        La dette publique (`GC.DOD.TOTL.GD.ZS`) est ÉCARTÉE : 13 pays
+        seulement pour 2025, ni la France ni le Japon. Table vide →
+        `unavailable_reason: no_rows`. Citer : « Source : Banque mondiale
+        (WDI), CC BY 4.0 », dans `attribution`.
+
+        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        """
+        params: dict[str, Any] = {}
+        if indicators is not None:
+            params["indicators"] = indicators
+        if from_year is not None:
+            params["from_year"] = from_year
+        return await relay_get(
+            f"/api/v1/macro/world-bank/country/{code}",
+            params=params or None,
+            narrow_with="un `from_year` plus récent ou moins d'`indicators`",
+        )
+
+    @server.tool()
+    async def macro_world_bank_compare(
+        indicator: Annotated[str, Field(min_length=3, max_length=40)],
+        countries: Annotated[str, Field(min_length=2, max_length=60)],
+        from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Un indicateur Banque mondiale, plusieurs pays côte à côte (10 au plus).
+
+        LECTURE SEULE, depuis notre base. `indicator` : `gdp_growth`,
+        `inflation` ou `population` (ou leur code WDI). `countries` : codes
+        à trois lettres séparés par des virgules (ex. `FRA,USA,DEU,JPN,SAU,MYS`),
+        10 au plus, sinon 422 avant toute lecture. Un code inconnu est NOMMÉ
+        dans `unknown_entities` au lieu de faire échouer l'appel.
+
+        **Pays et agrégats ne s'additionnent pas** (`entity_kind` par série).
+        Annuel, un an de délai ; chaque valeur porte source, date, unité,
+        fréquence ; absence = `null` avec sa raison, jamais 0. `latest` par
+        série donne la dernière année REMPLIE, qui diffère d'un pays à
+        l'autre (France 2025, inflation américaine 2024).
+
+        Citer : « Source : Banque mondiale (WDI), CC BY 4.0 ».
+        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        """
+        params: dict[str, Any] = {"indicator": indicator, "countries": countries}
+        if from_year is not None:
+            params["from_year"] = from_year
+        return await relay_get(
+            "/api/v1/macro/world-bank/compare",
+            params=params,
+            narrow_with="un `from_year` plus récent ou moins de `countries`",
+        )
+
 
     @server.tool()
     async def research_signals(
@@ -4619,3 +4731,70 @@ def register_discovery(server: FastMCP) -> None:
         if country is not None:
             params["country"] = country
         return await relay_get("/api/v1/markets/esef-coverage", params=params)
+
+    @server.tool()
+    async def macro_bis_policy_rates(
+        area: str | None = None, since: str | None = None
+    ) -> dict[str, Any]:
+        """Taux directeurs de 49 banques centrales selon la BRI. Source : BRI.
+
+        LECTURE SEULE d'un jeu rechargé chaque jour (07:20 UTC) depuis les
+        fichiers complets de la BRI ; jamais la BRI à l'appel.
+
+        Sans `area` : la valeur en vigueur de chaque zone, `in_force_since`
+        (date du dernier changement), `previous_value`, `last_value_date` et
+        `last_value_age_days` (Argentine figée depuis 2025-07-10, Inde au
+        2026-10-19, membres de l'euro arrêtés au 1998-12-31). Avec `area`
+        (US, XM, BR, JP…) : les CHANGEMENTS `[date, valeur]`, tout
+        l'historique (jusqu'à 1945, ≤ 70 Ko) ; `since` (AAAA-MM-JJ) pour raccourcir.
+
+        **US et zone euro (XM) : la BRI n'est PAS la référence**
+        (`reference_elsewhere`) — utiliser `macro_us_extended` (Fed) et
+        `macro_eu_series` (`ECB_MAIN_RATE`, DFR). Le 2026-12-28 le fichier BRI
+        avait 6 jours de retard et ratait la hausse BCE du 23/12. US = milieu
+        de la fourchette cible (`method_note`).
+
+        Unité `percent_per_year`. `stale: true` si le jeu n'a pas été vérifié
+        depuis plus de 3 jours. Table vide -> `source: "none"`,
+        `unavailable_reason: "no_rows"` ; zone inconnue ->
+        `area_not_in_dataset` avec `known_areas`.
+        """
+        params: dict[str, Any] = {}
+        if area is not None:
+            params["area"] = area
+        if since is not None:
+            params["since"] = since
+        return await relay_get(
+            "/api/v1/macro/bis/policy-rates", params=params,
+            narrow_with="un `since` plus récent",
+        )
+
+    @server.tool()
+    async def macro_bis_credit(
+        area: str | None = None, since: str | None = None
+    ) -> dict[str, Any]:
+        """Crédit au secteur privé non financier en % du PIB et écart
+        crédit/PIB (indicateur d'alerte de Bâle III), selon la BRI. Source : BRI.
+
+        LECTURE SEULE d'un jeu rechargé chaque jour. Cinq mesures par zone :
+        `credit_private_all_lenders` et `credit_private_banks` (% du PIB),
+        `credit_to_gdp_ratio`, `credit_to_gdp_trend_hp` (% du PIB) et
+        `credit_to_gdp_gap` (points de % du PIB), calculés PAR LA BRI, rien
+        n'est recalculé ici. Trimestriel, ~6 mois de retard publié.
+
+        Sans `area` : le dernier trimestre de chaque zone. Avec `area` (FR,
+        US, XM, CN…) : l'historique `[période, valeur]` depuis 1940 ;
+        `since` (AAAA-MM-JJ, fin de trimestre) pour raccourcir. Les agrégats
+        (G2, 4T, 5A, 5R) portent `is_aggregate: true` et, en plus, les
+        mesures `*_ppp` (% du PIB aux parités de pouvoir d'achat). Une mesure non publiée pour une zone est
+        nommée dans `missing_measures`, jamais mise à 0.
+        """
+        params: dict[str, Any] = {}
+        if area is not None:
+            params["area"] = area
+        if since is not None:
+            params["since"] = since
+        return await relay_get(
+            "/api/v1/macro/bis/credit", params=params,
+            narrow_with="un `since` plus récent",
+        )

@@ -211,6 +211,16 @@ TREASURY_FISCAL_BASE_URL: str = "https://api.fiscaldata.treasury.gov/services/ap
 TREASURY_FISCAL_RATE_LIMIT_PER_SEC: float = 2.0
 TREASURY_FISCAL_RATE_BURST: int = 5
 
+# --- OFR (Office of Financial Research, R128) -------------------------------
+#
+# Sans clé ni inscription (mesure du 2026-12-28, `mesure-ofr.md`). Aucun quota
+# documenté, aucun en-tête de limite : l'API passe par AWS API Gateway, qui peut
+# brider sans prévenir. Un passage du job coûte 3 appels ; 1 req/s suffit.
+OFR_FSI_URL: str = "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv"
+OFR_API_BASE_URL: str = "https://data.financialresearch.gov"
+OFR_RATE_LIMIT_PER_SEC: float = 1.0
+OFR_RATE_BURST: int = 3
+
 # --- FMI PortWatch (trafic des détroits et des ports) -----------------------
 #
 # Services ArcGIS publics, sans clé (R60-0 : 28 détroits sur 400 jours en
@@ -1236,6 +1246,14 @@ CACHE_TTL: dict[str, int] = {
     # n'avaient pas traité depuis plus de 7 jours. Un TTL court ne rajeunit pas
     # un strike qui n'a pas traité — d'où `age_days` et `stale` par point.
     "option_chain": 900,
+    # Banque mondiale, API Indicators v2 (R131, lot P24) : SEULE la liste des
+    # entités `/v2/country` est cachée (114 Ko, 296 entités, change quelques
+    # fois par an). Les indicateurs ne passent PAS par le cache : 3,5 à 4 Mo
+    # bruts par appel, lus par le job hebdomadaire et écrits en base.
+    "worldbank_wdi_countries": 86400,
+    # OFR (R128) : lu par le job quotidien seulement ; 6 h, la source publie
+    # une fois par jour ouvré.
+    "ofr": 21600,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------
@@ -1334,6 +1352,12 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 #   place à une exécution manquée rattrapée le lendemain, et pas une de plus :
 #   servir un jour de bourse un cours vieux de cinq jours, c'est servir un faux
 #   chiffre plausible, exactement ce que le dépôt refuse ailleurs.
+# BRI (R129) : fichiers complets `data.bis.org/static/bulk/*_csv_col.zip`, trois
+# téléchargements par jour au plus (< 1,2 Mo). Aucun quota publié ni mesuré :
+# même prudence que `BUNDESBANK_LIMITER`, un appel par seconde.
+BIS_RATE_LIMIT_PER_SEC: float = 1.0
+BIS_RATE_BURST: int = 3
+
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
     # Rejoué sur 187 jours (`docs/phase0/saisie-fraicheur.md` §2) : 21 est le
@@ -1471,6 +1495,23 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # long trou attendu est un pont de quatre jours (5 jours mesurés au
     # 2026-12-28, Noël compris). Invariant : `min_interval_days` 0 < 1 < 7.
     "treasury_fiscal": 7,
+    # BRI (R129) : job QUOTIDIEN (`20 7 * * *`). Le seuil porte sur le jour de
+    # la VÉRIFICATION (`bis_series.checked_on`), jamais sur la dernière valeur :
+    # le fichier avait 6 jours au 2026-12-28, le crédit ~6 mois. Invariant :
+    # `min_interval_days` 1 <= cadence 1 < 3.
+    "bis": 3,
+    # Banque mondiale, WDI (R131, lot P24) : job HEBDOMADAIRE (`30 4 * * 3`).
+    # Le seuil porte sur le jour de CAPTURE (`worldbank_indicator_values.
+    # captured_on`, réécrit sur chaque ligne relue), jamais sur l'année de la
+    # valeur, qui a un an quand tout va bien (année N publiée en décembre N+1).
+    # Même invariant : `min_interval_days` 5 < cadence 7 < 10.
+    "worldbank_wdi": 10,
+    # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
+    # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
+    # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :
+    # `min_interval_days` 1 <= écart min 1 ; écart max 3 (vendredi -> lundi)
+    # < 4, même seuil que `discovery_metrics_market`, l'autre job des jours ouvrés.
+    "ofr_observations": 4,
 }
 
 if FMP_API_KEY is None:

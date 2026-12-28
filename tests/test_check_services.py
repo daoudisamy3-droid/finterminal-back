@@ -186,6 +186,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
     assert set(references()) == {
         "b3_market_cap",
         "b3_universe",
+        "bis",
         "cvm_bresil",
         "discovery_insiders",
         "discovery_market",
@@ -196,6 +197,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "foreign_reports",
         "fund_valuation",
         "macro_regime_stress",
+        "ofr",
         "presented_statements",
         "proxy_contests",
         "revenue_segments",
@@ -204,6 +206,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "treasury_fiscal",
         "universe",
         "valuation_multiples",
+        "worldbank_wdi",
         "watchdog",
         "watchdog_witness",
     }

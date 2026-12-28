@@ -852,6 +852,9 @@ _DECLARED_ON_MEASURED = {
     # UTC ; le 28 en heure de Paris, refusé par la CI comme une date future).
     # Premier passage attendu le dimanche 2026-11-29 à 05:00 UTC.
     "discovery_insiders": date(2026, 11, 27),
+    # Le jour UTC du commit qui ajoute le `Job` (R131, lot P24). Premier
+    # passage attendu le mercredi 2026-12-30 à 04:30 UTC.
+    "worldbank_wdi": date(2026, 12, 28),
 }
 
 

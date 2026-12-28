@@ -55,11 +55,13 @@ from typing import Any, Literal
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
+from sqlalchemy import func
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.db import database as db_module
 from app.db.models import MacroRegimeStress
+from app.db.models import WorldBankIndicatorValue
 from app.models.responses import ErrorResponse
 from app.services import alfred_revisions as alfred
 from app.services import cot_positioning as cot
@@ -69,6 +71,7 @@ from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import fred_search
 from app.services import unit_labels
+from app.services import wdi
 from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
 from app.services import macro_inflation_liquidity as mil
@@ -1530,3 +1533,207 @@ async def pink_sheet_series(
             "definitions_joined_to_series": False,
         },
     }
+
+
+# --- Banque mondiale, API Indicators v2 (WDI), R131 / lot P24 ---------------
+#
+# Les deux routes LISENT `worldbank_indicator_values`, écrite par
+# `scripts/refresh_worldbank.py` ; aucune n'appelle la Banque mondiale à la
+# requête. Table vide → `no_rows` en 200 (le job n'a jamais écrit) ; base
+# injoignable → `store_unreachable`. Jamais un 0 ni une valeur inventée.
+
+
+def _wdi_codes(raw: str) -> list[str]:
+    seen: list[str] = []
+    for part in raw.replace(";", ",").split(","):
+        code = part.strip().upper()
+        if code and code not in seen:
+            seen.append(code)
+    return seen
+
+
+def _wdi_indicator_or_422(raw: str) -> str:
+    code = wdi.resolve_indicator(raw)
+    if code is not None:
+        return code
+    excluded = wdi.EXCLUDED_INDICATORS.get(raw.strip().upper())
+    detail = f"indicateur hors périmètre : {raw!r}. Permis : " + ", ".join(
+        f"{c} ({m['key']})" for c, m in wdi.INDICATORS.items()
+    )
+    if excluded:
+        detail += f". {raw.strip().upper()} est écarté : {excluded}"
+    raise HTTPException(422, detail)
+
+
+async def _wdi_read(
+    indicators: list[str], entities: list[str], from_year: int | None
+) -> tuple[list[WorldBankIndicatorValue] | None, dict[str, int], str | None]:
+    """Les lignes demandées, et le compte de lignes par indicateur dans TOUTE la table."""
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return None, {}, "store_unreachable"
+    try:
+        async with factory() as session:
+            totals = dict(
+                (
+                    await session.execute(
+                        select(
+                            WorldBankIndicatorValue.indicator_code,
+                            func.count(),
+                        )
+                        .where(WorldBankIndicatorValue.indicator_code.in_(indicators))
+                        .group_by(WorldBankIndicatorValue.indicator_code)
+                    )
+                ).all()
+            )
+            query = select(WorldBankIndicatorValue).where(
+                WorldBankIndicatorValue.indicator_code.in_(indicators),
+                WorldBankIndicatorValue.entity_code.in_(entities),
+            )
+            if from_year is not None:
+                query = query.where(WorldBankIndicatorValue.period >= f"{from_year:04d}")
+            rows = list((await session.execute(query)).scalars().all())
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/world-bank indisponible : %s", type(exc).__name__)
+        return None, {}, "store_unreachable"
+    return rows, totals, None
+
+
+def _wdi_group(rows: list[WorldBankIndicatorValue]) -> dict[tuple[str, str], list]:
+    grouped: dict[tuple[str, str], list] = {}
+    for row in rows:
+        grouped.setdefault((row.indicator_code, row.entity_code), []).append(row)
+    return grouped
+
+
+def _wdi_entity(row: WorldBankIndicatorValue) -> dict[str, str]:
+    return {"code": row.entity_code, "name": row.entity_name, "kind": row.entity_kind}
+
+
+@router.get("/world-bank/country/{code}")
+async def world_bank_country(
+    code: str,
+    indicators: str | None = Query(
+        None,
+        description=(
+            "Indicateurs séparés par des virgules, code WDI ou clé courte "
+            "(gdp_growth, inflation, population). Défaut : les trois."
+        ),
+    ),
+    from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
+) -> dict[str, Any]:
+    """Une entité (pays ou agrégat) : croissance du PIB, inflation, population, 1960 →.
+
+    Code à trois lettres de la Banque mondiale (`FRA`, `HIC` pour « High
+    income », `WLD` pour le monde). `entity_kind` dit pays ou agrégat. Chaque
+    valeur porte source, date, unité, fréquence, date de publication et de
+    capture ; une case vide de la source est servie `null` avec
+    `unavailable_reason`. Source : Banque mondiale (WDI), CC BY 4.0.
+    """
+    wanted = (
+        [_wdi_indicator_or_422(k) for k in _wdi_codes(indicators)]
+        if indicators
+        else list(wdi.INDICATORS)
+    )
+    entity = code.strip().upper()
+    rows, totals, reason = await _wdi_read(wanted, [entity], from_year)
+    if rows is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    if not totals:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    if not rows:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "unknown_entity" if from_year is None else "no_rows_in_window",
+        }
+    grouped = _wdi_group(rows)
+    series = []
+    missing: dict[str, str] = {}
+    for indicator in wanted:
+        lines = grouped.get((indicator, entity))
+        if not lines:
+            missing[indicator] = "not_loaded" if indicator not in totals else "no_rows_for_entity"
+            continue
+        series.append(wdi.serve_series(indicator, _wdi_entity(lines[0]), lines))
+    return {
+        "source": wdi.SOURCE,
+        "data": {
+            "entity": _wdi_entity(rows[0]),
+            "series": series,
+            "missing_indicators": missing,
+            "attribution": {
+                "citation": wdi.CITATION,
+                "license": wdi.LICENSE,
+                "license_url": wdi.LICENSE_URL,
+                "original_producers": {
+                    s["indicator"]: wdi.INDICATORS[s["indicator"]]["original_producer"]
+                    for s in series
+                },
+            },
+            "excluded_indicators": wdi.EXCLUDED_INDICATORS,
+        },
+    }
+
+
+@router.get("/world-bank/compare")
+async def world_bank_compare(
+    indicator: str = Query(
+        ..., description="Un indicateur : gdp_growth, inflation ou population (ou son code WDI)."
+    ),
+    countries: str = Query(
+        ...,
+        description=(
+            f"Codes Banque mondiale séparés par des virgules, {wdi.MAX_COMPARE_ENTITIES} "
+            "au plus (ex. FRA,USA,DEU,JPN,SAU,MYS). Agrégats permis (WLD, HIC, EUU)."
+        ),
+    ),
+    from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
+) -> dict[str, Any]:
+    """Un indicateur, plusieurs entités, côte à côte. 10 entités au plus par appel.
+
+    Un code inconnu est NOMMÉ dans `unknown_entities` au lieu de faire échouer
+    l'appel. Pays et agrégats ne s'additionnent pas : `entity_kind` le dit par
+    série. Source : Banque mondiale (WDI), CC BY 4.0.
+    """
+    code = _wdi_indicator_or_422(indicator)
+    entities = _wdi_codes(countries)
+    if not entities:
+        raise HTTPException(422, "countries attendu : au moins un code.")
+    if len(entities) > wdi.MAX_COMPARE_ENTITIES:
+        raise HTTPException(
+            422,
+            f"{len(entities)} entités demandées, {wdi.MAX_COMPARE_ENTITIES} au plus par appel "
+            "(plafond de transport MCP).",
+        )
+    rows, totals, reason = await _wdi_read([code], entities, from_year)
+    if rows is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    if not totals:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    grouped = _wdi_group(rows)
+    series = []
+    unknown = []
+    for entity in entities:
+        lines = grouped.get((code, entity))
+        if not lines:
+            unknown.append(entity)
+            continue
+        series.append(wdi.serve_series(code, _wdi_entity(lines[0]), lines))
+    spec = wdi.INDICATORS[code]
+    out: dict[str, Any] = {
+        "source": wdi.SOURCE if series else "none",
+        "data": {
+            "indicator": code,
+            "key": spec["key"],
+            "label": spec["label"],
+            "unit": spec["unit"],
+            "frequency": wdi.FREQUENCY,
+            "series": series,
+            "unknown_entities": unknown,
+            "attribution": wdi.attribution(code),
+        },
+    }
+    if not series:
+        out["unavailable_reason"] = "unknown_entities"
+    return out

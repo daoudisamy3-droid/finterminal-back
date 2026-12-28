@@ -3093,3 +3093,56 @@ class InstrumentReference(Base):
     # référentiel frais.
     snapshot_date = Column(Date, nullable=False)
     source_commit = Column(String, nullable=True)
+
+
+class WorldBankIndicatorValue(Base):
+    """Banque mondiale, API Indicators v2 (WDI) : une ligne par VALEUR publiée.
+
+    R131, lot P24. Logique : `app/services/wdi.py` ; client :
+    `app/services/worldbank.py` ; ingestion : `scripts/refresh_worldbank.py`.
+    Trois indicateurs (croissance du PIB, inflation, population), toutes les
+    entités de `/v2/country` (217 pays et 79 agrégats), 1960 → dernière année.
+    Mesuré : 52 668 lignes au premier chargement, environ 4 Mo.
+
+    **Une case vide de la source est une ligne**, `value` à `null` et
+    `unavailable_reason = "null_in_source"` : « la Banque mondiale publie une
+    case vide » n'est pas « on n'a pas lu », et seule une ligne écrite les
+    distingue. Ajout ou mise à jour en place sur la clé (indicateur, entité,
+    année), **jamais de suppression** : une année que la source retirerait
+    resterait servie avec sa date de capture, qui cesse alors d'avancer.
+
+    Format plat, une colonne par champ, exportable tel quel en Parquet.
+    """
+
+    __tablename__ = "worldbank_indicator_values"
+    __table_args__ = (
+        UniqueConstraint(
+            "indicator_code", "entity_code", "period", name="uq_worldbank_indicator_value"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # Le code WDI (`NY.GDP.MKTP.KD.ZG`), la série au sens de la source.
+    indicator_code = Column(String, nullable=False, index=True)
+    # L'identifiant à trois lettres de `/v2/country` (`FRA`, `HIC`) — jamais
+    # `countryiso3code`, VIDE sur cinq agrégats (mesuré).
+    entity_code = Column(String, nullable=False, index=True)
+    entity_name = Column(String, nullable=False)
+    # `country` ou `aggregate`, lu sur `region.value == "Aggregates"`.
+    entity_kind = Column(String, nullable=False)
+    # L'année telle que publiée (`"2025"`), et la date de la valeur : le
+    # dernier jour de l'année couverte.
+    period = Column(String, nullable=False)
+    value_date = Column(Date, nullable=False)
+    value = Column(Float, nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)
+    # La date de publication : `lastupdated` de la réponse, commune à toute la
+    # base WDI (2026-12-16 à la mesure). Pas de date par valeur à la source.
+    source_last_updated = Column(Date, nullable=True)
+    # La date de CAPTURE, réécrite à chaque relecture de la ligne : c'est la
+    # colonne que lit le bloc `freshness` de `/api/v1/health`.
+    captured_on = Column(Date, nullable=False, index=True)
+    captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)

@@ -998,6 +998,39 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------
+    "worldbank_wdi": Job(
+        name="worldbank_wdi",
+        dataset="worldbank_wdi",
+        steps=(("scripts.refresh_worldbank",),),
+        min_interval_days=5,
+        where="railway",
+        cron="30 4 * * 3",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 131,
+        purpose=(
+            "Croissance du PIB, inflation et population de la Banque mondiale "
+            "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
+            "année, stockées en base (R131). Trois appels, ~1 s chacun."
+        ),
+        notes=(
+            (
+                "**Hebdomadaire** alors que la série est annuelle : la base WDI se "
+                "met à jour sans date annoncée (`lastupdated` 2026-12-16 à la "
+                "mesure) et révise les années récentes. Le complément relit les "
+                "dix dernières années ; le premier passage charge tout "
+                "l'historique."
+            ),
+            (
+                "Mercredi 04:30 UTC : aucun autre job de la grille à cette minute, "
+                "et `cron-watchdog` (06:00) passe après."
+            ),
+            (
+                "Aucune clé, aucun compte. Un indicateur muet n'écrit rien et le "
+                "job sort en 1 ; les deux autres sont écrits quand même."
+            ),
+        ),
+    ),
 }
 
 

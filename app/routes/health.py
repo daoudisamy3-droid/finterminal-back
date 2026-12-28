@@ -175,6 +175,7 @@ from app.db.models import (
     ThirteenFBreadth,
     Transaction,
     Universe,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
 from app.models.universe import (
@@ -303,6 +304,12 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Banque mondiale, WDI (R131, lot P24) : le jour de CAPTURE
+    # (`worldbank_indicator_values.captured_on`), réécrit sur chaque ligne
+    # relue, jamais l'année de la valeur — l'année N paraît en décembre N+1.
+    # Entré EN MÊME TEMPS que la table et son job. Colonne qu'aucun autre jeu
+    # ne partage.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

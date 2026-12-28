@@ -106,6 +106,7 @@ from app.db.models import (
     TenKSectionCheck,
     ThirteenFBreadth,
     Universe,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
 from app.log_redaction import install_secret_redaction
@@ -151,6 +152,9 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Banque mondiale, WDI (R131) : le jour de CAPTURE, réécrit sur chaque
+    # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

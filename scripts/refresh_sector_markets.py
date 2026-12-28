@@ -1,24 +1,30 @@
-"""Capture quotidienne des sociétés de Paris et de Xetra, secteur par secteur.
+"""Capture quotidienne des sociétés de Paris, de Xetra et de Londres, secteur par secteur.
 
-P30 étape 2 (France, puis Allemagne). Sans IA, sans clé :
+P30 étape 2 (France, Allemagne, puis Royaume-Uni). Sans IA, sans clé :
 
     python -m scripts.refresh_sector_markets            # la séance close du jour
     python -m scripts.refresh_sector_markets --dry-run  # lit, n'écrit rien
     python -m scripts.refresh_sector_markets --market de  # une seule place
 
-UN SEUL job capture les deux places, l'une après l'autre (Paris, puis Xetra) :
-chaque place a son calendrier (XPAR, XETR), sa séance et son « tout ou rien ».
+UN SEUL job capture les trois places, l'une après l'autre (Paris, Xetra, puis
+Londres) : chaque place a son calendrier (XPAR, XETR, XLON), sa séance et son
+« tout ou rien ».
 Une place illisible n'empêche pas l'autre d'être écrite ; le job sort alors en
 1, et le passage est rouge dans `scheduler_runs`.
 
 Planifié par `scheduled_refresh --job sector_markets` (cron proposé
-`15 18 * * 1-5`, après la clôture de Paris dans les deux régimes d'heure).
+`15 18 * * 1-5`, après la clôture de Paris, de Xetra et de Londres dans les
+deux régimes d'heure).
 
-**Ce qu'il lit** : l'écran Yahoo de la place (`PAR`, `GER`), un appel par
+**Ce qu'il lit** : l'écran Yahoo de la place (`PAR`, `GER`, `LSE`), un appel par
 secteur (onze, plus une page par tranche de 250 lignes au-delà ; douze à Xetra,
-où l'industrie passe 250 lignes), EN SÉQUENCE avec une pause
+où l'industrie passe 250 lignes, douze à Londres, où la finance les passe), EN SÉQUENCE avec une pause
 d'une seconde — le quota Yahoo est partagé avec les autres jobs. Puis
 `universe` (domicile, ISIN, industrie), en LECTURE seule.
+
+Pour Xetra seulement (règle de cotation d'origine, décision du 28/12/2026),
+les cotations `universe` des émetteurs étrangers, par ISIN puis par nom,
+toujours en LECTURE seule.
 
 **Ce qu'il écrit** : `sector_constituent_snapshot`, une ligne par symbole et par
 séance, les cotations ÉCARTÉES comprises avec leur raison (règle de
@@ -129,12 +135,54 @@ async def universe_rows(symbols: list[str], session_factory: Any) -> dict[str, d
             chunk = symbols[start : start + 500]
             result = await session.execute(
                 select(Universe.symbol, Universe.name, Universe.country,
-                       Universe.isin, Universe.industry).where(Universe.symbol.in_(chunk))
+                       Universe.isin, Universe.industry, Universe.exchange)
+                .where(Universe.symbol.in_(chunk))
             )
-            for symbol, name, country, isin, industry in result.all():
+            for symbol, name, country, isin, industry, exchange in result.all():
                 out[symbol] = {"name": name, "country": country, "isin": isin,
-                               "industry": industry}
+                               "industry": industry, "exchange": exchange}
     return out
+
+
+async def issuer_listings(
+    universe: dict[str, dict[str, Any]], session_factory: Any, market: str
+) -> dict[str, list[dict[str, Any]]] | None:
+    """Les cotations `universe` de l'émetteur de chaque ligne étrangère (lecture seule).
+
+    Seulement pour une place qui applique la règle de cotation d'origine
+    (`primary_listing_rule`). Deux lectures : par ISIN, puis par nom pour les
+    seuls émetteurs que l'ISIN ne montre pas cotés chez eux (un émetteur coté
+    chez lui est écarté quoi que dise le nom) — la seconde ne lit que les
+    lignes de leurs domiciles.
+    """
+    from sqlalchemy import select
+
+    c = M.COUNTRY[market]
+    if not c.get("primary_listing_rule"):
+        return None
+    cand = {s: u for s, u in universe.items()
+            if M.attachment_reason(u, market) == M.EXCLUDED_FOREIGN}
+    if not cand:
+        return {}
+    cols = (Universe.symbol, Universe.name, Universe.isin, Universe.country,
+            Universe.exchange, Universe.mic)
+    keys = ("symbol", "name", "isin", "country", "exchange", "mic")
+    rows: list[dict[str, Any]] = []
+    isins = sorted({u["isin"] for u in cand.values() if u.get("isin")})
+    async with session_factory() as session:
+        for start in range(0, len(isins), 500):
+            result = await session.execute(select(*cols).where(
+                Universe.isin.in_(isins[start : start + 500]), Universe.delisted.is_(False)))
+            rows.extend(dict(zip(keys, r, strict=True)) for r in result.all())
+        first = M.listings_for(cand, rows)
+        home = {s for s, ls in first.items()
+                if any(M.MIC_COUNTRY.get(x["mic"] or "") == cand[s]["country"] for x in ls)}
+        domiciles = sorted({u["country"] for s, u in cand.items() if s not in home})
+        if domiciles:
+            result = await session.execute(select(*cols).where(
+                Universe.country.in_(domiciles), Universe.delisted.is_(False)))
+            rows.extend(dict(zip(keys, r, strict=True)) for r in result.all())
+    return M.listings_for(cand, rows)
 
 
 def _upsert(rows: list[dict[str, Any]], dialect: str) -> Any:
@@ -170,7 +218,7 @@ async def run(
     pause: float = PAUSE_S,
     market: str = "fr",
 ) -> tuple[int, dict[str, Any]]:
-    """Une place (`fr` : Paris, `de` : Xetra) pour sa séance close du jour."""
+    """Une place (`fr` : Paris, `de` : Xetra, `uk` : Londres) pour sa séance close du jour."""
     session_date = M.settled(market, now)
     if session_date is None:
         return EXIT_OK, {"written": False, "reason": "no_settled_session",
@@ -197,8 +245,9 @@ async def run(
                               "market": market, "session_date": session_date.isoformat()}
     symbols = sorted({str(q.get("symbol")) for _, qs in pages for q in qs if q.get("symbol")})
     universe = await universe_rows(symbols, session_factory)
+    listings = await issuer_listings(universe, session_factory, market)
     rows, report = M.capture_rows(pages, universe, session_date=session_date,
-                                  captured_at=now, market=market)
+                                  captured_at=now, market=market, listings=listings)
     report.update(meta, market=market, seconds=round(time.perf_counter() - started, 2))
     if dry_run:
         report["written"] = False
@@ -222,7 +271,7 @@ async def run_all(
     fetch: dict[str, Fetch] | None = None,
     session_factory: Any = None,
 ) -> tuple[int, dict[str, dict[str, Any]]]:
-    """Chaque place l'une après l'autre ; le code de sortie est le pire des deux.
+    """Chaque place l'une après l'autre ; le code de sortie est le pire de tous.
 
     Une base absente arrête tout (2) ; une place illisible (1) n'empêche pas la
     suivante d'être lue et écrite. Une pause sépare les deux places : le
@@ -247,7 +296,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="lit, n'écrit rien")
     parser.add_argument("--market", choices=MARKETS, action="append",
-                        help="une place (fr, de) ; défaut : toutes")
+                        help="une place (fr, de, uk) ; défaut : toutes")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     logging.basicConfig(

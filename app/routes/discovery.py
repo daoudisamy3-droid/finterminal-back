@@ -47,7 +47,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -261,7 +261,7 @@ async def _etf_series(
 
 
 def _check_market(market: str) -> str:
-    """P30 : `us` (défaut), `world`, `europe`, `fr` ou `de` ; autre chose -> 422 AVANT tout appel."""
+    """P30 : `us` (défaut), `world`, `europe`, `fr`, `de` ou `uk` ; autre chose -> 422 AVANT tout appel."""
     normalised = market.strip().lower()
     if normalised not in sector_markets.MARKETS:
         raise HTTPException(
@@ -368,10 +368,32 @@ async def _fr_captures(market: str = "fr") -> tuple[Any, str | None]:
     return (dates, by_date, splits), None
 
 
+async def _country_fx(request: Request, market: str, found: Any) -> dict[str, float] | None:
+    """Londres : les fixings BCE (livres pour un euro) de la fenêtre des captures.
+
+    Rien à lire tant qu'il n'y a qu'une capture (aucune performance à
+    convertir) ni hors des places à change (`fx` absent de `COUNTRY`). BCE
+    muette ou absente : `None`, et chaque `value_eur` le dit (`fx_unavailable`).
+    """
+    conv = sector_markets.COUNTRY[market].get("fx")
+    dates, by_date, _ = found
+    if conv is None or len(dates) < 2:
+        return None
+    ecb = getattr(request.app.state, "ecb", None)
+    if ecb is None:
+        return None
+    start = min(by_date) - timedelta(days=conv["max_age_days"] + 5)
+    try:
+        return await ecb.get_reference_rates(conv["currency"], start, max(by_date))
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("secteurs %s : BCE illisible (%s)", market, type(exc).__name__)
+        return None
+
+
 @router.get("/markets/sector-performance")
 async def sector_performance_route(
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe, fr ou de (P30)"),
+    market: str = Query("us", description="us (défaut), world, europe, fr, de ou uk (P30)"),
 ) -> dict[str, Any]:
     """Performance des onze ETF sectoriels SPDR sur une seance, une semaine,
     un mois et un an, avec le poids Yahoo du secteur apparie (F12-1).
@@ -395,14 +417,17 @@ async def sector_performance_route(
     place de Paris (`sector_constituent_snapshot`) — performance pondérée par
     la capitalisation de début de période ; absente, avec sa raison, tant
     qu'il n'y a pas de capture de référence. `market=de` : même calcul sur
-    les captures de Xetra (place Yahoo `GER`, calendrier XETR).
+    les captures de Xetra (place Yahoo `GER`, calendrier XETR). `market=uk` :
+    Londres (place `LSE`, calendrier XLON), valeur en livres et en euros
+    (fixing BCE, `fx_convention`).
     """
     market = _check_market(market)
     if market in sector_markets.COUNTRY:
         found, reason = await _fr_captures(market)
         if found is None:
             return _fr_unavailable(reason or "no_capture_yet", market)
-        return sector_markets.build_country(market, *found)
+        return sector_markets.build_country(market, *found,
+                                            fx=await _country_fx(request, market, found))
     if market != "us":
         return await _sector_performance_market(request, market)
     yfsvc = getattr(request.app.state, "yfinance", None)
@@ -442,7 +467,7 @@ async def sector_performance_route(
 async def sector_detail_route(
     symbol: str,
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe, fr ou de (P30)"),
+    market: str = Query("us", description="us (défaut), world, europe, fr, de ou uk (P30)"),
 ) -> dict[str, Any]:
     """Un secteur depuis la cotation de son ETF SPDR : courbe, baisses, saisons (R79).
 
@@ -458,7 +483,7 @@ async def sector_detail_route(
     `market=world|europe` (P30) : l'ETF doit être du panneau de ce marché
     (`XDWT.DE`, `EXV1.DE`…), sinon 422 avec la liste valide.
 
-    `market=fr|de` : `symbol` est la clé GICS du secteur (`materials`…) ; la
+    `market=fr|de|uk` : `symbol` est la clé GICS du secteur (`materials`…) ; la
     réponse sert sa ligne, ses industries, puis ses sociétés (une ligne par
     société, avec son symbole pour ouvrir la fiche).
     """
@@ -477,7 +502,8 @@ async def sector_detail_route(
         found, reason = await _fr_captures(market)
         if found is None:
             return _fr_unavailable(reason or "no_capture_yet", market, sector_key=key)
-        return sector_markets.build_country_detail(market, key, *found)
+        return sector_markets.build_country_detail(
+            market, key, *found, fx=await _country_fx(request, market, found))
     normalised = symbol.strip().upper()
     if market != "us":
         return await _sector_detail_market(request, normalised, symbol, market)

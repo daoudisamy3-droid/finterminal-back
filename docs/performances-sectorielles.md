@@ -115,10 +115,10 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   Elles restent exclues et comptées. Une ingestion de `universe` les rendrait
   connues ; la règle « ISIN du pays quand le domicile manque » n'y changerait
   rien aujourd'hui (aucune ligne retenue n'a de domicile absent).
-- **Aucune exception nommée** pour l'Allemagne (`DE_ATTACHMENT_EXCEPTIONS`
-  vide) : Qiagen, Aroundtown, Redcare, Befesa, Grand City… sont domiciliées
-  hors d'Allemagne et exclues comme étrangères tant qu'une décision ne les
-  nomme pas.
+- **Cotées d'abord à Xetra = Allemagne** (décision de Daoudi du 28/12, voir
+  plus bas) : Aroundtown, Redcare, Befesa, Grand City, tonies, Stabilus… sont
+  rattachées par une règle générale ; Qiagen, cotée aussi à New York, par une
+  exception nommée.
 - **Énergie : 3 sociétés** → `sample_too_small`, jamais de performance. SAP
   pèse 67 % de la Technologie et Deutsche Telekom 80 % de la Communication →
   `top_over_half`.
@@ -138,3 +138,89 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   chacune au seuil de 5 jours ; la ligne commune prend la plus vieille des
   deux, et une place jamais capturée interdit de dire « frais »
   (`venue_never_captured`).
+
+## P30 étape 2 — Royaume-Uni, le même calcul sur Londres (2026-12-28)
+
+`market=uk` : même route, mêmes outils, même forme de réponse ; place Yahoo
+`LSE`, calendrier XLON, livres. Le même job (`sector_markets`, cron
+`15 18 * * 1-5`) capture Paris, Xetra puis Londres.
+
+- **Mesure du 28/12** (12 appels, la finance passe 250 lignes) : 1 415
+  cotations, **920 retenues**, 299 émetteurs étrangers, 183 inconnues de
+  `universe` (35 Md GBP en pence), 9 sociétés britanniques cotées dans une
+  autre devise (`currency_not_local`), 1 doublon d'ISIN (DGED.L), 3 doublons
+  d'émetteur, 0 IOB, 4 sans
+  capitalisation. Londres était FERMÉE le 28/12 (jour férié qui remplace le
+  lendemain de Noël) : la séance des cours est le 24/12, et le job n'écrit
+  rien un jour fermé.
+- **Pence et livres.** Le cours est en `GBp` (918 lignes retenues) ou en `GBP`
+  (2), la capitalisation toujours en GBP. Une performance est un rapport de
+  deux cours de la même ligne : le facteur 100 s'annule ; une ligne qui change
+  d'unité entre deux captures est écartée (`price_unit_changed`), jamais
+  ré-échelonnée ; toute somme ne porte que des capitalisations en GBP.
+- **Autres devises** : Compass (CPG.L, 36,50 USD) et InterContinental (IHG.L,
+  171,95 USD) n'ont sur l'écran Yahoo QUE leur ligne en dollars (capitalisation
+  en USD, aucune ligne en pence) ; avec Baltic Classifieds, Metlen… elles sont
+  britanniques mais cotées en USD ou EUR : écartées et comptées. La ligne en
+  dollars de Diageo (DGED.L) porte le même ISIN que DGE.L, gardée en pence :
+  elle est un doublon (`duplicate_isin`), pas une société écartée.
+  Compass et IHG manquent donc à la Consommation discrétionnaire (≈ 87 Md USD,
+  capitalisation servie dans la devise de cotation).
+- **IOB** : Yahoo sert le carnet international sous `.IL`, hors de l'écran
+  `LSE` (champ `exchange` = `LSE` sur les 1 415). Le motif
+  `international_order_book` existe (code Yahoo `IOB`, suffixe `.IL` ou ligne
+  `universe` IOB) et vaut 0. Les 84 codes `0xxx.L` (lignes internationales en
+  dollars ou euros) tombent en `unknown_in_universe` (69) ou étrangères (15).
+- **Dépendances de la Couronne** (Jersey 25, Guernesey 27, île de Man 11) :
+  domiciles étrangers dans FinanceDatabase, donc écartées par la règle
+  actuelle (63 lignes, 37 Md GBP). Variante MESURÉE, non appliquée, à
+  arbitrer : comptées au Royaume-Uni, 974 retenues (+54, dont 9 cotées en
+  dollars ou euros passent en `currency_not_local`), Finance 215 → 235,
+  Énergie 49 → 57, Matériaux 101 → 113 ; les premières sociétés ne changent pas.
+- **Premières sociétés** : Rio Tinto 50 % des Matériaux (sous le seuil de
+  `top_over_half`, à 0,5 près), Shell 68 % de l'Énergie, AstraZeneca 61 % de la
+  Santé (`top_over_half`).
+- **Euros** : `value_eur` = (1 + `value`) × taux de début / taux de fin − 1,
+  taux = fixing de référence BCE `EXR.D.GBP.EUR.SP00.A` (livres pour un euro),
+  le dernier publié au plus tard à chaque séance et de moins de 5 jours ; les
+  deux fixings sont servis par horizon (`fx`). BCE muette : `value_eur` absente
+  avec `fx_unavailable`, jamais la valeur en livres recopiée. Le fixing (14:15
+  CET) précède la clôture de Londres : l'écart d'heure est assumé.
+
+## Cotation d'origine : « cotée d'abord ici » compte pour le pays de la place (2026-12-28)
+
+Décision de Daoudi du 28/12 : les sociétés cotées d'abord à Xetra mais
+domiciliées ailleurs comptent pour l'Allemagne. Règle générale, testée
+(`sector_markets.primary_listing_attached`), lue dans `universe` : une ligne au
+domicile étranger est rattachée quand l'émetteur (même ISIN, ou même nom
+normalisé et même domicile) n'a AUCUNE cotation sur une place de son pays de
+domicile **ni sur une place d'un pays tiers**, hors segments qui accueillent
+des titres étrangers par construction (OTC américain, marché global de Vienne,
+SIC de Mexico, CEDEAR, BDR, IOB et lignes `0xxx.L` de Londres, Global Equity
+Market de Milan). Motif compté : `attachment.attached.attached_primary_listing`.
+
+- **Pourquoi la seconde condition** : la première seule rattachait 38 lignes à
+  l'Allemagne, dont Linde, Alibaba, Airbus, Spotify, Medtronic, Johnson
+  Controls, MercadoLibre, NXP, ArcelorMittal, STMicroelectronics et Stellantis
+  (20 lignes écartées par la garde, 1 119 Md EUR) : un domicile sans place
+  (Irlande, Luxembourg, îles Caïmans) ne dit pas où la société cote d'abord.
+- **Rapprochement des cotations par nom** : `listing_key` retire aussi la
+  catégorie d'actions (« Class D ») et « Ltd » : Haier Smart Home (actions D à
+  Francfort, actions A à Shanghai sous un autre ISIN) est vue cotée chez elle
+  et reste étrangère.
+- **Allemagne, appliquée** : 18 lignes rattachées + Qiagen (26 Md EUR),
+  retenues 341 → 360, étrangères 404 → 385. Qiagen (cotée à New York, même
+  ISIN) : exception nommée. Deux refus nommés
+  (`DE_PRIMARY_LISTING_REFUSALS`), parce que leur place d'origine manque à
+  FinanceDatabase : Steyr Motors (marché principal de Vienne) et Shelly Group
+  (Bourse de Sofia depuis 2016, Xetra depuis 2021).
+- **France, mesurée, pas appliquée** : 15 lignes (1,8 Md EUR, petites
+  valeurs), STMicroelectronics reste rattachée par son exception.
+- **Royaume-Uni, mesurée, pas appliquée** : 111 lignes (37 Md GBP), dont 28
+  des dépendances de la Couronne et Canal+ ; beaucoup de fonds cotés dont
+  FinanceDatabase écrit le pays de leurs placements (Allianz Technology Trust
+  « États-Unis ») : la règle y corrigerait surtout une donnée de domicile
+  fausse, à arbitrer avant de l'activer.
+- `universe` de production est ré-ingéré le 28/12 au soir (FinanceDatabase du
+  27/12) : les fixtures des cotations (`listings_*.json`) sont FinanceDatabase
+  du 28/12, les fixtures de domicile restent celles d'avant l'ingestion.

@@ -13,20 +13,39 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne ou si elle figure dans la table d'exceptions nommées (vide) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
-"exceptions": [],
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"exceptions": [
+{
+"isin": "NL0015002SN0",
+"reason": "Qiagen N.V. : domicile Pays-Bas, cotation d'origine Francfort, cotée aussi à New York ; rattachée à l'Allemagne (décision du 28/12/2026)"
+}
+],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 341,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 404,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
 "share_class_duplicate": 8
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 0
+"retained_without_market_cap": 0,
+"attached": {
+"attached_primary_listing": 18,
+"named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
+}
+]
 },
 "data": {
 "as_of": "2026-12-28",
@@ -109,13 +128,13 @@
 "gics_sector": "Services de communication",
 "yahoo_sector_name": "Communication Services",
 "method": "calcul",
-"companies_count": 22,
-"market_cap_total": 175168762694.0,
+"companies_count": 24,
+"market_cap_total": 175365530380.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "DTE.DE",
 "name": "Deutsche Telekom AG",
-"weight": 0.798336
+"weight": 0.79744
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -221,13 +240,13 @@
 "gics_sector": "Finance",
 "yahoo_sector_name": "Financial Services",
 "method": "calcul",
-"companies_count": 46,
-"market_cap_total": 507897325770.0,
+"companies_count": 47,
+"market_cap_total": 508027511578.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "ALV.DE",
 "name": "Allianz SE",
-"weight": 0.356955
+"weight": 0.356864
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -277,13 +296,13 @@
 "gics_sector": "Industrie",
 "yahoo_sector_name": "Industrials",
 "method": "calcul",
-"companies_count": 71,
-"market_cap_total": 666745362928.0,
+"companies_count": 77,
+"market_cap_total": 669599447088.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "SIE.DE",
 "name": "Siemens Aktiengesellschaft",
-"weight": 0.303625
+"weight": 0.302331
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -389,13 +408,13 @@
 "gics_sector": "Consommation de base",
 "yahoo_sector_name": "Consumer Defensive",
 "method": "calcul",
-"companies_count": 9,
-"market_cap_total": 54313184674.0,
+"companies_count": 10,
+"market_cap_total": 54313549212.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "HEN3.DE",
 "name": "Henkel AG & Co. KGaA",
-"weight": 0.648797
+"weight": 0.648793
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -445,13 +464,13 @@
 "gics_sector": "Immobilier",
 "yahoo_sector_name": "Real Estate",
 "method": "calcul",
-"companies_count": 19,
-"market_cap_total": 31970963349.0,
+"companies_count": 22,
+"market_cap_total": 42255877909.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "VNA.DE",
 "name": "Vonovia SE",
-"weight": 0.478753
+"weight": 0.362227
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -557,13 +576,13 @@
 "gics_sector": "Santé",
 "yahoo_sector_name": "Healthcare",
 "method": "calcul",
-"companies_count": 32,
-"market_cap_total": 274921508012.0,
+"companies_count": 34,
+"market_cap_total": 285624044844.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "MRK.DE",
 "name": "Merck KGaA",
-"weight": 0.24742
+"weight": 0.238149
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -613,13 +632,13 @@
 "gics_sector": "Consommation discrétionnaire",
 "yahoo_sector_name": "Consumer Cyclical",
 "method": "calcul",
-"companies_count": 49,
-"market_cap_total": 272773971172.0,
+"companies_count": 53,
+"market_cap_total": 274593299036.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "P911.DE",
 "name": "Dr. Ing. h.c. F. Porsche AG",
-"weight": 0.158104
+"weight": 0.157057
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -680,20 +699,39 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne ou si elle figure dans la table d'exceptions nommées (vide) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
-"exceptions": [],
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"exceptions": [
+{
+"isin": "NL0015002SN0",
+"reason": "Qiagen N.V. : domicile Pays-Bas, cotation d'origine Francfort, cotée aussi à New York ; rattachée à l'Allemagne (décision du 28/12/2026)"
+}
+],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 341,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 404,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
 "share_class_duplicate": 8
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 0
+"retained_without_market_cap": 0,
+"attached": {
+"attached_primary_listing": 18,
+"named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
+}
+]
 },
 "sector_key": "information-technology",
 "data": {
@@ -2103,20 +2141,39 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne ou si elle figure dans la table d'exceptions nommées (vide) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
-"exceptions": [],
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"exceptions": [
+{
+"isin": "NL0015002SN0",
+"reason": "Qiagen N.V. : domicile Pays-Bas, cotation d'origine Francfort, cotée aussi à New York ; rattachée à l'Allemagne (décision du 28/12/2026)"
+}
+],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 341,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 404,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
 "share_class_duplicate": 8
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 0
+"retained_without_market_cap": 0,
+"attached": {
+"attached_primary_listing": 18,
+"named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
+}
+]
 },
 "sector_key": "energy",
 "data": {

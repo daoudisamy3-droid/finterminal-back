@@ -3040,7 +3040,7 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def markets_sector_performance(
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de"],
+            Literal["us", "world", "europe", "fr", "de", "uk"],
             Field(description=(
                 "us (défaut) : onze SPDR, GICS ; world : dix Xtrackers MSCI World, "
                 "GICS, immobilier absent ; europe : iShares STOXX Europe 600, ICB "
@@ -3051,7 +3051,9 @@ def register_discovery(server: FastMCP) -> None:
                 "sociétés de la place de Paris, pondéré par la capitalisation de "
                 "début de période ; performance absente avec sa raison tant qu'il "
                 "n'y a pas de capture de référence (`capture_started_on`). de : le "
-                "même calcul sur les sociétés de Xetra (Allemagne, calendrier XETR)."
+                "même calcul sur les sociétés de Xetra (Allemagne, calendrier XETR). "
+                "uk : Londres (calendrier XLON), cours en pence, valeur en livres "
+                "(`value`) et en euros (`value_eur`, fixing BCE)."
             )),
         ] = "us",
     ) -> dict[str, Any]:
@@ -3084,7 +3086,8 @@ def register_discovery(server: FastMCP) -> None:
         `fr` (P30 étape 2) : `companies_count`, `top_company` (symbole, nom,
         poids), `sample_too_small` (< 5 sociétés), `top_over_half` (> 50 %),
         sociétés retenues et exclues par motif dans `attachment`. `de` : la
-        même forme pour Xetra (Allemagne).
+        même forme pour Xetra (Allemagne). `uk` : Londres, plus `value_eur`
+        et ses deux fixings BCE par horizon (`fx`, convention `fx_convention`).
         """
         if market == "us":
             return await relay_get("/api/v1/markets/sector-performance")
@@ -3115,14 +3118,15 @@ def register_discovery(server: FastMCP) -> None:
                 "ETF sectoriel SPDR (XLK : technologies de l'information) pour "
                 "market=us ; sinon un symbole du panneau du marché "
                 "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…) ; "
-                "pour market=fr ou de, la clé GICS du secteur (materials, financials…)."
+                "pour market=fr, de ou uk, la clé GICS du secteur (materials, financials…)."
             )),
         ],
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de"],
+            Literal["us", "world", "europe", "fr", "de", "uk"],
             Field(description=(
                 "us (défaut), world (MSCI World, GICS), europe (STOXX Europe 600, "
-                "ICB), fr (place de Paris) ou de (Xetra) : calcul sur captures, la "
+                "ICB), fr (place de Paris), de (Xetra) ou uk (Londres) : calcul sur "
+                "captures, la "
                 "ligne du secteur, ses industries puis ses sociétés, une par société."
             )),
         ] = "us",

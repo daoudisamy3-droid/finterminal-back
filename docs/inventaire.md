@@ -5,11 +5,11 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 172 |
-| Outils MCP (`list_tools()`) | 149 |
-| Modules de `app/services/` | 208 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 47 |
+| Routes HTTP | 173 |
+| Outils MCP (`list_tools()`) | 150 |
+| Modules de `app/services/` | 209 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 21 |
+| Tables (`app/db/models.py`) | 48 |
 | Modules sans fiche de décision (`docs/*.md`) | 18 |
 
 ## Routes HTTP
@@ -59,6 +59,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/revisions/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
+| `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
@@ -232,6 +233,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_revisions` | `app.mcp_tools_data` |
 | `macro_us_search` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
+| `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
@@ -530,6 +532,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.ticker_mapping` |
 | `app.services.total_return` |
 | `app.services.transactions_contract` |
+| `app.services.treasury` |
 | `app.services.truncated_history` |
 | `app.services.twelvedata` |
 | `app.services.unit_labels` |
@@ -578,6 +581,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `foreign_reports` | `foreign_reports` | `0 5 * * 2` | railway |
 | `revenue_segments` | `revenue_segments` | `0 5 * * 1` | railway |
 | `tenk_sections` | `tenk_sections` | `0 5 * * 6` | railway |
+| `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -629,6 +633,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `tenk_sections` | `TenKSection` |
 | `thirteenf_breadth` | `ThirteenFBreadth` |
 | `transactions` | `Transaction` |
+| `treasury_fiscal_values` | `TreasuryFiscalValue` |
 | `universe` | `Universe` |
 | `watchlist` | `WatchlistItem` |
 | `yahoo_line_watch` | `YahooLineWatch` |

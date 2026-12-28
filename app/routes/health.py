@@ -174,6 +174,7 @@ from app.db.models import (
     TenKSectionCheck,
     ThirteenFBreadth,
     Transaction,
+    TreasuryFiscalValue,
     Universe,
     YahooLineWatch,
 )
@@ -303,6 +304,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Trésor américain, Fiscal Data (P25/R127) : le jour où une valeur NEUVE
+    # ou CHANGÉE est arrivée, jamais le passage du cron — une source figée
+    # vieillit donc ici. Entré EN MÊME TEMPS que la table et son job.
+    "treasury_fiscal": TreasuryFiscalValue.captured_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

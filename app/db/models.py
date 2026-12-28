@@ -40,6 +40,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -3093,3 +3094,46 @@ class InstrumentReference(Base):
     # référentiel frais.
     snapshot_date = Column(Date, nullable=False)
     source_commit = Column(String, nullable=True)
+
+
+class TreasuryFiscalValue(Base):
+    """Une valeur publiée par le Trésor américain, Fiscal Data (P25/R127).
+
+    Écrite par `scripts/refresh_treasury.py` (job quotidien `treasury_fiscal`),
+    lue par `GET /api/v1/macro/us/treasury/{dataset}`. Deux jeux :
+    `debt_to_penny` (séries `debt_total`, `debt_held_public`, `debt_intragov`)
+    et `interest_expense` (une série par ligne publiée).
+
+    Une ligne par (série, date de la valeur). Ajout ou mise à jour en place,
+    jamais de suppression. Une valeur que la source publie `"null"` n'est PAS
+    écrite : l'absence se lit par la route, jamais comme un zéro.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    Forme étroite, exportable telle quelle en Parquet.
+    """
+
+    __tablename__ = "treasury_fiscal_values"
+    __table_args__ = (
+        UniqueConstraint(
+            "series_id", "value_date", name="uq_treasury_fiscal_series_date"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    dataset = Column(String, nullable=False, index=True)
+    series_id = Column(String, nullable=False)
+    value_date = Column(Date, nullable=False, index=True)
+    # Fiscal Data ne publie AUCUNE date de publication par ligne : `null`
+    # tant que ce n'est pas le cas, jamais recopié de `captured_on`.
+    published_on = Column(Date, nullable=True)
+    # LE JOUR OÙ LA VALEUR EST ARRIVÉE OU A CHANGÉ, et c'est la colonne que lit
+    # le bloc `freshness` de `/api/v1/health`. Une relecture qui retrouve la
+    # même valeur ne la touche pas : son âge mesure donc la SOURCE (rien de
+    # neuf depuis N jours), pas seulement le passage du cron.
+    captured_on = Column(Date, nullable=False, index=True)
+    # Montants au cent près : la dette dépasse 4e13 $, au-delà de ce qu'un
+    # flottant garde exactement à deux décimales.
+    value = Column(Numeric(24, 2), nullable=False)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    source = Column(String, nullable=False)

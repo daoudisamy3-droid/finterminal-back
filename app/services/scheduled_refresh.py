@@ -998,6 +998,35 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Quotidien, le Trésor américain (P25/R127) ---------------------------
+    "treasury_fiscal": Job(
+        name="treasury_fiscal",
+        dataset="treasury_fiscal",
+        steps=(("scripts.refresh_treasury",),),
+        min_interval_days=0,
+        where="railway",
+        cron="30 10 * * *",
+        declared_on=date(2026, 12, 28),
+        # Clé tirée du numéro de ligne de la file (R127) et non du rang : six
+        # branches ajoutent un job en parallèle, un rang se heurterait.
+        lock_key=_LOCK_BASE + 127,
+        purpose=(
+            "La dette fédérale quotidienne (depuis 1993) et la charge "
+            "d'intérêts mensuelle (depuis 2010) du Trésor américain, Fiscal "
+            "Data. Sans clé ; deux appels par passage."
+        ),
+        notes=(
+            "10:30 UTC chaque jour : la dette d'un jour ouvré paraît le jour "
+            "ouvré suivant ; le passage du matin la prend avant l'ouverture "
+            "américaine. Aucun autre job de la grille à cette minute.",
+            "`min_interval_days` 0 : le passage coûte deux appels et c'est "
+            "`captured_on` (valeur neuve ou changée) qui date le jeu, pas le "
+            "passage — un jour sans publication ne le rajeunit pas.",
+            "Les adjudications ne sont PAS branchées (rien publié depuis le "
+            "2026-10-15 à la mesure, 117 champs par ligne) ; le TGA non plus "
+            "(FRED le sert déjà).",
+        ),
+    ),
 }
 
 

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 08:50 UTC — pilote local (Sonnet) : 20-0 (conclure la mesure TwelveData) → #1442
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F170 (front) → première ligne back `PRÊT` : 20-0.
+- **Lu** : `docs/phase0/controle-clotures.json` (27/12), critères du §2 non retouchés. **C1 échoue** : AIXA.DE (détenue), ISDW.L, 6525.T refusés par le plan gratuit. **C2 passe** : 9 symboles, 60 séances sur 60 à 0,1 %, écart max 5,7e-8. **C3 passe** : 0 séance d'un seul côté.
+- **Fait** : §4 de `controle-clotures.md` rempli, 20-0 `LIVRÉ`, 20-2 `BLOQUÉ` → `PRÊT` avec la décision du §2 (contrôler les lignes couvertes, `second_source_not_covered` pour les autres). PR #1442 (docs seulement).
+- **Ticket #1441** : plan Grow 29 $/mois (Pro 99 $ pour Tokyo), défaut : ne rien payer. 20-2 ne l'attend pas.
+- **Au réveil suivant** : dernière livrée 20-0 (back) → première ligne `F…` `PRÊT` : F171.
+
 ## 2026-12-28 08:20 UTC — pilote local (Sonnet) : F170 (« Prochains résultats » vide sur les titres US) → front#329
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-3c (back) → première ligne `F…` `PRÊT` : F170.

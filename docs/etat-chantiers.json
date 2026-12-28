@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 610 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 611 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 659 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 22 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -803,7 +803,7 @@
     { "ref": "R121", "type": "lot", "titre": "P29-0 — fondations point-in-time : les chiffres « tels que connus à la date X »", "etat": "PRÊT", "pr": "", "note": "Pouvoir retrouver ce qu'on savait d'une société à une date passée, sans tricher avec ce qu'on a appris depuis." },
     { "ref": "R122", "type": "lot", "titre": "P27-1 — la couche d'analyse sur l'entrepôt : tables dérivées et première question de la maquette", "etat": "PRÊT", "pr": "", "note": "Faire parler l'entrepôt : des calculs sur toute l'histoire, chaque conclusion avec ses preuves." },
     { "ref": "R123", "type": "lot", "titre": "P28-1 — le screener historique : filtrer sur l'histoire et tester chaque filtre", "etat": "PRÊT", "pr": "", "note": "Un screener qui montre, pour chaque filtre, s'il aurait marché dans le passé." },
-    { "ref": "R124", "type": "lot", "titre": "P9-2 — l'espace de travail de l'équipe : marimo, une première maquette", "etat": "PRÊT", "pr": "", "note": "Le choix est fait : les agents écriront leurs notes dans des carnets marimo." },
+    { "ref": "R124", "type": "lot", "titre": "P9-2 — l'espace de travail de l'équipe : marimo, une première maquette", "etat": "LIVRÉ", "pr": "#1472", "note": "Un carnet marimo lit le livre fictif en lecture seule et rend une note datée et sourcée. marimo 0.26.0 dans un fichier d'exigences à part : 12 paquets, aucune épingle du back déplacée." },
     { "ref": "R125", "type": "lot", "titre": "P11-1 — la charte d'investissement : un brouillon à faire valider par Daoudi", "etat": "PRÊT", "pr": "", "note": "Le pilote écrit un brouillon de charte, que tu valideras." },
     { "ref": "R126", "type": "lot", "titre": "P12-1 — les métiers de la banque de financement : taxonomie depuis des sources publiques", "etat": "PRÊT", "pr": "", "note": "Débloqué : le pilote décrit les métiers de la banque à partir de sources publiques." },
     { "ref": "R127", "type": "lot", "titre": "V1-1 — Trésor américain (Fiscal Data) : dette totale et charge d'intérêts, de bout en bout", "etat": "LIVRÉ", "pr": "#1449", "note": "La dette américaine au jour près et la charge d'intérêts mensuelle sont en ligne, sous Macro, Liquidité et stress." },

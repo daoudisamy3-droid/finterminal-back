@@ -99,6 +99,7 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
@@ -151,6 +152,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    "ofr_observations": OfrObservation.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

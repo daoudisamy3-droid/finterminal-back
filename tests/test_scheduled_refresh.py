@@ -852,6 +852,9 @@ _DECLARED_ON_MEASURED = {
     # UTC ; le 28 en heure de Paris, refusé par la CI comme une date future).
     # Premier passage attendu le dimanche 2026-11-29 à 05:00 UTC.
     "discovery_insiders": date(2026, 11, 27),
+    # Le jour du commit qui ajoute le `Job` (R128, noyau OFR). Premier passage
+    # attendu le lundi 2026-12-28 à 16:00 UTC, jugé à partir du lendemain.
+    "ofr": date(2026, 12, 28),
 }
 
 

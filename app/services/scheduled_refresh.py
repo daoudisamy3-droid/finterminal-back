@@ -998,6 +998,41 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Quotidien (jours ouvrés), le noyau OFR -----------------------------
+    "ofr": Job(
+        name="ofr",
+        dataset="ofr_observations",
+        steps=(("scripts.refresh_ofr",),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 16 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 128,
+        purpose=(
+            "Le noyau OFR (R128, P14) : l'indice de stress quotidien OFR FSI "
+            "(indice, 5 catégories, 3 régions), un taux et un volume par "
+            "segment du repo (préliminaires), le repo des fonds monétaires et "
+            "le levier des hedge funds (Form PF). Trois appels, sans clé."
+        ),
+        notes=(
+            (
+                "**16:00 UTC les jours ouvrés** : `fsi.csv` porte un "
+                "`Last-Modified` vers 15:00 UTC et l'API repo un `last_update` "
+                "entre 13:05 et 15:12 UTC (mesuré le 2026-12-28). Aucun autre job "
+                "de la grille ne tourne à cette heure."
+            ),
+            (
+                "**Le seuil d'âge porte sur le jour de la LECTURE** "
+                "(`ofr_observations.checked_on`), pas sur la donnée : invariant "
+                "`min_interval_days` 1 <= écart min 1, écart max 3 < 4."
+            ),
+            (
+                "**Un accès muet n'efface rien** : ce qui a répondu est écrit, le "
+                "job sort en 1. Clé de verrou `+128`, numéro de la ligne de file, "
+                "pour ne heurter aucun chantier parallèle."
+            ),
+        ),
+    ),
 }
 
 

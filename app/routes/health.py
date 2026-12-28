@@ -167,6 +167,7 @@ from app.db.models import (
     FundCloseCheck,
     FundValuation,
     MacroRegimeStress,
+    OfrObservation,
     PresentedStatements,
     ProxyContestCheck,
     RevenueSegments,
@@ -303,6 +304,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
+    # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
+    # va bien. Entré EN MÊME TEMPS que la table et son job.
+    "ofr_observations": OfrObservation.checked_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

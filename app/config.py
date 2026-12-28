@@ -202,6 +202,16 @@ NYFED_BASE_URL: str = "https://markets.newyorkfed.org/api"
 NYFED_RATE_LIMIT_PER_SEC: float = 4.0
 NYFED_RATE_BURST: int = 20
 
+# --- OFR (Office of Financial Research, R128) -------------------------------
+#
+# Sans clé ni inscription (mesure du 2026-12-28, `mesure-ofr.md`). Aucun quota
+# documenté, aucun en-tête de limite : l'API passe par AWS API Gateway, qui peut
+# brider sans prévenir. Un passage du job coûte 3 appels ; 1 req/s suffit.
+OFR_FSI_URL: str = "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv"
+OFR_API_BASE_URL: str = "https://data.financialresearch.gov"
+OFR_RATE_LIMIT_PER_SEC: float = 1.0
+OFR_RATE_BURST: int = 3
+
 # --- FMI PortWatch (trafic des détroits et des ports) -----------------------
 #
 # Services ArcGIS publics, sans clé (R60-0 : 28 détroits sur 400 jours en
@@ -1215,6 +1225,9 @@ CACHE_TTL: dict[str, int] = {
     # n'avaient pas traité depuis plus de 7 jours. Un TTL court ne rajeunit pas
     # un strike qui n'a pas traité — d'où `age_days` et `stale` par point.
     "option_chain": 900,
+    # OFR (R128) : lu par le job quotidien seulement ; 6 h, la source publie
+    # une fois par jour ouvré.
+    "ofr": 21600,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------
@@ -1432,6 +1445,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # un 10-K a jusqu'à douze mois, un émetteur à 20-F n'en dépose aucun.
     # Même invariant : 5 < 7 < 10.
     "tenk_sections": 10,
+    # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
+    # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
+    # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :
+    # `min_interval_days` 1 <= écart min 1 ; écart max 3 (vendredi -> lundi)
+    # < 4, même seuil que `discovery_metrics_market`, l'autre job des jours ouvrés.
+    "ofr_observations": 4,
 }
 
 if FMP_API_KEY is None:

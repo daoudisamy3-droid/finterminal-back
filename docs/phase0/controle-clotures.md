@@ -59,7 +59,7 @@ XJPX). Au plus 15 crédits sur 800, cadencés à 8 par minute.
 3 clé absente, TwelveData injoignable sur chaque appel ou yfinance muet sur
 tout le panel (rien d'écrit) ; 2 lancée sans `--fetch` (rien lu).
 
-## 3. État : sonde livrée, à lancer par Daoudi
+## 3. État au 2026-11-30 : sonde livrée, à lancer par Daoudi (lancée le 2026-12-27, voir §4)
 
 Le pilote n'a pas la clé, et il ne lit pas `.env`. Deux façons de lever le
 blocage, au choix de Daoudi :
@@ -75,6 +75,36 @@ blocage, au choix de Daoudi :
 python -m scripts.measure_controle_clotures --fetch
 ```
 
-## 4. Résultat
+## 4. Résultat — sonde lancée le 2026-12-27 à 15:37 UTC, lue le 2026-12-28
 
-À remplir après le premier passage.
+`python -m scripts.measure_controle_clotures --fetch`, session locale, clé lue
+sur Railway et jamais affichée. 15 crédits, 0 erreur réseau, fenêtre du
+2026-10-01 au 2026-12-24 (60 séances), `docs/phase0/controle-clotures.json`.
+Les critères du §2 n'ont pas été retouchés.
+
+| critère | issue | mesure |
+|---|---|---|
+| **C1 couverture** | **échoue** | 4 lignes détenues sur 5 : RIO, EOG, TMDX, TTAN. **AIXA.DE non couverte** : `AIXA.DE` en 404, et `AIXA` + `XETR` refusé (« available starting with the Grow or Venture plan »). |
+| **C2 accord** | passe | 9 symboles couverts (les 4 détenus et NAVN, RS, MPWR, KEX, ARDX), **60 séances sur 60 à 0,1 %** chacun ; écart relatif maximal 5,7e-8 (NAVN), médianes de 9e-10 à 2,3e-8, soit l'arrondi à deux décimales de TwelveData contre le flottant de Yahoo. |
+| **C3 calendrier** | passe | 0 séance d'un seul côté (`only_yf` et `only_td` vides) sur les 9. |
+
+Aussi non couverts, hors critère C1 : `ISDW.L` (référence du livre, `ISDW` +
+`XLON` : « Grow or Venture ») et `6525.T` (watchlist, `6525` + `XJPX` : « Pro or
+Venture »). **Aucun symbole couvert n'a eu besoin de la forme `root_mic`** : les
+neuf américains répondent en `yahoo_as_is`, donc la ligne « `yahoo_as_is` vide
+là où `root_mic` répond » du §2 ne se déclenche pas ; le repli OHLCV de
+l'application n'envoie à TwelveData que des symboles qu'il connaît.
+
+### Ce que la décision du §2 fait pour 20-2
+
+« C1 tombe » : **20-2 contrôle les lignes couvertes** (aujourd'hui toutes
+américaines) ; une ligne non couverte est servie `null` avec sa raison
+`second_source_not_covered`, jamais recoupée par une troisième source sans
+mesure. Seuil de signalement : le plus grand de 0,1 % et du p99 mesuré, soit
+**0,1 %** (p99 maximal 5,7e-8). La ligne non couverte détenue est européenne :
+la question du plan payant est posée à Daoudi par le ticket `#1441`, prix lus
+sur `twelvedata.com/pricing` le 2026-12-28 (usage personnel) : **Grow 29 $/mois
+(24 $ en annuel)** pour Xetra et Londres d'après les messages d'erreur du
+service, **Pro 99 $/mois (82 $ en annuel)** pour Tokyo. La couverture réelle
+d'un plan Grow n'est **pas mesurée** : aucun plan n'est acheté sans cette
+mesure, et l'option par défaut est de ne rien payer. 20-2 ne l'attend pas.

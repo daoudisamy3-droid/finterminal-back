@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 596 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 597 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 644 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -108,9 +108,9 @@
     { "ref": "19-0", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — la mesure", "etat": "LIVRÉ", "pr": "#728", "note": "Ton portefeuille fait +18,8 points de mieux que l'indice halal mondial depuis mars. TTAN (+11,8) et TMDX (+10,2) font l'écart ; VOXR (−5,8) et RIO (−3,4) le réduisent. Selon la méthode de calcul, la part d'AIXTRON bouge d'un point : elle sera montrée." },
     { "ref": "19-1", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — servie avec la performance", "etat": "LIVRÉ", "pr": "#730", "note": "La performance servie dit ce que chaque ligne a apporté face à l'indice (TTAN +11,8 points, RIO −3,4), à côté de ce qu'elle a rapporté tout court, et de combien la méthode de calcul la déplace (AIXTRON : un point). Rien à l'écran pour l'instant : ligne F46." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "LIVRÉ", "pr": "#730", "note": "Découpée le 2026-11-30 en 19-0 (mesure, #728), 19-1 (servi, #730)." },
-    { "ref": "20-0", "type": "lot", "titre": "Équipe : un contrôle indépendant — une seconde source confirme-t-elle nos cours de clôture ?", "etat": "PRÊT", "pr": "#732", "note": "La comparaison des cours avec une deuxième source est mesurée, reste à conclure." },
+    { "ref": "20-0", "type": "lot", "titre": "Équipe : un contrôle indépendant — une seconde source confirme-t-elle nos cours de clôture ?", "etat": "LIVRÉ", "pr": "#1442", "note": "TwelveData donne les mêmes cours que Yahoo sur les 9 titres américains (60 séances sur 60) mais ne couvre pas AIXA.DE avec le plan gratuit. Plan payant demandé à Daoudi (#1441)." },
     { "ref": "20-1", "type": "lot", "titre": "Équipe : un contrôle indépendant — refaire chaque valorisation du portefeuille fictif au centime", "etat": "LIVRÉ", "pr": "#734", "note": "Chaque valorisation du portefeuille fictif se refait au centime et toute ligne fausse est nommée, sans rien modifier. Le portefeuille fictif est vide aujourd'hui (0 ligne) : rien à signaler pour l'instant." },
-    { "ref": "20-2", "type": "lot", "titre": "Équipe : un contrôle indépendant — les cours de clôture recoupés par une seconde source", "etat": "BLOQUÉ", "pr": "—", "note": "Attend la mesure 20-0." },
+    { "ref": "20-2", "type": "lot", "titre": "Équipe : un contrôle indépendant — les cours de clôture recoupés par une seconde source", "etat": "PRÊT", "pr": "—", "note": "Mesure 20-0 rendue : contrôler les titres couverts, AIXA.DE servie sans valeur avec sa raison." },
     { "ref": "20-3", "type": "lot", "titre": "Équipe : un contrôle indépendant — rapprochement avec ton export XTB", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB (lot 21)." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 20-0 (mesure), 20-1 (recalcul du portefeuille fictif), 20-2 (cours recoupés), 20-3 (export XTB)." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },

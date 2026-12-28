@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 590 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 640 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 591 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 643 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -29,7 +29,10 @@
     { "ref": "3-2a", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, classements des deux screeners", "etat": "LIVRÉ", "pr": "#1432", "note": "Les activités exclues par MSCI (dix) et S&P (neuf), recopiées avec leur page, rattachées aux industries des deux screeners. S&P n'exclut ni la défense ni les hôtels. Rien à l'écran encore." },
     { "ref": "3-2b", "type": "lot", "titre": "Filtre sectoriel charia — le classement des fiches société", "etat": "LIVRÉ", "pr": "#1434", "note": "31 fiches relevées par le MCP : 30 FMP, 1 yfinance. 19 libellés FMP, 10 rattachés aux activités exclues ; vocabulaire observé, pas fermé (liste FMP illisible). Une fiche yfinance se lit par sa clé." },
     { "ref": "3-2", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, une table par classement d'industries", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-2a (les deux screeners) et 3-2b (les fiches)." },
-    { "ref": "3-3", "type": "lot", "titre": "Filtre sectoriel charia — appliqué dans les deux screeners", "etat": "PRÊT", "pr": "—", "note": "Après 3-2b : écarter pendant la recherche côté US, vérifier sur la fiche côté monde." },
+    { "ref": "3-3a", "type": "lot", "titre": "Filtre sectoriel charia — les classements d'industries que le filtre d'actions sert vraiment", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "99 industries servies au lieu des 69 connues : sans les 45 neuves, 238 des 2 337 lignes à écarter côté MSCI seraient passées (193 sur 2 292 côté S&P). Vocabulaire = union des deux relevés (114)." },
+    { "ref": "3-3b", "type": "lot", "titre": "Filtre sectoriel charia — écarter pendant la recherche, filtre d'actions US", "etat": "PRÊT", "pr": "—", "note": "Un paramètre MSCI ou S&P, jamais mêlés ; attendu au 2026-12-28 : 2 337 lignes écartées (MSCI), 2 292 (S&P), les cas ambigus comptés et gardés." },
+    { "ref": "3-3c", "type": "lot", "titre": "Filtre sectoriel charia — vérifier sur la fiche, filtre d'actions mondial", "etat": "PRÊT", "pr": "—", "note": "Après 3-3b : le filtre mondial ne sait pas écarter banques, assurances, alcool ni défense ; lecture de l'industrie de chaque fiche." },
+    { "ref": "3-3", "type": "lot", "titre": "Filtre sectoriel charia — appliqué dans les deux screeners", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-3a (vocabulaire servi), 3-3b (filtre US), 3-3c (fiche, filtre mondial)." },
     { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé le 2026-12-27 en 3-0 (mesure), 3-1 (ratios), 3-2 (activités), 3-3 (screeners)." },
     { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "LIVRÉ", "pr": "#186", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
     { "ref": "5a", "type": "lot", "titre": "Concentration par ISIN", "etat": "LIVRÉ", "pr": "#187 (b3a0a50)", "note": "AIXA et AIXA.DE regroupées : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954" },

@@ -15,9 +15,24 @@ VOC = PHASE0["industry"]["vocabulaires"]
 
 # --- Les vocabulaires sont ceux que la Phase 0 a relevés -------------------
 
-def test_financedatabase_labels_are_the_69_measured():
-    assert sa.FINANCEDATABASE_LABELS == set(PHASE0["industry"]["universe_industries"])
-    assert len(sa.FINANCEDATABASE_LABELS) == 69
+SERVED = json.loads((ROOT / "docs/phase0/filtre-sectoriel-screener.json").read_text(encoding="utf-8"))
+
+
+def test_financedatabase_labels_are_both_measured_lists():
+    # Lot 3-3a : le 2026-12-28, `screener_options` sert 99 industries, dont 45
+    # absentes du relevé de 69 du 2026-10-25 (et 15 de celui-ci n'y sont plus).
+    # L'union reste le vocabulaire : une ligne radiée (`include_delisted`) peut
+    # porter un ancien libellé, et une clause qui l'ignorerait le laisserait passer.
+    old = set(PHASE0["industry"]["universe_industries"])
+    served = set(SERVED["served_industries"])
+    assert len(old) == 69 and len(served) == 99
+    assert len(served - old) == 45 and len(old - served) == 15
+    assert sa.FINANCEDATABASE_LABELS == old | served
+    assert len(sa.FINANCEDATABASE_LABELS) == 114
+
+
+def test_every_counted_label_of_the_freeze_is_in_the_vocabulary():
+    assert set(SERVED["us_default_rows_by_industry"]) <= sa.FINANCEDATABASE_LABELS
 
 
 def test_yahoo_labels_are_the_89_usable_plus_56_empty():
@@ -192,14 +207,53 @@ def test_unknown_vocabulary_raises():
 
 
 def test_labels_naming_for_the_us_screener_clause():
-    whole_msci = sa.labels_naming("financedatabase", "msci", "whole")
-    assert whole_msci == sorted([
+    finance_and_tobacco = [
         "Banks", "Capital Markets", "Consumer Finance", "Diversified Financial Services",
         "Insurance", "Mortgage Real Estate Investment Trusts (REITs)",
         "Thrifts & Mortgage Finance", "Tobacco",
-    ])
+        # 3-3a : le second vocabulaire que la base sert depuis (relevé le 2026-12-28)
+        "Consumer Lending", "Mortgage Finance", "Mortgage REITs",
+    ]
+    whole_msci = sa.labels_naming("financedatabase", "msci", "whole")
+    assert whole_msci == sorted([*finance_and_tobacco, "Hotel REITs"])
+    # S&P ne cite pas les hôtels (p. 6-7) : même liste, sans « Hotel REITs ».
+    assert sa.labels_naming("financedatabase", "sp", "whole") == sorted(finance_and_tobacco)
     assert "Aerospace & Defense" in sa.labels_naming("financedatabase", "msci", "part")
     assert "Aerospace & Defense" not in sa.labels_naming("financedatabase", "sp")
+
+
+def test_whole_clause_on_the_old_table_would_miss_the_new_vocabulary():
+    # Mesuré le 2026-12-28 sur le périmètre US par défaut (6 262 lignes) : la
+    # table d'avant retirait 2 099 lignes côté MSCI ; le vocabulaire servi en
+    # nomme 2 337, donc 238 lignes (Consumer Lending 76, Mortgage Finance 14,
+    # Mortgage REITs 103, Hotel REITs 45) seraient passées.
+    counts = SERVED["us_default_rows_by_industry"]
+    old = set(PHASE0["industry"]["universe_industries"])
+    msci = set(sa.labels_naming("financedatabase", "msci", "whole"))
+    sp = set(sa.labels_naming("financedatabase", "sp", "whole"))
+    assert sum(n for k, n in counts.items() if k in msci and k in old) == 2099
+    assert sum(n for k, n in counts.items() if k in msci) == 2337
+    assert sum(n for k, n in counts.items() if k in sp) == 2292
+
+
+def test_new_vocabulary_ambiguous_labels_are_part_not_whole():
+    # « Payments & Specialty Finance » : 4 des 5 premières lignes vues sont des
+    # sociétés d'acquisition (SIC 6770), la 5e un prêteur (AFRM).
+    pay = sa.activity_screen("financedatabase", "Payments & Specialty Finance")
+    assert [a["scope"] for a in pay["msci"]["activities"]] == ["part"]
+    assert [a["scope"] for a in pay["sp"]["activities"]] == ["part"]
+    # « Hospitality & Leisure » : ABNB, ACEL (jeux), AMC (cinémas), ARKR (restaurants).
+    hosp = sa.activity_screen("financedatabase", "Hospitality & Leisure")
+    assert {a["activity"] for a in hosp["msci"]["activities"]} == {"hotels", "gambling_casino", "cinema"}
+    assert {a["scope"] for a in hosp["msci"]["activities"]} == {"part"}
+    assert {a["activity"] for a in hosp["sp"]["activities"]} == {
+        "gambling", "music_pornography_adult_entertainment"}
+
+
+def test_new_vocabulary_label_without_activity_is_known_and_empty():
+    out = sa.activity_screen("financedatabase", "Life Science Tools")
+    assert out["label_known"] is True
+    assert out["msci"]["activities"] == [] and out["sp"]["activities"] == []
 
 
 def test_screen_is_small():

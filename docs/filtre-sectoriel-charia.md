@@ -10,8 +10,9 @@ statut Musaffa au moment de décider (doctrine, règle 7).
 
 Découpage : 3-0 (mesure, `docs/phase0/filtre-sectoriel.md`), 3-1a (le calcul
 des ratios), 3-1b (route et outil MCP), 3-2a (les activités exclues, vocabulaires
-des deux screeners), 3-2b (le vocabulaire des fiches), 3-3 (les deux points
-d'application).
+des deux screeners), 3-2b (le vocabulaire des fiches), 3-3a (le vocabulaire que
+`/screener` sert vraiment), 3-3b (la clause de `/screener`), 3-3c (la
+vérification sur la fiche, pour le screener mondial).
 
 ## 3-1a — les ratios financiers, module pur
 
@@ -161,3 +162,32 @@ portefeuille, la watchlist, puis le plus gros titre US par activité exclue.
   `Gambling, Resorts & Casinos` = `part` (casinos et complexes hôteliers, comme
   `Resorts & Casinos`) ; `Beverages - Alcoholic` = `whole` ; `Aerospace &
   Defense` = `part`, MSCI seul.
+
+## 3-3a — le vocabulaire que `/screener` sert VRAIMENT
+
+Mesuré le 2026-12-28 au MCP avant d'écrire la clause de 3-3b
+(`docs/phase0/filtre-sectoriel-screener.json`, rejouable :
+`python -m scripts.measure_vocabulaire_screener`).
+
+- **`screener_options` sert 99 industries, pas 69.** 45 viennent d'un second
+  vocabulaire FinanceDatabase (`Consumer Lending`, `Mortgage Finance`,
+  `Mortgage REITs`, `Hotel REITs`, `Hospitality & Leisure`,
+  `Payments & Specialty Finance`, `Life Science Tools`…) ; 15 libellés
+  d'octobre ne sont plus servis, dont `Thrifts & Mortgage Finance`, le seul
+  qui était rattaché. Et c'est le nouveau vocabulaire qui porte les lignes :
+  `Hospitality & Leisure` 109 contre 4 pour `Hotels, Restaurants & Leisure`,
+  `Mortgage REITs` 103 contre 5.
+- **Sans lui, la clause aurait manqué 238 lignes** sur les 2 337 qu'elle doit
+  retirer côté MSCI (portée `whole`, périmètre US par défaut de 6 262 lignes),
+  193 sur 2 292 côté S&P.
+- **Le vocabulaire est l'UNION des deux relevés (114)** : une ligne radiée
+  (`include_delisted`) peut encore porter un ancien libellé.
+- **Rattachements neufs.** `whole`, les deux méthodologies : `Consumer
+  Lending`, `Mortgage Finance`, `Mortgage REITs`. `whole`, MSCI seul : `Hotel
+  REITs`. `part` : `Payments & Specialty Finance` (4 des 5 premières lignes sont
+  des sociétés d'acquisition, SIC 6770 ; la 5e un prêteur, AFRM) et
+  `Hospitality & Leisure` (ABNB, ACEL et ses terminaux de jeu, AMC et ses
+  cinémas, ARKR). Les 39 autres ne nomment aucune activité de la liste, ce qui
+  n'est pas un « conforme ».
+- Ce lot ne touche à aucune route : la clause est 3-3b, la vérification sur la
+  fiche pour le screener mondial 3-3c.

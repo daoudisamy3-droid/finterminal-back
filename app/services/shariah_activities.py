@@ -38,6 +38,12 @@ Lot 3-2b : le vocabulaire des fiches (`/profile`). Une fiche FMP (30 titres
 sur 31 relevés) s'écrit `Banks - Diversified` : table `FMP_PROFILE`, OBSERVÉE
 faute de liste publiée lisible. Une fiche yfinance se lit par son `industryKey`
 (`yahoo_label_from_key`), qui renvoie au libellé du screener et à sa table.
+
+Lot 3-3a : `/screener` sert 99 industries le 2026-12-28, pas les 69 relevées en
+octobre — 45 neuves, d'un second vocabulaire FinanceDatabase. Le vocabulaire
+`financedatabase` est l'union des deux relevés (114) ; sans les neuves, une
+clause de portée `whole` laissait passer 238 des 2 337 lignes qu'elle doit
+retirer côté MSCI sur le périmètre US par défaut.
 """
 
 from __future__ import annotations
@@ -232,8 +238,8 @@ REVENUE_TOLERANCE = {
 # --- Les vocabulaires ------------------------------------------------------
 
 #: `universe.industry` : les 69 industries GICS de FinanceDatabase, relevées
-#: en base le 2026-11 (`docs/phase0/equipe-fonds-mesures.json`).
-FINANCEDATABASE_LABELS: frozenset[str] = frozenset({
+#: en base le 2026-10-25 (`docs/phase0/equipe-fonds-mesures.json`).
+_FINANCEDATABASE_2026_10: frozenset[str] = frozenset({
     "Aerospace & Defense", "Air Freight & Logistics", "Airlines", "Auto Components",
     "Automobiles", "Banks", "Beverages", "Biotechnology", "Building Products",
     "Capital Markets", "Chemicals", "Commercial Services & Supplies",
@@ -258,6 +264,32 @@ FINANCEDATABASE_LABELS: frozenset[str] = frozenset({
     "Thrifts & Mortgage Finance", "Tobacco", "Trading Companies & Distributors",
     "Transportation Infrastructure", "Water Utilities", "Wireless Telecommunication Services",
 })
+
+#: Lot 3-3a — `screener_options` servait 99 industries le 2026-12-28, dont ces
+#: 45 que le relevé d'octobre n'avait pas (`docs/phase0/filtre-sectoriel-screener.json`) :
+#: FinanceDatabase écrit désormais une partie de l'univers dans un second
+#: vocabulaire, et c'est lui qui porte le gros des lignes (périmètre US par
+#: défaut : « Hospitality & Leisure » 109 lignes contre 4 pour « Hotels,
+#: Restaurants & Leisure », « Mortgage REITs » 103 contre 5). Quinze libellés
+#: d'octobre ne sont plus servis (dont « Thrifts & Mortgage Finance ») ; ils
+#: restent dans le vocabulaire, une ligne radiée pouvant encore les porter.
+_FINANCEDATABASE_2026_12_NEW: frozenset[str] = frozenset({
+    "Apparel & Luxury Goods", "Auto Parts", "Building Materials", "Commercial Services",
+    "Computers & Hardware", "Conglomerates", "Consumer Lending", "Consumer Services",
+    "Diversified REITs", "Electronic Components & Instruments", "Fixed & Integrated Telecom",
+    "Freight & Logistics", "General & Online Retail", "Grocery & Drug Retail",
+    "Health Care Providers", "Health Care REITs", "Hospitality & Leisure", "Hotel REITs",
+    "Industrial Distribution & Rental", "Industrial REITs", "Internet Media & Services",
+    "Life Science Tools", "Medical Devices & Supplies", "Mining & Metals", "Mortgage Finance",
+    "Mortgage REITs", "Networking & Communications Equipment", "Office REITs",
+    "Oil, Gas & Fuels", "Oilfield Services & Equipment", "Packaging", "Paper & Wood Products",
+    "Payments & Specialty Finance", "Personal Care", "Power Producers & Renewables",
+    "Rail & Road Transport", "Real Estate Development & Services", "Residential REITs",
+    "Retail REITs", "Semiconductors & Chip Equipment", "Shipping", "Specialty REITs",
+    "Transport Infrastructure", "Wholesale Distributors", "Wireless Telecom",
+})
+
+FINANCEDATABASE_LABELS: frozenset[str] = _FINANCEDATABASE_2026_10 | _FINANCEDATABASE_2026_12_NEW
 
 #: Les 56 libellés que yfinance déclare et qui rendent 0 ligne en 200 — la
 #: même liste que `yahoo_global_screener.INDUSTRIES_DECLARED_BUT_EMPTY`, qu'un
@@ -372,6 +404,28 @@ FINANCEDATABASE: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("msci", "music", _P, "sous-industrie GICS « Broadcasting » (radio)"),
         ("sp", "music_pornography_adult_entertainment", _P, "sous-industries GICS « Broadcasting » et « Publishing »"),
         ("sp", "advertising", _P, "sous-industrie GICS « Advertising »"),
+    ),
+    # --- Le second vocabulaire, servi le 2026-12-28 (lot 3-3a) -------------
+    "Consumer Lending": _fin("« consumer finance services, including personal credit » (MSCI p. 4)"),
+    "Mortgage Finance": _fin("« mortgage and mortgage related services » (MSCI p. 4)"),
+    "Mortgage REITs": _fin("« mortgage related services » (MSCI p. 4)"),
+    "Payments & Specialty Finance": (
+        ("msci", "conventional_financial_services", _P,
+         "« specialized finance », « credit cards » (MSCI p. 4) ; 4 des 5 premières lignes "
+         "vues le 2026-12-28 sont des sociétés d'acquisition (SIC 6770)"),
+        ("sp", "financial_services", _P,
+         "« Financial Services » (S&P p. 6) ; le libellé y joint des sociétés d'acquisition"),
+    ),
+    "Hotel REITs": (
+        ("msci", "hotels", _W, "« owners and operators of hotels » (MSCI p. 5)"),
+    ),
+    "Hospitality & Leisure": (
+        ("msci", "hotels", _P, "« owners and operators of hotels » (MSCI p. 5) ; le libellé y joint "
+                               "restaurants et loisirs (ABNB, ARKR vus le 2026-12-28)"),
+        ("msci", "gambling_casino", _P, "« gaming facilities » (MSCI p. 5) ; ACEL vu le 2026-12-28"),
+        ("msci", "cinema", _P, "« screening of movies » (MSCI p. 5) ; AMC vu le 2026-12-28"),
+        ("sp", "gambling", _P, "« Gambling » (S&P p. 6) ; ACEL vu le 2026-12-28"),
+        ("sp", "music_pornography_adult_entertainment", _P, "« cinemas » (S&P p. 6) ; AMC vu le 2026-12-28"),
     ),
 }
 

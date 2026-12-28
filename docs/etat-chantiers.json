@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 583 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 584 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 634 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1021,7 +1021,7 @@
     { "ref": "F170", "type": "lot", "titre": "Front : « Prochains résultats » vide pour les titres US", "etat": "PRÊT", "pr": "—", "note": "Les estimations du prochain trimestre n'apparaissent pas pour les actions américaines." },
     { "ref": "F171", "type": "lot", "titre": "Front : petits libellés, dates et formats relevés par l'audit d'affichage", "etat": "PRÊT", "pr": "—", "note": "Une vingtaine de petits défauts d'étiquette, de date ou de format." },
     { "ref": "F172", "type": "lot", "titre": "Front : lire GET /api/v1/fund/attribution, servie et affichée nulle part", "etat": "PRÊT", "pr": "—", "note": "Le back calcule l'attribution de performance du fonds, aucun écran ne la montre." },
-    { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "EN COURS", "pr": "front#324", "note": "La page Énergie et matières premières de l'onglet Macro était blanche depuis le 20 décembre, sur douze PR d'affilée, et n'était inscrite nulle part dans cette file. L'EIA ne répond plus sur le pétrole : au lieu de dire que ce bloc-là manque, la page entière tombait. Elle réaffiche tout. Le même défaut dormait sur le bloc Gaz, il est fermé aussi." },
+    { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
     { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "PRÊT", "pr": "—", "note": "Quand une page plante, l'écran dit « une nouvelle version est peut-être sortie, rechargez ». C'était faux pendant huit jours : recharger n'y changeait rien. À ne dire que lorsque c'est vraiment un morceau de code disparu après un déploiement." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },

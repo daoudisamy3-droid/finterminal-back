@@ -240,6 +240,9 @@ def _quality(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]
             extra["criteria_total"] = block.get("criteria_total")
         if concept == "altman_z":
             extra["variant"] = "z_double_prime"
+            # D33 : un passif total reconstruit, et non publié, se dit.
+            extra["reconstructed_inputs"] = list(
+                (_dig(year, *keys) or {}).get("reconstructed_inputs") or [])
         if concept == "roic":
             extra["unit"] = "fraction"
         leaf = "value"

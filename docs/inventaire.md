@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 176 |
-| Outils MCP (`list_tools()`) | 153 |
-| Modules de `app/services/` | 213 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 24 |
-| Tables (`app/db/models.py`) | 52 |
-| Modules sans fiche de décision (`docs/*.md`) | 23 |
+| Routes HTTP | 178 |
+| Outils MCP (`list_tools()`) | 155 |
+| Modules de `app/services/` | 214 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 25 |
+| Tables (`app/db/models.py`) | 53 |
+| Modules sans fiche de décision (`docs/*.md`) | 24 |
 
 ## Routes HTTP
 
@@ -63,6 +63,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
+| `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
+| `/api/v1/macro/world-bank/country/{code}` | GET | `app.routes.macro` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
@@ -240,6 +242,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_search` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
 | `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
+| `macro_world_bank_compare` | `app.mcp_tools_data` |
+| `macro_world_bank_country` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
@@ -556,6 +560,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.watchlist_chart` |
 | `app.services.watchlist_filings` |
 | `app.services.watchlist_metrics` |
+| `app.services.wdi` |
 | `app.services.worldbank` |
 | `app.services.xbrl_facts` |
 | `app.services.xbrl_quarters` |
@@ -595,6 +600,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `eurostat` | `eurostat_observations` | `30 10 * * *` | railway |
 | `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
 | `bis` | `bis` | `20 7 * * *` | railway |
+| `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -653,6 +659,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `universe` | `Universe` |
 | `valuation_multiples_capture` | `ValuationMultiplesCapture` |
 | `watchlist` | `WatchlistItem` |
+| `worldbank_indicator_values` | `WorldBankIndicatorValue` |
 | `yahoo_line_watch` | `YahooLineWatch` |
 
 ## Modules sans fiche de décision (`docs/*.md`)
@@ -681,6 +688,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.texte_libre` | — |
+| `app.services.wdi` | — |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification

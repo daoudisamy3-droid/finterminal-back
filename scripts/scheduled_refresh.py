@@ -109,6 +109,7 @@ from app.db.models import (
     TreasuryFiscalValue,
     Universe,
     ValuationMultiplesCapture,
+    WorldBankIndicatorValue,
     YahooLineWatch,
 )
 from app.db.models import BisSeries
@@ -159,6 +160,9 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "eurostat_observations": EurostatObservation.captured_on,
     "treasury_fiscal": TreasuryFiscalValue.captured_on,
     "bis": BisSeries.checked_on,
+    # Banque mondiale, WDI (R131) : le jour de CAPTURE, réécrit sur chaque
+    # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
+    "worldbank_wdi": WorldBankIndicatorValue.captured_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

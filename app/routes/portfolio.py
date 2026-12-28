@@ -1088,7 +1088,21 @@ async def get_summary(
     service: PortfolioService = Depends(get_portfolio_service),
 ) -> dict[str, Any]:
     """Positions ouvertes/clôturées valorisées + agrégats EUR."""
-    return await service.get_portfolio_summary(db)
+    reads = await read_portfolio(db)
+    # D304 : lire tout, RENDRE, puis appeler --- le motif de D291, sur la route
+    # que le rail et la Synthèse ouvrent à CHAQUE visite. Mesuré hors réseau par
+    # `scripts.measure_d291_connexion_pendant_reseau` : **23 appels réseau sur 23**
+    # partaient avec la connexion tenue, quand les cinq autres routes mesurées
+    # étaient déjà à 0. En production le 2026-12-28, ce sont les 25 connexions de
+    # la réserve qui étaient tenues 37 min sur le même `SELECT transactions`,
+    # pendant un appel Yahoo de 35 min, et toute route lisant la base sortait en
+    # `store_unreachable` au bout de 10 s --- Eurostat, BRI et OFR mesurées.
+    #
+    # `read_portfolio` fait LES DEUX lectures de cette pile et rien d'autre, et
+    # `get_portfolio_summary` acceptait déjà `PortfolioReads` : la lecture des
+    # transactions passe par le MÊME `_select_transactions`, donc le même ordre.
+    await release_session(db)
+    return await service.get_portfolio_summary(reads)
 
 
 @router.get("/dca")
@@ -1297,7 +1311,18 @@ async def get_history(
     `price_series: "close_split_adjusted_only"` — les clôtures sont ajustées
     des splits et PAS des dividendes.
     """
-    return await service.get_portfolio_history(db)
+    reads = await read_portfolio(db)
+    # D304 : même motif que `/summary` ci-dessus. Mesuré hors réseau :
+    # **15 appels réseau sur 15** partaient avec la connexion tenue.
+    #
+    # Coût assumé et MESURÉ : `read_portfolio` lit aussi la carte des secteurs,
+    # dont cette route n'a pas besoin --- une requête `IN (...)` de plus sur une
+    # colonne indexée, donc `lectures` passe de 1 à 2 dans la mesure. On le paie
+    # plutôt que de fabriquer un relevé à moitié rempli : `PortfolioReads` promet
+    # le secteur de CHAQUE ticker, et un `{}` ferait compter « cherché, pas
+    # trouvé » au prochain appelant qui lirait `sectors`.
+    await release_session(db)
+    return await service.get_portfolio_history(reads)
 
 
 async def _open_tickers(db: AsyncSession) -> list[str]:

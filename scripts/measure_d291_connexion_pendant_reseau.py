@@ -194,7 +194,26 @@ async def _une_route(nom: str) -> dict[str, Any]:
             for module, attr, valeur in _doublures_edgar(sonde):
                 remplaces.append((module, attr, getattr(module, attr)))
                 setattr(module, attr, valeur)
-        if nom == "get_benchmark":
+        if nom == "get_summary":
+            # D304. Mesure du 2026-12-28 en production : les 25 connexions de la
+            # reserve etaient tenues depuis 37 min sur le meme `SELECT transactions`,
+            # pendant un appel Yahoo de 35 min, et toute route lisant la base sortait
+            # en `store_unreachable`. `/summary` est la premiere candidate : le rail
+            # et la Synthese l'ouvrent a chaque visite.
+            payload = await portfolio_routes.get_summary(db=sonde, service=_service(sonde))
+        elif nom == "get_history":
+            payload = await portfolio_routes.get_history(db=sonde, service=_service(sonde))
+        elif nom == "get_close_check":
+            payload = await portfolio_routes.get_close_check(
+                _requete(sonde, twelvedata=None), db=sonde, service=_service(sonde)
+            )
+        elif nom == "get_historical_stress":
+            payload = await portfolio_routes.get_historical_stress(
+                _requete(sonde, risk=Reseau(_Risque(), sonde, "risk"),
+                         yfinance=Reseau(_FakeYFinance(), sonde, "yfinance")),
+                db=sonde,
+            )
+        elif nom == "get_benchmark":
             payload = await portfolio_routes.get_benchmark(db=sonde, service=_service(sonde))
         elif nom == "get_performance":
             payload = await portfolio_routes.get_performance(
@@ -247,7 +266,8 @@ def _sans_horodatage(valeur: Any) -> Any:
     return valeur
 
 
-ROUTES = ("get_benchmark", "get_performance", "get_sizing",
+ROUTES = ("get_summary", "get_history", "get_close_check",
+          "get_benchmark", "get_performance", "get_sizing",
           "get_relative_valuation", "sector_fundamentals")
 
 

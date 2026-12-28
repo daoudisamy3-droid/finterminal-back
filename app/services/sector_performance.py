@@ -66,19 +66,21 @@ HORIZONS: tuple[str, ...] = ("day", "week", "month", "year")
 SETTLE_DELAY = timedelta(minutes=60)
 
 
-def settled_evening(now: datetime) -> date | None:
-    """La séance XNYS du jour (à New York), close depuis une heure au moins.
+def settled_evening(
+    now: datetime, *, mic: str = "XNYS", tz: str = "America/New_York"
+) -> date | None:
+    """La séance du jour de la place `mic` (à son heure), close depuis une heure au moins.
 
     `None` en séance, dans l'heure qui suit la cloche, un jour sans cotation,
-    après minuit à New York (la bougie n'y est plus nommée en cours) ou si le
-    calendrier ne répond pas.
+    après minuit à l'heure de la place (la bougie n'y est plus nommée en cours)
+    ou si le calendrier ne répond pas. Défaut XNYS : la vue US ; P30 passe XETR.
     """
     try:
-        found = last_closed_session("XNYS", now - SETTLE_DELAY)
+        found = last_closed_session(mic, now - SETTLE_DELAY)
     except Exception as e:  # noqa: BLE001 — l'exclusion d'avant reste
-        logger.warning("Secteurs : calendrier XNYS illisible (%s)", e)
+        logger.warning("Secteurs : calendrier %s illisible (%s)", mic, e)
         return None
-    if found is None or found[0] != now.astimezone(ZoneInfo("America/New_York")).date():
+    if found is None or found[0] != now.astimezone(ZoneInfo(tz)).date():
         return None
     return found[0]
 

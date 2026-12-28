@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 17:05 UTC — pilote local (Sonnet) : #1453 réparée, #1453 et #1464 prêtes
+
+- **Entrée** : ni `PAUSE` ni verrou. `#1441` sans réponse, pas de relance.
+- **Constat** : `#1453` (D305, pytest-xdist) `dirty` : `main` avait reçu #1463 (D304 `EN COURS`) pendant que la CI tournait.
+- **Fait** : fusion de `main` dans la branche, D305 garde sa ligne, D304 reprend celle de `main`, compteurs recalculés par le formateur (`--check` OK, 12 tests de l'état verts). Poussé.
+- **CI** : `#1453` et `#1464` (étape 1 de P30 livrée) vertes (pytest + état). Rien fusionné : c'est au pilote.
+- **Au réveil suivant** : si #1453 et #1464 sont fusionnées, la première ligne `PRÊT` (front ou back selon l'alternance) ; D306 revient à chaque fusion de la file.
+
 ## 2026-12-28 16:20 UTC — pilote local (Sonnet) : F171-2 inscrit livré → #1462
 
 - **Entrée** : ni `PAUSE` ni verrou. `#1460` et `#1453` : CI relancée à 16:06 par la fusion de main, encore en cours, non jugées prêtes. `#1441` sans réponse, pas de relance.

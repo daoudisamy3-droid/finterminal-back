@@ -1586,6 +1586,40 @@ class YFinanceService:
         now = datetime.now(timezone.utc).timestamp()
         return {e["day"]: e["ratio"] for e in events if e["at"] <= now}
 
+    async def get_shares_full(self, symbol: str) -> dict[str, float]:
+        """Nombres d'actions datés, `{AAAA-MM-JJ: nombre}`, à l'échelle de LEUR date.
+
+        Lot 3-1b : la capitalisation moyenne de 36 mois de S&P (`shariah_ratios`)
+        multiplie chaque clôture de fin de mois par le dernier nombre connu à
+        cette date. Cinq ans lus : la fenêtre, plus le relevé qui la précède.
+        Plusieurs relevés le même jour : le dernier lu est gardé, comme la sonde
+        3-0 dont le gel a fixé les nombres attendus.
+
+        Les relevés NE SONT PAS ajustés des divisions (les clôtures Yahoo le
+        sont) : c'est `shariah_ratios.shares_at` qui les remet à l'échelle.
+        Caché sous `fundamentals` (7 jours) : un nombre d'actions change avec un
+        dépôt, pas d'un jour à l'autre. Une réponse vide n'est pas « aucune
+        action » : gardée dix minutes (`_statement_ttl_key`).
+        """
+
+        def _fetch() -> dict[str, float]:
+            start = datetime.now(timezone.utc).date() - timedelta(days=5 * 365)
+            series = yf.Ticker(symbol, session=self.session).get_shares_full(start=start.isoformat())
+            if series is None:
+                return {}
+            out: dict[str, float] = {}
+            for ts, v in series.items():
+                n = _native(v)
+                # Un relevé à 0 n'est pas un nombre d'actions : la sonde l'écartait
+                # aussi, et `spikes` diviserait par lui.
+                if n is not None and n > 0:
+                    out[ts.strftime("%Y-%m-%d")] = float(n)
+            return out
+
+        return await self._get_or_fetch(
+            symbol, "shares_full_v1", "fundamentals", _fetch, ttl_key_of=_statement_ttl_key
+        )
+
     async def get_institutional_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:
             df = yf.Ticker(symbol, session=self.session).institutional_holders

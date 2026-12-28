@@ -53,3 +53,32 @@ deux PDF (2026-12-28) ont tranché :
 Vérifié : les onze titres du panel redonnent le tableau §2.1 de la Phase 0 à
 deux décimales (RIO à part, pointe écartée), environ 4,2 Ko par titre en JSON
 compact.
+
+## 3-1b — les ratios servis : `GET /api/v1/ticker/{symbol}/shariah-ratios`, outil `ticker_shariah_ratios`
+
+`app/routes/shariah_ratios.py` lit chez Yahoo ce que lisait la sonde 3-0, rien
+de plus, et le passe à `shariah_ratios.from_sources` :
+
+- bilan et compte de résultat annuels (`get_balance_sheet`, `get_financials`,
+  déjà cachés 7 jours) : le dernier exercice qui porte une valeur ; le compte de
+  résultat au même exercice quand il le porte, sinon à son propre dernier ;
+- clôtures **mensuelles cotées** (`get_history`, `5y`, `1mo`,
+  `auto_adjust=False`) ;
+- divisions (`get_splits`), ramenées à leur jour comme les relevés d'actions ;
+- **nombres d'actions datés : `get_shares_full`, méthode neuve du service**,
+  cinq ans lus, clé `shares_full_v1`, TTL `fundamentals` (7 jours : le nombre
+  change avec un dépôt) ; réponse vide gardée dix minutes ; un relevé à 0
+  écarté comme le faisait la sonde (`spikes` diviserait par lui) ;
+- devises de cotation et des comptes (`get_info`).
+
+Le dernier mois clos se calcule à la requête, en UTC. Yahoo qui ne répond pas
+est un 503 : aucun ratio sur une entrée manquante.
+
+**Vérifié en vrai contre Yahoo, depuis le poste, le 2026-12-28** (lecture sans
+cache, la même que la route) : TMDX 48,60 % de l'actif / 14,84 % de la
+capitalisation ; RIO 18,36 / 5,82 / 7,89 et 19,46 / 6,17 (pointe des 22/01 et
+04/02/2026 écartée) ; EOG 16,23 / 6,56 / 11,73 et 12,05 / 4,87 ; AIXA.DE
+0,45 / 21,60 / 34,17 et 0,17 / 8,34 ; TTAN S&P `null`
+(`fewer_than_36_months_listed`) ; NVO S&P `null`
+(`statement_and_quote_currency_differ` : comptes en DKK, ADR en USD).
+4,2 à 4,3 Ko par titre en JSON compact.

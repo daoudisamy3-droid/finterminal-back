@@ -2598,6 +2598,44 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/islamic-funds")
 
+    @server.tool()
+    async def ticker_shariah_ratios(symbol: str) -> dict[str, Any]:
+        """Les ratios financiers des filtres charia de MSCI et de S&P, CÔTE À
+        CÔTE ET JAMAIS MÊLÉS, chaque seuil cité avec sa page de méthodologie.
+
+        MSCI Islamic Index Series (décembre 2025) divise par l'ACTIF TOTAL :
+        dette, cash et titres porteurs d'intérêts, créances + cash. S&P Shariah
+        (décembre 2026) divise par la CAPITALISATION MOYENNE DE 36 MOIS : dette,
+        cash. Le même bilan donne deux lectures très différentes — TMDX : dette
+        48,60 % de l'actif (au-delà de la zone de sortie MSCI) et 14,84 % de la
+        capitalisation (sous le maximum S&P). Aucune n'est « la bonne ».
+
+        AUCUN STATUT D'ENSEMBLE, AUCUN VERDICT. Chaque ratio porte `value_pct`
+        (EN POUR CENT), sa position face au seuil publié (`reading`, libellés
+        dans `readings`) et la page citée. Le statut exige les revues
+        précédentes et le filtre d'activité : `not_served` les nomme. Le statut
+        charia se vérifie chez le certificateur.
+
+        `null` N'EST JAMAIS « NON CONFORME » : `reason` le dit —
+        `input_not_served` (ligne de bilan absente, nommée dans
+        `msci.missing_inputs`), `fewer_than_36_months_listed`,
+        `statement_and_quote_currency_differ` (ADR : aucune conversion),
+        `shares_count_unknown`. MSCI compte une information manquante comme une
+        exclusion ; la réponse le dit sans l'appliquer.
+
+        Capitalisation dérivée : clôture de fin de mois NON ajustée des
+        dividendes × dernier nombre d'actions connu, à l'échelle des divisions,
+        pointes de Yahoo écartées (`sp.denominator.spikes_removed`). Fenêtre :
+        les 36 mois qui finissent au dernier mois CLOS. `Total Debt` de Yahoo
+        compte les loyers capitalisés, ce qu'aucun des deux textes ne tranche.
+        `interest_income_share` est un minorant de la part non permise du
+        revenu, pas la tolérance de 5 %.
+
+        Source Yahoo, dernier exercice annuel (`fiscal_period`). Environ
+        4,2 Ko. Yahoo injoignable -> 503, jamais un ratio partiel.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/shariah-ratios")
+
 
     @server.tool()
     async def ticker_shareholder_returns(

@@ -36,6 +36,7 @@ from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
 from app.routes.halal_etf_costs import router as halal_etf_costs_router
 from app.routes.islamic_funds import router as islamic_funds_router
+from app.routes.shariah_ratios import router as shariah_ratios_router
 from app.routes.research import router as research_router
 from app.routes.short_positions import router as short_positions_router
 from app.routes.auth import router as auth_router
@@ -503,6 +504,9 @@ app.include_router(halal_router)
 # les fonds islamiques US, lue sur leur N-PORT (R14-1). Module à part de
 # `/halal`, qui est une saisie manuelle : celui-ci relève une source publiée.
 app.include_router(islamic_funds_router)
+# Les ratios financiers MSCI et S&P côte à côte (lot 3-1b), sans statut
+# d'ensemble : chaque seuil est une citation de méthodologie publiée.
+app.include_router(shariah_ratios_router)
 # Catalogue des signaux de la litterature academique (P18). Aucun symbole,
 # donc aucune gate de couverture : c'est de la litterature, pas de la donnee
 # de titre. Prefixe propre `/api/v1/research`.

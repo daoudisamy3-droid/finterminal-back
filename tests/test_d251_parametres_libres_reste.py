@@ -205,7 +205,13 @@ def test_le_TTL_court_est_pose_sur_les_TROIS_releves() -> None:
     import pathlib
 
     source = pathlib.Path("app/services/yfinance_service.py").read_text(encoding="utf-8")
-    assert source.count("ttl_key_of=_statement_ttl_key") == 3
+    # 3-1b : une QUATRIÈME lecture prend la même règle, `get_shares_full` — une
+    # série d'actions vide n'est pas « aucune action » non plus. Les trois relevés
+    # restent couverts : chacun est vérifié par son nom ci-dessous.
+    assert source.count("ttl_key_of=_statement_ttl_key") == 4
+    for namespace in ('f"financials_{period}"', 'f"balance_{period}"', 'f"cashflow_{period}"', '"shares_full_v1"'):
+        after = source.split(namespace, 1)[1][:400]
+        assert "ttl_key_of=_statement_ttl_key" in after, namespace
 
 
 # ---------------------------------------------------------------------------

@@ -9,8 +9,9 @@ avis : chaque seuil est une citation, page donnée. Daoudi vérifie lui-même le
 statut Musaffa au moment de décider (doctrine, règle 7).
 
 Découpage : 3-0 (mesure, `docs/phase0/filtre-sectoriel.md`), 3-1a (le calcul
-des ratios), 3-1b (route et outil MCP), 3-2 (les activités exclues), 3-3 (les
-deux screeners).
+des ratios), 3-1b (route et outil MCP), 3-2a (les activités exclues, vocabulaires
+des deux screeners), 3-2b (le vocabulaire des fiches), 3-3 (les deux points
+d'application).
 
 ## 3-1a — les ratios financiers, module pur
 
@@ -82,3 +83,56 @@ capitalisation ; RIO 18,36 / 5,82 / 7,89 et 19,46 / 6,17 (pointe des 22/01 et
 (`fewer_than_36_months_listed`) ; NVO S&P `null`
 (`statement_and_quote_currency_differ` : comptes en DKK, ADR en USD).
 4,2 à 4,3 Ko par titre en JSON compact.
+
+## 3-2a — les activités exclues, une table par vocabulaire : `app/services/shariah_activities.py`
+
+Module pur, aucune route, aucun outil. Les activités sont recopiées des deux PDF
+(texte extrait par `pypdf` le 2026-12-28, page imprimée citée) ; un test
+retrouve le début et la fin de chacune sur sa page.
+
+- **Les deux listes ne sont pas les mêmes.** MSCI (p. 4-5) : alcool, tabac (et
+  cannabis non médical), porc, services financiers conventionnels, défense et
+  armement, jeux et casinos, musique, hôtels, cinéma, divertissement adulte.
+  S&P (p. 6-7) : publicité des activités interdites, musique / pornographie /
+  divertissement adulte (cinémas et spectacles compris, hors chaînes
+  d'information, de sport, pour enfants, éducatives), alcool, services
+  financiers, jeux, porc, tabac et vapotage, cannabis récréatif, commerce de
+  l'or et de l'argent au comptant à terme différé. **S&P ne cite ni la défense
+  ni les hôtels** : `Aerospace & Defense` n'est rattaché qu'à MSCI.
+- **Deux vocabulaires fermés** : les 69 industries GICS de FinanceDatabase
+  (`/screener`, 14 rattachées) et les 145 libellés que yfinance déclare pour
+  `/screener/global` (89 utilisables + 56 vides, 29 rattachés). Un test recoupe
+  ces listes avec le gel de `equipe-fonds-mesures.json`, avec
+  `INDUSTRIES_DECLARED_BUT_EMPTY` et avec ce que yfinance déclare : une
+  montée de version de yfinance qui change la liste rend le test rouge.
+- **Deux portées.** `whole` : le libellé ne désigne que l'activité citée
+  (`Banks`, `Tobacco`, `Lodging`, `Beverages - Brewers`), sous réserve des
+  exceptions publiées servies avec elle (institutions financières islamiques,
+  MSCI p. 4 et S&P p. 6 ; hôtels des pays à majorité musulmane, MSCI p. 5
+  note 7). `part` : le libellé regroupe l'activité avec d'autres
+  (`Beverages`, `Aerospace & Defense`, `Media`, `Resorts & Casinos`) — il ne
+  classe pas la société, sa fiche ou son revenu le feront. Chaque rattachement
+  porte sa raison : le mot du texte publié, ou la sous-industrie GICS.
+- **Rattachements écartés, et pourquoi.** `Gold`, `Silver` : une mine n'est
+  pas « le commerce de l'or à terme différé » (S&P). `Restaurants`,
+  `Grocery Stores`, `Packaged Foods` : ils vendent ou transforment parfois de
+  l'alcool ou du porc, mais aucun texte ne nomme ces industries ; c'est la
+  tolérance de 5 % du revenu qui en décide.
+- **Une liste vide n'est pas un « conforme »** : aucune activité de la liste
+  n'est NOMMÉE par le libellé, et la tolérance de 5 % (MSCI p. 4, S&P p. 7) ne
+  se calcule pas depuis une industrie. Un libellé inconnu du vocabulaire rend
+  `null` (on ne sait pas), jamais `[]`.
+- `labels_naming(vocabulaire, méthodologie, portée)` rend la liste que la
+  clause de `/screener` (3-3) lira : côté MSCI, portée `whole`, huit
+  industries FinanceDatabase (banques, marchés de capitaux, crédit à la
+  consommation, services financiers diversifiés, assurance, foncières de
+  créances, caisses d'épargne et crédit immobilier, tabac) — 1 331 lignes du
+  périmètre US par défaut d'après les comptes de `equipe-fonds.md` §5
+  (Banks 495, Capital Markets 576, Insurance 159, Consumer Finance 86,
+  Thrifts 11, Tobacco 4 ; les deux autres n'y étaient pas comptées).
+
+**3-2b, à faire** : le vocabulaire des fiches (`/profile`) est ouvert et ne
+s'écrit pas comme les deux autres — `Banks - Regional` (fiche) n'est pas
+`Banks Regional` (screener), et `Medical - Devices` (FMP) n'est pas
+`Medical Devices` (Yahoo). Il faut d'abord relever les libellés que FMP et
+Yahoo servent réellement.

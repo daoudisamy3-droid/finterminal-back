@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 594 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 643 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 595 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 644 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -31,7 +31,7 @@
     { "ref": "3-2", "type": "lot", "titre": "Filtre sectoriel charia — les activités exclues, une table par classement d'industries", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-2a (les deux screeners) et 3-2b (les fiches)." },
     { "ref": "3-3a", "type": "lot", "titre": "Filtre sectoriel charia — les classements d'industries que le filtre d'actions sert vraiment", "etat": "LIVRÉ", "pr": "#1435", "note": "99 industries servies au lieu des 69 connues : sans les 45 neuves, 238 des 2 337 lignes à écarter côté MSCI seraient passées (193 sur 2 292 côté S&P). Vocabulaire = union des deux relevés (114)." },
     { "ref": "3-3b", "type": "lot", "titre": "Filtre sectoriel charia — écarter pendant la recherche, filtre d'actions US", "etat": "LIVRÉ", "pr": "#1437", "note": "Un paramètre MSCI ou S&P, jamais mêlés : les industries entières tombent, les mixtes, sans industrie et inconnues restent et sont comptées. À relire au MCP après déploiement : 2 337 lignes écartées (MSCI), 2 292 (S&P)." },
-    { "ref": "3-3c", "type": "lot", "titre": "Filtre sectoriel charia — vérifier sur la fiche, filtre d'actions mondial", "etat": "PRÊT", "pr": "—", "note": "Après 3-3b : le filtre mondial ne sait pas écarter banques, assurances, alcool ni défense ; lecture de l'industrie de chaque fiche." },
+    { "ref": "3-3c", "type": "lot", "titre": "Filtre sectoriel charia — vérifier sur la fiche, filtre d'actions mondial", "etat": "LIVRÉ", "pr": "#1439", "note": "Le filtre mondial lit la fiche de chaque ligne trouvée et écarte banques, assurances, tabac, brasseurs ; chaque ligne écartée est nommée (Al Rajhi, banque islamique, y tombe). 119 fiches sur 125 classées, 22 écartées. À relire au MCP après déploiement : Paris, 25 lignes, BNP, AXA, SocGen, Crédit Agricole écartées." },
     { "ref": "3-3", "type": "lot", "titre": "Filtre sectoriel charia — appliqué dans les deux screeners", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-12-28 en 3-3a (vocabulaire servi), 3-3b (filtre US), 3-3c (fiche, filtre mondial)." },
     { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé le 2026-12-27 en 3-0 (mesure), 3-1 (ratios), 3-2 (activités), 3-3 (screeners)." },
     { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "LIVRÉ", "pr": "#186", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
@@ -1032,6 +1032,7 @@
     { "ref": "F172", "type": "lot", "titre": "Front : lire GET /api/v1/fund/attribution, servie et affichée nulle part", "etat": "PRÊT", "pr": "—", "note": "Le back calcule l'attribution de performance du fonds, aucun écran ne la montre." },
     { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
     { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "PRÊT", "pr": "—", "note": "Quand une page plante, l'écran dit « une nouvelle version est peut-être sortie, rechargez ». C'était faux pendant huit jours : recharger n'y changeait rien. À ne dire que lorsque c'est vraiment un morceau de code disparu après un déploiement." },
+    { "ref": "F175", "type": "lot", "titre": "Front : présélection mondiale, écarter les activités exclues et montrer lesquelles", "etat": "PRÊT", "pr": "—", "note": "Une case « écarter les activités exclues (MSCI / S&P) » sur le filtre mondial, et la liste nommée des lignes écartées, banques islamiques comprises." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

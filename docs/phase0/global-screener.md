@@ -835,3 +835,33 @@ pour la meme idee. Les noms nus restent, deux valeurs differentes sortent en
 **aucune ne COLLISIONNE** avec un homonyme de `/screener` qui attendrait un
 rapport, et c'est la collision — pas le fait d'etre un pourcentage — qui rend le
 nom dangereux.
+
+## 15. Lot 3-3c — le filtre d'activites, verifie sur la fiche de chaque ligne
+
+Mesure du **2026-12-28**, depuis le poste, contre Yahoo :
+`python -m scripts.measure_fiche_screener_mondial --fetch`, gel
+`docs/phase0/filtre-sectoriel-mondial.json`. Panel par regle, fixe et pousse
+avant la lecture : les **25** premieres lignes par capitalisation de cinq
+regions de cotation (`fr`, `de`, `gb`, `jp`, `sa`), soit **125** lignes.
+
+Le screener ne sait pas ecarter banques, assurances, alcool ni defense : ces
+industries sont parmi les 56 declarees mais vides (§4). La verification se fait
+donc APRES la recherche, sur la fiche yfinance de chaque ligne de la page
+(`.info["industryKey"]`, cache 7 jours), lue par `yahoo_label_from_key`.
+
+| critere (fixe avant lecture) | mesure |
+|---|---|
+| C1 : >= 90 % des lignes EQUITY portent une `industryKey` reconnue | **119 / 125 = 95,2 %** ; les 6 autres sont des obligations Credit Agricole cotees comme actions a Paris (`ACALS.PA`…), sans industrie |
+| C2 : cout d'une lecture `.info` a froid | mediane 0,43 s, 95e centile **0,74** s ; 125 lectures en **7,31** s a huit en parallele, 0 echec |
+| C3 : lignes que la portee `whole` retirerait | **22** par methodologie : BNP, AXA, Societe Generale, Credit Agricole, HSBC, Santander, BAT, quatre japonaises, et **8 banques saoudiennes sur 25** |
+
+**Le piege des banques islamiques.** Sur `region=sa`, les `Banks Regional`
+retirees comprennent Al Rajhi (`1120.SR`), Alinma (`1150.SR`) et Albilad
+(`1140.SR`), que l'exception publiee (institutions financieres islamiques,
+MSCI p. 4, S&P p. 6) exempte. Un libelle ne les distingue pas : chaque ligne
+retiree est donc NOMMEE dans `activity_exclusion.removed`, jamais ecartee en
+silence.
+
+**La page la plus longue verifiee : 100 lignes.** A huit en parallele, cent
+fiches a froid tiennent sous dix secondes, loin du delai de 20 s du front ; 250
+en demanderaient une quinzaine. Au-dela, 422 avant tout appel.

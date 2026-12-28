@@ -220,6 +220,11 @@ class GlobalScreenerResponse(BaseModel):
     # demanderait un taux de change par ligne. On NOMME.
     sort_comparability: dict[str, Any] | None = None
 
+    # Lot 3-3c : présent seulement avec `exclude_activities`. Ce que la
+    # vérification sur la fiche a retiré de LA PAGE, ligne par ligne, et ce
+    # qu'elle a gardé sans savoir — `shariah_activities.fiche_exclusion`.
+    activity_exclusion: dict[str, Any] | None = None
+
     zero_reason: str | None = None
     unavailable_reason: str | None = None
 

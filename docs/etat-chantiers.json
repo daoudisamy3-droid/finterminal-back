@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 588 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 589 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 640 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1021,7 +1021,7 @@
     { "ref": "F166", "type": "lot", "titre": "Front : macro, des points affichés en %, deux PIB qui ne se comparent pas, des dates de mois affichées comme des jours", "etat": "LIVRÉ", "pr": "front#321", "note": "Page Macro : les écarts de taux s'écrivent en points, le PIB européen (1,29 sur un an) et l'américain (4,30 en trimestre annualisé) disent ce qu'ils mesurent, et un trimestre s'écrit « T3 2026 »." },
     { "ref": "F167", "type": "lot", "titre": "Front : la position de l'EUR/USD dans sa plage d'un an est écrite à l'envers", "etat": "LIVRÉ", "pr": "front#322", "note": "Marchés, Devises : la position de l'euro-dollar dans sa fourchette de l'année se lit depuis le plus bas, et la barre reste vide quand la position manque." },
     { "ref": "F168-1", "type": "lot", "titre": "Front : portefeuille, performance libellée, dividende zéro distingué de « non saisi », raison du XIRR", "etat": "LIVRÉ", "pr": "front#325", "note": "Le portefeuille dit maintenant ce que chaque chiffre compte : sur RIO, −16,8 % pour le titre en dollars contre −3,68 € au total, et un « — » vient avec sa raison." },
-    { "ref": "F168-2", "type": "lot", "titre": "Front : portefeuille, dividendes des lignes vendues, courbe sans marque, Treynor", "etat": "PRÊT", "pr": "—", "note": "Suite de F168 : trois autres lectures trompeuses du portefeuille à corriger." },
+    { "ref": "F168-2", "type": "lot", "titre": "Front : portefeuille, dividendes des lignes vendues, courbe sans marque, Treynor", "etat": "LIVRÉ", "pr": "front#326", "note": "Le total « Dividendes perçus » dit qu'il ne compte que les lignes détenues (0,95 € ; les 0,10 $ de VOXR vendue sont nommés à part), la courbe marque ses 14 jours sans valeur complète, et le Treynor s'écrit en % par an." },
     { "ref": "F168-3", "type": "lot", "titre": "Front : portefeuille, fiche fiscale, fonds fictif, frais du registre, « +0,00 % »", "etat": "PRÊT", "pr": "—", "note": "Dernier morceau de F168 : quatre lectures trompeuses restantes, après F168-2." },
     { "ref": "F169", "type": "lot", "titre": "Front : fiche action, performance et en-tête", "etat": "PRÊT", "pr": "—", "note": "Sur la fiche d'une action, la performance « 5 ans » peut couvrir moins de 5 ans sans le dire, et quelques libellés sont faux." },
     { "ref": "F170", "type": "lot", "titre": "Front : « Prochains résultats » vide pour les titres US", "etat": "PRÊT", "pr": "—", "note": "Les estimations du prochain trimestre n'apparaissent pas pour les actions américaines." },

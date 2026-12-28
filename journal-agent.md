@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 01:25 UTC — pilote local (Opus) : 3-1b, les ratios charia servis (route et outil MCP) → #1430
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`. `front#325` (F168-1) ouverte, `verifier` en cours : laissée au pilote. Dernière livrée 3-1a (back) mais F168-1 déjà en vol, donc ligne back prévue : 3-1b.
+- **Fait** : `GET /ticker/{symbol}/shariah-ratios` + `ticker_shariah_ratios` sur le module de 3-1a ; seule lecture neuve `YFinanceService.get_shares_full` (5 ans, TTL `fundamentals`, vide 10 min, relevé à 0 écarté).
+- **Mesuré en vrai contre Yahoo, sans cache** : TMDX 48,60 / 14,84 ; RIO 19,46 (pointe écartée) ; EOG, AIXA.DE = §2.1 ; TTAN et NVO S&P `null` nommés ; 4,2 Ko.
+- **Compteurs** : 147 → 148, ticker 55 → 56, 14 assertions dans 11 fichiers ; inventaire régénéré ; 3-1b `LIVRÉ` dans la file (586 lots).
+- **Deux rouges hors de la liste des compteurs** : D251 (`ttl_key_of=_statement_ttl_key` compté à 3, désormais 4 et vérifié par lecture) et `test_quote_symbol` (une route `/ticker` neuve doit choisir sa famille : `shariah-ratios` en lecture de marché). CI verte sur `d7eea45`, 13 388 passés ; non fusionnée (pilote).
+- **Reste** : relire `ticker_shariah_ratios("TMDX")` au MCP après déploiement. Après fusion de `front#325` : PR back qui passe F168-1 `LIVRÉ`.
+- **Au réveil suivant** : ligne front (alternance) — F168-1 si elle n'est pas fusionnée, sinon F168-2 ; côté back ensuite 3-2.
+
 ## 2026-12-28 01:35 UTC — pilote local (Opus) : F168 découpée, F168-1 (portefeuille, Z3-1/2/3) → front#325
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-1a (back), donc ligne front : F168 (dix points, trop gros) → premier morceau Z3-1, Z3-2, Z3-3.

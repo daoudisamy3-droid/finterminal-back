@@ -149,7 +149,7 @@ def check_name(rule: str) -> str:
 
 
 CHECK_NAMES: tuple[str, ...] = tuple(check_name(name) for name, _ in CHECKS)
-# Les dix-neuf que le modèle déclare (bases neuves).
+# Les dix-neuf de 22-1 à 22-2 (le modèle déclare aussi les six de 22-3a).
 CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, *EXCLUDE_NAMES)
 
 # Lot 22-3a : le brut et la retenue à la source d'un dividende. Mesuré à 22-0
@@ -160,11 +160,10 @@ CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, *EXCLUDE_NAMES)
 # le net reçu. `NULL` = pas encore saisi depuis le relevé ; une retenue de 0
 # est une mesure (RIO, ADR britannique).
 #
-# Elles ne sont PAS dans le modèle à 22-3a : `select(Transaction)` nomme
-# chaque colonne mappée, donc les mapper avant que Daoudi ait passé l'`ADD
-# COLUMN` ferait sortir toute lecture du portefeuille en « column does not
-# exist ». Elles y entrent à 22-3b, quand ce script sort en 0 sur la
-# production.
+# Elles n'étaient PAS dans le modèle à 22-3a : `select(Transaction)` nomme
+# chaque colonne mappée, donc les mapper avant l'`ADD COLUMN` aurait fait sortir
+# toute lecture du portefeuille en « column does not exist ». Ce script est
+# sorti en 0 sur la production le 2026-12-27 ; elles y sont entrées à 22-3b.
 DIVIDEND_COLUMNS: tuple[tuple[str, str], ...] = (
     ("dividend_gross_amount", "double precision"),
     ("dividend_withholding_tax", "double precision"),

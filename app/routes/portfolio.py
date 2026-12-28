@@ -336,6 +336,11 @@ class TransactionIn(BaseModel):
     net_cash_flow: float | None = None
     fx_rate_to_eur: float | None = Field(default=None, gt=0)
     dividend_amount: float | None = Field(default=None, ge=0)
+    # Lot 22-3b : brut et retenue lus sur le relevé, devise native. Les règles
+    # entre eux (ensemble, réservés au dividende, retenue ≤ brut, net ≤ brut)
+    # sont celles de la base, une seule fois : un refus sort en 422 nommé.
+    dividend_gross_amount: float | None = Field(default=None, ge=0)
+    dividend_withholding_tax: float | None = Field(default=None, ge=0)
     notes: str | None = Field(default=None, max_length=2000)
 
     @field_validator("transaction_type", "currency", mode="before")
@@ -731,6 +736,8 @@ async def _resolved_fields(
         "fx_rate_to_eur": fx_rate,
         "fx_rate_source": fx_source,
         "dividend_amount": dividend_amount,
+        "dividend_gross_amount": payload.dividend_gross_amount,
+        "dividend_withholding_tax": payload.dividend_withholding_tax,
         "notes": payload.notes,
     }
 
@@ -1044,6 +1051,15 @@ async def update_transaction(
     fields = await _resolved_fields(payload, fx)
     if keep:
         fields["fx_rate_source"] = tx.fx_rate_source
+    # Lot 22-3b : le formulaire du front n'envoie pas encore le brut ni la
+    # retenue. Absents du corps, ils sont CONSERVÉS sur un dividende — sinon
+    # corriger une note effacerait ce qui a été lu sur le relevé. Un `null`
+    # envoyé les vide ; une ligne qui n'est plus un dividende les perd (la
+    # base les y refuse).
+    if payload.transaction_type == "DIVIDEND":
+        for name in transactions_contract.DIVIDEND_COLUMN_NAMES:
+            if name not in payload.model_fields_set:
+                fields[name] = getattr(tx, name)
     for field, value in fields.items():
         setattr(tx, field, value)
 

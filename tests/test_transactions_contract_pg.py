@@ -1,4 +1,4 @@
-"""Lots 22-1, 22-1b, 22-2, 22-3a — les garde-fous de `transactions`, sur un VRAI Postgres.
+"""Lots 22-1, 22-1b, 22-2, 22-3a, 22-3b — les garde-fous de `transactions`, sur un VRAI Postgres.
 
 Réveillé par `TEST_DATABASE_URL` (le Postgres 16 jetable de la CI), skippé
 sans elle. On rejoue le chemin de la production dans un schéma jetable : une
@@ -76,19 +76,18 @@ async def _state(eng) -> tuple[str, list[str], list[str]]:
 
 
 async def _strip_guards(eng) -> None:
-    """L'état de la base peuplée : la table, sans aucun des dix-neuf."""
+    """L'état de la base peuplée avant 22-1 : ni les vingt-cinq règles, ni les deux colonnes."""
     async with eng.begin() as conn:
         await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
-        for name in contract.CONSTRAINT_NAMES:
+        for name in (*contract.CONSTRAINT_NAMES, *contract.DIVIDEND_CHECK_NAMES):
             await conn.execute(text(f"ALTER TABLE transactions DROP CONSTRAINT {name}"))
+        for column in contract.DIVIDEND_COLUMN_NAMES:
+            await conn.execute(text(f"ALTER TABLE transactions DROP COLUMN {column}"))
 
 
-def test_une_base_neuve_nait_avec_ses_dix_neuf_garde_fous(engine):
-    """Et SANS les colonnes de 22-3a, que le modèle ne mappe qu'à 22-3b."""
-    state, reasons, to_add = run(_state(engine))
-    assert state == "ddl"
-    assert to_add == [*contract.DIVIDEND_COLUMN_NAMES, *contract.DIVIDEND_CHECK_NAMES]
-    assert all(r.endswith(": absente") for r in reasons)
+def test_une_base_neuve_nait_avec_ses_vingt_sept_garde_fous(engine):
+    """Lot 22-3b : le modèle mappe les colonnes de 22-3a et déclare leurs règles."""
+    assert run(_state(engine)) == ("ok", [], [])
 
 
 async def _pass_ddl(eng, to_add: list[str]) -> None:
@@ -107,7 +106,7 @@ _EOG_DIVIDEND_SQL = (
 
 
 def test_le_brut_et_la_retenue_passent_puis_une_saisie_fautive_est_refusee(engine):
-    """22-3a sur un vrai Postgres : colonnes et règles posées par le DDL rendu."""
+    """22-3a sur un vrai Postgres : colonnes et règles posées (DDL rendu vide depuis 22-3b)."""
 
     states = []
 

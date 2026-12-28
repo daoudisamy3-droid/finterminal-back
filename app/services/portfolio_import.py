@@ -115,6 +115,13 @@ _COLUMN_MAP = {
     "flux net (cash)": "net_cash_flow",
     "flux net": "net_cash_flow",
     "id trading": "trading_id",
+    # Lot 22-3b : facultatives, lues sur le relevé, devise native. Absentes du
+    # classeur, la ligne s'importe comme avant (`NULL` = pas encore saisi).
+    "dividende brut": "dividend_gross_amount",
+    "brut": "dividend_gross_amount",
+    "retenue à la source": "dividend_withholding_tax",
+    "retenue a la source": "dividend_withholding_tax",
+    "retenue": "dividend_withholding_tax",
 }
 
 
@@ -360,6 +367,10 @@ async def import_from_excel(
                     fx_rate_to_eur=fx_rate,
                     fx_rate_source=fx_source,
                     dividend_amount=dividend_amount,
+                    # Leurs règles sont celles de la base : une ligne fautive
+                    # annule l'import entier en 422 nommé (route `/import`).
+                    dividend_gross_amount=_to_float(row.get("dividend_gross_amount")),
+                    dividend_withholding_tax=_to_float(row.get("dividend_withholding_tax")),
                 )
             )
             imported += 1

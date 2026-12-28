@@ -90,9 +90,12 @@ def test_chaque_ligne_reelle_porte_un_null_dans_la_cle():
 
 
 def test_le_modele_declare_seize_check_et_la_cle_naturelle():
+    """Plus, depuis 22-3b, les six règles du brut et de la retenue."""
     table = Transaction.__table__
     checks = {c.name: str(c.sqltext) for c in table.constraints if isinstance(c, CheckConstraint)}
-    assert checks == {contract.check_name(n): sql for n, sql in contract.CHECKS}
+    assert checks == {
+        contract.check_name(n): sql for n, sql in (*contract.CHECKS, *contract.DIVIDEND_CHECKS)
+    }
     (unique,) = [c for c in table.constraints if isinstance(c, UniqueConstraint)]
     assert unique.name == contract.UNIQUE_NAME
     assert tuple(c.name for c in unique.columns) == contract.NATURAL_KEY
@@ -460,18 +463,59 @@ def test_table_absente_refusee():
 # ---------------------------------------------------------------------------
 
 
-def test_le_modele_ne_declare_pas_encore_les_colonnes_du_brut():
-    """22-3a : les mapper avant le DDL casserait chaque lecture de la table.
+def test_le_modele_declare_les_colonnes_du_brut_et_leurs_six_regles():
+    """22-3b : mappées seulement après le DDL de 22-3a passé en production.
 
-    `select(Transaction)` nomme toutes les colonnes mappées : tant que Daoudi
-    n'a pas passé l'`ADD COLUMN`, la production sortirait en « column does not
-    exist » sur tout le portefeuille. Elles entrent dans le modèle à 22-3b,
-    une fois le script sorti en 0.
+    `select(Transaction)` nomme toutes les colonnes mappées : avant l'`ADD
+    COLUMN`, la production serait sortie en « column does not exist » sur tout
+    le portefeuille. Le script est sorti en 0 sur la production le 2026-12-27.
+    Nullables, en devise native, sans défaut : `NULL` = pas encore saisi.
     """
-    columns = set(Transaction.__table__.columns.keys())
-    assert not columns & set(contract.DIVIDEND_COLUMN_NAMES)
-    checks = {c.name for c in Transaction.__table__.constraints}
-    assert not checks & set(contract.DIVIDEND_CHECK_NAMES)
+    table = Transaction.__table__
+    for name, sql_type in contract.DIVIDEND_COLUMNS:
+        column = table.columns[name]
+        assert column.nullable and column.default is None
+        # `FLOAT` sans précision = `double precision` en Postgres : le type du
+        # DDL de 22-3a, et celui de `dividend_amount`.
+        assert sql_type == "double precision"
+        assert type(column.type) is type(table.columns["dividend_amount"].type)
+    checks = {c.name: str(c.sqltext) for c in table.constraints if isinstance(c, CheckConstraint)}
+    for name, sql in contract.DIVIDEND_CHECKS:
+        assert checks[contract.check_name(name)] == sql
+
+
+def test_une_base_neuve_nait_avec_les_vingt_sept_garde_fous():
+    """Ce que le modèle crée est exactement ce que le script rend pour la base peuplée."""
+    ddl = str(CreateTable(Transaction.__table__).compile(dialect=postgresql.dialect()))
+    for name in contract.GUARD_ORDER:
+        assert name in ddl
+    assert "dividend_gross_amount FLOAT" in ddl and "dividend_withholding_tax FLOAT" in ddl
+
+
+def test_le_brut_et_la_retenue_sont_servis_et_vides_par_defaut():
+    """`to_dict` est la forme de `GET /transactions`, donc du dump qu'une restauration réavale."""
+    served = Transaction(transaction_type="BUY").to_dict()
+    assert served["dividend_gross_amount"] is None
+    assert served["dividend_withholding_tax"] is None
+    eog = Transaction(dividend_gross_amount=0.3866, dividend_withholding_tax=0.058).to_dict()
+    assert (eog["dividend_gross_amount"], eog["dividend_withholding_tax"]) == (0.3866, 0.058)
+
+
+def test_les_six_regles_du_brut_tiennent_dans_la_table_du_modele(sqlite_engine):
+    """Le dividende EOG de 22-0 §4 passe ; brut et reçu intervertis sont refusés."""
+    eog = {**_row(_DIVIDEND), "id": 900, "date": date(2026, 7, 31),
+           "dividend_gross_amount": 0.3866, "dividend_withholding_tax": 0.058}
+    eog["dividend_amount"] = eog["net_cash_flow"] = 0.32
+    with sqlite_engine.begin() as conn:
+        conn.execute(insert(Transaction), [eog])
+    bad = {**eog, "id": 901, "date": date(2026, 8, 1), "dividend_gross_amount": 0.30,
+           "dividend_withholding_tax": 0.045}
+    with pytest.raises(IntegrityError) as excinfo:
+        with sqlite_engine.begin() as conn:
+            conn.execute(insert(Transaction), [bad])
+    assert contract.violated_constraint(str(excinfo.value.orig)) == contract.check_name(
+        "net_sous_brut"
+    )
 
 
 def test_les_colonnes_absentes_sont_rendues_avant_leurs_regles():

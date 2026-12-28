@@ -46,10 +46,14 @@ une exclusion, ce que la réponse dit sans l'appliquer.
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from datetime import date
+from typing import Any, Iterable, Mapping
 
 __all__ = [
     "SHAPE_VERSION",
+    "from_sources",
+    "last_closed_month",
+    "latest_period",
     "month_window",
     "shariah_ratios",
     "spikes",
@@ -406,3 +410,90 @@ def shariah_ratios(
         "readings": READINGS,
         "not_served": NOT_SERVED,
     }
+
+
+# --------------------------------------------- lot 3-1b : depuis les lectures Yahoo
+
+
+def last_closed_month(today: date) -> str:
+    """Le mois précédent : celui du jour n'a pas encore sa clôture de fin de mois."""
+    year, month = today.year, today.month - 1
+    if month == 0:
+        year, month = year - 1, 12
+    return f"{year:04d}-{month:02d}"
+
+
+def latest_period(statement: Mapping[str, Any]) -> str | None:
+    """Le dernier exercice qui porte au moins une valeur (règle de la sonde 3-0).
+
+    `statement` a la forme de `YFinanceService.get_balance_sheet` : lignes en
+    index, `{ligne: {période: valeur}}`. Yahoo sert parfois une colonne vide en
+    tête ; elle n'est pas un exercice.
+    """
+    periods = {
+        p
+        for values in statement.values()
+        if isinstance(values, Mapping)
+        for p, v in values.items()
+        if _num(v) is not None
+    }
+    return max(periods) if periods else None
+
+
+def _column(statement: Mapping[str, Any], period: str | None) -> dict[str, Any]:
+    if period is None:
+        return {}
+    return {line: values.get(period) for line, values in statement.items() if isinstance(values, Mapping)}
+
+
+def _has_period(statement: Mapping[str, Any], period: str | None) -> bool:
+    return period is not None and any(
+        isinstance(values, Mapping) and period in values for values in statement.values()
+    )
+
+
+def _day(period: str | None) -> str | None:
+    return None if period is None else str(period)[:10]
+
+
+def _monthly_closes(records: Iterable[Mapping[str, Any]]) -> dict[str, float]:
+    """`AAAA-MM` → clôture. La bougie mensuelle est datée du 1er : sa clôture est celle de fin de mois."""
+    out: dict[str, float] = {}
+    for rec in records:
+        v, d = _num(rec.get("Close")), rec.get("Date")
+        if v is not None and d:
+            out[str(d)[:7]] = v
+    return out
+
+
+def from_sources(
+    *,
+    balance: Mapping[str, Any],
+    income: Mapping[str, Any],
+    history: Iterable[Mapping[str, Any]],
+    splits: Mapping[str, float],
+    shares: Mapping[str, float],
+    info: Mapping[str, Any],
+    today: date,
+) -> dict[str, Any]:
+    """Les lectures de `YFinanceService`, remises dans la forme de la sonde 3-0.
+
+    Le compte de résultat est lu au même exercice que le bilan quand il le
+    porte, sinon à son propre dernier exercice (règle de la sonde). Les
+    divisions sont datées à minuit à la place (`get_splits`) : on n'en garde que
+    le jour, comme les relevés d'actions, pour que les deux se comparent.
+    """
+    period = latest_period(balance)
+    income_period = period if _has_period(income, period) else latest_period(income)
+    return shariah_ratios(
+        balance=_column(balance, period),
+        fiscal_period=_day(period),
+        income=_column(income, income_period),
+        income_period=_day(income_period),
+        monthly_close=_monthly_closes(history),
+        shares=shares,
+        splits={str(d)[:10]: r for d, r in splits.items()},
+        quote_currency=info.get("currency") or None,
+        financial_currency=info.get("financialCurrency") or None,
+        last_closed_month=last_closed_month(today),
+    )

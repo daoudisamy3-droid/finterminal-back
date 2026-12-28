@@ -5,8 +5,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 170 |
-| Outils MCP (`list_tools()`) | 147 |
+| Routes HTTP | 171 |
+| Outils MCP (`list_tools()`) | 148 |
 | Modules de `app/services/` | 206 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 47 |
@@ -175,6 +175,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/ticker/{symbol}/revenue-segments` | GET | `app.routes.revenue_segments` |
 | `/api/v1/ticker/{symbol}/risk-metrics` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/shareholder-returns` | GET | `app.routes.ticker` |
+| `/api/v1/ticker/{symbol}/shariah-ratios` | GET | `app.routes.shariah_ratios` |
 | `/api/v1/ticker/{symbol}/short-interest` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/short-volume` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/tear-sheet` | GET | `app.routes.ticker` |
@@ -325,6 +326,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_revenue_segments` | `app.mcp_tools_ticker` |
 | `ticker_risk_metrics` | `app.mcp_tools_ticker` |
 | `ticker_shareholder_returns` | `app.mcp_tools_ticker` |
+| `ticker_shariah_ratios` | `app.mcp_tools_ticker` |
 | `ticker_short_interest` | `app.mcp_tools_ticker` |
 | `ticker_short_volume` | `app.mcp_tools_ticker` |
 | `ticker_tear_sheet` | `app.mcp_tools_ticker` |

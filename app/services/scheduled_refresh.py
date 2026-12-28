@@ -1181,7 +1181,7 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
-    # --- Chaque séance de Paris, les sociétés par secteur (P30 étape 2) -------
+    # --- Chaque séance de Paris et de Xetra, les sociétés par secteur (P30 étape 2)
     "sector_markets": Job(
         name="sector_markets",
         dataset="sector_constituent_snapshot",
@@ -1193,26 +1193,29 @@ JOBS: dict[str, Job] = {
         # P30 : clé tirée du lot (300), aucun rang ni numéro de ligne n'y est.
         lock_key=_LOCK_BASE + 300,
         purpose=(
-            "La liste des sociétés de la place de Paris par secteur (écran "
-            "Yahoo, onze appels en séquence), leur cours et leur "
-            "capitalisation au soir de la séance : la seule matière de la "
-            "performance sectorielle France, calculée sur ces captures."
+            "La liste des sociétés de la place de Paris puis de Xetra par "
+            "secteur (écran Yahoo, onze appels en séquence à Paris, douze à "
+            "Xetra), leur cours et leur capitalisation au soir de la séance : "
+            "la seule matière de la performance sectorielle France et "
+            "Allemagne, calculée sur ces captures."
         ),
         notes=(
             (
                 "18:15 UTC du lundi au vendredi : Paris clôt à 17:30 heure locale "
                 "(16:30 UTC l'hiver, 15:30 l'été), le cours de Yahoo a 15 min de "
                 "retard et la règle d'une heure après la cloche (D146) est tenue "
-                "dans les deux régimes. Aucun autre job de la grille à cette "
+                "dans les deux régimes. Xetra clôt à la même heure (17:30 heure "
+                "de Francfort), la règle tient aussi. Aucun autre job de la grille à cette "
                 "minute (21:30, 22:00, 22:40, 23:00 et 23:30 sont prises)."
             ),
             (
-                "Un jour férié de Paris : le script lit le calendrier XPAR, ne "
-                "lit rien et sort en 0 (`no_settled_session`)."
+                "Un jour férié d'une place : le script lit son calendrier (XPAR, "
+                "XETR), ne lit rien pour elle et passe à l'autre (`no_settled_session`)."
             ),
             (
-                "Tout ou rien : un secteur illisible n'écrit aucune ligne de la "
-                "séance et le job sort en 1. Aucune clé, aucune variable à poser."
+                "Tout ou rien par place : un secteur illisible n'écrit aucune ligne "
+                "de la séance de cette place, l'autre est écrite, et le job sort en "
+                "1. Aucune clé, aucune variable à poser."
             ),
         ),
     ),

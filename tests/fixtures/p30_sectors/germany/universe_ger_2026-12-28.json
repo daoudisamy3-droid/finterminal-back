@@ -1,0 +1,4523 @@
+{
+"source": "FinanceDatabase database/equities/GER.csv (MIT), union des commits bf0a6c1 (2026-08-02) et d528d8e (2026-11-17), le second l'emportant : ce que `universe` porte en production le 2026-12-28 (recoupé : 1 291 lignes GER, 111 industriels domiciliés en Allemagne, comme le screener de production) ; réduit aux symboles de l'écran Yahoo GER du jour",
+"rows": {
+"096.DE": {
+"name": "HubSpot, Inc.",
+"country": "United States",
+"isin": "US4435731009",
+"industry": "Software"
+},
+"0ZC.DE": {
+"name": "Zscaler, Inc.",
+"country": "United States",
+"isin": "US98980G1022",
+"industry": "Software"
+},
+"12DA.DE": {
+"name": "Dell Technologies Inc.",
+"country": "United States",
+"isin": "US24703L2025",
+"industry": "Computers & Hardware"
+},
+"14D.DE": {
+"name": "tokentus investment AG",
+"country": "Germany",
+"isin": "DE000A3CN9R8",
+"industry": "Capital Markets"
+},
+"185.DE": {
+"name": "Alcoa Corporation",
+"country": "United States",
+"isin": "US0138721065",
+"industry": "Mining & Metals"
+},
+"1KT.DE": {
+"name": "Keysight Technologies Inc",
+"country": "United States",
+"isin": "US49338L1035",
+"industry": "Electronic Components & Instruments"
+},
+"1N8.DE": {
+"name": "Adyen N.V.",
+"country": "Netherlands",
+"isin": "NL0012969182",
+"industry": "Payments & Specialty Finance"
+},
+"1NBA.DE": {
+"name": "Anheuser Busch Inbev SA NV",
+"country": "Belgium",
+"isin": "BE0974293251",
+"industry": "Beverages"
+},
+"1QZ.DE": {
+"name": "Coinbase Global, Inc. Class A",
+"country": "United States",
+"isin": "US19260Q1076",
+"industry": "Capital Markets"
+},
+"1SI.DE": {
+"name": "Snap Inc.",
+"country": "United States",
+"isin": "US83304A1060",
+"industry": "Internet Media & Services"
+},
+"1SXP.DE": {
+"name": "Schott Pharma AG & Co KGaA",
+"country": "Germany",
+"isin": "DE000A3ENQ51",
+"industry": "Life Science Tools"
+},
+"1TY.DE": {
+"name": "Prosus N.V.",
+"country": "Netherlands",
+"isin": "NL0013654783",
+"industry": "Internet Media & Services"
+},
+"1U1.DE": {
+"name": "1&1 AG",
+"country": "Germany",
+"isin": "DE0005545503",
+"industry": "Fixed & Integrated Telecom"
+},
+"1YD.DE": {
+"name": "Broadcom Inc.",
+"country": "United States",
+"isin": "US11135F1012",
+"industry": "Semiconductors & Chip Equipment"
+},
+"22UA.DE": {
+"name": "BioNTech SE",
+"country": "Germany",
+"isin": "US09075V1026",
+"industry": "Biotechnology"
+},
+"2FE.DE": {
+"name": "Ferrari N.V.",
+"country": "Italy",
+"isin": "NL0011585146",
+"industry": "Automobiles"
+},
+"2GB.DE": {
+"name": "2G Energy AG",
+"country": "Germany",
+"isin": "DE000A0HL8N9",
+"industry": "Machinery"
+},
+"2HP.DE": {
+"name": "Hewlett Packard Enterprise Co.",
+"country": "United States",
+"isin": "US42824C1099",
+"industry": "Networking & Communications Equipment"
+},
+"2HQ0.DE": {
+"name": "Tilray Brands, Inc.",
+"country": "Canada",
+"isin": "US88688T2096",
+"industry": "Pharmaceuticals"
+},
+"2HRA.DE": {
+"name": "H&R GmbH & Co. KGaA",
+"country": "Germany",
+"isin": "DE000A2E4T77",
+"industry": "Chemicals"
+},
+"2KD.DE": {
+"name": "Kinder Morgan Inc Class P",
+"country": "United States",
+"isin": "US49456B1017",
+"industry": "Oil, Gas & Fuels"
+},
+"2M6.DE": {
+"name": "Medtronic plc",
+"country": "Ireland",
+"isin": "IE00BTN1Y115",
+"industry": "Medical Devices & Supplies"
+},
+"2PP.DE": {
+"name": "PayPal Holdings, Inc.",
+"country": "United States",
+"isin": "US70450Y1038",
+"industry": "Payments & Specialty Finance"
+},
+"2X0.DE": {
+"name": "Corteva Inc",
+"country": "United States",
+"isin": "US22052L1044",
+"industry": "Chemicals"
+},
+"33L.DE": {
+"name": "Lululemon Athletica Inc.",
+"country": "Canada",
+"isin": "US5500211090",
+"industry": "Specialty Retail"
+},
+"3E2.DE": {
+"name": "Etsy, Inc.",
+"country": "United States",
+"isin": "US29786A1060",
+"industry": "General & Online Retail"
+},
+"3ITN.DE": {
+"name": "audius SE",
+"country": "Germany",
+"isin": "DE000A40ET13",
+"industry": "IT Services"
+},
+"3LN.DE": {
+"name": "Live Nation Entertainment, Inc.",
+"country": "United States",
+"isin": "US5380341090",
+"industry": "Entertainment"
+},
+"3QD.DE": {
+"name": "Datadog, Inc. Class A",
+"country": "United States",
+"isin": "US23804L1035",
+"industry": "Software"
+},
+"3S9.DE": {
+"name": "Sunrun Inc.",
+"country": "United States",
+"isin": "US86771W1053",
+"industry": "Computers & Hardware"
+},
+"3V64.DE": {
+"name": "Visa Inc.",
+"country": "United States",
+"isin": "US92826C8394",
+"industry": "Payments & Specialty Finance"
+},
+"48Z.DE": {
+"name": "Howmet Aerospace Inc.",
+"country": "United States",
+"isin": "US4432011082",
+"industry": "Aerospace & Defense"
+},
+"4AB.DE": {
+"name": "AbbVie Inc.",
+"country": "United States",
+"isin": "US00287Y1091",
+"industry": "Pharmaceuticals"
+},
+"4DS.DE": {
+"name": "Daldrup & Sohne Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007830572",
+"industry": "Oilfield Services & Equipment"
+},
+"4I1.DE": {
+"name": "Philip Morris International Inc.",
+"country": "United States",
+"isin": "US7181721090",
+"industry": "Tobacco"
+},
+"4PG.DE": {
+"name": "Otis Worldwide Corporation",
+"country": "United States",
+"isin": "US68902V1070",
+"industry": "Machinery"
+},
+"4PN.DE": {
+"name": "Carrier Global Corp.",
+"country": "United States",
+"isin": "US14448C1045",
+"industry": "Building Products"
+},
+"4S0.DE": {
+"name": "ServiceNow, Inc.",
+"country": "United States",
+"isin": "US81762P1021",
+"industry": "Software"
+},
+"4X0.DE": {
+"name": "Steyr Motors AG",
+"country": "Austria",
+"isin": "AT0000A3FW25",
+"industry": "Aerospace & Defense"
+},
+"5Q5.DE": {
+"name": "Snowflake, Inc.",
+"country": "United States",
+"isin": "US8334451098",
+"industry": "Software"
+},
+"5UR.DE": {
+"name": "RTX Corporation",
+"country": "United States",
+"isin": "US75513E1010",
+"industry": "Aerospace & Defense"
+},
+"639.DE": {
+"name": "Spotify Technology S.A.",
+"country": "Luxembourg",
+"isin": "LU1778762911",
+"industry": "Internet Media & Services"
+},
+"690D.DE": {
+"name": "Haier Smart Home Co., Ltd. Class D",
+"country": "China",
+"isin": "CNE1000031C1",
+"industry": "Household Durables"
+},
+"6MK.DE": {
+"name": "Merck & Co., Inc.",
+"country": "United States",
+"isin": "US58933Y1055",
+"industry": "Pharmaceuticals"
+},
+"6Z1.DE": {
+"name": "Airbnb, Inc. Class A",
+"country": "United States",
+"isin": "US0090661010",
+"industry": "Hospitality & Leisure"
+},
+"703.DE": {
+"name": "Alfen N.V.",
+"country": "Netherlands",
+"isin": "NL0012817175",
+"industry": "Electrical Equipment"
+},
+"7DB.DE": {
+"name": "Diamondback Energy, Inc.",
+"country": "United States",
+"isin": "US25278X1090",
+"industry": "Oil, Gas & Fuels"
+},
+"7DZ.DE": {
+"name": "Exxonmobil Holdings Corporation",
+"country": "United States",
+"isin": "US30233Q1085",
+"industry": "Oil, Gas & Fuels"
+},
+"7HP.DE": {
+"name": "HP Inc.",
+"country": "United States",
+"isin": "US40434L1052",
+"industry": "Computers & Hardware"
+},
+"88Q.DE": {
+"name": "4basebio PLC",
+"country": "United Kingdom",
+"isin": "GB00BMCLYF79",
+"industry": "Biotechnology"
+},
+"8GM.DE": {
+"name": "General Motors Company",
+"country": "United States",
+"isin": "US37045V1008",
+"industry": "Automobiles"
+},
+"8TI.DE": {
+"name": "Stellantis N.V.",
+"country": "Netherlands",
+"isin": "NL00150001Q9",
+"industry": "Automobiles"
+},
+"8TRA.DE": {
+"name": "Traton SE",
+"country": "Germany",
+"isin": "DE000TRAT0N7",
+"industry": "Machinery"
+},
+"93M1.DE": {
+"name": "MPH Health Care AG",
+"country": "Germany",
+"isin": "DE000A289V03",
+"industry": "Capital Markets"
+},
+"A1G.DE": {
+"name": "American Airlines Group Inc.",
+"country": "United States",
+"isin": "US02376R1023",
+"industry": "Airlines"
+},
+"A58.DE": {
+"name": "Elevance Health Inc.",
+"country": "United States",
+"isin": "US0367521038",
+"industry": "Health Care Providers"
+},
+"A6T.DE": {
+"name": "artec technologies AG",
+"country": "Germany",
+"isin": "DE0005209589",
+"industry": "Electronic Components & Instruments"
+},
+"AAD.DE": {
+"name": "Amadeus FiRe AG",
+"country": "Germany",
+"isin": "DE0005093108",
+"industry": "Professional Services"
+},
+"AAG.DE": {
+"name": "Aumann AG",
+"country": "Germany",
+"isin": "DE000A2DAM03",
+"industry": "Machinery"
+},
+"AAQ1.DE": {
+"name": "aap Implantate AG",
+"country": "Germany",
+"isin": "DE000A3H2101",
+"industry": "Health Care Technology"
+},
+"AB9.DE": {
+"name": "ABO Wind AG",
+"country": "Germany",
+"isin": "DE0005760029",
+"industry": "Construction & Engineering"
+},
+"ABEA.DE": {
+"name": "Alphabet Inc.",
+"country": "United States",
+"isin": "US02079K3059",
+"industry": "Internet Media & Services"
+},
+"ABEC.DE": {
+"name": "Alphabet Inc.",
+"country": "United States",
+"isin": "US02079K1079",
+"industry": "Internet Media & Services"
+},
+"ABL.DE": {
+"name": "Abbott Laboratories",
+"country": "United States",
+"isin": "US0028241000",
+"industry": "Medical Devices & Supplies"
+},
+"ABO.DE": {
+"name": "clearvise AG",
+"country": "Germany",
+"isin": "DE000A1EWXA4",
+"industry": "Power Producers & Renewables"
+},
+"ABR0.DE": {
+"name": "Barrick Mining Corporation",
+"country": "Canada",
+"isin": "CA06849F1080",
+"industry": "Mining & Metals"
+},
+"ABS2.DE": {
+"name": "Porr AG",
+"country": "Austria",
+"isin": "AT0000609607",
+"industry": "Construction & Engineering"
+},
+"ABX.DE": {
+"name": "Advanced Blockchain AG",
+"country": "Germany",
+"isin": "DE000A0M93V6",
+"industry": "Software"
+},
+"ACT0.DE": {
+"name": "Alzchem Group AG",
+"country": "Germany",
+"isin": "DE000A41YHG1",
+"industry": "Chemicals"
+},
+"ACWN.DE": {
+"name": "A.S. Creation Tapeten AG",
+"country": "Germany",
+"isin": "DE000A1TNNN5",
+"industry": "Household Durables"
+},
+"ACX.DE": {
+"name": "bet-at-home.com AG",
+"country": "Germany",
+"isin": "DE000A0DNAY5",
+"industry": "Hospitality & Leisure"
+},
+"ADB.DE": {
+"name": "Adobe Inc.",
+"country": "United States",
+"isin": "US00724F1012",
+"industry": "Software"
+},
+"ADE.DE": {
+"name": "Bitcoin Group SE",
+"country": "Germany",
+"isin": "DE000A1TNV91",
+"industry": "Capital Markets"
+},
+"ADJ.DE": {
+"name": "Adler Group S.A.",
+"country": "Luxembourg",
+"isin": "LU1250154413",
+"industry": "Real Estate Development & Services"
+},
+"ADM.DE": {
+"name": "Archer-Daniels-Midland Company",
+"country": "United States",
+"isin": "US0394831020",
+"industry": "Food Products"
+},
+"ADN1.DE": {
+"name": "adesso SE",
+"country": "Germany",
+"isin": "DE000A0Z23Q5",
+"industry": "IT Services"
+},
+"ADP.DE": {
+"name": "Automatic Data Processing, Inc.",
+"country": "United States",
+"isin": "US0530151036",
+"industry": "Professional Services"
+},
+"ADS.DE": {
+"name": "adidas AG",
+"country": "Germany",
+"isin": "DE000A1EWWW0",
+"industry": "Apparel & Luxury Goods"
+},
+"ADV.DE": {
+"name": "Adtran Networks SE",
+"country": "Germany",
+"isin": "DE0005103006",
+"industry": "Networking & Communications Equipment"
+},
+"AEC1.DE": {
+"name": "American Express Company",
+"country": "United States",
+"isin": "US0258161092",
+"industry": "Consumer Lending"
+},
+"AEIN.DE": {
+"name": "Allgeier SE",
+"country": "Germany",
+"isin": "DE000A2GS633",
+"industry": "IT Services"
+},
+"AEP.DE": {
+"name": "American Electric Power Company, Inc.",
+"country": "United States",
+"isin": "US0255371017",
+"industry": "Electric Utilities"
+},
+"AFT.DE": {
+"name": "Abercrombie & Fitch Co. Class A",
+"country": "United States",
+"isin": "US0028962076",
+"industry": "Specialty Retail"
+},
+"AFW.DE": {
+"name": "Align Technology Inc.",
+"country": "United States",
+"isin": "US0162551016",
+"industry": "Medical Devices & Supplies"
+},
+"AFX.DE": {
+"name": "Carl Zeiss Meditec AG",
+"country": "Germany",
+"isin": "DE0005313704",
+"industry": "Medical Devices & Supplies"
+},
+"AG1.DE": {
+"name": "AUTO1 Group SE",
+"country": "Germany",
+"isin": "DE000A2LQ884",
+"industry": "Specialty Retail"
+},
+"AHLA.DE": {
+"name": "Alibaba Group Holding Limited",
+"country": "China",
+"isin": "US01609W1027",
+"industry": "General & Online Retail"
+},
+"AHOG.DE": {
+"name": "Koninklijke Ahold Delhaize N.V.",
+"country": "Netherlands",
+"isin": "NL0011794037",
+"industry": "Grocery & Drug Retail"
+},
+"AIL.DE": {
+"name": "L'Air Liquide S.A.",
+"country": "France",
+"isin": "FR0000120073",
+"industry": "Chemicals"
+},
+"AIR.DE": {
+"name": "Airbus SE",
+"country": "Netherlands",
+"isin": "NL0000235190",
+"industry": "Aerospace & Defense"
+},
+"AIXA.DE": {
+"name": "Aixtron Se",
+"country": "Germany",
+"isin": "DE000A0WMPJ6",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AJ91.DE": {
+"name": "DocCheck AG",
+"country": "Germany",
+"isin": "DE000A1A6WE6",
+"industry": "Health Care Providers"
+},
+"AK1.DE": {
+"name": "AMETEK, Inc.",
+"country": "United States",
+"isin": "US0311001004",
+"industry": "Electrical Equipment"
+},
+"ALD0.DE": {
+"name": "Honeywell International Inc.",
+"country": "United States",
+"isin": "US4385162056",
+"industry": "Conglomerates"
+},
+"ALG.DE": {
+"name": "ALBIS Leasing AG",
+"country": "Germany",
+"isin": "DE0006569403",
+"industry": "Payments & Specialty Finance"
+},
+"ALI1.DE": {
+"name": "Almonty Industries Inc.",
+"country": "United States",
+"isin": "CA0203987072",
+"industry": "Mining & Metals"
+},
+"ALS.DE": {
+"name": "The Allstate Corporation",
+"country": "United States",
+"isin": "US0200021014",
+"industry": "Insurance"
+},
+"ALV.DE": {
+"name": "Allianz SE",
+"country": "Germany",
+"isin": "DE0008404005",
+"industry": "Insurance"
+},
+"AMC.DE": {
+"name": "Albemarle Corporation",
+"country": "United States",
+"isin": "US0126531013",
+"industry": "Chemicals"
+},
+"AMD.DE": {
+"name": "Advanced Micro Devices, Inc.",
+"country": "United States",
+"isin": "US0079031078",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AMG.DE": {
+"name": "Amgen Inc.",
+"country": "United States",
+"isin": "US0311621009",
+"industry": "Pharmaceuticals"
+},
+"AMM.DE": {
+"name": "The Grounds Real Estate Development AG",
+"country": "Germany",
+"isin": "DE000A40KXL9",
+"industry": "Real Estate Development & Services"
+},
+"AMV0.DE": {
+"name": "Aumovio SE",
+"country": "Germany",
+"isin": "DE000AUM0V10",
+"industry": "Auto Parts"
+},
+"AMZ.DE": {
+"name": "Amazon.com, Inc.",
+"country": "United States",
+"isin": "US0231351067",
+"industry": "General & Online Retail"
+},
+"ANL.DE": {
+"name": "Analog Devices, Inc.",
+"country": "United States",
+"isin": "US0326541051",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AOF.DE": {
+"name": "ATOSS Software AG",
+"country": "Germany",
+"isin": "DE0005104400",
+"industry": "Software"
+},
+"AOMD.DE": {
+"name": "Alstom SA",
+"country": "France",
+"isin": "FR0010220475",
+"industry": "Machinery"
+},
+"AP2.DE": {
+"name": "Applied Materials, Inc.",
+"country": "United States",
+"isin": "US0382221051",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AP3.DE": {
+"name": "Air Products and Chemicals, Inc.",
+"country": "United States",
+"isin": "US0091581068",
+"industry": "Chemicals"
+},
+"APC.DE": {
+"name": "Apple Inc.",
+"country": "United States",
+"isin": "US0378331005",
+"industry": "Computers & Hardware"
+},
+"APM.DE": {
+"name": "ad pepper media International N.V.",
+"country": "Germany",
+"isin": "NL0000238145",
+"industry": "Media"
+},
+"ARRD.DE": {
+"name": "ArcelorMittal",
+"country": "Luxembourg",
+"isin": "LU1598757687",
+"industry": "Mining & Metals"
+},
+"ASG.DE": {
+"name": "Assicurazioni Generali S.p.A.",
+"country": "Italy",
+"isin": "IT0000062072",
+"industry": "Insurance"
+},
+"ASME.DE": {
+"name": "ASML Holding N.V.",
+"country": "Netherlands",
+"isin": "NL0010273215",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AT1.DE": {
+"name": "Aroundtown SA",
+"country": "Luxembourg",
+"isin": "LU1673108939",
+"industry": "Real Estate Development & Services"
+},
+"AUD.DE": {
+"name": "Autodesk, Inc.",
+"country": "United States",
+"isin": "US0527691069",
+"industry": "Software"
+},
+"AUS.DE": {
+"name": "AT & S Austria Technologie & Systemtechnik Aktiengesellschaft",
+"country": "Austria",
+"isin": "AT0000969985",
+"industry": "Electronic Components & Instruments"
+},
+"AWC.DE": {
+"name": "American Water Works Company, Inc.",
+"country": "United States",
+"isin": "US0304201033",
+"industry": "Water Utilities"
+},
+"AWM.DE": {
+"name": "Skyworks Solutions, Inc.",
+"country": "United States",
+"isin": "US83088M1027",
+"industry": "Semiconductors & Chip Equipment"
+},
+"AXA.DE": {
+"name": "AXA SA",
+"country": "France",
+"isin": "FR0000120628",
+"industry": "Insurance"
+},
+"AZ2.DE": {
+"name": "Andritz AG",
+"country": "Austria",
+"isin": "AT0000730007",
+"industry": "Machinery"
+},
+"B7E.DE": {
+"name": "Blue Cap AG",
+"country": "Germany",
+"isin": "DE000A0JM2M1",
+"industry": "Capital Markets"
+},
+"B7J1.DE": {
+"name": "SRV Yhtiöt Oyj",
+"country": "Finland",
+"isin": "FI4000523675",
+"industry": "Construction & Engineering"
+},
+"B8FK.DE": {
+"name": "Biofrontera AG",
+"country": "Germany",
+"isin": "DE000A4BGGM7",
+"industry": "Pharmaceuticals"
+},
+"BAC.DE": {
+"name": "Verizon Communications Inc.",
+"country": "United States",
+"isin": "US92343V1044",
+"industry": "Fixed & Integrated Telecom"
+},
+"BAS.DE": {
+"name": "BASF SE",
+"country": "Germany",
+"isin": "DE000BASF111",
+"industry": "Chemicals"
+},
+"BAYN.DE": {
+"name": "Bayer Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE000BAY0017",
+"industry": "Pharmaceuticals"
+},
+"BBK.DE": {
+"name": "Truist Financial Corporation",
+"country": "United States",
+"isin": "US89832Q1094",
+"industry": "Banks"
+},
+"BBZA.DE": {
+"name": "BB Biotech AG",
+"country": "Switzerland",
+"isin": "CH0038389992",
+"industry": "Capital Markets"
+},
+"BC8.DE": {
+"name": "Bechtle AG",
+"country": "Germany",
+"isin": "DE0005158703",
+"industry": "IT Services"
+},
+"BCO.DE": {
+"name": "The Boeing Company",
+"country": "United States",
+"isin": "US0970231058",
+"industry": "Aerospace & Defense"
+},
+"BCY.DE": {
+"name": "Barclays PLC",
+"country": "United Kingdom",
+"isin": "GB0031348658",
+"industry": "Banks"
+},
+"BDT.DE": {
+"name": "Bertrandt Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005232805",
+"industry": "Professional Services"
+},
+"BEI.DE": {
+"name": "Beiersdorf Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005200000",
+"industry": "Personal Care"
+},
+"BEZ.DE": {
+"name": "Berentzen-Gruppe Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005201602",
+"industry": "Beverages"
+},
+"BFSA.DE": {
+"name": "Befesa S.A.",
+"country": "Luxembourg",
+"isin": "LU1704650164",
+"industry": "Commercial Services"
+},
+"BIJ.DE": {
+"name": "Bijou Brigitte modische Accessoires Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005229504",
+"industry": "Specialty Retail"
+},
+"BIKE.DE": {
+"name": "Bike24 Holding AG",
+"country": "Germany",
+"isin": "DE000A3CQ7F4",
+"industry": "General & Online Retail"
+},
+"BKHT.DE": {
+"name": "Brockhaus Technologies AG",
+"country": "Germany",
+"isin": "DE000A2GSU42",
+"industry": "Capital Markets"
+},
+"BMT.DE": {
+"name": "British American Tobacco p.l.c.",
+"country": "United Kingdom",
+"isin": "GB0002875804",
+"industry": "Tobacco"
+},
+"BMW.DE": {
+"name": "Bayerische Motoren Werke AG",
+"country": "Germany",
+"isin": "DE0005190003",
+"industry": "Automobiles"
+},
+"BN9.DE": {
+"name": "The Bank of New York Mellon Corporation",
+"country": "United States",
+"isin": "US0640581007",
+"industry": "Capital Markets"
+},
+"BNN.DE": {
+"name": "BRAIN Biotech AG",
+"country": "Germany",
+"isin": "DE0005203947",
+"industry": "Biotechnology"
+},
+"BNP.DE": {
+"name": "BNP Paribas",
+"country": "France",
+"isin": "FR0000131104",
+"industry": "Banks"
+},
+"BNR.DE": {
+"name": "Brenntag SE",
+"country": "Germany",
+"isin": "DE000A1DAHH0",
+"industry": "Chemicals"
+},
+"BOSS.DE": {
+"name": "Hugo Boss AG",
+"country": "Germany",
+"isin": "DE000A1PHFF7",
+"industry": "Apparel & Luxury Goods"
+},
+"BOX.DE": {
+"name": "Becton, Dickinson and Company",
+"country": "United States",
+"isin": "US0758871091",
+"industry": "Medical Devices & Supplies"
+},
+"BOY.DE": {
+"name": "Banco Bilbao Vizcaya Argentaria, S.A.",
+"country": "Spain",
+"isin": "ES0113211835",
+"industry": "Banks"
+},
+"BPE5.DE": {
+"name": "BP p.l.c.",
+"country": "United Kingdom",
+"isin": "GB0007980591",
+"industry": "Oil, Gas & Fuels"
+},
+"BRM.DE": {
+"name": "Bristol-Myers Squibb Company",
+"country": "United States",
+"isin": "US1101221083",
+"industry": "Pharmaceuticals"
+},
+"BRNK.DE": {
+"name": "Branicks Group AG",
+"country": "Germany",
+"isin": "DE000A1X3XX4",
+"industry": "Real Estate Development & Services"
+},
+"BRYN.DE": {
+"name": "Berkshire Hathaway Inc.",
+"country": "United States",
+"isin": "US0846707026",
+"industry": "Insurance"
+},
+"BSD2.DE": {
+"name": "Banco Santander, S.A.",
+"country": "Spain",
+"isin": "ES0113900J37",
+"industry": "Banks"
+},
+"BSL.DE": {
+"name": "Basler AG",
+"country": "Germany",
+"isin": "DE0005102008",
+"industry": "Electronic Components & Instruments"
+},
+"BSN.DE": {
+"name": "Danone S.A.",
+"country": "France",
+"isin": "FR0000120644",
+"industry": "Food Products"
+},
+"BSP.DE": {
+"name": "BAE Systems plc",
+"country": "United Kingdom",
+"isin": "GB0002634946",
+"industry": "Aerospace & Defense"
+},
+"BST.DE": {
+"name": "Bastei Lubbe AG",
+"country": "Germany",
+"isin": "DE000A1X3YY0",
+"industry": "Media"
+},
+"BVB.DE": {
+"name": "Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien",
+"country": "Germany",
+"isin": "DE0005493092",
+"industry": "Hospitality & Leisure"
+},
+"BWB.DE": {
+"name": "Baader Bank Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005088108",
+"industry": "Capital Markets"
+},
+"BYW.DE": {
+"name": "BayWa Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005194005",
+"industry": "Industrial Distribution & Rental"
+},
+"BYW6.DE": {
+"name": "BayWa Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005194062",
+"industry": "Industrial Distribution & Rental"
+},
+"C1V0.DE": {
+"name": "mVISE AG I",
+"country": "Germany",
+"isin": "DE000A0KE043",
+"industry": "Software"
+},
+"C9F.DE": {
+"name": "Chipotle Mexican Grill, Inc.",
+"country": "United States",
+"isin": "US1696561059",
+"industry": "Hospitality & Leisure"
+},
+"CAR.DE": {
+"name": "Carrefour SA",
+"country": "France",
+"isin": "FR0000120172",
+"industry": "Grocery & Drug Retail"
+},
+"CAT1.DE": {
+"name": "Caterpillar Inc.",
+"country": "United States",
+"isin": "US1491231015",
+"industry": "Machinery"
+},
+"CB1A.DE": {
+"name": "Constellation Brands, Inc.",
+"country": "United States",
+"isin": "US21036P1084",
+"industry": "Beverages"
+},
+"CBHD.DE": {
+"name": "Coloplast A/S",
+"country": "Denmark",
+"isin": "DK0060448595",
+"industry": "Medical Devices & Supplies"
+},
+"CBK.DE": {
+"name": "Commerzbank AG",
+"country": "Germany",
+"isin": "DE000CBK1001",
+"industry": "Banks"
+},
+"CCAP.DE": {
+"name": "CORESTATE Capital Holding SA",
+"country": "Luxembourg",
+"isin": "LU1296758029",
+"industry": "Capital Markets"
+},
+"CCC3.DE": {
+"name": "Coca-Cola Company",
+"country": "United States",
+"isin": "US1912161007",
+"industry": "Beverages"
+},
+"CDM1.DE": {
+"name": "Coeur Mining, Inc.",
+"country": "United States",
+"isin": "US1921085049",
+"industry": "Mining & Metals"
+},
+"CDS.DE": {
+"name": "Cadence Design Systems, Inc.",
+"country": "United States",
+"isin": "US1273871087",
+"industry": "Software"
+},
+"CEA.DE": {
+"name": "Friwo AG",
+"country": "Germany",
+"isin": "DE0006201106",
+"industry": "Electrical Equipment"
+},
+"CEC.DE": {
+"name": "Ceconomy AG",
+"country": "Germany",
+"isin": "DE0007257503",
+"industry": "Specialty Retail"
+},
+"CEK.DE": {
+"name": "CeoTronics AG",
+"country": "Germany",
+"isin": "DE0005407407",
+"industry": "Networking & Communications Equipment"
+},
+"CFC.DE": {
+"name": "UET United Electronic Technology AG",
+"country": "Germany",
+"isin": "DE000A0LBKW6",
+"industry": "Networking & Communications Equipment"
+},
+"CGN.DE": {
+"name": "Cigna Corporation",
+"country": "United States",
+"isin": "US1255231003",
+"industry": "Health Care Providers"
+},
+"CHG.DE": {
+"name": "CHAPTERS Group",
+"country": "Germany",
+"isin": "DE0006618309",
+"industry": "Software"
+},
+"CHV.DE": {
+"name": "Chevron Corporation",
+"country": "United States",
+"isin": "US1667641005",
+"industry": "Oil, Gas & Fuels"
+},
+"CIE1.DE": {
+"name": "Ciena Corporation",
+"country": "United States",
+"isin": "US1717793095",
+"industry": "Networking & Communications Equipment"
+},
+"CIS.DE": {
+"name": "Cisco Systems, Inc.",
+"country": "United States",
+"isin": "US17275R1023",
+"industry": "Networking & Communications Equipment"
+},
+"CIT.DE": {
+"name": "Cintas Corporation",
+"country": "United States",
+"isin": "US1729081059",
+"industry": "Commercial Services"
+},
+"CLIQ.DE": {
+"name": "Cliq Digital AG",
+"country": "Germany",
+"isin": "DE000A35JS40",
+"industry": "Entertainment"
+},
+"CMC.DE": {
+"name": "JPMorgan Chase & Co.",
+"country": "United States",
+"isin": "US46625H1005",
+"industry": "Banks"
+},
+"COK.DE": {
+"name": "Cancom SE",
+"country": "Germany",
+"isin": "DE0005419105",
+"industry": "IT Services"
+},
+"CON.DE": {
+"name": "Continental Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005439004",
+"industry": "Auto Parts"
+},
+"COY.DE": {
+"name": "Tapestry, Inc.",
+"country": "United States",
+"isin": "US8760301072",
+"industry": "Apparel & Luxury Goods"
+},
+"COZ.DE": {
+"name": "Cognizant Technology Solutions Corporation Class A",
+"country": "United States",
+"isin": "US1924461023",
+"industry": "IT Services"
+},
+"CPA.DE": {
+"name": "Colgate-Palmolive Company",
+"country": "United States",
+"isin": "US1941621039",
+"industry": "Household Products"
+},
+"CQD.DE": {
+"name": "Charter Communications Inc",
+"country": "United States",
+"isin": "US16119P1084",
+"industry": "Fixed & Integrated Telecom"
+},
+"CRIN.DE": {
+"name": "UniCredit S.p.A.",
+"country": "Italy",
+"isin": "IT0005239360",
+"industry": "Banks"
+},
+"CSC.DE": {
+"name": "Campbell Soup Company",
+"country": "United States",
+"isin": "US1344291091",
+"industry": "Food Products"
+},
+"CSG.DE": {
+"name": "CMS Energy Corp.",
+"country": "United States",
+"isin": "US1258961002",
+"industry": "Electric Utilities"
+},
+"CSH.DE": {
+"name": "Cenit AG",
+"country": "Germany",
+"isin": "DE0005407100",
+"industry": "Software"
+},
+"CTO.DE": {
+"name": "Costco Wholesale Corporation",
+"country": "United States",
+"isin": "US22160K1051",
+"industry": "Grocery & Drug Retail"
+},
+"CTP2.DE": {
+"name": "Comcast Corporation",
+"country": "United States",
+"isin": "US20030N1019",
+"industry": "Entertainment"
+},
+"CUM.DE": {
+"name": "Cummins Inc.",
+"country": "United States",
+"isin": "US2310211063",
+"industry": "Machinery"
+},
+"CVS.DE": {
+"name": "CVS Health Corporation",
+"country": "United States",
+"isin": "US1266501006",
+"industry": "Health Care Providers"
+},
+"CWC.DE": {
+"name": "CEWE Stiftung & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005403901",
+"industry": "Commercial Services"
+},
+"CXR.DE": {
+"name": "CSX Corporation",
+"country": "United States",
+"isin": "US1264081035",
+"industry": "Rail & Road Transport"
+},
+"CXU.DE": {
+"name": "Church & Dwight Co., Inc.",
+"country": "United States",
+"isin": "US1713401024",
+"industry": "Household Products"
+},
+"CXX.DE": {
+"name": "The Clorox Company",
+"country": "United States",
+"isin": "US1890541097",
+"industry": "Household Products"
+},
+"CY1K.DE": {
+"name": "Sbf AG",
+"country": "Germany",
+"isin": "DE000A2AAE22",
+"industry": "Electrical Equipment"
+},
+"CYR.DE": {
+"name": "cyan AG",
+"country": "Germany",
+"isin": "DE000A2E4SV8",
+"industry": "Software"
+},
+"D2MN.DE": {
+"name": "Duke Energy Corporation",
+"country": "United States",
+"isin": "US26441C2044",
+"industry": "Electric Utilities"
+},
+"DAM.DE": {
+"name": "DATA MODUL Aktiengesellschaft, Produktion und Vertrieb von elektronischen Systemen",
+"country": "Germany",
+"isin": "DE0005498901",
+"industry": "Electronic Components & Instruments"
+},
+"DAP.DE": {
+"name": "Danaher Corporation",
+"country": "United States",
+"isin": "US2358511028",
+"industry": "Life Science Tools"
+},
+"DAR.DE": {
+"name": "Datron AG",
+"country": "Germany",
+"isin": "DE000A0V9LA7",
+"industry": "Machinery"
+},
+"DB1.DE": {
+"name": "Deutsche Borse AG",
+"country": "Germany",
+"isin": "DE0005810055",
+"industry": "Capital Markets"
+},
+"DBAN.DE": {
+"name": "Deutsche Beteiligungs AG",
+"country": "Germany",
+"isin": "DE000A1TNUT7",
+"industry": "Capital Markets"
+},
+"DBK.DE": {
+"name": "Deutsche Bank Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005140008",
+"industry": "Banks"
+},
+"DC4.DE": {
+"name": "DexCom, Inc.",
+"country": "United States",
+"isin": "US2521311074",
+"industry": "Medical Devices & Supplies"
+},
+"DCO.DE": {
+"name": "Deere & Company",
+"country": "United States",
+"isin": "US2441991054",
+"industry": "Machinery"
+},
+"DEF.DE": {
+"name": "DEFAMA Deutsche Fachmarkt AG",
+"country": "Germany",
+"isin": "DE000A13SUL5",
+"industry": "Real Estate Development & Services"
+},
+"DEQ.DE": {
+"name": "Deutsche EuroShop AG",
+"country": "Germany",
+"isin": "DE0007480204",
+"industry": "Real Estate Development & Services"
+},
+"DEX.DE": {
+"name": "Delticom AG",
+"country": "Germany",
+"isin": "DE0005146807",
+"industry": "General & Online Retail"
+},
+"DEZ.DE": {
+"name": "DEUTZ Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006305006",
+"industry": "Machinery"
+},
+"DFTK.DE": {
+"name": "DF Deutsche Forfait AG",
+"country": "Germany",
+"isin": "DE000A2AA204",
+"industry": "Capital Markets"
+},
+"DGR.DE": {
+"name": "Deutsche Grundstücksauktionen AG",
+"country": "Germany",
+"isin": "DE0005533400",
+"industry": "Real Estate Development & Services"
+},
+"DHER.DE": {
+"name": "Delivery Hero SE",
+"country": "Germany",
+"isin": "DE000A2E4K43",
+"industry": "General & Online Retail"
+},
+"DHL.DE": {
+"name": "DHL AG",
+"country": "Germany",
+"isin": "DE0005552004",
+"industry": "Freight & Logistics"
+},
+"DIE.DE": {
+"name": "Dierig Holding AG",
+"country": "Germany",
+"isin": "DE0005580005",
+"industry": "Apparel & Luxury Goods"
+},
+"DKG.DE": {
+"name": "Deutsche Konsum REIT-AG",
+"country": "Germany",
+"isin": "DE000A14KRD3",
+"industry": "Retail REITs"
+},
+"DLX.DE": {
+"name": "Delignit AG",
+"country": "Germany",
+"isin": "DE000A0MZ4B0",
+"industry": "Paper & Wood Products"
+},
+"DMP.DE": {
+"name": "Dermapharm Hldg SE",
+"country": "Germany",
+"isin": "DE000A2GS5D8",
+"industry": "Pharmaceuticals"
+},
+"DMRE.DE": {
+"name": "DEMIRE Deutsche Mittelstand Real Estate AG",
+"country": "Germany",
+"isin": "DE000A0XFSF0",
+"industry": "Real Estate Development & Services"
+},
+"DO2.DE": {
+"name": "Deckers Outdoor Corporation",
+"country": "United States",
+"isin": "US2435371073",
+"industry": "Apparel & Luxury Goods"
+},
+"DOD.DE": {
+"name": "Dominion Energy, Inc.",
+"country": "United States",
+"isin": "US25746U1097",
+"industry": "Electric Utilities"
+},
+"DOU.DE": {
+"name": "Douglas AG",
+"country": "Germany",
+"isin": "DE000BEAU1Y4",
+"industry": "Specialty Retail"
+},
+"DP4B.DE": {
+"name": "A.P. Møller - Mærsk A/S",
+"country": "Denmark",
+"isin": "DK0010244508",
+"industry": "Shipping"
+},
+"DR0.DE": {
+"name": "Deutsche Rohstoff AG",
+"country": "Germany",
+"isin": "DE000A0XYG76",
+"industry": "Oil, Gas & Fuels"
+},
+"DRW3.DE": {
+"name": "Drägerwerk AG & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005550636",
+"industry": "Medical Devices & Supplies"
+},
+"DRW8.DE": {
+"name": "Drägerwerk AG & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005550602",
+"industry": "Medical Devices & Supplies"
+},
+"DSG.DE": {
+"name": "Dick's Sporting Goods, Inc.",
+"country": "United States",
+"isin": "US2533931026",
+"industry": "Specialty Retail"
+},
+"DT3.DE": {
+"name": "Dollar Tree, Inc.",
+"country": "United States",
+"isin": "US2567461080",
+"industry": "General & Online Retail"
+},
+"DTD2.DE": {
+"name": "B+S Banksysteme Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0001262152",
+"industry": "Software"
+},
+"DTE.DE": {
+"name": "Deutsche Telekom AG",
+"country": "Germany",
+"isin": "DE0005557508",
+"industry": "Fixed & Integrated Telecom"
+},
+"DTG.DE": {
+"name": "Daimler Truck Holding AG",
+"country": "Germany",
+"isin": "DE000DTR0CK8",
+"industry": "Machinery"
+},
+"DUE.DE": {
+"name": "Durr Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005565204",
+"industry": "Machinery"
+},
+"DUL.DE": {
+"name": "Alnylam Pharmaceuticals, Inc.",
+"country": "United States",
+"isin": "US02043Q1076",
+"industry": "Biotechnology"
+},
+"DWD.DE": {
+"name": "Morgan Stanley",
+"country": "United States",
+"isin": "US6174464486",
+"industry": "Capital Markets"
+},
+"DWNI.DE": {
+"name": "Deutsche Wohnen SE",
+"country": "Germany",
+"isin": "DE000A0HN5C6",
+"industry": "Real Estate Development & Services"
+},
+"DWS.DE": {
+"name": "DWS Group GmbH & Co. KGaA",
+"country": "Germany",
+"isin": "DE000DWS1007",
+"industry": "Capital Markets"
+},
+"DYH.DE": {
+"name": "Target Corporation",
+"country": "United States",
+"isin": "US87612E1064",
+"industry": "General & Online Retail"
+},
+"E0P.DE": {
+"name": "Enphase Energy, Inc.",
+"country": "United States",
+"isin": "US29355A1079",
+"industry": "Computers & Hardware"
+},
+"E3X1.DE": {
+"name": "Expedia Group, Inc.",
+"country": "United States",
+"isin": "US30212P3038",
+"industry": "Hospitality & Leisure"
+},
+"E4C.DE": {
+"name": "ecotel communication ag",
+"country": "Germany",
+"isin": "DE0005854343",
+"industry": "Fixed & Integrated Telecom"
+},
+"EBA.DE": {
+"name": "eBay Inc.",
+"country": "United States",
+"isin": "US2786421030",
+"industry": "General & Online Retail"
+},
+"EBK.DE": {
+"name": "ENBW Energie Baden-Wuerttemberg AG",
+"country": "Germany",
+"isin": "DE0005220008",
+"industry": "Multi-Utilities"
+},
+"EBO.DE": {
+"name": "Erste Group Bank AG",
+"country": "Austria",
+"isin": "AT0000652011",
+"industry": "Banks"
+},
+"ECF.DE": {
+"name": "Mountain Alliance AG",
+"country": "Germany",
+"isin": "DE000A12UK08",
+"industry": "Capital Markets"
+},
+"ECJ.DE": {
+"name": "Ecolab Inc.",
+"country": "United States",
+"isin": "US2788651006",
+"industry": "Chemicals"
+},
+"ED4.DE": {
+"name": "EDAG Engineering Group AG",
+"country": "Switzerland",
+"isin": "CH0303692047",
+"industry": "Auto Parts"
+},
+"EDC.DE": {
+"name": "Consolidated Edison, Inc.",
+"country": "United States",
+"isin": "US2091151041",
+"industry": "Electric Utilities"
+},
+"EDL.DE": {
+"name": "Edel SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005649503",
+"industry": "Entertainment"
+},
+"EIN.DE": {
+"name": "Einhell Germany AG",
+"country": "Germany",
+"isin": "DE000A40ESU3",
+"industry": "Machinery"
+},
+"EJT1.DE": {
+"name": "easyJet plc",
+"country": "United Kingdom",
+"isin": "GB00B7KR2P84",
+"industry": "Airlines"
+},
+"EKT.DE": {
+"name": "EnergieKontor AG",
+"country": "Germany",
+"isin": "DE0005313506",
+"industry": "Power Producers & Renewables"
+},
+"ELAA.DE": {
+"name": "The Estee Lauder Companies Inc.",
+"country": "United States",
+"isin": "US5184391044",
+"industry": "Personal Care"
+},
+"ELB.DE": {
+"name": "elumeo SE",
+"country": "Germany",
+"isin": "DE000A11Q059",
+"industry": "Apparel & Luxury Goods"
+},
+"ELG.DE": {
+"name": "Elmos Semiconductor SE",
+"country": "Germany",
+"isin": "DE0005677108",
+"industry": "Semiconductors & Chip Equipment"
+},
+"EMH.DE": {
+"name": "pferdewetten.de AG",
+"country": "Germany",
+"isin": "DE000A2YN777",
+"industry": "Hospitality & Leisure"
+},
+"EMR.DE": {
+"name": "Emerson Electric Co.",
+"country": "United States",
+"isin": "US2910111044",
+"industry": "Machinery"
+},
+"ENI.DE": {
+"name": "Eni S.p.A.",
+"country": "Italy",
+"isin": "IT0003132476",
+"industry": "Oil, Gas & Fuels"
+},
+"ENL.DE": {
+"name": "Enel SpA",
+"country": "Italy",
+"isin": "IT0003128367",
+"industry": "Multi-Utilities"
+},
+"ENR.DE": {
+"name": "Siemens Energy AG",
+"country": "Germany",
+"isin": "DE000ENER6Y0",
+"industry": "Electrical Equipment"
+},
+"EO5.DE": {
+"name": "EOG Resources, Inc.",
+"country": "United States",
+"isin": "US26875P1012",
+"industry": "Oil, Gas & Fuels"
+},
+"EOAN.DE": {
+"name": "E.ON SE",
+"country": "Germany",
+"isin": "DE000ENAG999",
+"industry": "Multi-Utilities"
+},
+"EQ6.DE": {
+"name": "EQT Corporation",
+"country": "United States",
+"isin": "US26884L1098",
+"industry": "Oil, Gas & Fuels"
+},
+"ERAG.DE": {
+"name": "Ernst Russ AG",
+"country": "Germany",
+"isin": "DE000A161077",
+"industry": "Shipping"
+},
+"ERCB.DE": {
+"name": "Telefonaktiebolaget LM Ericsson (publ)",
+"country": "Sweden",
+"isin": "SE0000108656",
+"industry": "Networking & Communications Equipment"
+},
+"ERCG.DE": {
+"name": "Telefonaktiebolaget LM Ericsson (publ)",
+"country": "Sweden",
+"isin": "SE0000108649",
+"industry": "Networking & Communications Equipment"
+},
+"ETG.DE": {
+"name": "EnviTec Biogas AG",
+"country": "Germany",
+"isin": "DE000A0MVLS8",
+"industry": "Power Producers & Renewables"
+},
+"EUZ.DE": {
+"name": "Eckert & Ziegler Strahlen-und Medizinte AG",
+"country": "Germany",
+"isin": "DE0005659700",
+"industry": "Health Care Technology"
+},
+"EVD.DE": {
+"name": "CTS Eventim AG & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005470306",
+"industry": "Entertainment"
+},
+"EVK.DE": {
+"name": "Evonik Industries AG",
+"country": "Germany",
+"isin": "DE000EVNK013",
+"industry": "Chemicals"
+},
+"EVT.DE": {
+"name": "Evotec SE",
+"country": "Germany",
+"isin": "DE0005664809",
+"industry": "Pharmaceuticals"
+},
+"EWL.DE": {
+"name": "Edwards Lifesciences Corporation",
+"country": "United States",
+"isin": "US28176E1082",
+"industry": "Medical Devices & Supplies"
+},
+"EXL.DE": {
+"name": "Exasol AG",
+"country": "Germany",
+"isin": "DE000A0LR9G9",
+"industry": "Software"
+},
+"F3A.DE": {
+"name": "First Solar, Inc.",
+"country": "United States",
+"isin": "US3364331070",
+"industry": "Semiconductors & Chip Equipment"
+},
+"F3C.DE": {
+"name": "SFC Energy AG",
+"country": "Germany",
+"isin": "DE0007568578",
+"industry": "Electrical Equipment"
+},
+"FAA.DE": {
+"name": "Fabasoft AG",
+"country": "Austria",
+"isin": "AT0000785407",
+"industry": "Software"
+},
+"FAS.DE": {
+"name": "Fastenal Company",
+"country": "United States",
+"isin": "US3119001044",
+"industry": "Industrial Distribution & Rental"
+},
+"FB2A.DE": {
+"name": "Meta Platforms, Inc.",
+"country": "United States",
+"isin": "US30303M1027",
+"industry": "Internet Media & Services"
+},
+"FC9.DE": {
+"name": "FCR Immobilien AG",
+"country": "Germany",
+"isin": "DE000A1YC913",
+"industry": "Real Estate Development & Services"
+},
+"FDX.DE": {
+"name": "FedEx Corporation",
+"country": "United States",
+"isin": "US31428X1063",
+"industry": "Freight & Logistics"
+},
+"FEV.DE": {
+"name": "FORTEC Elektronik AG",
+"country": "Germany",
+"isin": "DE0005774103",
+"industry": "Electronic Components & Instruments"
+},
+"FIE.DE": {
+"name": "Fielmann Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005772206",
+"industry": "Specialty Retail"
+},
+"FIV.DE": {
+"name": "Fiserv, Inc.",
+"country": "United States",
+"isin": "US3377381088",
+"industry": "Payments & Specialty Finance"
+},
+"FMC1.DE": {
+"name": "Ford Motor Company",
+"country": "United States",
+"isin": "US3453708600",
+"industry": "Automobiles"
+},
+"FME.DE": {
+"name": "Fresenius Medical Care AG & Co. KGaA",
+"country": "Germany",
+"isin": "DE0005785802",
+"industry": "Health Care Providers"
+},
+"FMV.DE": {
+"name": "First Majestic Silver Corp.",
+"country": "Canada",
+"isin": "CA32076V1031",
+"industry": "Mining & Metals"
+},
+"FNTN.DE": {
+"name": "freenet AG",
+"country": "Germany",
+"isin": "DE000A0Z2ZZ5",
+"industry": "Fixed & Integrated Telecom"
+},
+"FO5.DE": {
+"name": "Fox Corporation Class A",
+"country": "United States",
+"isin": "US35137L1052",
+"industry": "Entertainment"
+},
+"FOO.DE": {
+"name": "Salesforce, Inc.",
+"country": "United States",
+"isin": "US79466L3024",
+"industry": "Software"
+},
+"FPE.DE": {
+"name": "Fuchs Petrolub SE",
+"country": "Germany",
+"isin": "DE000A3E5D56",
+"industry": "Chemicals"
+},
+"FPE3.DE": {
+"name": "Fuchs SE",
+"country": "Germany",
+"isin": "DE000A3E5D64",
+"industry": "Chemicals"
+},
+"FPMB.DE": {
+"name": "Freeport-McMoRan, Inc.",
+"country": "United States",
+"isin": "US35671D8570",
+"industry": "Mining & Metals"
+},
+"FQT.DE": {
+"name": "Frequentis AG",
+"country": "Austria",
+"isin": "ATFREQUENT09",
+"industry": "Networking & Communications Equipment"
+},
+"FRA.DE": {
+"name": "Fraport AG",
+"country": "Germany",
+"isin": "DE0005773303",
+"industry": "Freight & Logistics"
+},
+"FRE.DE": {
+"name": "Fresenius SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE000FRE5EN2",
+"industry": "Health Care Providers"
+},
+"FRS.DE": {
+"name": "Foris AG",
+"country": "Germany",
+"isin": "DE0005775803",
+"industry": "Consumer Lending"
+},
+"FTE.DE": {
+"name": "Orange S.A.",
+"country": "France",
+"isin": "FR0000133308",
+"industry": "Fixed & Integrated Telecom"
+},
+"FTK.DE": {
+"name": "flatexDEGIRO AG",
+"country": "Germany",
+"isin": "DE000FTG1111",
+"industry": "Capital Markets"
+},
+"FYB.DE": {
+"name": "Formycon AG",
+"country": "Germany",
+"isin": "DE000A1EWVY8",
+"industry": "Biotechnology"
+},
+"G1A.DE": {
+"name": "GEA Group Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006602006",
+"industry": "Machinery"
+},
+"G24.DE": {
+"name": "Scout24 AG",
+"country": "Germany",
+"isin": "DE000A12DM80",
+"industry": "Internet Media & Services"
+},
+"G6P0.DE": {
+"name": "Going Public Media Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE000A40KXC8",
+"industry": "Media"
+},
+"GBF.DE": {
+"name": "Bilfinger SE",
+"country": "Germany",
+"isin": "DE0005909006",
+"industry": "Construction & Engineering"
+},
+"GFG.DE": {
+"name": "Global Fashion Group S.A.",
+"country": "Luxembourg",
+"isin": "LU2010095458",
+"industry": "Specialty Retail"
+},
+"GFT.DE": {
+"name": "GFT Technologies SE",
+"country": "Germany",
+"isin": "DE0005800601",
+"industry": "IT Services"
+},
+"GIL.DE": {
+"name": "DMG MORI Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005878003",
+"industry": "Machinery"
+},
+"GIS.DE": {
+"name": "Gilead Sciences, Inc.",
+"country": "United States",
+"isin": "US3755581036",
+"industry": "Pharmaceuticals"
+},
+"GLJ.DE": {
+"name": "Grenke AG",
+"country": "Germany",
+"isin": "DE000A161N30",
+"industry": "Consumer Lending"
+},
+"GLO.DE": {
+"name": "Global Payments Inc.",
+"country": "United States",
+"isin": "US37940X1028",
+"industry": "Payments & Specialty Finance"
+},
+"GLW.DE": {
+"name": "Corning Inc",
+"country": "United States",
+"isin": "US2193501051",
+"industry": "Electronic Components & Instruments"
+},
+"GME.DE": {
+"name": "Geratherm Medical AG",
+"country": "Germany",
+"isin": "DE0005495626",
+"industry": "Medical Devices & Supplies"
+},
+"GMM.DE": {
+"name": "Grammer AG",
+"country": "Germany",
+"isin": "DE0005895403",
+"industry": "Auto Parts"
+},
+"GOB.DE": {
+"name": "Compagnie de Saint-Gobain S.A.",
+"country": "France",
+"isin": "FR0000125007",
+"industry": "Building Products"
+},
+"GOS.DE": {
+"name": "The Goldman Sachs Group, Inc.",
+"country": "United States",
+"isin": "US38141G1040",
+"industry": "Capital Markets"
+},
+"GRM.DE": {
+"name": "General Mills, Inc.",
+"country": "United States",
+"isin": "US3703341046",
+"industry": "Food Products"
+},
+"GS2C.DE": {
+"name": "GameStop Corp.",
+"country": "United States",
+"isin": "US36467W1099",
+"industry": "Specialty Retail"
+},
+"GSC1.DE": {
+"name": "Gesco AG",
+"country": "Germany",
+"isin": "DE000A1K0201",
+"industry": "Machinery"
+},
+"GTK.DE": {
+"name": "Tonkens Agrar AG",
+"country": "Germany",
+"isin": "DE000A1EMHE0",
+"industry": "Food Products"
+},
+"GTY.DE": {
+"name": "Gateway Real Estate AG",
+"country": "Germany",
+"isin": "DE000A0JJTG7",
+"industry": "Real Estate Development & Services"
+},
+"GUI.DE": {
+"name": "Diageo plc",
+"country": "United Kingdom",
+"isin": "GB0002374006",
+"industry": "Beverages"
+},
+"GXE.DE": {
+"name": "Lakefront Biotherapeutics",
+"country": "Belgium",
+"isin": "BE0003818359",
+"industry": "Biotechnology"
+},
+"GXI.DE": {
+"name": "Gerresheimer AG",
+"country": "Germany",
+"isin": "DE000A0LD6E6",
+"industry": "Medical Devices & Supplies"
+},
+"GYC.DE": {
+"name": "Grand City Properties SA",
+"country": "Luxembourg",
+"isin": "LU0775917882",
+"industry": "Real Estate Development & Services"
+},
+"GZF.DE": {
+"name": "Engie S.A.",
+"country": "France",
+"isin": "FR0010208488",
+"industry": "Multi-Utilities"
+},
+"H2A.DE": {
+"name": "H2APEX Group SCA",
+"country": "Luxembourg",
+"isin": "LU0472835155",
+"industry": "Electronic Components & Instruments"
+},
+"H2O.DE": {
+"name": "Enapter AG",
+"country": "Germany",
+"isin": "DE000A255G02",
+"industry": "Electrical Equipment"
+},
+"H9W.DE": {
+"name": "HWA AG",
+"country": "Germany",
+"isin": "DE000A0LR4P1",
+"industry": "Auto Parts"
+},
+"HABA.DE": {
+"name": "Hamborner REIT AG",
+"country": "Germany",
+"isin": "DE000A3H2333",
+"industry": "Diversified REITs"
+},
+"HAG.DE": {
+"name": "Hensoldt AG",
+"country": "Germany",
+"isin": "DE000HAG0005",
+"industry": "Aerospace & Defense"
+},
+"HAL.DE": {
+"name": "Halliburton Company",
+"country": "United States",
+"isin": "US4062161017",
+"industry": "Oilfield Services & Equipment"
+},
+"HAW.DE": {
+"name": "Hawesko Holding SE",
+"country": "Germany",
+"isin": "DE0006042708",
+"industry": "Beverages"
+},
+"HBC1.DE": {
+"name": "HSBC Holdings Plc",
+"country": "United Kingdom",
+"isin": "GB0005405286",
+"industry": "Banks"
+},
+"HBH.DE": {
+"name": "HORNBACH Holding AG & Co. KGaA",
+"country": "Germany",
+"isin": "DE0006083405",
+"industry": "Specialty Retail"
+},
+"HCL.DE": {
+"name": "Hecla Mining Company",
+"country": "United States",
+"isin": "US4227041062",
+"industry": "Mining & Metals"
+},
+"HDD.DE": {
+"name": "Heidelberger Druckmaschinen Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007314007",
+"industry": "Machinery"
+},
+"HDI.DE": {
+"name": "Home Depot, Inc.",
+"country": "United States",
+"isin": "US4370761029",
+"industry": "Specialty Retail"
+},
+"HEI.DE": {
+"name": "HeidelbergCement AG",
+"country": "Germany",
+"isin": "DE0006047004",
+"industry": "Building Materials"
+},
+"HEN.DE": {
+"name": "Henkel AG & Co. KGAA",
+"country": "Germany",
+"isin": "DE0006048408",
+"industry": "Household Products"
+},
+"HEN3.DE": {
+"name": "Henkel AG & Co. KGAA",
+"country": "Germany",
+"isin": "DE0006048432",
+"industry": "Household Products"
+},
+"HFF.DE": {
+"name": "The Hartford Financial Services Group, Inc.",
+"country": "United States",
+"isin": "US4165151048",
+"industry": "Insurance"
+},
+"HFG.DE": {
+"name": "HelloFresh SE",
+"country": "Germany",
+"isin": "DE000A161408",
+"industry": "General & Online Retail"
+},
+"HGEA.DE": {
+"name": "hGears AG",
+"country": "Germany",
+"isin": "DE000A3CMGN3",
+"industry": "Auto Parts"
+},
+"HI91.DE": {
+"name": "Hilton Worldwide Holdings Inc.",
+"country": "United States",
+"isin": "US43300A2033",
+"industry": "Hospitality & Leisure"
+},
+"HLAG.DE": {
+"name": "Hapag-Lloyd Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE000HLAG475",
+"industry": "Shipping"
+},
+"HLE.DE": {
+"name": "HELLA GmbH & Co. KGaA",
+"country": "Germany",
+"isin": "DE000A13SX22",
+"industry": "Auto Parts"
+},
+"HLG.DE": {
+"name": "Highlight Communications AG",
+"country": "Switzerland",
+"isin": "CH0006539198",
+"industry": "Entertainment"
+},
+"HMI.DE": {
+"name": "Hermes International Societe en commandite par actions",
+"country": "France",
+"isin": "FR0000052292",
+"industry": "Apparel & Luxury Goods"
+},
+"HMSB.DE": {
+"name": "H & M Hennes & Mauritz AB (publ)",
+"country": "Sweden",
+"isin": "SE0000106270",
+"industry": "Apparel & Luxury Goods"
+},
+"HMU.DE": {
+"name": "HMS Bergbau AG",
+"country": "Germany",
+"isin": "DE0006061104",
+"industry": "Mining & Metals"
+},
+"HNK1.DE": {
+"name": "Heineken N.V.",
+"country": "Netherlands",
+"isin": "NL0000009165",
+"industry": "Beverages"
+},
+"HNL.DE": {
+"name": "Hoenle AG",
+"country": "Germany",
+"isin": "DE0005157101",
+"industry": "Electrical Equipment"
+},
+"HNR1.DE": {
+"name": "Hannover Ruck SE",
+"country": "Germany",
+"isin": "DE0008402215",
+"industry": "Insurance"
+},
+"HOT.DE": {
+"name": "HOCHTIEF Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006070006",
+"industry": "Construction & Engineering"
+},
+"HP3A.DE": {
+"name": "Ringmetall SE",
+"country": "Germany",
+"isin": "DE000A3E5E55",
+"industry": "Machinery"
+},
+"HPHA.DE": {
+"name": "Heidelberg Pharma AG",
+"country": "Germany",
+"isin": "DE000A11QVV0",
+"industry": "Biotechnology"
+},
+"HRPK.DE": {
+"name": "7C Solarparken AG",
+"country": "Germany",
+"isin": "DE000A11QW68",
+"industry": "Power Producers & Renewables"
+},
+"HRS.DE": {
+"name": "L3Harris Technologies, Inc.",
+"country": "United States",
+"isin": "US5024311095",
+"industry": "Aerospace & Defense"
+},
+"HSY.DE": {
+"name": "The Hershey Company",
+"country": "United States",
+"isin": "US4278661081",
+"industry": "Food Products"
+},
+"HTG.DE": {
+"name": "HomeToGo SE",
+"country": "Luxembourg",
+"isin": "LU2290523658",
+"industry": "Internet Media & Services"
+},
+"HU3.DE": {
+"name": "Huntington Bancshares Incorporated",
+"country": "United States",
+"isin": "US4461501045",
+"industry": "Banks"
+},
+"HYQ.DE": {
+"name": "Hypoport SE",
+"country": "Germany",
+"isin": "DE0005493365",
+"industry": "Consumer Lending"
+},
+"IBE1.DE": {
+"name": "Iberdrola, S.A.",
+"country": "Spain",
+"isin": "ES0144580Y14",
+"industry": "Multi-Utilities"
+},
+"IBM.DE": {
+"name": "International Business Machines Corporation",
+"country": "United States",
+"isin": "US4592001014",
+"industry": "IT Services"
+},
+"IBU.DE": {
+"name": "IBU-tec advanced materials AG",
+"country": "Germany",
+"isin": "DE000A0XYHT5",
+"industry": "Chemicals"
+},
+"IC2.DE": {
+"name": "Intercontinental Exchange, Inc.",
+"country": "United States",
+"isin": "US45866F1049",
+"industry": "Capital Markets"
+},
+"IDP.DE": {
+"name": "Biogen Inc.",
+"country": "United States",
+"isin": "US09062X1037",
+"industry": "Pharmaceuticals"
+},
+"IES.DE": {
+"name": "Intesa Sanpaolo S.p.A.",
+"country": "Italy",
+"isin": "IT0000072618",
+"industry": "Banks"
+},
+"IFX.DE": {
+"name": "Infineon Technologies AG",
+"country": "Germany",
+"isin": "DE0006231004",
+"industry": "Semiconductors & Chip Equipment"
+},
+"IJ8.DE": {
+"name": "ITM Power Plc",
+"country": "United Kingdom",
+"isin": "GB00B0130H42",
+"industry": "Electrical Equipment"
+},
+"IK1.DE": {
+"name": "DraftKings Inc.",
+"country": "United States",
+"isin": "US26142V1052",
+"industry": "Hospitality & Leisure"
+},
+"ILM1.DE": {
+"name": "Medios AG",
+"country": "Germany",
+"isin": "DE000A1MMCC8",
+"industry": "Health Care Providers"
+},
+"ILT.DE": {
+"name": "Illinois Tool Works Inc.",
+"country": "United States",
+"isin": "US4523081093",
+"industry": "Machinery"
+},
+"ILU.DE": {
+"name": "Illumina, Inc.",
+"country": "United States",
+"isin": "US4523271090",
+"industry": "Life Science Tools"
+},
+"INH.DE": {
+"name": "INDUS Holding AG",
+"country": "Germany",
+"isin": "DE0006200108",
+"industry": "Conglomerates"
+},
+"INL.DE": {
+"name": "Intel Corporation",
+"country": "United States",
+"isin": "US4581401001",
+"industry": "Semiconductors & Chip Equipment"
+},
+"INN1.DE": {
+"name": "ING Groep N.V.",
+"country": "Netherlands",
+"isin": "NL0011821202",
+"industry": "Banks"
+},
+"INR.DE": {
+"name": "International Consolidated Airlines Group S.A.",
+"country": "United Kingdom",
+"isin": "ES0177542018",
+"industry": "Airlines"
+},
+"INS.DE": {
+"name": "Instone",
+"country": "Germany",
+"isin": "DE000A2NBX80",
+"industry": "Real Estate Development & Services"
+},
+"IOS.DE": {
+"name": "IONOS Group SE",
+"country": "Germany",
+"isin": "DE000A3E00M1",
+"industry": "IT Services"
+},
+"IPOK.DE": {
+"name": "SQD.AI Strategies AG",
+"country": "Germany",
+"isin": "DE000A254294",
+"industry": "Capital Markets"
+},
+"ISHA.DE": {
+"name": "Intershop Communications AG",
+"country": "Germany",
+"isin": "DE000A254211",
+"industry": "Software"
+},
+"ITB.DE": {
+"name": "Imperial Brands PLC",
+"country": "United Kingdom",
+"isin": "GB0004544929",
+"industry": "Tobacco"
+},
+"ITN.DE": {
+"name": "Intertainment AG",
+"country": "Germany",
+"isin": "DE0006223605",
+"industry": "Entertainment"
+},
+"ITU.DE": {
+"name": "Intuit Inc.",
+"country": "United States",
+"isin": "US4612021034",
+"industry": "Software"
+},
+"IUI1.DE": {
+"name": "Intuitive Surgical, Inc.",
+"country": "United States",
+"isin": "US46120E6023",
+"industry": "Medical Devices & Supplies"
+},
+"IUR.DE": {
+"name": "Kap AG",
+"country": "Germany",
+"isin": "DE0006208408",
+"industry": "Conglomerates"
+},
+"IVU.DE": {
+"name": "IVU Traffic Technologies AG",
+"country": "Germany",
+"isin": "DE0007448508",
+"industry": "Software"
+},
+"IX1.DE": {
+"name": "IDEXX Laboratories, Inc.",
+"country": "United States",
+"isin": "US45168D1046",
+"industry": "Medical Devices & Supplies"
+},
+"IXD1.DE": {
+"name": "Industria de Diseno Textil, S.A.",
+"country": "Spain",
+"isin": "ES0148396007",
+"industry": "Specialty Retail"
+},
+"IXX.DE": {
+"name": "init innovation in traffic systems SE",
+"country": "Germany",
+"isin": "DE0005759807",
+"industry": "IT Services"
+},
+"JDC.DE": {
+"name": "JDC Group AG",
+"country": "Germany",
+"isin": "DE000A0B9N37",
+"industry": "Capital Markets"
+},
+"JEN.DE": {
+"name": "Jenoptik AG",
+"country": "Germany",
+"isin": "DE000A2NB601",
+"industry": "Electronic Components & Instruments"
+},
+"JM2.DE": {
+"name": "J.M. Smucker Company",
+"country": "United States",
+"isin": "US8326964058",
+"industry": "Food Products"
+},
+"JNJ.DE": {
+"name": "Johnson & Johnson",
+"country": "United States",
+"isin": "US4781601046",
+"industry": "Pharmaceuticals"
+},
+"JST.DE": {
+"name": "JOST Werke AG",
+"country": "Germany",
+"isin": "DE000JST4000",
+"industry": "Machinery"
+},
+"JUN3.DE": {
+"name": "Jungheinrich Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006219934",
+"industry": "Machinery"
+},
+"KA8.DE": {
+"name": "Klassik Radio AG",
+"country": "Germany",
+"isin": "DE0007857476",
+"industry": "Media"
+},
+"KBX.DE": {
+"name": "Knorr-Bremse Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE000KBX1006",
+"industry": "Machinery"
+},
+"KEY.DE": {
+"name": "KeyCorp",
+"country": "United States",
+"isin": "US4932671088",
+"industry": "Banks"
+},
+"KFI1.DE": {
+"name": "Kingfisher plc",
+"country": "United Kingdom",
+"isin": "GB0033195214",
+"industry": "Specialty Retail"
+},
+"KGX.DE": {
+"name": "Kion Group AG",
+"country": "Germany",
+"isin": "DE000KGX8881",
+"industry": "Machinery"
+},
+"KHNZ.DE": {
+"name": "Kraft Heinz Company",
+"country": "United States",
+"isin": "US5007541064",
+"industry": "Food Products"
+},
+"KIN2.DE": {
+"name": "Kinross Gold Corporation",
+"country": "Canada",
+"isin": "CA4969024047",
+"industry": "Mining & Metals"
+},
+"KLA.DE": {
+"name": "KLA Corporation",
+"country": "United States",
+"isin": "US4824801009",
+"industry": "Semiconductors & Chip Equipment"
+},
+"KMY.DE": {
+"name": "Kimberly-Clark Corporation",
+"country": "United States",
+"isin": "US4943681035",
+"industry": "Household Products"
+},
+"KOG.DE": {
+"name": "The Kroger Co.",
+"country": "United States",
+"isin": "US5010441013",
+"industry": "Grocery & Drug Retail"
+},
+"KRN.DE": {
+"name": "Krones AG",
+"country": "Germany",
+"isin": "DE0006335003",
+"industry": "Machinery"
+},
+"KSB.DE": {
+"name": "KSB SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE0006292006",
+"industry": "Machinery"
+},
+"KSB3.DE": {
+"name": "KSB SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE0006292030",
+"industry": "Machinery"
+},
+"KSC.DE": {
+"name": "Kps AG",
+"country": "Germany",
+"isin": "DE000A1A6V48",
+"industry": "IT Services"
+},
+"KTA.DE": {
+"name": "Knaus Tabbert AG",
+"country": "Germany",
+"isin": "DE000A2YN504",
+"industry": "Automobiles"
+},
+"KTF.DE": {
+"name": "Mondelez International, Inc. Class A",
+"country": "United States",
+"isin": "US6092071058",
+"industry": "Food Products"
+},
+"KTN.DE": {
+"name": "Kontron AG",
+"country": "Austria",
+"isin": "AT0000A0E9W5",
+"industry": "IT Services"
+},
+"KWG.DE": {
+"name": "KHD Humboldt Wedag International AG",
+"country": "Germany",
+"isin": "DE0006578008",
+"industry": "Machinery"
+},
+"KWS.DE": {
+"name": "KWS SAAT SE & Co KGaA",
+"country": "Germany",
+"isin": "DE0007074007",
+"industry": "Food Products"
+},
+"LAR0.DE": {
+"name": "Lam Research Corporation",
+"country": "United States",
+"isin": "US5128073062",
+"industry": "Semiconductors & Chip Equipment"
+},
+"LCR.DE": {
+"name": "Las Vegas Sands Corp.",
+"country": "United States",
+"isin": "US5178341070",
+"industry": "Hospitality & Leisure"
+},
+"LEG.DE": {
+"name": "LEG Immobilien SE",
+"country": "Germany",
+"isin": "DE000LEG1110",
+"industry": "Real Estate Development & Services"
+},
+"LEI.DE": {
+"name": "Leifheit Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006464506",
+"industry": "Household Durables"
+},
+"LHA.DE": {
+"name": "Deutsche Lufthansa AG",
+"country": "Germany",
+"isin": "DE0008232125",
+"industry": "Airlines"
+},
+"LIK.DE": {
+"name": "LIMES Schlosskliniken AG",
+"country": "Germany",
+"isin": "DE000A0JDBC7",
+"industry": "Health Care Providers"
+},
+"LIN.DE": {
+"name": "Linde plc",
+"country": "United Kingdom",
+"isin": "IE000S9YS762",
+"industry": "Chemicals"
+},
+"LLD.DE": {
+"name": "Lloyds Banking Group plc",
+"country": "United Kingdom",
+"isin": "GB0008706128",
+"industry": "Banks"
+},
+"LLY.DE": {
+"name": "Eli Lilly and Company",
+"country": "United States",
+"isin": "US5324571083",
+"industry": "Pharmaceuticals"
+},
+"LMIA.DE": {
+"name": "Lion E-Mobility AG",
+"country": "Switzerland",
+"isin": "CH0560888270",
+"industry": "Electrical Equipment"
+},
+"LOM.DE": {
+"name": "Lockheed Martin Corporation",
+"country": "United States",
+"isin": "US5398301094",
+"industry": "Aerospace & Defense"
+},
+"LOR.DE": {
+"name": "L'Oreal S.A.",
+"country": "France",
+"isin": "FR0000120321",
+"industry": "Personal Care"
+},
+"LPK.DE": {
+"name": "Lpkf Laser & Electronics AG",
+"country": "Germany",
+"isin": "DE0006450000",
+"industry": "Machinery"
+},
+"LQAG.DE": {
+"name": "Laiqon AG",
+"country": "Germany",
+"isin": "DE000A12UP29",
+"industry": "Capital Markets"
+},
+"LRND.DE": {
+"name": "AnchorCore SE Class A",
+"country": "Luxembourg",
+"isin": "LU2358378979",
+"industry": "IT Services"
+},
+"LSX.DE": {
+"name": "LS telcom AG",
+"country": "Germany",
+"isin": "DE0005754402",
+"industry": "Fixed & Integrated Telecom"
+},
+"LU2.DE": {
+"name": "Lumentum Holdings Inc.",
+"country": "United States",
+"isin": "US55024U1097",
+"industry": "Networking & Communications Equipment"
+},
+"LUS1.DE": {
+"name": "Lang & Schwarz AG",
+"country": "Germany",
+"isin": "DE000LS1LUS9",
+"industry": "Capital Markets"
+},
+"LXS.DE": {
+"name": "LANXESS Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0005470405",
+"industry": "Chemicals"
+},
+"LY0.DE": {
+"name": "Lyft, Inc.",
+"country": "United States",
+"isin": "US55087P1049",
+"industry": "Rail & Road Transport"
+},
+"M12.DE": {
+"name": "M1 Kliniken AG",
+"country": "Germany",
+"isin": "DE000A0STSQ8",
+"industry": "Health Care Providers"
+},
+"M3B0.DE": {
+"name": "Pyramid AG",
+"country": "Germany",
+"isin": "DE000A41YDL0",
+"industry": "Capital Markets"
+},
+"M3V.DE": {
+"name": "MeVis Medical Solutions AG",
+"country": "Germany",
+"isin": "DE000A0LBFE4",
+"industry": "Health Care Providers"
+},
+"M4I.DE": {
+"name": "Mastercard Incorporated Class A",
+"country": "United States",
+"isin": "US57636Q1040",
+"industry": "Payments & Specialty Finance"
+},
+"M7U.DE": {
+"name": "Nynomic AG",
+"country": "Germany",
+"isin": "DE000A0MSN11",
+"industry": "Electronic Components & Instruments"
+},
+"MA10.DE": {
+"name": "Binect AG",
+"country": "Germany",
+"isin": "DE000A3H2135",
+"industry": "Software"
+},
+"MAK.DE": {
+"name": "MATERNUS-Kliniken AG",
+"country": "Germany",
+"isin": "DE0006044001",
+"industry": "Health Care Providers"
+},
+"MAQ.DE": {
+"name": "Marriott International, Inc. Class A",
+"country": "United States",
+"isin": "US5719032022",
+"industry": "Hospitality & Leisure"
+},
+"MBB.DE": {
+"name": "Mbb Se",
+"country": "Germany",
+"isin": "DE000A0ETBQ4",
+"industry": "Conglomerates"
+},
+"MBG.DE": {
+"name": "Mercedes-Benz Group AG",
+"country": "Germany",
+"isin": "DE0007100000",
+"industry": "Automobiles"
+},
+"MBK.DE": {
+"name": "MERKUR PRIVATBANK KGaA",
+"country": "Germany",
+"isin": "DE0008148206",
+"industry": "Banks"
+},
+"MBQ.DE": {
+"name": "Mobotix AG",
+"country": "Germany",
+"isin": "DE0005218309",
+"industry": "Electronic Components & Instruments"
+},
+"MCP.DE": {
+"name": "Microchip Technology Inc.",
+"country": "United States",
+"isin": "US5950171042",
+"industry": "Semiconductors & Chip Equipment"
+},
+"MDO.DE": {
+"name": "McDonald's Corporation",
+"country": "United States",
+"isin": "US5801351017",
+"industry": "Hospitality & Leisure"
+},
+"MED.DE": {
+"name": "MEDICLIN Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0006595101",
+"industry": "Health Care Providers"
+},
+"MHL.DE": {
+"name": "S&P Global Inc.",
+"country": "United States",
+"isin": "US78409V1044",
+"industry": "Capital Markets"
+},
+"MLB1.DE": {
+"name": "MercadoLibre, Inc.",
+"country": "Uruguay",
+"isin": "US58733R1023",
+"industry": "General & Online Retail"
+},
+"MLL.DE": {
+"name": "Mueller - Die lila Logistik SE",
+"country": "Germany",
+"isin": "DE0006214687",
+"industry": "Freight & Logistics"
+},
+"MLP.DE": {
+"name": "MLP SE",
+"country": "Germany",
+"isin": "DE0006569908",
+"industry": "Capital Markets"
+},
+"MMM.DE": {
+"name": "3M Company",
+"country": "United States",
+"isin": "US88579Y1010",
+"industry": "Conglomerates"
+},
+"MOH.DE": {
+"name": "LVMH Moët Hennessy - Louis Vuitton, Societe Europeenne",
+"country": "France",
+"isin": "FR0000121014",
+"industry": "Apparel & Luxury Goods"
+},
+"MPCG.DE": {
+"name": "MPC Oceanic Group AG",
+"country": "Germany",
+"isin": "DE000A1TNWJ4",
+"industry": "Capital Markets"
+},
+"MPN.DE": {
+"name": "Marathon Petroleum Corporation",
+"country": "United States",
+"isin": "US56585A1025",
+"industry": "Oil, Gas & Fuels"
+},
+"MRK.DE": {
+"name": "MERCK Kommanditgesellschaft auf Aktien",
+"country": "Germany",
+"isin": "DE0006599905",
+"industry": "Pharmaceuticals"
+},
+"MRX.DE": {
+"name": "Mister Spex SE",
+"country": "Germany",
+"isin": "DE000A3CSAE2",
+"industry": "Specialty Retail"
+},
+"MS1.DE": {
+"name": "Marley Spoon Group SE",
+"country": "Luxembourg",
+"isin": "LU2380748603",
+"industry": "Grocery & Drug Retail"
+},
+"MSAG.DE": {
+"name": "MS Industrie AG",
+"country": "Germany",
+"isin": "DE0005855183",
+"industry": "Professional Services"
+},
+"MSF.DE": {
+"name": "Microsoft Corporation",
+"country": "United States",
+"isin": "US5949181045",
+"industry": "Software"
+},
+"MTE.DE": {
+"name": "Micron Technology, Inc.",
+"country": "United States",
+"isin": "US5951121038",
+"industry": "Semiconductors & Chip Equipment"
+},
+"MTLA.DE": {
+"name": "Motorola Solutions, Inc.",
+"country": "United States",
+"isin": "US6200763075",
+"industry": "Networking & Communications Equipment"
+},
+"MTO.DE": {
+"name": "Mettler-Toledo International, Inc.",
+"country": "United States",
+"isin": "US5926881054",
+"industry": "Life Science Tools"
+},
+"MTX.DE": {
+"name": "MTU Aero Engines AG",
+"country": "Germany",
+"isin": "DE000A0D9PT0",
+"industry": "Aerospace & Defense"
+},
+"MUB.DE": {
+"name": "Mühlbauer Holding AG",
+"country": "Germany",
+"isin": "DE0006627201",
+"industry": "Machinery"
+},
+"MULT.DE": {
+"name": "Multitude AG",
+"country": "Switzerland",
+"isin": "CH1398992755",
+"industry": "Consumer Lending"
+},
+"MUM.DE": {
+"name": "Mensch und Maschine Software SE",
+"country": "Germany",
+"isin": "DE0006580806",
+"industry": "Software"
+},
+"MUV2.DE": {
+"name": "Munchener Ruckversicherungs-Gesellschaft Aktiengesellschaft in Munchen",
+"country": "Germany",
+"isin": "DE0008430026",
+"industry": "Insurance"
+},
+"MUX.DE": {
+"name": "Mutares SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE000A2NB650",
+"industry": "Capital Markets"
+},
+"MVV1.DE": {
+"name": "MVV Energie AG",
+"country": "Germany",
+"isin": "DE000A0H52F5",
+"industry": "Multi-Utilities"
+},
+"MWB0.DE": {
+"name": "mwb fairtrade Wertpapierhandelsbank AG",
+"country": "Germany",
+"isin": "DE000A3EYLC7",
+"industry": "Capital Markets"
+},
+"MWZ.DE": {
+"name": "MetLife, Inc.",
+"country": "United States",
+"isin": "US59156R1086",
+"industry": "Insurance"
+},
+"MX4A.DE": {
+"name": "CME Group Inc.",
+"country": "United States",
+"isin": "US12572Q1058",
+"industry": "Capital Markets"
+},
+"MXHN.DE": {
+"name": "MAX Automation SE",
+"country": "Germany",
+"isin": "DE000A2DA588",
+"industry": "Machinery"
+},
+"MZX.DE": {
+"name": "Masterflex SE",
+"country": "Germany",
+"isin": "DE0005492938",
+"industry": "Chemicals"
+},
+"N4G0.DE": {
+"name": "The NAGA Group AG",
+"country": "Germany",
+"isin": "DE000A41YCM0",
+"industry": "Professional Services"
+},
+"N7T.DE": {
+"name": "Nutrien Ltd.",
+"country": "Canada",
+"isin": "CA67077M1086",
+"industry": "Chemicals"
+},
+"NA9.DE": {
+"name": "Nagarro SE",
+"country": "Germany",
+"isin": "DE000A3H2200",
+"industry": "IT Services"
+},
+"NAQ.DE": {
+"name": "Nasdaq, Inc.",
+"country": "United States",
+"isin": "US6311031081",
+"industry": "Capital Markets"
+},
+"NBG6.DE": {
+"name": "NURNBERGER Beteiligungs-AG",
+"country": "Germany",
+"isin": "DE0008435967",
+"industry": "Insurance"
+},
+"NC5A.DE": {
+"name": "NorCom Information Technology GmbH & Co. KGaA",
+"country": "Germany",
+"isin": "DE000A12UP37",
+"industry": "Software"
+},
+"NCB.DE": {
+"name": "Bank of America Corporation",
+"country": "United States",
+"isin": "US0605051046",
+"industry": "Banks"
+},
+"NCH2.DE": {
+"name": "Thyssenkrupp Nucera AG & Co KGaa",
+"country": "Germany",
+"isin": "DE000NCA0001",
+"industry": "Construction & Engineering"
+},
+"NDA.DE": {
+"name": "Aurubis AG",
+"country": "Germany",
+"isin": "DE0006766504",
+"industry": "Mining & Metals"
+},
+"NDX1.DE": {
+"name": "Nordex SE",
+"country": "Germany",
+"isin": "DE000A0D6554",
+"industry": "Machinery"
+},
+"NEM.DE": {
+"name": "Nemetschek SE",
+"country": "Germany",
+"isin": "DE0006452907",
+"industry": "Software"
+},
+"NF4.DE": {
+"name": "Netfonds AG",
+"country": "Germany",
+"isin": "DE000A1MME74",
+"industry": "Capital Markets"
+},
+"NFC.DE": {
+"name": "Netflix, Inc.",
+"country": "United States",
+"isin": "US64110L1061",
+"industry": "Entertainment"
+},
+"NFN.DE": {
+"name": "NFON AG",
+"country": "Germany",
+"isin": "DE000A0N4N52",
+"industry": "Software"
+},
+"NFS.DE": {
+"name": "Norfolk Southern Corporation",
+"country": "United States",
+"isin": "US6558441084",
+"industry": "Rail & Road Transport"
+},
+"NGL0.DE": {
+"name": "Anglo American plc",
+"country": "United Kingdom",
+"isin": "GB00BTK05J60",
+"industry": "Mining & Metals"
+},
+"NKE.DE": {
+"name": "Nike, Inc.",
+"country": "United States",
+"isin": "US6541061031",
+"industry": "Apparel & Luxury Goods"
+},
+"NMM.DE": {
+"name": "Newmont Corporation",
+"country": "United States",
+"isin": "US6516391066",
+"industry": "Mining & Metals"
+},
+"NN6.DE": {
+"name": "NanoRepro AG",
+"country": "Germany",
+"isin": "DE0006577109",
+"industry": "Biotechnology"
+},
+"NNGF.DE": {
+"name": "National Grid plc",
+"country": "United Kingdom",
+"isin": "GB00BDR05C01",
+"industry": "Electric Utilities"
+},
+"NOA3.DE": {
+"name": "Nokia Corp.",
+"country": "Finland",
+"isin": "FI0009000681",
+"industry": "Networking & Communications Equipment"
+},
+"NOEJ.DE": {
+"name": "NORMA Group SE",
+"country": "Germany",
+"isin": "DE000A1H8BV3",
+"industry": "Machinery"
+},
+"NOV.DE": {
+"name": "Novo Nordisk A/S",
+"country": "Denmark",
+"isin": "DK0062498333",
+"industry": "Pharmaceuticals"
+},
+"NP5.DE": {
+"name": "Newron Pharmaceuticals S.p.A.",
+"country": "Italy",
+"isin": "IT0004147952",
+"industry": "Biotechnology"
+},
+"NRA.DE": {
+"name": "NRG Energy, Inc.",
+"country": "United States",
+"isin": "US6293775085",
+"industry": "Power Producers & Renewables"
+},
+"NRN.DE": {
+"name": "Xcel Energy Inc.",
+"country": "United States",
+"isin": "US98389B1008",
+"industry": "Electric Utilities"
+},
+"NTA.DE": {
+"name": "NetApp, Inc.",
+"country": "United States",
+"isin": "US64110D1046",
+"industry": "Computers & Hardware"
+},
+"NTG.DE": {
+"name": "Nabaltec AG",
+"country": "Germany",
+"isin": "DE000A0KPPR7",
+"industry": "Chemicals"
+},
+"NTH.DE": {
+"name": "Northrop Grumman Corp.",
+"country": "United States",
+"isin": "US6668071029",
+"industry": "Aerospace & Defense"
+},
+"NVD.DE": {
+"name": "NVIDIA Corporation",
+"country": "United States",
+"isin": "US67066G1040",
+"industry": "Semiconductors & Chip Equipment"
+},
+"NVJP.DE": {
+"name": "Umicore S.A.",
+"country": "Belgium",
+"isin": "BE0974320526",
+"industry": "Chemicals"
+},
+"NVM.DE": {
+"name": "Novem Group S.A.",
+"country": "Luxembourg",
+"isin": "LU2356314745",
+"industry": "Auto Parts"
+},
+"NWT.DE": {
+"name": "Wells Fargo & Company",
+"country": "United States",
+"isin": "US9497461015",
+"industry": "Banks"
+},
+"O3P.DE": {
+"name": "Oesterreichische Post AG",
+"country": "Austria",
+"isin": "AT0000APOST4",
+"industry": "Freight & Logistics"
+},
+"O4B.DE": {
+"name": "OVB Holding AG",
+"country": "Germany",
+"isin": "DE0006286560",
+"industry": "Capital Markets"
+},
+"O5G.DE": {
+"name": "CPI Property Group S.A.",
+"country": "Luxembourg",
+"isin": "LU0251710041",
+"industry": "Real Estate Development & Services"
+},
+"OBS.DE": {
+"name": "Orbis AG",
+"country": "Germany",
+"isin": "DE0005228779",
+"industry": "IT Services"
+},
+"OCN.DE": {
+"name": "Omnicom Group Inc.",
+"country": "United States",
+"isin": "US6819191064",
+"industry": "Media"
+},
+"OEWA.DE": {
+"name": "Verbund AG",
+"country": "Austria",
+"isin": "AT0000746409",
+"industry": "Electric Utilities"
+},
+"OHB.DE": {
+"name": "OHB SE",
+"country": "Germany",
+"isin": "DE0005936124",
+"industry": "Aerospace & Defense"
+},
+"OMV.DE": {
+"name": "OMV Aktiengesellschaft",
+"country": "Austria",
+"isin": "AT0000743059",
+"industry": "Oil, Gas & Fuels"
+},
+"OPC.DE": {
+"name": "Occidental Petroleum Corporatio",
+"country": "United States",
+"isin": "US6745991058",
+"industry": "Oil, Gas & Fuels"
+},
+"ORC.DE": {
+"name": "Oracle Corporation",
+"country": "United States",
+"isin": "US68389X1054",
+"industry": "Software"
+},
+"OYC.DE": {
+"name": "Delta Air Lines, Inc.",
+"country": "United States",
+"isin": "US2473617023",
+"industry": "Airlines"
+},
+"P4O.DE": {
+"name": "Plan Optik AG",
+"country": "Germany",
+"isin": "DE000A0HGQS8",
+"industry": "Electronic Components & Instruments"
+},
+"P7V.DE": {
+"name": "Photon Energy N.V.",
+"country": "Netherlands",
+"isin": "NL0010391108",
+"industry": "Power Producers & Renewables"
+},
+"P911.DE": {
+"name": "Dr. Ing. h.c. F. Porsche AG",
+"country": "Germany",
+"isin": "DE000PAG9113",
+"industry": "Automobiles"
+},
+"PA9.DE": {
+"name": "Travelers Companies, Inc.",
+"country": "United States",
+"isin": "US89417E1091",
+"industry": "Insurance"
+},
+"PAE.DE": {
+"name": "PACCAR Inc",
+"country": "United States",
+"isin": "US6937181088",
+"industry": "Machinery"
+},
+"PAH3.DE": {
+"name": "Porsche Automobil Holding SE",
+"country": "Germany",
+"isin": "DE000PAH0038",
+"industry": "Automobiles"
+},
+"PAR.DE": {
+"name": "Parker-Hannifin Corporation",
+"country": "United States",
+"isin": "US7010941042",
+"industry": "Machinery"
+},
+"PAT.DE": {
+"name": "Patrizia Se",
+"country": "Germany",
+"isin": "DE000PAT1AG3",
+"industry": "Real Estate Development & Services"
+},
+"PBB.DE": {
+"name": "Deutsche Pfandbriefbank AG",
+"country": "Germany",
+"isin": "DE0008019001",
+"industry": "Mortgage Finance"
+},
+"PCE1.DE": {
+"name": "Booking Holdings Inc.",
+"country": "United States",
+"isin": "US09857L1089",
+"industry": "Hospitality & Leisure"
+},
+"PCG.DE": {
+"name": "PG&E Corporation",
+"country": "United States",
+"isin": "US69331C1080",
+"industry": "Electric Utilities"
+},
+"PCX.DE": {
+"name": "Paychex, Inc.",
+"country": "United States",
+"isin": "US7043261079",
+"industry": "Professional Services"
+},
+"PCZ.DE": {
+"name": "ProCredit Holding AG",
+"country": "Germany",
+"isin": "DE0006223407",
+"industry": "Banks"
+},
+"PDA0.DE": {
+"name": "Pro Dv AG",
+"country": "Germany",
+"isin": "DE000A4096T1",
+"industry": "IT Services"
+},
+"PEO.DE": {
+"name": "Exelon Corporation",
+"country": "United States",
+"isin": "US30161N1019",
+"industry": "Multi-Utilities"
+},
+"PEP.DE": {
+"name": "PepsiCo, Inc.",
+"country": "United States",
+"isin": "US7134481081",
+"industry": "Beverages"
+},
+"PER.DE": {
+"name": "Pernod Ricard SA",
+"country": "France",
+"isin": "FR0000120693",
+"industry": "Beverages"
+},
+"PES.DE": {
+"name": "Pearson plc",
+"country": "United Kingdom",
+"isin": "GB0006776081",
+"industry": "Consumer Services"
+},
+"PFE.DE": {
+"name": "Pfizer, Inc.",
+"country": "United States",
+"isin": "US7170811035",
+"industry": "Pharmaceuticals"
+},
+"PFV.DE": {
+"name": "Pfeiffer Vacuum Technology AG",
+"country": "Germany",
+"isin": "DE0006916604",
+"industry": "Machinery"
+},
+"PHI1.DE": {
+"name": "Koninklijke Philips N.V.",
+"country": "Netherlands",
+"isin": "NL0000009538",
+"industry": "Medical Devices & Supplies"
+},
+"PHM7.DE": {
+"name": "Altria Group, Inc.",
+"country": "United States",
+"isin": "US02209S1033",
+"industry": "Tobacco"
+},
+"PLL.DE": {
+"name": "Prudential Financial, Inc.",
+"country": "United States",
+"isin": "US7443201022",
+"industry": "Insurance"
+},
+"PLUN.DE": {
+"name": "Plug Power Inc.",
+"country": "United States",
+"isin": "US72919P2020",
+"industry": "Electrical Equipment"
+},
+"PMTA.DE": {
+"name": "PTC Inc.",
+"country": "United States",
+"isin": "US69370C1009",
+"industry": "Software"
+},
+"PNE3.DE": {
+"name": "PNE AG",
+"country": "Germany",
+"isin": "DE000A0JBPG2",
+"industry": "Power Producers & Renewables"
+},
+"PNP.DE": {
+"name": "The PNC Financial Services Group, Inc.",
+"country": "United States",
+"isin": "US6934751057",
+"industry": "Banks"
+},
+"PP9.DE": {
+"name": "PPL Corporation",
+"country": "United States",
+"isin": "US69351T1060",
+"industry": "Electric Utilities"
+},
+"PPX.DE": {
+"name": "Kering SA",
+"country": "France",
+"isin": "FR0000121485",
+"industry": "Apparel & Luxury Goods"
+},
+"PRG.DE": {
+"name": "The Procter & Gamble Company",
+"country": "United States",
+"isin": "US7427181091",
+"industry": "Household Products"
+},
+"PRL.DE": {
+"name": "Ralph Lauren Corporation Class A",
+"country": "United States",
+"isin": "US7512121010",
+"industry": "Apparel & Luxury Goods"
+},
+"PRU.DE": {
+"name": "Prudential plc",
+"country": "United Kingdom",
+"isin": "GB0007099541",
+"industry": "Insurance"
+},
+"PSE.DE": {
+"name": "Public Service Enterprise Group Inc",
+"country": "United States",
+"isin": "US7445731067",
+"industry": "Multi-Utilities"
+},
+"PSM.DE": {
+"name": "ProSiebenSat.1 Media SE",
+"country": "Germany",
+"isin": "DE000PSM7770",
+"industry": "Media"
+},
+"PTX.DE": {
+"name": "Palantir Technologies Inc. Class A",
+"country": "United States",
+"isin": "US69608A1088",
+"industry": "Software"
+},
+"PUM.DE": {
+"name": "PUMA Se",
+"country": "Germany",
+"isin": "DE0006969603",
+"industry": "Apparel & Luxury Goods"
+},
+"PWO.DE": {
+"name": "PWO AG",
+"country": "Germany",
+"isin": "DE0006968001",
+"industry": "Auto Parts"
+},
+"PZS.DE": {
+"name": "Scherzer & Co. AG",
+"country": "Germany",
+"isin": "DE0006942808",
+"industry": "Capital Markets"
+},
+"QB7.DE": {
+"name": "Quirin Privatbank AG",
+"country": "Germany",
+"isin": "DE0005202303",
+"industry": "Banks"
+},
+"QBY0.DE": {
+"name": "q.beyond AG",
+"country": "Germany",
+"isin": "DE000A41YDG0",
+"industry": "IT Services"
+},
+"QCI.DE": {
+"name": "QUALCOMM Incorporated",
+"country": "United States",
+"isin": "US7475251036",
+"industry": "Semiconductors & Chip Equipment"
+},
+"QIA.DE": {
+"name": "Qiagen N.V.",
+"country": "Netherlands",
+"isin": "NL0015002SN0",
+"industry": "Biotechnology"
+},
+"QTS.DE": {
+"name": "IQVIA Holdings Inc",
+"country": "United States",
+"isin": "US46266C1053",
+"industry": "Life Science Tools"
+},
+"R3NK.DE": {
+"name": "RENK Group AG",
+"country": "Germany",
+"isin": "DE000RENK730",
+"industry": "Aerospace & Defense"
+},
+"R66.DE": {
+"name": "Phillips 66",
+"country": "United States",
+"isin": "US7185461040",
+"industry": "Oil, Gas & Fuels"
+},
+"RAA.DE": {
+"name": "RATIONAL Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007010803",
+"industry": "Machinery"
+},
+"RAW.DE": {
+"name": "Raiffeisen Bank International AG",
+"country": "Austria",
+"isin": "AT0000606306",
+"industry": "Banks"
+},
+"RCMN.DE": {
+"name": "RCM Beteiligungs AG",
+"country": "Germany",
+"isin": "DE000A1RFMY4",
+"industry": "Real Estate Development & Services"
+},
+"RDC.DE": {
+"name": "Redcare Pharmacy N.V.",
+"country": "Netherlands",
+"isin": "NL0012044747",
+"industry": "Health Care Providers"
+},
+"RDEB.DE": {
+"name": "RELX Plc",
+"country": "United Kingdom",
+"isin": "GB00B2B0DG97",
+"industry": "Professional Services"
+},
+"REP.DE": {
+"name": "Repsol S.A.",
+"country": "Spain",
+"isin": "ES0173516115",
+"industry": "Oil, Gas & Fuels"
+},
+"RGO.DE": {
+"name": "Regeneron Pharmaceuticals, Inc.",
+"country": "United States",
+"isin": "US75886F1075",
+"industry": "Biotechnology"
+},
+"RHK.DE": {
+"name": "RHÖN-KLINIKUM Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007042301",
+"industry": "Health Care Providers"
+},
+"RHM.DE": {
+"name": "Rheinmetall AG",
+"country": "Germany",
+"isin": "DE0007030009",
+"industry": "Aerospace & Defense"
+},
+"RIO1.DE": {
+"name": "Rio Tinto plc",
+"country": "United Kingdom",
+"isin": "GB0007188757",
+"industry": "Mining & Metals"
+},
+"RN7.DE": {
+"name": "Regions Financial Corporation",
+"country": "United States",
+"isin": "US7591EP1005",
+"industry": "Banks"
+},
+"RNL.DE": {
+"name": "Renault SA",
+"country": "France",
+"isin": "FR0000131906",
+"industry": "Automobiles"
+},
+"RRTL.DE": {
+"name": "RTL Group S.A.",
+"country": "Luxembourg",
+"isin": "LU0061462528",
+"industry": "Media"
+},
+"RRU.DE": {
+"name": "Rolls-Royce Holdings plc",
+"country": "United Kingdom",
+"isin": "GB00B63H8491",
+"industry": "Aerospace & Defense"
+},
+"RSL2.DE": {
+"name": "R. Stahl AG",
+"country": "Germany",
+"isin": "DE000A1PHBB5",
+"industry": "Electrical Equipment"
+},
+"RSO.DE": {
+"name": "Ross Stores, Inc.",
+"country": "United States",
+"isin": "US7782961038",
+"industry": "Specialty Retail"
+},
+"RTC.DE": {
+"name": "RealTech AG",
+"country": "Germany",
+"isin": "DE0007008906",
+"industry": "IT Services"
+},
+"RWE.DE": {
+"name": "RWE Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007037129",
+"industry": "Multi-Utilities"
+},
+"RWL.DE": {
+"name": "Rockwell Automation, Inc.",
+"country": "United States",
+"isin": "US7739031091",
+"industry": "Electrical Equipment"
+},
+"RY4C.DE": {
+"name": "Ryanair Holdings plc",
+"country": "Ireland",
+"isin": "IE00BYTBXV33",
+"industry": "Airlines"
+},
+"S188.DE": {
+"name": "SMT Scharf AG",
+"country": "Germany",
+"isin": "DE000A3DRAE2",
+"industry": "Machinery"
+},
+"S92.DE": {
+"name": "SMA Solar Technology AG",
+"country": "Germany",
+"isin": "DE000A0DJ6J9",
+"industry": "Electrical Equipment"
+},
+"SAP.DE": {
+"name": "SAP SE",
+"country": "Germany",
+"isin": "DE0007164600",
+"industry": "Software"
+},
+"SAX.DE": {
+"name": "Ströer SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE0007493991",
+"industry": "Media"
+},
+"SB1.DE": {
+"name": "Smartbroker Holding AG",
+"country": "Germany",
+"isin": "DE000A2GS609",
+"industry": "Capital Markets"
+},
+"SBS.DE": {
+"name": "Stratec SE",
+"country": "Germany",
+"isin": "DE000STRA555",
+"industry": "Medical Devices & Supplies"
+},
+"SBX.DE": {
+"name": "SynBiotic SE",
+"country": "Germany",
+"isin": "DE000A3E5A59",
+"industry": "Pharmaceuticals"
+},
+"SCE.DE": {
+"name": "Schweizer Electronic AG",
+"country": "Germany",
+"isin": "DE0005156236",
+"industry": "Electronic Components & Instruments"
+},
+"SCT.DE": {
+"name": "SSE plc",
+"country": "United Kingdom",
+"isin": "GB0007908733",
+"industry": "Multi-Utilities"
+},
+"SDF.DE": {
+"name": "K+S Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE000KSAG888",
+"industry": "Chemicals"
+},
+"SE4.DE": {
+"name": "Sempra Energy",
+"country": "United States",
+"isin": "US8168511090",
+"industry": "Multi-Utilities"
+},
+"SF3.DE": {
+"name": "STS Group AG",
+"country": "Germany",
+"isin": "DE000A1TNU68",
+"industry": "Auto Parts"
+},
+"SFE.DE": {
+"name": "Synchrony Financial",
+"country": "United States",
+"isin": "US87165B1035",
+"industry": "Consumer Lending"
+},
+"SFQ.DE": {
+"name": "SAF-Holland SE",
+"country": "Germany",
+"isin": "DE000SAFH001",
+"industry": "Auto Parts"
+},
+"SGE.DE": {
+"name": "Société Générale S.A.",
+"country": "France",
+"isin": "FR0000130809",
+"industry": "Banks"
+},
+"SGL.DE": {
+"name": "SGL Carbon SE",
+"country": "Germany",
+"isin": "DE0007235301",
+"industry": "Chemicals"
+},
+"SGM.DE": {
+"name": "STMicroelectronics N.V.",
+"country": "Switzerland",
+"isin": "NL0000226223",
+"industry": "Semiconductors & Chip Equipment"
+},
+"SHA0.DE": {
+"name": "Schaeffler AG",
+"country": "Germany",
+"isin": "DE000SHA0100",
+"industry": "Auto Parts"
+},
+"SHF.DE": {
+"name": "SNP Schneider-Neureither & Partner SE",
+"country": "Germany",
+"isin": "DE0007203705",
+"industry": "Software"
+},
+"SHL.DE": {
+"name": "Siemens Healthineers AG",
+"country": "Germany",
+"isin": "DE000SHL1006",
+"industry": "Medical Devices & Supplies"
+},
+"SIE.DE": {
+"name": "Siemens Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007236101",
+"industry": "Machinery"
+},
+"SII.DE": {
+"name": "Silver Wheaton Corp.",
+"country": "Canada",
+"isin": "CA9628791027",
+"industry": "Mining & Metals"
+},
+"SIS.DE": {
+"name": "First Sensor AG",
+"country": "Germany",
+"isin": "DE0007201907",
+"industry": "Electronic Components & Instruments"
+},
+"SIX2.DE": {
+"name": "Sixt SE",
+"country": "Germany",
+"isin": "DE0007231326",
+"industry": "Commercial Services"
+},
+"SIX3.DE": {
+"name": "Sixt SE",
+"country": "Germany",
+"isin": "DE0007231334",
+"industry": "Commercial Services"
+},
+"SJ3.DE": {
+"name": "Sherwin-Williams Company",
+"country": "United States",
+"isin": "US8243481061",
+"industry": "Chemicals"
+},
+"SJJ.DE": {
+"name": "Serviceware SE",
+"country": "Germany",
+"isin": "DE000A2G8X31",
+"industry": "Software"
+},
+"SKB.DE": {
+"name": "Koenig & Bauer AG",
+"country": "Germany",
+"isin": "DE0007193500",
+"industry": "Machinery"
+},
+"SLL.DE": {
+"name": "SBO AG",
+"country": "Austria",
+"isin": "AT0000946652",
+"industry": "Capital Markets"
+},
+"SLSA.DE": {
+"name": "Solutiance AG",
+"country": "Germany",
+"isin": "DE000A32VN59",
+"industry": "Software"
+},
+"SLYG.DE": {
+"name": "Shelly Group SE",
+"country": "Bulgaria",
+"isin": "BG1100003166",
+"industry": "Electronic Components & Instruments"
+},
+"SMHN.DE": {
+"name": "SUSS MicroTec SE",
+"country": "Germany",
+"isin": "DE000A1K0235",
+"industry": "Semiconductors & Chip Equipment"
+},
+"SMWN.DE": {
+"name": "SM Wirtschaftsberatungs AG",
+"country": "Germany",
+"isin": "DE000A1RFMZ1",
+"industry": "Real Estate Development & Services"
+},
+"SND.DE": {
+"name": "Schneider Electric S.E.",
+"country": "France",
+"isin": "FR0000121972",
+"industry": "Electrical Equipment"
+},
+"SNG.DE": {
+"name": "Singulus Technologies AG",
+"country": "Germany",
+"isin": "DE000A1681X5",
+"industry": "Machinery"
+},
+"SNW.DE": {
+"name": "Sanofi",
+"country": "France",
+"isin": "FR0000120578",
+"industry": "Pharmaceuticals"
+},
+"SOBA.DE": {
+"name": "AT&T Inc.",
+"country": "United States",
+"isin": "US00206R1023",
+"industry": "Fixed & Integrated Telecom"
+},
+"SOT.DE": {
+"name": "Southern Company",
+"country": "United States",
+"isin": "US8425871071",
+"industry": "Electric Utilities"
+},
+"SPG.DE": {
+"name": "Springer Nature AG & Co KGaA",
+"country": "Germany",
+"isin": "DE000SPG1003",
+"industry": "Media"
+},
+"SQ3.DE": {
+"name": "Block Inc.",
+"country": "United States",
+"isin": "US8522341036",
+"industry": "Payments & Specialty Finance"
+},
+"SQU.DE": {
+"name": "Vinci S.A.",
+"country": "France",
+"isin": "FR0000125486",
+"industry": "Construction & Engineering"
+},
+"SRB.DE": {
+"name": "Starbucks Corporation",
+"country": "United States",
+"isin": "US8552441094",
+"industry": "Hospitality & Leisure"
+},
+"SRT.DE": {
+"name": "Sartorius Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007165607",
+"industry": "Life Science Tools"
+},
+"SRT3.DE": {
+"name": "Sartorius Aktiengesellschaft",
+"country": "Germany",
+"isin": "DE0007165631",
+"industry": "Life Science Tools"
+},
+"ST5.DE": {
+"name": "Steico SE",
+"country": "Germany",
+"isin": "DE000A0LR936",
+"industry": "Paper & Wood Products"
+},
+"STM.DE": {
+"name": "Stabilus S.A.",
+"country": "Luxembourg",
+"isin": "DE000STAB1L8",
+"industry": "Machinery"
+},
+"STO3.DE": {
+"name": "Sto SE & Co. KGaA",
+"country": "Germany",
+"isin": "DE0007274136",
+"industry": "Building Products"
+},
+"SUR.DE": {
+"name": "Surteco Group SE",
+"country": "Germany",
+"isin": "DE0005176903",
+"industry": "Paper & Wood Products"
+},
+"SVE.DE": {
+"name": "Shareholder Value Beteiligungen AG",
+"country": "Germany",
+"isin": "DE000A168205",
+"industry": "Capital Markets"
+},
+"SWA.DE": {
+"name": "Schloss Wachenheim AG",
+"country": "Germany",
+"isin": "DE0007229007",
+"industry": "Beverages"
+},
+"SWG.DE": {
+"name": "The Charles Schwab Corporation",
+"country": "United States",
+"isin": "US8085131055",
+"industry": "Capital Markets"
+},
+"SY1.DE": {
+"name": "Symrise AG",
+"country": "Germany",
+"isin": "DE000SYM9999",
+"industry": "Chemicals"
+},
+"SYK.DE": {
+"name": "Stryker Corporation",
+"country": "United States",
+"isin": "US8636671013",
+"industry": "Medical Devices & Supplies"
+},
+"SYP.DE": {
+"name": "Synopsys, Inc.",
+"country": "United States",
+"isin": "US8716071076",
+"industry": "Software"
+},
+"SYT.DE": {
+"name": "Softing AG",
+"country": "Germany",
+"isin": "DE0005178008",
+"industry": "IT Services"
+},
+"SYZ.DE": {
+"name": "Syzygy AG",
+"country": "Germany",
+"isin": "DE0005104806",
+"industry": "Media"
+},
+"SZG.DE": {
+"name": "Salzgitter AG",
+"country": "Germany",
+"isin": "DE0006202005",
+"industry": "Mining & Metals"
+},
+"SZU.DE": {
+"name": "Südzucker AG",
+"country": "Germany",
+"isin": "DE0007297004",
+"industry": "Food Products"
+},
+"T3T1.DE": {
+"name": "Seven Principles AG",
+"country": "Germany",
+"isin": "DE000A2AAA75",
+"industry": "IT Services"
+},
+"TCO0.DE": {
+"name": "Tesco PLC",
+"country": "United Kingdom",
+"isin": "GB00BLGZ9862",
+"industry": "Grocery & Drug Retail"
+},
+"TEG.DE": {
+"name": "TAG Immobilien AG",
+"country": "Germany",
+"isin": "DE0008303504",
+"industry": "Real Estate Development & Services"
+},
+"TEY.DE": {
+"name": "Teradyne, Inc.",
+"country": "United States",
+"isin": "US8807701029",
+"industry": "Semiconductors & Chip Equipment"
+},
+"TF7A.DE": {
+"name": "Tyson Foods, Inc. Class A",
+"country": "United States",
+"isin": "US9024941034",
+"industry": "Food Products"
+},
+"TGHN.DE": {
+"name": "Logwin AG",
+"country": "Luxembourg",
+"isin": "LU1618151879",
+"industry": "Freight & Logistics"
+},
+"TGR.DE": {
+"name": "Yum! Brands, Inc.",
+"country": "United States",
+"isin": "US9884981013",
+"industry": "Hospitality & Leisure"
+},
+"TII.DE": {
+"name": "Texas Instruments Incorporated",
+"country": "United States",
+"isin": "US8825081040",
+"industry": "Semiconductors & Chip Equipment"
+},
+"TIMA.DE": {
+"name": "ZEAL Network SE",
+"country": "Germany",
+"isin": "DE000ZEAL241",
+"industry": "Hospitality & Leisure"
+},
+"TJX.DE": {
+"name": "TJX Companies Inc",
+"country": "United States",
+"isin": "US8725401090",
+"industry": "Specialty Retail"
+},
+"TKA.DE": {
+"name": "thyssenkrupp AG",
+"country": "Germany",
+"isin": "DE0007500001",
+"industry": "Building Products"
+},
+"TKE.DE": {
+"name": "Take-Two Interactive Software, Inc.",
+"country": "United States",
+"isin": "US8740541094",
+"industry": "Entertainment"
+},
+"TKMS.DE": {
+"name": "Tkms AG& Co KGaA",
+"country": "Germany",
+"isin": "DE000TKMS001",
+"industry": "Aerospace & Defense"
+},
+"TL0.DE": {
+"name": "Tesla, Inc.",
+"country": "United States",
+"isin": "US88160R1014",
+"industry": "Automobiles"
+},
+"TLX.DE": {
+"name": "Talanx AG",
+"country": "Germany",
+"isin": "DE000TLX1005",
+"industry": "Insurance"
+},
+"TM5.DE": {
+"name": "T-Mobile US, Inc.",
+"country": "United States",
+"isin": "US8725901040",
+"industry": "Wireless Telecom"
+},
+"TMV.DE": {
+"name": "TeamViewer AG",
+"country": "Germany",
+"isin": "DE000A2YN900",
+"industry": "Software"
+},
+"TN8.DE": {
+"name": "Thermo Fisher Scientific Inc.",
+"country": "United States",
+"isin": "US8835561023",
+"industry": "Life Science Tools"
+},
+"TNE5.DE": {
+"name": "Telefonica, S.A.",
+"country": "Spain",
+"isin": "ES0178430E18",
+"industry": "Fixed & Integrated Telecom"
+},
+"TNIE.DE": {
+"name": "tonies SE",
+"country": "Luxembourg",
+"isin": "LU2333563281",
+"industry": "Leisure Products"
+},
+"TNTC.DE": {
+"name": "PostNL N.V.",
+"country": "Netherlands",
+"isin": "NL0009739416",
+"industry": "Freight & Logistics"
+},
+"TOTB.DE": {
+"name": "TotalEnergies SE",
+"country": "France",
+"isin": "FR0000120271",
+"industry": "Oil, Gas & Fuels"
+},
+"TPE.DE": {
+"name": "PVA TePla AG",
+"country": "Germany",
+"isin": "DE0007461006",
+"industry": "Machinery"
+},
+"TPG0.DE": {
+"name": "The Platform Group AG",
+"country": "Germany",
+"isin": "DE000A40ZW88",
+"industry": "Software"
+},
+"TR4.DE": {
+"name": "Tractor Supply Company",
+"country": "United States",
+"isin": "US8923561067",
+"industry": "Specialty Retail"
+},
+"TRVC.DE": {
+"name": "Citigroup Inc.",
+"country": "United States",
+"isin": "US1729674242",
+"industry": "Banks"
+},
+"TT8.DE": {
+"name": "The Trade Desk, Inc.",
+"country": "United States",
+"isin": "US88339J1051",
+"industry": "Software"
+},
+"TTK.DE": {
+"name": "Takkt AG",
+"country": "Germany",
+"isin": "DE0007446007",
+"industry": "Commercial Services"
+},
+"TTR1.DE": {
+"name": "technotrans SE",
+"country": "Germany",
+"isin": "DE000A0XYGA7",
+"industry": "Machinery"
+},
+"TUF.DE": {
+"name": "LIBERO Football Finance AG",
+"country": "Germany",
+"isin": "DE000A161N22",
+"industry": "Payments & Specialty Finance"
+},
+"TUI1.DE": {
+"name": "TUI AG",
+"country": "Germany",
+"isin": "DE000TUAG505",
+"industry": "Hospitality & Leisure"
+},
+"TYIA.DE": {
+"name": "Johnson Controls International plc",
+"country": "Ireland",
+"isin": "IE00BY7QL619",
+"industry": "Building Products"
+},
+"U6Z.DE": {
+"name": "Uranium Energy Corp.",
+"country": "United States",
+"isin": "US9168961038",
+"industry": "Oil, Gas & Fuels"
+},
+"UB5.DE": {
+"name": "U.S. Bancorp",
+"country": "United States",
+"isin": "US9029733048",
+"industry": "Banks"
+},
+"UBK.DE": {
+"name": "UmweltBank AG",
+"country": "Germany",
+"isin": "DE0005570808",
+"industry": "Banks"
+},
+"ULC.DE": {
+"name": "United Labels AG",
+"country": "Germany",
+"isin": "DE0005489561",
+"industry": "Apparel & Luxury Goods"
+},
+"UN0.DE": {
+"name": "Uniper SE",
+"country": "Germany",
+"isin": "DE000UNSE026",
+"industry": "Electric Utilities"
+},
+"UN9.DE": {
+"name": "UNIQA Insurance Group AG",
+"country": "Austria",
+"isin": "AT0000821103",
+"industry": "Insurance"
+},
+"UNH.DE": {
+"name": "UnitedHealth Group Incorporated",
+"country": "United States",
+"isin": "US91324P1021",
+"industry": "Health Care Providers"
+},
+"UNP.DE": {
+"name": "Union Pacific Corporation",
+"country": "United States",
+"isin": "US9078181081",
+"industry": "Rail & Road Transport"
+},
+"UNV0.DE": {
+"name": "Unilever PLC",
+"country": "United Kingdom",
+"isin": "GB00BVZK7T90",
+"industry": "Household Products"
+},
+"UPAB.DE": {
+"name": "United Parcel Service, Inc.",
+"country": "United States",
+"isin": "US9113121068",
+"industry": "Freight & Logistics"
+},
+"UR3.DE": {
+"name": "United Rentals, Inc.",
+"country": "United States",
+"isin": "US9113631090",
+"industry": "Industrial Distribution & Rental"
+},
+"UT8.DE": {
+"name": "Uber Technologies, Inc.",
+"country": "United States",
+"isin": "US90353T1007",
+"industry": "Software"
+},
+"UTDI.DE": {
+"name": "United Internet AG",
+"country": "Germany",
+"isin": "DE0005089031",
+"industry": "Fixed & Integrated Telecom"
+},
+"UU2.DE": {
+"name": "BlackRock, Inc.",
+"country": "United States",
+"isin": "US09290D1019",
+"industry": "Capital Markets"
+},
+"UUU.DE": {
+"name": "3U Holding AG",
+"country": "Germany",
+"isin": "DE0005167902",
+"industry": "Building Products"
+},
+"UWS.DE": {
+"name": "Waste Management, Inc.",
+"country": "United States",
+"isin": "US94106L1098",
+"industry": "Commercial Services"
+},
+"UZU.DE": {
+"name": "Uzin Utz SE",
+"country": "Germany",
+"isin": "DE0007551509",
+"industry": "Chemicals"
+},
+"V1L.DE": {
+"name": "Valero Energy Corporation",
+"country": "United States",
+"isin": "US91913Y1001",
+"industry": "Oil, Gas & Fuels"
+},
+"V3V.DE": {
+"name": "FamiCord AG",
+"country": "Germany",
+"isin": "DE000A0BL849",
+"industry": "Health Care Providers"
+},
+"V6C.DE": {
+"name": "Viscom AG",
+"country": "Germany",
+"isin": "DE0007846867",
+"industry": "Electronic Components & Instruments"
+},
+"VAS.DE": {
+"name": "Voestalpine AG",
+"country": "Austria",
+"isin": "AT0000937503",
+"industry": "Mining & Metals"
+},
+"VBK.DE": {
+"name": "VERBIO Vereinigte BioEnergie AG",
+"country": "Germany",
+"isin": "DE000A0JL9W6",
+"industry": "Oil, Gas & Fuels"
+},
+"VEE.DE": {
+"name": "Veeva Systems Inc Class A",
+"country": "United States",
+"isin": "US9224751084",
+"industry": "Health Care Technology"
+},
+"VG80.DE": {
+"name": "Ascory Bank AG",
+"country": "Germany",
+"isin": "DE000A40ZUV2",
+"industry": "Capital Markets"
+},
+"VH2.DE": {
+"name": "Friedrich Vorwerk Group SE",
+"country": "Germany",
+"isin": "DE000A255F11",
+"industry": "Oil, Gas & Fuels"
+},
+"VIA.DE": {
+"name": "Viatris, Inc.",
+"country": "United States",
+"isin": "US92556V1061",
+"industry": "Pharmaceuticals"
+},
+"VIB3.DE": {
+"name": "Villeroy & Boch AG Pref",
+"country": "Germany",
+"isin": "DE0007657231",
+"industry": "Household Durables"
+},
+"VIH1.DE": {
+"name": "VIB Vermogen AG",
+"country": "Germany",
+"isin": "DE000A2YPDD0",
+"industry": "Real Estate Development & Services"
+},
+"VNA.DE": {
+"name": "Vonovia SE",
+"country": "Germany",
+"isin": "DE000A1ML7J1",
+"industry": "Real Estate Development & Services"
+},
+"VNX.DE": {
+"name": "NXP Semiconductors NV",
+"country": "Netherlands",
+"isin": "NL0009538784",
+"industry": "Semiconductors & Chip Equipment"
+},
+"VODI.DE": {
+"name": "Vodafone Group Public Limited Company",
+"country": "United Kingdom",
+"isin": "GB00BH4HKS39",
+"industry": "Fixed & Integrated Telecom"
+},
+"VOS.DE": {
+"name": "Vossloh AG",
+"country": "Germany",
+"isin": "DE0007667107",
+"industry": "Rail & Road Transport"
+},
+"VOTR.DE": {
+"name": "Voltatron AG",
+"country": "Germany",
+"isin": "DE000A2E4LE9",
+"industry": "Electrical Equipment"
+},
+"VOW.DE": {
+"name": "Volkswagen AG",
+"country": "Germany",
+"isin": "DE0007664005",
+"industry": "Automobiles"
+},
+"VOW3.DE": {
+"name": "Volkswagen AG",
+"country": "Germany",
+"isin": "DE0007664039",
+"industry": "Automobiles"
+},
+"VRL.DE": {
+"name": "Net-Digital AG",
+"country": "Germany",
+"isin": "DE000A2BPK34",
+"industry": "Software"
+},
+"VRS.DE": {
+"name": "VeriSign, Inc.",
+"country": "United States",
+"isin": "US92343E1029",
+"industry": "Software"
+},
+"VVD.DE": {
+"name": "Veolia Environnement",
+"country": "France",
+"isin": "FR0000124141",
+"industry": "Multi-Utilities"
+},
+"VVU.DE": {
+"name": "Vivendi SE",
+"country": "France",
+"isin": "FR0000127771",
+"industry": "Media"
+},
+"VVV3.DE": {
+"name": "Ökoworld AG",
+"country": "Germany",
+"isin": "DE0005408686",
+"industry": "Capital Markets"
+},
+"VWSB.DE": {
+"name": "Vestas Wind Systems A/S",
+"country": "Denmark",
+"isin": "DK0061539921",
+"industry": "Electrical Equipment"
+},
+"VX1.DE": {
+"name": "Vertex Pharmaceuticals Incorporated",
+"country": "United States",
+"isin": "US92532F1003",
+"industry": "Biotechnology"
+},
+"W3U.DE": {
+"name": "Western Union Company",
+"country": "United States",
+"isin": "US9598021098",
+"industry": "Payments & Specialty Finance"
+},
+"WAC.DE": {
+"name": "Wacker Neuson SE",
+"country": "Germany",
+"isin": "DE000WACK012",
+"industry": "Machinery"
+},
+"WAF.DE": {
+"name": "Siltronic AG",
+"country": "Germany",
+"isin": "DE000WAF3001",
+"industry": "Semiconductors & Chip Equipment"
+},
+"WAH.DE": {
+"name": "Wolftank-Adisa Holding AG",
+"country": "Austria",
+"isin": "AT0000A25NJ6",
+"industry": "Construction & Engineering"
+},
+"WB2.DE": {
+"name": "Westinghouse Air Brake Technologies Corporation",
+"country": "United States",
+"isin": "US9297401088",
+"industry": "Machinery"
+},
+"WCH.DE": {
+"name": "Wacker Chemie AG",
+"country": "Germany",
+"isin": "DE000WCH8881",
+"industry": "Chemicals"
+},
+"WDC.DE": {
+"name": "Western Digital Corporation",
+"country": "United States",
+"isin": "US9581021055",
+"industry": "Computers & Hardware"
+},
+"WDL.DE": {
+"name": "windeln.de SE",
+"country": "Germany",
+"isin": "DE000WNDL201",
+"industry": "General & Online Retail"
+},
+"WDP.DE": {
+"name": "Walt Disney Company",
+"country": "United States",
+"isin": "US2546871060",
+"industry": "Entertainment"
+},
+"WEW.DE": {
+"name": "Westwing Group SE",
+"country": "Germany",
+"isin": "DE000A2N4H07",
+"industry": "Household Durables"
+},
+"WFA.DE": {
+"name": "Weng Fine Art AG",
+"country": "Germany",
+"isin": "DE0005181606",
+"industry": "Specialty Retail"
+},
+"WIB.DE": {
+"name": "Wienerberger AG",
+"country": "Austria",
+"isin": "AT0000831706",
+"industry": "Building Materials"
+},
+"WMB.DE": {
+"name": "The Williams Companies, Inc.",
+"country": "United States",
+"isin": "US9694571004",
+"industry": "Oil, Gas & Fuels"
+},
+"WMT.DE": {
+"name": "Walmart Inc.",
+"country": "United States",
+"isin": "US9311421039",
+"industry": "Grocery & Drug Retail"
+},
+"WSU.DE": {
+"name": "WashTec AG",
+"country": "Germany",
+"isin": "DE0007507501",
+"industry": "Machinery"
+},
+"WUW.DE": {
+"name": "Wüstenrot & Württembergische AG",
+"country": "Germany",
+"isin": "DE0008051004",
+"industry": "Insurance"
+},
+"WYR.DE": {
+"name": "Wynn Resorts, Limited",
+"country": "United States",
+"isin": "US9831341071",
+"industry": "Hospitality & Leisure"
+},
+"XD4.DE": {
+"name": "Strabag Se",
+"country": "Austria",
+"isin": "AT000000STR1",
+"industry": "Construction & Engineering"
+},
+"XPH.DE": {
+"name": "Amphenol Corporation Class A",
+"country": "United States",
+"isin": "US0320951017",
+"industry": "Electronic Components & Instruments"
+},
+"XS4.DE": {
+"name": "ON Semiconductor Corporation",
+"country": "United States",
+"isin": "US6821891057",
+"industry": "Semiconductors & Chip Equipment"
+},
+"XTP.DE": {
+"name": "Sino AG",
+"country": "Germany",
+"isin": "DE0005765507",
+"industry": "Capital Markets"
+},
+"YCP.DE": {
+"name": "ConocoPhillips",
+"country": "United States",
+"isin": "US20825C1045",
+"industry": "Oil, Gas & Fuels"
+},
+"YOC.DE": {
+"name": "YOC AG",
+"country": "Germany",
+"isin": "DE0005932735",
+"industry": "Media"
+},
+"YSN.DE": {
+"name": "secunet Security Networks AG",
+"country": "Germany",
+"isin": "DE0007276503",
+"industry": "Software"
+},
+"ZAL.DE": {
+"name": "Zalando SE",
+"country": "Germany",
+"isin": "DE000ZAL1111",
+"industry": "General & Online Retail"
+},
+"ZIL2.DE": {
+"name": "ElringKlinger AG",
+"country": "Germany",
+"isin": "DE0007856023",
+"industry": "Auto Parts"
+},
+"ZOE.DE": {
+"name": "Zoetis Inc.",
+"country": "United States",
+"isin": "US98978V1035",
+"industry": "Pharmaceuticals"
+},
+"ZT1A.DE": {
+"name": "Zebra Technologies Corporation Class A",
+"country": "United States",
+"isin": "US9892071054",
+"industry": "Networking & Communications Equipment"
+}
+}
+}

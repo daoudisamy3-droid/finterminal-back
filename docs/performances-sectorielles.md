@@ -95,3 +95,46 @@ du secteur (`/markets/sector-performance/financials?market=fr`).
   (`sample_too_small`). Première société au-delà de 50 % : `top_over_half`.
 - **Devise** : Paris cote en euros, valeur locale = valeur en euros, aucun taux
   n'entre dans le calcul (Londres et ses GBp viendront avec leur conversion).
+
+## P30 étape 2 — Allemagne, le même calcul sur Xetra (2026-12-28)
+
+`market=de` : même route, mêmes outils, même forme de réponse que la France ;
+place Yahoo `GER`, calendrier XETR, euros. **Un seul job** (`sector_markets`)
+capture Paris puis Xetra ; chaque place a son tout ou rien, une place illisible
+n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
+
+- **Mesure du 28/12** (12 appels, l'industrie passe 250 lignes) : 1 341
+  cotations, **349 retenues**, 404 émetteurs étrangers (Apple, Microsoft,
+  Nvidia, ASML…), 588 inconnues de `universe`, 0 domicile absent, 0 doublon
+  d'ISIN, 0 sans cours, 0 sans capitalisation.
+- **Les 588 inconnues** viennent d'un `universe` ingéré sur `GER.csv` de
+  novembre (1 291 lignes ; le fichier amont en porte 2 212 depuis le 18/12).
+  Recoupées avec FinanceDatabase du 27/12 : **46 sont allemandes** (ISIN DE ou
+  domicile Allemagne), 9,1 Md EUR de capitalisation contre 2 666 Md EUR
+  retenus (0,3 %) ; les autres sont des cotations étrangères (302 américaines).
+  Elles restent exclues et comptées. Une ingestion de `universe` les rendrait
+  connues ; la règle « ISIN du pays quand le domicile manque » n'y changerait
+  rien aujourd'hui (aucune ligne retenue n'a de domicile absent).
+- **Aucune exception nommée** pour l'Allemagne (`DE_ATTACHMENT_EXCEPTIONS`
+  vide) : Qiagen, Aroundtown, Redcare, Befesa, Grand City… sont domiciliées
+  hors d'Allemagne et exclues comme étrangères tant qu'une décision ne les
+  nomme pas.
+- **Énergie : 3 sociétés** → `sample_too_small`, jamais de performance. SAP
+  pèse 67 % de la Technologie et Deutsche Telekom 80 % de la Communication →
+  `top_over_half`.
+- **Mesure du 28/12, après dédoublonnage par émetteur** : 341 retenues.
+- **Une société par ÉMETTEUR** (`share_class_duplicate`) : deux catégories
+  d'actions d'un même émetteur ont deux ISIN, et Yahoo leur donne à chacune
+  une capitalisation proche (~94 Md EUR comptés deux fois avant correction).
+  Règle : même nom normalisé (`sector_markets.issuer_key` : formes juridiques
+  et suffixes de catégorie retirés) ET même domicile = une société ; la plus
+  forte capitalisation est gardée, à défaut le plus fort volume. Xetra : 8
+  lignes écartées (VOW, HEN, SRT, FPE, SIX3, KSB3, DRW8, BYW6) ; Henkel, compté
+  une fois, pèse 65 % de la Consommation de base (`top_over_half`). Paris :
+  2 lignes écartées, les certificats de Robertet (CBE.PA, CBR.PA), RBT.PA
+  gardée ; Matériaux passe de 26 à 24 sociétés, retenues 537 → 535.
+- **Fraîcheur par place** : `/health` sert, sous `sector_constituent_snapshot`,
+  la dernière séance capturée de chaque place (`venues.XPAR`, `venues.XETR`),
+  chacune au seuil de 5 jours ; la ligne commune prend la plus vieille des
+  deux, et une place jamais capturée interdit de dire « frais »
+  (`venue_never_captured`).

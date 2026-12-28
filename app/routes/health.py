@@ -613,6 +613,49 @@ async def _exclusions_entry(conn: Any, today: date) -> dict[str, Any]:
     return entry
 
 
+_SECTOR_DATASET = "sector_constituent_snapshot"
+
+
+async def _sector_venues_entry(conn: Any, today: date) -> dict[str, Any]:
+    """La ligne `sector_constituent_snapshot` : l'âge de la place la PLUS en retard.
+
+    P30 étape 2 : un job capture Paris puis Xetra dans la même table. Le
+    `max(session_date)` de toute la table laissait une place réussie dater
+    l'autre : Xetra capturé, Paris en échec, et la ligne se disait fraîche.
+    Ici, chaque place sert sa dernière séance capturée dans `venues` (par
+    MIC), avec son âge et son verdict au même seuil ; la ligne commune prend
+    la plus vieille des deux. Comme `exclusions` : une place jamais capturée
+    n'a pas d'âge, donc la ligne ne se dit pas fraîche.
+    """
+    from app.services.sector_markets import COUNTRY
+
+    venues = {c["venue"]: c["calendar_mic"] for c in COUNTRY.values()}
+    T = SectorConstituentSnapshot
+    rows = (
+        await conn.execute(
+            select(T.venue, func.max(T.session_date))
+            .where(T.venue.in_(list(venues)))
+            .group_by(T.venue)
+        )
+    ).all()
+    latest = {venue: day for venue, day in rows if day is not None}
+    entry = _freshness_entry(_SECTOR_DATASET, min(latest.values(), default=None), today)
+    entry["venues"] = {
+        mic: {"venue": venue, **_freshness_entry(_SECTOR_DATASET, latest.get(venue), today)}
+        for venue, mic in venues.items()
+    }
+    never = [mic for venue, mic in venues.items() if venue not in latest]
+    entry["venues_never_captured"] = never
+    if latest and never and not entry["stale"]:
+        entry.update(
+            snapshot_date=None,
+            age_days=None,
+            stale=None,
+            unavailable_reason="venue_never_captured",
+        )
+    return entry
+
+
 async def _abandoned_slices(
     conn: Any, today: date, *, name: str = "universe"
 ) -> dict[str, Any] | None:
@@ -1372,6 +1415,8 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                 try:
                     if name == "exclusions":
                         dates_it, entry = None, await _exclusions_entry(conn, today)
+                    elif name == _SECTOR_DATASET:
+                        dates_it, entry = None, await _sector_venues_entry(conn, today)
                     else:
                         dates_it = (await conn.execute(query)).scalar_one_or_none()
                         entry = _freshness_entry(name, dates_it, today)

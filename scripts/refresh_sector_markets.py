@@ -1,15 +1,22 @@
-"""Capture quotidienne des sociétés de la place de Paris, secteur par secteur.
+"""Capture quotidienne des sociétés de Paris et de Xetra, secteur par secteur.
 
-P30 étape 2 (France). Sans IA, sans clé :
+P30 étape 2 (France, puis Allemagne). Sans IA, sans clé :
 
     python -m scripts.refresh_sector_markets            # la séance close du jour
     python -m scripts.refresh_sector_markets --dry-run  # lit, n'écrit rien
+    python -m scripts.refresh_sector_markets --market de  # une seule place
+
+UN SEUL job capture les deux places, l'une après l'autre (Paris, puis Xetra) :
+chaque place a son calendrier (XPAR, XETR), sa séance et son « tout ou rien ».
+Une place illisible n'empêche pas l'autre d'être écrite ; le job sort alors en
+1, et le passage est rouge dans `scheduler_runs`.
 
 Planifié par `scheduled_refresh --job sector_markets` (cron proposé
 `15 18 * * 1-5`, après la clôture de Paris dans les deux régimes d'heure).
 
-**Ce qu'il lit** : l'écran Yahoo de la place `PAR`, un appel par secteur (onze,
-plus une page par tranche de 250 lignes au-delà), EN SÉQUENCE avec une pause
+**Ce qu'il lit** : l'écran Yahoo de la place (`PAR`, `GER`), un appel par
+secteur (onze, plus une page par tranche de 250 lignes au-delà ; douze à Xetra,
+où l'industrie passe 250 lignes), EN SÉQUENCE avec une pause
 d'une seconde — le quota Yahoo est partagé avec les autres jobs. Puis
 `universe` (domicile, ISIN, industrie), en LECTURE seule.
 
@@ -18,8 +25,9 @@ séance, les cotations ÉCARTÉES comprises avec leur raison (règle de
 `sector_markets.attachment_reason`).
 
 Garanties :
-- la séance est celle du calendrier XPAR, close depuis une heure : un jour sans
-  séance, ou avant l'heure, rien n'est lu ni écrit (sortie 0, raison nommée) ;
+- la séance est celle du calendrier de la place (XPAR, XETR), close depuis
+  une heure : un jour sans séance, ou avant l'heure, rien n'est lu ni
+  écrit (sortie 0, raison nommée) ;
 - TOUT OU RIEN : un secteur illisible n'écrit aucune ligne de la séance, le job
   sort en 1 et le passage suivant rattrape (le jeu est encore vieux) ;
 - UPSERT sur (séance, place, symbole) : rejouable sans doublon, jamais de
@@ -61,7 +69,7 @@ SORT_FIELD = "intradaymarketcap"
 Fetch = Callable[[str, int], Awaitable[dict[str, Any]]]
 
 
-def yahoo_fetch(screener: Any) -> Fetch:
+def yahoo_fetch(screener: Any, venue: str = M.FR_VENUE) -> Fetch:
     from app.services.yahoo_global_screener import (
         PAGE_SIZE_MAX,
         build_query,
@@ -69,7 +77,7 @@ def yahoo_fetch(screener: Any) -> Fetch:
     )
 
     async def fetch(sector: str, offset: int) -> dict[str, Any]:
-        query = build_query(scope_clauses(None, M.FR_VENUE, sector, None))
+        query = build_query(scope_clauses(None, venue, sector, None))
         return await screener._post(  # pas de cache : la capture lit la source
             query, size=PAGE_SIZE_MAX, offset=offset, sort_field=SORT_FIELD, sort_desc=True
         )
@@ -160,11 +168,13 @@ async def run(
     fetch: Fetch | None = None,
     session_factory: Any = None,
     pause: float = PAUSE_S,
+    market: str = "fr",
 ) -> tuple[int, dict[str, Any]]:
-    session_date = M.settled("fr", now)
+    """Une place (`fr` : Paris, `de` : Xetra) pour sa séance close du jour."""
+    session_date = M.settled(market, now)
     if session_date is None:
         return EXIT_OK, {"written": False, "reason": "no_settled_session",
-                         "now": now.isoformat()}
+                         "market": market, "now": now.isoformat()}
     if session_factory is None:
         from app.db.database import AsyncSessionLocal as session_factory
     if session_factory is None:
@@ -175,7 +185,7 @@ async def run(
         from app.services.yahoo_global_screener import YahooGlobalScreener
 
         screener = YahooGlobalScreener(cache=None)  # type: ignore[arg-type]
-        fetch = yahoo_fetch(screener)
+        fetch = yahoo_fetch(screener, M.COUNTRY[market]["venue"])
     started = time.perf_counter()
     try:
         pages, meta = await read_pages(fetch, pause=pause)
@@ -184,11 +194,12 @@ async def run(
             await screener.close()
     if meta["failed_sectors"]:
         return EXIT_PARTIAL, {**meta, "written": False, "reason": "sector_unreadable",
-                              "session_date": session_date.isoformat()}
+                              "market": market, "session_date": session_date.isoformat()}
     symbols = sorted({str(q.get("symbol")) for _, qs in pages for q in qs if q.get("symbol")})
     universe = await universe_rows(symbols, session_factory)
-    rows, report = M.capture_rows(pages, universe, session_date=session_date, captured_at=now)
-    report.update(meta, seconds=round(time.perf_counter() - started, 2))
+    rows, report = M.capture_rows(pages, universe, session_date=session_date,
+                                  captured_at=now, market=market)
+    report.update(meta, market=market, seconds=round(time.perf_counter() - started, 2))
     if dry_run:
         report["written"] = False
     else:
@@ -197,29 +208,69 @@ async def run(
     return EXIT_OK, report
 
 
+#: Les places capturées par le job, dans l'ordre.
+MARKETS: tuple[str, ...] = tuple(M.COUNTRY)
+
+
+async def run_all(
+    *,
+    now: datetime,
+    dry_run: bool,
+    markets: Iterable[str] = MARKETS,
+    pause: float = PAUSE_S,
+    sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep,
+    fetch: dict[str, Fetch] | None = None,
+    session_factory: Any = None,
+) -> tuple[int, dict[str, dict[str, Any]]]:
+    """Chaque place l'une après l'autre ; le code de sortie est le pire des deux.
+
+    Une base absente arrête tout (2) ; une place illisible (1) n'empêche pas la
+    suivante d'être lue et écrite. Une pause sépare les deux places : le
+    quota Yahoo est partagé. `fetch` : une lecture par place (tests), sinon Yahoo.
+    """
+    reports: dict[str, dict[str, Any]] = {}
+    worst = EXIT_OK
+    for i, market in enumerate(markets):
+        if i:
+            await sleep(pause)
+        code, report = await run(now=now, dry_run=dry_run, market=market, pause=pause,
+                                 fetch=(fetch or {}).get(market),
+                                 session_factory=session_factory)
+        reports[market] = report
+        worst = max(worst, code)
+        if code == EXIT_NO_DB:
+            break
+    return worst, reports
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="lit, n'écrit rien")
+    parser.add_argument("--market", choices=MARKETS, action="append",
+                        help="une place (fr, de) ; défaut : toutes")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
     install_secret_redaction()
-    code, report = asyncio.run(run(now=datetime.now(UTC), dry_run=args.dry_run))
-    if code == EXIT_NO_DB:
-        logger.error("ÉCHEC : DATABASE_URL absente")
-        return code
-    if not report.get("written") and report.get("reason"):
-        logger.info("capture secteurs Paris : rien d'écrit (%s)", report["reason"])
-        return code
-    logger.info(
-        "capture secteurs Paris %s : %d appels, %d cotations, %d retenues, exclues %s, "
-        "sans cours %d, sans capitalisation %d, %.1f s, écrit=%s",
-        report["session_date"], report["calls"], report["listed"], report["retained"],
-        report["excluded"], report["retained_without_price"],
-        report["retained_without_market_cap"], report["seconds"], report["written"],
-    )
+    code, reports = asyncio.run(run_all(now=datetime.now(UTC), dry_run=args.dry_run,
+                                        markets=args.market or MARKETS))
+    for market, report in reports.items():
+        label = M.COUNTRY[market]["market_label"]
+        if report.get("error"):
+            logger.error("ÉCHEC : %s", report["error"])
+            continue
+        if not report.get("written") and report.get("reason"):
+            logger.info("capture secteurs %s : rien d'écrit (%s)", label, report["reason"])
+            continue
+        logger.info(
+            "capture secteurs %s %s : %d appels, %d cotations, %d retenues, exclues %s, "
+            "sans cours %d, sans capitalisation %d, %.1f s, écrit=%s",
+            label, report["session_date"], report["calls"], report["listed"],
+            report["retained"], report["excluded"], report["retained_without_price"],
+            report["retained_without_market_cap"], report["seconds"], report["written"],
+        )
     return code
 
 

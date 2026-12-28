@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 23:40 UTC — pilote local (Opus) : D285-a (motif de sortie du livre fictif) → #1474, et main rouge réparée → #1475
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1441` et `#1467` sans réponse (pas de relance). front#341 (F171-4) verte, laissée au pilote : tour front en vol → ligne back. Dettes datées avant les lots neufs → D285 (première `PRÊT` du tableau des dettes).
+- **Mesuré** : `fund_book` au MCP = 0 ligne, défaut latent. **Le trigger d'écriture unique aurait refusé le 2e motif et son effacement** : la ligne ne le disait pas, `FN_WRITE_ONCE` retouché. D285 découpée (ordre 22-3a/22-3b : colonne non mappée avant l'`ALTER`) ; D285-b `BLOQUÉ` sur `python -m scripts.fund_position_ddl` → 0 et `audit_trail_ddl` → 0.
+- **Trouvé** : `main` rouge depuis la clôture Xetra du 28/12 (`test_sector_markets` detail world/europe) : `_etf_series` sans `now`, fixture capturée séance ouverte. #1475, à fusionner AVANT #1474 (qui l'embarque).
+- **Au réveil suivant** : si front#341 est fusionnée, PR back de suivi F171-4 → `LIVRÉ` ; puis ligne `F…` (dernière livrée = back) ; D262 et D296 restent les dettes `PRÊT`.
+
 ## 2026-12-28 23:10 UTC — pilote local (Opus) : F171-4 (Marchés, Z4-5/7/8/9) → front#341
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = R124 (back) → première `F…` `PRÊT` = F171-4.

@@ -13,7 +13,7 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Paris (écran Yahoo, place PAR), comptée pour la France si son domicile (`universe.country`) est la France ou si elle figure dans la table d'exceptions nommées ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"rule": "une société par ISIN, cotée à Paris (écran Yahoo, place PAR), comptée pour la France si son domicile (`universe.country`) est la France ou si elle figure dans la table d'exceptions nommées ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés ; domicile absent mais ISIN FR : comptée (`attached_by_isin`)",
 "exceptions": [
 {
 "isin": "NL0000226223",
@@ -22,16 +22,20 @@
 ],
 "as_of": "2026-12-28",
 "listed": 602,
-"retained": 535,
+"retained": 547,
 "excluded": {
 "foreign_domicile": 39,
-"domicile_missing": 20,
+"domicile_missing": 8,
 "unknown_in_universe": 6,
 "duplicate_isin": 0,
 "share_class_duplicate": 2
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 1
+"retained_without_market_cap": 4,
+"attached": {
+"attached_by_isin": 12,
+"named_exception": 1
+}
 },
 "data": {
 "as_of": "2026-12-28",
@@ -58,13 +62,13 @@
 "gics_sector": "Matériaux",
 "yahoo_sector_name": "Basic Materials",
 "method": "calcul",
-"companies_count": 24,
-"market_cap_total": 136349454892.0,
+"companies_count": 25,
+"market_cap_total": 136457012796.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "AI.PA",
 "name": "L'Air Liquide S.A.",
-"weight": 0.866512
+"weight": 0.865829
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -226,13 +230,13 @@
 "gics_sector": "Finance",
 "yahoo_sector_name": "Financial Services",
 "method": "calcul",
-"companies_count": 45,
-"market_cap_total": 374825408617.0,
+"companies_count": 46,
+"market_cap_total": 375029851897.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "BNP.PA",
 "name": "BNP Paribas SA",
-"weight": 0.282052
+"weight": 0.281898
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -282,13 +286,13 @@
 "gics_sector": "Industrie",
 "yahoo_sector_name": "Industrials",
 "method": "calcul",
-"companies_count": 96,
-"market_cap_total": 672172249702.0,
+"companies_count": 99,
+"market_cap_total": 672226512030.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "SU.PA",
 "name": "Schneider Electric S.E.",
-"weight": 0.20712
+"weight": 0.207103
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -394,13 +398,13 @@
 "gics_sector": "Consommation de base",
 "yahoo_sector_name": "Consumer Defensive",
 "method": "calcul",
-"companies_count": 34,
-"market_cap_total": 328550324480.0,
+"companies_count": 36,
+"market_cap_total": 328891721828.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "OR.PA",
 "name": "L'Oréal S.A.",
-"weight": 0.740845
+"weight": 0.740076
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -450,13 +454,13 @@
 "gics_sector": "Immobilier",
 "yahoo_sector_name": "Real Estate",
 "method": "calcul",
-"companies_count": 39,
-"market_cap_total": 52578541210.0,
+"companies_count": 40,
+"market_cap_total": 52677677250.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "URW.PA",
 "name": "Unibail-Rodamco-Westfield SE",
-"weight": 0.265344
+"weight": 0.264845
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -562,13 +566,13 @@
 "gics_sector": "Santé",
 "yahoo_sector_name": "Healthcare",
 "method": "calcul",
-"companies_count": 68,
-"market_cap_total": 265347309290.0,
+"companies_count": 70,
+"market_cap_total": 265376198369.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "SAN.PA",
 "name": "Sanofi",
-"weight": 0.455612
+"weight": 0.455562
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -618,13 +622,13 @@
 "gics_sector": "Consommation discrétionnaire",
 "yahoo_sector_name": "Consumer Cyclical",
 "method": "calcul",
-"companies_count": 75,
-"market_cap_total": 476093522461.0,
+"companies_count": 77,
+"market_cap_total": 476107331075.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "MC.PA",
 "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
-"weight": 0.386965
+"weight": 0.386954
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -685,7 +689,7 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Paris (écran Yahoo, place PAR), comptée pour la France si son domicile (`universe.country`) est la France ou si elle figure dans la table d'exceptions nommées ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"rule": "une société par ISIN, cotée à Paris (écran Yahoo, place PAR), comptée pour la France si son domicile (`universe.country`) est la France ou si elle figure dans la table d'exceptions nommées ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés ; domicile absent mais ISIN FR : comptée (`attached_by_isin`)",
 "exceptions": [
 {
 "isin": "NL0000226223",
@@ -694,16 +698,20 @@
 ],
 "as_of": "2026-12-28",
 "listed": 602,
-"retained": 535,
+"retained": 547,
 "excluded": {
 "foreign_domicile": 39,
-"domicile_missing": 20,
+"domicile_missing": 8,
 "unknown_in_universe": 6,
 "duplicate_isin": 0,
 "share_class_duplicate": 2
 },
 "retained_without_price": 0,
-"retained_without_market_cap": 1
+"retained_without_market_cap": 4,
+"attached": {
+"attached_by_isin": 12,
+"named_exception": 1
+}
 },
 "sector_key": "information-technology",
 "data": {

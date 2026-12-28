@@ -13,7 +13,7 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés ; domicile absent mais ISIN DE : comptée (`attached_by_isin`)",
 "exceptions": [
 {
 "isin": "NL0015002SN0",
@@ -33,8 +33,9 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 18,
-"named_exception": 1
+"attached_by_isin": 0,
+"named_exception": 1,
+"attached_primary_listing": 18
 },
 "primary_listing_refusals": [
 {
@@ -699,7 +700,7 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés ; domicile absent mais ISIN DE : comptée (`attached_by_isin`)",
 "exceptions": [
 {
 "isin": "NL0015002SN0",
@@ -719,8 +720,9 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 18,
-"named_exception": 1
+"attached_by_isin": 0,
+"named_exception": 1,
+"attached_primary_listing": 18
 },
 "primary_listing_refusals": [
 {
@@ -2141,7 +2143,7 @@
 "survivorship_note": null,
 "absent": [],
 "attachment": {
-"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés",
+"rule": "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a aucune cotation dans son pays de domicile ni dans un pays tiers (`attached_primary_listing`, cotation d'origine Xetra) ; cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons d'ISIN : exclus et comptés ; domicile absent mais ISIN DE : comptée (`attached_by_isin`)",
 "exceptions": [
 {
 "isin": "NL0015002SN0",
@@ -2161,8 +2163,9 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 18,
-"named_exception": 1
+"attached_by_isin": 0,
+"named_exception": 1,
+"attached_primary_listing": 18
 },
 "primary_listing_refusals": [
 {

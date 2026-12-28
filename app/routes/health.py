@@ -175,6 +175,7 @@ from app.db.models import (
     ThirteenFBreadth,
     Transaction,
     Universe,
+    ValuationMultiplesCapture,
     YahooLineWatch,
 )
 from app.models.universe import (
@@ -303,6 +304,9 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # Multiples et volatilité implicite (P26, R132) : le jour de CAPTURE, écrit
+    # même quand la source est muette (lignes à `null` avec leur raison).
+    "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

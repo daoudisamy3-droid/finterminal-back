@@ -1432,6 +1432,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # un 10-K a jusqu'à douze mois, un émetteur à 20-F n'en dépose aucun.
     # Même invariant : 5 < 7 < 10.
     "tenk_sections": 10,
+    # Multiples et volatilité implicite (P26, R132) : job de SÉANCE
+    # (`40 22 * * 1-5`). Le seuil porte sur le jour de CAPTURE
+    # (`valuation_multiples_capture.capture_date`). Cadence 1 à 3 jours
+    # (week-end) ; 5 absorbe un lundi férié. Invariant : 1 < 3 < 5.
+    "valuation_multiples_capture": 5,
 }
 
 if FMP_API_KEY is None:

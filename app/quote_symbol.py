@@ -31,6 +31,9 @@ MARKET_FAMILIES = frozenset({
     "price-target", "profile", "quality", "quote", "ratios", "recommendations",
     "relative-valuation", "risk-metrics", "shareholder-returns", "tear-sheet",
     "technicals", "valuation-bands", "volatility", "volatility-cones",
+    # `shariah-ratios` (3-1b) : états, clôtures et nombres d'actions Yahoo, une
+    # lecture de marché comme `fundamentals` ; `AIXA` n'y a aucune ligne.
+    "shariah-ratios",
 })
 
 HELD_FORM_FAMILIES = frozenset({

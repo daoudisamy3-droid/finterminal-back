@@ -505,18 +505,25 @@ FR_META: dict[str, Any] = {
 # et 588 lignes inconnues de la base, dont 46 seulement sont des sociétés
 # allemandes (ISIN DE ou domicile Allemagne dans FinanceDatabase du 27/12),
 # 9,1 Md EUR de capitalisation contre 2 666 Md EUR retenus : elles sont
-# exclues et comptées, comme à Paris. Aucune exception nommée : aucune n'a été
-# décidée pour l'Allemagne (Qiagen, Aroundtown, Redcare… : domicile étranger,
-# exclues comme étrangères tant qu'une décision ne les nomme pas).
+# exclues et comptées, comme à Paris. Décision du 28/12 : les sociétés cotées
+# d'abord à Xetra mais domiciliées ailleurs comptent pour l'Allemagne — règle
+# générale `primary_listing_attached` (21 lignes) et Qiagen, nommée.
 
 DE_VENUE = "GER"
 DE_MIC = "XETR"
 DE_TZ = "Europe/Berlin"
 DE_DOMICILE = "Germany"
 
-#: Aucune exception décidée pour l'Allemagne : la table existe pour qu'une
-#: décision s'y écrive en une ligne, comme STMicroelectronics pour la France.
-DE_ATTACHMENT_EXCEPTIONS: dict[str, str] = {}
+#: Décision de Daoudi du 28/12/2026 : les sociétés cotées d'abord à Xetra mais
+#: domiciliées ailleurs comptent pour l'Allemagne. La règle générale
+#: (`primary_listing_attached`) les rattache ; Qiagen y échappe parce qu'elle
+#: cote aussi à New York (même ISIN), d'où son exception nommée.
+DE_ATTACHMENT_EXCEPTIONS: dict[str, str] = {
+    "NL0015002SN0": (
+        "Qiagen N.V. : domicile Pays-Bas, cotation d'origine Francfort, cotée aussi "
+        "à New York ; rattachée à l'Allemagne (décision du 28/12/2026)"
+    ),
+}
 
 DE_META: dict[str, Any] = {
     "market_label": "Allemagne",
@@ -527,8 +534,10 @@ DE_META: dict[str, Any] = {
     "venue": DE_VENUE,
     "attachment_rule": (
         "une société par ISIN, cotée à Xetra (écran Yahoo, place GER), comptée "
-        "pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne ou "
-        "si elle figure dans la table d'exceptions nommées (vide) ; cotations "
+        "pour l'Allemagne si son domicile (`universe.country`) est l'Allemagne, si "
+        "elle figure dans la table d'exceptions nommées, ou si l'émetteur n'a "
+        "aucune cotation dans son pays de domicile ni dans un pays tiers "
+        "(`attached_primary_listing`, cotation d'origine Xetra) ; cotations "
         "d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` "
         "et doublons d'ISIN : exclus et comptés"
     ),
@@ -628,6 +637,7 @@ COUNTRY: dict[str, dict[str, Any]] = {
         "domicile": DE_DOMICILE,
         "currency": "EUR",
         "exceptions": DE_ATTACHMENT_EXCEPTIONS,
+        "primary_listing_rule": True,
         "absent_reason": (
             "aucune société retenue pour l'Allemagne dans ce secteur à cette séance"
         ),
@@ -720,6 +730,136 @@ def is_iob(quote: dict[str, Any], universe_row: dict[str, Any] | None) -> bool:
             or (universe_row or {}).get("exchange") == "IOB")
 
 
+# --- Cotation d'origine : la règle « aucune cotation chez soi » (28/12/2026) ----
+#
+# Décision de Daoudi : une société cotée d'abord sur la place mais domiciliée
+# ailleurs compte pour le pays de la place. Lue dans `universe` : l'émetteur
+# (même ISIN, ou même nom normalisé ET même domicile) n'a AUCUNE cotation sur
+# une place de son pays de domicile. Mesuré sur Xetra, cette condition seule
+# rattachait aussi Linde, Alibaba, Airbus, Spotify, Medtronic, NXP, Stellantis,
+# STMicroelectronics… (39 lignes) : un domicile sans place (Irlande, Jersey,
+# Luxembourg, îles Caïmans) ne dit pas où la société cote d'abord. D'où la
+# seconde condition : AUCUNE cotation non plus dans un pays TIERS, hors des
+# segments qui accueillent des titres étrangers par construction
+# (`FOREIGN_SHARE_SEGMENTS`). Active pour l'Allemagne seulement ; Paris et
+# Londres la mesurent (`primary_listing_candidates`) sans l'appliquer.
+
+EXCLUDED_ATTACHED_PRIMARY = "attached_primary_listing"
+
+#: Le pays de chaque place de `universe` (MIC ISO 10383), au nom que
+#: FinanceDatabase donne au domicile. Mesuré le 28/12 : 81 MIC dans les
+#: 85 fichiers ; 29 lignes sans MIC (code `ENX`) n'ont pas de pays.
+MIC_COUNTRY: dict[str, str] = {
+    "AQXE": "United Kingdom", "ARCX": "United States", "ASEX": "Greece",
+    "BATS": "United States", "BVCA": "Venezuela", "BVMF": "Brazil", "DSMD": "Qatar",
+    "ETLX": "Italy", "MISX": "Russia", "NEOE": "Canada", "OTCM": "United States",
+    "ROCO": "Taiwan", "XAMS": "Netherlands", "XASE": "United States",
+    "XASX": "Australia", "XBER": "Germany", "XBKK": "Thailand", "XBOG": "Colombia",
+    "XBOM": "India", "XBRU": "Belgium", "XBUD": "Hungary", "XBUE": "Argentina",
+    "XCAI": "Egypt", "XCNQ": "Canada", "XCOL": "Sri Lanka", "XCSE": "Denmark",
+    "XDFM": "United Arab Emirates", "XDUB": "Ireland", "XDUS": "Germany",
+    "XETR": "Germany", "XFKA": "Japan", "XFRA": "Germany", "XHAM": "Germany",
+    "XHAN": "Germany", "XHEL": "Finland", "XHKG": "Hong Kong", "XICE": "Iceland",
+    "XIDX": "Indonesia", "XIST": "Turkey", "XJPX": "Japan", "XJSE": "South Africa",
+    "XKLS": "Malaysia", "XKOS": "South Korea", "XKRX": "South Korea",
+    "XKUW": "Kuwait", "XLIS": "Portugal", "XLIT": "Lithuania",
+    "XLON": "United Kingdom", "XMAD": "Spain", "XMEX": "Mexico", "XMIL": "Italy",
+    "XMUN": "Germany", "XNAI": "Kenya", "XNAS": "United States", "XNSE": "India",
+    "XNYS": "United States", "XNZE": "New Zealand", "XOSL": "Norway",
+    "XPAR": "France", "XPRA": "Czech Republic", "XRIS": "Latvia", "XSAP": "Japan",
+    "XSAT": "Sweden", "XSAU": "Saudi Arabia", "XSES": "Singapore", "XSGO": "Chile",
+    "XSHE": "China", "XSHG": "China", "XSTO": "Sweden", "XSTU": "Germany",
+    "XSWX": "Switzerland", "XTAE": "Israel", "XTAI": "Taiwan", "XTAL": "Estonia",
+    "XTSE": "Canada", "XTSX": "Canada", "XWAR": "Poland", "XWBO": "Austria",
+}
+
+#: Les segments ouverts aux titres étrangers par construction : une ligne là
+#: ne dit pas qu'un émetteur y cote d'abord. OTC américain, marché global de
+#: Vienne, SIC de Mexico, CEDEAR de Buenos Aires, BDR de São Paulo ; l'IOB de
+#: Londres (code `IOB`) et ses lignes internationales (`0xxx.L`) ; le Global
+#: Equity Market de Milan (symboles qui commencent par un chiffre, `1AIR.MI`).
+FOREIGN_SHARE_SEGMENTS: frozenset[str] = frozenset({"OTCM", "XWBO", "XMEX", "XBUE", "BVMF"})
+
+
+def is_foreign_share_segment(listing: dict[str, Any]) -> bool:
+    """Une ligne d'un segment qui accueille des titres étrangers par construction."""
+    import re
+
+    mic, symbol = listing.get("mic"), str(listing.get("symbol") or "")
+    if mic in FOREIGN_SHARE_SEGMENTS or listing.get("exchange") == "IOB":
+        return True
+    if mic == "XMIL" and symbol[:1].isdigit():
+        return True
+    return mic == "XLON" and re.fullmatch(r"0[A-Z0-9]{3}\.L", symbol) is not None
+
+
+def listings_for(
+    candidates: dict[str, dict[str, Any]], rows: list[dict[str, Any]]
+) -> dict[str, list[dict[str, Any]]]:
+    """Les cotations `universe` de l'émetteur de chaque candidat, par symbole.
+
+    Une ligne de `rows` appartient à l'émetteur si elle porte le même ISIN, ou
+    le même nom normalisé (`issuer_key`) ET le même domicile. `rows` : les
+    lignes vivantes de `universe` (symbole, nom, ISIN, domicile, place, MIC).
+    """
+    by_isin: dict[str, list[dict[str, Any]]] = {}
+    by_name: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        if r.get("isin"):
+            by_isin.setdefault(r["isin"], []).append(r)
+        key = issuer_key(r.get("name"))
+        if key and r.get("country"):
+            by_name.setdefault((key, r["country"]), []).append(r)
+    out: dict[str, list[dict[str, Any]]] = {}
+    for symbol, u in candidates.items():
+        seen: dict[str, dict[str, Any]] = {}
+        for r in by_isin.get(u.get("isin") or "", []):
+            seen[r["symbol"]] = r
+        for r in by_name.get((issuer_key(u.get("name")) or "", u.get("country") or ""), []):
+            seen[r["symbol"]] = r
+        out[symbol] = [
+            {k: seen[s].get(k) for k in ("symbol", "exchange", "mic", "country")}
+            for s in sorted(seen)
+        ]
+    return out
+
+
+def primary_listing_attached(
+    universe_row: dict[str, Any], listings: list[dict[str, Any]], place_country: str
+) -> bool:
+    """Vrai si l'émetteur ne cote ni dans son pays de domicile, ni dans un pays tiers.
+
+    Une cotation dans le pays de domicile, quel que soit le segment, suffit à
+    dire que la société a une place chez elle. Une cotation dans un pays
+    tiers compte, sauf sur un segment ouvert aux titres étrangers.
+    """
+    domicile = universe_row.get("country")
+    if not domicile:
+        return False
+    for listing in listings:
+        country = MIC_COUNTRY.get(listing.get("mic") or "")
+        if country is None or country == place_country:
+            continue
+        if country == domicile or not is_foreign_share_segment(listing):
+            return False
+    return True
+
+
+def primary_listing_candidates(
+    rows: list[dict[str, Any]], universe: dict[str, dict[str, Any]],
+    listings: dict[str, list[dict[str, Any]]], market: str,
+) -> list[dict[str, Any]]:
+    """Les lignes étrangères que la règle rattacherait au pays (mesure, rien d'écrit)."""
+    c = COUNTRY[market]
+    return [
+        r for r in rows
+        if r["excluded_reason"] == EXCLUDED_FOREIGN
+        and r["isin"] not in c["exceptions"]
+        and primary_listing_attached(universe[r["symbol"]], listings.get(r["symbol"], []),
+                                     c["domicile"])
+    ]
+
+
 def _num(value: Any) -> float | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
@@ -752,8 +892,13 @@ def capture_rows(
     session_date: date,
     captured_at: datetime,
     market: str = "fr",
+    listings: dict[str, list[dict[str, Any]]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Les lignes à écrire pour une séance, retenues ET écartées, et leur compte.
+
+    `listings` : les cotations `universe` de l'émetteur de chaque ligne
+    étrangère (`listings_for`) ; lues seulement si la place applique la règle
+    de cotation d'origine (`primary_listing_rule`, Allemagne).
 
     `pages` : (secteur de l'écran, cotations brutes Yahoo) ; `universe` : la
     ligne `universe` de chaque symbole (absente = inconnue de la base). Une
@@ -781,6 +926,10 @@ def capture_rows(
             currency = q.get("currency")
             stamp = _num(q.get("regularMarketTime"))
             reason = attachment_reason(u, market)
+            if (reason == EXCLUDED_FOREIGN and country.get("primary_listing_rule")
+                    and listings is not None and primary_listing_attached(
+                        u, listings.get(symbol, []), country["domicile"])):
+                reason = None
             if "exclusion_reasons" in country and is_iob(q, u):
                 reason = EXCLUDED_IOB
             elif (reason is None and "quote_currencies" in country
@@ -848,6 +997,8 @@ def capture_rows(
         "retained_without_price": sum(1 for r in retained if r["price"] is None),
         "retained_without_market_cap": sum(1 for r in retained if r["market_cap"] is None),
         "repeated_symbols": repeated,
+        **({"attached": _attached_counts(retained, market)}
+           if country.get("primary_listing_rule") else {}),
         "by_sector": {k: sum(1 for r in retained if r["sector_key"] == k)
                       for k in GICS_SECTORS},
     }
@@ -1047,6 +1198,14 @@ def _industry_of(r: dict[str, Any]) -> str:
     return r["industry"] or _INDUSTRY_UNKNOWN
 
 
+def _attached_counts(retained: list[dict[str, Any]], market: str) -> dict[str, int]:
+    """Les sociétés retenues au domicile étranger, par motif de rattachement."""
+    c = COUNTRY[market]
+    foreign = [r for r in retained if r["domicile"] != c["domicile"]]
+    named = sum(1 for r in foreign if r["isin"] in c["exceptions"])
+    return {EXCLUDED_ATTACHED_PRIMARY: len(foreign) - named, "named_exception": named}
+
+
 def _country_root(
     market: str, dates: list[date], d: date, rows_d: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -1081,6 +1240,8 @@ def _country_root(
             "retained_without_price": sum(1 for r in retained if r["price"] is None),
             "retained_without_market_cap": sum(
                 1 for r in retained if r["market_cap"] is None),
+            **({"attached": _attached_counts(retained, market)}
+               if c.get("primary_listing_rule") else {}),
         },
     }
 

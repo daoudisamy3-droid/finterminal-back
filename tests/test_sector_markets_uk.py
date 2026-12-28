@@ -332,3 +332,21 @@ def test_the_cron_runs_an_hour_after_the_london_bell_in_both_time_regimes() -> N
     for start in ("2026-12-29T00:00:00+00:00", "2027-07-05T00:00:00+00:00"):
         run_at = next_run_after(cron, datetime.fromisoformat(start))
         assert M.settled("uk", run_at) == run_at.date()
+
+
+# --- La règle de cotation d'origine : mesurée, pas appliquée à Londres -------------
+
+
+def test_the_primary_listing_rule_is_measured_not_applied_in_london() -> None:
+    listing_rows = _load(FIX / "listings_lse_2026-12-28.json")["rows"]
+    cand = {s: u for s, u in UNIVERSE.items()
+            if M.attachment_reason(u, "uk") == M.EXCLUDED_FOREIGN}
+    listings = M.listings_for(cand, listing_rows)
+    rows, report = M.capture_rows(_pages(), UNIVERSE, session_date=SESSION,
+                                  captured_at=CAPTURED_AT, market="uk", listings=listings)
+    assert report["retained"] == 920 and "attached" not in report
+    would = M.primary_listing_candidates(rows, UNIVERSE, listings, "uk")
+    assert len(would) == 111
+    crown = [r for r in would if r["domicile"] in M.CROWN_DEPENDENCIES]
+    assert len(crown) == 28  # Jersey 13, Guernesey 9, île de Man 6
+    assert "CAN.L" in {r["symbol"] for r in would}  # Canal+, cotée d'abord à Londres

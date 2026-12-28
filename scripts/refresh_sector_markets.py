@@ -22,6 +22,10 @@ où l'industrie passe 250 lignes, douze à Londres, où la finance les passe), E
 d'une seconde — le quota Yahoo est partagé avec les autres jobs. Puis
 `universe` (domicile, ISIN, industrie), en LECTURE seule.
 
+Pour Xetra seulement (règle de cotation d'origine, décision du 28/12/2026),
+les cotations `universe` des émetteurs étrangers, par ISIN puis par nom,
+toujours en LECTURE seule.
+
 **Ce qu'il écrit** : `sector_constituent_snapshot`, une ligne par symbole et par
 séance, les cotations ÉCARTÉES comprises avec leur raison (règle de
 `sector_markets.attachment_reason`).
@@ -140,6 +144,47 @@ async def universe_rows(symbols: list[str], session_factory: Any) -> dict[str, d
     return out
 
 
+async def issuer_listings(
+    universe: dict[str, dict[str, Any]], session_factory: Any, market: str
+) -> dict[str, list[dict[str, Any]]] | None:
+    """Les cotations `universe` de l'émetteur de chaque ligne étrangère (lecture seule).
+
+    Seulement pour une place qui applique la règle de cotation d'origine
+    (`primary_listing_rule`). Deux lectures : par ISIN, puis par nom pour les
+    seuls émetteurs que l'ISIN ne montre pas cotés chez eux (un émetteur coté
+    chez lui est écarté quoi que dise le nom) — la seconde ne lit que les
+    lignes de leurs domiciles.
+    """
+    from sqlalchemy import select
+
+    c = M.COUNTRY[market]
+    if not c.get("primary_listing_rule"):
+        return None
+    cand = {s: u for s, u in universe.items()
+            if M.attachment_reason(u, market) == M.EXCLUDED_FOREIGN}
+    if not cand:
+        return {}
+    cols = (Universe.symbol, Universe.name, Universe.isin, Universe.country,
+            Universe.exchange, Universe.mic)
+    keys = ("symbol", "name", "isin", "country", "exchange", "mic")
+    rows: list[dict[str, Any]] = []
+    isins = sorted({u["isin"] for u in cand.values() if u.get("isin")})
+    async with session_factory() as session:
+        for start in range(0, len(isins), 500):
+            result = await session.execute(select(*cols).where(
+                Universe.isin.in_(isins[start : start + 500]), Universe.delisted.is_(False)))
+            rows.extend(dict(zip(keys, r, strict=True)) for r in result.all())
+        first = M.listings_for(cand, rows)
+        home = {s for s, ls in first.items()
+                if any(M.MIC_COUNTRY.get(x["mic"] or "") == cand[s]["country"] for x in ls)}
+        domiciles = sorted({u["country"] for s, u in cand.items() if s not in home})
+        if domiciles:
+            result = await session.execute(select(*cols).where(
+                Universe.country.in_(domiciles), Universe.delisted.is_(False)))
+            rows.extend(dict(zip(keys, r, strict=True)) for r in result.all())
+    return M.listings_for(cand, rows)
+
+
 def _upsert(rows: list[dict[str, Any]], dialect: str) -> Any:
     """UPSERT idempotent ; Postgres en production, SQLite en test."""
     if dialect == "sqlite":
@@ -200,8 +245,9 @@ async def run(
                               "market": market, "session_date": session_date.isoformat()}
     symbols = sorted({str(q.get("symbol")) for _, qs in pages for q in qs if q.get("symbol")})
     universe = await universe_rows(symbols, session_factory)
+    listings = await issuer_listings(universe, session_factory, market)
     rows, report = M.capture_rows(pages, universe, session_date=session_date,
-                                  captured_at=now, market=market)
+                                  captured_at=now, market=market, listings=listings)
     report.update(meta, market=market, seconds=round(time.perf_counter() - started, 2))
     if dry_run:
         report["written"] = False

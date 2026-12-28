@@ -9,6 +9,9 @@ Fixtures de `tests/fixtures/p30_sectors/germany/`, toutes lues le 2026-12-28 :
 - `universe_ger_2026-12-28.json` : ce que `universe` porte en production pour
   ces symboles — FinanceDatabase `GER.csv` aux deux commits ingérés (02/08 et
   17/11), recoupé avec le screener de production (1 291 lignes GER) ;
+- `listings_ger_2026-12-28.json` : les lignes `universe` (FinanceDatabase du
+  28/12) des émetteurs des cotations étrangères, que la règle de cotation
+  d'origine lit (décision du 28/12 : cotées d'abord à Xetra = Allemagne) ;
 - `route_de_2026-12-28.json` : la sortie de la vraie route sur une base SQLite
   locale remplie par le script sur ces pages (liste, Technologie, Énergie).
 """
@@ -47,6 +50,10 @@ def _load(path: Path) -> dict[str, Any]:
 
 SCREEN = _load(FIX / "screener_ger_2026-12-28.json")
 UNIVERSE = _load(FIX / "universe_ger_2026-12-28.json")["rows"]
+LISTING_ROWS = _load(FIX / "listings_ger_2026-12-28.json")["rows"]
+LISTINGS = M.listings_for(
+    {s: u for s, u in UNIVERSE.items() if M.attachment_reason(u, "de") == M.EXCLUDED_FOREIGN},
+    LISTING_ROWS)
 EXPECTED = _load(FIX / "route_de_2026-12-28.json")
 CAPTURED_AT = datetime.fromisoformat(SCREEN["captured_at"])
 FR_SCREEN = _load(ROOT / "france" / "screener_par_2026-12-28.json")
@@ -64,7 +71,7 @@ def _pages(screen: dict[str, Any]) -> list[tuple[str, list[dict[str, Any]]]]:
 
 def _rows() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return M.capture_rows(_pages(SCREEN), UNIVERSE, session_date=DAY,
-                          captured_at=CAPTURED_AT, market="de")
+                          captured_at=CAPTURED_AT, market="de", listings=LISTINGS)
 
 
 def _replay(screen: dict[str, Any]) -> tuple[job.Fetch, list[tuple[str, int]]]:
@@ -87,10 +94,18 @@ def _factory() -> Any:
             await conn.run_sync(Base.metadata.create_all)
         maker = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
         async with maker() as s, s.begin():
-            for sym, u in {**FR_UNIVERSE, **UNIVERSE}.items():
-                s.add(Universe(symbol=sym, name=u["name"], country=u["country"],
-                               isin=u["isin"], industry=u["industry"], delisted=False,
-                               snapshot_date=DAY, snapshot_date_source="github_commit"))
+            places = [(FR_UNIVERSE, "PAR", "XPAR"), (UNIVERSE, "GER", "XETR")]
+            for rows, exchange, mic in places:
+                for sym, u in rows.items():
+                    s.add(Universe(symbol=sym, name=u["name"], country=u["country"],
+                                   isin=u["isin"], industry=u["industry"], exchange=exchange,
+                                   mic=mic, delisted=False, snapshot_date=DAY,
+                                   snapshot_date_source="github_commit"))
+            known = set(FR_UNIVERSE) | set(UNIVERSE)
+            for r in LISTING_ROWS:
+                if r["symbol"] not in known:
+                    s.add(Universe(**r, delisted=False, snapshot_date=DAY,
+                                   snapshot_date_source="github_commit"))
 
     asyncio.run(init())
     return async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
@@ -130,9 +145,11 @@ def _filled(monkeypatch: pytest.MonkeyPatch, *, with_fr: bool = False) -> TestCl
 def test_the_real_xetra_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "GER" and report["listed"] == len(rows) == 1341
-    assert report["retained"] == 341
-    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 404, M.EXCLUDED_UNKNOWN: 588,
+    # 341 sociétés allemandes + 21 rattachées par la cotation d'origine + Qiagen
+    assert report["retained"] == 363
+    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 382, M.EXCLUDED_UNKNOWN: 588,
                                   M.EXCLUDED_SHARE_CLASS: 8}
+    assert report["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 21, "named_exception": 1}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 0
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
@@ -157,7 +174,7 @@ def test_the_france_exception_does_not_travel_to_germany() -> None:
     st = FR_UNIVERSE["STMPA.PA"]
     assert M.attachment_reason(st, "fr") is None
     assert M.attachment_reason(st, "de") == M.EXCLUDED_FOREIGN
-    assert M.DE_ATTACHMENT_EXCEPTIONS == {}
+    assert list(M.DE_ATTACHMENT_EXCEPTIONS) == ["NL0015002SN0"]  # Qiagen seule
     assert M.attachment_reason(UNIVERSE["SAP.DE"], "fr") == M.EXCLUDED_FOREIGN
 
 
@@ -177,7 +194,10 @@ def test_the_root_names_germany_xetra_and_its_calendar(monkeypatch) -> None:
         "de", "Allemagne", "XETR", "GER")
     assert body["classification"] == "GICS" and body["method"] == "calcul"
     assert body["data"]["currency"] == "EUR" and "Xetra" in body["data"]["currency_note"]
-    assert body["attachment"]["exceptions"] == [] and body["absent"] == []
+    assert [e["isin"] for e in body["attachment"]["exceptions"]] == ["NL0015002SN0"]
+    assert body["attachment"]["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 21,
+                                              "named_exception": 1}
+    assert body["absent"] == []
     assert len(body["data"]["sectors"]) == 11
     for row in body["data"]["sectors"]:
         for h in row["horizons"].values():
@@ -210,6 +230,66 @@ def test_france_is_unchanged_when_both_places_share_the_table(monkeypatch) -> No
     c = _filled(monkeypatch, with_fr=True)
     assert c.get(f"{P}?market=fr").json() == FR_EXPECTED["list"]
     assert c.get(f"{P}?market=de").json() == EXPECTED["list"]
+
+
+# --- La cotation d'origine : cotées d'abord à Xetra = Allemagne (décision du 28/12) --
+
+
+def test_first_listed_on_xetra_counts_for_germany() -> None:
+    by = {r["symbol"]: r for r in _rows()[0]}
+    # les sociétés nommées par la décision
+    for sym in ("AT1.DE", "RDC.DE", "BFSA.DE", "GYC.DE", "TNIE.DE", "STM.DE", "QIA.DE"):
+        assert by[sym]["domicile"] != M.DE_DOMICILE and by[sym]["excluded_reason"] is None, sym
+    # cotées chez elles ou ailleurs : restent étrangères
+    for sym in ("APC.DE", "MSF.DE", "NVD.DE", "ASME.DE", "AIR.DE", "LIN.DE", "AHLA.DE",
+                "639.DE", "2M6.DE", "VNX.DE", "ARRD.DE", "SGM.DE", "8TI.DE", "VAS.DE"):
+        assert by[sym]["excluded_reason"] == M.EXCLUDED_FOREIGN, sym
+
+
+def test_without_the_third_country_guard_forty_lines_would_attach() -> None:
+    # La condition « aucune cotation chez soi » seule rattachait Linde, Alibaba,
+    # Airbus, Spotify… : un domicile sans place ne dit pas où la société cote.
+    def home_only(u: dict[str, Any], ls: list[dict[str, Any]]) -> bool:
+        return not any(M.MIC_COUNTRY.get(x["mic"] or "") == u["country"] for x in ls)
+
+    rows = M.capture_rows(_pages(SCREEN), UNIVERSE, session_date=DAY,
+                          captured_at=CAPTURED_AT, market="de")[0]
+    loose = [r for r in rows if r["excluded_reason"] == M.EXCLUDED_FOREIGN
+             and home_only(UNIVERSE[r["symbol"]], LISTINGS.get(r["symbol"], []))]
+    assert len(loose) == 39 and {"LIN.DE", "AHLA.DE", "AIR.DE"} <= {r["symbol"] for r in loose}
+    assert len(M.primary_listing_candidates(rows, UNIVERSE, LISTINGS, "de")) == 21
+
+
+def test_a_home_listing_on_any_segment_and_a_third_country_listing_both_exclude() -> None:
+    u = {"country": "Luxembourg", "isin": "LU0000000000"}
+    xetra = {"symbol": "X.DE", "mic": "XETR", "exchange": "GER"}
+    assert M.primary_listing_attached(u, [xetra], "Germany")
+    assert M.primary_listing_attached(u, [xetra, {"symbol": "XX", "mic": "OTCM"},
+                                          {"symbol": "X.VI", "mic": "XWBO"},
+                                          {"symbol": "0ABC.L", "mic": "XLON"},
+                                          {"symbol": "0ABC.IL", "mic": "XLON", "exchange": "IOB"},
+                                          {"symbol": "1X.MI", "mic": "XMIL"}], "Germany")
+    assert not M.primary_listing_attached(u, [xetra, {"symbol": "X", "mic": "XNYS"}], "Germany")
+    assert not M.primary_listing_attached(u, [xetra, {"symbol": "X.PA", "mic": "XPAR"}], "Germany")
+    austria = {"country": "Austria"}
+    assert not M.primary_listing_attached(austria, [{"symbol": "X.VI", "mic": "XWBO"}], "Germany")
+    assert not M.primary_listing_attached({"country": None}, [], "Germany")
+
+
+def test_the_rule_is_measured_not_applied_in_france() -> None:
+    fr_rows = _load(ROOT / "france" / "listings_par_2026-12-28.json")["rows"]
+    pages: dict[str, list[dict[str, Any]]] = {}
+    for p in FR_SCREEN["pages"]:
+        pages.setdefault(p["sector"], []).extend(p["quotes"])
+    cand = {s: u for s, u in FR_UNIVERSE.items()
+            if M.attachment_reason(u, "fr") == M.EXCLUDED_FOREIGN}
+    listings = M.listings_for(cand, fr_rows)
+    rows, report = M.capture_rows(list(pages.items()), FR_UNIVERSE, session_date=DAY,
+                                  captured_at=FR_CAPTURED_AT, market="fr", listings=listings)
+    assert report["retained"] == 535 and "attached" not in report  # rien n'est appliqué
+    would = M.primary_listing_candidates(rows, FR_UNIVERSE, listings, "fr")
+    assert len(would) == 15
+    assert {r["symbol"]: r["excluded_reason"] for r in rows}["STMPA.PA"] is None  # l'exception
 
 
 # --- Une société par émetteur : les catégories d'actions -----------------------------

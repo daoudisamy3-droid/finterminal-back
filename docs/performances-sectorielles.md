@@ -115,10 +115,10 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   Elles restent exclues et comptées. Une ingestion de `universe` les rendrait
   connues ; la règle « ISIN du pays quand le domicile manque » n'y changerait
   rien aujourd'hui (aucune ligne retenue n'a de domicile absent).
-- **Aucune exception nommée** pour l'Allemagne (`DE_ATTACHMENT_EXCEPTIONS`
-  vide) : Qiagen, Aroundtown, Redcare, Befesa, Grand City… sont domiciliées
-  hors d'Allemagne et exclues comme étrangères tant qu'une décision ne les
-  nomme pas.
+- **Cotées d'abord à Xetra = Allemagne** (décision de Daoudi du 28/12, voir
+  plus bas) : Aroundtown, Redcare, Befesa, Grand City, tonies, Stabilus… sont
+  rattachées par une règle générale ; Qiagen, cotée aussi à New York, par une
+  exception nommée.
 - **Énergie : 3 sociétés** → `sample_too_small`, jamais de performance. SAP
   pèse 67 % de la Technologie et Deutsche Telekom 80 % de la Communication →
   `top_over_half`.
@@ -182,3 +182,36 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   deux fixings sont servis par horizon (`fx`). BCE muette : `value_eur` absente
   avec `fx_unavailable`, jamais la valeur en livres recopiée. Le fixing (14:15
   CET) précède la clôture de Londres : l'écart d'heure est assumé.
+
+## Cotation d'origine : « cotée d'abord ici » compte pour le pays de la place (2026-12-28)
+
+Décision de Daoudi du 28/12 : les sociétés cotées d'abord à Xetra mais
+domiciliées ailleurs comptent pour l'Allemagne. Règle générale, testée
+(`sector_markets.primary_listing_attached`), lue dans `universe` : une ligne au
+domicile étranger est rattachée quand l'émetteur (même ISIN, ou même nom
+normalisé et même domicile) n'a AUCUNE cotation sur une place de son pays de
+domicile **ni sur une place d'un pays tiers**, hors segments qui accueillent
+des titres étrangers par construction (OTC américain, marché global de Vienne,
+SIC de Mexico, CEDEAR, BDR, IOB et lignes `0xxx.L` de Londres, Global Equity
+Market de Milan). Motif compté : `attachment.attached.attached_primary_listing`.
+
+- **Pourquoi la seconde condition** : la première seule rattachait 39 lignes à
+  l'Allemagne, dont Linde, Alibaba, Airbus, Spotify, Medtronic, Johnson
+  Controls, MercadoLibre, NXP, ArcelorMittal, STMicroelectronics et Stellantis
+  (18 lignes écartées par la garde, 1 118 Md EUR) : un domicile sans place (Irlande, Luxembourg, îles
+  Caïmans) ou une place mal rattachée ne dit pas où la société cote d'abord.
+- **Allemagne, appliquée** : 21 lignes rattachées (44 Md EUR avec Qiagen),
+  retenues 341 → 363, étrangères 404 → 382. Les noms de la décision y sont, sauf
+  Qiagen (cotée à New York, même ISIN) : exception nommée. **À relire** : Haier
+  Smart Home (actions D cotées seulement à Francfort, 16,9 Md EUR, Conso
+  discrétionnaire) et Steyr Motors (Autriche) passent la règle.
+- **France, mesurée, pas appliquée** : 15 lignes (1,8 Md EUR, petites
+  valeurs), STMicroelectronics reste rattachée par son exception.
+- **Royaume-Uni, mesurée, pas appliquée** : 111 lignes (37 Md GBP), dont 28
+  des dépendances de la Couronne et Canal+ ; beaucoup de fonds cotés dont
+  FinanceDatabase écrit le pays de leurs placements (Allianz Technology Trust
+  « États-Unis ») : la règle y corrigerait surtout une donnée de domicile
+  fausse, à arbitrer avant de l'activer.
+- `universe` de production est ré-ingéré le 28/12 au soir (FinanceDatabase du
+  27/12) : les fixtures des cotations (`listings_*.json`) sont FinanceDatabase
+  du 28/12, les fixtures de domicile restent celles d'avant l'ingestion.

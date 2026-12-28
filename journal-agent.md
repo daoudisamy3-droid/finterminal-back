@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 11:45 UTC — pilote local (Opus) : 22-3b (brut et retenue d'un dividende) → #1445
+
+- **Entrée** : ni `PAUSE` ni verrou ; aucune PR ouverte (back ni front) ; `#1441` toujours sans réponse, pas de relance. Dernière livrée F171-1 (front) → première ligne back `PRÊT` : 22-3b, débloquée par le DDL passé le 2026-12-27 (script → 0).
+- **Fait** : colonnes mappées et six règles déclarées (base neuve = 27 garde-fous) ; création, restauration, import (colonnes « Dividende brut » / « Retenue à la source ») ; `to_dict` les sert. `PUT` sans les champs les conserve sur un dividende (le formulaire actuel ne les envoie pas). F177 (les cases à l'écran) ajoutée.
+- **Vérifié** : CI verte (`pytest` Postgres compris, `etat`) ; 154 tests ciblés verts en local ; suite locale arrêtée à 54 % sans échec (poste trop lent, ~70 min). **À relire après déploiement** : `portfolio_transactions` doit servir `dividend_gross_amount: null` sur les 46 lignes.
+- **Obstacle** : `mesures/fix_test.py` (non suivi) est collecté par un `pytest` lancé à la racine et réécrit `tests/test_governance.py` : toujours lancer `pytest tests`.
+- **Au réveil suivant** : dernière livrée 22-3b (back) → première ligne `F…` `PRÊT` (F172).
+
 ## 2026-12-28 10:35 UTC — pilote local (Sonnet) : F171-1 consignée dans la file → #1444
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucune PR back ouverte ; ticket `#1441` (plan TwelveData payant) toujours sans réponse, chantier bloqué, pas de second ticket.

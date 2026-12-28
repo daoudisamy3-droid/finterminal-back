@@ -1,0 +1,56 @@
+{
+ "data": [
+  {
+   "record_date": "2026-12-23",
+   "debt_held_public_amt": "33053726903343.55",
+   "intragov_hold_amt": "7780207632739.32",
+   "tot_pub_debt_out_amt": "40833934536082.87",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "2027",
+   "record_fiscal_quarter": "1",
+   "record_calendar_year": "2026",
+   "record_calendar_quarter": "4",
+   "record_calendar_month": "12",
+   "record_calendar_day": "23"
+  },
+  {
+   "record_date": "2026-12-22",
+   "debt_held_public_amt": "33058462227029.14",
+   "intragov_hold_amt": "7806604522648.85",
+   "tot_pub_debt_out_amt": "40865066749677.99",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "2027",
+   "record_fiscal_quarter": "1",
+   "record_calendar_year": "2026",
+   "record_calendar_quarter": "4",
+   "record_calendar_month": "12",
+   "record_calendar_day": "22"
+  },
+  {
+   "record_date": "2026-12-21",
+   "debt_held_public_amt": "33078249092256.75",
+   "intragov_hold_amt": "7788562707096.64",
+   "tot_pub_debt_out_amt": "40866811799353.39",
+   "src_line_nbr": "1",
+   "record_fiscal_year": "2027",
+   "record_fiscal_quarter": "1",
+   "record_calendar_year": "2026",
+   "record_calendar_quarter": "4",
+   "record_calendar_month": "12",
+   "record_calendar_day": "21"
+  }
+ ],
+ "meta": {
+  "count": 3,
+  "total-count": 8461,
+  "total-pages": 2821
+ },
+ "links": {
+  "self": "&page%5Bnumber%5D=1&page%5Bsize%5D=3",
+  "first": "&page%5Bnumber%5D=1&page%5Bsize%5D=3",
+  "prev": null,
+  "next": "&page%5Bnumber%5D=2&page%5Bsize%5D=3",
+  "last": "&page%5Bnumber%5D=2821&page%5Bsize%5D=3"
+ },
+ "_captured": "2026-12-28, appel reel api.fiscaldata.treasury.gov (meta.labels/dataTypes/dataFormats retires)"
+}

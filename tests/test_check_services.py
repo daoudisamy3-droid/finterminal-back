@@ -201,6 +201,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "revenue_segments",
         "tenk_sections",
         "thirteenf",
+        "treasury_fiscal",
         "universe",
         "valuation_multiples",
         "watchdog",

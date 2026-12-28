@@ -191,7 +191,8 @@ CONCEPTS: dict[str, Concept] = {
     "assets": Concept(MONETARY, INSTANT, ("Assets",), ("Assets",)),
     # Absent chez EOG et KO : tous les émetteurs ne taguent pas le total des
     # passifs (ni TTE, SNY, BUD, VOD, BTI, SU en IFRS). Série vide +
-    # missing_concepts, jamais un total reconstitué.
+    # missing_concepts, jamais un total reconstitué ICI : le reconstruit (D33)
+    # est servi à part, dans `liabilities_reconstructed`.
     "liabilities": Concept(MONETARY, INSTANT, ("Liabilities",), ("Liabilities",)),
     "stockholders_equity": Concept(MONETARY, INSTANT, (
         "StockholdersEquity",
@@ -1681,6 +1682,129 @@ def debt_maturities(
     )
 
 
+# D33 : le total du passif RECONSTRUIT, servi à part de `concepts.liabilities`
+# qui reste le seul total publié. Décision de Daoudi du 2026-12-27 (option A,
+# `#1421`) : servir le chiffre nommé comme reconstruit, `null` là où la
+# reconstruction échoue. La règle est celle de la Phase 0, écrite avant la
+# lecture et inchangée (`docs/phase0/passif-reconstruit.md`) : sur 6 296 bilans
+# où le total est aussi publié, elle tombe à 1 % près 6 004 fois (95,36 %),
+# au millième près 94,62 % ; les écarts viennent de postes que la
+# règle ne lit pas (actions remboursables des SPAC, minoritaires remboursables
+# des gestionnaires d'actifs et des foncières). Mesurée en us-gaap seulement :
+# un émetteur IFRS n'en reçoit pas.
+_LSE_TAG = "LiabilitiesAndStockholdersEquity"
+_EQUITY_TOTAL_TAG = "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+_EQUITY_PARENT_TAG = "StockholdersEquity"
+_MINORITY_TAG = "MinorityInterest"
+_TEMPORARY_TOTAL_TAG = "TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterest"
+_TEMPORARY_PART_TAGS = (
+    "TemporaryEquityCarryingAmountAttributableToParent",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+)
+_RECONSTRUCTION_TAGS = (
+    _LSE_TAG, _EQUITY_TOTAL_TAG, _EQUITY_PARENT_TAG, _MINORITY_TAG,
+    _TEMPORARY_TOTAL_TAG, *_TEMPORARY_PART_TAGS, "LiabilitiesCurrent",
+)
+LIABILITIES_RECONSTRUCTION = {
+    "formula": "passif et fonds propres − fonds propres (minoritaires compris) − fonds propres temporaires",
+    "doc": "docs/phase0/passif-reconstruit.md",
+    # La règle SERVIE rejouée sur le bulk le 2026-12-28 (6 296 bilans), et non
+    # la formule seule de la Phase 0 (94,88 % sur 5 628).
+    "measured_on": "6 296 bilans us-gaap de rapports annuels déposés depuis 2024 qui publient aussi le total (bulk SEC du 2026-11-23)",
+    "within_1_percent": 0.9536,
+    "within_0_1_percent": 0.9462,
+}
+
+
+def _instants_by_filing(
+    gaap: dict[str, Any], tag: str, unit: str | None
+) -> dict[tuple[str, str], float | None]:
+    """Les instants d'un tag par (date, jour de dépôt) ; deux valeurs → `None`."""
+    out: dict[tuple[str, str], float | None] = {}
+    for row in ((gaap.get(tag) or {}).get("units") or {}).get(unit) or ():
+        value = _to_float(row.get("val"))
+        if (not _is_annual_report(row) or not _is_annual_instant(row) or value is None
+                or not row.get("end") or not row.get("filed")):
+            continue
+        key = (str(row["end"]), str(row["filed"]))
+        out[key] = value if out.get(key, value) == value else None
+    return out
+
+
+def _reconstruct_year(points: dict[str, dict[str, Any]]) -> tuple[dict[str, Any] | None, str | None]:
+    """`L* = LSE − E − T` sur UN bilan : toutes les valeurs du même dépôt."""
+    lse = points.get(_LSE_TAG)
+    if lse is None:
+        return None, "total_liabilities_and_equity_not_filed"
+    if _EQUITY_TOTAL_TAG in points:
+        equity_tags = (_EQUITY_TOTAL_TAG,)
+    elif _EQUITY_PARENT_TAG in points:
+        equity_tags = tuple(t for t in (_EQUITY_PARENT_TAG, _MINORITY_TAG) if t in points)
+    else:
+        return None, "equity_not_filed"
+    if _TEMPORARY_TOTAL_TAG in points:
+        temporary_tags: tuple[str, ...] = (_TEMPORARY_TOTAL_TAG,)
+    else:
+        temporary_tags = tuple(t for t in _TEMPORARY_PART_TAGS if t in points)
+    used = (_LSE_TAG, *equity_tags, *temporary_tags)
+    if any(points[t]["value"] is None for t in used):
+        return None, "component_filed_twice_with_two_values"
+    value = (lse["value"]
+             - sum(points[t]["value"] for t in equity_tags)
+             - sum(points[t]["value"] for t in temporary_tags))
+    if value <= 0:
+        return None, "non_positive"
+    current = points.get("LiabilitiesCurrent")
+    if current is not None and current["value"] is not None and value < current["value"]:
+        return None, "below_current_liabilities"
+    return {
+        "value": value,
+        "end": lse["end"],
+        "filed": lse["filed"],
+        "form": lse["form"],
+        "components": {t: points[t]["value"] for t in used},
+        # La règle compte un minoritaire non déposé pour 0 : deux tiers des
+        # écarts de la Phase 0 (196 sur 288) sont dans ce cas. Dit, pas caché.
+        "minority_interest_filed": _EQUITY_TOTAL_TAG in equity_tags or _MINORITY_TAG in equity_tags,
+    }, None
+
+
+def liabilities_reconstructed(
+    facts: dict[str, Any] | None,
+    taxonomy: str | None,
+    currency: str | None,
+    closings: frozenset[str],
+    concepts: dict[str, Any],
+) -> dict[str, Any]:
+    """Le passif reconstruit des seuls exercices où le total n'est pas publié."""
+    block: dict[str, Any] = {**LIABILITIES_RECONSTRUCTION, "taxonomy": USGAAP,
+                             "unit": unit_for(MONETARY, currency),
+                             "reason": None, "series": [], "withheld": []}
+    if taxonomy != USGAAP:
+        return {**block, "reason": "measured_on_us_gaap_only"}
+    gaap = _facts_of(facts).get(USGAAP) or {}
+    unit = unit_for(MONETARY, currency)
+    totals = series_for_tag(gaap, _LSE_TAG, INSTANT, unit, USGAAP, MONETARY, closings)[0]
+    # Chaque poste lu DANS LE DÉPÔT du total retenu, à sa date — jamais la
+    # dernière version d'un autre rapport. Mesuré au bulk du 2026-11-23 : lus
+    # chacun à leur dernier dépôt, les fonds propres d'un exercice venaient du
+    # tableau de variation d'un 10-K plus récent que le bilan, et EOG perdait
+    # tous ses exercices avant 2024.
+    by_filing = {tag: _instants_by_filing(gaap, tag, unit) for tag in _RECONSTRUCTION_TAGS}
+    published = {p["year"] for p in concepts["liabilities"]["series"]}
+    for year in sorted(set(totals) - published, reverse=True):
+        key = (totals[year]["end"], totals[year]["filed"])
+        points = {tag: {"value": rows[key], "end": key[0], "filed": key[1],
+                        "form": totals[year]["form"]}
+                  for tag, rows in by_filing.items() if key in rows}
+        row, reason = _reconstruct_year(points)
+        if row is None:
+            block["withheld"].append({"year": year, "reason": reason})
+        else:
+            block["series"].append({"year": year, **row})
+    return block
+
+
 def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """Corps de la réponse `/fundamentals/long`, depuis un payload companyfacts.
 
@@ -1729,6 +1853,8 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
         "currency": currency,
         "concepts": concepts,
         "debt_maturities": debt_maturities(facts, taxonomy, currency, closings, concepts),
+        "liabilities_reconstructed": liabilities_reconstructed(
+            facts, taxonomy, currency, closings, concepts),
         "coverage": {
             "concepts_requested": len(CONCEPTS),
             "concepts_with_data": len(CONCEPTS) - len(missing),

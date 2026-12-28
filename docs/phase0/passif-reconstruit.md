@@ -145,6 +145,46 @@ Recoupé au MCP le 2026-11-27 (`ticker_fundamentals("EOG")`, source Yahoo) :
 Pour ces deux titres la formule tombe juste ; c'est sur l'ensemble des
 déposants qu'elle n'atteint pas le seuil fixé.
 
+## Décision et livraison — option A (2026-12-27 et 2026-12-28)
+
+Daoudi a tranché le 2026-12-27 (`#1421`) : **servir le total reconstruit,
+nommé comme tel, `null` là où la reconstruction échoue**, en connaissant le
+94,88 % ci-dessus. Livré par D33 :
+
+- `xbrl_facts.liabilities_reconstructed` : bloc `liabilities_reconstructed`
+  de `/fundamentals/long`, à part de `concepts.liabilities` (qui reste le seul
+  total publié), us-gaap seulement (`measured_on_us_gaap_only` sinon) ;
+- la règle de la Phase 0 inchangée, chaque poste lu **dans le dépôt du total
+  retenu** (même date, même jour de dépôt) ; refus nommés : `equity_not_filed`,
+  `non_positive`, `below_current_liabilities`,
+  `component_filed_twice_with_two_values` ;
+- `/quality` lit ce passif quand le total publié manque et le dit par score
+  (`reconstructed_inputs`), la fiche synthèse aussi.
+
+**La règle servie, rejouée sur la même archive** (le code servi lui-même,
+`python -m scripts.measure_passif_reconstruit_servi --archive mesures/companyfacts.zip`,
+`docs/phase0/passif-reconstruit-servi.json`, 779 s) : là où `Liabilities` est
+publié, on le cache à la règle et on compare, un bilan par émetteur, déposé
+depuis 2024.
+
+| | mesuré |
+|---|---:|
+| bilans jugés | 6 296 |
+| à 1 % près | **6 004 (95,36 %)** |
+| au millième près | 94,62 % |
+| écarts > 1 % sans minoritaire déposé | 194 |
+| émetteurs sans total publié qui reçoivent un passif (dépôts depuis 2024) | **767** (2 597 exercices) |
+
+Un premier passage (12:10 UTC) lisait chaque poste à son DERNIER dépôt : les
+fonds propres d'un exercice venaient du tableau de variation d'un 10-K plus
+récent que le bilan, et EOG ne recevait que 2025 et 2024. Lu dans le dépôt du
+total, EOG reçoit 18 exercices (2008-2025) et Kirby 17.
+
+Recoupé au MCP le 2026-12-28 (`ticker_fundamentals("EOG")`, Yahoo, « Total
+Liabilities Net Minority Interest ») : 2025 **21 966**, 2024 **17 835**,
+2023 **15 767**, 2022 **16 592** M$ — les quatre identiques au reconstruit.
+Z″ servi sur les jeux du bulk : EOG 4,50 (2025), Kirby 4,12.
+
 ### Rouvrir seulement si
 
 une règle écrite d'avance qui lit **aussi** les tags d'actions remboursables

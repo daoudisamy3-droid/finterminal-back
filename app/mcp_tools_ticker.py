@@ -962,6 +962,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         un score sans objet — banques et assureurs, au bilan non classé, ne
         reçoivent que le DuPont 3 facteurs. Le Piotroski sert son score AVEC
         `criteria_evaluated` : 6 sur 7 évalués n'est pas 6 sur 9.
+        `reconstructed_inputs` nomme un passif total RECONSTRUIT (non publié,
+        D33 : EOG, Kirby) ; sa règle et sa précision mesurée sont dans
+        `liabilities_reconstruction`.
 
         Montants et ratios dans la DEVISE DE PUBLICATION (`currency`), jamais
         convertis ; ratios en fraction (0.25 = 25 %). `currency_basis` dit si

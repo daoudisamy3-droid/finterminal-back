@@ -101,7 +101,11 @@ def _factory() -> Any:
                                    isin=u["isin"], industry=u["industry"], exchange=exchange,
                                    mic=mic, delisted=False, snapshot_date=DAY,
                                    snapshot_date_source="github_commit"))
-            known = set(FR_UNIVERSE) | set(UNIVERSE)
+            # une ligne de l'écran inconnue de `universe` le reste : les cotations
+            # ajoutées ici sont celles des AUTRES places de l'émetteur
+            on_screen = {q["symbol"] for scr in (SCREEN, FR_SCREEN)
+                         for p in scr["pages"] for q in p["quotes"]}
+            known = set(FR_UNIVERSE) | set(UNIVERSE) | on_screen
             for r in LISTING_ROWS:
                 if r["symbol"] not in known:
                     s.add(Universe(**r, delisted=False, snapshot_date=DAY,
@@ -145,11 +149,11 @@ def _filled(monkeypatch: pytest.MonkeyPatch, *, with_fr: bool = False) -> TestCl
 def test_the_real_xetra_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "GER" and report["listed"] == len(rows) == 1341
-    # 341 sociétés allemandes + 21 rattachées par la cotation d'origine + Qiagen
-    assert report["retained"] == 363
-    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 382, M.EXCLUDED_UNKNOWN: 588,
+    # 341 sociétés allemandes + 18 rattachées par la cotation d'origine + Qiagen
+    assert report["retained"] == 360
+    assert report["excluded"] == {M.EXCLUDED_FOREIGN: 385, M.EXCLUDED_UNKNOWN: 588,
                                   M.EXCLUDED_SHARE_CLASS: 8}
-    assert report["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 21, "named_exception": 1}
+    assert report["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 18, "named_exception": 1}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 0
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
@@ -195,8 +199,10 @@ def test_the_root_names_germany_xetra_and_its_calendar(monkeypatch) -> None:
     assert body["classification"] == "GICS" and body["method"] == "calcul"
     assert body["data"]["currency"] == "EUR" and "Xetra" in body["data"]["currency_note"]
     assert [e["isin"] for e in body["attachment"]["exceptions"]] == ["NL0015002SN0"]
-    assert body["attachment"]["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 21,
+    assert body["attachment"]["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 18,
                                               "named_exception": 1}
+    assert [e["isin"] for e in body["attachment"]["primary_listing_refusals"]] == [
+        "AT0000A3FW25", "BG1100003166"]
     assert body["absent"] == []
     assert len(body["data"]["sectors"]) == 11
     for row in body["data"]["sectors"]:
@@ -242,8 +248,33 @@ def test_first_listed_on_xetra_counts_for_germany() -> None:
         assert by[sym]["domicile"] != M.DE_DOMICILE and by[sym]["excluded_reason"] is None, sym
     # cotées chez elles ou ailleurs : restent étrangères
     for sym in ("APC.DE", "MSF.DE", "NVD.DE", "ASME.DE", "AIR.DE", "LIN.DE", "AHLA.DE",
-                "639.DE", "2M6.DE", "VNX.DE", "ARRD.DE", "SGM.DE", "8TI.DE", "VAS.DE"):
+                "639.DE", "2M6.DE", "VNX.DE", "ARRD.DE", "SGM.DE", "8TI.DE", "VAS.DE",
+                "690D.DE", "4X0.DE", "SLYG.DE"):
         assert by[sym]["excluded_reason"] == M.EXCLUDED_FOREIGN, sym
+    attached = sorted(r["symbol"] for r in by.values()
+                      if r["excluded_reason"] is None and r["domicile"] != M.DE_DOMICILE)
+    assert attached == sorted([
+        "QIA.DE", "O5G.DE", "AT1.DE", "BFSA.DE", "GYC.DE", "TNIE.DE", "RDC.DE", "TGHN.DE",
+        "STM.DE", "HTG.DE", "MULT.DE", "NVM.DE", "ED4.DE", "GFG.DE", "H2A.DE", "HLG.DE",
+        "LMIA.DE", "LRND.DE", "MS1.DE"])
+
+
+def test_haier_is_matched_to_its_shanghai_listing_by_name() -> None:
+    # Actions D à Francfort (CNE1000031C1), actions A à Shanghai (autre ISIN,
+    # autre nom : sans « Class D ») : le nom de cotation les rapproche.
+    assert M.listing_key("Haier Smart Home Co., Ltd. Class D") == M.listing_key(
+        "Haier Smart Home Co., Ltd.") == "haier smart home"
+    mics = {x["mic"] for x in LISTINGS["690D.DE"]}
+    assert "XSHG" in mics
+    assert not M.primary_listing_attached(UNIVERSE["690D.DE"], LISTINGS["690D.DE"], "Germany")
+
+
+def test_steyr_and_shelly_are_named_refusals_the_rule_cannot_see() -> None:
+    # Vienne et Sofia : la cotation chez soi existe, `universe` ne la porte pas.
+    for sym, isin in (("4X0.DE", "AT0000A3FW25"), ("SLYG.DE", "BG1100003166")):
+        assert M.primary_listing_attached(UNIVERSE[sym], LISTINGS.get(sym, []), "Germany")
+        assert isin in M.DE_PRIMARY_LISTING_REFUSALS
+        assert {r["symbol"]: r["excluded_reason"] for r in _rows()[0]}[sym] == M.EXCLUDED_FOREIGN
 
 
 def test_without_the_third_country_guard_forty_lines_would_attach() -> None:
@@ -256,8 +287,8 @@ def test_without_the_third_country_guard_forty_lines_would_attach() -> None:
                           captured_at=CAPTURED_AT, market="de")[0]
     loose = [r for r in rows if r["excluded_reason"] == M.EXCLUDED_FOREIGN
              and home_only(UNIVERSE[r["symbol"]], LISTINGS.get(r["symbol"], []))]
-    assert len(loose) == 39 and {"LIN.DE", "AHLA.DE", "AIR.DE"} <= {r["symbol"] for r in loose}
-    assert len(M.primary_listing_candidates(rows, UNIVERSE, LISTINGS, "de")) == 21
+    assert len(loose) == 38 and {"LIN.DE", "AHLA.DE", "AIR.DE"} <= {r["symbol"] for r in loose}
+    assert len(M.primary_listing_candidates(rows, UNIVERSE, LISTINGS, "de")) == 18
 
 
 def test_a_home_listing_on_any_segment_and_a_third_country_listing_both_exclude() -> None:

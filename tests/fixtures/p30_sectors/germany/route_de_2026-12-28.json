@@ -22,9 +22,9 @@
 ],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 363,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 382,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
@@ -33,9 +33,19 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 21,
+"attached_primary_listing": 18,
 "named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
 }
+]
 },
 "data": {
 "as_of": "2026-12-28",
@@ -286,13 +296,13 @@
 "gics_sector": "Industrie",
 "yahoo_sector_name": "Industrials",
 "method": "calcul",
-"companies_count": 79,
-"market_cap_total": 670971814608.0,
+"companies_count": 77,
+"market_cap_total": 669599447088.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "SIE.DE",
 "name": "Siemens Aktiengesellschaft",
-"weight": 0.301712
+"weight": 0.302331
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -622,13 +632,13 @@
 "gics_sector": "Consommation discrétionnaire",
 "yahoo_sector_name": "Consumer Cyclical",
 "method": "calcul",
-"companies_count": 54,
-"market_cap_total": 291473030748.0,
+"companies_count": 53,
+"market_cap_total": 274593299036.0,
 "market_cap_unit": "EUR",
 "top_company": {
 "symbol": "P911.DE",
 "name": "Dr. Ing. h.c. F. Porsche AG",
-"weight": 0.147961
+"weight": 0.157057
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -698,9 +708,9 @@
 ],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 363,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 382,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
@@ -709,9 +719,19 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 21,
+"attached_primary_listing": 18,
 "named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
 }
+]
 },
 "sector_key": "information-technology",
 "data": {
@@ -2130,9 +2150,9 @@
 ],
 "as_of": "2026-12-28",
 "listed": 1341,
-"retained": 363,
+"retained": 360,
 "excluded": {
-"foreign_domicile": 382,
+"foreign_domicile": 385,
 "domicile_missing": 0,
 "unknown_in_universe": 588,
 "duplicate_isin": 0,
@@ -2141,9 +2161,19 @@
 "retained_without_price": 0,
 "retained_without_market_cap": 0,
 "attached": {
-"attached_primary_listing": 21,
+"attached_primary_listing": 18,
 "named_exception": 1
+},
+"primary_listing_refusals": [
+{
+"isin": "AT0000A3FW25",
+"reason": "Steyr Motors AG : cotée au marché principal de Vienne, absente de FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+},
+{
+"isin": "BG1100003166",
+"reason": "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; reste étrangère"
 }
+]
 },
 "sector_key": "energy",
 "data": {

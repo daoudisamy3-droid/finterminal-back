@@ -507,7 +507,8 @@ FR_META: dict[str, Any] = {
 # 9,1 Md EUR de capitalisation contre 2 666 Md EUR retenus : elles sont
 # exclues et comptées, comme à Paris. Décision du 28/12 : les sociétés cotées
 # d'abord à Xetra mais domiciliées ailleurs comptent pour l'Allemagne — règle
-# générale `primary_listing_attached` (21 lignes) et Qiagen, nommée.
+# générale `primary_listing_attached` (18 lignes) et Qiagen, nommée ;
+# Steyr Motors et Shelly refusées par nom (`DE_PRIMARY_LISTING_REFUSALS`).
 
 DE_VENUE = "GER"
 DE_MIC = "XETR"
@@ -522,6 +523,20 @@ DE_ATTACHMENT_EXCEPTIONS: dict[str, str] = {
     "NL0015002SN0": (
         "Qiagen N.V. : domicile Pays-Bas, cotation d'origine Francfort, cotée aussi "
         "à New York ; rattachée à l'Allemagne (décision du 28/12/2026)"
+    ),
+}
+
+#: Refus NOMMÉS de la règle de cotation d'origine : la cotation chez soi existe
+#: mais `universe` ne la porte pas, donc aucune règle ne peut la voir.
+DE_PRIMARY_LISTING_REFUSALS: dict[str, str] = {
+    "AT0000A3FW25": (
+        "Steyr Motors AG : cotée au marché principal de Vienne, absente de "
+        "FinanceDatabase (seule sa ligne Xetra y figure) ; reste étrangère"
+    ),
+    "BG1100003166": (
+        "Shelly Group SE : cotée d'abord à la Bourse de Sofia (2016), à Xetra "
+        "depuis 2021 ; la Bourse de Sofia n'a pas de place dans FinanceDatabase ; "
+        "reste étrangère"
     ),
 }
 
@@ -638,6 +653,7 @@ COUNTRY: dict[str, dict[str, Any]] = {
         "currency": "EUR",
         "exceptions": DE_ATTACHMENT_EXCEPTIONS,
         "primary_listing_rule": True,
+        "primary_listing_refusals": DE_PRIMARY_LISTING_REFUSALS,
         "absent_reason": (
             "aucune société retenue pour l'Allemagne dans ce secteur à cette séance"
         ),
@@ -793,6 +809,28 @@ def is_foreign_share_segment(listing: dict[str, Any]) -> bool:
     return mic == "XLON" and re.fullmatch(r"0[A-Z0-9]{3}\.L", symbol) is not None
 
 
+#: Mots retirés EN PLUS d'`issuer_key` pour rapprocher les cotations d'un même
+#: émetteur entre places : la catégorie d'actions (« Class D », « Class H ») et
+#: la forme « Ltd ». Mesuré le 28/12 : Haier Smart Home cote ses actions A à
+#: Shanghai sous « Haier Smart Home Co., Ltd. » et ses actions D à Francfort
+#: sous « … Class D », trois ISIN différents ; sans ce rapprochement, la règle
+#: la croyait cotée seulement en Allemagne. Le dédoublonnage par émetteur
+#: d'une place garde `issuer_key`, inchangé.
+_LISTING_NOISE: frozenset[str] = frozenset({"class", "ltd", "limited"})
+
+
+def listing_key(name: str | None) -> str | None:
+    """Le nom d'émetteur pour rapprocher ses cotations entre places."""
+    base = issuer_key(name)
+    if base is None:
+        return None
+    words = base.split()
+    out = [w for i, w in enumerate(words)
+           if w not in _LISTING_NOISE
+           and not (len(w) == 1 and i > 0 and words[i - 1] == "class")]
+    return " ".join(out) or None
+
+
 def listings_for(
     candidates: dict[str, dict[str, Any]], rows: list[dict[str, Any]]
 ) -> dict[str, list[dict[str, Any]]]:
@@ -807,7 +845,7 @@ def listings_for(
     for r in rows:
         if r.get("isin"):
             by_isin.setdefault(r["isin"], []).append(r)
-        key = issuer_key(r.get("name"))
+        key = listing_key(r.get("name"))
         if key and r.get("country"):
             by_name.setdefault((key, r["country"]), []).append(r)
     out: dict[str, list[dict[str, Any]]] = {}
@@ -815,7 +853,7 @@ def listings_for(
         seen: dict[str, dict[str, Any]] = {}
         for r in by_isin.get(u.get("isin") or "", []):
             seen[r["symbol"]] = r
-        for r in by_name.get((issuer_key(u.get("name")) or "", u.get("country") or ""), []):
+        for r in by_name.get((listing_key(u.get("name")) or "", u.get("country") or ""), []):
             seen[r["symbol"]] = r
         out[symbol] = [
             {k: seen[s].get(k) for k in ("symbol", "exchange", "mic", "country")}
@@ -855,6 +893,7 @@ def primary_listing_candidates(
         r for r in rows
         if r["excluded_reason"] == EXCLUDED_FOREIGN
         and r["isin"] not in c["exceptions"]
+        and r["isin"] not in c.get("primary_listing_refusals", {})
         and primary_listing_attached(universe[r["symbol"]], listings.get(r["symbol"], []),
                                      c["domicile"])
     ]
@@ -927,7 +966,9 @@ def capture_rows(
             stamp = _num(q.get("regularMarketTime"))
             reason = attachment_reason(u, market)
             if (reason == EXCLUDED_FOREIGN and country.get("primary_listing_rule")
-                    and listings is not None and primary_listing_attached(
+                    and listings is not None
+                    and (u or {}).get("isin") not in country["primary_listing_refusals"]
+                    and primary_listing_attached(
                         u, listings.get(symbol, []), country["domicile"])):
                 reason = None
             if "exclusion_reasons" in country and is_iob(q, u):
@@ -985,6 +1026,15 @@ def capture_rows(
         if (key, r["domicile"]) in issuers:
             r["excluded_reason"] = EXCLUDED_SHARE_CLASS
         issuers.add((key, r["domicile"]))
+    # Une ligne hors devise d'une société dont une AUTRE ligne est gardée (même
+    # ISIN : DGED.L en dollars, DGE.L en pence) est un doublon, pas une société
+    # écartée pour sa devise.
+    if "currency_reason" in country:
+        kept_isins = {r["isin"] for r in rows.values()
+                      if r["excluded_reason"] is None and r["isin"]}
+        for r in rows.values():
+            if r["excluded_reason"] == country["currency_reason"] and r["isin"] in kept_isins:
+                r["excluded_reason"] = EXCLUDED_DUPLICATE_ISIN
     out = list(rows.values())
     retained = [r for r in out if r["excluded_reason"] is None]
     report = {
@@ -1240,7 +1290,10 @@ def _country_root(
             "retained_without_price": sum(1 for r in retained if r["price"] is None),
             "retained_without_market_cap": sum(
                 1 for r in retained if r["market_cap"] is None),
-            **({"attached": _attached_counts(retained, market)}
+            **({"attached": _attached_counts(retained, market),
+                "primary_listing_refusals": [
+                    {"isin": k, "reason": v}
+                    for k, v in c["primary_listing_refusals"].items()]}
                if c.get("primary_listing_rule") else {}),
         },
     }

@@ -147,8 +147,9 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
 
 - **Mesure du 28/12** (12 appels, la finance passe 250 lignes) : 1 415
   cotations, **920 retenues**, 299 émetteurs étrangers, 183 inconnues de
-  `universe` (35 Md GBP en pence), 10 sociétés britanniques cotées dans une
-  autre devise (`currency_not_local`), 3 doublons d'émetteur, 0 IOB, 4 sans
+  `universe` (35 Md GBP en pence), 9 sociétés britanniques cotées dans une
+  autre devise (`currency_not_local`), 1 doublon d'ISIN (DGED.L), 3 doublons
+  d'émetteur, 0 IOB, 4 sans
   capitalisation. Londres était FERMÉE le 28/12 (jour férié qui remplace le
   lendemain de Noël) : la séance des cours est le 24/12, et le job n'écrit
   rien un jour fermé.
@@ -157,9 +158,12 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   deux cours de la même ligne : le facteur 100 s'annule ; une ligne qui change
   d'unité entre deux captures est écartée (`price_unit_changed`), jamais
   ré-échelonnée ; toute somme ne porte que des capitalisations en GBP.
-- **Autres devises** : Compass (CPG.L), InterContinental (IHG.L), la ligne
-  dollar de Diageo (DGED.L, DGE.L en pence est gardée), Baltic Classifieds,
-  Metlen… sont britanniques mais cotées en USD ou EUR : écartées et comptées.
+- **Autres devises** : Compass (CPG.L, 36,50 USD) et InterContinental (IHG.L,
+  171,95 USD) n'ont sur l'écran Yahoo QUE leur ligne en dollars (capitalisation
+  en USD, aucune ligne en pence) ; avec Baltic Classifieds, Metlen… elles sont
+  britanniques mais cotées en USD ou EUR : écartées et comptées. La ligne en
+  dollars de Diageo (DGED.L) porte le même ISIN que DGE.L, gardée en pence :
+  elle est un doublon (`duplicate_isin`), pas une société écartée.
   Compass et IHG manquent donc à la Consommation discrétionnaire (≈ 87 Md USD,
   capitalisation servie dans la devise de cotation).
 - **IOB** : Yahoo sert le carnet international sous `.IL`, hors de l'écran
@@ -195,16 +199,21 @@ des titres étrangers par construction (OTC américain, marché global de Vienne
 SIC de Mexico, CEDEAR, BDR, IOB et lignes `0xxx.L` de Londres, Global Equity
 Market de Milan). Motif compté : `attachment.attached.attached_primary_listing`.
 
-- **Pourquoi la seconde condition** : la première seule rattachait 39 lignes à
+- **Pourquoi la seconde condition** : la première seule rattachait 38 lignes à
   l'Allemagne, dont Linde, Alibaba, Airbus, Spotify, Medtronic, Johnson
   Controls, MercadoLibre, NXP, ArcelorMittal, STMicroelectronics et Stellantis
-  (18 lignes écartées par la garde, 1 118 Md EUR) : un domicile sans place (Irlande, Luxembourg, îles
-  Caïmans) ou une place mal rattachée ne dit pas où la société cote d'abord.
-- **Allemagne, appliquée** : 21 lignes rattachées (44 Md EUR avec Qiagen),
-  retenues 341 → 363, étrangères 404 → 382. Les noms de la décision y sont, sauf
-  Qiagen (cotée à New York, même ISIN) : exception nommée. **À relire** : Haier
-  Smart Home (actions D cotées seulement à Francfort, 16,9 Md EUR, Conso
-  discrétionnaire) et Steyr Motors (Autriche) passent la règle.
+  (20 lignes écartées par la garde, 1 119 Md EUR) : un domicile sans place
+  (Irlande, Luxembourg, îles Caïmans) ne dit pas où la société cote d'abord.
+- **Rapprochement des cotations par nom** : `listing_key` retire aussi la
+  catégorie d'actions (« Class D ») et « Ltd » : Haier Smart Home (actions D à
+  Francfort, actions A à Shanghai sous un autre ISIN) est vue cotée chez elle
+  et reste étrangère.
+- **Allemagne, appliquée** : 18 lignes rattachées + Qiagen (26 Md EUR),
+  retenues 341 → 360, étrangères 404 → 385. Qiagen (cotée à New York, même
+  ISIN) : exception nommée. Deux refus nommés
+  (`DE_PRIMARY_LISTING_REFUSALS`), parce que leur place d'origine manque à
+  FinanceDatabase : Steyr Motors (marché principal de Vienne) et Shelly Group
+  (Bourse de Sofia depuis 2016, Xetra depuis 2021).
 - **France, mesurée, pas appliquée** : 15 lignes (1,8 Md EUR, petites
   valeurs), STMicroelectronics reste rattachée par son exception.
 - **Royaume-Uni, mesurée, pas appliquée** : 111 lignes (37 Md GBP), dont 28

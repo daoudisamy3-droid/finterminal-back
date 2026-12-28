@@ -113,7 +113,8 @@ def test_the_real_london_capture_counts_each_exclusion_reason() -> None:
     assert report["venue"] == "LSE" and report["listed"] == len(rows) == 1415
     assert report["retained"] == 920
     assert report["excluded"] == {M.EXCLUDED_FOREIGN: 299, M.EXCLUDED_UNKNOWN: 183,
-                                  M.EXCLUDED_CURRENCY_NOT_LOCAL: 10,
+                                  M.EXCLUDED_CURRENCY_NOT_LOCAL: 9,
+                                  M.EXCLUDED_DUPLICATE_ISIN: 1,
                                   M.EXCLUDED_SHARE_CLASS: 3}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 4
@@ -136,12 +137,21 @@ def test_prices_are_in_pence_and_capitalisations_in_pounds() -> None:
 
 def test_a_uk_company_quoted_in_dollars_or_euros_is_excluded_and_counted() -> None:
     by = {r["symbol"]: r for r in _rows()[0]}
-    for sym in ("CPG.L", "IHG.L", "DGED.L", "BCG.L", "MTLN.L"):
+    # Compass et IHG : Yahoo ne sert à Londres QUE leur ligne en dollars (36,50 et
+    # 171,95 USD, capitalisation en USD), aucune ligne en pence sur l'écran.
+    for sym in ("CPG.L", "IHG.L", "BCG.L", "MTLN.L"):
         assert by[sym]["domicile"] == "United Kingdom", sym
         assert by[sym]["excluded_reason"] == M.EXCLUDED_CURRENCY_NOT_LOCAL, sym
+    quotes = [q for _, qs in _pages() for q in qs]
+    for name in ("Compass Group PLC", "InterContinental Hotels Group PLC"):
+        assert {q["currency"] for q in quotes if q.get("longName") == name} == {"USD"}
+    # Diageo : la ligne en pence est gardée, la ligne en dollars (même ISIN) est
+    # un doublon, pas une société écartée pour sa devise
+    assert by["DGE.L"]["excluded_reason"] is None and by["DGE.L"]["currency"] == "GBp"
+    assert by["DGED.L"]["isin"] == by["DGE.L"]["isin"]
+    assert by["DGED.L"]["excluded_reason"] == M.EXCLUDED_DUPLICATE_ISIN
     # une cotation étrangère en dollars reste comptée comme étrangère
     assert by["0RIH.L"]["excluded_reason"] in (M.EXCLUDED_FOREIGN, M.EXCLUDED_UNKNOWN)
-    assert by["DGE.L"]["excluded_reason"] is None  # Diageo garde sa ligne en pence
 
 
 def test_no_iob_line_on_the_lse_screen_and_the_marks_are_tested() -> None:
@@ -176,7 +186,7 @@ def test_counting_crown_dependencies_in_the_uk_is_measured_not_applied() -> None
     _, report = _rows(alt)
     assert report["retained"] == 974
     assert report["excluded"][M.EXCLUDED_FOREIGN] == 236
-    assert report["excluded"][M.EXCLUDED_CURRENCY_NOT_LOCAL] == 19
+    assert report["excluded"][M.EXCLUDED_CURRENCY_NOT_LOCAL] == 18
     assert _rows()[1]["retained"] == 920  # la règle servie, elle, ne bouge pas
 
 

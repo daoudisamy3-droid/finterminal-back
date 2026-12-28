@@ -22,10 +22,10 @@
     "foreign_domicile": 299,
     "domicile_missing": 0,
     "unknown_in_universe": 183,
-    "duplicate_isin": 0,
+    "duplicate_isin": 1,
     "share_class_duplicate": 3,
     "international_order_book": 0,
-    "currency_not_local": 10
+    "currency_not_local": 9
    },
    "retained_without_price": 0,
    "retained_without_market_cap": 4
@@ -787,10 +787,10 @@
     "foreign_domicile": 299,
     "domicile_missing": 0,
     "unknown_in_universe": 183,
-    "duplicate_isin": 0,
+    "duplicate_isin": 1,
     "share_class_duplicate": 3,
     "international_order_book": 0,
-    "currency_not_local": 10
+    "currency_not_local": 9
    },
    "retained_without_price": 0,
    "retained_without_market_cap": 4
@@ -2826,10 +2826,10 @@
     "foreign_domicile": 299,
     "domicile_missing": 0,
     "unknown_in_universe": 183,
-    "duplicate_isin": 0,
+    "duplicate_isin": 1,
     "share_class_duplicate": 3,
     "international_order_book": 0,
-    "currency_not_local": 10
+    "currency_not_local": 9
    },
    "retained_without_price": 0,
    "retained_without_market_cap": 4

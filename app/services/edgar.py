@@ -625,7 +625,11 @@ class EDGARService:
     #
     # v20 (D234) : les cumuls de 12 à 36 semaines sont lus. Sans bump, PepsiCo
     # gardait 7 jours ses douze mois arrêtés en mars.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v21"
+    #
+    # v22 (D33) : bloc `liabilities_reconstructed`, le passif reconstruit des
+    # exercices où le total n'est pas publié. Sans bump, EOG gardait 7 jours
+    # son Z″ vide.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v22"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

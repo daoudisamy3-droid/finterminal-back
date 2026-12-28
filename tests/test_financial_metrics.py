@@ -344,10 +344,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     contrats clients — sans lui, American Express gardait 41,3 Md$ de chiffre
     d'affaires 2025 pour 72,2 Md$ publiés, et SoFi 619 M$ pour 3 613 M$,
     pendant 7 jours.
+    v22 = D33 : bloc `liabilities_reconstructed` — sans lui, EOG gardait son
+    Z″ vide pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v21"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v22"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

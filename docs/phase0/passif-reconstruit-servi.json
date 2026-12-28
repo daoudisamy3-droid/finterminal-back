@@ -1,0 +1,319 @@
+{
+ "read_at": "2026-12-28T12:25:08+00:00",
+ "archive": "companyfacts.zip",
+ "files": 20609,
+ "judged_balance_sheets": 6296,
+ "within_1_percent": 6004,
+ "within_1_percent_share": 0.9536,
+ "within_0_1_percent_share": 0.9462,
+ "over_1_percent_minority_not_filed": 194,
+ "withheld_by_guards_where_published": {
+  "below_current_liabilities": 171,
+  "non_positive": 306,
+  "equity_not_filed": 2858,
+  "component_filed_twice_with_two_values": 16
+ },
+ "served_issuers_filed_since_2024": 767,
+ "served_years_filed_since_2024": 2597,
+ "served_withheld_all_years": {
+  "below_current_liabilities": 64,
+  "equity_not_filed": 1227,
+  "non_positive": 244,
+  "component_filed_twice_with_two_values": 6
+ },
+ "named": {
+  "KEX": {
+   "judged": [],
+   "withheld_where_published": [],
+   "served": [
+    {
+     "year": 2025,
+     "value": 2625252000.0,
+     "end": "2025-12-31",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 6008045000.0,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": 3382793000.0
+     },
+     "minority_interest_filed": true
+    },
+    {
+     "year": 2024,
+     "value": 2498704000.0,
+     "end": "2024-12-31",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 5851952000.0,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": 3353248000.0
+     },
+     "minority_interest_filed": true
+    },
+    {
+     "year": 2023,
+     "value": 2535520000.0,
+     "end": "2023-12-31",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 5722197000.0,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": 3186677000.0
+     },
+     "minority_interest_filed": true
+    },
+    {
+     "year": 2022,
+     "value": 2509756000.0,
+     "end": "2022-12-31",
+     "filed": "2024-02-20",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 5554924000.0,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": 3045168000.0
+     },
+     "minority_interest_filed": true
+    }
+   ],
+   "served_withheld": []
+  },
+  "EOG": {
+   "judged": [],
+   "withheld_where_published": [],
+   "served": [
+    {
+     "year": 2025,
+     "value": 21966000000.0,
+     "end": "2025-12-31",
+     "filed": "2026-02-24",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 51799000000.0,
+      "StockholdersEquity": 29833000000.0
+     },
+     "minority_interest_filed": false
+    },
+    {
+     "year": 2024,
+     "value": 17835000000.0,
+     "end": "2024-12-31",
+     "filed": "2026-02-24",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 47186000000.0,
+      "StockholdersEquity": 29351000000.0
+     },
+     "minority_interest_filed": false
+    },
+    {
+     "year": 2023,
+     "value": 15767000000.0,
+     "end": "2023-12-31",
+     "filed": "2025-02-27",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 43857000000.0,
+      "StockholdersEquity": 28090000000.0
+     },
+     "minority_interest_filed": false
+    },
+    {
+     "year": 2022,
+     "value": 16592000000.0,
+     "end": "2022-12-31",
+     "filed": "2024-02-22",
+     "form": "10-K",
+     "components": {
+      "LiabilitiesAndStockholdersEquity": 41371000000.0,
+      "StockholdersEquity": 24779000000.0
+     },
+     "minority_interest_filed": false
+    }
+   ],
+   "served_withheld": []
+  }
+ },
+ "over_1_percent_largest": [
+  {
+   "cik": 2031561,
+   "entity": "ALDEL FINANCIAL II INC.",
+   "year": 2025,
+   "l_star": 243073760.0,
+   "published": 28145.0,
+   "e": 8635.481080120802,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2034267,
+   "entity": "CANTOR EQUITY PARTNERS IV, INC.",
+   "year": 2025,
+   "l_star": 456806213.0,
+   "published": 95402.0,
+   "e": 4787.224701788223,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2034266,
+   "entity": "CANTOR EQUITY PARTNERS V, INC.",
+   "year": 2025,
+   "l_star": 251678998.0,
+   "published": 91177.0,
+   "e": 2759.3342728977705,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2043630,
+   "entity": "STONEBRIDGE ACQUISITION II CORPORATION",
+   "year": 2025,
+   "l_star": 58094082.0,
+   "published": 45683.0,
+   "e": 1270.6783486198367,
+   "minority_interest_filed": true
+  },
+  {
+   "cik": 2075816,
+   "entity": "Emmis Acquisition Corp.",
+   "year": 2025,
+   "l_star": 116246313.0,
+   "published": 96707.0,
+   "e": 1201.0465219684202,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2080019,
+   "entity": "GigCapital8 Corp.",
+   "year": 2025,
+   "l_star": 255453705.0,
+   "published": 286022.0,
+   "e": 892.1260707218325,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2035644,
+   "entity": "Range Capital Acquisition Corp.",
+   "year": 2025,
+   "l_star": 120716562.0,
+   "published": 206622.0,
+   "e": 583.2386677120539,
+   "minority_interest_filed": true
+  },
+  {
+   "cik": 1906364,
+   "entity": "BOXABL Inc.",
+   "year": 2025,
+   "l_star": 82331806.0,
+   "published": 194918.0,
+   "e": 421.39201099949724,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2032528,
+   "entity": "Roman DBDR Acquisition Corp. II",
+   "year": 2025,
+   "l_star": 242284360.0,
+   "published": 1095805.0,
+   "e": 220.10171061457103,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 1879851,
+   "entity": "TMT     Acquisition Corp",
+   "year": 2023,
+   "l_star": 63869498.0,
+   "published": 409020.0,
+   "e": 155.15250598992714,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2034268,
+   "entity": "CANTOR EQUITY PARTNERS III, INC.",
+   "year": 2025,
+   "l_star": 288082205.0,
+   "published": 2057942.0,
+   "e": 138.98558025444837,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2025396,
+   "entity": "Vine Hill Capital Investment Corp.",
+   "year": 2025,
+   "l_star": 237427000.0,
+   "published": 3722000.0,
+   "e": 62.79016657710908,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2023730,
+   "entity": "Hadron Energy, Inc.",
+   "year": 2025,
+   "l_star": 215178487.0,
+   "published": 3641177.0,
+   "e": 58.095860212233575,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2030829,
+   "entity": "PANTAGES CAPITAL ACQUISITION CORPORATION",
+   "year": 2025,
+   "l_star": 91738899.0,
+   "published": 1654422.0,
+   "e": 54.45072478484933,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2032950,
+   "entity": "HORIZON SPACE ACQUISITION II CORP.",
+   "year": 2025,
+   "l_star": 74273240.0,
+   "published": 1349180.0,
+   "e": 54.05065298922308,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2024459,
+   "entity": "CHARLTON ARIA ACQUISITION CORPORATION",
+   "year": 2025,
+   "l_star": 91343041.0,
+   "published": 1898508.0,
+   "e": 47.11306615510706,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2024460,
+   "entity": "ChampionsGate Acquisition Corporation",
+   "year": 2025,
+   "l_star": 78565568.0,
+   "published": 1663238.0,
+   "e": 46.23651576022193,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2064177,
+   "entity": "Blueport Acquisition Ltd",
+   "year": 2025,
+   "l_star": 54625746.0,
+   "published": 1285257.0,
+   "e": 41.5018078096443,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 2034269,
+   "entity": "CANTOR EQUITY PARTNERS II, INC.",
+   "year": 2025,
+   "l_star": 256468194.0,
+   "published": 6250817.0,
+   "e": 40.02954765753021,
+   "minority_interest_filed": false
+  },
+  {
+   "cik": 1850270,
+   "entity": "ProKidney Corp.",
+   "year": 2025,
+   "l_star": 1346771000.0,
+   "published": 34781000.0,
+   "e": 37.72145711739168,
+   "minority_interest_filed": false
+  }
+ ],
+ "seconds": 779
+}

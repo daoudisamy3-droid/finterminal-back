@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 01:35 UTC — pilote local (Opus) : F168 découpée, F168-1 (portefeuille, Z3-1/2/3) → front#325
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-1a (back), donc ligne front : F168 (dix points, trop gros) → premier morceau Z3-1, Z3-2, Z3-3.
+- **Fait** : colonne Dividendes lue avec `dividends_status` (zéro mesuré ≠ non saisi), raison du P&L total « — », carte de position (accueil) libellée, raison du XIRR refusé dans la carte Performance ; doctrine du front corrigée (règle « le back ne distingue pas » périmée depuis la v7).
+- **Mesuré** : 13 tests, 5 rouges avant ; build 0, 139/139 `check:*` 0, smoke 0. MCP du 28/12 : RIO −16,8 % (titre, $) contre −3,68 € (total), effet dollar +3,13 €.
+- **Après fusion de front#325** : PR back qui passe F168-1 `LIVRÉ` et inscrit F168-2… (Treynor, courbe sans marque, dividendes des lignes vendues, fiche fiscale, fonds fictif, frais, « +0,00 % »).
+- **Au réveil suivant** : ligne back (alternance) : 3-1b.
+
 ## 2026-12-28 00:06 UTC — pilote local (Opus) : 3-1 découpée, 3-1a (le calcul des ratios charia) → #1429
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket `arbitrage`, aucune PR ouverte. Dernière livrée F173 (front), donc ligne back : 3-1.

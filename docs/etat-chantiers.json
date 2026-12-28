@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 593 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 594 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 643 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 20 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1026,7 +1026,7 @@
     { "ref": "F168-1", "type": "lot", "titre": "Front : portefeuille, performance libellée, dividende zéro distingué de « non saisi », raison du XIRR", "etat": "LIVRÉ", "pr": "front#325", "note": "Le portefeuille dit maintenant ce que chaque chiffre compte : sur RIO, −16,8 % pour le titre en dollars contre −3,68 € au total, et un « — » vient avec sa raison." },
     { "ref": "F168-2", "type": "lot", "titre": "Front : portefeuille, dividendes des lignes vendues, courbe sans marque, Treynor", "etat": "LIVRÉ", "pr": "front#326", "note": "Le total « Dividendes perçus » dit qu'il ne compte que les lignes détenues (0,95 € ; les 0,10 $ de VOXR vendue sont nommés à part), la courbe marque ses 14 jours sans valeur complète, et le Treynor s'écrit en % par an." },
     { "ref": "F168-3", "type": "lot", "titre": "Front : portefeuille, fiche fiscale, fonds fictif, frais du registre, « +0,00 % »", "etat": "LIVRÉ", "pr": "front#327", "note": "Un rapport fiscal proche du seuil s'écrit au centième quand il le faut, une idée du fonds fictif jamais achetée n'a plus de coût, un frais sans taux de change est écarté et compté, et « +0,00 % » devient « 0,00 % »." },
-    { "ref": "F169", "type": "lot", "titre": "Front : fiche action, performance et en-tête", "etat": "PRÊT", "pr": "—", "note": "Sur la fiche d'une action, la performance « 5 ans » peut couvrir moins de 5 ans sans le dire, et quelques libellés sont faux." },
+    { "ref": "F169", "type": "lot", "titre": "Front : fiche action, performance et en-tête", "etat": "LIVRÉ", "pr": "front#328", "note": "La fiche d'une action dit que ses performances comptent les dividendes, n'écrit plus de « 3 ans » ni de « 5 ans » pour un titre plus jeune, et l'en-tête redonne l'heure du cours avec un signe lisible." },
     { "ref": "F170", "type": "lot", "titre": "Front : « Prochains résultats » vide pour les titres US", "etat": "PRÊT", "pr": "—", "note": "Les estimations du prochain trimestre n'apparaissent pas pour les actions américaines." },
     { "ref": "F171", "type": "lot", "titre": "Front : petits libellés, dates et formats relevés par l'audit d'affichage", "etat": "PRÊT", "pr": "—", "note": "Une vingtaine de petits défauts d'étiquette, de date ou de format." },
     { "ref": "F172", "type": "lot", "titre": "Front : lire GET /api/v1/fund/attribution, servie et affichée nulle part", "etat": "PRÊT", "pr": "—", "note": "Le back calcule l'attribution de performance du fonds, aucun écran ne la montre." },

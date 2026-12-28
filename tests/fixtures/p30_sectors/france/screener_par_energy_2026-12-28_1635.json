@@ -1,0 +1,155 @@
+{
+"captured_at": "2026-12-28T16:35:20+00:00",
+"source": "yf.screen, exchange=PAR, sector=Energy, lu à 16:35 UTC (cours en retard de 15 min)",
+"reduced_to": [
+"symbol",
+"longName",
+"shortName",
+"currency",
+"marketCap",
+"regularMarketPrice",
+"regularMarketTime",
+"exchangeTimezoneName",
+"corporateActions"
+],
+"pages": [
+{
+"sector": "Energy",
+"offset": 0,
+"kind": "ok",
+"total": 13,
+"quotes": [
+{
+"symbol": "TTE.PA",
+"longName": "TotalEnergies SE",
+"shortName": "TOTALENERGIES",
+"currency": "EUR",
+"marketCap": 173667270656,
+"regularMarketPrice": 79.65,
+"regularMarketTime": 1798474815,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GTT.PA",
+"longName": "Gaztransport & Technigaz SA",
+"shortName": "GAZTRANSPORT & TECHNIGAZ",
+"currency": "EUR",
+"marketCap": 7604571648,
+"regularMarketPrice": 205.2,
+"regularMarketTime": 1798474786,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TE.PA",
+"longName": "Technip Energies N.V.",
+"shortName": "TECHNIP ENERGIES N.V.",
+"currency": "EUR",
+"marketCap": 6287880704,
+"regularMarketPrice": 36.52,
+"regularMarketTime": 1798474822,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ODET.PA",
+"longName": "Compagnie de l'Odet",
+"shortName": "ODET(COMPAGNIE DE L-)",
+"currency": "EUR",
+"marketCap": 5029694464,
+"regularMarketPrice": 1196.0,
+"regularMarketTime": 1798474621,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RUI.PA",
+"longName": "Rubis",
+"shortName": "RUBIS",
+"currency": "EUR",
+"marketCap": 4268112384,
+"regularMarketPrice": 37.2,
+"regularMarketTime": 1798474677,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MAU.PA",
+"longName": "Etablissements Maurel & Prom S.A.",
+"shortName": "MAUREL ET PROM",
+"currency": "EUR",
+"marketCap": 1292828160,
+"regularMarketPrice": 6.475,
+"regularMarketTime": 1798474350,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NAE.PA",
+"longName": "North Atlantic Energies",
+"shortName": "North Atlantic Energies",
+"currency": "EUR",
+"marketCap": 968592512,
+"regularMarketPrice": 75.35,
+"regularMarketTime": 1798474604,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EC.PA",
+"longName": "TotalEnergies EP Gabon Société Anonyme",
+"shortName": "TOTALENERGIES EP GABON",
+"currency": "EUR",
+"marketCap": 956249984,
+"regularMarketPrice": 212.5,
+"regularMarketTime": 1798474788,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIRI.PA",
+"longName": "Viridien Société anonyme",
+"shortName": "VIRIDIEN",
+"currency": "EUR",
+"marketCap": 811558720,
+"regularMarketPrice": 112.4,
+"regularMarketTime": 1798474750,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FDE.PA",
+"longName": "La Française de l'Energie S.A.",
+"shortName": "FRANCAISE ENERGIE",
+"currency": "EUR",
+"marketCap": 115104216,
+"regularMarketPrice": 21.8,
+"regularMarketTime": 1798474651,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DPAM.PA",
+"longName": "Les Docks des Pétroles d'Ambès -SA",
+"shortName": "DOCK.PETR.AMBES AM",
+"currency": "EUR",
+"marketCap": 77262000,
+"regularMarketPrice": 790.0,
+"regularMarketTime": 1798471828,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALESA.PA",
+"longName": "Ecoslops S.A.",
+"shortName": "ECOSLOPS",
+"currency": "EUR",
+"marketCap": 4441616,
+"regularMarketPrice": 0.852,
+"regularMarketTime": 1798471657,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDOL.PA",
+"longName": "Dolfines SA",
+"shortName": "DOLFINES",
+"currency": "EUR",
+"marketCap": 2156150,
+"regularMarketPrice": 0.87,
+"regularMarketTime": 1798466513,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+}
+]
+}

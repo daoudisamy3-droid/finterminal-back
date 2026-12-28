@@ -869,6 +869,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (R128, noyau OFR). Premier passage
     # attendu le lundi 2026-12-28 à 16:00 UTC, jugé à partir du lendemain.
     "ofr": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (P30 étape 2, secteurs France).
+    # Premier passage attendu le lendemain de sa fusion, à 18:15 UTC.
+    "sector_markets": date(2026, 12, 28),
 }
 
 

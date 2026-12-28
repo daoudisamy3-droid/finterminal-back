@@ -1024,6 +1024,9 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # Noyau OFR (R128) : entré EN MÊME TEMPS que sa table et son job, daté
         # par le jour de la LECTURE (`ofr_observations.checked_on`).
         "ofr_observations",
+        # Secteurs France (P30 étape 2) : entré EN MÊME TEMPS que sa table et
+        # son job, daté par la SÉANCE capturée (`session_date`).
+        "sector_constituent_snapshot",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

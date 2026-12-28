@@ -1181,6 +1181,41 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
+    # --- Chaque séance de Paris, les sociétés par secteur (P30 étape 2) -------
+    "sector_markets": Job(
+        name="sector_markets",
+        dataset="sector_constituent_snapshot",
+        steps=(("scripts.refresh_sector_markets",),),
+        min_interval_days=1,
+        where="railway",
+        cron="15 18 * * 1-5",
+        declared_on=date(2026, 12, 28),
+        # P30 : clé tirée du lot (300), aucun rang ni numéro de ligne n'y est.
+        lock_key=_LOCK_BASE + 300,
+        purpose=(
+            "La liste des sociétés de la place de Paris par secteur (écran "
+            "Yahoo, onze appels en séquence), leur cours et leur "
+            "capitalisation au soir de la séance : la seule matière de la "
+            "performance sectorielle France, calculée sur ces captures."
+        ),
+        notes=(
+            (
+                "18:15 UTC du lundi au vendredi : Paris clôt à 17:30 heure locale "
+                "(16:30 UTC l'hiver, 15:30 l'été), le cours de Yahoo a 15 min de "
+                "retard et la règle d'une heure après la cloche (D146) est tenue "
+                "dans les deux régimes. Aucun autre job de la grille à cette "
+                "minute (21:30, 22:00, 22:40, 23:00 et 23:30 sont prises)."
+            ),
+            (
+                "Un jour férié de Paris : le script lit le calendrier XPAR, ne "
+                "lit rien et sort en 0 (`no_settled_session`)."
+            ),
+            (
+                "Tout ou rien : un secteur illisible n'écrit aucune ligne de la "
+                "séance et le job sort en 1. Aucune clé, aucune variable à poser."
+            ),
+        ),
+    ),
 }
 
 

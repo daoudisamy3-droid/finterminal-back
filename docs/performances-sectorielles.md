@@ -63,3 +63,35 @@ sur la vraie réponse capturée avant la modification). Mesures :
 - **Pas de poids Yahoo hors US** : c'est une part du marché américain.
 - **Lectures en séquence**, pas en `gather` : dix-neuf appels simultanés sur un
   quota partagé n'ont pas été mesurés.
+
+## P30 étape 2 — France, un calcul sur captures (2026-12-28)
+
+Décision de Daoudi du 28/12 : go, et **STMicroelectronics compte pour la
+France**. Même route et mêmes outils, `market=fr` ; le détail prend la clé GICS
+du secteur (`/markets/sector-performance/financials?market=fr`).
+
+- **Pas d'ETF sectoriel France gratuit** : la performance est un CALCUL
+  (`method: "calcul"`), rendement de cours entre deux captures, hors
+  dividendes, pondéré par la capitalisation de DÉBUT de période. Rien n'est
+  reconstruit : tant qu'il n'existe pas de capture de référence, chaque
+  horizon est `null` avec `capture_too_recent` et « capture commencée le … ».
+- **La capture** : `scripts/refresh_sector_markets.py`, job `sector_markets`
+  (`15 18 * * 1-5`), table neuve `sector_constituent_snapshot`. Onze appels à
+  l'écran Yahoo (`exchange=PAR`, un par secteur), en séquence ; séance lue sur
+  le calendrier XPAR, une heure après la cloche ; tout ou rien. Les lignes
+  écartées sont écrites avec leur raison.
+- **Rattachement** (`sector_markets.attachment_reason`) : une société par ISIN,
+  domicile `universe.country` = France, OU exception nommée par ISIN
+  (`NL0000226223`, STMicroelectronics). Exclus et comptés : domicile étranger,
+  domicile absent, symbole inconnu de `universe`, doublon d'ISIN.
+- **Secteur = écran Yahoo**, ramené au GICS par une table testée (six noms
+  diffèrent) ; **industrie = FinanceDatabase** (`universe.industry`) : l'écran
+  ne rend pas l'industrie d'une ligne, et la demander par industrie coûterait
+  ~145 appels.
+- **Composition de départ** : les sociétés retenues du groupe à la capture de
+  référence ; une société absente à D, sans cours, sans capitalisation, d'une
+  autre devise que l'euro ou portant une division annoncée dans la fenêtre est
+  écartée et comptée (`excluded`). Moins de cinq sociétés : pas de valeur
+  (`sample_too_small`). Première société au-delà de 50 % : `top_over_half`.
+- **Devise** : Paris cote en euros, valeur locale = valeur en euros, aucun taux
+  n'entre dans le calcul (Londres et ses GBp viendront avec leur conversion).

@@ -102,6 +102,7 @@ from app.db.models import (
     MacroRegimeStress,
     OfrObservation,
     PresentedStatements,
+    SectorConstituentSnapshot,
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
@@ -165,6 +166,8 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
     "worldbank_wdi": WorldBankIndicatorValue.captured_on,
     "ofr_observations": OfrObservation.checked_on,
+    # Secteurs France (P30 étape 2) : la séance capturée.
+    "sector_constituent_snapshot": SectorConstituentSnapshot.session_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

@@ -3040,13 +3040,17 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def markets_sector_performance(
         market: Annotated[
-            Literal["us", "world", "europe"],
+            Literal["us", "world", "europe", "fr"],
             Field(description=(
                 "us (défaut) : onze SPDR, GICS ; world : dix Xtrackers MSCI World, "
                 "GICS, immobilier absent ; europe : iShares STOXX Europe 600, ICB "
                 "(pas GICS). world et europe : cotés à Xetra en EUR, séance close "
                 "sur XETR, secteurs sans ETF fiable dans `absent` avec leur raison, "
-                "fiche `etf` par ligne, pas de poids Yahoo."
+                "fiche `etf` par ligne, pas de poids Yahoo. fr : pas d'ETF, un "
+                "CALCUL (`method: calcul`) sur les captures quotidiennes des "
+                "sociétés de la place de Paris, pondéré par la capitalisation de "
+                "début de période ; performance absente avec sa raison tant qu'il "
+                "n'y a pas de capture de référence (`capture_started_on`)."
             )),
         ] = "us",
     ) -> dict[str, Any]:
@@ -3076,6 +3080,9 @@ def register_discovery(server: FastMCP) -> None:
         AUCUN CLASSEMENT, AUCUN VERDICT : des nombres et leurs dates. Environ
         8 Ko (8 247 o au gel de F12-0). Un ETF muet est une ligne `served: false` avec sa raison.
         Ce qui précède décrit `market=us` (défaut) ; `world` et `europe` : P30.
+        `fr` (P30 étape 2) : `companies_count`, `top_company` (symbole, nom,
+        poids), `sample_too_small` (< 5 sociétés), `top_over_half` (> 50 %),
+        sociétés retenues et exclues par motif dans `attachment`.
         """
         if market == "us":
             return await relay_get("/api/v1/markets/sector-performance")
@@ -3097,16 +3104,25 @@ def register_discovery(server: FastMCP) -> None:
                 "EXI5.DE", "EXV5.DE", "EXH6.DE", "EXH8.DE", "EXV9.DE", "EXV8.DE",
                 "EXH4.DE", "EXV6.DE", "EXV7.DE", "EXH9.DE", "EXH1.DE", "EXH3.DE",
                 "EXH7.DE",
+                # P30 étape 2, market=fr : la clé GICS du secteur
+                "materials", "communication-services", "energy", "financials",
+                "industrials", "information-technology", "consumer-staples",
+                "real-estate", "utilities", "health-care", "consumer-discretionary",
             ],
             Field(description=(
                 "ETF sectoriel SPDR (XLK : technologies de l'information) pour "
                 "market=us ; sinon un symbole du panneau du marché "
-                "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…)."
+                "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…) ; "
+                "pour market=fr, la clé GICS du secteur (materials, financials…)."
             )),
         ],
         market: Annotated[
-            Literal["us", "world", "europe"],
-            Field(description="us (défaut), world (MSCI World, GICS) ou europe (STOXX Europe 600, ICB)."),
+            Literal["us", "world", "europe", "fr"],
+            Field(description=(
+                "us (défaut), world (MSCI World, GICS), europe (STOXX Europe 600, "
+                "ICB) ou fr (place de Paris, calcul sur captures : la ligne du "
+                "secteur, ses industries puis ses sociétés, une par société)."
+            )),
         ] = "us",
     ) -> dict[str, Any]:
         """Un secteur sur toute sa cotation : courbe, rendements glissants, baisses, saisons.

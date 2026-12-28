@@ -1,0 +1,6163 @@
+{
+"captured_at": "2026-12-28T17:31:08.763507+00:00",
+"source": "yf.screen, exchange=PAR, un appel par secteur, tri intradaymarketcap",
+"reduced_to": [
+"symbol",
+"longName",
+"shortName",
+"currency",
+"marketCap",
+"regularMarketPrice",
+"regularMarketTime",
+"exchangeTimezoneName",
+"corporateActions"
+],
+"pages": [
+{
+"sector": "Basic Materials",
+"offset": 0,
+"kind": "ok",
+"total": 32,
+"quotes": [
+{
+"symbol": "AI.PA",
+"longName": "L'Air Liquide S.A.",
+"shortName": "AIR LIQUIDE",
+"currency": "EUR",
+"marketCap": 118148423680,
+"regularMarketPrice": 186.54,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VK.PA",
+"longName": "Vallourec S.A.",
+"shortName": "VALLOUREC",
+"currency": "EUR",
+"marketCap": 4431337984,
+"regularMarketPrice": 16.7,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AKE.PA",
+"longName": "Arkema S.A.",
+"shortName": "ARKEMA",
+"currency": "EUR",
+"marketCap": 4218540544,
+"regularMarketPrice": 55.15,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VCT.PA",
+"longName": "Vicat S.A.",
+"shortName": "VICAT",
+"currency": "EUR",
+"marketCap": 2934306048,
+"regularMarketPrice": 65.9,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NK.PA",
+"longName": "Imerys S.A.",
+"shortName": "IMERYS",
+"currency": "EUR",
+"marketCap": 2149337344,
+"regularMarketPrice": 25.34,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RBT.PA",
+"longName": "Robertet SA",
+"shortName": "ROBERTET",
+"currency": "EUR",
+"marketCap": 1745522688,
+"regularMarketPrice": 832.0,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBE.PA",
+"longName": "Robertet SA",
+"shortName": "ROBERTET CI",
+"currency": "EUR",
+"marketCap": 1395159296,
+"regularMarketPrice": 665.0,
+"regularMarketTime": 1798471808,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ERA.PA",
+"longName": "ERAMET S.A.",
+"shortName": "ERAMET",
+"currency": "EUR",
+"marketCap": 1101507200,
+"regularMarketPrice": 17.44,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EXPL.PA",
+"longName": "EPC Groupe",
+"shortName": "EXPLOSIFS PROD.CHI",
+"currency": "EUR",
+"marketCap": 627577600,
+"regularMarketPrice": 293.0,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLZAM.PA",
+"longName": "ZCCM Investments Holdings Plc",
+"shortName": "ZCCM",
+"currency": "EUR",
+"marketCap": 591929088,
+"regularMarketPrice": 3.68,
+"regularMarketTime": 1798472909,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "JCQ.PA",
+"longName": "Jacquet Metals SA",
+"shortName": "JACQUET METALS",
+"currency": "EUR",
+"marketCap": 467737408,
+"regularMarketPrice": 23.3,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHYF.PA",
+"shortName": "LHYFE S.A.",
+"currency": "EUR",
+"marketCap": 107557904,
+"regularMarketPrice": 1.87,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAFY.PA",
+"longName": "AFYREN SAS",
+"shortName": "AFYREN",
+"currency": "EUR",
+"marketCap": 90503848,
+"regularMarketPrice": 2.02,
+"regularMarketTime": 1798471870,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBKK.PA",
+"longName": "Baikowski SA",
+"shortName": "BAIKOWSKI",
+"currency": "EUR",
+"marketCap": 71912320,
+"regularMarketPrice": 19.6,
+"regularMarketTime": 1798465179,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHGR.PA",
+"longName": "Hoffmann Green Cement Technologies Societe anonyme",
+"shortName": "HOFFMANN",
+"currency": "EUR",
+"marketCap": 68855744,
+"regularMarketPrice": 3.735,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLAPX.PA",
+"longName": "Apex Critical Metals Corp.",
+"shortName": "APEX CRITICAL METALS CORP.",
+"currency": "EUR",
+"marketCap": 65308024,
+"regularMarketPrice": 0.65,
+"regularMarketTime": 1797849001,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMOU.PA",
+"longName": "Moulinvest S.A.",
+"shortName": "MOULINVEST",
+"currency": "EUR",
+"marketCap": 62027200,
+"regularMarketPrice": 20.5,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHRG.PA",
+"longName": "Herige",
+"shortName": "HERIGE",
+"currency": "EUR",
+"marketCap": 47026200,
+"regularMarketPrice": 16.95,
+"regularMarketTime": 1798474341,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCRB.PA",
+"longName": "Carbios SAS",
+"shortName": "CARBIOS",
+"currency": "EUR",
+"marketCap": 44709380,
+"regularMarketPrice": 2.65,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMIB.PA",
+"longName": "Amoéba S.A.",
+"shortName": "AMOEBA",
+"currency": "EUR",
+"marketCap": 43974788,
+"regularMarketPrice": 0.3385,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCOG.PA",
+"longName": "Cogra 48 Société Anonyme",
+"shortName": "COGRA",
+"currency": "EUR",
+"marketCap": 21825490,
+"regularMarketPrice": 6.42,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GRVO.PA",
+"longName": "Graines Voltz S.A.",
+"shortName": "GRAINES VOLTZ",
+"currency": "EUR",
+"marketCap": 18577326,
+"regularMarketPrice": 12.55,
+"regularMarketTime": 1798467716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGLD.PA",
+"longName": "Gold By Gold SA",
+"shortName": "GOLD BY GOLD",
+"currency": "EUR",
+"marketCap": 13832735,
+"regularMarketPrice": 4.1,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVIN.PA",
+"longName": "Vinpai SAS",
+"shortName": "VINPAI S.A.",
+"currency": "EUR",
+"marketCap": 13059876,
+"regularMarketPrice": 2.88,
+"regularMarketTime": 1798475307,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALRGR.PA",
+"longName": "Rougier S.A.",
+"shortName": "ROUGIER S.A.",
+"currency": "EUR",
+"marketCap": 11143539,
+"regularMarketPrice": 10.3,
+"regularMarketTime": 1798475231,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKOM.PA",
+"longName": "Plásticos Compuestos, S.A.",
+"shortName": "PLASTICOS COMPUESTOS S.A. (KOMP",
+"currency": "EUR",
+"marketCap": 9280766,
+"regularMarketPrice": 0.7,
+"regularMarketTime": 1798444810,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEO2.PA",
+"longName": "Eo2 Société Anonyme",
+"shortName": "EO2",
+"currency": "EUR",
+"marketCap": 6388300,
+"regularMarketPrice": 2.7,
+"regularMarketTime": 1798475057,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCOI.PA",
+"longName": "Coil S.A./N.V.",
+"shortName": "COIL",
+"currency": "EUR",
+"marketCap": 6362080,
+"regularMarketPrice": 1.18,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFLO.PA",
+"longName": "Florentaise S.A.",
+"shortName": "FLORENTAISE S.A.",
+"currency": "EUR",
+"marketCap": 6104033,
+"regularMarketPrice": 0.74,
+"regularMarketTime": 1798446170,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDUB.PA",
+"longName": "Encres Dubuit",
+"shortName": "ENCRES DUBUIT",
+"currency": "EUR",
+"marketCap": 5223617,
+"regularMarketPrice": 1.72,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLPRX.PA",
+"longName": "Parx Materials N.V.",
+"shortName": "PARX MATERIALS NV",
+"currency": "EUR",
+"marketCap": 3960648,
+"regularMarketPrice": 0.38,
+"regularMarketTime": 1798039813,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBR.PA",
+"longName": "Robertet SA",
+"shortName": "ROBERTET CDV 87",
+"currency": "EUR",
+"regularMarketPrice": 81.0,
+"regularMarketTime": 1798471817,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Communication Services",
+"offset": 0,
+"kind": "ok",
+"total": 50,
+"quotes": [
+{
+"symbol": "ORA.PA",
+"longName": "Orange S.A.",
+"shortName": "ORANGE",
+"currency": "EUR",
+"marketCap": 45630959616,
+"regularMarketPrice": 17.21,
+"regularMarketTime": 1798475731,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PUB.PA",
+"longName": "Publicis Groupe S.A.",
+"shortName": "PUBLICIS GROUPE SA",
+"currency": "EUR",
+"marketCap": 26358059008,
+"regularMarketPrice": 105.55,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BOL.PA",
+"longName": "Bolloré SE",
+"shortName": "BOLLORE SE",
+"currency": "EUR",
+"marketCap": 11317809152,
+"regularMarketPrice": 4.028,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IAM.PA",
+"longName": "Itissalat Al-Maghrib (IAM) S.A.",
+"shortName": "MAROC TELECOM",
+"currency": "EUR",
+"marketCap": 7312040960,
+"regularMarketPrice": 8.32,
+"regularMarketTime": 1798475341,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DEC.PA",
+"longName": "JCDecaux SE",
+"shortName": "JCDECAUX SE",
+"currency": "EUR",
+"marketCap": 5816275968,
+"regularMarketPrice": 27.34,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ETL.PA",
+"longName": "Eutelsat Communications S.A.",
+"shortName": "EUTELSAT COMMUNIC.",
+"currency": "EUR",
+"marketCap": 2084152832,
+"regularMarketPrice": 1.7695,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SESG.PA",
+"longName": "SES S.A.",
+"shortName": "SES",
+"currency": "EUR",
+"marketCap": 2002752128,
+"regularMarketPrice": 4.92,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIV.PA",
+"longName": "Vivendi SE",
+"shortName": "VIVENDI SE",
+"currency": "EUR",
+"marketCap": 1699366016,
+"regularMarketPrice": 1.704,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MMT.PA",
+"longName": "Métropole Télévision S.A.",
+"shortName": "METROPOLE TV",
+"currency": "EUR",
+"marketCap": 1570565376,
+"regularMarketPrice": 12.5,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TFI.PA",
+"longName": "TF1 SA",
+"shortName": "TF1",
+"currency": "EUR",
+"marketCap": 1394885120,
+"regularMarketPrice": 6.625,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "UBI.PA",
+"longName": "Ubisoft Entertainment SA",
+"shortName": "UBISOFT ENTERTAIN",
+"currency": "EUR",
+"marketCap": 628261248,
+"regularMarketPrice": 4.517,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NRG.PA",
+"longName": "NRJ Group SA",
+"shortName": "NRJ GROUP",
+"currency": "EUR",
+"marketCap": 467364416,
+"regularMarketPrice": 6.04,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GAM.PA",
+"longName": "Gaumont SA",
+"shortName": "GAUMONT",
+"currency": "EUR",
+"marketCap": 295932032,
+"regularMarketPrice": 95.0,
+"regularMarketTime": 1798101585,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "OLG.PA",
+"longName": "Olympique Lyonnais Groupe Société Anonyme",
+"shortName": "OLYMPIQUE LYONNAIS GROUPE",
+"currency": "EUR",
+"marketCap": 255440752,
+"regularMarketPrice": 1.56,
+"regularMarketTime": 1798474160,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DEEZR.PA",
+"longName": "Deezer S.A.",
+"shortName": "DEEZER",
+"currency": "EUR",
+"marketCap": 143074944,
+"regularMarketPrice": 1.15,
+"regularMarketTime": 1798474670,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LOCAL.PA",
+"longName": "Solocal Group S.A.",
+"shortName": "SOLOCAL GROUP",
+"currency": "EUR",
+"marketCap": 137724016,
+"regularMarketPrice": 3.84,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALUNI.PA",
+"longName": "Unify Group SA",
+"shortName": "UNIFY GROUP",
+"currency": "EUR",
+"marketCap": 123683288,
+"regularMarketPrice": 2.16,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DKUPL.PA",
+"longName": "ADLPartner SA",
+"shortName": "DEKUPLE",
+"currency": "EUR",
+"marketCap": 84491080,
+"regularMarketPrice": 21.2,
+"regularMarketTime": 1798471950,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "HCO.PA",
+"longName": "High Co. SA",
+"shortName": "HIGH CO",
+"currency": "EUR",
+"marketCap": 66309188,
+"regularMarketPrice": 3.35,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPUL.PA",
+"longName": "Pullup Entertainment Société anonyme",
+"shortName": "PULLUP ENTERTAINMENT",
+"currency": "EUR",
+"marketCap": 56786456,
+"regularMarketPrice": 7.09,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALATA.PA",
+"longName": "Atari SA",
+"shortName": "ATARI S.A.",
+"currency": "EUR",
+"marketCap": 48846336,
+"regularMarketPrice": 13.12,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHOP.PA",
+"longName": "Hopscotch Global PR Group",
+"shortName": "HOPSCOTCH GROUPE",
+"currency": "EUR",
+"marketCap": 45298172,
+"regularMarketPrice": 14.85,
+"regularMarketTime": 1798455296,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMKS.PA",
+"longName": "Making Science Group, S.A.",
+"shortName": "MAKING SCIENCE GROUP S.A.",
+"currency": "EUR",
+"marketCap": 44854064,
+"regularMarketPrice": 5.0,
+"regularMarketTime": 1798453805,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDNX.PA",
+"longName": "DNXCorp SE",
+"shortName": "DNXCORP",
+"currency": "EUR",
+"marketCap": 39587400,
+"regularMarketPrice": 20.0,
+"regularMarketTime": 1798475271,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBLD.PA",
+"longName": "Bilendi SA",
+"shortName": "BILENDI",
+"currency": "EUR",
+"marketCap": 31082082,
+"regularMarketPrice": 6.71,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMEX.PA",
+"longName": "Mexedia Società Per Azioni S.B.",
+"shortName": "MEXEDIA S.P.A",
+"currency": "EUR",
+"marketCap": 29828168,
+"regularMarketPrice": 3.09,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALXIL.PA",
+"longName": "Xilam Animation",
+"shortName": "XILAM ANIMATION",
+"currency": "EUR",
+"marketCap": 23335294,
+"regularMarketPrice": 4.07,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PRC.PA",
+"longName": "Artmarket.com",
+"shortName": "ARTMARKET.COM(EX ARTPRICE.COM)",
+"currency": "EUR",
+"marketCap": 20885758,
+"regularMarketPrice": 3.14,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALECP.PA",
+"longName": "EuropaCorp",
+"shortName": "EUROPACORP",
+"currency": "EUR",
+"marketCap": 20679894,
+"regularMarketPrice": 0.165,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALWIT.PA",
+"longName": "Witbe S.A.",
+"shortName": "WITBE",
+"currency": "EUR",
+"marketCap": 18843232,
+"regularMarketPrice": 4.58,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBIZ.PA",
+"longName": "Obiz S.A.",
+"shortName": "OBIZ S.A.",
+"currency": "EUR",
+"marketCap": 15406806,
+"regularMarketPrice": 2.66,
+"regularMarketTime": 1798446793,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALISP.PA",
+"longName": "ISPD Network, S.A.",
+"shortName": "ISPD NETWORK",
+"currency": "EUR",
+"marketCap": 15304912,
+"regularMarketPrice": 1.04,
+"regularMarketTime": 1798444828,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLLN.PA",
+"longName": "LleidaNetworks Serveis Telemàtics, S.A.",
+"shortName": "LLEIDA",
+"currency": "EUR",
+"marketCap": 13832295,
+"regularMarketPrice": 0.87,
+"regularMarketTime": 1798472879,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFUM.PA",
+"longName": "Fill Up Media S.A.",
+"shortName": "FILL UP MEDIA S.A.",
+"currency": "EUR",
+"marketCap": 10143985,
+"regularMarketPrice": 3.4,
+"regularMarketTime": 1798467057,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPRI.PA",
+"longName": "Prismaflex International, S.A.",
+"shortName": "PRISMAFLEX INTL",
+"currency": "EUR",
+"marketCap": 9983678,
+"regularMarketPrice": 7.36,
+"regularMarketTime": 1798475389,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNXT.PA",
+"longName": "Nextedia S.A.",
+"shortName": "NEXTEDIA",
+"currency": "EUR",
+"marketCap": 9519170,
+"regularMarketPrice": 0.266,
+"regularMarketTime": 1798473345,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALQWA.PA",
+"longName": "Qwamplify",
+"shortName": "QWAMPLIFY",
+"currency": "EUR",
+"marketCap": 7482097,
+"regularMarketPrice": 1.45,
+"regularMarketTime": 1798464180,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NACON.PA",
+"longName": "Nacon S.A.",
+"shortName": "NACON",
+"currency": "EUR",
+"marketCap": 7205152,
+"regularMarketPrice": 0.065,
+"regularMarketTime": 1798474852,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALINV.PA",
+"longName": "Invibes Advertising N.V.",
+"shortName": "INVIBES ADVERTISING N.V.",
+"currency": "EUR",
+"marketCap": 5434347,
+"regularMarketPrice": 1.19,
+"regularMarketTime": 1798469857,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDUX.PA",
+"longName": "AdUX SA",
+"shortName": "ADUX",
+"currency": "EUR",
+"marketCap": 4788830,
+"regularMarketPrice": 0.77,
+"regularMarketTime": 1798474272,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALWIN.PA",
+"longName": "Winamp Group SA",
+"shortName": "WINAMP GROUP",
+"currency": "EUR",
+"marketCap": 4041618,
+"regularMarketPrice": 0.1652,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLIMP.PA",
+"longName": "Imprimerie Chirat Société Anonyme",
+"shortName": "IMPRIMERIE CHIRAT",
+"currency": "EUR",
+"marketCap": 3115548,
+"regularMarketPrice": 3.7,
+"regularMarketTime": 1798453804,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNMG.PA",
+"longName": "NetMedia Group société anonyme",
+"shortName": "NETMEDIA GROUP",
+"currency": "EUR",
+"marketCap": 2344055,
+"regularMarketPrice": 0.546,
+"regularMarketTime": 1798475280,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALENT.PA",
+"longName": "Ethero",
+"shortName": "ETHERO",
+"currency": "EUR",
+"marketCap": 1976698,
+"regularMarketPrice": 0.345,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLWEA.PA",
+"longName": "Weaccess Group, Société Anonyme",
+"shortName": "WEACCESS GROUP",
+"currency": "EUR",
+"marketCap": 1938430,
+"regularMarketPrice": 1.28,
+"regularMarketTime": 1798453817,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKLA.PA",
+"longName": "Klarsen",
+"shortName": "KLARSEN",
+"currency": "EUR",
+"marketCap": 1454818,
+"regularMarketPrice": 0.396,
+"regularMarketTime": 1798472563,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSRS.PA",
+"longName": "Sirius Media",
+"shortName": "SIRIUS MEDIA",
+"currency": "EUR",
+"marketCap": 1213499,
+"regularMarketPrice": 0.513,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDNE.PA",
+"longName": "Don't Nod Entertainment S.A.",
+"shortName": "DONTNOD Entertainment",
+"currency": "EUR",
+"marketCap": 1177596,
+"regularMarketPrice": 0.0912,
+"regularMarketTime": 1798472960,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLIML.PA",
+"longName": "ImAlliance SA",
+"shortName": "IMALLIANCE",
+"currency": "EUR",
+"marketCap": 1100180,
+"regularMarketPrice": 0.246,
+"regularMarketTime": 1798108224,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALALO.PA",
+"longName": "Acheter-Louer.Fr SA",
+"shortName": "ACHETER-LOUER.FR",
+"currency": "EUR",
+"marketCap": 88111,
+"regularMarketPrice": 1.26,
+"regularMarketTime": 1798475244,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Consumer Cyclical",
+"offset": 0,
+"kind": "ok",
+"total": 85,
+"quotes": [
+{
+"symbol": "MC.PA",
+"longName": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+"shortName": "LVMH",
+"currency": "EUR",
+"marketCap": 184231624704,
+"regularMarketPrice": 375.5,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RMS.PA",
+"longName": "Hermès International Société en commandite par actions",
+"shortName": "HERMES INTL",
+"currency": "EUR",
+"marketCap": 126113136640,
+"regularMarketPrice": 1208.5,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CDI.PA",
+"longName": "Christian Dior SE",
+"shortName": "CHRISTIAN DIOR",
+"currency": "EUR",
+"marketCap": 76169347072,
+"regularMarketPrice": 422.2,
+"regularMarketTime": 1798475899,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ML.PA",
+"longName": "Compagnie Générale des Établissements Michelin Société en commandite par actions",
+"shortName": "MICHELIN",
+"currency": "EUR",
+"marketCap": 22096267264,
+"regularMarketPrice": 33.01,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "KER.PA",
+"longName": "Kering SA",
+"shortName": "KERING",
+"currency": "EUR",
+"marketCap": 18627827712,
+"regularMarketPrice": 151.88,
+"regularMarketTime": 1798475766,
+"exchangeTimezoneName": "Europe/Paris",
+"corporateActions": [
+{
+"header": "Dividend",
+"message": "KER.PA announced a cash dividend of EUR 1.25 with an ex-date of Jan. 12, 2027",
+"meta": {
+"eventType": "DIVIDEND",
+"dateEpochMs": 1799708400000,
+"amount": "1.25"
+}
+}
+]
+},
+{
+"symbol": "AC.PA",
+"longName": "Accor SA",
+"shortName": "ACCOR",
+"currency": "EUR",
+"marketCap": 11377230848,
+"regularMarketPrice": 50.22,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "STLAP.PA",
+"longName": "Stellantis N.V.",
+"shortName": "STELLANTIS NV",
+"currency": "EUR",
+"marketCap": 8436400640,
+"regularMarketPrice": 2.9045,
+"regularMarketTime": 1798475891,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RNO.PA",
+"longName": "Renault SA",
+"shortName": "RENAULT",
+"currency": "EUR",
+"marketCap": 8331060736,
+"regularMarketPrice": 28.79,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FDJU.PA",
+"longName": "FDJ United",
+"shortName": "FDJ UNITED",
+"currency": "EUR",
+"marketCap": 4392675328,
+"regularMarketPrice": 23.77,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BAIN.PA",
+"longName": "Société Anonyme des Bains de Mer et du Cercle des Étrangers à Monaco",
+"shortName": "BAINS MER MONACO",
+"currency": "EUR",
+"marketCap": 3579432448,
+"regularMarketPrice": 146.0,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SK.PA",
+"longName": "SEB SA",
+"shortName": "S.E.B.",
+"currency": "EUR",
+"marketCap": 2973920512,
+"regularMarketPrice": 54.2,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FR.PA",
+"longName": "Valeo SE",
+"shortName": "VALEO",
+"currency": "EUR",
+"marketCap": 2889597696,
+"regularMarketPrice": 11.88,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MMB.PA",
+"longName": "Lagardere SA",
+"shortName": "LAGARDERE SA",
+"currency": "EUR",
+"marketCap": 2714588160,
+"regularMarketPrice": 19.0,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TRI.PA",
+"longName": "Trigano S.A.",
+"shortName": "TRIGANO",
+"currency": "EUR",
+"marketCap": 2461163264,
+"regularMarketPrice": 131.2,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VRLA.PA",
+"longName": "Verallia Société Anonyme",
+"shortName": "VERALLIA",
+"currency": "EUR",
+"marketCap": 2318493440,
+"regularMarketPrice": 18.59,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FRVIA.PA",
+"longName": "Forvia SE",
+"shortName": "FORVIA",
+"currency": "EUR",
+"marketCap": 1682510464,
+"regularMarketPrice": 8.6,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "OPM.PA",
+"longName": "OPmobility SE",
+"shortName": "OPMOBILITY",
+"currency": "EUR",
+"marketCap": 1544032256,
+"regularMarketPrice": 10.81,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CDA.PA",
+"longName": "Compagnie des Alpes SA",
+"shortName": "ALPES (COMPAGNIE)",
+"currency": "EUR",
+"marketCap": 981743872,
+"regularMarketPrice": 19.32,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VAC.PA",
+"longName": "Pierre et Vacances SA",
+"shortName": "PIERRE VACANCES",
+"currency": "EUR",
+"marketCap": 880313088,
+"regularMarketPrice": 1.886,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FNAC.PA",
+"longName": "Fnac Darty SA",
+"shortName": "FNAC DARTY",
+"currency": "EUR",
+"marketCap": 625576704,
+"regularMarketPrice": 21.3,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BUR.PA",
+"longName": "Burelle SA",
+"shortName": "BURELLE",
+"currency": "EUR",
+"marketCap": 566247744,
+"regularMarketPrice": 323.0,
+"regularMarketTime": 1798467067,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ELIOR.PA",
+"longName": "Elior Group SA",
+"shortName": "ELIOR GROUP",
+"currency": "EUR",
+"marketCap": 430025856,
+"regularMarketPrice": 1.714,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "KOF.PA",
+"longName": "Kaufman & Broad S.A.",
+"shortName": "KAUFMAN ET BROAD",
+"currency": "EUR",
+"marketCap": 412156928,
+"regularMarketPrice": 21.0,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BEN.PA",
+"longName": "Bénéteau S.A.",
+"shortName": "BENETEAU",
+"currency": "EUR",
+"marketCap": 409826432,
+"regularMarketPrice": 5.23,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGIL.PA",
+"longName": "Groupe Guillin S.A.",
+"shortName": "GROUPE GUILLIN",
+"currency": "EUR",
+"marketCap": 373408000,
+"regularMarketPrice": 20.2,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SMCP.PA",
+"longName": "SMCP S.A.",
+"shortName": "SMCP",
+"currency": "EUR",
+"marketCap": 323547360,
+"regularMarketPrice": 4.142,
+"regularMarketTime": 1798475884,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TFF.PA",
+"longName": "TFF Group",
+"shortName": "TFF GROUP",
+"currency": "EUR",
+"marketCap": 253656000,
+"regularMarketPrice": 11.7,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLCMB.PA",
+"longName": "Compagnie Du Mont-Blanc",
+"shortName": "CIE DU MONT BLANC",
+"currency": "EUR",
+"marketCap": 226547488,
+"regularMarketPrice": 252.0,
+"regularMarketTime": 1798474639,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDLT.PA",
+"longName": "Delta Plus Group",
+"shortName": "DELTA PLUS GROUP",
+"currency": "EUR",
+"marketCap": 222960160,
+"regularMarketPrice": 31.1,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ARAMI.PA",
+"longName": "Aramis Group SAS",
+"shortName": "ARAMIS GROUP",
+"currency": "EUR",
+"marketCap": 218225296,
+"regularMarketPrice": 2.65,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLHB.PA",
+"longName": "Les Hôtels Baverez S.A.",
+"shortName": "LES HOTELS BAVEREZ",
+"currency": "EUR",
+"marketCap": 175562624,
+"regularMarketPrice": 74.0,
+"regularMarketTime": 1798039827,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AKW.PA",
+"longName": "Akwel SA",
+"shortName": "AKWEL",
+"currency": "EUR",
+"marketCap": 169351968,
+"regularMarketPrice": 6.38,
+"regularMarketTime": 1798470699,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PARP.PA",
+"longName": "Groupe Partouche SA",
+"shortName": "GROUPE PARTOUCHE",
+"currency": "EUR",
+"marketCap": 157272368,
+"regularMarketPrice": 16.35,
+"regularMarketTime": 1798471113,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RBO.PA",
+"longName": "Roche Bobois S.A.",
+"shortName": "ROCHE BOBOIS",
+"currency": "EUR",
+"marketCap": 157197600,
+"regularMarketPrice": 15.65,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVU.PA",
+"longName": "Vente-Unique.com SA",
+"shortName": "VENTE UNIQUE.COM",
+"currency": "EUR",
+"marketCap": 156849712,
+"regularMarketPrice": 16.2,
+"regularMarketTime": 1798475185,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHEX.PA",
+"longName": "Hexaom S.A.",
+"shortName": "HEXAOM",
+"currency": "EUR",
+"marketCap": 154176000,
+"regularMarketPrice": 22.5,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALRFG.PA",
+"longName": "Racing Force S.P.A.",
+"shortName": "RACING FORCE S.p.A.",
+"currency": "EUR",
+"marketCap": 142332992,
+"regularMarketPrice": 5.18,
+"regularMarketTime": 1798444801,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MDM.PA",
+"longName": "Maisons du Monde S.A.",
+"shortName": "MAISONS DU MONDE",
+"currency": "EUR",
+"marketCap": 128697712,
+"regularMarketPrice": 0.1572,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCAF.PA",
+"longName": "Centrale d'Achat Française pour l'Outre-Mer Société Anonyme",
+"shortName": "CAFOM",
+"currency": "EUR",
+"marketCap": 126039736,
+"regularMarketPrice": 13.7,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFPC.PA",
+"longName": "Fountaine Pajot SA",
+"shortName": "FOUNTAINE PAJOT",
+"currency": "EUR",
+"marketCap": 122018536,
+"regularMarketPrice": 73.2,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SRP.PA",
+"longName": "SRP Groupe S.A.",
+"shortName": "SHOWROOMPRIVE",
+"currency": "EUR",
+"marketCap": 92623032,
+"regularMarketPrice": 0.8,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDEL.PA",
+"longName": "Delfingen Société Anonyme",
+"shortName": "DELFINGEN",
+"currency": "EUR",
+"marketCap": 92041352,
+"regularMarketPrice": 35.4,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPDX.PA",
+"longName": "Piscines Desjoyaux SA",
+"shortName": "PISCINES DESJOYAUX",
+"currency": "EUR",
+"marketCap": 80605744,
+"regularMarketPrice": 8.98,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBI.PA",
+"longName": "Gascogne SA",
+"shortName": "GASCOGNE",
+"currency": "EUR",
+"marketCap": 74907720,
+"regularMarketPrice": 1.99,
+"regularMarketTime": 1798472696,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALATI.PA",
+"longName": "ACTIA Group S.A.",
+"shortName": "ACTIA GROUP S.A.",
+"currency": "EUR",
+"marketCap": 71700368,
+"regularMarketPrice": 3.57,
+"regularMarketTime": 1798475387,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DPT.PA",
+"longName": "S.T. Dupont S.A.",
+"shortName": "ST DUPONT",
+"currency": "EUR",
+"marketCap": 67757888,
+"regularMarketPrice": 0.0718,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLHBP.PA",
+"longName": "Hoteles BESTPRICE, S.A.",
+"shortName": "HOTELES BESTPRICE",
+"currency": "EUR",
+"marketCap": 55183144,
+"regularMarketPrice": 2.58,
+"regularMarketTime": 1798108218,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKLN.PA",
+"longName": "Kaleon S.p.A.",
+"shortName": "KALEON",
+"currency": "EUR",
+"marketCap": 53797924,
+"regularMarketPrice": 3.82,
+"regularMarketTime": 1798473680,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPVL.PA",
+"longName": "Plastiques du Val de Loire",
+"shortName": "PLAST.VAL LOIRE",
+"currency": "EUR",
+"marketCap": 45392088,
+"regularMarketPrice": 2.06,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ABEO.PA",
+"longName": "Abéo SA",
+"shortName": "ABEO",
+"currency": "EUR",
+"marketCap": 44639524,
+"regularMarketPrice": 5.34,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCAT.PA",
+"longName": "SA Catana Group",
+"shortName": "CATANA GROUP",
+"currency": "EUR",
+"marketCap": 41344384,
+"regularMarketPrice": 1.45,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMRB.PA",
+"longName": "Mr.Bricolage S.A.",
+"shortName": "MR BRICOLAGE",
+"currency": "EUR",
+"marketCap": 32547500,
+"regularMarketPrice": 3.02,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SFCA.PA",
+"longName": "Société Française de Casinos Société Anonyme",
+"shortName": "SOC FRANC CASINOS",
+"currency": "EUR",
+"marketCap": 30045574,
+"regularMarketPrice": 5.9,
+"regularMarketTime": 1798471825,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDAR.PA",
+"longName": "Damartex",
+"shortName": "DAMARTEX",
+"currency": "EUR",
+"marketCap": 25735224,
+"regularMarketPrice": 2.28,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALU10.PA",
+"longName": "U10 Corp",
+"shortName": "U10 CORP",
+"currency": "EUR",
+"marketCap": 21139822,
+"regularMarketPrice": 1.26,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPAS.PA",
+"longName": "Passat Société Anonyme",
+"shortName": "PASSAT",
+"currency": "EUR",
+"marketCap": 19192344,
+"regularMarketPrice": 4.9,
+"regularMarketTime": 1798467574,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHUN.PA",
+"longName": "Hunyvers SA",
+"shortName": "HUNYVERS",
+"currency": "EUR",
+"marketCap": 14668121,
+"regularMarketPrice": 3.8,
+"regularMarketTime": 1798466636,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLSF.PA",
+"longName": "Le Slip Francais, SA",
+"shortName": "LE SLIP FRANCAIS",
+"currency": "EUR",
+"marketCap": 13808614,
+"regularMarketPrice": 10.64,
+"regularMarketTime": 1798474304,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "HDP.PA",
+"longName": "Les Hôtels de Paris SA",
+"shortName": "HOTELS DE PARIS",
+"currency": "EUR",
+"marketCap": 13074956,
+"regularMarketPrice": 1.77,
+"regularMarketTime": 1798471819,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLSRP.PA",
+"longName": "Speed Rabbit Pizza SA",
+"shortName": "SPEED RABBIT PIZZA",
+"currency": "EUR",
+"marketCap": 12657885,
+"regularMarketPrice": 7.4,
+"regularMarketTime": 1798471816,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEMV.PA",
+"longName": "Emova Group SA",
+"shortName": "EMOVA GROUP",
+"currency": "EUR",
+"marketCap": 12163141,
+"regularMarketPrice": 0.595,
+"regularMarketTime": 1798466073,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPET.PA",
+"longName": "Pet Service Holding N.V.",
+"shortName": "PET SERVICE HOLDING N.V.",
+"currency": "EUR",
+"marketCap": 11198593,
+"regularMarketPrice": 3.68,
+"regularMarketTime": 1798014695,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFOR.PA",
+"longName": "Forsee Power S.A.",
+"shortName": "FORSEE POWER",
+"currency": "EUR",
+"marketCap": 11122321,
+"regularMarketPrice": 0.0951,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMLB.PA",
+"longName": "Miliboo Société anonyme",
+"shortName": "MILIBOO",
+"currency": "EUR",
+"marketCap": 11065231,
+"regularMarketPrice": 1.61,
+"regularMarketTime": 1798472677,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLODT.PA",
+"longName": "Odiot S.A.",
+"shortName": "ODIOT S.A.",
+"currency": "EUR",
+"marketCap": 9684521,
+"regularMarketPrice": 29.0,
+"regularMarketTime": 1798471818,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHRS.PA",
+"longName": "Hydrogen-Refueling-Solutions SA",
+"shortName": "HYDROGEN-REFUELING-SOLUTIONS",
+"currency": "EUR",
+"marketCap": 8693611,
+"regularMarketPrice": 0.398,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALUPG.PA",
+"longName": "UPERGY Société Anonyme",
+"shortName": "UPERGY",
+"currency": "EUR",
+"marketCap": 7628497,
+"regularMarketPrice": 1.705,
+"regularMarketTime": 1798466675,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVAP.PA",
+"longName": "Kumulus Vape S.A.",
+"shortName": "KUMULUS VAPE",
+"currency": "EUR",
+"marketCap": 7351212,
+"regularMarketPrice": 2.7,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLARD.PA",
+"longName": "Les Motocycles Ardoin Saint Amand & Cie Société Anonyme",
+"shortName": "ARDOIN ST AMAND A",
+"currency": "EUR",
+"marketCap": 7248280,
+"regularMarketPrice": 212.0,
+"regularMarketTime": 1798453811,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDBL.PA",
+"longName": "Bernard Loiseau S.A.",
+"shortName": "BERNARD LOISEAU",
+"currency": "EUR",
+"marketCap": 7108792,
+"regularMarketPrice": 3.94,
+"regularMarketTime": 1798453802,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNLF.PA",
+"longName": "Neolife SA",
+"shortName": "NEOLIFE",
+"currency": "EUR",
+"marketCap": 6649588,
+"regularMarketPrice": 0.069,
+"regularMarketTime": 1798463837,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AUGR.PA",
+"longName": "Augros Cosmetic Packaging SA",
+"shortName": "AUGROS COSMETIC",
+"currency": "EUR",
+"marketCap": 5799875,
+"regularMarketPrice": 4.08,
+"regularMarketTime": 1798453814,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLAZR.PA",
+"longName": "The Azur Selection S.A.",
+"shortName": "THE AZUR SELECTION S.A.",
+"currency": "EUR",
+"marketCap": 5289892,
+"regularMarketPrice": 0.23,
+"regularMarketTime": 1798472117,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GJAJ.PA",
+"longName": "Groupe JAJ",
+"shortName": "GROUPE JAJ",
+"currency": "EUR",
+"marketCap": 4095079,
+"regularMarketPrice": 1.15,
+"regularMarketTime": 1798471821,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAIR.PA",
+"longName": "Groupe Airwell Société anonyme",
+"shortName": "GROUPE AIRWELL",
+"currency": "EUR",
+"marketCap": 3913882,
+"regularMarketPrice": 0.62,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSPT.PA",
+"longName": "Spartoo SAS",
+"shortName": "SPARTOO",
+"currency": "EUR",
+"marketCap": 3755136,
+"regularMarketPrice": 0.206,
+"regularMarketTime": 1798473857,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVIA.PA",
+"longName": "Vialife SA",
+"shortName": "VIALIFE",
+"currency": "EUR",
+"marketCap": 3523705,
+"regularMarketPrice": 8.9,
+"regularMarketTime": 1798453827,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLSTR.PA",
+"longName": "Streit Mecanique SA",
+"shortName": "STREIT MECANIQUE",
+"currency": "EUR",
+"marketCap": 3166895,
+"regularMarketPrice": 5.0,
+"regularMarketTime": 1797867000,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLCLP.PA",
+"longName": "Colipays Reunion Société anonyme",
+"shortName": "COLIPAYS",
+"currency": "EUR",
+"marketCap": 1880810,
+"regularMarketPrice": 1.01,
+"regularMarketTime": 1798021829,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MHM.PA",
+"longName": "MHM Corporate",
+"shortName": "MHM CORPORATE",
+"currency": "EUR",
+"marketCap": 1831627,
+"regularMarketPrice": 0.0112,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLPL.PA",
+"longName": "Lepermislibre Société anonyme",
+"shortName": "LEPERMISLIBRE S.A.",
+"currency": "EUR",
+"marketCap": 1035104,
+"regularMarketPrice": 0.0266,
+"regularMarketTime": 1798474558,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LEBL.PA",
+"longName": "Foncière 7 investissement Société Anonyme",
+"shortName": "FONCIERE 7 INVEST",
+"currency": "EUR",
+"marketCap": 448000,
+"regularMarketPrice": 0.28,
+"regularMarketTime": 1798461709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLSML.PA",
+"longName": "Smalto Holding SA",
+"shortName": "SMALTO",
+"currency": "EUR",
+"marketCap": 406348,
+"regularMarketPrice": 0.0185,
+"regularMarketTime": 1798021802,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPG.PA",
+"longName": "PREATONI Group",
+"shortName": "PREATONI GROUP",
+"currency": "EUR",
+"regularMarketPrice": 36.0,
+"regularMarketTime": 1797935918,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VACBS.PA",
+"longName": "Pierre & Vacances",
+"shortName": "PIERRE VACANCES BSA ACTIONNAIRE",
+"currency": "EUR",
+"regularMarketPrice": 0.0505,
+"regularMarketTime": 1798460335,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Consumer Defensive",
+"offset": 0,
+"kind": "ok",
+"total": 38,
+"quotes": [
+{
+"symbol": "OR.PA",
+"longName": "L'Oréal S.A.",
+"shortName": "L'OREAL",
+"currency": "EUR",
+"marketCap": 243404947456,
+"regularMarketPrice": 456.4,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BN.PA",
+"longName": "Danone S.A.",
+"shortName": "DANONE",
+"currency": "EUR",
+"marketCap": 43093147648,
+"regularMarketPrice": 67.16,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RI.PA",
+"longName": "Pernod Ricard SA",
+"shortName": "PERNOD RICARD",
+"currency": "EUR",
+"marketCap": 17011406848,
+"regularMarketPrice": 67.54,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CA.PA",
+"longName": "Carrefour SA",
+"shortName": "CARREFOUR",
+"currency": "EUR",
+"marketCap": 9400193024,
+"regularMarketPrice": 13.29,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LOUP.PA",
+"longName": "L.D.C. S.A.",
+"shortName": "L.D.C.",
+"currency": "EUR",
+"marketCap": 3814866688,
+"regularMarketPrice": 108.4,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ITP.PA",
+"longName": "Interparfums SA",
+"shortName": "INTERPARFUMS",
+"currency": "EUR",
+"marketCap": 3029466112,
+"regularMarketPrice": 34.48,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RCO.PA",
+"longName": "Rémy Cointreau SA",
+"shortName": "REMY COINTREAU",
+"currency": "EUR",
+"marketCap": 2962662656,
+"regularMarketPrice": 56.3,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COTY.PA",
+"longName": "Coty Inc.",
+"shortName": "COTY INC",
+"currency": "EUR",
+"marketCap": 2855551744,
+"regularMarketPrice": 3.24,
+"regularMarketTime": 1798475372,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BB.PA",
+"longName": "Société BIC SA",
+"shortName": "BIC",
+"currency": "EUR",
+"marketCap": 2523176704,
+"regularMarketPrice": 62.6,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SAVE.PA",
+"longName": "Savencia SA",
+"shortName": "SAVENCIA S.A.",
+"currency": "EUR",
+"marketCap": 683710400,
+"regularMarketPrice": 53.0,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SBT.PA",
+"longName": "Oeneo SA",
+"shortName": "OENEO",
+"currency": "EUR",
+"marketCap": 544986880,
+"regularMarketPrice": 8.72,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LPE.PA",
+"longName": "Laurent-Perrier S.A.",
+"shortName": "LAURENT-PERRIER",
+"currency": "EUR",
+"marketCap": 452255424,
+"regularMarketPrice": 78.8,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MALT.PA",
+"longName": "Malteries Franco-Belges Société Anonyme",
+"shortName": "MALTERIES FCO-BEL.",
+"currency": "EUR",
+"marketCap": 357108480,
+"regularMarketPrice": 720.0,
+"regularMarketTime": 1798465927,
+"exchangeTimezoneName": "Europe/Paris",
+"corporateActions": [
+{
+"header": "Dividend",
+"message": "MALT.PA announced a cash dividend of EUR 3.93 with an ex-date of Jan. 5, 2027",
+"meta": {
+"eventType": "DIVIDEND",
+"dateEpochMs": 1799103600000,
+"amount": "3.93"
+}
+}
+]
+},
+{
+"symbol": "ALN4.PA",
+"longName": "N4 Group S.A.",
+"shortName": "N4 GROUP",
+"currency": "EUR",
+"marketCap": 274737472,
+"regularMarketPrice": 24.5,
+"regularMarketTime": 1798474886,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MBWS.PA",
+"longName": "Marie Brizard Wine & Spirits SA",
+"shortName": "MARIE BRIZARD WINE AND SPIRITS",
+"currency": "EUR",
+"marketCap": 262922176,
+"regularMarketPrice": 2.35,
+"regularMarketTime": 1798475355,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BON.PA",
+"longName": "Bonduelle SCA",
+"shortName": "BONDUELLE",
+"currency": "EUR",
+"marketCap": 257098784,
+"regularMarketPrice": 8.04,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris",
+"corporateActions": [
+{
+"header": "Dividend",
+"message": "BON.PA announced a cash dividend of EUR 0.25 with an ex-date of Jan. 5, 2027",
+"meta": {
+"eventType": "DIVIDEND",
+"dateEpochMs": 1799103600000,
+"amount": "0.25"
+}
+}
+]
+},
+{
+"symbol": "ALLAN.PA",
+"longName": "Lanson-BCC",
+"shortName": "LANSON-BCC",
+"currency": "EUR",
+"marketCap": 165707024,
+"regularMarketPrice": 25.0,
+"regularMarketTime": 1798455355,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFLE.PA",
+"longName": "Fleury Michon SA",
+"shortName": "FLEURY MICHON",
+"currency": "EUR",
+"marketCap": 95308512,
+"regularMarketPrice": 23.9,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SABE.PA",
+"longName": "Saint Jean Groupe Société anonyme",
+"shortName": "SAINT JEAN GROUPE",
+"currency": "EUR",
+"marketCap": 83645576,
+"regularMarketPrice": 26.2,
+"regularMarketTime": 1798453814,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "POMRY.PA",
+"longName": "Maison Pommery & Associés",
+"shortName": "MAISON POMMERY & ASSOCIES",
+"currency": "EUR",
+"marketCap": 69496136,
+"regularMarketPrice": 7.82,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAVI.PA",
+"longName": "AdVini S.A.",
+"shortName": "ADVINI",
+"currency": "EUR",
+"marketCap": 69462224,
+"regularMarketPrice": 17.4,
+"regularMarketTime": 1798471674,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIEV.PA",
+"longName": "IEVA Group S.A.",
+"shortName": "IEVA GROUP S.A.",
+"currency": "EUR",
+"marketCap": 66659876,
+"regularMarketPrice": 6.76,
+"regularMarketTime": 1798455330,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "JBOG.PA",
+"longName": "Jacques Bogart S.A.",
+"shortName": "JACQUES BOGART",
+"currency": "EUR",
+"marketCap": 54072364,
+"regularMarketPrice": 3.7,
+"regularMarketTime": 1798445197,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALODC.PA",
+"longName": "Omer-Decugis & Cie SA",
+"shortName": "OMER-DECUGIS & CIE",
+"currency": "EUR",
+"marketCap": 50946168,
+"regularMarketPrice": 6.0,
+"regularMarketTime": 1798468160,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CO.PA",
+"longName": "Casino, Guichard-Perrachon S.A.",
+"shortName": "CASINO GUICHARD",
+"currency": "EUR",
+"marketCap": 50881996,
+"regularMarketPrice": 0.1272,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMER.PA",
+"longName": "Sapmer SA",
+"shortName": "SAPMER",
+"currency": "EUR",
+"marketCap": 29137376,
+"regularMarketPrice": 4.78,
+"regularMarketTime": 1797953406,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVAL.PA",
+"longName": "Valbiotis SA",
+"shortName": "VALBIOTIS",
+"currency": "EUR",
+"marketCap": 21257880,
+"regularMarketPrice": 0.599,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKKO.PA",
+"longName": "KKO International SA",
+"shortName": "KKO INTERNATIONAL",
+"currency": "EUR",
+"marketCap": 13498847,
+"regularMarketPrice": 0.062,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALECO.PA",
+"longName": "écomiam SA",
+"shortName": "ECOMIAM SA",
+"currency": "EUR",
+"marketCap": 11897795,
+"regularMarketPrice": 1.82,
+"regularMarketTime": 1798464248,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAGR.PA",
+"longName": "AgroGeneration SA",
+"shortName": "AgroGeneration",
+"currency": "EUR",
+"marketCap": 6849031,
+"regularMarketPrice": 3.4,
+"regularMarketTime": 1798471096,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLCAC.PA",
+"longName": "Lombard & Medot SA",
+"shortName": "LOMBARD ET MEDOT",
+"currency": "EUR",
+"marketCap": 6699820,
+"regularMarketPrice": 13.7,
+"regularMarketTime": 1797953726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLSDN.PA",
+"longName": "La Savonnerie De Nyons",
+"shortName": "SAVONNERIE NYONS",
+"currency": "EUR",
+"marketCap": 6674800,
+"regularMarketPrice": 29.6,
+"regularMarketTime": 1798453809,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEFA.PA",
+"longName": "Eduform'action Société Anonyme",
+"shortName": "EDUFORM'ACTION",
+"currency": "EUR",
+"marketCap": 6485577,
+"regularMarketPrice": 0.33,
+"regularMarketTime": 1798474833,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPAU.PA",
+"longName": "PAULIC Meunerie SA",
+"shortName": "PAULIC MEUNERIE",
+"currency": "EUR",
+"marketCap": 5284272,
+"regularMarketPrice": 1.145,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLGAL.PA",
+"longName": "Galeo Concept Société Anonyme",
+"shortName": "GALEO",
+"currency": "EUR",
+"marketCap": 3150382,
+"regularMarketPrice": 5.1,
+"regularMarketTime": 1798108219,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLONL.PA",
+"longName": "SA Onlineformapro",
+"shortName": "ONLINEFORMAPRO",
+"currency": "EUR",
+"marketCap": 1036800,
+"regularMarketPrice": 0.8,
+"regularMarketTime": 1798475246,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMAS.PA",
+"longName": "Mastrad Société Anonyme",
+"shortName": "MASTRAD",
+"currency": "EUR",
+"marketCap": 882620,
+"regularMarketPrice": 0.0039,
+"regularMarketTime": 1798475386,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALRPD.PA",
+"longName": "Rapid Nutrition PLC",
+"shortName": "RAPID NUTRITION",
+"currency": "EUR",
+"marketCap": 617415,
+"regularMarketPrice": 1.3,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Energy",
+"offset": 0,
+"kind": "ok",
+"total": 13,
+"quotes": [
+{
+"symbol": "TTE.PA",
+"longName": "TotalEnergies SE",
+"shortName": "TOTALENERGIES",
+"currency": "EUR",
+"marketCap": 173689077760,
+"regularMarketPrice": 79.66,
+"regularMarketTime": 1798475814,
+"exchangeTimezoneName": "Europe/Paris",
+"corporateActions": [
+{
+"header": "Dividend",
+"message": "TTE.PA announced a cash dividend of EUR 0.90 with an ex-date of Dec. 31, 2026",
+"meta": {
+"eventType": "DIVIDEND",
+"dateEpochMs": 1798671600000,
+"amount": "0.90"
+}
+}
+]
+},
+{
+"symbol": "GTT.PA",
+"longName": "Gaztransport & Technigaz SA",
+"shortName": "GAZTRANSPORT & TECHNIGAZ",
+"currency": "EUR",
+"marketCap": 7611983360,
+"regularMarketPrice": 205.4,
+"regularMarketTime": 1798475951,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TE.PA",
+"longName": "Technip Energies N.V.",
+"shortName": "TECHNIP ENERGIES N.V.",
+"currency": "EUR",
+"marketCap": 6267219456,
+"regularMarketPrice": 36.4,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ODET.PA",
+"longName": "Compagnie de l'Odet",
+"shortName": "ODET(COMPAGNIE DE L-)",
+"currency": "EUR",
+"marketCap": 5088570368,
+"regularMarketPrice": 1210.0,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RUI.PA",
+"longName": "Rubis",
+"shortName": "RUBIS",
+"currency": "EUR",
+"marketCap": 4261228032,
+"regularMarketPrice": 37.14,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MAU.PA",
+"longName": "Etablissements Maurel & Prom S.A.",
+"shortName": "MAUREL ET PROM",
+"currency": "EUR",
+"marketCap": 1293826432,
+"regularMarketPrice": 6.48,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NAE.PA",
+"longName": "North Atlantic Energies",
+"shortName": "North Atlantic Energies",
+"currency": "EUR",
+"marketCap": 968592512,
+"regularMarketPrice": 75.35,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EC.PA",
+"longName": "TotalEnergies EP Gabon Société Anonyme",
+"shortName": "TOTALENERGIES EP GABON",
+"currency": "EUR",
+"marketCap": 958499968,
+"regularMarketPrice": 213.0,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIRI.PA",
+"longName": "Viridien Société anonyme",
+"shortName": "VIRIDIEN",
+"currency": "EUR",
+"marketCap": 818778944,
+"regularMarketPrice": 113.4,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FDE.PA",
+"longName": "La Française de l'Energie S.A.",
+"shortName": "FRANCAISE ENERGIE",
+"currency": "EUR",
+"marketCap": 116160224,
+"regularMarketPrice": 22.0,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DPAM.PA",
+"longName": "Les Docks des Pétroles d'Ambès -SA",
+"shortName": "DOCK.PETR.AMBES AM",
+"currency": "EUR",
+"marketCap": 77262000,
+"regularMarketPrice": 790.0,
+"regularMarketTime": 1798471828,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALESA.PA",
+"longName": "Ecoslops S.A.",
+"shortName": "ECOSLOPS",
+"currency": "EUR",
+"marketCap": 4587585,
+"regularMarketPrice": 0.88,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDOL.PA",
+"longName": "Dolfines SA",
+"shortName": "DOLFINES",
+"currency": "EUR",
+"marketCap": 2156150,
+"regularMarketPrice": 0.87,
+"regularMarketTime": 1798466513,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Financial Services",
+"offset": 0,
+"kind": "ok",
+"total": 50,
+"quotes": [
+{
+"symbol": "BNP.PA",
+"longName": "BNP Paribas SA",
+"shortName": "BNP PARIBAS ACT.A",
+"currency": "EUR",
+"marketCap": 105720160256,
+"regularMarketPrice": 96.46,
+"regularMarketTime": 1798475747,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CS.PA",
+"longName": "AXA SA",
+"shortName": "AXA",
+"currency": "EUR",
+"marketCap": 99502284800,
+"regularMarketPrice": 48.9,
+"regularMarketTime": 1798475753,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GLE.PA",
+"longName": "Société Générale Société anonyme",
+"shortName": "SOCIETE GENERALE",
+"currency": "EUR",
+"marketCap": 50496569344,
+"regularMarketPrice": 70.46,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ACA.PA",
+"longName": "Crédit Agricole S.A.",
+"shortName": "CREDIT AGRICOLE",
+"currency": "EUR",
+"marketCap": 47784665088,
+"regularMarketPrice": 15.8,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AMUN.PA",
+"longName": "Amundi S.A.",
+"shortName": "AMUNDI",
+"currency": "EUR",
+"marketCap": 20280918016,
+"regularMarketPrice": 100.3,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ENX.PA",
+"longName": "Euronext N.V.",
+"shortName": "EURONEXT",
+"currency": "EUR",
+"marketCap": 18013065216,
+"regularMarketPrice": 180.6,
+"regularMarketTime": 1798475806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SCR.PA",
+"longName": "SCOR SE",
+"shortName": "SCOR SE",
+"currency": "EUR",
+"marketCap": 7053777920,
+"regularMarketPrice": 39.48,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EDEN.PA",
+"longName": "Edenred SE",
+"shortName": "EDENRED",
+"currency": "EUR",
+"marketCap": 5859269120,
+"regularMarketPrice": 25.57,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBDG.PA",
+"longName": "Compagnie du Cambodge",
+"shortName": "CAMBODGE NOM.",
+"currency": "EUR",
+"marketCap": 5767302656,
+"regularMarketPrice": 95.0,
+"regularMarketTime": 1798466337,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MF.PA",
+"longName": "Wendel",
+"shortName": "WENDEL",
+"currency": "EUR",
+"marketCap": 3349290752,
+"regularMarketPrice": 86.65,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RF.PA",
+"longName": "Eurazeo SE",
+"shortName": "EURAZEO SE",
+"currency": "EUR",
+"marketCap": 3109583872,
+"regularMarketPrice": 49.56,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TKO.PA",
+"longName": "Tikehau Capital",
+"shortName": "TIKEHAU CAPITAL",
+"currency": "EUR",
+"marketCap": 2772752128,
+"regularMarketPrice": 16.12,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CAF.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel de Paris et d'Ile-de-France",
+"shortName": "CRCAM PARIS ET IDF",
+"currency": "EUR",
+"marketCap": 2572453888,
+"regularMarketPrice": 92.58,
+"regularMarketTime": 1798474665,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COFA.PA",
+"longName": "COFACE SA",
+"shortName": "COFACE",
+"currency": "EUR",
+"marketCap": 2487769856,
+"regularMarketPrice": 16.64,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FMONC.PA",
+"longName": "Financière Moncey Société anonyme",
+"shortName": "MONCEY (FIN.) NOM.",
+"currency": "EUR",
+"marketCap": 1920218752,
+"regularMarketPrice": 103.0,
+"regularMarketTime": 1798471406,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRBP2.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel Brie Picardie Société coopérative",
+"shortName": "CRCAM BRIE PIC2CCI",
+"currency": "EUR",
+"marketCap": 1652529152,
+"regularMarketPrice": 31.0,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CNDF.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel Nord de France Société coopérative",
+"shortName": "CRCAM NORD CCI",
+"currency": "EUR",
+"marketCap": 1469876736,
+"regularMarketPrice": 25.61,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIL.PA",
+"longName": "VIEL & Cie, société anonyme",
+"shortName": "VIEL ET COMPAGNIE",
+"currency": "EUR",
+"marketCap": 1440129024,
+"regularMarketPrice": 23.25,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PEUG.PA",
+"longName": "Peugeot Invest Société anonyme",
+"shortName": "PEUGEOT INVEST",
+"currency": "EUR",
+"marketCap": 1345483776,
+"regularMarketPrice": 54.2,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ANTIN.PA",
+"longName": "Antin Infrastructure Partners S.A.",
+"shortName": "ANTIN INFRASTRUCTURE PARTNERS",
+"currency": "EUR",
+"marketCap": 1309168000,
+"regularMarketPrice": 7.36,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRLA.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel du Languedoc Société coopérative",
+"shortName": "CRCAM LANGUED CCI",
+"currency": "EUR",
+"marketCap": 1261952512,
+"regularMarketPrice": 64.0,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRAP.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel Alpes Provence Société coopérative",
+"shortName": "CRCAM ALP.PROV.CCI",
+"currency": "EUR",
+"marketCap": 821035200,
+"regularMarketPrice": 110.5,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRAV.PA",
+"longName": "Caisse régionale de Crédit Agricole Mutuel Atlantique Vendée",
+"shortName": "CRCAM ATL.VEND.CCI",
+"currency": "EUR",
+"marketCap": 811421632,
+"regularMarketPrice": 109.94,
+"regularMarketTime": 1798475884,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LTA.PA",
+"longName": "Altamir Ord",
+"shortName": "ALTAMIR",
+"currency": "EUR",
+"marketCap": 798780160,
+"regularMarketPrice": 21.9,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRSU.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel Sud Rhône Alpes",
+"shortName": "CRCAM SUD R.A.CCI",
+"currency": "EUR",
+"marketCap": 746875264,
+"regularMarketPrice": 165.02,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CCN.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel de Normandie-Seine Société coopérative",
+"shortName": "CRCAM NORM.SEINE",
+"currency": "EUR",
+"marketCap": 683206144,
+"regularMarketPrice": 113.0,
+"regularMarketTime": 1798464871,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRLO.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel Loire Haute-Loire Société coopérative",
+"shortName": "CRCAM LOIRE HAUTE LOIRE CCI",
+"currency": "EUR",
+"marketCap": 649660608,
+"regularMarketPrice": 81.0,
+"regularMarketTime": 1798473587,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CRTO.PA",
+"longName": "Caisse Régionale de Crédit Agricole Mutuel de la Touraine et du Poitou Société Coopérative",
+"shortName": "CRCAM TOURAINE CCI",
+"currency": "EUR",
+"marketCap": 585713408,
+"regularMarketPrice": 93.8,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CIV.PA",
+"longName": "Caisse régionale de Crédit Agricole Mutuel d'Ille-et-Vilaine Société coopérative",
+"shortName": "CRCAM ILLE-VIL.CCI",
+"currency": "EUR",
+"marketCap": 543177088,
+"regularMarketPrice": 89.98,
+"regularMarketTime": 1798472419,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CMO.PA",
+"longName": "Caisse Régionale de Crédit Agricole du Morbihan",
+"shortName": "CRCAM MORBIHAN CCI",
+"currency": "EUR",
+"marketCap": 487600384,
+"regularMarketPrice": 93.0,
+"regularMarketTime": 1798470041,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IDIP.PA",
+"longName": "IDI",
+"shortName": "IDI",
+"currency": "EUR",
+"marketCap": 478036352,
+"regularMarketPrice": 67.0,
+"regularMarketTime": 1798473122,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ABCA.PA",
+"longName": "ABC arbitrage SA",
+"shortName": "ABC ARBITRAGE",
+"currency": "EUR",
+"marketCap": 367379616,
+"regularMarketPrice": 5.97,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BSD.PA",
+"longName": "Bourse Direct SA",
+"shortName": "BOURSE DIRECT",
+"currency": "EUR",
+"marketCap": 270430944,
+"regularMarketPrice": 5.24,
+"regularMarketTime": 1798471311,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "YOUNI.PA",
+"longName": "Younited Financial S.A.",
+"shortName": "YOUNITED FINANCIAL",
+"currency": "EUR",
+"marketCap": 204443280,
+"regularMarketPrice": 4.5,
+"regularMarketTime": 1798471775,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CAT31.PA",
+"longName": "Caisse Regionale de Credit Agricole Mutuel Toulouse 31",
+"shortName": "CA TOULOUSE 31 CCI",
+"currency": "EUR",
+"marketCap": 125546560,
+"regularMarketPrice": 95.59,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBON.PA",
+"longName": "Compagnie Lebon",
+"shortName": "LEBON",
+"currency": "EUR",
+"marketCap": 108747576,
+"regularMarketPrice": 97.0,
+"regularMarketTime": 1798471042,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVAZ.PA",
+"longName": "Vaziva Société anonyme",
+"shortName": "VAZIVA SA",
+"currency": "EUR",
+"marketCap": 76696536,
+"regularMarketPrice": 28.6,
+"regularMarketTime": 1798453819,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCBI.PA",
+"longName": "Crypto Blockchain Industries",
+"shortName": "CRYPTO BLOCKCHAIN INDUSTRIES",
+"currency": "EUR",
+"marketCap": 28299290,
+"regularMarketPrice": 0.0902,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHGO.PA",
+"longName": "Hamilton Global Opportunities PLC",
+"shortName": "HAMILTON GLOBAL OPPORTUNITIES P",
+"currency": "EUR",
+"marketCap": 25890410,
+"regularMarketPrice": 41.2,
+"regularMarketTime": 1798471304,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAUD.PA",
+"longName": "Audacia SA",
+"shortName": "AUDACIA",
+"currency": "EUR",
+"marketCap": 25523298,
+"regularMarketPrice": 3.59,
+"regularMarketTime": 1798469048,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TBSO.PA",
+"longName": "Societe de Tayninh SA",
+"shortName": "TBSO",
+"currency": "EUR",
+"marketCap": 19483292,
+"regularMarketPrice": 1.61,
+"regularMarketTime": 1798464493,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLPTZ.PA",
+"longName": "Reboost Blockchain Corp.",
+"shortName": "PYRATZ CORP.",
+"currency": "EUR",
+"marketCap": 14766764,
+"regularMarketPrice": 0.0495,
+"regularMarketTime": 1798475272,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALERO.PA",
+"longName": "Euroland Corporate Société anonyme",
+"shortName": "EUROLAND CORPORATE",
+"currency": "EUR",
+"marketCap": 7777421,
+"regularMarketPrice": 2.54,
+"regularMarketTime": 1798471548,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLHBB.PA",
+"longName": "Financiere Hoche Bains-Les-Bains SA",
+"shortName": "HOCHE BAINS L.BAIN",
+"currency": "EUR",
+"marketCap": 7642520,
+"regularMarketPrice": 68.0,
+"regularMarketTime": 1798108226,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLPHO.PA",
+"longName": "Photonike Capital SA",
+"shortName": "PHOTONIKE CAPITAL",
+"currency": "EUR",
+"marketCap": 7300106,
+"regularMarketPrice": 0.069,
+"regularMarketTime": 1798471805,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLAEM.PA",
+"longName": "Ashler et Manson SA",
+"shortName": "ASHLER ET MANSON",
+"currency": "EUR",
+"marketCap": 6416530,
+"regularMarketPrice": 2.02,
+"regularMarketTime": 1798471822,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEXP.PA",
+"longName": "One Experience Société anonyme",
+"shortName": "ONE EXPERIENCE",
+"currency": "EUR",
+"marketCap": 2797277,
+"regularMarketPrice": 0.226,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EGR.PA",
+"longName": "Transition Evergreen SA",
+"shortName": "TRANSITION EVERGREEN",
+"currency": "EUR",
+"marketCap": 2239105,
+"regularMarketPrice": 0.056,
+"regularMarketTime": 1798473951,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLNMA.PA",
+"longName": "Nicolas Miguet et Associes SA",
+"shortName": "MIGUET ET ASSOCIES",
+"currency": "EUR",
+"regularMarketPrice": 0.096,
+"regularMarketTime": 1798471820,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBSAB.PA",
+"longName": "Crypto Blockchain Industries SA",
+"shortName": "CBI BSA B",
+"currency": "EUR",
+"regularMarketPrice": 0.003,
+"regularMarketTime": 1798444811,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Healthcare",
+"offset": 0,
+"kind": "ok",
+"total": 77,
+"quotes": [
+{
+"symbol": "SAN.PA",
+"longName": "Sanofi",
+"shortName": "SANOFI",
+"currency": "EUR",
+"marketCap": 120895438848,
+"regularMarketPrice": 100.68,
+"regularMarketTime": 1798475981,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EL.PA",
+"longName": "EssilorLuxottica Société anonyme",
+"shortName": "ESSILORLUXOTTICA",
+"currency": "EUR",
+"marketCap": 72756936704,
+"regularMarketPrice": 158.65,
+"regularMarketTime": 1798475853,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DIM.PA",
+"longName": "Sartorius Stedim Biotech S.A.",
+"shortName": "SARTORIUS STED BIO",
+"currency": "EUR",
+"marketCap": 23042996224,
+"regularMarketPrice": 236.8,
+"regularMarketTime": 1798475795,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ERF.PA",
+"longName": "Eurofins Scientific SE",
+"shortName": "EUROFINS SCIENT.",
+"currency": "EUR",
+"marketCap": 16125094912,
+"regularMarketPrice": 94.32,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IPN.PA",
+"longName": "Ipsen S.A.",
+"shortName": "IPSEN",
+"currency": "EUR",
+"marketCap": 14706461696,
+"regularMarketPrice": 178.4,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BIM.PA",
+"longName": "bioMérieux S.A.",
+"shortName": "BIOMERIEUX",
+"currency": "EUR",
+"marketCap": 11423855616,
+"regularMarketPrice": 96.85,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ABVX.PA",
+"longName": "ABIVAX Société Anonyme",
+"shortName": "ABIVAX",
+"currency": "EUR",
+"marketCap": 6641077760,
+"regularMarketPrice": 75.85,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIRP.PA",
+"longName": "Virbac SA",
+"shortName": "VIRBAC",
+"currency": "EUR",
+"marketCap": 3210161920,
+"regularMarketPrice": 383.0,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EMEIS.PA",
+"longName": "emeis Société anonyme",
+"shortName": "EMEIS",
+"currency": "EUR",
+"marketCap": 1845395456,
+"regularMarketPrice": 11.47,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CLARI.PA",
+"longName": "Clariane SE",
+"shortName": "CLARIANE SE",
+"currency": "EUR",
+"marketCap": 1654237312,
+"regularMarketPrice": 4.63,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MEDCL.PA",
+"longName": "MedinCell S.A.",
+"shortName": "MEDINCELL S.A.",
+"currency": "EUR",
+"marketCap": 1092088832,
+"regularMarketPrice": 30.36,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NANO.PA",
+"longName": "Nanobiotix S.A.",
+"shortName": "NANOBIOTIX",
+"currency": "EUR",
+"marketCap": 1046487936,
+"regularMarketPrice": 20.54,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VETO.PA",
+"longName": "Vetoquinol SA",
+"shortName": "VETOQUINOL",
+"currency": "EUR",
+"marketCap": 1038078528,
+"regularMarketPrice": 89.3,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LBIRD.PA",
+"longName": "Lumibird SA",
+"shortName": "LUMIBIRD",
+"currency": "EUR",
+"marketCap": 627767104,
+"regularMarketPrice": 28.45,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GNFT.PA",
+"longName": "Genfit S.A.",
+"shortName": "GENFIT",
+"currency": "EUR",
+"marketCap": 525060480,
+"regularMarketPrice": 10.48,
+"regularMarketTime": 1798475819,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DBV.PA",
+"longName": "DBV Technologies S.A.",
+"shortName": "DBV TECHNOLOGIES",
+"currency": "EUR",
+"marketCap": 503932992,
+"regularMarketPrice": 1.6,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EQS.PA",
+"longName": "Equasens Société anonyme",
+"shortName": "EQUASENS",
+"currency": "EUR",
+"marketCap": 449399872,
+"regularMarketPrice": 29.9,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VLA.PA",
+"longName": "Valneva SE",
+"shortName": "VALNEVA SE",
+"currency": "EUR",
+"marketCap": 437291776,
+"regularMarketPrice": 2.297,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BOI.PA",
+"longName": "Boiron SA",
+"shortName": "BOIRON",
+"currency": "EUR",
+"marketCap": 322938336,
+"regularMarketPrice": 18.6,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LNA.PA",
+"longName": "LNA Santé SA",
+"shortName": "LNA SANTE",
+"currency": "EUR",
+"marketCap": 312996864,
+"regularMarketPrice": 30.4,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GDS.PA",
+"longName": "Ramsay Générale de Santé SA",
+"shortName": "RAMSAY GENERALE DE SANTE",
+"currency": "EUR",
+"marketCap": 303490304,
+"regularMarketPrice": 2.75,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CVX.PA",
+"longName": "Carvolix SA",
+"shortName": "CARVOLIX",
+"currency": "EUR",
+"marketCap": 271254848,
+"regularMarketPrice": 4.02,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TNG.PA",
+"longName": "Transgene SA",
+"shortName": "TRANSGENE",
+"currency": "EUR",
+"marketCap": 182813840,
+"regularMarketPrice": 0.657,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVIO.PA",
+"longName": "Valerio Therapeutics Société anonyme",
+"shortName": "VALERIO THERAPEUTICS",
+"currency": "EUR",
+"marketCap": 176284800,
+"regularMarketPrice": 0.3,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMDT.PA",
+"longName": "Median Technologies SA",
+"shortName": "MEDIAN TECHNOLOGIES",
+"currency": "EUR",
+"marketCap": 171741056,
+"regularMarketPrice": 3.495,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IVA.PA",
+"longName": "Inventiva S.A.",
+"shortName": "INVENTIVA",
+"currency": "EUR",
+"marketCap": 153025792,
+"regularMarketPrice": 0.64,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCGM.PA",
+"longName": "Cegedim SA",
+"shortName": "CEGEDIM",
+"currency": "EUR",
+"marketCap": 136849504,
+"regularMarketPrice": 10.02,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BLC.PA",
+"longName": "Bastide Le Confort Médical SA",
+"shortName": "BASTIDE LE CONFORT",
+"currency": "EUR",
+"marketCap": 134928848,
+"regularMarketPrice": 18.46,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GBT.PA",
+"longName": "Guerbet SA",
+"shortName": "GUERBET",
+"currency": "EUR",
+"marketCap": 100614752,
+"regularMarketPrice": 8.0,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCJ.PA",
+"longName": "Crossject Société Anonyme",
+"shortName": "CROSSJECT",
+"currency": "EUR",
+"marketCap": 88759576,
+"regularMarketPrice": 1.464,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IPH.PA",
+"longName": "Innate Pharma S.A.",
+"shortName": "INNATE PHARMA",
+"currency": "EUR",
+"marketCap": 84445456,
+"regularMarketPrice": 0.756,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCLS.PA",
+"longName": "Cellectis S.A.",
+"shortName": "CELLECTIS",
+"currency": "EUR",
+"marketCap": 81995120,
+"regularMarketPrice": 0.814,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALECR.PA",
+"longName": "Eurofins-Cerep SA",
+"shortName": "EUROFINS CEREP",
+"currency": "EUR",
+"marketCap": 80704000,
+"regularMarketPrice": 16000.0,
+"regularMarketTime": 1797867025,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EAPI.PA",
+"longName": "Euroapi S.A.",
+"shortName": "EUROAPI SA",
+"currency": "EUR",
+"marketCap": 80339592,
+"regularMarketPrice": 0.841,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ADOC.PA",
+"longName": "Adocia SA",
+"shortName": "ADOCIA",
+"currency": "EUR",
+"marketCap": 73590016,
+"regularMarketPrice": 3.114,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ABNX.PA",
+"longName": "ABIONYX Pharma SA",
+"shortName": "ABIONYX PHARMA",
+"currency": "EUR",
+"marketCap": 72720464,
+"regularMarketPrice": 1.66,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSEN.PA",
+"longName": "Sensorion SA",
+"shortName": "SENSORION",
+"currency": "EUR",
+"marketCap": 60850708,
+"regularMarketPrice": 5.904,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTHX.PA",
+"longName": "THX Pharma Société Anonyme",
+"shortName": "THX PHARMA",
+"currency": "EUR",
+"marketCap": 49261896,
+"regularMarketPrice": 3.4,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AB.PA",
+"longName": "AB Science S.A.",
+"shortName": "AB SCIENCE",
+"currency": "EUR",
+"marketCap": 47493148,
+"regularMarketPrice": 0.492,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTHE.PA",
+"longName": "Theraclion SA",
+"shortName": "THERACLION",
+"currency": "EUR",
+"marketCap": 43069144,
+"regularMarketPrice": 0.566,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKLH.PA",
+"longName": "Klea Holding SA",
+"shortName": "KLEA HOLDING",
+"currency": "EUR",
+"marketCap": 41888396,
+"regularMarketPrice": 0.1366,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ABLD.PA",
+"longName": "ABL Texcell Diagnostics SA",
+"shortName": "ABL Diagnostics",
+"currency": "EUR",
+"marketCap": 41807768,
+"regularMarketPrice": 2.6,
+"regularMarketTime": 1798472478,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGAE.PA",
+"longName": "Fermentalg SA",
+"shortName": "FERMENTALG",
+"currency": "EUR",
+"marketCap": 40379624,
+"regularMarketPrice": 0.337,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNOV.PA",
+"longName": "Novacyt S.A.",
+"shortName": "NOVACYT",
+"currency": "EUR",
+"marketCap": 29858142,
+"regularMarketPrice": 0.412,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIKO.PA",
+"longName": "Ikonisys S.A.",
+"shortName": "IKONISYS",
+"currency": "EUR",
+"marketCap": 24529966,
+"regularMarketPrice": 1.55,
+"regularMarketTime": 1798475084,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSMA.PA",
+"longName": "S.M.A.I.O S.A.",
+"shortName": "S.M.A.I.O.",
+"currency": "EUR",
+"marketCap": 24195944,
+"regularMarketPrice": 3.9,
+"regularMarketTime": 1798469257,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCOX.PA",
+"longName": "Nicox S.A.",
+"shortName": "NICOX S.A.",
+"currency": "EUR",
+"marketCap": 23948730,
+"regularMarketPrice": 0.2425,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDMS.PA",
+"longName": "Diagnostic Medical Systems S.A.",
+"shortName": "DIAGNOSTIC MEDICAL SYSTEMS",
+"currency": "EUR",
+"marketCap": 23790146,
+"regularMarketPrice": 0.918,
+"regularMarketTime": 1798473454,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "OSE.PA",
+"longName": "OSE Immunotherapeutics SA",
+"shortName": "OSE IMMUNOTHERAPEUTICS",
+"currency": "EUR",
+"marketCap": 23008796,
+"regularMarketPrice": 0.891,
+"regularMarketTime": 1798475745,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGEN.PA",
+"longName": "genOway Société anonyme",
+"shortName": "GENOWAY",
+"currency": "EUR",
+"marketCap": 21407354,
+"regularMarketPrice": 1.735,
+"regularMarketTime": 1798471370,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMKT.PA",
+"longName": "Mauna Kea Technologies SA",
+"shortName": "MAUNA KEA TECHNOLOGIES S.A.",
+"currency": "EUR",
+"marketCap": 19469902,
+"regularMarketPrice": 0.0978,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIMP.PA",
+"longName": "Implanet S.A.",
+"shortName": "IMPLANET",
+"currency": "EUR",
+"marketCap": 19329270,
+"regularMarketPrice": 0.1344,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SIGHT.PA",
+"longName": "GenSight Biologics S.A.",
+"shortName": "GENSIGHT BIOLOGICS",
+"currency": "EUR",
+"marketCap": 16268601,
+"regularMarketPrice": 0.0652,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEMG.PA",
+"longName": "Laboratoires Euromedis Société anonyme",
+"shortName": "LABORATOIRES EUROMEDIS",
+"currency": "EUR",
+"marketCap": 15707945,
+"regularMarketPrice": 5.5,
+"regularMarketTime": 1798451669,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBIO.PA",
+"longName": "Biosynex SA",
+"shortName": "BIOSYNEX",
+"currency": "EUR",
+"marketCap": 15298487,
+"regularMarketPrice": 0.83,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBPS.PA",
+"longName": "Biophytis S.A.",
+"shortName": "BIOPHYTIS",
+"currency": "EUR",
+"marketCap": 11982354,
+"regularMarketPrice": 0.0281,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MAAT.PA",
+"longName": "MaaT Pharma SA",
+"shortName": "MAAT PHARMA",
+"currency": "EUR",
+"marketCap": 10748746,
+"regularMarketPrice": 0.571,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTME.PA",
+"longName": "TME Pharma N.V.",
+"shortName": "TME PHARMA",
+"currency": "EUR",
+"marketCap": 10635788,
+"regularMarketPrice": 0.11,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALINS.PA",
+"longName": "Intrasense S.A.",
+"shortName": "INTRASENSE",
+"currency": "EUR",
+"marketCap": 9786756,
+"regularMarketPrice": 0.1855,
+"regularMarketTime": 1798475197,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTAO.PA",
+"longName": "Aton",
+"shortName": "ATON",
+"currency": "EUR",
+"marketCap": 8126308,
+"regularMarketPrice": 0.0072,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSGD.PA",
+"longName": "SpineGuard SA",
+"shortName": "SPINEGUARD",
+"currency": "EUR",
+"marketCap": 7940414,
+"regularMarketPrice": 0.0736,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "POXEL.PA",
+"longName": "Poxel S.A.",
+"shortName": "POXEL",
+"currency": "EUR",
+"marketCap": 7916093,
+"regularMarketPrice": 0.1088,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AELIS.PA",
+"longName": "Aelis Farma SA",
+"shortName": "AELIS FARMA",
+"currency": "EUR",
+"marketCap": 7758306,
+"regularMarketPrice": 0.569,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBLU.PA",
+"longName": "Bluelinea Société Anonyme",
+"shortName": "BLUELINEA",
+"currency": "EUR",
+"marketCap": 5982252,
+"regularMarketPrice": 0.045,
+"regularMarketTime": 1798467789,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDVI.PA",
+"longName": "Advicenne S.A.",
+"shortName": "ADVICENNE",
+"currency": "EUR",
+"marketCap": 5798079,
+"regularMarketPrice": 0.377,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAMA.PA",
+"longName": "AMA Corporation Plc",
+"shortName": "AMA CORPORATION PLC",
+"currency": "EUR",
+"marketCap": 5407251,
+"regularMarketPrice": 0.101,
+"regularMarketTime": 1798467818,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALOPM.PA",
+"longName": "Oncodesign Precision Medicine Société anonyme",
+"shortName": "ONCODESIGN PRECISION MEDICINE",
+"currency": "EUR",
+"marketCap": 4693135,
+"regularMarketPrice": 0.246,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLLAB.PA",
+"longName": "Media Lab S.p.A.",
+"shortName": "MEDIA LAB",
+"currency": "EUR",
+"marketCap": 4360800,
+"regularMarketPrice": 1.84,
+"regularMarketTime": 1798453827,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNFL.PA",
+"longName": "NFL Biosciences SA",
+"shortName": "NFL BIOSCIENCES S.A.",
+"currency": "EUR",
+"marketCap": 4191110,
+"regularMarketPrice": 0.303,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPAT.PA",
+"longName": "Plant Advanced Technologies SA",
+"shortName": "PLANT ADVANCED",
+"currency": "EUR",
+"marketCap": 3486098,
+"regularMarketPrice": 3.06,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSPW.PA",
+"longName": "Spineway SA",
+"shortName": "SPINEWAY",
+"currency": "EUR",
+"marketCap": 2715591,
+"regularMarketPrice": 0.0764,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPRE.PA",
+"longName": "Predilife S.A.",
+"shortName": "PREDILIFE",
+"currency": "EUR",
+"marketCap": 1500050,
+"regularMarketPrice": 0.38,
+"regularMarketTime": 1798470579,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLBON.PA",
+"longName": "bonyf N.V.",
+"shortName": "BONYF",
+"currency": "EUR",
+"marketCap": 906444,
+"regularMarketPrice": 1.54,
+"regularMarketTime": 1798471813,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALINT.PA",
+"longName": "IntegraGen SA",
+"shortName": "INTEGRAGEN",
+"currency": "EUR",
+"marketCap": 295060,
+"regularMarketPrice": 0.045,
+"regularMarketTime": 1798475315,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNEV.PA",
+"longName": "Neovacs S.A.",
+"shortName": "NEOVACS",
+"currency": "EUR",
+"marketCap": 2717,
+"regularMarketPrice": 0.017,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MDTBS.PA",
+"shortName": "MEDIAN TECH BSA",
+"currency": "EUR",
+"regularMarketPrice": 2.1,
+"regularMarketTime": 1798456380,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MKTBS.PA",
+"shortName": "MAUNA KEA BSA",
+"currency": "EUR",
+"regularMarketPrice": 0.0275,
+"regularMarketTime": 1798471713,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Industrials",
+"offset": 0,
+"kind": "ok",
+"total": 106,
+"quotes": [
+{
+"symbol": "AIR.PA",
+"longName": "Airbus SE",
+"shortName": "AIRBUS SE",
+"currency": "EUR",
+"marketCap": 165246156800,
+"regularMarketPrice": 209.4,
+"regularMarketTime": 1798475762,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SU.PA",
+"longName": "Schneider Electric S.E.",
+"shortName": "SCHNEIDER ELECTRIC SE",
+"currency": "EUR",
+"marketCap": 139220107264,
+"regularMarketPrice": 236.95,
+"regularMarketTime": 1798475769,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SAF.PA",
+"longName": "Safran SA",
+"shortName": "SAFRAN",
+"currency": "EUR",
+"marketCap": 136671764480,
+"regularMarketPrice": 330.8,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DG.PA",
+"longName": "Vinci SA",
+"shortName": "VINCI",
+"currency": "EUR",
+"marketCap": 64122941440,
+"regularMarketPrice": 116.6,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "HO.PA",
+"longName": "Thales S.A.",
+"shortName": "THALES",
+"currency": "EUR",
+"marketCap": 58827337728,
+"regularMarketPrice": 286.2,
+"regularMarketTime": 1798475885,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LR.PA",
+"longName": "Legrand SA",
+"shortName": "LEGRAND",
+"currency": "EUR",
+"marketCap": 36248317952,
+"regularMarketPrice": 138.35,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SGO.PA",
+"longName": "Compagnie de Saint-Gobain S.A.",
+"shortName": "SAINT GOBAIN",
+"currency": "EUR",
+"marketCap": 35699810304,
+"regularMarketPrice": 73.36,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AM.PA",
+"longName": "Dassault Aviation société anonyme",
+"shortName": "DASSAULT AVIATION",
+"currency": "EUR",
+"marketCap": 28290648064,
+"regularMarketPrice": 371.4,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VIE.PA",
+"longName": "Veolia Environnement SA",
+"shortName": "VEOLIA ENVIRON.",
+"currency": "EUR",
+"marketCap": 26432452608,
+"regularMarketPrice": 36.11,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EN.PA",
+"longName": "Bouygues SA",
+"shortName": "BOUYGUES",
+"currency": "EUR",
+"marketCap": 18603040768,
+"regularMarketPrice": 48.26,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BVI.PA",
+"longName": "Bureau Veritas SA",
+"shortName": "BUREAU VERITAS",
+"currency": "EUR",
+"marketCap": 14485038080,
+"regularMarketPrice": 32.75,
+"regularMarketTime": 1798475743,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ADP.PA",
+"longName": "Aeroports de Paris SA",
+"shortName": "ADP",
+"currency": "EUR",
+"marketCap": 12020377600,
+"regularMarketPrice": 121.5,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GET.PA",
+"longName": "Getlink SE",
+"shortName": "GETLINK SE",
+"currency": "EUR",
+"marketCap": 11416299520,
+"regularMarketPrice": 21.04,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FGR.PA",
+"longName": "Eiffage SA",
+"shortName": "EIFFAGE",
+"currency": "EUR",
+"marketCap": 11098500096,
+"regularMarketPrice": 113.25,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SW.PA",
+"longName": "Sodexo S.A.",
+"shortName": "SODEXO",
+"currency": "EUR",
+"marketCap": 9100533760,
+"regularMarketPrice": 62.5,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SPIE.PA",
+"longName": "SPIE SA",
+"shortName": "SPIE",
+"currency": "EUR",
+"marketCap": 8613403648,
+"regularMarketPrice": 49.14,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AYV.PA",
+"longName": "Ayvens",
+"shortName": "AYVENS",
+"currency": "EUR",
+"marketCap": 7983149568,
+"regularMarketPrice": 10.61,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ELIS.PA",
+"longName": "Elis SA",
+"shortName": "ELIS",
+"currency": "EUR",
+"marketCap": 6312015360,
+"regularMarketPrice": 26.4,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NEX.PA",
+"longName": "Nexans S.A.",
+"shortName": "NEXANS",
+"currency": "EUR",
+"marketCap": 4496312320,
+"regularMarketPrice": 103.2,
+"regularMarketTime": 1798475733,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALO.PA",
+"longName": "Alstom SA",
+"shortName": "ALSTOM",
+"currency": "EUR",
+"marketCap": 4286632192,
+"regularMarketPrice": 9.266,
+"regularMarketTime": 1798475867,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AF.PA",
+"longName": "Air France-KLM SA",
+"shortName": "AIR FRANCE -KLM",
+"currency": "EUR",
+"marketCap": 4155737600,
+"regularMarketPrice": 15.835,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TEP.PA",
+"longName": "Teleperformance SE",
+"shortName": "TELEPERFORMANCE",
+"currency": "EUR",
+"marketCap": 3719569664,
+"regularMarketPrice": 63.52,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EXENS.PA",
+"longName": "Exosens",
+"shortName": "EXOSENS",
+"currency": "EUR",
+"marketCap": 3478702848,
+"regularMarketPrice": 68.65,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FII.PA",
+"longName": "Lisi S.A.",
+"shortName": "LISI",
+"currency": "EUR",
+"marketCap": 3245891072,
+"regularMarketPrice": 71.0,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IDL.PA",
+"longName": "ID Logistics Group SA",
+"shortName": "ID LOGISTICS GROUP",
+"currency": "EUR",
+"marketCap": 2526926848,
+"regularMarketPrice": 388.5,
+"regularMarketTime": 1798475917,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PLX.PA",
+"longName": "Pluxee N.V.",
+"shortName": "PLUXEE N.V.",
+"currency": "EUR",
+"marketCap": 2424222976,
+"regularMarketPrice": 12.08,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EXA.PA",
+"longName": "Exail Technologies",
+"shortName": "EXAIL TECHNOLOGIES",
+"currency": "EUR",
+"marketCap": 2195653632,
+"regularMarketPrice": 129.4,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHG.PA",
+"longName": "Louis Hachette Group S.A.",
+"shortName": "LOUIS HACHETTE GROUP",
+"currency": "EUR",
+"marketCap": 1902072960,
+"regularMarketPrice": 1.918,
+"regularMarketTime": 1798475717,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "STF.PA",
+"longName": "STEF SA",
+"shortName": "STEF",
+"currency": "EUR",
+"marketCap": 1648391168,
+"regularMarketPrice": 130.2,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IPS.PA",
+"longName": "Ipsos SA",
+"shortName": "IPSOS",
+"currency": "EUR",
+"marketCap": 1446333184,
+"regularMarketPrice": 35.3,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DBG.PA",
+"longName": "Derichebourg SA",
+"shortName": "DERICHEBOURG",
+"currency": "EUR",
+"marketCap": 1316351232,
+"regularMarketPrice": 8.32,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MRN.PA",
+"longName": "Mersen S.A.",
+"shortName": "MERSEN",
+"currency": "EUR",
+"marketCap": 985091072,
+"regularMarketPrice": 40.58,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLHK.PA",
+"longName": "H&K AG",
+"shortName": "HK",
+"currency": "EUR",
+"marketCap": 922552384,
+"regularMarketPrice": 26.0,
+"regularMarketTime": 1798460463,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GLO.PA",
+"longName": "GL Events SA",
+"shortName": "GL EVENTS",
+"currency": "EUR",
+"marketCap": 888772928,
+"regularMarketPrice": 30.3,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MTU.PA",
+"longName": "Manitou BF SA",
+"shortName": "MANITOU BF",
+"currency": "EUR",
+"marketCap": 849481792,
+"regularMarketPrice": 22.2,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ASY.PA",
+"longName": "Assystem S.A.",
+"shortName": "ASSYSTEM",
+"currency": "EUR",
+"marketCap": 649562176,
+"regularMarketPrice": 43.7,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SCHP.PA",
+"longName": "Séché Environnement SA",
+"shortName": "SECHE ENVIRONNEM.",
+"currency": "EUR",
+"marketCap": 631279808,
+"regularMarketPrice": 81.3,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "THEP.PA",
+"longName": "Thermador Groupe SA",
+"shortName": "THERMADOR GROUPE",
+"currency": "EUR",
+"marketCap": 616084096,
+"regularMarketPrice": 67.4,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SDG.PA",
+"longName": "Synergie SE",
+"shortName": "SYNERGIE",
+"currency": "EUR",
+"marketCap": 604823936,
+"regularMarketPrice": 26.8,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "WAGA.PA",
+"longName": "Waga Energy SA",
+"shortName": "WAGA ENERGY",
+"currency": "EUR",
+"marketCap": 582961344,
+"regularMarketPrice": 21.8,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FGA.PA",
+"longName": "Figeac Aero Société Anonyme",
+"shortName": "FIGEAC AERO",
+"currency": "EUR",
+"marketCap": 527908288,
+"regularMarketPrice": 11.92,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CEN.PA",
+"longName": "Groupe CRIT SA",
+"shortName": "GROUPE CRIT",
+"currency": "EUR",
+"marketCap": 502514752,
+"regularMarketPrice": 47.7,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SAMS.PA",
+"longName": "Samse SA",
+"shortName": "SAMSE",
+"currency": "EUR",
+"marketCap": 392392160,
+"regularMarketPrice": 116.5,
+"regularMarketTime": 1798475366,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPER.PA",
+"longName": "Gérard Perrier Industrie S.A.",
+"shortName": "PERRIER (GERARD)",
+"currency": "EUR",
+"marketCap": 295014272,
+"regularMarketPrice": 78.2,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GPE.PA",
+"longName": "Groupe Pizzorno Environnement",
+"shortName": "GPE GROUP PIZZORNO",
+"currency": "EUR",
+"marketCap": 204857184,
+"regularMarketPrice": 53.0,
+"regularMarketTime": 1798463463,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SFPI.PA",
+"longName": "GROUPE SFPI SA",
+"shortName": "GROUPE SFPI",
+"currency": "EUR",
+"marketCap": 189943184,
+"regularMarketPrice": 2.06,
+"regularMarketTime": 1798475724,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BGO.PA",
+"longName": "Belgrano",
+"shortName": "BELGRANO",
+"currency": "EUR",
+"marketCap": 182910304,
+"regularMarketPrice": 7.57,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEXA.PA",
+"longName": "Exacompta Clairefontaine S.A.",
+"shortName": "EXACOMPTA CLAIREFONTAINE",
+"currency": "EUR",
+"marketCap": 157275712,
+"regularMarketPrice": 139.0,
+"regularMarketTime": 1798471828,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCIS.PA",
+"longName": "Catering International & Services Société Anonyme",
+"shortName": "CATERING INTERNATIONAL & SERVIC",
+"currency": "EUR",
+"marketCap": 142582128,
+"regularMarketPrice": 18.25,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFRE.PA",
+"longName": "Freelance.com SA",
+"shortName": "FREELANCE.COM",
+"currency": "EUR",
+"marketCap": 142371504,
+"regularMarketPrice": 2.52,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGEV.PA",
+"longName": "Gévelot SA",
+"shortName": "GEVELOT",
+"currency": "EUR",
+"marketCap": 135462016,
+"regularMarketPrice": 190.0,
+"regularMarketTime": 1798473519,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EXE.PA",
+"longName": "EXEL Industries SA",
+"shortName": "EXEL INDUSTRIES",
+"currency": "EUR",
+"marketCap": 117981832,
+"regularMarketPrice": 17.4,
+"regularMarketTime": 1798468152,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTPC.PA",
+"longName": "Société Marseillaise du Tunnel Prado Carénage",
+"shortName": "SMTPC",
+"currency": "EUR",
+"marketCap": 114998752,
+"regularMarketPrice": 19.7,
+"regularMarketTime": 1798475341,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LAT.PA",
+"longName": "Latécoère S.A.",
+"shortName": "LATECOERE",
+"currency": "EUR",
+"marketCap": 113304184,
+"regularMarketPrice": 0.0089,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FORE.PA",
+"longName": "La Forestière Equatoriale SA",
+"shortName": "FORESTIERE EQUATORIALE",
+"currency": "EUR",
+"marketCap": 102466424,
+"regularMarketPrice": 725.0,
+"regularMarketTime": 1797953413,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPM.PA",
+"longName": "Precia S.A.",
+"shortName": "PRECIA",
+"currency": "EUR",
+"marketCap": 97315376,
+"regularMarketPrice": 18.0,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSTI.PA",
+"longName": "STIF Société anonyme",
+"shortName": "STIF",
+"currency": "EUR",
+"marketCap": 96649264,
+"regularMarketPrice": 18.82,
+"regularMarketTime": 1798475738,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TVRB.PA",
+"longName": "Téléverbier SA",
+"shortName": "TELEVERBIER",
+"currency": "EUR",
+"marketCap": 91700000,
+"regularMarketPrice": 65.5,
+"regularMarketTime": 1798021806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSOG.PA",
+"longName": "Sogeclair SA",
+"shortName": "SOGECLAIR",
+"currency": "EUR",
+"marketCap": 89514896,
+"regularMarketPrice": 29.3,
+"regularMarketTime": 1798475355,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GEA.PA",
+"longName": "Grenobloise d'Electronique et d'Automatismes Société Anonyme",
+"shortName": "GEA GRENOBL.ELECT.",
+"currency": "EUR",
+"marketCap": 81291808,
+"regularMarketPrice": 74.0,
+"regularMarketTime": 1798474027,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AAA.PA",
+"longName": "Alan Allman Associates",
+"shortName": "ALAN ALLMAN ASSOCIATES",
+"currency": "EUR",
+"marketCap": 74958456,
+"regularMarketPrice": 1.65,
+"regularMarketTime": 1798444806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PIG.PA",
+"longName": "Haulotte Group SA",
+"shortName": "HAULOTTE GROUP",
+"currency": "EUR",
+"marketCap": 64451840,
+"regularMarketPrice": 2.19,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALFER.PA",
+"longName": "SergeFerrari Group SA",
+"shortName": "SERGEFERRARI GROUP",
+"currency": "EUR",
+"marketCap": 62257076,
+"regularMarketPrice": 5.46,
+"regularMarketTime": 1798475384,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDAT.PA",
+"shortName": "DATE DEVEL APPLIC TECH ENERGIE",
+"currency": "EUR",
+"marketCap": 54262328,
+"regularMarketPrice": 19.0,
+"regularMarketTime": 1798475391,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AURE.PA",
+"longName": "Aurea SA",
+"shortName": "AUREA",
+"currency": "EUR",
+"marketCap": 47716972,
+"regularMarketPrice": 5.12,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPJT.PA",
+"longName": "Poujoulat SA",
+"shortName": "POUJOULAT",
+"currency": "EUR",
+"marketCap": 46145504,
+"regularMarketPrice": 5.9,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALWTR.PA",
+"longName": "Watera",
+"shortName": "WATERA",
+"currency": "EUR",
+"marketCap": 43558592,
+"regularMarketPrice": 0.92,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALENO.PA",
+"longName": "Enogia SAS",
+"shortName": "ENOGIA",
+"currency": "EUR",
+"marketCap": 42239312,
+"regularMarketPrice": 6.64,
+"regularMarketTime": 1798475700,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLGAI.PA",
+"longName": "Grande Armee Investissement SA",
+"shortName": "G.A.I.",
+"currency": "EUR",
+"marketCap": 34575000,
+"regularMarketPrice": 125.0,
+"regularMarketTime": 1798108222,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLCFD.PA",
+"longName": "Compagnie de Chemins de Fer Départementaux Société Anonyme",
+"shortName": "CH.FER DEPARTEMENTAUX",
+"currency": "EUR",
+"marketCap": 32450000,
+"regularMarketPrice": 1180.0,
+"regularMarketTime": 1798457313,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNSC.PA",
+"longName": "NSC Groupe SA",
+"shortName": "NSC GROUPE",
+"currency": "EUR",
+"marketCap": 27313762,
+"regularMarketPrice": 65.5,
+"regularMarketTime": 1798109240,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALODY.PA",
+"longName": "Odyssee Technologies",
+"shortName": "ODYSSEE TECHNOLOGIES",
+"currency": "EUR",
+"marketCap": 24941528,
+"regularMarketPrice": 15.44,
+"regularMarketTime": 1798475739,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDLS.PA",
+"longName": "DLSI",
+"shortName": "D.L.S.I.",
+"currency": "EUR",
+"marketCap": 21719998,
+"regularMarketPrice": 8.6,
+"regularMarketTime": 1798463524,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FINM.PA",
+"longName": "Financière Marjos SA",
+"shortName": "FINANCIERE MARJOS",
+"currency": "EUR",
+"marketCap": 19967538,
+"regularMarketPrice": 1.0,
+"regularMarketTime": 1798039804,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTOU.PA",
+"longName": "Touax SCA",
+"shortName": "TOUAX",
+"currency": "EUR",
+"marketCap": 18628630,
+"regularMarketPrice": 2.67,
+"regularMarketTime": 1798475393,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMCE.PA",
+"longName": "Mon Courtier Energie Groupe S.A.",
+"shortName": "MON COURTIER ENERGIE GROUPE S.A",
+"currency": "EUR",
+"marketCap": 17382740,
+"regularMarketPrice": 4.92,
+"regularMarketTime": 1798475340,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTUV.PA",
+"longName": "BIO-UV Group S.A.",
+"shortName": "BIO-UV GROUP",
+"currency": "EUR",
+"marketCap": 17009150,
+"regularMarketPrice": 1.255,
+"regularMarketTime": 1798475805,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTRI.PA",
+"longName": "Trilogiq S.A.",
+"shortName": "TRILOGIQ",
+"currency": "EUR",
+"marketCap": 16875748,
+"regularMarketPrice": 4.86,
+"regularMarketTime": 1798462256,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGIR.PA",
+"longName": "Signaux Girod S.A.",
+"shortName": "SIGNAUX GIROD",
+"currency": "EUR",
+"marketCap": 15763856,
+"regularMarketPrice": 16.0,
+"regularMarketTime": 1798453124,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMGI.PA",
+"longName": "MG International S.A.",
+"shortName": "MG INTERNATIONAL",
+"currency": "EUR",
+"marketCap": 13519320,
+"regularMarketPrice": 2.62,
+"regularMarketTime": 1798453823,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTD.PA",
+"longName": "Tonner Drones S.A.",
+"shortName": "TONNER DRONES S.A.",
+"currency": "EUR",
+"marketCap": 13221627,
+"regularMarketPrice": 0.0191,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "OREGE.PA",
+"longName": "Orege Société Anonyme",
+"shortName": "OREGE",
+"currency": "EUR",
+"marketCap": 12452535,
+"regularMarketPrice": 0.247,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSEC.PA",
+"longName": "Soditech SA",
+"shortName": "SODITECH",
+"currency": "EUR",
+"marketCap": 12240765,
+"regularMarketPrice": 5.38,
+"regularMarketTime": 1798465735,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCUR.PA",
+"longName": "Arcure S.A.",
+"shortName": "ARCURE",
+"currency": "EUR",
+"marketCap": 11397371,
+"regularMarketPrice": 1.915,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTXC.PA",
+"longName": "TXCOM Société Anonyme",
+"shortName": "TXCOM",
+"currency": "EUR",
+"marketCap": 11243428,
+"regularMarketPrice": 9.15,
+"regularMarketTime": 1798108216,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEAC.PA",
+"longName": "EdiliziAcrobatica S.p.A.",
+"shortName": "EDILIZIACROBATICA",
+"currency": "EUR",
+"marketCap": 10914403,
+"regularMarketPrice": 1.3,
+"regularMarketTime": 1798041448,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALI2S.PA",
+"longName": "i2S SA",
+"shortName": "I2S",
+"currency": "EUR",
+"marketCap": 10639040,
+"regularMarketPrice": 6.4,
+"regularMarketTime": 1798471812,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIBR.PA",
+"longName": "Calibre",
+"shortName": "CALIBRE",
+"currency": "EUR",
+"marketCap": 10023498,
+"regularMarketPrice": 0.0003,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGRO.PA",
+"longName": "Grolleau Société Anonyme",
+"shortName": "GROLLEAU",
+"currency": "EUR",
+"marketCap": 9606315,
+"regularMarketPrice": 3.38,
+"regularMarketTime": 1798468914,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBOA.PA",
+"longName": "BOA Concept SAS",
+"shortName": "BOA CONCEPT",
+"currency": "EUR",
+"marketCap": 9510238,
+"regularMarketPrice": 9.82,
+"regularMarketTime": 1798469420,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDBT.PA",
+"longName": "DBT SA",
+"shortName": "DBT",
+"currency": "EUR",
+"marketCap": 9384560,
+"regularMarketPrice": 0.0694,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALWF.PA",
+"longName": "WINFARM Société anonyme",
+"shortName": "WINFARM",
+"currency": "EUR",
+"marketCap": 7829396,
+"regularMarketPrice": 3.92,
+"regularMarketTime": 1798444893,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLFXO.PA",
+"longName": "Finaxo Environnement Societe Anonyme",
+"shortName": "FINAXO ENVIRONNEMENT",
+"currency": "EUR",
+"marketCap": 7570494,
+"regularMarketPrice": 4.18,
+"regularMarketTime": 1798471806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAQU.PA",
+"longName": "Aquila SA",
+"shortName": "AQUILA",
+"currency": "EUR",
+"marketCap": 5747371,
+"regularMarketPrice": 3.52,
+"regularMarketTime": 1798457030,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALUVI.PA",
+"longName": "UV Germi SA",
+"shortName": "UV GERMI",
+"currency": "EUR",
+"marketCap": 5256754,
+"regularMarketPrice": 2.21,
+"regularMarketTime": 1798457838,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALORA.PA",
+"longName": "Altheora SA",
+"shortName": "ALTHEORA",
+"currency": "EUR",
+"marketCap": 3895661,
+"regularMarketPrice": 0.29,
+"regularMarketTime": 1798470477,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMAR.PA",
+"longName": "Mare Nostrum SA",
+"shortName": "MARE NOSTRUM",
+"currency": "EUR",
+"marketCap": 3632742,
+"regularMarketPrice": 0.52,
+"regularMarketTime": 1798463058,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLUMG.PA",
+"longName": "Umalis Group",
+"shortName": "UMALIS GROUP",
+"currency": "EUR",
+"marketCap": 3574872,
+"regularMarketPrice": 2.88,
+"regularMarketTime": 1798039817,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHPI.PA",
+"longName": "Hopium SA",
+"shortName": "HOPIUM",
+"currency": "EUR",
+"marketCap": 1901905,
+"regularMarketPrice": 0.2204,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris",
+"corporateActions": [
+{
+"header": "Reverse stock split",
+"message": "ALHPI.PA announces 1 for 100 split effective Dec. 28, 2026",
+"meta": {
+"eventType": "SPLIT",
+"dateEpochMs": 1798412400000,
+"splitRatio": "1:100"
+}
+}
+]
+},
+{
+"symbol": "ALUCI.PA",
+"longName": "Lucibel SA",
+"shortName": "LUCIBEL",
+"currency": "EUR",
+"marketCap": 377525,
+"regularMarketPrice": 1.6998,
+"regularMarketTime": 1798117219,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALEUP.PA",
+"longName": "Europlasma S.A.",
+"shortName": "EUROPLASMA",
+"currency": "EUR",
+"marketCap": 206135,
+"regularMarketPrice": 0.455,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTOO.PA",
+"longName": "Toosla Société Anonyme",
+"shortName": "TOOSLA",
+"currency": "EUR",
+"marketCap": 181744,
+"regularMarketPrice": 0.66,
+"regularMarketTime": 1798475341,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLROT.PA",
+"longName": "Roth Mions S.A.",
+"shortName": "ROTH MIONS S.A.",
+"currency": "EUR",
+"regularMarketPrice": 0.35,
+"regularMarketTime": 1798471821,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BNBS.PA",
+"longName": "Delta Drone SA",
+"shortName": "DRONE VOLT BS26",
+"currency": "EUR",
+"regularMarketPrice": 0.0018,
+"regularMarketTime": 1798475255,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TDBS.PA",
+"longName": "Tonner Drones SA",
+"shortName": "TONNER DRONES BSA",
+"currency": "EUR",
+"regularMarketPrice": 0.0042,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "TDBS3.PA",
+"shortName": "TD BSA 2025-3",
+"currency": "EUR",
+"regularMarketPrice": 0.0005,
+"regularMarketTime": 1798036823,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Real Estate",
+"offset": 0,
+"kind": "ok",
+"total": 41,
+"quotes": [
+{
+"symbol": "URW.PA",
+"longName": "Unibail-Rodamco-Westfield SE",
+"shortName": "UNIBAIL-RODAMCO-WESTFIELD",
+"currency": "EUR",
+"marketCap": 13951406080,
+"regularMarketPrice": 96.5,
+"regularMarketTime": 1798475761,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LI.PA",
+"longName": "Klépierre SA",
+"shortName": "KLEPIERRE",
+"currency": "EUR",
+"marketCap": 11554066432,
+"regularMarketPrice": 40.32,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COV.PA",
+"longName": "Covivio",
+"shortName": "COVIVIO",
+"currency": "EUR",
+"marketCap": 5171560448,
+"regularMarketPrice": 46.74,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GFC.PA",
+"longName": "Gecina",
+"shortName": "GECINA",
+"currency": "EUR",
+"marketCap": 4947422720,
+"regularMarketPrice": 66.85,
+"regularMarketTime": 1798475771,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COVH.PA",
+"longName": "Covivio Hotels",
+"shortName": "COVIVIO HOTELS",
+"currency": "EUR",
+"marketCap": 3207028224,
+"regularMarketPrice": 20.3,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CARM.PA",
+"longName": "Carmila S.A.",
+"shortName": "CARMILA",
+"currency": "EUR",
+"marketCap": 2369616384,
+"regularMarketPrice": 17.1,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTA.PA",
+"longName": "Altarea SCA",
+"shortName": "ALTAREA",
+"currency": "EUR",
+"marketCap": 1928988416,
+"regularMarketPrice": 78.0,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ARG.PA",
+"longName": "Argan SA",
+"shortName": "ARGAN",
+"currency": "EUR",
+"marketCap": 1627809536,
+"regularMarketPrice": 63.2,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ICAD.PA",
+"longName": "Icade",
+"shortName": "ICADE",
+"currency": "EUR",
+"marketCap": 1143291392,
+"regularMarketPrice": 15.08,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FREY.PA",
+"longName": "Frey SA",
+"shortName": "FREY",
+"currency": "EUR",
+"marketCap": 1078428544,
+"regularMarketPrice": 34.2,
+"regularMarketTime": 1798453827,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MERY.PA",
+"longName": "Mercialys SA",
+"shortName": "MERCIALYS",
+"currency": "EUR",
+"marketCap": 957432256,
+"regularMarketPrice": 10.3,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AREIT.PA",
+"longName": "Altareit SCA",
+"shortName": "ALTAREIT",
+"currency": "EUR",
+"marketCap": 926652032,
+"regularMarketPrice": 530.0,
+"regularMarketTime": 1798444806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLMTP.PA",
+"longName": "Montepino Logística, SOCIMI, S.A.",
+"shortName": "MONTEPINO LOGISTICA SOCIMI, S.A",
+"currency": "EUR",
+"marketCap": 825485248,
+"regularMarketPrice": 9.6,
+"regularMarketTime": 1797867006,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BASS.PA",
+"longName": "BASSAC Société anonyme",
+"shortName": "BASSAC",
+"currency": "EUR",
+"marketCap": 547715648,
+"regularMarketPrice": 34.1,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ORIA.PA",
+"longName": "Fiducial Real Estate SA",
+"shortName": "FIDUCIAL REAL EST.",
+"currency": "EUR",
+"marketCap": 386240000,
+"regularMarketPrice": 160.0,
+"regularMarketTime": 1798453825,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PAT.PA",
+"longName": "Patrimoine et Commerce SA",
+"shortName": "PATRIMOINE ET COMM",
+"currency": "EUR",
+"marketCap": 380037472,
+"regularMarketPrice": 23.4,
+"regularMarketTime": 1798448766,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "INEA.PA",
+"longName": "Fonciere Inea S.A.",
+"shortName": "FONCIERE INEA",
+"currency": "EUR",
+"marketCap": 341893984,
+"regularMarketPrice": 31.6,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SELER.PA",
+"longName": "Selectirente",
+"shortName": "SELECTIRENTE",
+"currency": "EUR",
+"marketCap": 330793312,
+"regularMarketPrice": 79.5,
+"regularMarketTime": 1798453824,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "IMDA.PA",
+"longName": "Immobiliere Dassault SA",
+"shortName": "IMMOB.DASSAULT",
+"currency": "EUR",
+"marketCap": 293147712,
+"regularMarketPrice": 38.9,
+"regularMarketTime": 1798472807,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NXI.PA",
+"longName": "Nexity SA",
+"shortName": "NEXITY",
+"currency": "EUR",
+"marketCap": 273359808,
+"regularMarketPrice": 4.936,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FSDV.PA",
+"longName": "FSDV Société anonyme",
+"shortName": "FSDV",
+"currency": "EUR",
+"marketCap": 233718144,
+"regularMarketPrice": 16.2,
+"regularMarketTime": 1798444806,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBOT.PA",
+"longName": "CBo Territoria SA",
+"shortName": "CBO TERRITORIA",
+"currency": "EUR",
+"marketCap": 130320456,
+"regularMarketPrice": 3.72,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ATLD.PA",
+"longName": "Atland SAS",
+"shortName": "ATLAND",
+"currency": "EUR",
+"marketCap": 129195096,
+"regularMarketPrice": 29.8,
+"regularMarketTime": 1798470948,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CBSM.PA",
+"longName": "Franklin ClearBridge US Smaller Companies UCITS ETF USD Acc",
+"shortName": "SCBSM",
+"currency": "EUR",
+"marketCap": 124223320,
+"regularMarketPrice": 9.2,
+"regularMarketTime": 1798475388,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BLEE.PA",
+"longName": "Bleecker Société Anonyme",
+"shortName": "BLEECKER",
+"currency": "EUR",
+"marketCap": 115842656,
+"regularMarketPrice": 103.0,
+"regularMarketTime": 1798453812,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALRIS.PA",
+"longName": "Rising Stone S.A.",
+"shortName": "RISING STONE S.A",
+"currency": "EUR",
+"marketCap": 99136040,
+"regularMarketPrice": 38.1,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CROS.PA",
+"longName": "Crosswood SA",
+"shortName": "CROSSWOOD",
+"currency": "EUR",
+"marketCap": 96759944,
+"regularMarketPrice": 9.1,
+"regularMarketTime": 1798471810,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLVIN.PA",
+"longName": "Foncière Vindi Société Anonyme",
+"shortName": "FONCIERE VINDI",
+"currency": "EUR",
+"marketCap": 90556768,
+"regularMarketPrice": 4.58,
+"regularMarketTime": 1797935401,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SPEL.PA",
+"longName": "Foncière Volta",
+"shortName": "FONCIERE VOLTA",
+"currency": "EUR",
+"marketCap": 83302048,
+"regularMarketPrice": 7.9,
+"regularMarketTime": 1797953428,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VTR.PA",
+"longName": "Vitura SA",
+"shortName": "VITURA",
+"currency": "EUR",
+"marketCap": 36141628,
+"regularMarketPrice": 2.12,
+"regularMarketTime": 1798475370,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ACAN.PA",
+"longName": "Acanthe Développement",
+"shortName": "ACANTHE DEV.",
+"currency": "EUR",
+"marketCap": 26787490,
+"regularMarketPrice": 0.162,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PAR.PA",
+"longName": "Paref SA",
+"shortName": "PAREF",
+"currency": "EUR",
+"marketCap": 26514722,
+"regularMarketPrice": 17.5,
+"regularMarketTime": 1798448224,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ARTE.PA",
+"longName": "Artea SA",
+"shortName": "ARTEA",
+"currency": "EUR",
+"marketCap": 19787262,
+"regularMarketPrice": 4.14,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FIPP.PA",
+"longName": "FIPP S.A.",
+"shortName": "FIPP",
+"currency": "EUR",
+"marketCap": 14994573,
+"regularMarketPrice": 0.13,
+"regularMarketTime": 1798465316,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSAS.PA",
+"longName": "Stradim Espace Finances SA",
+"shortName": "STRADIM",
+"currency": "EUR",
+"marketCap": 10319280,
+"regularMarketPrice": 3.0,
+"regularMarketTime": 1797953420,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLFTI.PA",
+"longName": "France Tourisme Immobilier SA",
+"shortName": "FRANCE TOURISME IMMOBILIER",
+"currency": "EUR",
+"marketCap": 7310666,
+"regularMarketPrice": 0.25,
+"regularMarketTime": 1798471827,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COUR.PA",
+"longName": "Courtois S.A.",
+"shortName": "COURTOIS",
+"currency": "EUR",
+"marketCap": 7308057,
+"regularMarketPrice": 101.0,
+"regularMarketTime": 1797867012,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLLCB.PA",
+"longName": "Les Constructeurs du Bois S.A.",
+"shortName": "CONSTRUCTEURS BOIS",
+"currency": "EUR",
+"marketCap": 6214287,
+"regularMarketPrice": 1.45,
+"regularMarketTime": 1798471821,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALREE.PA",
+"shortName": "REED",
+"currency": "EUR",
+"marketCap": 1802705,
+"regularMarketPrice": 0.001,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIMO.PA",
+"longName": "Groupimo S.A.",
+"shortName": "GROUPIMO",
+"currency": "EUR",
+"marketCap": 527698,
+"regularMarketPrice": 0.398,
+"regularMarketTime": 1798453819,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALADO.PA",
+"longName": "Adomos S.A.",
+"shortName": "ADOMOS",
+"currency": "EUR",
+"marketCap": 24010,
+"regularMarketPrice": 0.121,
+"regularMarketTime": 1798475068,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Technology",
+"offset": 0,
+"kind": "ok",
+"total": 93,
+"quotes": [
+{
+"symbol": "STMPA.PA",
+"longName": "STMicroelectronics N.V.",
+"shortName": "STMICROELECTRONICS",
+"currency": "EUR",
+"marketCap": 37451427840,
+"regularMarketPrice": 41.98,
+"regularMarketTime": 1798475833,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "DSY.PA",
+"longName": "Dassault Systèmes SE",
+"shortName": "DASSAULT SYSTEMES",
+"currency": "EUR",
+"marketCap": 31084302336,
+"regularMarketPrice": 23.65,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "CAP.PA",
+"longName": "Capgemini SE",
+"shortName": "CAPGEMINI",
+"currency": "EUR",
+"marketCap": 21237452800,
+"regularMarketPrice": 130.05,
+"regularMarketTime": 1798475921,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "RXL.PA",
+"longName": "Rexel S.A.",
+"shortName": "REXEL",
+"currency": "EUR",
+"marketCap": 10457697280,
+"regularMarketPrice": 33.58,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SOI.PA",
+"longName": "Soitec SA",
+"shortName": "SOITEC",
+"currency": "EUR",
+"marketCap": 3947847680,
+"regularMarketPrice": 110.3,
+"regularMarketTime": 1798475994,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SOP.PA",
+"longName": "Sopra Steria Group SA",
+"shortName": "SOPRA STERIA GROUP",
+"currency": "EUR",
+"marketCap": 3940335872,
+"regularMarketPrice": 204.0,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ATE.PA",
+"longName": "Alten S.A.",
+"shortName": "ALTEN",
+"currency": "EUR",
+"marketCap": 3357406208,
+"regularMarketPrice": 98.15,
+"regularMarketTime": 1798475735,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VU.PA",
+"longName": "Vusion S.A.",
+"shortName": "Vusion",
+"currency": "EUR",
+"marketCap": 2721406976,
+"regularMarketPrice": 163.0,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "OVH.PA",
+"longName": "OVH Groupe S.A.",
+"shortName": "OVH",
+"currency": "EUR",
+"marketCap": 2698653952,
+"regularMarketPrice": 17.65,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ARTO.PA",
+"longName": "Société Industrielle et Financière de l'Artois Société anonyme",
+"shortName": "ARTOIS NOM.",
+"currency": "EUR",
+"marketCap": 2315940096,
+"regularMarketPrice": 8700.0,
+"regularMarketTime": 1798039812,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PLNW.PA",
+"longName": "Planisware SAS",
+"shortName": "PLANISWARE",
+"currency": "EUR",
+"marketCap": 1840656128,
+"regularMarketPrice": 26.6,
+"regularMarketTime": 1798475818,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "WAVE.PA",
+"longName": "Wavestone SA",
+"shortName": "WAVESTONE",
+"currency": "EUR",
+"marketCap": 1111299840,
+"regularMarketPrice": 45.45,
+"regularMarketTime": 1798475882,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "74SW.PA",
+"longName": "74Software",
+"shortName": "74SOFTWARE",
+"currency": "EUR",
+"marketCap": 1107126528,
+"regularMarketPrice": 38.4,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "NRO.PA",
+"longName": "Neurones S.A.",
+"shortName": "NEURONES",
+"currency": "EUR",
+"marketCap": 1055028672,
+"regularMarketPrice": 44.25,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AUB.PA",
+"longName": "Aubay Société Anonyme",
+"shortName": "AUBAY",
+"currency": "EUR",
+"marketCap": 978731200,
+"regularMarketPrice": 78.0,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LSS.PA",
+"longName": "Lectra SA",
+"shortName": "LECTRA",
+"currency": "EUR",
+"marketCap": 770338432,
+"regularMarketPrice": 21.05,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "WLN.PA",
+"longName": "Worldline SA",
+"shortName": "WORLDLINE",
+"currency": "EUR",
+"marketCap": 663196544,
+"regularMarketPrice": 11.726,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "XFAB.PA",
+"longName": "X-FAB Silicon Foundries SE",
+"shortName": "X-FAB SILICON FOUNDRIES SE",
+"currency": "EUR",
+"marketCap": 644276672,
+"regularMarketPrice": 4.932,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "QDT.PA",
+"longName": "Quadient S.A.",
+"shortName": "QUADIENT S.A.",
+"currency": "EUR",
+"marketCap": 566142592,
+"regularMarketPrice": 16.6,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LAES.PA",
+"longName": "SEALSQ Corp",
+"shortName": "SEALSQ CORP",
+"currency": "EUR",
+"marketCap": 529327264,
+"regularMarketPrice": 2.1,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ATO.PA",
+"longName": "Atos Group",
+"shortName": "ATOS GROUP",
+"currency": "EUR",
+"marketCap": 514042848,
+"regularMarketPrice": 26.48,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSEM.PA",
+"longName": "SEMCO Technologies Société anonyme",
+"shortName": "SEMCO TECHNOLOGIES",
+"currency": "EUR",
+"marketCap": 431645760,
+"regularMarketPrice": 41.9,
+"regularMarketTime": 1798475714,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AL2SI.PA",
+"longName": "2CRSI S.A.",
+"shortName": "2CRSI",
+"currency": "EUR",
+"marketCap": 424006656,
+"regularMarketPrice": 18.77,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "SWP.PA",
+"longName": "Sword Group S.E.",
+"shortName": "SWORD GROUP",
+"currency": "EUR",
+"marketCap": 395902752,
+"regularMarketPrice": 41.85,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "INF.PA",
+"longName": "Infotel SA",
+"shortName": "INFOTEL",
+"currency": "EUR",
+"marketCap": 330061408,
+"regularMarketPrice": 48.45,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PARRO.PA",
+"longName": "Parrot S.A.",
+"shortName": "PARROT",
+"currency": "EUR",
+"marketCap": 288982816,
+"regularMarketPrice": 9.34,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBFR.PA",
+"longName": "Sidetrade SA",
+"shortName": "SIDETRADE",
+"currency": "EUR",
+"marketCap": 283055360,
+"regularMarketPrice": 198.2,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LIN.PA",
+"longName": "Linedata Services S.A.",
+"shortName": "LINEDATA SERVICES",
+"currency": "EUR",
+"marketCap": 229931904,
+"regularMarketPrice": 48.4,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLIX.PA",
+"longName": "WALLIX GROUP SA",
+"shortName": "WALLIX",
+"currency": "EUR",
+"marketCap": 227617776,
+"regularMarketPrice": 31.95,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALRIB.PA",
+"longName": "Riber S.A.",
+"shortName": "RIBER",
+"currency": "EUR",
+"marketCap": 180953904,
+"regularMarketPrice": 8.63,
+"regularMarketTime": 1798475710,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ATEME.PA",
+"longName": "ATEME SA",
+"shortName": "ATEME",
+"currency": "EUR",
+"marketCap": 176446432,
+"regularMarketPrice": 15.05,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALSTW.PA",
+"longName": "Streamwide S.A.",
+"shortName": "STREAMWIDE",
+"currency": "EUR",
+"marketCap": 156404944,
+"regularMarketPrice": 57.8,
+"regularMarketTime": 1798475708,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALUAV.PA",
+"longName": "Embention Sistemas Inteligentes, S.A.",
+"shortName": "EMBENTION SISTEMAS INTELIGENTES",
+"currency": "EUR",
+"marketCap": 153807984,
+"regularMarketPrice": 26.6,
+"regularMarketTime": 1798471822,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNSE.PA",
+"longName": "NSE S.A.",
+"shortName": "NSE",
+"currency": "EUR",
+"marketCap": 148311312,
+"regularMarketPrice": 45.0,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKEY.PA",
+"longName": "Keyrus S.A.",
+"shortName": "KEYRUS",
+"currency": "EUR",
+"marketCap": 131037544,
+"regularMarketPrice": 8.24,
+"regularMarketTime": 1798466821,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCPB.PA",
+"longName": "Capital B",
+"shortName": "CAPITAL B",
+"currency": "EUR",
+"marketCap": 119156032,
+"regularMarketPrice": 3.075,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EKI.PA",
+"longName": "EKINOPS S.A.",
+"shortName": "EKINOPS",
+"currency": "EUR",
+"marketCap": 86011472,
+"regularMarketPrice": 3.185,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "LACR.PA",
+"longName": "LACROIX Group SA",
+"shortName": "LACROIX GROUP",
+"currency": "EUR",
+"marketCap": 83573264,
+"regularMarketPrice": 17.7,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALWEC.PA",
+"longName": "We.Connect SA",
+"shortName": "WE.CONNECT",
+"currency": "EUR",
+"marketCap": 75495880,
+"regularMarketPrice": 25.3,
+"regularMarketTime": 1798473951,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALICA.PA",
+"longName": "Icape Holding S.A.",
+"shortName": "ICAPE HOLDING",
+"currency": "EUR",
+"marketCap": 73565568,
+"regularMarketPrice": 9.3,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKAL.PA",
+"longName": "Kalray S.A.",
+"shortName": "KALRAY",
+"currency": "EUR",
+"marketCap": 71655800,
+"regularMarketPrice": 3.77,
+"regularMarketTime": 1798475706,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLDL.PA",
+"longName": "Groupe LDLC société anonyme",
+"shortName": "GROUPE LDLC",
+"currency": "EUR",
+"marketCap": 70440024,
+"regularMarketPrice": 11.54,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "S30.PA",
+"longName": "Solutions 30 SE",
+"shortName": "SOLUTIONS 30 SE",
+"currency": "EUR",
+"marketCap": 58306200,
+"regularMarketPrice": 0.4735,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "GUI.PA",
+"longName": "Guillemot Corporation S.A.",
+"shortName": "GUILLEMOT",
+"currency": "EUR",
+"marketCap": 54176952,
+"regularMarketPrice": 3.8,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPHI.PA",
+"longName": "Facephi Biometria, S.A.",
+"shortName": "FACEPHI",
+"currency": "EUR",
+"marketCap": 46499720,
+"regularMarketPrice": 1.76,
+"regularMarketTime": 1798444809,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMDG.PA",
+"longName": "MGI Digital Technology Société Anonyme",
+"shortName": "MGI DIGITAL GRAPHI",
+"currency": "EUR",
+"marketCap": 44813796,
+"regularMarketPrice": 7.33,
+"regularMarketTime": 1798475713,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "COH.PA",
+"longName": "Coheris SA",
+"shortName": "COHERIS",
+"currency": "EUR",
+"marketCap": 43210368,
+"regularMarketPrice": 7.6,
+"regularMarketTime": 1798474105,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MEMS.PA",
+"longName": "MEMSCAP, S.A.",
+"shortName": "MEMSCAP REGPT",
+"currency": "EUR",
+"marketCap": 38444704,
+"regularMarketPrice": 5.06,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNTG.PA",
+"longName": "Netgem SA",
+"shortName": "NETGEM",
+"currency": "EUR",
+"marketCap": 31858848,
+"regularMarketPrice": 0.952,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPRG.PA",
+"longName": "Prologue S.A.",
+"shortName": "PROLOGUE",
+"currency": "EUR",
+"marketCap": 28656494,
+"regularMarketPrice": 28.5,
+"regularMarketTime": 1798474308,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCLA.PA",
+"longName": "Claranova SE",
+"shortName": "CLARANOVA",
+"currency": "EUR",
+"marketCap": 28361062,
+"regularMarketPrice": 0.497,
+"regularMarketTime": 1798475727,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALITL.PA",
+"longName": "IT Link SA",
+"shortName": "IT LINK",
+"currency": "EUR",
+"marketCap": 26791934,
+"regularMarketPrice": 15.8,
+"regularMarketTime": 1798473951,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VMX.PA",
+"longName": "Verimatrix SA",
+"shortName": "VERIMATRIX",
+"currency": "EUR",
+"marketCap": 26266686,
+"regularMarketPrice": 0.301,
+"regularMarketTime": 1798475701,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHYP.PA",
+"longName": "HiPay Group SA",
+"shortName": "HIPAY GROUP",
+"currency": "EUR",
+"marketCap": 20436020,
+"regularMarketPrice": 3.26,
+"regularMarketTime": 1798472303,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLOG.PA",
+"longName": "Logic Instrument S.A.",
+"shortName": "LOGIC INSTRUMENT",
+"currency": "EUR",
+"marketCap": 19144834,
+"regularMarketPrice": 1.74,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLOCT.PA",
+"longName": "Octopus Biosafety SA",
+"shortName": "OCTOPUS BIOSAFETY",
+"currency": "EUR",
+"marketCap": 18814826,
+"regularMarketPrice": 0.148,
+"regularMarketTime": 1798453823,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBPK.PA",
+"longName": "Broadpeak Société anonyme",
+"shortName": "BROADPEAK",
+"currency": "EUR",
+"marketCap": 18547908,
+"regularMarketPrice": 1.485,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALPWG.PA",
+"longName": "Prodways Group SA",
+"shortName": "PRODWAYS GROUP",
+"currency": "EUR",
+"marketCap": 18336476,
+"regularMarketPrice": 0.566,
+"regularMarketTime": 1798470935,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHIT.PA",
+"longName": "HITECHPROS Société anonyme",
+"shortName": "HITECHPROS",
+"currency": "EUR",
+"marketCap": 18274464,
+"regularMarketPrice": 11.0,
+"regularMarketTime": 1798474809,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVGO.PA",
+"longName": "Vogo SA",
+"shortName": "VOGO",
+"currency": "EUR",
+"marketCap": 18224116,
+"regularMarketPrice": 2.97,
+"regularMarketTime": 1798102525,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALJXR.PA",
+"longName": "Archos S.A.",
+"shortName": "ARCHOS",
+"currency": "EUR",
+"marketCap": 17590066,
+"regularMarketPrice": 0.303,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALVIR.PA",
+"longName": "Virtualware 2007 S.A.",
+"shortName": "VIRTUALWARE",
+"currency": "EUR",
+"marketCap": 17239396,
+"regularMarketPrice": 3.82,
+"regularMarketTime": 1798108214,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGID.PA",
+"longName": "Egide S.A.",
+"shortName": "EGIDE",
+"currency": "EUR",
+"marketCap": 16319569,
+"regularMarketPrice": 0.825,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCPA.PA",
+"longName": "Macompta.fr",
+"shortName": "MACOMPTA.FR",
+"currency": "EUR",
+"marketCap": 15207702,
+"regularMarketPrice": 5.05,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALDRV.PA",
+"longName": "Drone Volt SA",
+"shortName": "DRONE VOLT",
+"currency": "EUR",
+"marketCap": 14354361,
+"regularMarketPrice": 0.151,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALROC.PA",
+"longName": "RocTool S.A.",
+"shortName": "ROCTOOL",
+"currency": "EUR",
+"marketCap": 13199497,
+"regularMarketPrice": 1.065,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNRG.PA",
+"longName": "SA Energisme",
+"shortName": "ENERGISME",
+"currency": "EUR",
+"marketCap": 12654314,
+"regularMarketPrice": 4.64,
+"regularMarketTime": 1798470220,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLNOV.PA",
+"longName": "Novatech Industries",
+"shortName": "NOVATECH IND.",
+"currency": "EUR",
+"marketCap": 11822171,
+"regularMarketPrice": 11.7,
+"regularMarketTime": 1797867020,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHF.PA",
+"longName": "HF Company SA",
+"shortName": "HF COMPANY",
+"currency": "EUR",
+"marketCap": 10760846,
+"regularMarketPrice": 3.81,
+"regularMarketTime": 1798463722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCOF.PA",
+"longName": "Cofidur S.A.",
+"shortName": "COFIDUR S.A.",
+"currency": "EUR",
+"marketCap": 10352880,
+"regularMarketPrice": 270.0,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTAI.PA",
+"longName": "LightOn SA",
+"shortName": "LIGHTON",
+"currency": "EUR",
+"marketCap": 10232318,
+"regularMarketPrice": 1.22,
+"regularMarketTime": 1798475728,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCBX.PA",
+"longName": "Cibox Inter@ctive",
+"shortName": "CIBOX INTER A CTIV",
+"currency": "EUR",
+"marketCap": 8255925,
+"regularMarketPrice": 0.0097,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALINN.PA",
+"longName": "Innelec Multimédia SA",
+"shortName": "INNELEC MULTIMEDIA",
+"currency": "EUR",
+"marketCap": 8025474,
+"regularMarketPrice": 2.68,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALNN6.PA",
+"longName": "ENENSYS Technologies SA",
+"shortName": "ENENSYS",
+"currency": "EUR",
+"marketCap": 7395447,
+"regularMarketPrice": 0.98,
+"regularMarketTime": 1798474448,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "FPG.PA",
+"longName": "Union Technologies Informatique Group S.A.",
+"shortName": "UNION TECH.INFOR.",
+"currency": "EUR",
+"marketCap": 6674792,
+"regularMarketPrice": 0.105,
+"regularMarketTime": 1798453795,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLACT.PA",
+"longName": "Activium Group SAS",
+"shortName": "ACTIVIUM GROUP",
+"currency": "EUR",
+"marketCap": 6613989,
+"regularMarketPrice": 1.49,
+"regularMarketTime": 1798453985,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALKLK.PA",
+"longName": "Kerlink SA",
+"shortName": "KERLINK",
+"currency": "EUR",
+"marketCap": 6276586,
+"regularMarketPrice": 0.84,
+"regularMarketTime": 1798468894,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "PROAC.PA",
+"longName": "Proactis SA",
+"shortName": "PROACTIS SA",
+"currency": "EUR",
+"marketCap": 6094876,
+"regularMarketPrice": 0.045,
+"regularMarketTime": 1798475773,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTRA.PA",
+"longName": "Tractial S.A.",
+"shortName": "TRACTIAL",
+"currency": "EUR",
+"marketCap": 6002336,
+"regularMarketPrice": 1.0,
+"regularMarketTime": 1798475703,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGTR.PA",
+"longName": "Groupe Tera SA",
+"shortName": "GROUPE TERA",
+"currency": "EUR",
+"marketCap": 5571482,
+"regularMarketPrice": 2.82,
+"regularMarketTime": 1798475711,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLIDS.PA",
+"longName": "IDS France SAS",
+"shortName": "IDS",
+"currency": "EUR",
+"marketCap": 5273531,
+"regularMarketPrice": 0.595,
+"regularMarketTime": 1798471823,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLFNP.PA",
+"longName": "FNP Technologies SA",
+"shortName": "FNP TECHNOLOGIES SA",
+"currency": "EUR",
+"marketCap": 5007930,
+"regularMarketPrice": 0.111,
+"regularMarketTime": 1798471823,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLLOI.PA",
+"longName": "Locasystem International SA",
+"shortName": "LOCASYSTEM INTL",
+"currency": "EUR",
+"marketCap": 3226635,
+"regularMarketPrice": 9.0,
+"regularMarketTime": 1798471814,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "AVT.PA",
+"longName": "Avenir Telecom S.A.",
+"shortName": "AVENIR TELECOM",
+"currency": "EUR",
+"marketCap": 3043871,
+"regularMarketPrice": 0.0412,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "BIG.PA",
+"longName": "BigBen Interactive",
+"shortName": "BIGBEN INTERACTIVE",
+"currency": "EUR",
+"marketCap": 2670473,
+"regularMarketPrice": 0.1442,
+"regularMarketTime": 1798475722,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "EOS.PA",
+"longName": "Acteos SA",
+"shortName": "ACTEOS",
+"currency": "EUR",
+"marketCap": 2529160,
+"regularMarketPrice": 0.76,
+"regularMarketTime": 1798471068,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALLGO.PA",
+"longName": "Largo SA",
+"shortName": "LARGO",
+"currency": "EUR",
+"marketCap": 2522046,
+"regularMarketPrice": 0.6,
+"regularMarketTime": 1798475385,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALORD.PA",
+"longName": "Ordissimo SA",
+"shortName": "ORDISSIMO",
+"currency": "EUR",
+"marketCap": 2512770,
+"regularMarketPrice": 0.374,
+"regularMarketTime": 1798471967,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALIMR.PA",
+"longName": "Immersion SA",
+"shortName": "IMMERSION",
+"currency": "EUR",
+"marketCap": 2257556,
+"regularMarketPrice": 1.78,
+"regularMarketTime": 1798471805,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMUN.PA",
+"longName": "Munic S.A.",
+"shortName": "MUNIC",
+"currency": "EUR",
+"marketCap": 1877153,
+"regularMarketPrice": 0.188,
+"regularMarketTime": 1798460498,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALGEC.PA",
+"longName": "GECI International S.A.",
+"shortName": "GECI INTL",
+"currency": "EUR",
+"marketCap": 1700923,
+"regularMarketPrice": 1.155,
+"regularMarketTime": 1798472925,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALTHO.PA",
+"longName": "Metavisio",
+"shortName": "METAVISIO (THOMSON COMPUTING)",
+"currency": "EUR",
+"marketCap": 1045466,
+"regularMarketPrice": 0.0007,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALBOO.PA",
+"longName": "Boostheat SA",
+"shortName": "BOOSTHEAT",
+"currency": "EUR",
+"marketCap": 124674,
+"regularMarketPrice": 0.38,
+"regularMarketTime": 1798448844,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+},
+{
+"sector": "Utilities",
+"offset": 0,
+"kind": "ok",
+"total": 17,
+"quotes": [
+{
+"symbol": "ENGI.PA",
+"longName": "Engie SA",
+"shortName": "ENGIE",
+"currency": "EUR",
+"marketCap": 67986669568,
+"regularMarketPrice": 26.76,
+"regularMarketTime": 1798475791,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ELEC.PA",
+"longName": "Électricite de Strasbourg Société Anonyme",
+"shortName": "ELEC.STRASBOURG",
+"currency": "EUR",
+"marketCap": 1194419712,
+"regularMarketPrice": 166.6,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "VLTSA.PA",
+"longName": "Voltalia SA",
+"shortName": "VOLTALIA",
+"currency": "EUR",
+"marketCap": 468583296,
+"regularMarketPrice": 3.58,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ARVEN.PA",
+"longName": "Arverne Group S.A.",
+"shortName": "ARVERNE GROUP",
+"currency": "EUR",
+"marketCap": 279676288,
+"regularMarketPrice": 5.88,
+"regularMarketTime": 1798475702,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALESE.PA",
+"longName": "Entech SA",
+"shortName": "ENTECH",
+"currency": "EUR",
+"marketCap": 130959536,
+"regularMarketPrice": 8.9,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALHAF.PA",
+"longName": "Haffner Energy S.A.",
+"shortName": "HAFFNER ENERGY",
+"currency": "EUR",
+"marketCap": 103638656,
+"regularMarketPrice": 0.548,
+"regularMarketTime": 1798475704,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMIN.PA",
+"longName": "MINT Société anonyme",
+"shortName": "MINT",
+"currency": "EUR",
+"marketCap": 26582118,
+"regularMarketPrice": 4.46,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "HDF.PA",
+"longName": "Hydrogène de France Société anonyme",
+"shortName": "HYDROGENE DE FRANCE",
+"currency": "EUR",
+"marketCap": 22834610,
+"regularMarketPrice": 1.578,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLBSP.PA",
+"longName": "Blue Shark Power System",
+"shortName": "BLUE SHARK POWER",
+"currency": "EUR",
+"marketCap": 21340000,
+"regularMarketPrice": 3.88,
+"regularMarketTime": 1798027834,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALCWE.PA",
+"longName": "Charwood Energy SA",
+"shortName": "CHARWOOD ENERGY S.A.",
+"currency": "EUR",
+"marketCap": 21221304,
+"regularMarketPrice": 4.1,
+"regularMarketTime": 1798470245,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALETC.PA",
+"longName": "Energy Solar Tech, S.A.",
+"shortName": "ENERGY SOLAR TECH",
+"currency": "EUR",
+"marketCap": 20431204,
+"regularMarketPrice": 0.766,
+"regularMarketTime": 1798444815,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLEDR.PA",
+"longName": "Compagnie des Eaux de Royan",
+"shortName": "EAUX DE ROYAN",
+"currency": "EUR",
+"marketCap": 6451200,
+"regularMarketPrice": 36.0,
+"regularMarketTime": 1798471917,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAGO.PA",
+"longName": "E-Pango SA",
+"shortName": "E-PANGO",
+"currency": "EUR",
+"marketCap": 5730616,
+"regularMarketPrice": 0.118,
+"regularMarketTime": 1798475716,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALMET.PA",
+"longName": "Méthanor SCA",
+"shortName": "METHANOR",
+"currency": "EUR",
+"marketCap": 5645081,
+"regularMarketPrice": 2.34,
+"regularMarketTime": 1798117228,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALAGP.PA",
+"longName": "Agripower France Société Anonyme",
+"shortName": "AGRIPOWER",
+"currency": "EUR",
+"marketCap": 5348543,
+"regularMarketPrice": 0.442,
+"regularMarketTime": 1798474981,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "ALOKW.PA",
+"longName": "Groupe OKwind Société anonyme",
+"shortName": "GROUPE OKWIND",
+"currency": "EUR",
+"marketCap": 3139345,
+"regularMarketPrice": 0.114,
+"regularMarketTime": 1798475707,
+"exchangeTimezoneName": "Europe/Paris"
+},
+{
+"symbol": "MLWEY.PA",
+"longName": "Weya SA",
+"shortName": "WEYA",
+"currency": "EUR",
+"marketCap": 888289,
+"regularMarketPrice": 0.023,
+"regularMarketTime": 1798453818,
+"exchangeTimezoneName": "Europe/Paris"
+}
+]
+}
+]
+}

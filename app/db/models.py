@@ -3364,3 +3364,50 @@ class OfrObservation(Base):
     first_captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
     captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
     checked_on = Column(Date, nullable=False, index=True)
+
+
+class SectorConstituentSnapshot(Base):
+    """La capture quotidienne des sociétés d'une place par secteur (P30 étape 2).
+
+    Une ligne par (séance, place, symbole) : la liste de l'écran Yahoo de la
+    place, secteur par secteur, avec cours et capitalisation au soir de la
+    séance. C'est la seule matière de la performance sectorielle par pays :
+    aucun ETF sectoriel France gratuit n'existe, donc la performance est un
+    CALCUL pondéré par la capitalisation de début de période, fait sur ces
+    captures et sur rien d'autre (aucun historique reconstruit).
+
+    **Les lignes ÉCARTÉES sont écrites aussi**, avec `excluded_reason` : une
+    cotation étrangère, une ligne inconnue de `universe` ou un doublon d'ISIN
+    est compté dans la réponse, pas tu. `excluded_reason` NULL = société
+    retenue pour la place.
+
+    Écrite par `scripts/refresh_sector_markets.py` : ajout ou remplacement
+    idempotent de la même séance, **jamais de suppression**. Table NEUVE,
+    aucune table existante touchée ; `universe` n'est lue qu'en lecture.
+    `price` et `market_cap` NULL restent NULL, jamais 0 ; `price_unit` peut
+    être une sous-unité (GBp à Londres), `market_cap_unit` est l'unité majeure
+    (règle de `yahoo_global_screener.market_cap_unit`).
+    """
+
+    __tablename__ = "sector_constituent_snapshot"
+
+    session_date = Column(Date, primary_key=True)
+    venue = Column(String, primary_key=True)  # code place Yahoo (PAR)
+    symbol = Column(String, primary_key=True)
+
+    isin = Column(String, nullable=True)
+    name = Column(String, nullable=True)
+    yahoo_sector = Column(String, nullable=False)
+    sector_key = Column(String, nullable=False)  # clé GICS (sector_markets.GICS_SECTORS)
+    industry = Column(String, nullable=True)  # universe.industry (FinanceDatabase)
+    domicile = Column(String, nullable=True)  # universe.country
+    excluded_reason = Column(String, nullable=True)
+    market_cap = Column(Float, nullable=True)
+    market_cap_unit = Column(String, nullable=True)
+    currency = Column(String, nullable=True)  # devise de cotation servie par Yahoo
+    price = Column(Float, nullable=True)
+    price_unit = Column(String, nullable=True)
+    quote_time = Column(DateTime(timezone=True), nullable=True)  # regularMarketTime
+    split_events = Column(Text, nullable=True)  # JSON des divisions annoncées par Yahoo
+    source = Column(String, nullable=False)
+    captured_at = Column(DateTime(timezone=True), nullable=False)

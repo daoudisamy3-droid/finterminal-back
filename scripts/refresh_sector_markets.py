@@ -1,0 +1,227 @@
+"""Capture quotidienne des sociétés de la place de Paris, secteur par secteur.
+
+P30 étape 2 (France). Sans IA, sans clé :
+
+    python -m scripts.refresh_sector_markets            # la séance close du jour
+    python -m scripts.refresh_sector_markets --dry-run  # lit, n'écrit rien
+
+Planifié par `scheduled_refresh --job sector_markets` (cron proposé
+`15 18 * * 1-5`, après la clôture de Paris dans les deux régimes d'heure).
+
+**Ce qu'il lit** : l'écran Yahoo de la place `PAR`, un appel par secteur (onze,
+plus une page par tranche de 250 lignes au-delà), EN SÉQUENCE avec une pause
+d'une seconde — le quota Yahoo est partagé avec les autres jobs. Puis
+`universe` (domicile, ISIN, industrie), en LECTURE seule.
+
+**Ce qu'il écrit** : `sector_constituent_snapshot`, une ligne par symbole et par
+séance, les cotations ÉCARTÉES comprises avec leur raison (règle de
+`sector_markets.attachment_reason`).
+
+Garanties :
+- la séance est celle du calendrier XPAR, close depuis une heure : un jour sans
+  séance, ou avant l'heure, rien n'est lu ni écrit (sortie 0, raison nommée) ;
+- TOUT OU RIEN : un secteur illisible n'écrit aucune ligne de la séance, le job
+  sort en 1 et le passage suivant rattrape (le jeu est encore vieux) ;
+- UPSERT sur (séance, place, symbole) : rejouable sans doublon, jamais de
+  suppression, UNE transaction.
+
+Codes de sortie : 0 fait (ou pas de séance) ; 1 lecture incomplète, rien
+d'écrit ; 2 base absente.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import logging
+import sys
+import time
+from collections.abc import Awaitable, Callable, Iterable
+from datetime import UTC, datetime
+from typing import Any
+
+# Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
+from app import config  # noqa: F401
+from app.db.models import SectorConstituentSnapshot, Universe
+from app.log_redaction import install_secret_redaction
+from app.services import sector_markets as M
+
+logger = logging.getLogger("refresh_sector_markets")
+
+EXIT_OK = 0
+EXIT_PARTIAL = 1
+EXIT_NO_DB = 2
+
+KEY = ["session_date", "venue", "symbol"]
+PAUSE_S = 1.0
+SORT_FIELD = "intradaymarketcap"
+
+#: (secteur de l'écran, décalage) → `{"kind", "total", "quotes"}` de
+#: `YahooGlobalScreener._post`. Injectable : les tests rejouent les vraies pages.
+Fetch = Callable[[str, int], Awaitable[dict[str, Any]]]
+
+
+def yahoo_fetch(screener: Any) -> Fetch:
+    from app.services.yahoo_global_screener import (
+        PAGE_SIZE_MAX,
+        build_query,
+        scope_clauses,
+    )
+
+    async def fetch(sector: str, offset: int) -> dict[str, Any]:
+        query = build_query(scope_clauses(None, M.FR_VENUE, sector, None))
+        return await screener._post(  # pas de cache : la capture lit la source
+            query, size=PAGE_SIZE_MAX, offset=offset, sort_field=SORT_FIELD, sort_desc=True
+        )
+
+    return fetch
+
+
+async def read_pages(
+    fetch: Fetch,
+    *,
+    pause: float = PAUSE_S,
+    sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep,
+) -> tuple[list[tuple[str, list[dict[str, Any]]]], dict[str, Any]]:
+    """Les onze secteurs, page par page, en séquence."""
+    from app.services.yahoo_global_screener import PAGE_SIZE_MAX
+
+    pages: list[tuple[str, list[dict[str, Any]]]] = []
+    calls = 0
+    failed: list[str] = []
+    totals: dict[str, int | None] = {}
+    for sector in M.YAHOO_SCREENER_SECTORS:
+        quotes: list[dict[str, Any]] = []
+        offset = 0
+        while True:
+            if calls:
+                await sleep(pause)
+            page = await fetch(sector, offset)
+            calls += 1
+            if page.get("kind") != "ok":
+                failed.append(sector)
+                break
+            got = page.get("quotes") or []
+            quotes.extend(got)
+            totals[sector] = page.get("total")
+            offset += PAGE_SIZE_MAX
+            if not got or offset >= (page.get("total") or 0):
+                break
+        pages.append((sector, quotes))
+    return pages, {"calls": calls, "failed_sectors": failed, "yahoo_totals": totals}
+
+
+async def universe_rows(symbols: list[str], session_factory: Any) -> dict[str, dict[str, Any]]:
+    """Domicile, ISIN, industrie et nom de chaque symbole connu de `universe`."""
+    from sqlalchemy import select
+
+    out: dict[str, dict[str, Any]] = {}
+    async with session_factory() as session:
+        for start in range(0, len(symbols), 500):
+            chunk = symbols[start : start + 500]
+            result = await session.execute(
+                select(Universe.symbol, Universe.name, Universe.country,
+                       Universe.isin, Universe.industry).where(Universe.symbol.in_(chunk))
+            )
+            for symbol, name, country, isin, industry in result.all():
+                out[symbol] = {"name": name, "country": country, "isin": isin,
+                               "industry": industry}
+    return out
+
+
+def _upsert(rows: list[dict[str, Any]], dialect: str) -> Any:
+    """UPSERT idempotent ; Postgres en production, SQLite en test."""
+    if dialect == "sqlite":
+        from sqlalchemy.dialects.sqlite import insert
+    else:
+        from sqlalchemy.dialects.postgresql import insert
+    statement = insert(SectorConstituentSnapshot).values(rows)
+    updatable = {
+        c.name: statement.excluded[c.name]
+        for c in SectorConstituentSnapshot.__table__.columns
+        if c.name not in KEY
+    }
+    return statement.on_conflict_do_update(index_elements=KEY, set_=updatable)
+
+
+async def write_rows(rows: list[dict[str, Any]], session_factory: Any) -> None:
+    """UNE transaction, par tranches (plafond de paramètres des pilotes)."""
+    async with session_factory() as session:
+        dialect = session.get_bind().dialect.name
+        async with session.begin():
+            for start in range(0, len(rows), 200):
+                await session.execute(_upsert(rows[start : start + 200], dialect))
+
+
+async def run(
+    *,
+    now: datetime,
+    dry_run: bool,
+    fetch: Fetch | None = None,
+    session_factory: Any = None,
+    pause: float = PAUSE_S,
+) -> tuple[int, dict[str, Any]]:
+    session_date = M.settled("fr", now)
+    if session_date is None:
+        return EXIT_OK, {"written": False, "reason": "no_settled_session",
+                         "now": now.isoformat()}
+    if session_factory is None:
+        from app.db.database import AsyncSessionLocal as session_factory
+    if session_factory is None:
+        return EXIT_NO_DB, {"error": "DATABASE_URL absente"}
+
+    screener = None
+    if fetch is None:
+        from app.services.yahoo_global_screener import YahooGlobalScreener
+
+        screener = YahooGlobalScreener(cache=None)  # type: ignore[arg-type]
+        fetch = yahoo_fetch(screener)
+    started = time.perf_counter()
+    try:
+        pages, meta = await read_pages(fetch, pause=pause)
+    finally:
+        if screener is not None:
+            await screener.close()
+    if meta["failed_sectors"]:
+        return EXIT_PARTIAL, {**meta, "written": False, "reason": "sector_unreadable",
+                              "session_date": session_date.isoformat()}
+    symbols = sorted({str(q.get("symbol")) for _, qs in pages for q in qs if q.get("symbol")})
+    universe = await universe_rows(symbols, session_factory)
+    rows, report = M.capture_rows(pages, universe, session_date=session_date, captured_at=now)
+    report.update(meta, seconds=round(time.perf_counter() - started, 2))
+    if dry_run:
+        report["written"] = False
+    else:
+        await write_rows(rows, session_factory)
+        report["written"] = True
+    return EXIT_OK, report
+
+
+def main(argv: Iterable[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dry-run", action="store_true", help="lit, n'écrit rien")
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+    )
+    install_secret_redaction()
+    code, report = asyncio.run(run(now=datetime.now(UTC), dry_run=args.dry_run))
+    if code == EXIT_NO_DB:
+        logger.error("ÉCHEC : DATABASE_URL absente")
+        return code
+    if not report.get("written") and report.get("reason"):
+        logger.info("capture secteurs Paris : rien d'écrit (%s)", report["reason"])
+        return code
+    logger.info(
+        "capture secteurs Paris %s : %d appels, %d cotations, %d retenues, exclues %s, "
+        "sans cours %d, sans capitalisation %d, %.1f s, écrit=%s",
+        report["session_date"], report["calls"], report["listed"], report["retained"],
+        report["excluded"], report["retained_without_price"],
+        report["retained_without_market_cap"], report["seconds"], report["written"],
+    )
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

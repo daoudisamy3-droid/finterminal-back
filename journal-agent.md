@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 05:40 UTC — pilote local (Opus) : 3-3 découpée, 3-3a (vocabulaire servi par `/screener`) → #1435
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR back ; front#327 (F168-3) ouverte par le réveil précédent, CI en cours. Ligne back : 3-3.
+- **Mesuré au MCP** : `screener_options` sert **99 industries, pas 69** — 45 neuves (second vocabulaire FinanceDatabase), 15 disparues dont `Thrifts & Mortgage Finance`. Périmètre US par défaut 6 262 lignes ; `whole` MSCI 2 337 lignes, S&P 2 292 ; la table de 3-2a en retirait 2 099 → **238 / 193 seraient passées**.
+- **Fait** : vocabulaire = union des deux relevés (114) ; `Consumer Lending`, `Mortgage Finance`, `Mortgage REITs` whole ; `Hotel REITs` whole MSCI seul ; `Payments & Specialty Finance` et `Hospitality & Leisure` part. Gel `docs/phase0/filtre-sectoriel-screener.json`, sonde `scripts/measure_vocabulaire_screener.py`.
+- **Découpage** : 3-3a (ceci), 3-3b PRÊT (clause `exclude_activities` sur `/screener` et l'outil), 3-3c PRÊT après 3-3b (fiche, screener mondial).
+- **Vérifié** : 6 rouges puis 35/35 ; lot ciblé 132 passés ; `format_etat_chantiers --check` d'accord.
+- **Au réveil suivant** : après fusion de front#327, PR back de la file (F168-3 LIVRÉ) ; ligne front ensuite (F169) puis 3-3b.
+
 ## 2026-12-28 05:10 UTC — pilote local (Opus) : F168-3 (portefeuille, points 7 à 10) → front#327
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée 3-2b (back, #1434), donc ligne front : F168-3 (débloquée par F168-2).

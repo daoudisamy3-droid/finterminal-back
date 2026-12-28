@@ -1,0 +1,3581 @@
+{
+"source": "FinanceDatabase database/equities/PAR.csv (MIT), lu le 2026-12-28",
+"rows": {
+"74SW.PA": {
+"name": "74software",
+"country": "United States",
+"isin": "FR0011040500",
+"industry": "Software"
+},
+"AAA.PA": {
+"name": "Alan Allman Associates",
+"country": "France",
+"isin": "FR0000062465",
+"industry": "Professional Services"
+},
+"AB.PA": {
+"name": "AB Science S.A.",
+"country": "France",
+"isin": "FR0010557264",
+"industry": "Pharmaceuticals"
+},
+"ABCA.PA": {
+"name": "ABC arbitrage SA",
+"country": "France",
+"isin": "FR0004040608",
+"industry": "Capital Markets"
+},
+"ABEO.PA": {
+"name": "Abéo S.A.",
+"country": "France",
+"isin": "FR0013185857",
+"industry": "Hospitality & Leisure"
+},
+"ABLD.PA": {
+"name": "ABL Diagnostics Société anonyme",
+"country": "France",
+"isin": "FR001400AHX6",
+"industry": "Health Care Technology"
+},
+"ABNX.PA": {
+"name": "ABIONYX Pharma SA",
+"country": "France",
+"isin": "FR0012616852",
+"industry": "Biotechnology"
+},
+"ABVX.PA": {
+"name": "ABIVAX Societe Anonyme",
+"country": "France",
+"isin": "FR0012333284",
+"industry": "Biotechnology"
+},
+"AC.PA": {
+"name": "Accor SA",
+"country": "France",
+"isin": "FR0000120404",
+"industry": "Hospitality & Leisure"
+},
+"ACA.PA": {
+"name": "Credit Agricole S.A.",
+"country": "France",
+"isin": "FR0000045072",
+"industry": "Banks"
+},
+"ACAN.PA": {
+"name": "Acanthe Developpement",
+"country": "France",
+"isin": "FR0000064602",
+"industry": "Office REITs"
+},
+"ADOC.PA": {
+"name": "Adocia SA",
+"country": "France",
+"isin": "FR0011184241",
+"industry": "Biotechnology"
+},
+"ADP.PA": {
+"name": "Aeroports de Paris SA",
+"country": "France",
+"isin": "FR0010340141",
+"industry": "Transport Infrastructure"
+},
+"AELIS.PA": {
+"name": "Aelis Farma S.A.",
+"country": "France",
+"isin": "FR0014007ZB4",
+"industry": "Biotechnology"
+},
+"AF.PA": {
+"name": "Air France-KLM S.A.",
+"country": "France",
+"isin": "FR001400J770",
+"industry": "Airlines"
+},
+"AI.PA": {
+"name": "L'Air Liquide S.A.",
+"country": "France",
+"isin": "FR0000120073",
+"industry": "Chemicals"
+},
+"AIR.PA": {
+"name": "Airbus SE",
+"country": "Netherlands",
+"isin": "NL0000235190",
+"industry": "Aerospace & Defense"
+},
+"AKE.PA": {
+"name": "Arkema S.A.",
+"country": "France",
+"isin": "FR0010313833",
+"industry": "Chemicals"
+},
+"AKW.PA": {
+"name": "Akwel",
+"country": "France",
+"isin": "FR0000053027",
+"industry": "Auto Parts"
+},
+"AL2SI.PA": {
+"name": "2CRSI S.a.",
+"country": "France",
+"isin": "FR0013341781",
+"industry": "Computers & Hardware"
+},
+"ALADO.PA": {
+"name": "Adomos S.A.",
+"country": "France",
+"isin": "FR00140153H3",
+"industry": "Real Estate Development & Services"
+},
+"ALAFY.PA": {
+"name": "Afyren Sas",
+"country": "France",
+"isin": "FR0014005AC9",
+"industry": "Chemicals"
+},
+"ALAGO.PA": {
+"name": "E-Pango S.A.",
+"country": "France",
+"isin": "FR0014004339",
+"industry": "Power Producers & Renewables"
+},
+"ALAGP.PA": {
+"name": "Agripower France SASU",
+"country": "France",
+"isin": "FR0013452281",
+"industry": "Power Producers & Renewables"
+},
+"ALAGR.PA": {
+"name": "AgroGeneration SA",
+"country": "France",
+"isin": "FR001401BA75",
+"industry": "Food Products"
+},
+"ALAIR.PA": {
+"name": "Groupe Airwell",
+"country": "France",
+"isin": "FR0014003V77",
+"industry": "Building Products"
+},
+"ALALO.PA": {
+"name": "Acheter-Louer.Fr S.A.",
+"country": "France",
+"isin": "FR001401B5X2",
+"industry": "Media"
+},
+"ALAMA.PA": {
+"name": "AMA Corporation Plc",
+"country": "France",
+"isin": "GB00BNKGZC51",
+"industry": "Health Care Technology"
+},
+"ALAQU.PA": {
+"name": "Aquila SA",
+"country": "France",
+"isin": "FR0010340711",
+"industry": "Commercial Services"
+},
+"ALATA.PA": {
+"name": "Atari S.A.",
+"country": "France",
+"isin": "FR00140173Y6",
+"industry": "Entertainment"
+},
+"ALATI.PA": {
+"name": "ACTIA Group S.A.",
+"country": "France",
+"isin": "FR0000076655",
+"industry": "Auto Parts"
+},
+"ALAUD.PA": {
+"name": "Audacia S.A.",
+"country": "France",
+"isin": "FR00140059B5",
+"industry": "Capital Markets"
+},
+"ALAVI.PA": {
+"name": "AdVini S.A.",
+"country": "France",
+"isin": "FR0000053043",
+"industry": "Beverages"
+},
+"ALBFR.PA": {
+"name": "Sidetrade SA",
+"country": "France",
+"isin": "FR0010202606",
+"industry": "Software"
+},
+"ALBI.PA": {
+"name": "Gascogne SA",
+"country": "France",
+"isin": "FR0000124414",
+"industry": "Packaging"
+},
+"ALBIO.PA": {
+"name": "Biosynex SA",
+"country": "France",
+"isin": "FR0011005933",
+"industry": "Biotechnology"
+},
+"ALBIZ.PA": {
+"name": "Obiz Concept SAS",
+"country": "France",
+"isin": "FR0014003711",
+"industry": "Media"
+},
+"ALBKK.PA": {
+"name": "Baikowski SA",
+"country": "France",
+"isin": "FR0013384369",
+"industry": "Chemicals"
+},
+"ALBLD.PA": {
+"name": "Bilendi SA",
+"country": "France",
+"isin": "FR0004174233",
+"industry": "Media"
+},
+"ALBLU.PA": {
+"name": "Bluelinea Societe Anonyme",
+"country": "France",
+"isin": "FR0011041011",
+"industry": "Medical Devices & Supplies"
+},
+"ALBOA.PA": {
+"name": "BOA Concept SAS",
+"country": "France",
+"isin": "FR0011365907",
+"industry": "Machinery"
+},
+"ALBON.PA": {
+"name": "Compagnie Lebon",
+"country": "France",
+"isin": "FR0000121295",
+"industry": "Capital Markets"
+},
+"ALBOO.PA": {
+"name": "Boostheat S.A.",
+"country": "France",
+"isin": "FR00140153G5",
+"industry": "Building Products"
+},
+"ALBPK.PA": {
+"name": "Broadpeak S.A.",
+"country": "France",
+"isin": "FR001400AJZ7",
+"industry": "Networking & Communications Equipment"
+},
+"ALBPS.PA": {
+"name": "Biophytis SA",
+"country": "France",
+"isin": "FR001400OLP5",
+"industry": "Biotechnology"
+},
+"ALCAF.PA": {
+"name": "Centrale d'Achat Française pour l'Outre-Mer Société Anonyme",
+"country": "France",
+"isin": "FR0010151589",
+"industry": "Specialty Retail"
+},
+"ALCAT.PA": {
+"name": "S.A. Catana Group",
+"country": "France",
+"isin": "FR0010193052",
+"industry": "Leisure Products"
+},
+"ALCBI.PA": {
+"name": "Crypto Blockchain Industries",
+"country": "France",
+"isin": "FR0014007LW0",
+"industry": null
+},
+"ALCBX.PA": {
+"name": "Cibox Inter@ctive",
+"country": "France",
+"isin": "FR0000054322",
+"industry": "Computers & Hardware"
+},
+"ALCGM.PA": {
+"name": "Cegedim",
+"country": "France",
+"isin": "FR0000053506",
+"industry": "Health Care Technology"
+},
+"ALCIS.PA": {
+"name": "Catering International & Services S.A.",
+"country": "France",
+"isin": "FR0000064446",
+"industry": "Professional Services"
+},
+"ALCJ.PA": {
+"name": "Crossject Societe Anonyme",
+"country": "France",
+"isin": "FR0011716265",
+"industry": "Medical Devices & Supplies"
+},
+"ALCLA.PA": {
+"name": "Claranova SE",
+"country": "France",
+"isin": "FR0013426004",
+"industry": "Software"
+},
+"ALCLS.PA": {
+"name": "Cellectis S.A.",
+"country": "France",
+"isin": "FR0010425595",
+"industry": "Biotechnology"
+},
+"ALCOF.PA": {
+"name": "Cofidur S.A.",
+"country": "France",
+"isin": "FR0013257409",
+"industry": "Electronic Components & Instruments"
+},
+"ALCOG.PA": {
+"name": "Cogra 48 Societe Anonyme",
+"country": "France",
+"isin": "FR0011071570",
+"industry": "Paper & Wood Products"
+},
+"ALCOI.PA": {
+"name": "Coil S.A./N.V.",
+"country": "Belgium",
+"isin": "BE0160342011",
+"industry": "Mining & Metals"
+},
+"ALCOX.PA": {
+"name": "Nicox S.A.",
+"country": "France",
+"isin": "FR0013018124",
+"industry": "Biotechnology"
+},
+"ALCPA.PA": {
+"name": "Macompta.fr",
+"country": "France",
+"isin": "FR001400NQB6",
+"industry": "Software"
+},
+"ALCPB.PA": {
+"name": "Capital B",
+"country": "France",
+"isin": "FR0014019Y19",
+"industry": "Software"
+},
+"ALCRB.PA": {
+"name": "Carbios SA",
+"country": "France",
+"isin": "FR0011648716",
+"industry": "Chemicals"
+},
+"ALCUR.PA": {
+"name": "Arcure S.A.",
+"country": "France",
+"isin": "FR0013398997",
+"industry": "Machinery"
+},
+"ALCWE.PA": {
+"name": "Charwood Energy S.A.",
+"country": "France",
+"isin": "FR001400AJ60",
+"industry": "Power Producers & Renewables"
+},
+"ALDAR.PA": {
+"name": "Damartex",
+"country": "France",
+"isin": "FR0000185423",
+"industry": "Specialty Retail"
+},
+"ALDAT.PA": {
+"name": "D.A.T.E",
+"country": null,
+"isin": "FR0014018PW8",
+"industry": null
+},
+"ALDBL.PA": {
+"name": "Bernard Loiseau S.A.",
+"country": "France",
+"isin": "FR0000066961",
+"industry": "Hospitality & Leisure"
+},
+"ALDBT.PA": {
+"name": "DBT SA",
+"country": "France",
+"isin": "FR001400LO86",
+"industry": "Machinery"
+},
+"ALDEL.PA": {
+"name": "Delfingen Industry S.A.",
+"country": "France",
+"isin": "FR0000054132",
+"industry": "Auto Parts"
+},
+"ALDLS.PA": {
+"name": "Dlsi",
+"country": "France",
+"isin": "FR0010404368",
+"industry": "Professional Services"
+},
+"ALDLT.PA": {
+"name": "Delta Plus Group",
+"country": "France",
+"isin": "FR0013283108",
+"industry": "Apparel & Luxury Goods"
+},
+"ALDMS.PA": {
+"name": "Diagnostic Medical Systems S.A.",
+"country": "France",
+"isin": "FR0012202497",
+"industry": "Medical Devices & Supplies"
+},
+"ALDNE.PA": {
+"name": "Don't Nod Entertainment S.A.",
+"country": "France",
+"isin": "FR0013331212",
+"industry": "Entertainment"
+},
+"ALDNX.PA": {
+"name": "DNXCorp SE",
+"country": "Luxembourg",
+"isin": "FR0010436584",
+"industry": "Internet Media & Services"
+},
+"ALDOL.PA": {
+"name": "Dolfines S.A.",
+"country": "France",
+"isin": "FR001400SP13",
+"industry": "Oilfield Services & Equipment"
+},
+"ALDRV.PA": {
+"name": "Drone Volt SA",
+"country": "France",
+"isin": "FR001400SVN0",
+"industry": "Aerospace & Defense"
+},
+"ALDUB.PA": {
+"name": "Encres Dubuit",
+"country": "France",
+"isin": "FR0004030708",
+"industry": "Chemicals"
+},
+"ALDUX.PA": {
+"name": "AdUX S.A.",
+"country": "France",
+"isin": "FR0012821890",
+"industry": "Media"
+},
+"ALDVI.PA": {
+"name": "Advicenne S.A.",
+"country": "France",
+"isin": "FR0013296746",
+"industry": "Biotechnology"
+},
+"ALEAC.PA": {
+"name": "EdiliziAcrobatica S.p.A.",
+"country": "Italy",
+"isin": "IT0005351504",
+"industry": "Professional Services"
+},
+"ALECO.PA": {
+"name": "écomiam S.A.",
+"country": "France",
+"isin": "FR0013534617",
+"industry": "Grocery & Drug Retail"
+},
+"ALECP.PA": {
+"name": "EuropaCorp",
+"country": "France",
+"isin": "FR0010490920",
+"industry": "Entertainment"
+},
+"ALECR.PA": {
+"name": "Eurofins-Cerep SA",
+"country": "France",
+"isin": "FR0013256518",
+"industry": "Pharmaceuticals"
+},
+"ALEFA.PA": {
+"name": "Eduform'action S.A.",
+"country": "France",
+"isin": "FR0010882886",
+"industry": "Capital Markets"
+},
+"ALEMG.PA": {
+"name": "Laboratoires Euromedis Société anonyme",
+"country": "France",
+"isin": "FR0000075343",
+"industry": "Medical Devices & Supplies"
+},
+"ALEMV.PA": {
+"name": "Emova Group SA",
+"country": "France",
+"isin": "FR0013356755",
+"industry": "Specialty Retail"
+},
+"ALENO.PA": {
+"name": "Enogia SAS",
+"country": "France",
+"isin": "FR0014004974",
+"industry": "Machinery"
+},
+"ALENT.PA": {
+"name": "Ethero",
+"country": "France",
+"isin": "FR0010424697",
+"industry": "Internet Media & Services"
+},
+"ALEO2.PA": {
+"name": "Eo2 Societe Anonyme",
+"country": "France",
+"isin": "FR0010465534",
+"industry": "Paper & Wood Products"
+},
+"ALERO.PA": {
+"name": "Euroland Corporate Societe anonyme",
+"country": "France",
+"isin": "FR0010157115",
+"industry": "Capital Markets"
+},
+"ALESA.PA": {
+"name": "Ecoslops S.A.",
+"country": "France",
+"isin": "FR0011490648",
+"industry": "Oil, Gas & Fuels"
+},
+"ALESE.PA": {
+"name": "Entech",
+"country": "France",
+"isin": "FR0014004362",
+"industry": "Power Producers & Renewables"
+},
+"ALETC.PA": {
+"name": "Energy Solar Tech, S.A.",
+"country": "Spain",
+"isin": "ES0105687000",
+"industry": "Semiconductors & Chip Equipment"
+},
+"ALEUP.PA": {
+"name": "Europlasma S.A.",
+"country": "France",
+"isin": "FR001401BHQ6",
+"industry": "Commercial Services"
+},
+"ALEXA.PA": {
+"name": "Exacompta Clairefontaine S.A.",
+"country": "France",
+"isin": "FR0000064164",
+"industry": "Commercial Services"
+},
+"ALEXP.PA": {
+"name": "One Experience S.A.",
+"country": "France",
+"isin": "FR0013266772",
+"industry": "Hospitality & Leisure"
+},
+"ALFER.PA": {
+"name": "Sergeferrari Group",
+"country": "France",
+"isin": "FR0011950682",
+"industry": "Building Materials"
+},
+"ALFLE.PA": {
+"name": "Fleury Michon SA",
+"country": "France",
+"isin": "FR0000074759",
+"industry": "Food Products"
+},
+"ALFLO.PA": {
+"name": "SAS Florentaise",
+"country": "France",
+"isin": "FR001400GO75",
+"industry": "Chemicals"
+},
+"ALFOR.PA": {
+"name": "FORSEE POWER SACA",
+"country": "France",
+"isin": "FR0014005SB3",
+"industry": "Electrical Equipment"
+},
+"ALFPC.PA": {
+"name": "Fountaine Pajot SA",
+"country": "France",
+"isin": "FR0010485268",
+"industry": "Leisure Products"
+},
+"ALFRE.PA": {
+"name": "Freelance.com SA",
+"country": "France",
+"isin": "FR0004187367",
+"industry": "Professional Services"
+},
+"ALFUM.PA": {
+"name": "Fill Up Media S.A.",
+"country": "France",
+"isin": "FR001400AEM6",
+"industry": "Media"
+},
+"ALGAE.PA": {
+"name": "Fermentalg",
+"country": "France",
+"isin": "FR0011271600",
+"industry": "Food Products"
+},
+"ALGEC.PA": {
+"name": "GECI International S.A.",
+"country": "France",
+"isin": "FR001400M1R1",
+"industry": "IT Services"
+},
+"ALGEN.PA": {
+"name": "genOway Societe anonyme",
+"country": "France",
+"isin": "FR0004053510",
+"industry": "Biotechnology"
+},
+"ALGEV.PA": {
+"name": "Gévelot S.A.",
+"country": "France",
+"isin": "FR0000033888",
+"industry": "Machinery"
+},
+"ALGID.PA": {
+"name": "Egide S.A.",
+"country": "France",
+"isin": "FR0000072373",
+"industry": "Electronic Components & Instruments"
+},
+"ALGIL.PA": {
+"name": "Groupe Guillin S.A.",
+"country": "France",
+"isin": "FR0012819381",
+"industry": "Packaging"
+},
+"ALGIR.PA": {
+"name": "Signaux Girod S.A.",
+"country": "France",
+"isin": "FR0000060790",
+"industry": "Rail & Road Transport"
+},
+"ALGLD.PA": {
+"name": "Gold By Gold SA",
+"country": "France",
+"isin": "FR0011208693",
+"industry": "Mining & Metals"
+},
+"ALGRO.PA": {
+"name": "Grolleau S.A.",
+"country": "France",
+"isin": "FR0014005ZM5",
+"industry": "Machinery"
+},
+"ALGTR.PA": {
+"name": "Groupe Tera SA",
+"country": "France",
+"isin": "FR0013429404",
+"industry": "Electronic Components & Instruments"
+},
+"ALHAF.PA": {
+"name": "Haffner Energy S.A.",
+"country": "France",
+"isin": "FR0014007ND6",
+"industry": "Power Producers & Renewables"
+},
+"ALHEX.PA": {
+"name": "Hexaom S.A.",
+"country": "France",
+"isin": "FR0004159473",
+"industry": "Household Durables"
+},
+"ALHF.PA": {
+"name": "HF Company S.A.",
+"country": "France",
+"isin": "FR0000038531",
+"industry": "Networking & Communications Equipment"
+},
+"ALHG.PA": {
+"name": "Louis Hachette Group S.A.",
+"country": "France",
+"isin": "FR001400TL40",
+"industry": "Professional Services"
+},
+"ALHGO.PA": {
+"name": "Hamilton Global Opportunities PLC",
+"country": "United Kingdom",
+"isin": "GB00BMDXQ672",
+"industry": "Capital Markets"
+},
+"ALHGR.PA": {
+"name": "Hoffmann Green Cement Technologies Societe anonyme",
+"country": "France",
+"isin": "FR0013451044",
+"industry": "Building Materials"
+},
+"ALHIT.PA": {
+"name": "HITECHPROS Societe anonyme",
+"country": "France",
+"isin": "FR0010396309",
+"industry": "IT Services"
+},
+"ALHOP.PA": {
+"name": "Hopscotch Global PR Group",
+"country": "France",
+"isin": "FR0000065278",
+"industry": "Media"
+},
+"ALHPI.PA": {
+"name": "Hopium S.A.",
+"country": "France",
+"isin": "FR001401ATE9",
+"industry": "Automobiles"
+},
+"ALHRG.PA": {
+"name": "Herige",
+"country": "France",
+"isin": "FR0000066540",
+"industry": "Building Materials"
+},
+"ALHRS.PA": {
+"name": "Hydrogen Refueling Solutions SA",
+"country": "France",
+"isin": "FR0014001PM5",
+"industry": "Machinery"
+},
+"ALHUN.PA": {
+"name": "Hunyvers S.A.",
+"country": "France",
+"isin": "FR0014007LQ2",
+"industry": "Specialty Retail"
+},
+"ALHYF.PA": {
+"name": "LHYFE SAS",
+"country": null,
+"isin": "FR0014009YQ1",
+"industry": null
+},
+"ALHYP.PA": {
+"name": "HiPay Group S.A.",
+"country": "France",
+"isin": "FR0012821916",
+"industry": "Software"
+},
+"ALI2S.PA": {
+"name": "i2S SA",
+"country": "France",
+"isin": "FR0005854700",
+"industry": "Electronic Components & Instruments"
+},
+"ALIBR.PA": {
+"name": "Calibre",
+"country": "France",
+"isin": "FR0014004QR6",
+"industry": "Leisure Products"
+},
+"ALICA.PA": {
+"name": "Icape Holding S.A.",
+"country": "France",
+"isin": "FR001400A3Q3",
+"industry": "Electronic Components & Instruments"
+},
+"ALIEV.PA": {
+"name": "IEVA GROUP SAS",
+"country": null,
+"isin": "FR0014015ND9",
+"industry": null
+},
+"ALIKO.PA": {
+"name": "Ikonisys S.A.",
+"country": "France",
+"isin": "FR00140048X2",
+"industry": "Medical Devices & Supplies"
+},
+"ALIMO.PA": {
+"name": "Groupimo S.A.",
+"country": "France",
+"isin": "FR0014000RP6",
+"industry": "Real Estate Development & Services"
+},
+"ALIMP.PA": {
+"name": "Implanet S.A.",
+"country": "France",
+"isin": "FR0013470168",
+"industry": "Medical Devices & Supplies"
+},
+"ALIMR.PA": {
+"name": "Immersion SA",
+"country": "France",
+"isin": "FR0013060100",
+"industry": "Software"
+},
+"ALINN.PA": {
+"name": "Innelec Multimedia SA",
+"country": "France",
+"isin": "FR0000064297",
+"industry": "Electronic Components & Instruments"
+},
+"ALINS.PA": {
+"name": "Intrasense SA",
+"country": "France",
+"isin": "FR0011179886",
+"industry": "Health Care Technology"
+},
+"ALINT.PA": {
+"name": "IntegraGen SA",
+"country": "France",
+"isin": "FR0010908723",
+"industry": "Biotechnology"
+},
+"ALINV.PA": {
+"name": "Invibes Advertising N.V.",
+"country": "Belgium",
+"isin": "BE0974299316",
+"industry": "Media"
+},
+"ALISP.PA": {
+"name": "ISPD Network, S.A.",
+"country": "Spain",
+"isin": "ES0109429037",
+"industry": "Media"
+},
+"ALITL.PA": {
+"name": "IT Link SA",
+"country": "France",
+"isin": "FR0000072597",
+"industry": "IT Services"
+},
+"ALJXR.PA": {
+"name": "Archos S.A.",
+"country": "France",
+"isin": "FR001400KO61",
+"industry": "Electronic Components & Instruments"
+},
+"ALKAL.PA": {
+"name": "Kalray S.A.",
+"country": "France",
+"isin": "FR0010722819",
+"industry": "Semiconductors & Chip Equipment"
+},
+"ALKEY.PA": {
+"name": "Keyrus S.A.",
+"country": "France",
+"isin": "FR0004029411",
+"industry": "IT Services"
+},
+"ALKKO.PA": {
+"name": "KKO International SA",
+"country": "France",
+"isin": "FR0013374667",
+"industry": "Food Products"
+},
+"ALKLA.PA": {
+"name": "Klarsen",
+"country": "France",
+"isin": "FR0011038348",
+"industry": "Media"
+},
+"ALKLH.PA": {
+"name": "Klea Holding",
+"country": "France",
+"isin": "FR0013481835",
+"industry": "Medical Devices & Supplies"
+},
+"ALKLK.PA": {
+"name": "Kerlink SA",
+"country": "France",
+"isin": "FR0013156007",
+"industry": "Networking & Communications Equipment"
+},
+"ALKLN.PA": {
+"name": "KALEON SPA",
+"country": null,
+"isin": "IT0005678104",
+"industry": null
+},
+"ALKOM.PA": {
+"name": "Plásticos Compuestos, S.A.",
+"country": "Spain",
+"isin": "ES0105425005",
+"industry": "Chemicals"
+},
+"ALLAN.PA": {
+"name": "Lanson-BCC",
+"country": "France",
+"isin": "FR0004027068",
+"industry": "Beverages"
+},
+"ALLDL.PA": {
+"name": "Groupe LDLC societe anonyme",
+"country": "France",
+"isin": "FR0000075442",
+"industry": "Specialty Retail"
+},
+"ALLGO.PA": {
+"name": "Largo SA",
+"country": "France",
+"isin": "FR0013308582",
+"industry": "Computers & Hardware"
+},
+"ALLHB.PA": {
+"name": "Les Hotels Baverez S.A.",
+"country": "France",
+"isin": "FR0007080254",
+"industry": "Hospitality & Leisure"
+},
+"ALLIX.PA": {
+"name": "Wallix Group SA",
+"country": "France",
+"isin": "FR0010131409",
+"industry": "Software"
+},
+"ALLLN.PA": {
+"name": "LleidaNetworks Serveis Telemàtics, S.A.",
+"country": "Spain",
+"isin": "ES0105089009",
+"industry": "IT Services"
+},
+"ALLOG.PA": {
+"name": "Logic Instrument S.A.",
+"country": "France",
+"isin": "FR0000044943",
+"industry": "Computers & Hardware"
+},
+"ALLPL.PA": {
+"name": "Lepermislibre S.A.",
+"country": "France",
+"isin": "FR001400F2Z1",
+"industry": "Consumer Services"
+},
+"ALLSF.PA": {
+"name": "LE SLIP FRANCAIS SA",
+"country": null,
+"isin": "FR0014018Y10",
+"industry": null
+},
+"ALMAR.PA": {
+"name": "Mare Nostrum Societe anonyme",
+"country": "France",
+"isin": "FR0013400835",
+"industry": "Professional Services"
+},
+"ALMAS.PA": {
+"name": "Mastrad Societe Anonyme",
+"country": "France",
+"isin": "FR0004155687",
+"industry": "Household Durables"
+},
+"ALMCE.PA": {
+"name": "Mon Courtier Energie Groupe S.A.",
+"country": "France",
+"isin": "FR001400H3A0",
+"industry": "Professional Services"
+},
+"ALMDG.PA": {
+"name": "MGI Digital Graphic Technology",
+"country": "France",
+"isin": "FR0010353888",
+"industry": "Computers & Hardware"
+},
+"ALMDT.PA": {
+"name": "Median Technologies",
+"country": "France",
+"isin": "FR0011049824",
+"industry": "Biotechnology"
+},
+"ALMER.PA": {
+"name": "Sapmer SA",
+"country": "France",
+"isin": "FR0010776617",
+"industry": "Food Products"
+},
+"ALMET.PA": {
+"name": "Methanor SCA",
+"country": "France",
+"isin": "FR0011217710",
+"industry": "Multi-Utilities"
+},
+"ALMEX.PA": {
+"name": "Mexedia Società Per Azioni S.B.",
+"country": "Italy",
+"isin": "IT0005450819",
+"industry": "Fixed & Integrated Telecom"
+},
+"ALMGI.PA": {
+"name": "MG International",
+"country": "France",
+"isin": "FR0010204453",
+"industry": "Commercial Services"
+},
+"ALMIB.PA": {
+"name": "Amoeba S.A.",
+"country": "France",
+"isin": "FR0011051598",
+"industry": "Chemicals"
+},
+"ALMIN.PA": {
+"name": "MINT Société anonyme",
+"country": "France",
+"isin": "FR0004172450",
+"industry": "Power Producers & Renewables"
+},
+"ALMKS.PA": {
+"name": "Making Science Group, S.A.",
+"country": "Spain",
+"isin": "ES0105463006",
+"industry": "Media"
+},
+"ALMKT.PA": {
+"name": "Mauna Kea Technologies S.A.",
+"country": "France",
+"isin": "FR0010609263",
+"industry": "Medical Devices & Supplies"
+},
+"ALMLB.PA": {
+"name": "Miliboo Societe anonyme",
+"country": "France",
+"isin": "FR0013053535",
+"industry": "Household Durables"
+},
+"ALMOU.PA": {
+"name": "Moulinvest SA",
+"country": "France",
+"isin": "FR0011033083",
+"industry": "Paper & Wood Products"
+},
+"ALMRB.PA": {
+"name": "Mr. Bricolage SA",
+"country": "France",
+"isin": "FR0004034320",
+"industry": "Specialty Retail"
+},
+"ALMUN.PA": {
+"name": "Munic S.A.",
+"country": "France",
+"isin": "FR0013462231",
+"industry": "Software"
+},
+"ALN4.PA": {
+"name": "N4 GROUP SACA",
+"country": null,
+"isin": "FR001401BD72",
+"industry": null
+},
+"ALNEV.PA": {
+"name": "Neovacs S.A.",
+"country": "France",
+"isin": "FR0014018EV4",
+"industry": "Biotechnology"
+},
+"ALNFL.PA": {
+"name": "NFL Biosciences S.A.",
+"country": "France",
+"isin": "FR0014003XT0",
+"industry": "Biotechnology"
+},
+"ALNLF.PA": {
+"name": "Neolife SA",
+"country": "France",
+"isin": "FR0011636083",
+"industry": "Household Durables"
+},
+"ALNMG.PA": {
+"name": "NetMedia Group société anonyme",
+"country": "France",
+"isin": "FR001400RF99",
+"industry": "Media"
+},
+"ALNN6.PA": {
+"name": "ENENSYS Technologies S.A.",
+"country": "France",
+"isin": "FR0013330792",
+"industry": "Networking & Communications Equipment"
+},
+"ALNOV.PA": {
+"name": "Novacyt S.A.",
+"country": "United Kingdom",
+"isin": "FR0010397232",
+"industry": "Biotechnology"
+},
+"ALNRG.PA": {
+"name": "Energisme S.A.",
+"country": "France",
+"isin": "FR001401A702",
+"industry": "Software"
+},
+"ALNSC.PA": {
+"name": "NSC Groupe SA",
+"country": "France",
+"isin": "FR0000064529",
+"industry": "Machinery"
+},
+"ALNSE.PA": {
+"name": "NSE S.A.",
+"country": "France",
+"isin": "FR0004065639",
+"industry": "Electronic Components & Instruments"
+},
+"ALNTG.PA": {
+"name": "Netgem SA",
+"country": "France",
+"isin": "FR0004154060",
+"industry": "Fixed & Integrated Telecom"
+},
+"ALNXT.PA": {
+"name": "Nextedia S.A.",
+"country": "France",
+"isin": "FR0004171346",
+"industry": "Media"
+},
+"ALO.PA": {
+"name": "Alstom SA",
+"country": "France",
+"isin": "FR0010220475",
+"industry": "Machinery"
+},
+"ALODC.PA": {
+"name": "Omer-Decugis",
+"country": "France",
+"isin": "FR0014003T71",
+"industry": "Grocery & Drug Retail"
+},
+"ALODY.PA": {
+"name": "Odyssee Technologies",
+"country": "France",
+"isin": "FR001400U4P9",
+"industry": "Aerospace & Defense"
+},
+"ALOKW.PA": {
+"name": "Groupe OKwind S.A.",
+"country": "France",
+"isin": "FR0013439627",
+"industry": "Power Producers & Renewables"
+},
+"ALOPM.PA": {
+"name": "Oncodesign Precision Medicine Société anonyme",
+"country": null,
+"isin": "FR001400CM63",
+"industry": null
+},
+"ALORA.PA": {
+"name": "Altheora S.A.",
+"country": "France",
+"isin": "FR0000061244",
+"industry": "Electrical Equipment"
+},
+"ALORD.PA": {
+"name": "Ordissimo SA",
+"country": "France",
+"isin": "FR0013318052",
+"industry": "Computers & Hardware"
+},
+"ALPAS.PA": {
+"name": "Passat",
+"country": "France",
+"isin": "FR0000038465",
+"industry": "Specialty Retail"
+},
+"ALPAT.PA": {
+"name": "Plant Advanced Technologies SA",
+"country": "France",
+"isin": "FR0010785790",
+"industry": "Biotechnology"
+},
+"ALPAU.PA": {
+"name": "PAULIC Meunerie SA",
+"country": "France",
+"isin": "FR0013479730",
+"industry": "Food Products"
+},
+"ALPDX.PA": {
+"name": "Piscines Desjoyaux SA",
+"country": "France",
+"isin": "FR0000061608",
+"industry": "Leisure Products"
+},
+"ALPER.PA": {
+"name": "Gerard Perrier Industrie S.A.",
+"country": "France",
+"isin": "FR0000061459",
+"industry": "Electrical Equipment"
+},
+"ALPET.PA": {
+"name": "PET SERVICE HOLDING NV",
+"country": null,
+"isin": "NL0015001HZ9",
+"industry": null
+},
+"ALPG.PA": {
+"name": "PREATONI GROUP SA",
+"country": null,
+"isin": "FR001400WXE7",
+"industry": null
+},
+"ALPHI.PA": {
+"name": "Facephi Biometria SA",
+"country": "Spain",
+"isin": "ES0105029005",
+"industry": "Software"
+},
+"ALPJT.PA": {
+"name": "Poujoulat SA",
+"country": "France",
+"isin": "FR0000066441",
+"industry": "Building Products"
+},
+"ALPM.PA": {
+"name": "Precia S.A.",
+"country": "France",
+"isin": "FR0014004EC4",
+"industry": "Machinery"
+},
+"ALPRE.PA": {
+"name": "Predilife S.A.",
+"country": "France",
+"isin": "FR0010169920",
+"industry": "Biotechnology"
+},
+"ALPRG.PA": {
+"name": "Prologue S.A.",
+"country": "France",
+"isin": "FR001401AOZ5",
+"industry": "Software"
+},
+"ALPRI.PA": {
+"name": "Prismaflex International, S.A.",
+"country": "France",
+"isin": "FR0004044600",
+"industry": "Media"
+},
+"ALPUL.PA": {
+"name": "Pullup Entertainment S.A.",
+"country": "France",
+"isin": "FR0012419307",
+"industry": "Entertainment"
+},
+"ALPVL.PA": {
+"name": "Plast.val Loire",
+"country": "France",
+"isin": "FR0013252186",
+"industry": "Auto Parts"
+},
+"ALPWG.PA": {
+"name": "Prodways Group",
+"country": "France",
+"isin": "FR0012613610",
+"industry": "Machinery"
+},
+"ALQWA.PA": {
+"name": "Qwamplify",
+"country": "France",
+"isin": "FR0010889386",
+"industry": "Media"
+},
+"ALREE.PA": {
+"name": "REED Société en commandite par actions",
+"country": "France",
+"isin": "FR0011858190",
+"industry": "Real Estate Development & Services"
+},
+"ALRFG.PA": {
+"name": "Racing Force S.p.A.",
+"country": "Italy",
+"isin": "IT0005466963",
+"industry": "Leisure Products"
+},
+"ALRGR.PA": {
+"name": "Rougier S.A.",
+"country": "France",
+"isin": "FR0000037640",
+"industry": "Paper & Wood Products"
+},
+"ALRIB.PA": {
+"name": "Riber S.A.",
+"country": "France",
+"isin": "FR0000075954",
+"industry": "Semiconductors & Chip Equipment"
+},
+"ALRIS.PA": {
+"name": "RISING STONE SAS",
+"country": null,
+"isin": "FR00140164Q1",
+"industry": null
+},
+"ALROC.PA": {
+"name": "RocTool S.A.",
+"country": "France",
+"isin": "FR0010523167",
+"industry": "Electronic Components & Instruments"
+},
+"ALRPD.PA": {
+"name": "Rapid Nutrition PLC",
+"country": "United Kingdom",
+"isin": "GB00BVVK7R18",
+"industry": "Food Products"
+},
+"ALSAS.PA": {
+"name": "Stradim Espace Finances SA",
+"country": "France",
+"isin": "FR0000074775",
+"industry": "Real Estate Development & Services"
+},
+"ALSEC.PA": {
+"name": "Soditech",
+"country": "France",
+"isin": "FR0000078321",
+"industry": "Construction & Engineering"
+},
+"ALSEM.PA": {
+"name": "SEMCO Technologies Société anonyme",
+"country": "France",
+"isin": "FR0014010H01",
+"industry": "Semiconductors & Chip Equipment"
+},
+"ALSEN.PA": {
+"name": "Sensorion SA",
+"country": "France",
+"isin": "FR001401A9Z0",
+"industry": "Biotechnology"
+},
+"ALSGD.PA": {
+"name": "SpineGuard",
+"country": "France",
+"isin": "FR0011464452",
+"industry": "Medical Devices & Supplies"
+},
+"ALSMA.PA": {
+"name": "SMAIO SA",
+"country": null,
+"isin": "FR0014005I80",
+"industry": null
+},
+"ALSOG.PA": {
+"name": "Sogeclair S.A.",
+"country": "France",
+"isin": "FR0000065864",
+"industry": "Aerospace & Defense"
+},
+"ALSPT.PA": {
+"name": "Spartoo SAS",
+"country": "France",
+"isin": "FR00140043Y1",
+"industry": "General & Online Retail"
+},
+"ALSPW.PA": {
+"name": "Spineway Societe Anonyme",
+"country": "France",
+"isin": "FR001400N2P2",
+"industry": "Medical Devices & Supplies"
+},
+"ALSRS.PA": {
+"name": "Sirius Media",
+"country": "France",
+"isin": "FR0014017FP5",
+"industry": "Media"
+},
+"ALSTI.PA": {
+"name": "STIF S.a.",
+"country": "France",
+"isin": "FR001400MDW2",
+"industry": "Machinery"
+},
+"ALSTW.PA": {
+"name": "Streamwide S.A.",
+"country": "France",
+"isin": "FR0010528059",
+"industry": "Software"
+},
+"ALTA.PA": {
+"name": "Altarea SCA",
+"country": "France",
+"isin": "FR0000033219",
+"industry": "Real Estate Development & Services"
+},
+"ALTAI.PA": {
+"name": "LightOn",
+"country": "France",
+"isin": "FR0013230950",
+"industry": "Software"
+},
+"ALTAO.PA": {
+"name": "Aton",
+"country": "France",
+"isin": "FR0004153930",
+"industry": "Biotechnology"
+},
+"ALTD.PA": {
+"name": "Tonner Drones",
+"country": "France",
+"isin": "FR001400H2X4",
+"industry": "Aerospace & Defense"
+},
+"ALTHE.PA": {
+"name": "Theraclion SA",
+"country": "France",
+"isin": "FR0010120402",
+"industry": "Medical Devices & Supplies"
+},
+"ALTHO.PA": {
+"name": "Metavisio",
+"country": "France",
+"isin": "FR00140066X4",
+"industry": "Computers & Hardware"
+},
+"ALTHX.PA": {
+"name": "THX Pharma",
+"country": "France",
+"isin": "FR0013286259",
+"industry": "Biotechnology"
+},
+"ALTME.PA": {
+"name": "TME Pharma N.V.",
+"country": "Germany",
+"isin": "NL0015000YE1",
+"industry": "Biotechnology"
+},
+"ALTOO.PA": {
+"name": "Toosla S.A.",
+"country": "France",
+"isin": "FR001401B9V8",
+"industry": "Rail & Road Transport"
+},
+"ALTOU.PA": {
+"name": "Touax",
+"country": "France",
+"isin": "FR0000033003",
+"industry": "Shipping"
+},
+"ALTPC.PA": {
+"name": "Société Marseillaise du Tunnel Prado Carénage",
+"country": "France",
+"isin": "FR0004016699",
+"industry": "Transport Infrastructure"
+},
+"ALTRA.PA": {
+"name": "Tractial S.A.",
+"country": "France",
+"isin": "FR0014014ZV8",
+"industry": "Payments & Specialty Finance"
+},
+"ALTRI.PA": {
+"name": "Trilogiq S.A.",
+"country": "France",
+"isin": "FR0010397901",
+"industry": "Machinery"
+},
+"ALTUV.PA": {
+"name": "Bio-UV Group SA",
+"country": "France",
+"isin": "FR0013345493",
+"industry": "Machinery"
+},
+"ALTXC.PA": {
+"name": "TXCOM Societe Anonyme",
+"country": "France",
+"isin": "FR0010654087",
+"industry": "Networking & Communications Equipment"
+},
+"ALU10.PA": {
+"name": "U10 Corp",
+"country": "France",
+"isin": "FR0000079147",
+"industry": "Household Durables"
+},
+"ALUAV.PA": {
+"name": "EMBENTION",
+"country": null,
+"isin": "ES0105639001",
+"industry": null
+},
+"ALUCI.PA": {
+"name": "Lucibel SA",
+"country": "France",
+"isin": "FR0014013HG9",
+"industry": "Electrical Equipment"
+},
+"ALUNI.PA": {
+"name": "Unify Group",
+"country": "France",
+"isin": "FR0010820274",
+"industry": "Media"
+},
+"ALUPG.PA": {
+"name": "UPERGY Societe Anonyme",
+"country": "France",
+"isin": "FR0010337865",
+"industry": "Specialty Retail"
+},
+"ALUVI.PA": {
+"name": "UV Germi SA",
+"country": "France",
+"isin": "FR0011898584",
+"industry": "Construction & Engineering"
+},
+"ALVAL.PA": {
+"name": "Valbiotis SA",
+"country": "France",
+"isin": "FR0013254851",
+"industry": "Biotechnology"
+},
+"ALVAP.PA": {
+"name": "Kumulus Vape S.A.",
+"country": "France",
+"isin": "FR0013419876",
+"industry": "General & Online Retail"
+},
+"ALVAZ.PA": {
+"name": "Vaziva Société anonyme",
+"country": "France",
+"isin": "FR0014007T10",
+"industry": "Consumer Lending"
+},
+"ALVGO.PA": {
+"name": "Vogo S.A.",
+"country": "France",
+"isin": "FR0011532225",
+"industry": "Software"
+},
+"ALVIA.PA": {
+"name": "Vialife SA",
+"country": "France",
+"isin": "FR0010326090",
+"industry": "Specialty Retail"
+},
+"ALVIN.PA": {
+"name": "Vinpai SAS",
+"country": "France",
+"isin": "FR001400AXT1",
+"industry": "Chemicals"
+},
+"ALVIO.PA": {
+"name": "Valerio Therapeutics S.A.",
+"country": "France",
+"isin": "FR0010095596",
+"industry": "Biotechnology"
+},
+"ALVIR.PA": {
+"name": "VIRTUALWARE",
+"country": null,
+"isin": "ES0105704003",
+"industry": null
+},
+"ALVU.PA": {
+"name": "Vente-Unique.com SA",
+"country": "France",
+"isin": "FR0010766667",
+"industry": "Household Durables"
+},
+"ALWEC.PA": {
+"name": "We.Connect SA",
+"country": "France",
+"isin": "FR0013079092",
+"industry": "Electronic Components & Instruments"
+},
+"ALWF.PA": {
+"name": "Winfarm S.A.",
+"country": "France",
+"isin": "FR0014000P11",
+"industry": "Industrial Distribution & Rental"
+},
+"ALWIN.PA": {
+"name": "Winamp Group",
+"country": "Belgium",
+"isin": "BE0974334667",
+"industry": "Internet Media & Services"
+},
+"ALWIT.PA": {
+"name": "Witbe S.A.",
+"country": "France",
+"isin": "FR0013143872",
+"industry": "Fixed & Integrated Telecom"
+},
+"ALWTR.PA": {
+"name": "Watera",
+"country": "France",
+"isin": "FR001400IUV6",
+"industry": "Machinery"
+},
+"ALXIL.PA": {
+"name": "Xilam Animation",
+"country": "France",
+"isin": "FR0004034072",
+"industry": "Entertainment"
+},
+"AM.PA": {
+"name": "Dassault Aviation SA",
+"country": "France",
+"isin": "FR0014004L86",
+"industry": "Aerospace & Defense"
+},
+"AMUN.PA": {
+"name": "Amundi SA",
+"country": "France",
+"isin": "FR0004125920",
+"industry": "Capital Markets"
+},
+"ANTIN.PA": {
+"name": "Antin Infrastructure Partners SA",
+"country": "France",
+"isin": "FR0014005AL0",
+"industry": "Capital Markets"
+},
+"ARAMI.PA": {
+"name": "Aramis Group SAS",
+"country": "France",
+"isin": "FR0014003U94",
+"industry": "Specialty Retail"
+},
+"AREIT.PA": {
+"name": "Altareit SCA",
+"country": "France",
+"isin": "FR0000039216",
+"industry": "Real Estate Development & Services"
+},
+"ARG.PA": {
+"name": "Argan SA",
+"country": "France",
+"isin": "FR0010481960",
+"industry": "Industrial REITs"
+},
+"ARTE.PA": {
+"name": "Artea SA",
+"country": "France",
+"isin": "FR0012185536",
+"industry": "Real Estate Development & Services"
+},
+"ARTO.PA": {
+"name": "La Societe Industrielle et Financiere de l'Artois",
+"country": "France",
+"isin": "FR0000076952",
+"industry": "Computers & Hardware"
+},
+"ARVEN.PA": {
+"name": "Arverne",
+"country": "France",
+"isin": "FR001400JWR8",
+"industry": "Power Producers & Renewables"
+},
+"ASY.PA": {
+"name": "Assystem S.A.",
+"country": "France",
+"isin": "FR0000074148",
+"industry": "Construction & Engineering"
+},
+"ATE.PA": {
+"name": "Alten S.A.",
+"country": "France",
+"isin": "FR0000071946",
+"industry": "IT Services"
+},
+"ATEME.PA": {
+"name": "Ateme SA",
+"country": "France",
+"isin": "FR0011992700",
+"industry": "Networking & Communications Equipment"
+},
+"ATLD.PA": {
+"name": "Atland SAS",
+"country": "France",
+"isin": "FR0013455482",
+"industry": "Diversified REITs"
+},
+"ATO.PA": {
+"name": "Atos SE",
+"country": "France",
+"isin": "FR001400X2S4",
+"industry": "IT Services"
+},
+"AUB.PA": {
+"name": "Aubay Societe Anonyme",
+"country": "France",
+"isin": "FR0000063737",
+"industry": "IT Services"
+},
+"AUGR.PA": {
+"name": "Augros Cosmetic Packaging SA",
+"country": "France",
+"isin": "FR0000061780",
+"industry": "Packaging"
+},
+"AURE.PA": {
+"name": "Aurea SA",
+"country": "France",
+"isin": "FR0000039232",
+"industry": "Commercial Services"
+},
+"AVT.PA": {
+"name": "Avenir Telecom S.A.",
+"country": "France",
+"isin": "FR001400CFI7",
+"industry": "Networking & Communications Equipment"
+},
+"AYV.PA": {
+"name": "Ayvens SA",
+"country": "France",
+"isin": "FR0013258662",
+"industry": "Rail & Road Transport"
+},
+"BAIN.PA": {
+"name": "Societe Anonyme des Bains de Mer et du Cercle des Etrangers a Monaco",
+"country": "Monaco",
+"isin": "MC0000031187",
+"industry": "Hospitality & Leisure"
+},
+"BASS.PA": {
+"name": "BASSAC Societe anonyme",
+"country": "France",
+"isin": "FR0004023208",
+"industry": "Construction & Engineering"
+},
+"BB.PA": {
+"name": "Societe BIC SA",
+"country": "France",
+"isin": "FR0000120966",
+"industry": "Household Products"
+},
+"BEN.PA": {
+"name": "Bénéteau S.A.",
+"country": "France",
+"isin": "FR0000035164",
+"industry": "Leisure Products"
+},
+"BGO.PA": {
+"name": "BELGRANO",
+"country": "France",
+"isin": "FR0000130692",
+"industry": "Apparel & Luxury Goods"
+},
+"BIG.PA": {
+"name": "Bigben Interactive SA",
+"country": "France",
+"isin": "FR0000074072",
+"industry": "Electronic Components & Instruments"
+},
+"BIM.PA": {
+"name": "bioMerieux S.A.",
+"country": "France",
+"isin": "FR0013280286",
+"industry": "Medical Devices & Supplies"
+},
+"BLC.PA": {
+"name": "Bastide Le Confort Medical SA",
+"country": "France",
+"isin": "FR0000035370",
+"industry": "Health Care Providers"
+},
+"BLEE.PA": {
+"name": "Bleecker Societe Anonyme",
+"country": "France",
+"isin": "FR0000062150",
+"industry": "Diversified REITs"
+},
+"BN.PA": {
+"name": "Danone S.A.",
+"country": "France",
+"isin": "FR0000120644",
+"industry": "Food Products"
+},
+"BNBS.PA": {
+"name": "DRONE VOLT BS28",
+"country": null,
+"isin": "FR0014007951",
+"industry": null
+},
+"BNP.PA": {
+"name": "BNP Paribas",
+"country": "France",
+"isin": "FR0000131104",
+"industry": "Banks"
+},
+"BOI.PA": {
+"name": "Boiron SA",
+"country": "France",
+"isin": "FR0000061129",
+"industry": "Pharmaceuticals"
+},
+"BOL.PA": {
+"name": "Bolloré SE",
+"country": "France",
+"isin": "FR0000039299",
+"industry": "Entertainment"
+},
+"BON.PA": {
+"name": "Bonduelle SCA",
+"country": "France",
+"isin": "FR0000063935",
+"industry": "Food Products"
+},
+"BSD.PA": {
+"name": "Bourse Direct SA",
+"country": "France",
+"isin": "FR0000074254",
+"industry": "Capital Markets"
+},
+"BUR.PA": {
+"name": "Burelle SA",
+"country": "France",
+"isin": "FR0000061137",
+"industry": "Auto Parts"
+},
+"BVI.PA": {
+"name": "Bureau Veritas SA",
+"country": "France",
+"isin": "FR0006174348",
+"industry": "Professional Services"
+},
+"CA.PA": {
+"name": "Carrefour SA",
+"country": "France",
+"isin": "FR0000120172",
+"industry": "Grocery & Drug Retail"
+},
+"CAF.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel de Paris et d'Ile-de-France",
+"country": "France",
+"isin": "FR0000045528",
+"industry": "Banks"
+},
+"CAP.PA": {
+"name": "Capgemini SE",
+"country": "France",
+"isin": "FR0000125338",
+"industry": "IT Services"
+},
+"CARM.PA": {
+"name": "Carmila S.A.",
+"country": "France",
+"isin": "FR0010828137",
+"industry": "Retail REITs"
+},
+"CAT31.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel Toulouse 31",
+"country": "France",
+"isin": "FR0000045544",
+"industry": "Banks"
+},
+"CBDG.PA": {
+"name": "Compagnie du Cambodge",
+"country": "France",
+"isin": "FR001400SUB7",
+"industry": "Rail & Road Transport"
+},
+"CBE.PA": {
+"name": "Robertet SA",
+"country": "France",
+"isin": "FR0000045601",
+"industry": "Chemicals"
+},
+"CBOT.PA": {
+"name": "CBo Territoria Societe Anonyme",
+"country": "France",
+"isin": "FR0010193979",
+"industry": "Real Estate Development & Services"
+},
+"CBR.PA": {
+"name": "ROBERTET CDV 87",
+"country": "France",
+"isin": "FR0000045619",
+"industry": "Chemicals"
+},
+"CBSM.PA": {
+"name": "Societe Centrale des Bois et des Scieries de la Manche S.A.",
+"country": "France",
+"isin": "FR0006239109",
+"industry": "Office REITs"
+},
+"CCN.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel de Normandie-Seine Societe cooperative",
+"country": "France",
+"isin": "FR0000044364",
+"industry": "Banks"
+},
+"CDA.PA": {
+"name": "Compagnie des Alpes SA",
+"country": "France",
+"isin": "FR0000053324",
+"industry": "Hospitality & Leisure"
+},
+"CDI.PA": {
+"name": "Christian Dior SE",
+"country": "France",
+"isin": "FR0000130403",
+"industry": "Apparel & Luxury Goods"
+},
+"CEN.PA": {
+"name": "Groupe CRIT SA",
+"country": "France",
+"isin": "FR0000036675",
+"industry": "Professional Services"
+},
+"CIV.PA": {
+"name": "Caisse regionale de Credit Agricole Mutuel d'Ille-et-Vilaine Societe cooperative",
+"country": "France",
+"isin": "FR0000045213",
+"industry": "Banks"
+},
+"CLARI.PA": {
+"name": "Clariane",
+"country": "France",
+"isin": "FR0010386334",
+"industry": "Health Care Providers"
+},
+"CMO.PA": {
+"name": "Caisse Regionale de Credit Agricole du Morbihan",
+"country": "France",
+"isin": "FR0000045551",
+"industry": "Banks"
+},
+"CNDF.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel Nord de France Cert.Coop.d'Inv.",
+"country": "France",
+"isin": "FR0000185514",
+"industry": "Banks"
+},
+"CO.PA": {
+"name": "Casino, Guichard-Perrachon Societe Anonyme",
+"country": "France",
+"isin": "FR001400OKR3",
+"industry": "Grocery & Drug Retail"
+},
+"COFA.PA": {
+"name": "Coface SA",
+"country": "France",
+"isin": "FR0010667147",
+"industry": "Insurance"
+},
+"COH.PA": {
+"name": "Coheris SA",
+"country": "France",
+"isin": "FR0004031763",
+"industry": "Software"
+},
+"COTY.PA": {
+"name": "Coty Inc.",
+"country": "United States",
+"isin": "US2220702037",
+"industry": "Personal Care"
+},
+"COUR.PA": {
+"name": "Courtois S.A.",
+"country": "France",
+"isin": "FR0000065393",
+"industry": "Real Estate Development & Services"
+},
+"COV.PA": {
+"name": "Covivio",
+"country": "France",
+"isin": "FR0000064578",
+"industry": "Hotel REITs"
+},
+"COVH.PA": {
+"name": "Covivio",
+"country": "France",
+"isin": "FR0000060303",
+"industry": "Hotel REITs"
+},
+"CRAP.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel Alpes Provence Societe cooperative",
+"country": "France",
+"isin": "FR0000044323",
+"industry": "Banks"
+},
+"CRAV.PA": {
+"name": "Caisse regionale de Credit Agricole Mutuel Atlantique Vendee",
+"country": "France",
+"isin": "FR0000185506",
+"industry": "Banks"
+},
+"CRBP2.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel Brie Picardie Societe cooperative",
+"country": "France",
+"isin": "FR0010483768",
+"industry": "Banks"
+},
+"CRLA.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel du Languedoc Societe cooperative",
+"country": "France",
+"isin": "FR0010461053",
+"industry": "Banks"
+},
+"CRLO.PA": {
+"name": "Caisse regionale de Credit Agricole Mutuel Loire Haute-Loire - Societe cooperative",
+"country": "France",
+"isin": "FR0000045239",
+"industry": "Banks"
+},
+"CROS.PA": {
+"name": "Crosswood SA",
+"country": "France",
+"isin": "FR0000050395",
+"industry": "Real Estate Development & Services"
+},
+"CRSU.PA": {
+"name": "Caisse Régionale de Crédit Agricole Mutuel Sud Rhône Alpes",
+"country": "France",
+"isin": "FR0000045346",
+"industry": "Banks"
+},
+"CRTO.PA": {
+"name": "Caisse Regionale de Credit Agricole Mutuel de La Touraine et du Poitou Societe Cooperative",
+"country": "France",
+"isin": "FR0000045304",
+"industry": "Banks"
+},
+"CS.PA": {
+"name": "AXA SA",
+"country": "France",
+"isin": "FR0000120628",
+"industry": "Insurance"
+},
+"CVX.PA": {
+"name": "Carvolix S.A.",
+"country": "France",
+"isin": "FR0013333077",
+"industry": "Medical Devices & Supplies"
+},
+"DBG.PA": {
+"name": "Derichebourg SA",
+"country": "France",
+"isin": "FR0000053381",
+"industry": "Commercial Services"
+},
+"DBV.PA": {
+"name": "DBV Technologies S.A.",
+"country": "France",
+"isin": "FR0010417345",
+"industry": "Biotechnology"
+},
+"DEC.PA": {
+"name": "JCDecaux SA",
+"country": "France",
+"isin": "FR0000077919",
+"industry": "Media"
+},
+"DEEZR.PA": {
+"name": "Deezer S.A.",
+"country": "France",
+"isin": "FR001400AYG6",
+"industry": "Entertainment"
+},
+"DG.PA": {
+"name": "Vinci S.A.",
+"country": "France",
+"isin": "FR0000125486",
+"industry": "Construction & Engineering"
+},
+"DIM.PA": {
+"name": "Sartorius Stedim Biotech",
+"country": "France",
+"isin": "FR0013154002",
+"industry": "Life Science Tools"
+},
+"DKUPL.PA": {
+"name": "Dekuple S.A.",
+"country": "France",
+"isin": "FR0000062978",
+"industry": "Media"
+},
+"DPAM.PA": {
+"name": "Les Docks des Petroles d'Ambes -SA",
+"country": "France",
+"isin": "FR0000065260",
+"industry": "Oil, Gas & Fuels"
+},
+"DPT.PA": {
+"name": "S.T. Dupont S.A.",
+"country": "France",
+"isin": "FR0000054199",
+"industry": "Apparel & Luxury Goods"
+},
+"DSY.PA": {
+"name": "Dassault Systemes SE",
+"country": "France",
+"isin": "FR0014003TT8",
+"industry": "Software"
+},
+"EAPI.PA": {
+"name": "Euroapi S.A.",
+"country": "France",
+"isin": "FR0014008VX5",
+"industry": "Pharmaceuticals"
+},
+"EC.PA": {
+"name": "Total Gabon",
+"country": "Gabon",
+"isin": "GA0000121459",
+"industry": "Oil, Gas & Fuels"
+},
+"EDEN.PA": {
+"name": "Edenred SA",
+"country": "France",
+"isin": "FR0010908533",
+"industry": "Payments & Specialty Finance"
+},
+"EGR.PA": {
+"name": "Evergreen SA",
+"country": "France",
+"isin": "FR0000035784",
+"industry": "Capital Markets"
+},
+"EKI.PA": {
+"name": "Ekinops S.a.",
+"country": "France",
+"isin": "FR0011466069",
+"industry": "Networking & Communications Equipment"
+},
+"EL.PA": {
+"name": "EssilorLuxottica Societe anonyme",
+"country": "France",
+"isin": "FR0000121667",
+"industry": "Medical Devices & Supplies"
+},
+"ELEC.PA": {
+"name": "Electricite de Strasbourg Societe Anonyme",
+"country": "France",
+"isin": "FR0000031023",
+"industry": "Power Producers & Renewables"
+},
+"ELIOR.PA": {
+"name": "Elior Group SA",
+"country": "France",
+"isin": "FR0011950732",
+"industry": "Hospitality & Leisure"
+},
+"ELIS.PA": {
+"name": "Elis SA",
+"country": "France",
+"isin": "FR0012435121",
+"industry": "Professional Services"
+},
+"EMEIS.PA": {
+"name": "Emeis SA",
+"country": "France",
+"isin": "FR001400NLM4",
+"industry": "Health Care Providers"
+},
+"EN.PA": {
+"name": "Bouygues SA",
+"country": "France",
+"isin": "FR0000120503",
+"industry": "Construction & Engineering"
+},
+"ENGI.PA": {
+"name": "Engie S.A.",
+"country": "France",
+"isin": "FR0010208488",
+"industry": "Multi-Utilities"
+},
+"ENX.PA": {
+"name": "Euronext N.V.",
+"country": "Netherlands",
+"isin": "NL0006294274",
+"industry": "Capital Markets"
+},
+"EOS.PA": {
+"name": "Acteos S.A.",
+"country": "France",
+"isin": "FR0000076861",
+"industry": "Software"
+},
+"EQS.PA": {
+"name": "Equasens",
+"country": "France",
+"isin": "FR0012882389",
+"industry": "Health Care Technology"
+},
+"ERA.PA": {
+"name": "Eramet S.a.",
+"country": "France",
+"isin": "FR0000131757",
+"industry": "Mining & Metals"
+},
+"ERF.PA": {
+"name": "Eurofins Scientific SE",
+"country": "Luxembourg",
+"isin": "FR0014000MR3",
+"industry": "Life Science Tools"
+},
+"ETL.PA": {
+"name": "Eutelsat Communications",
+"country": "France",
+"isin": "FR0010221234",
+"industry": "Fixed & Integrated Telecom"
+},
+"EXA.PA": {
+"name": "Exail Technologies",
+"country": "France",
+"isin": "FR0000062671",
+"industry": "Aerospace & Defense"
+},
+"EXE.PA": {
+"name": "EXEL Industries SA",
+"country": "France",
+"isin": "FR0004527638",
+"industry": "Machinery"
+},
+"EXENS.PA": {
+"name": "Exosens",
+"country": "France",
+"isin": "FR001400Q9V2",
+"industry": "Aerospace & Defense"
+},
+"EXPL.PA": {
+"name": "EPC Groupe",
+"country": "France",
+"isin": "FR0014003AQ4",
+"industry": "Chemicals"
+},
+"FDE.PA": {
+"name": "La Française de l'Energie S.A.",
+"country": "France",
+"isin": "FR0013030152",
+"industry": "Oil, Gas & Fuels"
+},
+"FDJU.PA": {
+"name": "FDJ United",
+"country": "France",
+"isin": "FR0013451333",
+"industry": "Hospitality & Leisure"
+},
+"FGA.PA": {
+"name": "Figeac Aero Societe Anonyme",
+"country": "France",
+"isin": "FR0011665280",
+"industry": "Aerospace & Defense"
+},
+"FGR.PA": {
+"name": "Eiffage SA",
+"country": "France",
+"isin": "FR0000130452",
+"industry": "Construction & Engineering"
+},
+"FII.PA": {
+"name": "Lisi S.A.",
+"country": "France",
+"isin": "FR0000050353",
+"industry": "Aerospace & Defense"
+},
+"FINM.PA": {
+"name": "Financiere Marjos SA",
+"country": "France",
+"isin": "FR0000060824",
+"industry": "Conglomerates"
+},
+"FIPP.PA": {
+"name": "FIPP S.a.",
+"country": "France",
+"isin": "FR0000038184",
+"industry": "Real Estate Development & Services"
+},
+"FMONC.PA": {
+"name": "Financière Moncey",
+"country": "France",
+"isin": "FR001400SU99",
+"industry": null
+},
+"FNAC.PA": {
+"name": "Fnac Darty SA",
+"country": "France",
+"isin": "FR0011476928",
+"industry": "Specialty Retail"
+},
+"FORE.PA": {
+"name": "La Forestiere Equatoriale SA",
+"country": "Ivory Coast",
+"isin": "CI0000053161",
+"industry": "Rail & Road Transport"
+},
+"FPG.PA": {
+"name": "Union Technologies Informatique Group S.A.",
+"country": "France",
+"isin": "FR0000074197",
+"industry": "IT Services"
+},
+"FR.PA": {
+"name": "Valeo SE",
+"country": "France",
+"isin": "FR0013176526",
+"industry": "Auto Parts"
+},
+"FREY.PA": {
+"name": "Frey SA",
+"country": "France",
+"isin": "FR0010588079",
+"industry": "Retail REITs"
+},
+"FRVIA.PA": {
+"name": "Forvia SE",
+"country": "France",
+"isin": "FR0000121147",
+"industry": "Auto Parts"
+},
+"FSDV.PA": {
+"name": "FSDV Société anonyme",
+"country": "France",
+"isin": "FR0000031973",
+"industry": "Real Estate Development & Services"
+},
+"GAM.PA": {
+"name": "Gaumont SA",
+"country": "France",
+"isin": "FR0000034894",
+"industry": "Entertainment"
+},
+"GBT.PA": {
+"name": "Guerbet SA",
+"country": "France",
+"isin": "FR0000032526",
+"industry": "Health Care Technology"
+},
+"GDS.PA": {
+"name": "Ramsay Générale de Santé S.A.",
+"country": "France",
+"isin": "FR0000044471",
+"industry": "Health Care Providers"
+},
+"GEA.PA": {
+"name": "Grenobloise d'Electronique et d'Automatismes Societe Anonyme",
+"country": "France",
+"isin": "FR0000053035",
+"industry": "Commercial Services"
+},
+"GET.PA": {
+"name": "Getlink SE",
+"country": "France",
+"isin": "FR0010533075",
+"industry": "Rail & Road Transport"
+},
+"GFC.PA": {
+"name": "Gecina SA",
+"country": "France",
+"isin": "FR0010040865",
+"industry": "Office REITs"
+},
+"GJAJ.PA": {
+"name": "Groupe JAJ",
+"country": "France",
+"isin": "FR0004010338",
+"industry": "Apparel & Luxury Goods"
+},
+"GLE.PA": {
+"name": "Société Générale S.A.",
+"country": "France",
+"isin": "FR0000130809",
+"industry": "Banks"
+},
+"GLO.PA": {
+"name": "GL Events SA",
+"country": "France",
+"isin": "FR0000066672",
+"industry": "Professional Services"
+},
+"GNFT.PA": {
+"name": "Genfit SA",
+"country": "France",
+"isin": "FR0004163111",
+"industry": "Biotechnology"
+},
+"GPE.PA": {
+"name": "Groupe Pizzorno Environnement",
+"country": "France",
+"isin": "FR0010214064",
+"industry": "Commercial Services"
+},
+"GRVO.PA": {
+"name": "Graines Voltz S.A.",
+"country": "France",
+"isin": "FR0000065971",
+"industry": "Chemicals"
+},
+"GTT.PA": {
+"name": "Gaztransport & Technigaz SA",
+"country": "France",
+"isin": "FR0011726835",
+"industry": "Oilfield Services & Equipment"
+},
+"GUI.PA": {
+"name": "Guillemot Corporation S.A.",
+"country": "France",
+"isin": "FR0000066722",
+"industry": "Computers & Hardware"
+},
+"HCO.PA": {
+"name": "High Co. SA",
+"country": "France",
+"isin": "FR0000054231",
+"industry": "Media"
+},
+"HDF.PA": {
+"name": "Hydrogène de France S.A.",
+"country": "France",
+"isin": "FR0014003VY4",
+"industry": "Power Producers & Renewables"
+},
+"HDP.PA": {
+"name": "Les Hotels de Paris SA",
+"country": "France",
+"isin": "FR0004165801",
+"industry": "Hospitality & Leisure"
+},
+"HO.PA": {
+"name": "Thales S.A.",
+"country": "France",
+"isin": "FR0000121329",
+"industry": "Aerospace & Defense"
+},
+"IAM.PA": {
+"name": "Itissalat Al-Maghrib (IAM) S.A.",
+"country": "Morocco",
+"isin": "MA0000011488",
+"industry": "Fixed & Integrated Telecom"
+},
+"ICAD.PA": {
+"name": "Icade SA",
+"country": "France",
+"isin": "FR0000035081",
+"industry": "Diversified REITs"
+},
+"IDIP.PA": {
+"name": "IDI",
+"country": "France",
+"isin": "FR0000051393",
+"industry": "Capital Markets"
+},
+"IDL.PA": {
+"name": "ID Logistics Group SA",
+"country": "France",
+"isin": "FR0010929125",
+"industry": "Freight & Logistics"
+},
+"IMDA.PA": {
+"name": "Immobiliere Dassault SA",
+"country": "France",
+"isin": "FR0000033243",
+"industry": "Diversified REITs"
+},
+"INEA.PA": {
+"name": "Fonciere Inea S.A.",
+"country": "France",
+"isin": "FR0010341032",
+"industry": "Office REITs"
+},
+"INF.PA": {
+"name": "Infotel SA",
+"country": "France",
+"isin": "FR0000071797",
+"industry": "IT Services"
+},
+"IPH.PA": {
+"name": "Innate Pharma",
+"country": "France",
+"isin": "FR0010331421",
+"industry": "Biotechnology"
+},
+"IPN.PA": {
+"name": "Ipsen S.A.",
+"country": "France",
+"isin": "FR0010259150",
+"industry": "Pharmaceuticals"
+},
+"IPS.PA": {
+"name": "Ipsos SA",
+"country": "France",
+"isin": "FR0000073298",
+"industry": "Professional Services"
+},
+"ITP.PA": {
+"name": "Interparfums",
+"country": "France",
+"isin": "FR0004024222",
+"industry": "Personal Care"
+},
+"IVA.PA": {
+"name": "Inventiva S.A.",
+"country": "France",
+"isin": "FR0013233012",
+"industry": "Biotechnology"
+},
+"JBOG.PA": {
+"name": "Jacques Bogart S.A.",
+"country": "France",
+"isin": "FR0012872141",
+"industry": "Personal Care"
+},
+"JCQ.PA": {
+"name": "Jacquet Metals SA",
+"country": "France",
+"isin": "FR0000033904",
+"industry": "Mining & Metals"
+},
+"KER.PA": {
+"name": "Kering SA",
+"country": "France",
+"isin": "FR0000121485",
+"industry": "Apparel & Luxury Goods"
+},
+"KOF.PA": {
+"name": "Kaufman & Broad S.A.",
+"country": "France",
+"isin": "FR0004007813",
+"industry": "Household Durables"
+},
+"LACR.PA": {
+"name": "LACROIX Group SA",
+"country": "France",
+"isin": "FR0000066607",
+"industry": "Electronic Components & Instruments"
+},
+"LAES.PA": {
+"name": "SEALSQ Corp",
+"country": "Switzerland",
+"isin": "VGG794831062",
+"industry": "Semiconductors & Chip Equipment"
+},
+"LAT.PA": {
+"name": "Latecoere S.A.",
+"country": "France",
+"isin": "FR001400JY13",
+"industry": "Aerospace & Defense"
+},
+"LBIRD.PA": {
+"name": "Lumibird SA",
+"country": "France",
+"isin": "FR0000038242",
+"industry": "Electronic Components & Instruments"
+},
+"LEBL.PA": {
+"name": "Fonciere 7 investissement Societe Anonyme",
+"country": "France",
+"isin": "FR0000065930",
+"industry": "Household Durables"
+},
+"LI.PA": {
+"name": "Klépierre S.A.",
+"country": "France",
+"isin": "FR0000121964",
+"industry": "Retail REITs"
+},
+"LIN.PA": {
+"name": "Linedata Services SA",
+"country": "France",
+"isin": "FR0004156297",
+"industry": "Software"
+},
+"LNA.PA": {
+"name": "LNA Sante SA",
+"country": "France",
+"isin": "FR0004170017",
+"industry": "Health Care Providers"
+},
+"LOCAL.PA": {
+"name": "Solocal Group S.A.",
+"country": "France",
+"isin": "FR001400SA10",
+"industry": "Media"
+},
+"LOUP.PA": {
+"name": "L.D.C. S.A.",
+"country": "France",
+"isin": "FR001400SF56",
+"industry": "Food Products"
+},
+"LPE.PA": {
+"name": "Laurent-Perrier SA",
+"country": "France",
+"isin": "FR0006864484",
+"industry": "Beverages"
+},
+"LR.PA": {
+"name": "Legrand SA",
+"country": "France",
+"isin": "FR0010307819",
+"industry": "Electrical Equipment"
+},
+"LSS.PA": {
+"name": "Lectra SA",
+"country": "France",
+"isin": "FR0000065484",
+"industry": "Software"
+},
+"LTA.PA": {
+"name": "Altamir",
+"country": "France",
+"isin": "FR0000053837",
+"industry": "Capital Markets"
+},
+"MAAT.PA": {
+"name": "MaaT Pharma S.A.",
+"country": "France",
+"isin": "FR0012634822",
+"industry": "Biotechnology"
+},
+"MALT.PA": {
+"name": "Malteries Franco-Belges",
+"country": "France",
+"isin": "FR0000030074",
+"industry": "Beverages"
+},
+"MAU.PA": {
+"name": "Etablissements Maurel & Prom SA",
+"country": "France",
+"isin": "FR0000051070",
+"industry": "Oil, Gas & Fuels"
+},
+"MBWS.PA": {
+"name": "Marie Brizard Wine & Spirits SA",
+"country": "France",
+"isin": "FR0000060873",
+"industry": "Beverages"
+},
+"MC.PA": {
+"name": "LVMH Moët Hennessy - Louis Vuitton, Societe Europeenne",
+"country": "France",
+"isin": "FR0000121014",
+"industry": "Apparel & Luxury Goods"
+},
+"MDM.PA": {
+"name": "Maisons du Monde SA",
+"country": "France",
+"isin": "FR0013153541",
+"industry": "Specialty Retail"
+},
+"MEDCL.PA": {
+"name": "MedinCell S.A.",
+"country": "France",
+"isin": "FR0004065605",
+"industry": "Biotechnology"
+},
+"MEMS.PA": {
+"name": "Memscap, S.a.",
+"country": "France",
+"isin": "FR0010298620",
+"industry": "Semiconductors & Chip Equipment"
+},
+"MERY.PA": {
+"name": "Mercialys SA",
+"country": "France",
+"isin": "FR0010241638",
+"industry": "Retail REITs"
+},
+"MF.PA": {
+"name": "Wendel",
+"country": "France",
+"isin": "FR0000121204",
+"industry": "Capital Markets"
+},
+"MHM.PA": {
+"name": "MHM Corporate",
+"country": "France",
+"isin": "FR001400IE67",
+"industry": "Hospitality & Leisure"
+},
+"ML.PA": {
+"name": "Compagnie Generale des Etablissements Michelin Societe en commandite par actions",
+"country": "France",
+"isin": "FR001400AJ45",
+"industry": "Auto Parts"
+},
+"MLACT.PA": {
+"name": "Activium Group SAS",
+"country": "France",
+"isin": "FR0010979377",
+"industry": "Computers & Hardware"
+},
+"MLAEM.PA": {
+"name": "Ashler et Manson SA",
+"country": "France",
+"isin": "FR0012968485",
+"industry": "Insurance"
+},
+"MLAPX.PA": {
+"name": "APEX CRITICAL METALS CORP",
+"country": null,
+"isin": "CA03753D1042",
+"industry": null
+},
+"MLARD.PA": {
+"name": "Ardoin ST Amand A",
+"country": "France",
+"isin": "FR0005057635",
+"industry": "Specialty Retail"
+},
+"MLAZR.PA": {
+"name": "The Azur Selection S.A.",
+"country": "Greece",
+"isin": "GRS528003007",
+"industry": "Hospitality & Leisure"
+},
+"MLBON.PA": {
+"name": "BONYF NV",
+"country": null,
+"isin": "BE6333353298",
+"industry": null
+},
+"MLBSP.PA": {
+"name": "Blue Shark Power System",
+"country": "France",
+"isin": "FR0013340973",
+"industry": "Power Producers & Renewables"
+},
+"MLCAC.PA": {
+"name": "Lombard et Medot SA",
+"country": "France",
+"isin": "FR0006205019",
+"industry": "Beverages"
+},
+"MLCFD.PA": {
+"name": "Compagnie de Chemins de Fer Departementaux Societe Anonyme",
+"country": "France",
+"isin": "FR0000037871",
+"industry": "Rail & Road Transport"
+},
+"MLCLP.PA": {
+"name": "Colipays, S.A.",
+"country": "France",
+"isin": "FR0010959684",
+"industry": "General & Online Retail"
+},
+"MLCMB.PA": {
+"name": "Compagnie Du Mont-Blanc",
+"country": "France",
+"isin": "FR0000060428",
+"industry": "Hospitality & Leisure"
+},
+"MLEDR.PA": {
+"name": "Compagnie des Eaux de Royan",
+"country": "France",
+"isin": "FR0007200100",
+"industry": "Water Utilities"
+},
+"MLFNP.PA": {
+"name": "FNP Technologies SA",
+"country": "France",
+"isin": "FR0013230067",
+"industry": "Software"
+},
+"MLFTI.PA": {
+"name": "France Tourisme Immobilier SA",
+"country": "France",
+"isin": "FR0010823724",
+"industry": "Real Estate Development & Services"
+},
+"MLFXO.PA": {
+"name": "Finaxo Environnement Societe Anonyme",
+"country": "France",
+"isin": "FR0010487272",
+"industry": "Commercial Services"
+},
+"MLGAI.PA": {
+"name": "Grande Armee Investissement S.A.",
+"country": "France",
+"isin": "FR0000053415",
+"industry": null
+},
+"MLGAL.PA": {
+"name": "Galeo Concept SA",
+"country": "France",
+"isin": "FR0011100759",
+"industry": "Personal Care"
+},
+"MLHBB.PA": {
+"name": "Financiere Hoche Bains-Les-Bains SA",
+"country": "France",
+"isin": "FR0000051302",
+"industry": "Capital Markets"
+},
+"MLHBP.PA": {
+"name": "HOTELES BESTPRICE SA",
+"country": null,
+"isin": "ES0105664009",
+"industry": null
+},
+"MLHK.PA": {
+"name": "H&K AG",
+"country": "Germany",
+"isin": "DE000A11Q133",
+"industry": "Aerospace & Defense"
+},
+"MLIDS.PA": {
+"name": "IDS France SAS",
+"country": "France",
+"isin": "FR0000079691",
+"industry": "Software"
+},
+"MLIML.PA": {
+"name": "ImAlliance SA",
+"country": "France",
+"isin": "FR0010086371",
+"industry": "Fixed & Integrated Telecom"
+},
+"MLIMP.PA": {
+"name": "Imprimerie Chirat Societe Anonyme",
+"country": "France",
+"isin": "FR0000065773",
+"industry": "Media"
+},
+"MLLAB.PA": {
+"name": "Media Lab S.p.A.",
+"country": "Italy",
+"isin": "IT0005324105",
+"industry": "Health Care Technology"
+},
+"MLLCB.PA": {
+"name": "Les Constructeurs du Bois S.A.",
+"country": "France",
+"isin": "FR00140007I9",
+"industry": "Real Estate Development & Services"
+},
+"MLLOI.PA": {
+"name": "Locasystem International SA",
+"country": "France",
+"isin": "FR0004155208",
+"industry": "IT Services"
+},
+"MLMTP.PA": {
+"name": "MONTEPINO LOGISTICA SL",
+"country": null,
+"isin": "ES0105549002",
+"industry": null
+},
+"MLNMA.PA": {
+"name": "Nicolas Miguet et Associes SA",
+"country": "France",
+"isin": "FR0010500363",
+"industry": "Capital Markets"
+},
+"MLNOV.PA": {
+"name": "Novatech Industries",
+"country": "France",
+"isin": "FR0000185464",
+"industry": "Electronic Components & Instruments"
+},
+"MLOCT.PA": {
+"name": "Octopus Biosafety SA",
+"country": "France",
+"isin": "FR0013310281",
+"industry": "Machinery"
+},
+"MLODT.PA": {
+"name": "Odiot S.A.",
+"country": "France",
+"isin": "FR0014010DV3",
+"industry": "Apparel & Luxury Goods"
+},
+"MLONL.PA": {
+"name": "Onlineformapro S.A.",
+"country": "France",
+"isin": "FR0004174712",
+"industry": "Software"
+},
+"MLPHO.PA": {
+"name": "Photonike Capital SA",
+"country": "Belgium",
+"isin": "BE0948608451",
+"industry": "Capital Markets"
+},
+"MLPRX.PA": {
+"name": "Parx Materials N.V.",
+"country": "Netherlands",
+"isin": "NL0012650535",
+"industry": "Chemicals"
+},
+"MLPTZ.PA": {
+"name": "PYRATZ CORP",
+"country": "France",
+"isin": "FR0013371507",
+"industry": "Pharmaceuticals"
+},
+"MLROT.PA": {
+"name": "ROTH MIONS SAS",
+"country": null,
+"isin": "FR001400EA65",
+"industry": null
+},
+"MLSDN.PA": {
+"name": "La Savonnerie De Nyons",
+"country": "France",
+"isin": "FR0013155975",
+"industry": "Household Products"
+},
+"MLSML.PA": {
+"name": "Smalto Holding SA",
+"country": "France",
+"isin": "FR0011131788",
+"industry": "Apparel & Luxury Goods"
+},
+"MLSRP.PA": {
+"name": "Speed Rabbit Pizza SA",
+"country": "France",
+"isin": "FR0000054371",
+"industry": "Hospitality & Leisure"
+},
+"MLSTR.PA": {
+"name": "Streit Mecanique SA",
+"country": "France",
+"isin": "FR0000063976",
+"industry": "Auto Parts"
+},
+"MLUMG.PA": {
+"name": "Umalis Group",
+"country": "France",
+"isin": "FR0011776889",
+"industry": "Professional Services"
+},
+"MLVIN.PA": {
+"name": "Fonciere Vindi Societe Anonyme",
+"country": "France",
+"isin": "FR0011605617",
+"industry": "Real Estate Development & Services"
+},
+"MLWEA.PA": {
+"name": "Weaccess Group, Societe Anonyme",
+"country": "France",
+"isin": "FR0010688465",
+"industry": "Fixed & Integrated Telecom"
+},
+"MLWEY.PA": {
+"name": "Weya SA",
+"country": "France",
+"isin": "FR0010768770",
+"industry": "Building Products"
+},
+"MLZAM.PA": {
+"name": "ZCCM Investments Holdings Plc",
+"country": "Zambia",
+"isin": "ZM0000000037",
+"industry": "Mining & Metals"
+},
+"MMB.PA": {
+"name": "Lagardere SA",
+"country": "France",
+"isin": "FR0000130213",
+"industry": "Hospitality & Leisure"
+},
+"MMT.PA": {
+"name": "Metropole Television S.A.",
+"country": "France",
+"isin": "FR0000053225",
+"industry": "Media"
+},
+"MRN.PA": {
+"name": "Mersen SA",
+"country": "France",
+"isin": "FR0000039620",
+"industry": "Electrical Equipment"
+},
+"MTU.PA": {
+"name": "Manitou BF SA",
+"country": "France",
+"isin": "FR0000038606",
+"industry": "Machinery"
+},
+"NACON.PA": {
+"name": "Nacon S.A.",
+"country": "France",
+"isin": "FR0013482791",
+"industry": "Entertainment"
+},
+"NAE.PA": {
+"name": "North Atlantic Energies",
+"country": "France",
+"isin": "FR0000120669",
+"industry": "Oil, Gas & Fuels"
+},
+"NANO.PA": {
+"name": "Nanobiotix S.A.",
+"country": "France",
+"isin": "FR0011341205",
+"industry": "Biotechnology"
+},
+"NEX.PA": {
+"name": "Nexans S.A.",
+"country": "France",
+"isin": "FR0000044448",
+"industry": "Electrical Equipment"
+},
+"NK.PA": {
+"name": "Imerys S.A.",
+"country": "France",
+"isin": "FR0000120859",
+"industry": "Building Materials"
+},
+"NRG.PA": {
+"name": "NRJ Group SA",
+"country": "France",
+"isin": "FR0000121691",
+"industry": "Media"
+},
+"NRO.PA": {
+"name": "Neurones S.A.",
+"country": "France",
+"isin": "FR0004050250",
+"industry": "IT Services"
+},
+"NXI.PA": {
+"name": "Nexity SA",
+"country": "France",
+"isin": "FR0010112524",
+"industry": "Real Estate Development & Services"
+},
+"ODET.PA": {
+"name": "Compagnie de l'Odet",
+"country": "France",
+"isin": "FR0000062234",
+"industry": "Capital Markets"
+},
+"OLG.PA": {
+"name": "Olympique Lyonnais Groupe S.A.",
+"country": "France",
+"isin": "FR0010428771",
+"industry": "Entertainment"
+},
+"OPM.PA": {
+"name": "Opmobility",
+"country": "France",
+"isin": "FR0000124570",
+"industry": "Auto Parts"
+},
+"OR.PA": {
+"name": "L'Oreal S.A.",
+"country": "France",
+"isin": "FR0000120321",
+"industry": "Personal Care"
+},
+"ORA.PA": {
+"name": "Orange S.A.",
+"country": "France",
+"isin": "FR0000133308",
+"industry": "Fixed & Integrated Telecom"
+},
+"OREGE.PA": {
+"name": "Orege Societe Anonyme",
+"country": "France",
+"isin": "FR0010609206",
+"industry": "Commercial Services"
+},
+"ORIA.PA": {
+"name": "Fiducial Real Estate SA",
+"country": "France",
+"isin": "FR0000060535",
+"industry": "Real Estate Development & Services"
+},
+"OSE.PA": {
+"name": "OSE Immunotherapeutics SA",
+"country": "France",
+"isin": "FR0012127173",
+"industry": "Biotechnology"
+},
+"OVH.PA": {
+"name": "OVH Groupe SA",
+"country": "France",
+"isin": "FR0014005HJ9",
+"industry": "IT Services"
+},
+"PAR.PA": {
+"name": "Paref SA",
+"country": "France",
+"isin": "FR0010263202",
+"industry": "Office REITs"
+},
+"PARP.PA": {
+"name": "Groupe Partouche SA",
+"country": "France",
+"isin": "FR0012612646",
+"industry": "Hospitality & Leisure"
+},
+"PARRO.PA": {
+"name": "Parrot S.A.",
+"country": "France",
+"isin": "FR0004038263",
+"industry": "Networking & Communications Equipment"
+},
+"PAT.PA": {
+"name": "Patrimoine et Commerce SA",
+"country": "France",
+"isin": "FR0011027135",
+"industry": "Retail REITs"
+},
+"PEUG.PA": {
+"name": "Peugeot Invest Societe anonyme",
+"country": "France",
+"isin": "FR0000064784",
+"industry": "Capital Markets"
+},
+"PIG.PA": {
+"name": "Haulotte Group SA",
+"country": "France",
+"isin": "FR0000066755",
+"industry": "Machinery"
+},
+"PLNW.PA": {
+"name": "Planisware SA",
+"country": "France",
+"isin": "FR001400PFU4",
+"industry": "Software"
+},
+"PLX.PA": {
+"name": "Pluxee NV",
+"country": "France",
+"isin": "NL0015001W49",
+"industry": "IT Services"
+},
+"POMRY.PA": {
+"name": "Maison Pommery & Associes",
+"country": "France",
+"isin": "FR0000062796",
+"industry": "Beverages"
+},
+"POXEL.PA": {
+"name": "Poxel S.A.",
+"country": "France",
+"isin": "FR0012432516",
+"industry": "Biotechnology"
+},
+"PRC.PA": {
+"name": "Artmarket.com",
+"country": "France",
+"isin": "FR0000074783",
+"industry": "Internet Media & Services"
+},
+"PROAC.PA": {
+"name": "Proactis SA",
+"country": "France",
+"isin": "FR0004052561",
+"industry": "Software"
+},
+"PUB.PA": {
+"name": "Publicis Groupe S.A.",
+"country": "France",
+"isin": "FR0000130577",
+"industry": "Media"
+},
+"QDT.PA": {
+"name": "Quadient S.A.",
+"country": "France",
+"isin": "FR0000120560",
+"industry": "Software"
+},
+"RBO.PA": {
+"name": "Roche Bobois SA",
+"country": "France",
+"isin": "FR0013344173",
+"industry": "Household Durables"
+},
+"RBT.PA": {
+"name": "Robertet SA",
+"country": "France",
+"isin": "FR0000039091",
+"industry": "Chemicals"
+},
+"RCO.PA": {
+"name": "Remy Cointreau SA",
+"country": "France",
+"isin": "FR0000130395",
+"industry": "Beverages"
+},
+"RF.PA": {
+"name": "Eurazeo SE",
+"country": "France",
+"isin": "FR0000121121",
+"industry": "Capital Markets"
+},
+"RI.PA": {
+"name": "Pernod Ricard SA",
+"country": "France",
+"isin": "FR0000120693",
+"industry": "Beverages"
+},
+"RMS.PA": {
+"name": "Hermes International Societe en commandite par actions",
+"country": "France",
+"isin": "FR0000052292",
+"industry": "Apparel & Luxury Goods"
+},
+"RNO.PA": {
+"name": "Renault SA",
+"country": "France",
+"isin": "FR0000131906",
+"industry": "Automobiles"
+},
+"RUI.PA": {
+"name": "Rubis",
+"country": "France",
+"isin": "FR0013269123",
+"industry": "Gas Utilities"
+},
+"RXL.PA": {
+"name": "Rexel S.A.",
+"country": "France",
+"isin": "FR0010451203",
+"industry": "Industrial Distribution & Rental"
+},
+"S30.PA": {
+"name": "Solutions 30 SE",
+"country": "Luxembourg",
+"isin": "FR0013379484",
+"industry": "IT Services"
+},
+"SABE.PA": {
+"name": "Saint Jean Groupe Societe anonyme",
+"country": "France",
+"isin": "FR0000060121",
+"industry": "Food Products"
+},
+"SAF.PA": {
+"name": "Safran SA",
+"country": "France",
+"isin": "FR0000073272",
+"industry": "Aerospace & Defense"
+},
+"SAMS.PA": {
+"name": "Samse SA",
+"country": "France",
+"isin": "FR0000060071",
+"industry": "Industrial Distribution & Rental"
+},
+"SAN.PA": {
+"name": "Sanofi",
+"country": "France",
+"isin": "FR0000120578",
+"industry": "Pharmaceuticals"
+},
+"SAVE.PA": {
+"name": "Savencia SA",
+"country": "France",
+"isin": "FR0000120107",
+"industry": "Food Products"
+},
+"SBT.PA": {
+"name": "Oeneo SA",
+"country": "France",
+"isin": "FR0000052680",
+"industry": "Beverages"
+},
+"SCHP.PA": {
+"name": "Seche Environnement SA",
+"country": "France",
+"isin": "FR0000039109",
+"industry": "Commercial Services"
+},
+"SCR.PA": {
+"name": "SCOR Se",
+"country": "France",
+"isin": "FR0010411983",
+"industry": "Insurance"
+},
+"SDG.PA": {
+"name": "Synergie SE",
+"country": "France",
+"isin": "FR0000032658",
+"industry": "Professional Services"
+},
+"SELER.PA": {
+"name": "Selectirente",
+"country": "France",
+"isin": "FR0004175842",
+"industry": "Retail REITs"
+},
+"SESG.PA": {
+"name": "Ses S.a.",
+"country": "Luxembourg",
+"isin": "LU0088087324",
+"industry": "Media"
+},
+"SFCA.PA": {
+"name": "Societe Francaise de Casinos Societe Anonyme",
+"country": "France",
+"isin": "FR0010209809",
+"industry": "Hospitality & Leisure"
+},
+"SFPI.PA": {
+"name": "Groupe SFPI SA",
+"country": "France",
+"isin": "FR0004155000",
+"industry": "Machinery"
+},
+"SGO.PA": {
+"name": "Compagnie de Saint-Gobain S.A.",
+"country": "France",
+"isin": "FR0000125007",
+"industry": "Building Products"
+},
+"SIGHT.PA": {
+"name": "GenSight Biologics S.A.",
+"country": "France",
+"isin": "FR0013183985",
+"industry": "Biotechnology"
+},
+"SK.PA": {
+"name": "SEB S.A. Actions Port. EO 1",
+"country": "France",
+"isin": "FR0000121709",
+"industry": "Household Durables"
+},
+"SMCP.PA": {
+"name": "SMCP S.a.",
+"country": "France",
+"isin": "FR0013214145",
+"industry": "Apparel & Luxury Goods"
+},
+"SOI.PA": {
+"name": "Soitec S.A.",
+"country": "France",
+"isin": "FR0013227113",
+"industry": "Semiconductors & Chip Equipment"
+},
+"SOP.PA": {
+"name": "Sopra Steria Group SA",
+"country": "France",
+"isin": "FR0000050809",
+"industry": "IT Services"
+},
+"SPEL.PA": {
+"name": "Fonciere Volta",
+"country": "France",
+"isin": "FR0000053944",
+"industry": "Real Estate Development & Services"
+},
+"SPIE.PA": {
+"name": "SPIE S.a.",
+"country": "France",
+"isin": "FR0012757854",
+"industry": "Construction & Engineering"
+},
+"SRP.PA": {
+"name": "SRP Groupe S.A.",
+"country": "France",
+"isin": "FR0013006558",
+"industry": "General & Online Retail"
+},
+"STF.PA": {
+"name": "STEF S.a.",
+"country": "France",
+"isin": "FR0000064271",
+"industry": "Freight & Logistics"
+},
+"STLAP.PA": {
+"name": "Stellantis N.V.",
+"country": "Netherlands",
+"isin": "NL00150001Q9",
+"industry": "Automobiles"
+},
+"STMPA.PA": {
+"name": "STMicroelectronics N.V.",
+"country": "Netherlands",
+"isin": "NL0000226223",
+"industry": "Semiconductors & Chip Equipment"
+},
+"SU.PA": {
+"name": "Schneider Electric S.E.",
+"country": "France",
+"isin": "FR0000121972",
+"industry": "Electrical Equipment"
+},
+"SW.PA": {
+"name": "Sodexo S.A.",
+"country": "France",
+"isin": "FR0000121220",
+"industry": "Professional Services"
+},
+"SWP.PA": {
+"name": "Sword Group S.E.",
+"country": "Luxembourg",
+"isin": "FR0004180578",
+"industry": "IT Services"
+},
+"TBSO.PA": {
+"name": "TBSO",
+"country": "France",
+"isin": "FR0000063307",
+"industry": "Real Estate Development & Services"
+},
+"TE.PA": {
+"name": "Technip Energies N.V.",
+"country": "France",
+"isin": "NL0014559478",
+"industry": "Oilfield Services & Equipment"
+},
+"TEP.PA": {
+"name": "Teleperformance SE",
+"country": "France",
+"isin": "FR0000051807",
+"industry": "Professional Services"
+},
+"TFF.PA": {
+"name": "TFF Group",
+"country": "France",
+"isin": "FR0013295789",
+"industry": "Packaging"
+},
+"TFI.PA": {
+"name": "Télévision Française 1 S.A.",
+"country": "France",
+"isin": "FR0000054900",
+"industry": "Media"
+},
+"THEP.PA": {
+"name": "Thermador Groupe SA",
+"country": "France",
+"isin": "FR0013333432",
+"industry": "Industrial Distribution & Rental"
+},
+"TKO.PA": {
+"name": "Tikehau Capital",
+"country": "France",
+"isin": "FR0013230612",
+"industry": "Capital Markets"
+},
+"TNG.PA": {
+"name": "Transgene SA",
+"country": "France",
+"isin": "FR0005175080",
+"industry": "Biotechnology"
+},
+"TRI.PA": {
+"name": "Trigano S.A.",
+"country": "France",
+"isin": "FR0005691656",
+"industry": "Automobiles"
+},
+"TTE.PA": {
+"name": "TotalEnergies SE",
+"country": "France",
+"isin": "FR0000120271",
+"industry": "Oil, Gas & Fuels"
+},
+"TVRB.PA": {
+"name": "Téléverbier S.A.",
+"country": "Switzerland",
+"isin": "CH0008175645",
+"industry": "Hospitality & Leisure"
+},
+"UBI.PA": {
+"name": "Ubisoft Entertainment SA",
+"country": "France",
+"isin": "FR0000054470",
+"industry": "Entertainment"
+},
+"URW.PA": {
+"name": "Unibail-Rodamco-Westfield SE",
+"country": "France",
+"isin": "FR0013326246",
+"industry": "Diversified REITs"
+},
+"VAC.PA": {
+"name": "Pierre et Vacances SA",
+"country": "France",
+"isin": "FR0000073041",
+"industry": "Hospitality & Leisure"
+},
+"VCT.PA": {
+"name": "Vicat SA",
+"country": "France",
+"isin": "FR0000031775",
+"industry": "Building Materials"
+},
+"VETO.PA": {
+"name": "Vetoquinol SA",
+"country": "France",
+"isin": "FR0004186856",
+"industry": "Pharmaceuticals"
+},
+"VIE.PA": {
+"name": "Veolia Environnement",
+"country": "France",
+"isin": "FR0000124141",
+"industry": "Multi-Utilities"
+},
+"VIL.PA": {
+"name": "VIEL & Cie, societe anonyme",
+"country": "France",
+"isin": "FR0000050049",
+"industry": "Capital Markets"
+},
+"VIRI.PA": {
+"name": "Viridien",
+"country": "France",
+"isin": "FR001400PVN6",
+"industry": "Oilfield Services & Equipment"
+},
+"VIRP.PA": {
+"name": "Virbac SA",
+"country": "France",
+"isin": "FR0000031577",
+"industry": "Pharmaceuticals"
+},
+"VIV.PA": {
+"name": "Vivendi SE",
+"country": "France",
+"isin": "FR0000127771",
+"industry": "Media"
+},
+"VK.PA": {
+"name": "Vallourec S.A.",
+"country": "France",
+"isin": "FR0013506730",
+"industry": "Mining & Metals"
+},
+"VLA.PA": {
+"name": "Valneva SE",
+"country": "France",
+"isin": "FR0004056851",
+"industry": "Biotechnology"
+},
+"VLTSA.PA": {
+"name": "Voltalia SA",
+"country": "France",
+"isin": "FR0011995588",
+"industry": "Power Producers & Renewables"
+},
+"VMX.PA": {
+"name": "Verimatrix Societe anonyme",
+"country": "France",
+"isin": "FR0010291245",
+"industry": "Software"
+},
+"VRLA.PA": {
+"name": "Verallia Societe Anonyme",
+"country": "France",
+"isin": "FR0013447729",
+"industry": "Packaging"
+},
+"VTR.PA": {
+"name": "Vitura",
+"country": "France",
+"isin": "FR0010309096",
+"industry": "Office REITs"
+},
+"VU.PA": {
+"name": "VusionGroup",
+"country": "France",
+"isin": "FR0010282822",
+"industry": "Electronic Components & Instruments"
+},
+"WAGA.PA": {
+"name": "Waga Energy S.A.",
+"country": "France",
+"isin": "FR0012532810",
+"industry": "Machinery"
+},
+"WAVE.PA": {
+"name": "Wavestone SA",
+"country": "France",
+"isin": "FR0013357621",
+"industry": "IT Services"
+},
+"WLN.PA": {
+"name": "Worldline SA",
+"country": "France",
+"isin": "FR00140182K6",
+"industry": "Software"
+},
+"XFAB.PA": {
+"name": "X-FAB Silicon Foundries SE",
+"country": "Belgium",
+"isin": "BE0974310428",
+"industry": "Semiconductors & Chip Equipment"
+},
+"YOUNI.PA": {
+"name": "YOUNITED FINANCIAL",
+"country": null,
+"isin": "FR001401C6M2",
+"industry": null
+}
+}
+}

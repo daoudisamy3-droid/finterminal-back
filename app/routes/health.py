@@ -169,6 +169,7 @@ from app.db.models import (
     MacroRegimeStress,
     OfrObservation,
     PresentedStatements,
+    SectorConstituentSnapshot,
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
@@ -329,6 +330,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.
     "ofr_observations": OfrObservation.checked_on,
+    # Secteurs France (P30 étape 2) : la SÉANCE capturée, jamais l'heure du
+    # passage — un jour férié de Paris n'écrit rien et ne rajeunit rien. Entré
+    # EN MÊME TEMPS que la table et son job.
+    "sector_constituent_snapshot": SectorConstituentSnapshot.session_date,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

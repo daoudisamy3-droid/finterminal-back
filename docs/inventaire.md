@@ -8,8 +8,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Routes HTTP | 179 |
 | Outils MCP (`list_tools()`) | 156 |
 | Modules de `app/services/` | 216 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 26 |
-| Tables (`app/db/models.py`) | 54 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 27 |
+| Tables (`app/db/models.py`) | 55 |
 | Modules sans fiche de décision (`docs/*.md`) | 25 |
 
 ## Routes HTTP
@@ -606,6 +606,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `bis` | `bis` | `20 7 * * *` | railway |
 | `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
 | `ofr` | `ofr_observations` | `0 16 * * 1-5` | railway |
+| `sector_markets` | `sector_constituent_snapshot` | `15 18 * * 1-5` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -657,6 +658,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `proxy_contest_filings` | `ProxyContestFiling` |
 | `revenue_segments` | `RevenueSegments` |
 | `scheduler_runs` | `SchedulerRun` |
+| `sector_constituent_snapshot` | `SectorConstituentSnapshot` |
 | `tenk_section_checks` | `TenKSectionCheck` |
 | `tenk_sections` | `TenKSection` |
 | `thirteenf_breadth` | `ThirteenFBreadth` |

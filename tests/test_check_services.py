@@ -201,6 +201,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "presented_statements",
         "proxy_contests",
         "revenue_segments",
+        "sector_markets",  # P30 étape 2, séances de Paris 18:15 UTC
         "tenk_sections",
         "thirteenf",
         "treasury_fiscal",

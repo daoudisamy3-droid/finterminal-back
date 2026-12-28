@@ -1236,6 +1236,11 @@ CACHE_TTL: dict[str, int] = {
     # n'avaient pas traité depuis plus de 7 jours. Un TTL court ne rajeunit pas
     # un strike qui n'a pas traité — d'où `age_days` et `stale` par point.
     "option_chain": 900,
+    # Banque mondiale, API Indicators v2 (R131, lot P24) : SEULE la liste des
+    # entités `/v2/country` est cachée (114 Ko, 296 entités, change quelques
+    # fois par an). Les indicateurs ne passent PAS par le cache : 3,5 à 4 Mo
+    # bruts par appel, lus par le job hebdomadaire et écrits en base.
+    "worldbank_wdi_countries": 86400,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------
@@ -1482,6 +1487,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # le fichier avait 6 jours au 2026-12-28, le crédit ~6 mois. Invariant :
     # `min_interval_days` 1 <= cadence 1 < 3.
     "bis": 3,
+    # Banque mondiale, WDI (R131, lot P24) : job HEBDOMADAIRE (`30 4 * * 3`).
+    # Le seuil porte sur le jour de CAPTURE (`worldbank_indicator_values.
+    # captured_on`, réécrit sur chaque ligne relue), jamais sur l'année de la
+    # valeur, qui a un an quand tout va bien (année N publiée en décembre N+1).
+    # Même invariant : `min_interval_days` 5 < cadence 7 < 10.
+    "worldbank_wdi": 10,
 }
 
 if FMP_API_KEY is None:

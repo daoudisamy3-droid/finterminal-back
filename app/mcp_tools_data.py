@@ -4387,6 +4387,80 @@ def register_discovery(server: FastMCP) -> None:
             params={"keys": keys, "months": months},
         )
 
+    # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
+
+    @server.tool()
+    async def macro_world_bank_country(
+        code: Annotated[str, Field(pattern=r"^[A-Za-z0-9]{2,3}$")],
+        indicators: Annotated[str | None, Field(max_length=120)] = None,
+        from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Croissance du PIB, inflation et population d'un pays, 1960 → dernière année.
+
+        LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la
+        requête. `code` : code Banque mondiale à trois lettres (`FRA`, `SAU`,
+        `MYS`) ; les agrégats sont permis (`WLD` monde, `HIC` revenu élevé,
+        `EUU` Union européenne) et `entity_kind` dit pays ou agrégat.
+        `indicators` : `gdp_growth`, `inflation`, `population` (ou leur code
+        WDI), séparés par des virgules ; défaut les trois.
+
+        **ANNUEL, avec un an de délai** : l'année N paraît en décembre N+1.
+        Chaque valeur porte `source`, `date` (31/12 de l'année), `unit`
+        (`percent` ou `persons`), `frequency`, `published_on` (mise à jour de
+        la base WDI) et `captured_on`. **Une case vide de la source est
+        `null` avec `unavailable_reason`, jamais 0** (ex. inflation
+        américaine 2025, absente à la source au 28/12/2026).
+
+        La dette publique (`GC.DOD.TOTL.GD.ZS`) est ÉCARTÉE : 13 pays
+        seulement pour 2025, ni la France ni le Japon. Table vide →
+        `unavailable_reason: no_rows`. Citer : « Source : Banque mondiale
+        (WDI), CC BY 4.0 », dans `attribution`.
+
+        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        """
+        params: dict[str, Any] = {}
+        if indicators is not None:
+            params["indicators"] = indicators
+        if from_year is not None:
+            params["from_year"] = from_year
+        return await relay_get(
+            f"/api/v1/macro/world-bank/country/{code}",
+            params=params or None,
+            narrow_with="un `from_year` plus récent ou moins d'`indicators`",
+        )
+
+    @server.tool()
+    async def macro_world_bank_compare(
+        indicator: Annotated[str, Field(min_length=3, max_length=40)],
+        countries: Annotated[str, Field(min_length=2, max_length=60)],
+        from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Un indicateur Banque mondiale, plusieurs pays côte à côte (10 au plus).
+
+        LECTURE SEULE, depuis notre base. `indicator` : `gdp_growth`,
+        `inflation` ou `population` (ou leur code WDI). `countries` : codes
+        à trois lettres séparés par des virgules (ex. `FRA,USA,DEU,JPN,SAU,MYS`),
+        10 au plus, sinon 422 avant toute lecture. Un code inconnu est NOMMÉ
+        dans `unknown_entities` au lieu de faire échouer l'appel.
+
+        **Pays et agrégats ne s'additionnent pas** (`entity_kind` par série).
+        Annuel, un an de délai ; chaque valeur porte source, date, unité,
+        fréquence ; absence = `null` avec sa raison, jamais 0. `latest` par
+        série donne la dernière année REMPLIE, qui diffère d'un pays à
+        l'autre (France 2025, inflation américaine 2024).
+
+        Citer : « Source : Banque mondiale (WDI), CC BY 4.0 ».
+        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        """
+        params: dict[str, Any] = {"indicator": indicator, "countries": countries}
+        if from_year is not None:
+            params["from_year"] = from_year
+        return await relay_get(
+            "/api/v1/macro/world-bank/compare",
+            params=params,
+            narrow_with="un `from_year` plus récent ou moins de `countries`",
+        )
+
 
     @server.tool()
     async def research_signals(

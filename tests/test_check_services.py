@@ -205,6 +205,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "treasury_fiscal",
         "universe",
         "valuation_multiples",
+        "worldbank_wdi",
         "watchdog",
         "watchdog_witness",
     }

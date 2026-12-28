@@ -34,18 +34,24 @@ Décision : `docs/filtre-sectoriel-charia.md`, section 3-2a.
   (MSCI p. 4, S&P p. 7) ne se calcule pas depuis une industrie, qui classe et
   ne mesure pas ; la réponse le dit.
 
-Le vocabulaire des fiches (`/profile`, FMP et Yahoo) est ouvert et n'est pas
-ici : lot 3-2b.
+Lot 3-2b : le vocabulaire des fiches (`/profile`). Une fiche FMP (30 titres
+sur 31 relevés) s'écrit `Banks - Diversified` : table `FMP_PROFILE`, OBSERVÉE
+faute de liste publiée lisible. Une fiche yfinance se lit par son `industryKey`
+(`yahoo_label_from_key`), qui renvoie au libellé du screener et à sa table.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 __all__ = [
     "ACTIVITIES",
     "FINANCEDATABASE",
     "FINANCEDATABASE_LABELS",
+    "FMP_PROFILE",
+    "FMP_PROFILE_LABELS",
+    "yahoo_label_from_key",
     "SHAPE_VERSION",
     "VOCABULARIES",
     "YAHOO_SCREENER",
@@ -442,9 +448,80 @@ YAHOO_SCREENER: dict[str, tuple[tuple[str, str, str, str], ...]] = {
     ),
 }
 
+# --- Le vocabulaire des fiches (`/profile`) : lot 3-2b -----------------------
+#
+# FMP sert sa propre orthographe (`Banks - Diversified`, `Medical - Devices`,
+# `Gambling, Resorts & Casinos`), ni celle du screener Yahoo ni celle de
+# FinanceDatabase. Relevé le 2026-12-28 sur 31 fiches (`docs/phase0/
+# filtre-sectoriel-fiches.json`) : 30 sur 31 servies par FMP, 19 libellés. La
+# liste COMPLÈTE que FMP publie n'a pas pu être lue (403 sur le site, 401 sur
+# l'API sans clé) : ce vocabulaire est OBSERVÉ, pas fermé. Un libellé absent
+# rend `null` (« on ne sait pas »), jamais `[]`.
+FMP_PROFILE_LABELS: frozenset[str] = frozenset({
+    "Aerospace & Defense", "Asset Management", "Banks - Diversified",
+    "Beverages - Alcoholic", "Drug Manufacturers - General", "Entertainment",
+    "Gambling, Resorts & Casinos", "Industrial Materials", "Insurance - Diversified",
+    "Insurance - Life", "Medical - Devices", "Oil & Gas Exploration & Production",
+    "Other Precious Metals", "Semiconductors", "Software - Application",
+    "Software - Infrastructure", "Steel", "Tobacco", "Travel Lodging",
+})
+
+FMP_PROFILE: dict[str, tuple[tuple[str, str, str, str], ...]] = {
+    "Banks - Diversified": _fin("banques : « commercial banks » (MSCI p. 4), « Financial Services » (S&P p. 6)"),
+    "Asset Management": _fin("« investment management », « mutual funds, closed-end funds » (MSCI p. 4-5)"),
+    "Insurance - Diversified": _fin("« providers of financial services, including insurance » (MSCI p. 4)"),
+    "Insurance - Life": _fin("« providers of financial services, including insurance » (MSCI p. 4)"),
+    "Tobacco": (
+        ("msci", "tobacco", _W, "le libellé est l'activité (MSCI p. 4)"),
+        ("sp", "tobacco", _W, "le libellé est l'activité (S&P p. 6)"),
+    ),
+    "Beverages - Alcoholic": (
+        ("msci", "alcohol", _W, "brasseurs, distillateurs, viticulteurs : « producers of beer and malt liquors », « distillers, vintners » (MSCI p. 4)"),
+        ("sp", "alcohol", _W, "« Brewers », « distillers » (S&P p. 6)"),
+    ),
+    "Gambling, Resorts & Casinos": (
+        ("msci", "gambling_casino", _P, "« owners and operators of casinos » (MSCI p. 5) ; le libellé y joint les complexes hôteliers"),
+        ("msci", "hotels", _P, "« owners and operators of hotels » (MSCI p. 5) ; le libellé y joint les casinos"),
+        ("sp", "gambling", _P, "casinos (S&P p. 6) ; le libellé y joint les complexes hôteliers"),
+    ),
+    "Travel Lodging": (
+        ("msci", "hotels", _W, "« owners and operators of hotels » (MSCI p. 5)"),
+    ),
+    "Aerospace & Defense": (
+        ("msci", "defense_weapons", _P, "l'industrie regroupe aéronautique civile et matériel militaire"),
+    ),
+    "Entertainment": (
+        ("msci", "cinema", _P, "« production, distribution and screening of movies » (MSCI p. 5)"),
+        ("msci", "music", _P, "« producers and distributors of music » (MSCI p. 5)"),
+        ("sp", "music_pornography_adult_entertainment", _P, "« cinemas, conventional movies and shows » (S&P p. 6)"),
+    ),
+}
+
+
+def yahoo_label_from_key(industry_key: str | None) -> str | None:
+    """Le libellé du screener Yahoo que désigne l'`industryKey` d'une fiche yfinance.
+
+    `.info["industry"]` s'écrit `Semiconductor Equipment & Materials` quand le
+    screener déclare `Semiconductor Equipment Materials` : seule la CLÉ
+    (`semiconductor-equipment-materials`) se recoupe, et c'est le libellé
+    du screener en minuscules, tout séparateur remplacé par un tiret. Clé
+    inconnue ou absente : `None`, jamais un libellé deviné.
+    """
+    if not industry_key:
+        return None
+    return _YAHOO_LABEL_BY_KEY.get(industry_key)
+
+
+def _industry_key(label: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+
+
+_YAHOO_LABEL_BY_KEY: dict[str, str] = {_industry_key(label): label for label in YAHOO_SCREENER_LABELS}
+
 VOCABULARIES: dict[str, tuple[frozenset[str], dict[str, tuple[tuple[str, str, str, str], ...]]]] = {
     "financedatabase": (FINANCEDATABASE_LABELS, FINANCEDATABASE),
     "yahoo_screener": (YAHOO_SCREENER_LABELS, YAHOO_SCREENER),
+    "fmp_profile": (FMP_PROFILE_LABELS, FMP_PROFILE),
 }
 
 

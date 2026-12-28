@@ -527,7 +527,7 @@ async def sector_detail_route(
     yfsvc = getattr(request.app.state, "yfinance", None)
     if yfsvc is None:
         return _unavailable("yfinance_not_configured", symbol=normalised)
-    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD)
+    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD, now=_utcnow())
     if "rows" not in series:
         return _unavailable(series["unavailable_reason"], symbol=normalised)
     rule = adjustment_rule_block("1d", "yfinance")
@@ -556,7 +556,11 @@ async def _sector_detail_market(
     yfsvc = getattr(request.app.state, "yfinance", None)
     if yfsvc is None:
         return {**_unavailable("yfinance_not_configured", symbol=normalised), **root}
-    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD)
+    # `now` explicite : sans lui, la bougie partielle se jugeait sur l'horloge
+    # murale et non sur celle de la route. Mesuré le 2026-12-28 : la fixture
+    # Xetra capturée à 15:12 UTC (séance ouverte) servait `as_of` 2026-12-23,
+    # puis 2026-12-28 une fois la vraie séance close — CI rouge sans code changé.
+    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD, now=_utcnow())
     if "rows" not in series:
         return {**_unavailable(series["unavailable_reason"], symbol=normalised), **root}
     rule = adjustment_rule_block("1d", "yfinance")
@@ -613,7 +617,7 @@ async def index_detail_route(symbol: str, request: Request) -> dict[str, Any]:
     # `_etf_series` est GENERIQUE malgre son nom : il lit l'historique de
     # n'importe quel symbole. Le reutiliser evite une seconde lecture a tenir en
     # phase avec la premiere.
-    series = await _etf_series(yfsvc, normalised, index_detail.HISTORY_PERIOD)
+    series = await _etf_series(yfsvc, normalised, index_detail.HISTORY_PERIOD, now=_utcnow())
     if "rows" not in series:
         return _unavailable(series["unavailable_reason"], symbol=normalised)
     data = index_detail.build(normalised, series["rows"], series["partial_last"])

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 20:10 UTC — pilote local (Sonnet) : F171-3 livré côté front → suivi back #1470
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` sans réponse (pas de relance). front#339 (F171-3) déjà fusionnée à 19:50 UTC, la file ne le disait pas.
+- **Fait** : `#1470` (docs seulement) ajoute la ligne F171-3 LIVRÉ, F171 passe de quinze à onze constats, compteurs 610/659 par `format_etat_chantiers`. CI : `etat` vert, `pytest` sauté (docs).
+- **Laissé** : Z6-9 (« Bn ») est une décision de convention, pas une retouche.
+- **Au réveil suivant** : dernière livrée = F back → première ligne back `PRÊT` (R85 exige `railway run`, hors de ce mode ; R124/R125/R126 prêtes), sinon F171-4 (onze constats, Z2-7 à retrouver dans le front).
+
 ## 2026-12-28 19:50 UTC — pilote local (Opus) : R118 (entrepôt de prix, la mesure) → #1468, go au ticket #1467
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1441` sans réponse, pas de relance. front#339 (F171-3) ouverte et verte, laissée au pilote : tour front en vol → ligne back. R85 exige `railway run` (hors de ce mode) → R118.

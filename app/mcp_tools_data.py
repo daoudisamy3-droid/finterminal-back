@@ -278,6 +278,28 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/history")
 
     @server.tool()
+    async def portfolio_close_check() -> dict[str, Any]:
+        """Les clôtures qui valorisent chaque ligne ouverte, recoupées par TwelveData.
+
+        Objet métier nu, sans enveloppe. Contrôle, jamais correction : la
+        série de `portfolio_history` (yfinance) confrontée à `/time_series`
+        de TwelveData sur les 60 dernières séances closes. Par ligne :
+        `compared`, `agreements`, `disagreements` (chaque séance au-delà de
+        `tolerance_bps` = 10, avec les deux clôtures et `ecart_bps` brut),
+        `max_abs_bps`, `only_reference` / `only_second` (séances d'un seul
+        côté). Seuil fixé avant la mesure 20-0 (le plus grand de 0,1 % et du
+        p99 mesuré, 5,7e-8).
+
+        `checked: false` porte sa raison : `second_source_not_covered`
+        (TwelveData refuse le symbole — AIXA.DE au plan gratuit, mesuré le
+        2026-12-27), `second_source_silent` (rien servi, peut revenir),
+        `second_source_unconfigured` (pas de clé), `no_reference_close`.
+        `max_abs_bps: null` n'est PAS un accord : rien n'a été comparé.
+        Une ligne non couverte n'est jamais recoupée par une troisième source.
+        """
+        return await relay_get("/api/v1/portfolio/close-check")
+
+    @server.tool()
     async def portfolio_benchmark() -> dict[str, Any]:
         """Le portefeuille contre un ETF halal, FLUX POUR FLUX.
 

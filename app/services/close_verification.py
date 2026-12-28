@@ -70,6 +70,41 @@ REASON_NO_REFERENCE = "no_reference_close"
 #: bonne ne se déduit pas de l'écart.
 REASON_SCALE_MISMATCH = "unit_mismatch_factor_100"
 
+#: 20-2 — le second fournisseur REFUSE le symbole (HTTP 404) : la ligne n'est
+#: pas couverte, et rien n'est comparé. Ce n'est pas `second_source_silent`,
+#: qui dit qu'une SÉANCE manque chez un fournisseur qui couvre le titre.
+#: Mesuré le 2026-12-27 (`docs/phase0/controle-clotures.md` §4) : AIXA.DE est
+#: refusée sous ses deux formes, la seconde avec « available starting with the
+#: Grow or Venture plan ». Jamais recoupée par une troisième source sans mesure.
+REASON_NOT_COVERED = "second_source_not_covered"
+#: Aucune clé du second fournisseur dans l'environnement : rien n'a été demandé.
+REASON_UNCONFIGURED = "second_source_unconfigured"
+
+#: Suffixe Yahoo -> code MIC de la place, pour demander à TwelveData la racine
+#: et la place plutôt que le symbole Yahoo. Mesuré le 2026-12-27 : `AIXA.DE`,
+#: `ISDW.L` et `6525.T` tels quels sortent tous trois en 404 « symbol invalid »,
+#: racine + MIC sortent en 404 « plan » — la seule forme qu'un plan payant
+#: ouvrirait. Seules les places mesurées : une table plus large serait une
+#: supposition.
+SUFFIX_MIC: dict[str, str] = {"DE": "XETR", "T": "XJPX", "L": "XLON"}
+
+
+def second_source_params(symbol: str) -> dict[str, str]:
+    """La forme de symbole demandée au second fournisseur : UNE par symbole.
+
+    Les neuf symboles américains couverts répondent tels quels (§4) ; un
+    suffixe connu part en racine + MIC. Une seule forme et pas deux : le
+    budget est de 8 appels par minute, et la forme Yahoo d'un suffixe n'a
+    jamais rien servi.
+    """
+    if "." in symbol:
+        root, suffix = symbol.rsplit(".", 1)
+        mic = SUFFIX_MIC.get(suffix)
+        if mic:
+            return {"symbol": root, "mic_code": mic}
+    return {"symbol": symbol}
+
+
 #: Les deux écarts de la signature ci-dessus, et la tolérance autour d'eux.
 #: `1,0` bp, la MÊME que celle du verdict : au-delà, ce n'est plus un facteur
 #: 100 exact, donc ce n'est plus la signature et on n'a pas le droit de le dire.
@@ -144,8 +179,15 @@ def check_one(
     session_date: date,
     reference: float | None,
     second: float | None,
+    *,
+    tolerance_bps: float = TOLERANCE_BPS,
 ) -> CloseCheck:
-    """Le verdict d'UNE séance. Jamais de correction, jamais de choix."""
+    """Le verdict d'UNE séance. Jamais de correction, jamais de choix.
+
+    `tolerance_bps` n'existe que pour le contrôle du portefeuille (20-2), dont
+    le seuil a été fixé AVANT sa mesure (`controle-clotures.md` §2) ; le fonds
+    garde le sien (S10-1).
+    """
     if reference is None:
         return CloseCheck(
             symbol, session_date, None, second, None, UNAVAILABLE, REASON_NO_REFERENCE
@@ -170,7 +212,7 @@ def check_one(
     # Arrondir le verdict et pas la mesure, c'est la même règle que le taux
     # d'impôt borné de `/quality` : l'écrêtage se voit, il ne se substitue pas
     # au nombre.
-    verdict = AGREE if round(abs(ecart), 6) <= TOLERANCE_BPS else DISAGREE
+    verdict = AGREE if round(abs(ecart), 6) <= tolerance_bps else DISAGREE
     # D273 : un facteur 100 exact se NOMME, il ne se range pas sous « les deux
     # prix ne sont pas d'accord ». Testé APRÈS le verdict et sans le changer :
     # deux nombres différents restent un désaccord, c'est sa CAUSE qui change.
@@ -199,6 +241,8 @@ def check_series(
     symbol: str,
     reference: Mapping[date, float],
     second: Mapping[date, float],
+    *,
+    tolerance_bps: float = TOLERANCE_BPS,
 ) -> list[CloseCheck]:
     """Toutes les séances que l'UNE OU L'AUTRE sert, triées.
 
@@ -207,7 +251,9 @@ def check_series(
     passer pour vérifiée.
     """
     return [
-        check_one(symbol, jour, reference.get(jour), second.get(jour))
+        check_one(
+            symbol, jour, reference.get(jour), second.get(jour), tolerance_bps=tolerance_bps
+        )
         for jour in sorted(set(reference) | set(second))
     ]
 
@@ -234,7 +280,9 @@ def frozen_reference_sessions(checks: Sequence[CloseCheck]) -> list[date]:
     return gelees
 
 
-def summarise(checks: Sequence[CloseCheck]) -> dict[str, object]:
+def summarise(
+    checks: Sequence[CloseCheck], *, tolerance_bps: float = TOLERANCE_BPS
+) -> dict[str, object]:
     """Le compte-rendu, sans verdict d'ensemble.
 
     `disagreements` porte les séances, pas leur nombre seul : un contrôle qui
@@ -262,6 +310,6 @@ def summarise(checks: Sequence[CloseCheck]) -> dict[str, object]:
         # `null` et non `0` quand rien n'a pu être comparé : un maximum de zéro
         # dirait « tout concorde » là où on n'a pas pu regarder.
         "max_abs_bps": max(ecarts) if ecarts else None,
-        "tolerance_bps": TOLERANCE_BPS,
+        "tolerance_bps": tolerance_bps,
         "frozen_reference_sessions": [j.isoformat() for j in frozen_reference_sessions(checks)],
     }

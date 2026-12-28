@@ -981,6 +981,12 @@ CACHE_TTL: dict[str, int] = {
     # session de réglage au curseur sans laisser un historique de curseurs
     # s'empiler une semaine.
     "dca_projection": 900,
+    # 20-2 — le contrôle des clôtures du portefeuille par TwelveData. La clé
+    # porte `as_of` et les lignes ouvertes ; six heures parce qu'un refus de
+    # symbole (HTTP 404) n'est pas mis en cache par le client et coûterait un
+    # crédit sur 800 à chaque appel. Une réponse où une source s'est tue n'est
+    # jamais mise en cache.
+    "portfolio_close_check": 21600,
     # Stress tests historiques (`/portfolio/stress/historical`). Même mécanique
     # d'invalidation que `risk` — la clé porte `as_of` et l'empreinte des
     # positions — donc le même 7 jours, et une clé PROPRE : une nouvelle

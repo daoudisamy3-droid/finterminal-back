@@ -43,6 +43,7 @@ from app.services import dividend_calendar
 from app.services import fx_sanity
 from app.services import isin_ticker
 from app.services import mirr
+from app.services import portfolio_close_check
 from app.services import sec_entity
 from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
@@ -71,7 +72,7 @@ from app.services.portfolio_service import (
     read_portfolio,
 )
 from app.services.portfolio_stress import PortfolioStressService
-from app.services.risk import RiskService
+from app.services.risk import RiskService, last_closed_session_date
 from app.services.risk_metrics import select_benchmark
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.volatility_sizing import (
@@ -1281,6 +1282,62 @@ async def get_history(
     des splits et PAS des dividendes.
     """
     return await service.get_portfolio_history(db)
+
+
+async def _open_tickers(db: AsyncSession) -> list[str]:
+    """Les tickers des lignes OUVERTES, lus dans `transactions` (lecture seule)."""
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    return sorted(
+        {p["ticker"] for p in compute_positions(transactions)["open_positions"]}
+    )
+
+
+@router.get("/close-check")
+async def get_close_check(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Les clôtures qui valorisent chaque ligne ouverte, recoupées par TwelveData.
+
+    Lot 20-2. La référence est la série même de `/portfolio/history`
+    (yfinance, ajustée des splits et pas des dividendes) ; le second avis est
+    `/time_series` de TwelveData, sur les 60 dernières séances closes. Une
+    séance est signalée au-delà de 10 points de base, seuil fixé avant la
+    mesure 20-0 ; l'écart est servi brut. **Ne corrige rien.**
+
+    200 dans tous les cas : sans ligne ouverte, `lines: []` et
+    `unavailable_reason: no_open_position` ; une ligne que TwelveData refuse
+    sort `checked: false`, `second_source_not_covered` ; sans clé,
+    `second_source_unconfigured`.
+    """
+    tickers = await _open_tickers(db)
+    await release_session(db)
+    until = last_closed_session_date()
+
+    cache: Cache | None = getattr(request.app.state, "cache", None)
+    key = portfolio_close_check.cache_key(tickers, until)
+    cached = await cache.get(key) if cache is not None else None
+    if cached is not None:
+        return cached
+
+    td = getattr(request.app.state, "twelvedata", None)
+    payload = await portfolio_close_check.collect(
+        tickers,
+        # La série de la courbe, pas une relecture à part : c'est elle qui
+        # valorise, c'est donc elle qu'on contrôle.
+        load_reference=service._load_close_series,
+        try_time_series=(
+            td.time_series_attempt
+            if td is not None and getattr(td, "api_key", None)
+            else None
+        ),
+        until=until,
+    )
+    if cache is not None and portfolio_close_check.cacheable(payload):
+        await cache.set(key, payload, CACHE_TTL["portfolio_close_check"])
+    return payload
 
 
 @router.get("/benchmark")

@@ -28,6 +28,7 @@ from app.middleware import OAuthBodyLimitMiddleware, SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.quote_symbol import QuoteSymbolMiddleware
 from app.routes.discovery import router as discovery_router
+from app.routes.macro_bis import router as macro_bis_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.exclusions import router as exclusions_router
 from app.routes.fails_to_deliver import router as fails_to_deliver_router
@@ -556,6 +557,8 @@ app.include_router(goal_router)
 # `scripts/refresh_exclusions.py` (`app/routes/exclusions.py` dit pourquoi).
 app.include_router(exclusions_router)
 app.include_router(macro_router)
+# BRI (R129) : lecture seule du jeu reconstruit chaque jour, jamais la BRI à la requête.
+app.include_router(macro_bis_router)
 app.include_router(markets_router)
 app.include_router(screener_router)
 # Screener MONDIAL, monté APRÈS le screener de base et sous un préfixe plus

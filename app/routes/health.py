@@ -177,6 +177,7 @@ from app.db.models import (
     Universe,
     YahooLineWatch,
 )
+from app.db.models import BisSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -303,6 +304,9 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # BRI (R129) : le jour de la VÉRIFICATION des séries, jamais la dernière
+    # valeur (crédit à ~6 mois). Entré EN MÊME TEMPS que les tables et le job.
+    "bis": BisSeries.checked_on,
     # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
     # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
     # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187

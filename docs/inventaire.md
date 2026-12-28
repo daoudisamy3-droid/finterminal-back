@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 172 |
-| Outils MCP (`list_tools()`) | 149 |
-| Modules de `app/services/` | 208 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 47 |
-| Modules sans fiche de décision (`docs/*.md`) | 18 |
+| Routes HTTP | 174 |
+| Outils MCP (`list_tools()`) | 151 |
+| Modules de `app/services/` | 209 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 21 |
+| Tables (`app/db/models.py`) | 49 |
+| Modules sans fiche de décision (`docs/*.md`) | 20 |
 
 ## Routes HTTP
 
@@ -32,6 +32,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/fund/scorecard` | GET | `app.routes.fund` |
 | `/api/v1/goal/simulate` | GET | `app.routes.goal` |
 | `/api/v1/health` | GET | `app.routes.health` |
+| `/api/v1/macro/bis/credit` | GET | `app.routes.macro_bis` |
+| `/api/v1/macro/bis/policy-rates` | GET | `app.routes.macro_bis` |
 | `/api/v1/macro/cftc/positioning` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
@@ -211,6 +213,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_scorecard` | `app.mcp_tools_data` |
 | `goal_simulator` | `app.mcp_tools_data` |
 | `health` | `app.mcp_server` |
+| `macro_bis_credit` | `app.mcp_tools_data` |
+| `macro_bis_policy_rates` | `app.mcp_tools_data` |
 | `macro_calendar` | `app.mcp_tools_data` |
 | `macro_chokepoints` | `app.mcp_tools_data` |
 | `macro_eu_curve` | `app.mcp_tools_data` |
@@ -361,6 +365,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.b3_universe` |
 | `app.services.backtest_family` |
 | `app.services.benchmark_composition` |
+| `app.services.bis` |
 | `app.services.bundesbank` |
 | `app.services.calendar_dates` |
 | `app.services.canonical_json` |
@@ -578,6 +583,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `foreign_reports` | `foreign_reports` | `0 5 * * 2` | railway |
 | `revenue_segments` | `revenue_segments` | `0 5 * * 1` | railway |
 | `tenk_sections` | `tenk_sections` | `0 5 * * 6` | railway |
+| `bis` | `bis` | `20 7 * * *` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -588,6 +594,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `analyst_estimates_capture` | `AnalystEstimatesCapture` |
 | `analyst_estimates_snapshot` | `AnalystEstimatesSnapshot` |
 | `audit_chain` | `AuditChain` |
+| `bis_observations` | `BisObservation` |
+| `bis_series` | `BisSeries` |
 | `committee_claim_draw` | `CommitteeClaimDraw` |
 | `committee_claim_risk` | `CommitteeClaimRisk` |
 | `committee_claim` | `CommitteeClaim` |
@@ -638,6 +646,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
+| `app.routes.macro_bis` | — |
+| `app.services.bis` | — |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |

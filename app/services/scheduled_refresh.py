@@ -998,6 +998,34 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Quotidien, la BRI (taux directeurs, crédit, écart crédit/PIB) -------
+    "bis": Job(
+        name="bis",
+        dataset="bis",
+        steps=(("scripts.refresh_bis",),),
+        min_interval_days=1,
+        where="railway",
+        cron="20 7 * * *",
+        declared_on=date(2026, 12, 28),
+        lock_key=_LOCK_BASE + 129,
+        purpose=(
+            "Les fichiers complets de la BRI (R129, lots P24 et P25) : taux "
+            "directeurs de 49 zones (en changements), crédit au secteur privé "
+            "non financier en % du PIB et écart crédit/PIB. Trois archives "
+            "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503."
+        ),
+        notes=(
+            "**Quotidien** : la cadence de publication du fichier n'est pas "
+            "mesurée (un seul `Last-Modified` vu, le 22/12, pour une valeur du "
+            "21/12). Relire un fichier inchangé ne réécrit aucune valeur ; "
+            "seul `checked_on` avance.",
+            "07:20 UTC : aucune autre minute de la grille, et après "
+            "`cron-watchdog` (06:00), qui verra donc le passage de la veille.",
+            "**Un jeu illisible n'efface rien** : ses séries gardent leur "
+            "`checked_on` d'avant, son âge monte et le job sort en 1. Aucune "
+            "clé, aucune variable requise.",
+        ),
+    ),
 }
 
 

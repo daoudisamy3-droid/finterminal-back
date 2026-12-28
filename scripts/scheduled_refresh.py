@@ -108,6 +108,7 @@ from app.db.models import (
     Universe,
     YahooLineWatch,
 )
+from app.db.models import BisSeries
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -151,6 +152,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
     "tenk_sections": TenKSectionCheck.checked_on,
+    "bis": BisSeries.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

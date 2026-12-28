@@ -4542,3 +4542,70 @@ def register_discovery(server: FastMCP) -> None:
         if country is not None:
             params["country"] = country
         return await relay_get("/api/v1/markets/esef-coverage", params=params)
+
+    @server.tool()
+    async def macro_bis_policy_rates(
+        area: str | None = None, since: str | None = None
+    ) -> dict[str, Any]:
+        """Taux directeurs de 49 banques centrales selon la BRI. Source : BRI.
+
+        LECTURE SEULE d'un jeu rechargé chaque jour (07:20 UTC) depuis les
+        fichiers complets de la BRI ; jamais la BRI à l'appel.
+
+        Sans `area` : la valeur en vigueur de chaque zone, `in_force_since`
+        (date du dernier changement), `previous_value`, `last_value_date` et
+        `last_value_age_days` (Argentine figée depuis 2025-07-10, Inde au
+        2026-10-19, membres de l'euro arrêtés au 1998-12-31). Avec `area`
+        (US, XM, BR, JP…) : les CHANGEMENTS `[date, valeur]`, tout
+        l'historique (jusqu'à 1945, ≤ 70 Ko) ; `since` (AAAA-MM-JJ) pour raccourcir.
+
+        **US et zone euro (XM) : la BRI n'est PAS la référence**
+        (`reference_elsewhere`) — utiliser `macro_us_extended` (Fed) et
+        `macro_eu_series` (`ECB_MAIN_RATE`, DFR). Le 2026-12-28 le fichier BRI
+        avait 6 jours de retard et ratait la hausse BCE du 23/12. US = milieu
+        de la fourchette cible (`method_note`).
+
+        Unité `percent_per_year`. `stale: true` si le jeu n'a pas été vérifié
+        depuis plus de 3 jours. Table vide -> `source: "none"`,
+        `unavailable_reason: "no_rows"` ; zone inconnue ->
+        `area_not_in_dataset` avec `known_areas`.
+        """
+        params: dict[str, Any] = {}
+        if area is not None:
+            params["area"] = area
+        if since is not None:
+            params["since"] = since
+        return await relay_get(
+            "/api/v1/macro/bis/policy-rates", params=params,
+            narrow_with="un `since` plus récent",
+        )
+
+    @server.tool()
+    async def macro_bis_credit(
+        area: str | None = None, since: str | None = None
+    ) -> dict[str, Any]:
+        """Crédit au secteur privé non financier en % du PIB et écart
+        crédit/PIB (indicateur d'alerte de Bâle III), selon la BRI. Source : BRI.
+
+        LECTURE SEULE d'un jeu rechargé chaque jour. Cinq mesures par zone :
+        `credit_private_all_lenders` et `credit_private_banks` (% du PIB),
+        `credit_to_gdp_ratio`, `credit_to_gdp_trend_hp` (% du PIB) et
+        `credit_to_gdp_gap` (points de % du PIB), calculés PAR LA BRI, rien
+        n'est recalculé ici. Trimestriel, ~6 mois de retard publié.
+
+        Sans `area` : le dernier trimestre de chaque zone. Avec `area` (FR,
+        US, XM, CN…) : l'historique `[période, valeur]` depuis 1940 ;
+        `since` (AAAA-MM-JJ, fin de trimestre) pour raccourcir. Les agrégats
+        (G2, 4T, 5A, 5R) portent `is_aggregate: true` et, en plus, les
+        mesures `*_ppp` (% du PIB aux parités de pouvoir d'achat). Une mesure non publiée pour une zone est
+        nommée dans `missing_measures`, jamais mise à 0.
+        """
+        params: dict[str, Any] = {}
+        if area is not None:
+            params["area"] = area
+        if since is not None:
+            params["since"] = since
+        return await relay_get(
+            "/api/v1/macro/bis/credit", params=params,
+            narrow_with="un `since` plus récent",
+        )

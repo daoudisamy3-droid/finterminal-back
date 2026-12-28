@@ -202,6 +202,15 @@ NYFED_BASE_URL: str = "https://markets.newyorkfed.org/api"
 NYFED_RATE_LIMIT_PER_SEC: float = 4.0
 NYFED_RATE_BURST: int = 20
 
+# --- Trésor américain, Fiscal Data (dette et charge d'intérêts, P25/R127) ----
+#
+# Sans clé, aucun quota publié ; une rafale de 20 appels a rendu 20 × 200
+# (mesure du 2026-12-28). Budget PROPRE, `TREASURY_FISCAL_LIMITER` : le job
+# quotidien coûte 2 appels (une page de 10 000 lignes par jeu).
+TREASURY_FISCAL_BASE_URL: str = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
+TREASURY_FISCAL_RATE_LIMIT_PER_SEC: float = 2.0
+TREASURY_FISCAL_RATE_BURST: int = 5
+
 # --- FMI PortWatch (trafic des détroits et des ports) -----------------------
 #
 # Services ArcGIS publics, sans clé (R60-0 : 28 détroits sur 400 jours en
@@ -824,6 +833,9 @@ CACHE_TTL: dict[str, int] = {
     # SOMA (R59-0) : résumé et détail Trésor publiés le jeudi pour le mercredi ;
     # deux appels de moins de 0,06 s toutes les 6 h au plus.
     "nyfed_soma": 21600,
+    # Fiscal Data (P25) : lu par le job quotidien seulement, jamais à la
+    # requête. 6 h évitent de repayer une relance manuelle le même matin.
+    "treasury_fiscal": 21600,
     # PortWatch : lots hebdomadaires (dernière édition déclarée des deux
     # services le 2026-11-17, R60-0 §3 C4). 6 h pour la raison de `cftc_cot`.
     "portwatch": 21600,
@@ -1452,6 +1464,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # la route, et le job sort en 1 s'il dépasse son seuil (jeu figé).
     # Invariant : `min_interval_days` 1 <= cadence 1 < 4.
     "eurostat_observations": 4,
+    # Trésor américain, Fiscal Data (P25/R127) : job QUOTIDIEN (`30 10 * * *`).
+    # Le seuil porte sur `treasury_fiscal_values.captured_on`, qui n'avance
+    # que si une valeur NEUVE ou CHANGÉE arrive : il mesure donc la source,
+    # pas seulement notre cron. La dette paraît chaque jour ouvré ; le plus
+    # long trou attendu est un pont de quatre jours (5 jours mesurés au
+    # 2026-12-28, Noël compris). Invariant : `min_interval_days` 0 < 1 < 7.
+    "treasury_fiscal": 7,
 }
 
 if FMP_API_KEY is None:

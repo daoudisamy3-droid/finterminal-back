@@ -106,6 +106,7 @@ from app.db.models import (
     SchedulerRun,
     TenKSectionCheck,
     ThirteenFBreadth,
+    TreasuryFiscalValue,
     Universe,
     ValuationMultiplesCapture,
     YahooLineWatch,
@@ -155,6 +156,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "tenk_sections": TenKSectionCheck.checked_on,
     "valuation_multiples_capture": ValuationMultiplesCapture.capture_date,
     "eurostat_observations": EurostatObservation.captured_on,
+    "treasury_fiscal": TreasuryFiscalValue.captured_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

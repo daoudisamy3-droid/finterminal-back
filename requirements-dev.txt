@@ -61,3 +61,33 @@ aiosqlite==0.22.1
 # seconde fois quand le lot 2 l'importera dans `app/` : elle changera alors de
 # fichier, parce qu'elle sera dans un chemin servi.
 rapidfuzz>=3.0
+# pytest-xdist — PARALLELISE LA SUITE, et la mesure dit comment, pas seulement
+# si. Mesure du 2026-12-28 sur un lot de 10 fichiers, 1 472 tests, 8 coeurs :
+#
+#   serie                      361 s   1 472 passes
+#   -n 4   (defaut `load`)     212 s   **14 ROUGES**
+#   -n 4   --dist loadfile     284 s   1 472 passes, exit 0
+#
+# **`--dist loadfile` N'EST PAS UNE PREFERENCE, c'est une correction.** Au
+# defaut `load`, xdist repartit les CAS PARAMETRES d'un meme test sur plusieurs
+# processus, et 14 cas de `test_governance.py` se transmettent un etat
+# (`reading = threading.local()`, `app/services/governance.py:2272`) : le cas
+# qui lit `reading.titles` atterrit sur un processus ou le cas qui l'initialise
+# n'est jamais passe, d'ou `AttributeError`. Ce n'est pas un defaut de xdist :
+# c'est un couplage d'ordre REEL entre cas de test, que la serie masquait
+# depuis toujours et que la parallelisation a revele. Inscrit en D305.
+#
+# **Le gain est plafonne par le PLUS GROS FICHIER, pas par le nombre de
+# coeurs** : `test_governance.py` pese 253 s a lui seul (1 189 tests, 70 % du
+# lot), et `loadfile` l'epingle sur un seul processus. 253 s est donc le
+# plancher, mesure 284 s. Monter a -n 8 ne changerait rien a ce plancher et
+# multiplierait la memoire par huit — or la suite COMPLETE a deja ete tuee deux
+# fois pour pression memoire sur ce poste. **Ne pas monter -n sans mesurer la
+# memoire.**
+#
+# La forme a utiliser, donc :
+#
+#   ./.venv/Scripts/python.exe -m pytest -n 4 --dist loadfile
+#
+# Il vit ici et nulle part ailleurs : la production ne lance pas de tests.
+pytest-xdist==3.9.0

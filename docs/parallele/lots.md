@@ -21,10 +21,10 @@ jours, parce que P21 à P25 ont été ajoutés sans toucher la phrase d'en-tête
 
 | Phase | Lots | Nombre |
 | --- | --- | ---: |
-| Maintenant, en lecture seule | P0, P5, P6, P7, P8, P9, P10, P11, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, **P26, P27, P28, P29** | **25** |
+| Maintenant, en lecture seule | P0, P5, P6, P7, P8, P9, P10, P11, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, **P26, P27, P28, P29, P30** | **26** |
 | Dès la fin de l'Arborescence | P1, P2, P3, P4 | **4** |
 | Bloqué (accord hors code) | P12 | **1** |
-| | **total** | **30** |
+| | **total** | **31** |
 
 > **Mise à jour du 2026-12-27** : la page porte désormais **30 lots** (P0 à P29). P26 à P29 y ont été
 > ajoutés les 19 et 20/12, après cette transcription, et le moteur ne les voyait pas. Ils sont
@@ -32,6 +32,8 @@ jours, parce que P21 à P25 ont été ajoutés sans toucher la phrase d'en-tête
 > la page donne deux fois le même numéro, ce qui reste à trancher chez elle.
 >
 > **Tranché le 2026-12-28** : la page a **fusionné** les deux entrées en un seul **P26 « Entrepôt DuckDB, analyse de masse et paniers backtestés »** (30 lots, P0 à P29). Contenant décidé : DuckDB sur Parquet (Daoudi, 20/12) ; la mesure de S24 sert à dimensionner, plus à choisir. Le numéro P30 envisagé le même jour n'est pas utilisé.
+>
+> **Mise à jour du 2026-12-28 (soir)** : **P30 · Secteurs par marché** est ajouté à la demande de Daoudi (le numéro était libre, vérifié dans ce fichier, dans la file et dans l'artefact). **31 lots, de P0 à P30** ; 26 « maintenant », 4 « après », 1 bloqué. Comptes refaits dans la même modification, ici et dans l'artefact.
 
 ## Les cinq points tranchés avant tout code
 
@@ -761,6 +763,26 @@ que le moteur ne les prenne pas en double.
 # Dès la fin de l'Arborescence
 
 Ces quatre lots touchent au code, au déploiement et à la sécurité.
+
+## P30 · Secteurs par marché (Marchés › Secteurs) — *maintenant*
+
+Ajouté le 2026-12-28 à la demande de Daoudi. Étiquette Telegram : **[SECTEUR INTER]**.
+
+**But** : un sélecteur de marché dans Marchés › Secteurs — Monde, US, Europe, France, Allemagne, Royaume-Uni, Japon, puis Australie et Arabie saoudite. Le chemin reste : badge secteur › industries › liste des sociétés › fiche du titre.
+
+**Déjà là** : `/markets/sector-performance`, `/markets/sector/{key}` et le détail par industrie (univers US, source Yahoo) ; `/screener/global` (Yahoo, filtres par région, place et secteur, sans valeur de critère) ; la table `universe`. On étend, on ne double pas.
+
+**Étape 1 — Monde et Europe** : un ETF sectoriel coté en Europe par secteur, vérifié (symbole, devise, date de départ, indice suivi, dividendes réinvestis ou non, profondeur réelle). La classification (GICS ou ICB) est affichée, jamais mélangée en silence. Un secteur sans ETF fiable est absent, avec sa raison.
+
+**Étape 2 — pays** (France, Allemagne, Royaume-Uni, Japon, puis Australie et Arabie saoudite) : une ligne par société, cotations secondaires étrangères exclues, règle écrite de rattachement à un pays (exemple : STMicroelectronics à Paris). ETF ou indice gratuit d'abord, sinon performance pondérée par la capitalisation de début de période. Devise locale et euro (Londres en pence). Capture quotidienne par tâche planifiée, sans IA ; aucun historique reconstruit sans la mention « biais du survivant ».
+
+**Affichage** : chaque badge porte performance, période, date de séance, nombre de sociétés, poids de la première, méthode (ETF ou calcul). Moins de 5 sociétés : « échantillon trop petit », pas de performance. Première société au-dessus de 50 % du secteur : signalée. Vue de comparaison : un secteur, tous les marchés côte à côte, même période, même devise. Le marché choisi reste sélectionné. **La vue US actuelle ne change pas, et un test le garantit.**
+
+**Règles** : gratuit ; aucune donnée inventée ; aucun zéro pour une absence ; aucun verdict d'achat ou de vente ; chaque valeur porte source, date et devise ; un outil MCP par route, sous 204 800 octets ; fraîcheur dans `/health` ; tests sur de vraies réponses ; quota Yahoo partagé, pas d'appels en masse pendant une autre tâche.
+
+**Avant code** : mesures par pays et par secteur (nombre de sociétés, part sans secteur, part sans cours, poids de la première, nombre d'appels), envoyées sur Telegram avec le plan, puis **accord de Daoudi**. Ligne de file : **R133**.
+
+**Fini quand** : étape 1, Monde et Europe en production de bout en bout, vue US inchangée ; étape 2, France en production puis chaque pays suivant, capture quotidienne passée une fois seule ; par marché, 3 performances recoupées avec une source externe, MCP = écran, aucun autre lot cassé, tests verts back et front, dépôt et artefact à jour et relus.
 
 ## P1 · Connexion sécurisée au terminal — *après*
 

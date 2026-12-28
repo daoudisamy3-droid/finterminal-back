@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 06:20 UTC — pilote local (Opus) : 3-3b (clause `exclude_activities` sur `/screener`) → #1437
+
+- **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte. Dernière livrée F168-3 (front) → ligne back 3-3b.
+- **Fait** : `exclude_activities=msci|sp` sur `/screener` et l'outil `screener` (36 → 37 paramètres) ; retire les industries `whole`, garde et compte `part`, sans industrie et hors vocabulaire (bloc `activity_exclusion`) ; `IS NULL` explicite sinon `NOT IN` écartait les non classées.
+- **Vérifié** : 199 tests ciblés locaux ; nouveau module sur vrai Postgres passé en CI (`pytest` et `etat` verts, PR `clean`) ; suite locale arrêtée à 41 %, 0 échec, CI fait foi.
+- **Exemple MCP** : `Banks` 436 lignes au périmètre US (JPM retiré) ; `Beverages` 25 lignes (KO) gardées et comptées.
+- **Reste** : relire au MCP après déploiement — `screener(exclude_activities="msci")` doit retirer 2 337 lignes, `"sp"` 2 292.
+- **Au réveil suivant** : dernière livrée = 3-3b (back) → première ligne `F…` `PRÊT` ; puis 3-3c.
+
 ## 2026-12-28 05:55 UTC — pilote local (Opus) : F168-3 LIVRÉ dans la file → #1436
 
 - **Entrée** : ni `PAUSE` ni verrou, aucun ticket, aucune PR ouverte (back ni front). front#327 fusionnée par le pilote à 05:33 UTC (`7d621c2`), la file la disait encore `PRÊT`.

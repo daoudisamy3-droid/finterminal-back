@@ -3323,3 +3323,44 @@ class WorldBankIndicatorValue(Base):
     # colonne que lit le bloc `freshness` de `/api/v1/health`.
     captured_on = Column(Date, nullable=False, index=True)
     captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+
+
+class OfrObservation(Base):
+    """Une valeur d'une série OFR (R128, P14) : FSI, repo par segment, fonds
+    monétaires, Form PF. Table longue, une ligne par (série, date de valeur),
+    exportable telle quelle en Parquet.
+
+    Écrite par `scripts/refresh_ofr.py` : ajout ou mise à jour en place,
+    **jamais de suppression**. Une valeur absente chez la source reste `value`
+    `null` avec `missing_reason` — jamais 0.
+
+    Trois dates, trois questions :
+
+    - `obs_date` : la date de la valeur, telle que la source la donne ;
+    - `published_on` : la date de publication, `null` — ni le CSV ni l'API ne
+      la donnent par observation ;
+    - `first_captured_at` / `captured_at` : première capture, et dernière
+      capture où la valeur a CHANGÉ (révision d'un préliminaire) ;
+    - `checked_on` : le dernier jour où le job a relu la valeur. C'est la
+      colonne de `/api/v1/health` : un FSI à deux jours ouvrés ou un Form PF à
+      70 jours ne disent pas si le JOB tourne.
+    """
+
+    __tablename__ = "ofr_observations"
+    __table_args__ = (
+        UniqueConstraint("series_id", "obs_date", name="uq_ofr_observations_series_date"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    source = Column(String, nullable=False, default="ofr")
+    dataset = Column(String, nullable=False)
+    series_id = Column(String, nullable=False, index=True)
+    obs_date = Column(Date, nullable=False)
+    value = Column(Float, nullable=True)
+    missing_reason = Column(String, nullable=True)
+    unit = Column(String, nullable=False)
+    frequency = Column(String, nullable=False)
+    published_on = Column(Date, nullable=True)
+    first_captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    captured_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    checked_on = Column(Date, nullable=False, index=True)

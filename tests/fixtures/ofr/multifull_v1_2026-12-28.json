@@ -1,0 +1,632 @@
+{
+ "REPO-TRI_AR_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2014-08-22",
+     0.1
+    ],
+    [
+     "2014-08-25",
+     0.1
+    ],
+    [
+     "2026-12-16",
+     4.2
+    ],
+    [
+     "2026-12-17",
+     4.19
+    ],
+    [
+     "2026-12-18",
+     4.2
+    ],
+    [
+     "2026-12-21",
+     4.2
+    ],
+    [
+     "2026-12-22",
+     4.2
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-TRI_AR_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Volume-weighted mean interest rate of all repurchase agreements that were settled in tri-party repo",
+    "subsetting": "Total",
+    "subtype": "Interest Rate",
+    "name": "Tri-Party Average Rate: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2014-08-22",
+    "last_update": "2026-12-24 15:11:34"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "collateral": [
+      "REPO-TRI_AR_T-P",
+      "REPO-TRI_AR_AG-P",
+      "REPO-TRI_AR_CORD-P",
+      "REPO-TRI_AR_O-P"
+     ]
+    },
+    {
+     "tenor": [
+      "REPO-TRI_AR_OO-P",
+      "REPO-TRI_AR_B27-P",
+      "REPO-TRI_AR_B830-P",
+      "REPO-TRI_AR_LE30-P",
+      "REPO-TRI_AR_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Rate",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "Percent",
+    "precision": 2
+   }
+  }
+ },
+ "REPO-DVP_AR_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2018-05-07",
+     1.68
+    ],
+    [
+     "2018-05-08",
+     1.69
+    ],
+    [
+     "2026-12-17",
+     4.19
+    ],
+    [
+     "2026-12-18",
+     4.19
+    ],
+    [
+     "2026-12-21",
+     4.18
+    ],
+    [
+     "2026-12-22",
+     4.19
+    ],
+    [
+     "2026-12-23",
+     4.21
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-DVP_AR_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Volume-weighted mean interest rate of all repurchase agreements starting on a given day in the Fixed Income Clearing Corporation's DVP Service",
+    "subsetting": "Total",
+    "subtype": "Interest Rate",
+    "name": "DVP Service Average Rate: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2018-05-07",
+    "last_update": "2026-12-24 14:49:51"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "tenor": [
+      "REPO-DVP_AR_OO-P",
+      "REPO-DVP_AR_B27-P",
+      "REPO-DVP_AR_B830-P",
+      "REPO-DVP_AR_LE30-P",
+      "REPO-DVP_AR_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Rate",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "Percent",
+    "precision": 2
+   }
+  }
+ },
+ "REPO-GCF_AR_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2018-05-07",
+     1.77
+    ],
+    [
+     "2018-05-08",
+     1.79
+    ],
+    [
+     "2026-12-17",
+     4.21
+    ],
+    [
+     "2026-12-18",
+     4.2
+    ],
+    [
+     "2026-12-21",
+     4.2
+    ],
+    [
+     "2026-12-22",
+     4.21
+    ],
+    [
+     "2026-12-23",
+     4.22
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-GCF_AR_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Volume-weighted mean interest rate of all repurchase agreements starting on a given day in the Fixed Income Clearing Corporation's GCF Repo Service",
+    "subsetting": "Total",
+    "subtype": "Interest Rate",
+    "name": "GCF Repo Service Average Rate: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2018-05-07",
+    "last_update": "2026-12-24 15:05:15"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "collateral": [
+      "REPO-GCF_AR_T-P",
+      "REPO-GCF_AR_AG-P"
+     ]
+    },
+    {
+     "tenor": [
+      "REPO-GCF_AR_OO-P",
+      "REPO-GCF_AR_B27-P",
+      "REPO-GCF_AR_B830-P",
+      "REPO-GCF_AR_LE30-P",
+      "REPO-GCF_AR_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Rate",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "Percent",
+    "precision": 2
+   }
+  }
+ },
+ "REPO-TRI_TV_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2014-08-22",
+     783107557673.0
+    ],
+    [
+     "2014-08-25",
+     793363858953.0
+    ],
+    [
+     "2026-12-16",
+     2489146432535.91
+    ],
+    [
+     "2026-12-17",
+     2529237077378.92
+    ],
+    [
+     "2026-12-18",
+     2424822702234.87
+    ],
+    [
+     "2026-12-21",
+     2395624717287.65
+    ],
+    [
+     "2026-12-22",
+     2409394599229.89
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-TRI_TV_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Transaction volume of all repurchase agreements starting on a given day that were settled in tri-party repo",
+    "subsetting": "Total",
+    "subtype": "Transaction Volume",
+    "name": "Tri-Party Transaction Volume: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2014-08-22",
+    "last_update": "2026-12-24 15:07:49"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "collateral": [
+      "REPO-TRI_TV_T-P",
+      "REPO-TRI_TV_AG-P",
+      "REPO-TRI_TV_CORD-P",
+      "REPO-TRI_TV_O-P"
+     ]
+    },
+    {
+     "tenor": [
+      "REPO-TRI_TV_OO-P",
+      "REPO-TRI_TV_B27-P",
+      "REPO-TRI_TV_B830-P",
+      "REPO-TRI_TV_LE30-P",
+      "REPO-TRI_TV_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Volume",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "USD",
+    "precision": 2
+   }
+  }
+ },
+ "REPO-DVP_TV_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2018-05-07",
+     627095912812.87
+    ],
+    [
+     "2018-05-08",
+     631387442554.68
+    ],
+    [
+     "2026-12-17",
+     3151662118672.59
+    ],
+    [
+     "2026-12-18",
+     3178981888594.18
+    ],
+    [
+     "2026-12-21",
+     3108234679580.23
+    ],
+    [
+     "2026-12-22",
+     3126137569147.27
+    ],
+    [
+     "2026-12-23",
+     3162585217718.59
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-DVP_TV_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Transaction volume of all repurchase agreements starting on a given day in the Fixed Income Clearing Corporation's DVP Service",
+    "subsetting": "Total",
+    "subtype": "Transaction Volume",
+    "name": "DVP Service Transaction Volume: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2018-05-07",
+    "last_update": "2026-12-24 14:34:59"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "tenor": [
+      "REPO-DVP_TV_OO-P",
+      "REPO-DVP_TV_B27-P",
+      "REPO-DVP_TV_B830-P",
+      "REPO-DVP_TV_LE30-P",
+      "REPO-DVP_TV_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Volume",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "USD",
+    "precision": 2
+   }
+  }
+ },
+ "REPO-GCF_TV_TOT-P": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2018-05-07",
+     88591000000.0
+    ],
+    [
+     "2018-05-08",
+     96000000000.0
+    ],
+    [
+     "2026-12-17",
+     275993000000.0
+    ],
+    [
+     "2026-12-18",
+     285368000000.0
+    ],
+    [
+     "2026-12-21",
+     281007000000.0
+    ],
+    [
+     "2026-12-22",
+     266294000000.0
+    ],
+    [
+     "2026-12-23",
+     269899000000.0
+    ]
+   ],
+   "disclosure_edits": []
+  },
+  "metadata": {
+   "mnemonic": "REPO-GCF_TV_TOT-P",
+   "description": {
+    "vintage_approach": "Preliminary",
+    "vintage": "Preliminary",
+    "notes": "The interest rate information published in this release is provided for informational purposes only. In particular, the rate information is not administered to International Organization of Securities Commissions (IOSCO) standards and is not intended to be referenced in contracts. Missing values in this series represent observation periods in which either no trading took place or in which disclosure edits were applied to protect business-confidential information.",
+    "description": "Transaction volume of all repurchase agreements starting on a given day in the Fixed Income Clearing Corporation's GCF Repo Service",
+    "subsetting": "Total",
+    "subtype": "Transaction Volume",
+    "name": "GCF Repo Service Transaction Volume: Total (Preliminary)"
+   },
+   "rights": {
+    "description": ""
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Daily",
+    "start_date": "2018-05-07",
+    "last_update": "2026-12-24 15:04:35"
+   },
+   "parents": [],
+   "release": {
+    "long_name": "OFR U.S. Repo Markets Data Release",
+    "href": "/short-term-funding-monitor/datasets/repo/",
+    "frequency": "Daily",
+    "short_name": "U.S. Repo Markets"
+   },
+   "children": [
+    {
+     "collateral": [
+      "REPO-GCF_TV_T-P",
+      "REPO-GCF_TV_AG-P"
+     ]
+    },
+    {
+     "tenor": [
+      "REPO-GCF_TV_OO-P",
+      "REPO-GCF_TV_B27-P",
+      "REPO-GCF_TV_B830-P",
+      "REPO-GCF_TV_LE30-P",
+      "REPO-GCF_TV_G30-P"
+     ]
+    }
+   ],
+   "unit": {
+    "type": "Volume",
+    "magnitude": 0,
+    "display_magnitude": 0,
+    "name": "USD",
+    "precision": 2
+   }
+  }
+ },
+ "MMF-MMF_RP_TOT-M": {
+  "timeseries": {
+   "aggregation": [
+    [
+     "2010-11-30",
+     655920338780.92
+    ],
+    [
+     "2010-12-31",
+     531220500803.24
+    ],
+    [
+     "2026-07-31",
+     2925256922261.54
+    ],
+    [
+     "2026-08-31",
+     2832193657532.53
+    ],
+    [
+     "2026-09-30",
+     2871494678859.44
+    ],
+    [
+     "2026-10-31",
+     2789414202784.37
+    ],
+    [
+     "2026-11-30",
+     2861853437348.11
+    ]
+   ]
+  },
+  "metadata": {
+   "mnemonic": "MMF-MMF_RP_TOT-M",
+   "description": {
+    "vintage_approach": "Monthly Revisions - Complete Series",
+    "vintage": "Monthly Revisions - Complete Series",
+    "notes": "",
+    "name": "Money Market Mutual Fund Investments in Repurchase Agreements",
+    "subsetting": "None",
+    "subtype": "Outstanding Volume",
+    "description": "Money market funds' outstanding volume in all repurchase agreements"
+   },
+   "schedule": {
+    "observation_period": "Single Day",
+    "seasonal_adjustment": "None",
+    "observation_frequency": "Monthly",
+    "start_date": "2010-11-30",
+    "last_update": "2026-12-15 19:55:54"
+   },
+   "rights": {
+    "description": ""
+   },
+   "parents": [
+    "MMF-MMF_TOT-M"
+   ],
+   "release": {
+    "long_name": "OFR U.S. Money Market Fund Data Release",
+    "href": "/short-term-funding-monitor/datasets/mmf/",
+    "frequency": "Monthly",
+    "short_name": "U.S. Money Market Funds"
+   },
+   "children": [
+    {
+     "collateral": [
+      "MMF-MMF_RP_T_TOT-M",
+      "MMF-MMF_RP_AG_TOT-M",
+      "MMF-MMF_RP_OA_TOT-M"
+     ]
+    },
+    {
+     "tenor": [
+      "MMF-MMF_RP_OO-M",
+      "MMF-MMF_RP_LE30-M",
+      "MMF-MMF_RP_G30-M"
+     ]
+    },
+    {
+     "collateral_and_tenor": [
+      "MMF-MMF_RP_T_OO-M",
+      "MMF-MMF_RP_AG_OO-M",
+      "MMF-MMF_RP_OA_OO-M",
+      "MMF-MMF_RP_T_LE30-M",
+      "MMF-MMF_RP_AG_LE30-M",
+      "MMF-MMF_RP_OA_LE30-M",
+      "MMF-MMF_RP_T_G30-M",
+      "MMF-MMF_RP_AG_G30-M",
+      "MMF-MMF_RP_OA_G30-M"
+     ]
+    },
+    {
+     "counterparty": [
+      "MMF-MMF_RP_wFICC-M",
+      "MMF-MMF_RP_wFR-M",
+      "MMF-MMF_RP_wDFI-M",
+      "MMF-MMF_RP_wFFI-M",
+      "MMF-MMF_RP_wOCP-M"
+     ]
+    }
+   ],
+   "unit": {
+    "display_magnitude": 0,
+    "magnitude": 0,
+    "type": "Volume",
+    "name": "USD",
+    "precision": 2
+   }
+  }
+ }
+}

@@ -599,5 +599,6 @@ def test_the_cache_version_was_bumped_for_this_change():
     (`current_portion_removed`) et v17 par D226 (exercices de 52 ou
     53 semaines, `exercice-53-semaines.md`), v19 par D228
     (`trailing_twelve_months`), v20 par D234, v21 par D237 (chiffre d'affaires
-    des cartes, `revenus-interets.md`)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v21"
+    des cartes, `revenus-interets.md`), v22 par D33 (`liabilities_reconstructed`,
+    `passif-reconstruit.md`)."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v22"

@@ -557,7 +557,11 @@ def test_altman_z_reasons_are_explicit():
 
 
 def test_missing_total_liabilities_is_never_rebuilt():
-    """EOG et KO ne taguent pas `Liabilities` : pas d'actif − fonds propres."""
+    """EOG et KO ne taguent pas `Liabilities` : pas d'actif − fonds propres.
+
+    D33 (option A) n'y change rien : le seul passif reconstruit lu est celui du
+    bloc `liabilities_reconstructed`, nommé (`test_passif_reconstruit.py`) ;
+    `/quality` ne le fabrique jamais à partir des concepts."""
     values = {**BASE, "retained_earnings": {2025: 30.0}}
     z2 = _q(values)["altman"]["z_double_prime"]
     assert z2["value"] is None

@@ -1,0 +1,138 @@
+{
+ "mesure_le": "2026-12-28T19:31:32+00:00",
+ "script": "scripts/measure_entrepot_prix.py",
+ "duckdb": "2.0.1",
+ "collecte": {
+  "fetched_at": "2026-12-28T19:30:29+00:00",
+  "univers_emetteurs": 6026,
+  "univers_par_place": {
+   "NYSE": 2563,
+   "Nasdaq": 3433,
+   "CBOE": 20,
+   "TXSE": 10
+  },
+  "echantillon_regle": "univers trie par symbole, une ligne tous les 20, plus REGN, SNDK",
+  "lots_vides": 0,
+  "duree_collecte_s": 22.8,
+  "echantillon_taille": 304,
+  "symboles_servis": 303,
+  "sans_donnee": [
+   "SMX"
+  ],
+  "historique": [
+   "2014-12-01",
+   "2026-12-28"
+  ]
+ },
+ "echantillon": {
+  "lignes": 636565,
+  "octets_parquet_zstd": 6014307,
+  "octets_par_ligne": 9.45,
+  "lignes_par_emetteur": {
+   "mediane": 2893.0,
+   "moyenne": 2100.9,
+   "min": 2,
+   "max": 3035
+  },
+  "requete_reference_s": [
+   0.29,
+   0.068,
+   0.074
+  ],
+  "requete_reference": {
+   "univers": 303,
+   "servis": 296,
+   "exclus": 7,
+   "mediane": -0.1161,
+   "parts_egales": -0.104,
+   "part_hausse": 0.3514,
+   "seance_debut": "2026-06-18",
+   "seance_fin": "2026-12-18",
+   "rendement_regn": 0.6922
+  }
+ },
+ "extrapolation_univers_v1": {
+  "emetteurs": 6026,
+  "lignes": 12659870,
+  "octets": 119611265,
+  "methode": "emetteurs x lignes moyennes par emetteur de l'echantillon x octets par ligne de l'echantillon",
+  "contre_ordre_de_grandeur_spec": "S24 : 7 000 x 252 x 12 = 21 168 000 lignes, a mesurer"
+ },
+ "panel_replique": {
+  "avertissement": "charge, pas donnee : chaque serie de l'echantillon recopiee k fois sous un autre symbole",
+  "copies": 20,
+  "lignes": 12731300,
+  "octets_parquet_zstd": 28894856,
+  "octets_lecture": "NE PAS extrapoler depuis ce chiffre : les copies identiques se compressent entre elles (dictionnaire Parquet) ; la taille de reference est celle de l'echantillon",
+  "ecriture_s": 29.1,
+  "requete_reference_s_froid_puis_chaud": [
+   0.314,
+   0.331,
+   0.261
+  ],
+  "requete_reference": {
+   "univers": 6060,
+   "servis": 5920,
+   "exclus": 140
+  },
+  "memoire_un_fil": {
+   "2048MB": {
+    "passe": true,
+    "temps_s": 1.172
+   },
+   "1024MB": {
+    "passe": true,
+    "temps_s": 1.071
+   },
+   "512MB": {
+    "passe": true,
+    "temps_s": 1.084
+   },
+   "256MB": {
+    "passe": true,
+    "temps_s": 2.696
+   },
+   "128MB": {
+    "passe": true,
+    "temps_s": 3.843
+   },
+   "64MB": {
+    "passe": true,
+    "temps_s": 5.104
+   },
+   "32MB": {
+    "passe": true,
+    "temps_s": 3.501
+   },
+   "16MB": {
+    "passe": true,
+    "temps_s": 4.535
+   }
+  },
+  "plus_petite_limite_qui_passe_mo": 16
+ },
+ "tests_s24": {
+  "regn_19_06_2026": {
+   "attendu_ajuste": 608.61,
+   "ajuste": 608.61,
+   "brut": 609.94,
+   "seance_lue": "2026-06-18"
+  },
+  "sndk": {
+   "lignes": 469,
+   "premiere": "2025-02-13",
+   "derniere": "2026-12-24",
+   "sauts_x3_ou_plus": [],
+   "division_yahoo": {
+    "2026-11-20": 8.0
+   },
+   "lecture": "aucun saut x8 ni dans la cloture ajustee NI dans la cloture dite brute : Yahoo sert `Close` deja corrige des divisions. Le cours reellement traite se reconstruit par cloture x produit des facteurs de division posterieurs (S16)."
+  }
+ },
+ "radies_lignes_yahoo": {
+  "FRC": 0,
+  "SIVB": 0,
+  "BBBY": 113,
+  "TWTR": 0
+ }
+}

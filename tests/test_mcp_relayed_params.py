@@ -6,6 +6,7 @@ demandait 5. Ici chaque outil est appelé avec tous ses arguments, le relais est
 remplacé par un enregistreur, et les clés envoyées sont confrontées à la route.
 """
 import asyncio
+import re
 from urllib.parse import parse_qs
 
 import pytest
@@ -26,7 +27,10 @@ def _sample(schema: dict):
     if schema.get("type") == "array":
         return [_sample(schema.get("items", {}))]
     if pattern := schema.get("pattern"):
-        return "port1" if "port" in pattern else "2026-01-02"
+        # Mesuré le 2026-12-28 : `macro_world_bank_country.code` (motif de 2 à 3
+        # caractères) recevait « 2026-01-02 » et la CI de #1453 sortait rouge.
+        # On prend le premier échantillon que le motif de l'outil accepte.
+        return next(s for s in ("port1", "2026-01-02", "US") if re.search(pattern, s))
     if (minimum := schema.get("minimum")) is not None:
         return minimum
     sample = _SAMPLES[schema.get("type", "string")]

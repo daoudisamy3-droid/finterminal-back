@@ -13,7 +13,7 @@
   "survivorship_note": null,
   "absent": [],
   "attachment": {
-   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés",
+   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; domicile absent mais ISIN GB : comptée (`attached_by_isin`)",
    "exceptions": [],
    "as_of": "2026-12-24",
    "listed": 1415,
@@ -28,7 +28,11 @@
     "currency_not_local": 9
    },
    "retained_without_price": 0,
-   "retained_without_market_cap": 4
+   "retained_without_market_cap": 4,
+   "attached": {
+    "attached_by_isin": 0,
+    "named_exception": 0
+   }
   },
   "data": {
    "as_of": "2026-12-24",
@@ -778,7 +782,7 @@
   "survivorship_note": null,
   "absent": [],
   "attachment": {
-   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés",
+   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; domicile absent mais ISIN GB : comptée (`attached_by_isin`)",
    "exceptions": [],
    "as_of": "2026-12-24",
    "listed": 1415,
@@ -793,7 +797,11 @@
     "currency_not_local": 9
    },
    "retained_without_price": 0,
-   "retained_without_market_cap": 4
+   "retained_without_market_cap": 4,
+   "attached": {
+    "attached_by_isin": 0,
+    "named_exception": 0
+   }
   },
   "sector_key": "materials",
   "data": {
@@ -2817,7 +2825,7 @@
   "survivorship_note": null,
   "absent": [],
   "attachment": {
-   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés",
+   "rule": "une société par ISIN, cotée à Londres (écran Yahoo, place LSE), comptée pour le Royaume-Uni si son domicile (`universe.country`) est le Royaume-Uni ; Jersey, Guernesey et l'île de Man sont des domiciles étrangers ; lignes IOB, sociétés du pays cotées dans une autre devise que la livre, cotations d'émetteurs étrangers, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; domicile absent mais ISIN GB : comptée (`attached_by_isin`)",
    "exceptions": [],
    "as_of": "2026-12-24",
    "listed": 1415,
@@ -2832,7 +2840,11 @@
     "currency_not_local": 9
    },
    "retained_without_price": 0,
-   "retained_without_market_cap": 4
+   "retained_without_market_cap": 4,
+   "attached": {
+    "attached_by_isin": 0,
+    "named_exception": 0
+   }
   },
   "sector_key": "health-care",
   "data": {

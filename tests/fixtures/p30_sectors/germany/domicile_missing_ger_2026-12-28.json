@@ -1,0 +1,1041 @@
+{
+"source": "Lignes de l'écran Yahoo GER du 2026-12-28 (screener_ger_2026-12-28.json) dont `universe` ne porte AUCUN domicile, lu en production en lecture seule le 2026-12-28 après la ré-ingestion de `universe` ; réduit à ces lignes",
+"captured_at": "2026-12-28T18:16:50.022189+00:00",
+"universe": {
+"0M0.DE": {
+"name": "AVERDION SE",
+"country": null,
+"isin": "DE000A3ESL51",
+"industry": null,
+"exchange": "GER"
+},
+"0Q30.DE": {
+"name": "BEYOND MEAT INC",
+"country": null,
+"isin": "US08862E3071",
+"industry": null,
+"exchange": "GER"
+},
+"123F.DE": {
+"name": "123FAHRSCHULE SE",
+"country": null,
+"isin": "DE000A2P4HL9",
+"industry": null,
+"exchange": "GER"
+},
+"1ANT.DE": {
+"name": "ANTHROPIC PBC-CL A",
+"country": null,
+"isin": "US03703U1079",
+"industry": null,
+"exchange": "GER"
+},
+"1AST.DE": {
+"name": "ASTA ENERGY SOLUTIONS AG",
+"country": null,
+"isin": "AT100ASTA001",
+"industry": null,
+"exchange": "GER"
+},
+"1GBS.DE": {
+"name": "GBS SOFTWARE AG",
+"country": null,
+"isin": "DE000A3MQR99",
+"industry": null,
+"exchange": "GER"
+},
+"1INN.DE": {
+"name": "INNOSCRIPTA SE",
+"country": null,
+"isin": "DE000A40QVM8",
+"industry": null,
+"exchange": "GER"
+},
+"27N0.DE": {
+"name": "CANNOVUM AG",
+"country": null,
+"isin": "DE000A37FUP2",
+"industry": null,
+"exchange": "GER"
+},
+"3330.DE": {
+"name": "ROSTRA AG",
+"country": null,
+"isin": "DE000A3MQRK6",
+"industry": null,
+"exchange": "GER"
+},
+"3RB0.DE": {
+"name": "RECKITT BENCKISER GROUP PLC",
+"country": null,
+"isin": "GB00BSZBP530",
+"industry": null,
+"exchange": "GER"
+},
+"3SQ1.DE": {
+"name": "AHT SYNGAS TECHNOLOGY NV",
+"country": null,
+"isin": "NL0010872388",
+"industry": null,
+"exchange": "GER"
+},
+"49J.DE": {
+"name": "CARIS LIFE SCIENCES INC",
+"country": null,
+"isin": "US1421521071",
+"industry": null,
+"exchange": "GER"
+},
+"6D8.DE": {
+"name": "DUPONT DE NEMO. NEW O.N.",
+"country": null,
+"isin": "US26614N2018",
+"industry": null,
+"exchange": "GER"
+},
+"7V0.DE": {
+"name": "NOVOGENIA AG",
+"country": null,
+"isin": "DE000A3C35W0",
+"industry": null,
+"exchange": "GER"
+},
+"89C.DE": {
+"name": "FIREFLY AEROSPACE INC",
+"country": null,
+"isin": "US31816X1063",
+"industry": null,
+"exchange": "GER"
+},
+"ALFB.DE": {
+"name": "ALPHA BULGARIA AD EO -,51",
+"country": null,
+"isin": "BG1100038097",
+"industry": null,
+"exchange": "GER"
+},
+"BENH.DE": {
+"name": "BENO HOLDING AG",
+"country": null,
+"isin": "DE000A11QLP3",
+"industry": null,
+"exchange": "GER"
+},
+"BIG.DE": {
+"name": "BIO-GATE AG",
+"country": null,
+"isin": "DE000BGAG0J3",
+"industry": null,
+"exchange": "GER"
+},
+"BKC.DE": {
+"name": "BKG PROPERTY GROUP SE",
+"country": null,
+"isin": "DE000A42MUH5",
+"industry": null,
+"exchange": "GER"
+},
+"BOG.DE": {
+"name": "STOCK3 AG",
+"country": null,
+"isin": "DE000A0S9QZ8",
+"industry": null,
+"exchange": "GER"
+},
+"C3R.DE": {
+"name": "CHERRY SE",
+"country": null,
+"isin": "DE000A41YFJ9",
+"industry": null,
+"exchange": "GER"
+},
+"CDZ0.DE": {
+"name": "MHP HOTEL AG",
+"country": null,
+"isin": "DE000A3E5C24",
+"industry": null,
+"exchange": "GER"
+},
+"CGX.DE": {
+"name": "CGRE AG",
+"country": null,
+"isin": "DE000A0N3EU3",
+"industry": null,
+"exchange": "GER"
+},
+"D77.DE": {
+"name": "DN GROUP AG",
+"country": null,
+"isin": "DE000A3DW408",
+"industry": null,
+"exchange": "GER"
+},
+"DW3.DE": {
+"name": "VENTURE GLOBAL INC-CL A",
+"country": null,
+"isin": "US92333F1012",
+"industry": null,
+"exchange": "GER"
+},
+"E20.DE": {
+"name": "ECHOSTAR CORP-A",
+"country": null,
+"isin": "US2787681061",
+"industry": null,
+"exchange": "GER"
+},
+"EFF0.DE": {
+"name": "DT.EFF.U.WECH.-BET.G.",
+"country": null,
+"isin": "DE000A41YCR9",
+"industry": null,
+"exchange": "GER"
+},
+"EVAC.DE": {
+"name": "ELECTROVAC AG",
+"country": null,
+"isin": "DE000A420ZL4",
+"industry": null,
+"exchange": "GER"
+},
+"EXJ0.DE": {
+"name": "READCREST CAPITAL AG",
+"country": null,
+"isin": "DE000A0LE3J1",
+"industry": null,
+"exchange": "GER"
+},
+"FU0A.DE": {
+"name": "CERDIOS SE",
+"country": null,
+"isin": "LI1358444548",
+"industry": null,
+"exchange": "GER"
+},
+"FXT.DE": {
+"name": "FINEXITY AG",
+"country": null,
+"isin": "DE000A40ET88",
+"industry": null,
+"exchange": "GER"
+},
+"H68.DE": {
+"name": "RIGSAVE SPA",
+"country": null,
+"isin": "IT0005526295",
+"industry": null,
+"exchange": "GER"
+},
+"HE8.DE": {
+"name": "HELIOS SOLAR AG",
+"country": null,
+"isin": "DE000A42D2N5",
+"industry": null,
+"exchange": "GER"
+},
+"HIGH.DE": {
+"name": "CANTOURAGE GROUP SE",
+"country": null,
+"isin": "DE000A3DSV01",
+"industry": null,
+"exchange": "GER"
+},
+"ITH0.DE": {
+"name": "NEKTAR THERAPEUTICS",
+"country": null,
+"isin": "US6402683063",
+"industry": null,
+"exchange": "GER"
+},
+"JHA1.DE": {
+"name": "JAMES HARDIE IND PLC",
+"country": null,
+"isin": "IE000R94NGM2",
+"industry": null,
+"exchange": "GER"
+},
+"M5S.DE": {
+"name": "H2 CORE AG",
+"country": null,
+"isin": "DE000A0H1GY2",
+"industry": null,
+"exchange": "GER"
+},
+"MS51.DE": {
+"name": "SUPER MICRO COMPUTER INC",
+"country": null,
+"isin": "US86800U3023",
+"industry": null,
+"exchange": "GER"
+},
+"OBCK.DE": {
+"name": "OTTOBOCK SE & CO KGAA",
+"country": null,
+"isin": "DE000BCK2223",
+"industry": null,
+"exchange": "GER"
+},
+"P8S0.DE": {
+"name": "GLOBALSTAR INC",
+"country": null,
+"isin": "US3789735079",
+"industry": null,
+"exchange": "GER"
+},
+"PO1.DE": {
+"name": "POB AG",
+"country": null,
+"isin": "DE000A12UMB1",
+"industry": null,
+"exchange": "GER"
+},
+"PTP.DE": {
+"name": "PENTIXAPHARM HOLDING AG",
+"country": null,
+"isin": "DE000A40AEG0",
+"industry": null,
+"exchange": "GER"
+},
+"RET.DE": {
+"name": "REALUNIT SCHWEIZ AG",
+"country": null,
+"isin": "CH1129911108",
+"industry": null,
+"exchange": "GER"
+},
+"RTV.DE": {
+"name": "YOUR FAMILY ENTER.AG NA",
+"country": null,
+"isin": "DE000A161N14",
+"industry": null,
+"exchange": "GER"
+},
+"SIRM.DE": {
+"name": "SIRMA GROUP JSC",
+"country": null,
+"isin": "BG1100032140",
+"industry": null,
+"exchange": "GER"
+},
+"SPC.DE": {
+"name": "STAIGE ONE AG",
+"country": null,
+"isin": "DE000A3CQ5L6",
+"industry": null,
+"exchange": "GER"
+},
+"SQL.DE": {
+"name": "Matador Secondary Private Equity AG",
+"country": null,
+"isin": "CH0042797206",
+"industry": null,
+"exchange": "GER"
+},
+"SZ50.DE": {
+"name": "LUEBKE KELBER AG",
+"country": null,
+"isin": "DE000A35JR33",
+"industry": null,
+"exchange": "GER"
+},
+"TGTA.DE": {
+"name": "11 88 0 SOLUTIONS AG",
+"country": null,
+"isin": "DE000A41YFQ4",
+"industry": null,
+"exchange": "GER"
+},
+"TIW.DE": {
+"name": "TIN INN HOLDING AG",
+"country": null,
+"isin": "DE000A40ZTT8",
+"industry": null,
+"exchange": "GER"
+},
+"TKCC.DE": {
+"name": "TK ACCELIS GROUP INH.",
+"country": null,
+"isin": "DE000TKCC1S8",
+"industry": null,
+"exchange": "GER"
+},
+"UH3.DE": {
+"name": "FERGUSON ENTERPRISES INC",
+"country": null,
+"isin": "US31488V1070",
+"industry": null,
+"exchange": "GER"
+},
+"V1NC.DE": {
+"name": "VINCORION SE",
+"country": null,
+"isin": "DE000VNC0014",
+"industry": null,
+"exchange": "GER"
+},
+"VME.DE": {
+"name": "VIROMED MEDICAL AG",
+"country": null,
+"isin": "DE000A40ZVN7",
+"industry": null,
+"exchange": "GER"
+},
+"VRV.DE": {
+"name": "VERVE GROUP MEDIA SE",
+"country": null,
+"isin": "IE000ZVY0237",
+"industry": null,
+"exchange": "GER"
+},
+"VXT.DE": {
+"name": "VIDINEXT AG",
+"country": null,
+"isin": "CH0557519201",
+"industry": null,
+"exchange": "GER"
+},
+"WAI.DE": {
+"name": "WAYDEAR AG",
+"country": null,
+"isin": "DE000A40ZVU2",
+"industry": null,
+"exchange": "GER"
+},
+"ZN2.DE": {
+"name": "WEGROW AG",
+"country": null,
+"isin": "DE000A2LQUV1",
+"industry": null,
+"exchange": "GER"
+}
+},
+"pages": [
+{
+"sector": "Basic Materials",
+"quotes": [
+{
+"symbol": "6D8.DE",
+"longName": "DuPont de Nemours, Inc.",
+"currency": "EUR",
+"marketCap": 19034294272,
+"regularMarketPrice": 143.62,
+"regularMarketTime": 1798475743,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "JHA1.DE",
+"longName": "James Hardie Industries plc",
+"currency": "EUR",
+"marketCap": 13494380544,
+"regularMarketPrice": 23.2,
+"regularMarketTime": 1798475735,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "ZN2.DE",
+"longName": "WeGrow AG",
+"currency": "EUR",
+"regularMarketPrice": 3.36,
+"regularMarketTime": 1798475736,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Communication Services",
+"quotes": [
+{
+"symbol": "E20.DE",
+"longName": "EchoStar Corporation",
+"currency": "EUR",
+"marketCap": 27322847232,
+"regularMarketPrice": 93.9,
+"regularMarketTime": 1798475749,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "P8S0.DE",
+"longName": "Globalstar, Inc.",
+"currency": "EUR",
+"marketCap": 10628787200,
+"regularMarketPrice": 82.0,
+"regularMarketTime": 1798475749,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "RTV.DE",
+"longName": "Your Family Entertainment AG",
+"currency": "EUR",
+"marketCap": 10416860,
+"regularMarketPrice": 0.67,
+"regularMarketTime": 1798475739,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "TGTA.DE",
+"longName": "11880 Solutions AG",
+"currency": "EUR",
+"marketCap": 7187623,
+"regularMarketPrice": 1.37,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "VXT.DE",
+"longName": "Vidinext AG",
+"currency": "EUR",
+"marketCap": 5654800,
+"regularMarketPrice": 0.134,
+"regularMarketTime": 1798475740,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Consumer Cyclical",
+"quotes": [
+{
+"symbol": "CDZ0.DE",
+"longName": "MHP Hotel AG",
+"currency": "EUR",
+"marketCap": 58394776,
+"regularMarketPrice": 1.26,
+"regularMarketTime": 1798475737,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "TIW.DE",
+"longName": "Tin Inn Holding Ag",
+"currency": "EUR",
+"regularMarketPrice": 7.55,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Consumer Defensive",
+"quotes": [
+{
+"symbol": "3RB0.DE",
+"longName": "Reckitt Benckiser Group plc",
+"currency": "EUR",
+"marketCap": 39533424640,
+"regularMarketPrice": 62.5,
+"regularMarketTime": 1798475743,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "0Q30.DE",
+"longName": "Beyond Meat, Inc.",
+"currency": "EUR",
+"marketCap": 107376576,
+"regularMarketPrice": 5.725,
+"regularMarketTime": 1798475743,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "123F.DE",
+"longName": "123fahrschule SE",
+"currency": "EUR",
+"marketCap": 8103291,
+"regularMarketPrice": 1.36,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Energy",
+"quotes": [
+{
+"symbol": "DW3.DE",
+"longName": "Venture Global, Inc.",
+"currency": "EUR",
+"marketCap": 27190611968,
+"regularMarketPrice": 10.8,
+"regularMarketTime": 1798475752,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Financial Services",
+"quotes": [
+{
+"symbol": "D77.DE",
+"longName": "DN Group AG",
+"currency": "EUR",
+"marketCap": 127759832,
+"regularMarketPrice": 2.9,
+"regularMarketTime": 1798475730,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "RET.DE",
+"longName": "RealUnit Schweiz AG",
+"currency": "EUR",
+"marketCap": 72659088,
+"regularMarketPrice": 1.48,
+"regularMarketTime": 1798475745,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "CGX.DE",
+"longName": "CGRE AG",
+"currency": "EUR",
+"marketCap": 60000000,
+"regularMarketPrice": 10.0,
+"regularMarketTime": 1798475962,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "FXT.DE",
+"longName": "Finexity AG",
+"currency": "EUR",
+"marketCap": 30826854,
+"regularMarketPrice": 5.75,
+"regularMarketTime": 1798475721,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "3330.DE",
+"longName": "Rostra AG",
+"currency": "EUR",
+"marketCap": 24133334,
+"regularMarketPrice": 3.62,
+"regularMarketTime": 1798475730,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "SPC.DE",
+"longName": "Staige One AG",
+"currency": "EUR",
+"marketCap": 14390224,
+"regularMarketPrice": 1.9,
+"regularMarketTime": 1798475734,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "H68.DE",
+"longName": "Rigsave S.P.A.",
+"currency": "EUR",
+"marketCap": 11488910,
+"regularMarketPrice": 3.6,
+"regularMarketTime": 1798475757,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "EFF0.DE",
+"longName": "Deutsche Effecten- und Wechsel-Beteiligungsgesellschaft AG",
+"currency": "EUR",
+"marketCap": 3132250,
+"regularMarketPrice": 1.87,
+"regularMarketTime": 1798475725,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "M5S.DE",
+"longName": "H2 Core AG",
+"currency": "EUR",
+"marketCap": 768646,
+"regularMarketPrice": 0.065,
+"regularMarketTime": 1798475744,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "0M0.DE",
+"longName": "Averdion Se",
+"currency": "EUR",
+"regularMarketPrice": 1.43,
+"regularMarketTime": 1798475720,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "ALFB.DE",
+"longName": "Alpha Bulgaria AD",
+"currency": "EUR",
+"regularMarketPrice": 3.4,
+"regularMarketTime": 1798475758,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "SQL.DE",
+"longName": "Matador Secondary Private Equity AG",
+"currency": "EUR",
+"regularMarketPrice": 3.72,
+"regularMarketTime": 1798475745,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Healthcare",
+"quotes": [
+{
+"symbol": "49J.DE",
+"longName": "Caris Life Sciences, Inc.",
+"currency": "EUR",
+"marketCap": 4531195392,
+"regularMarketPrice": 15.8,
+"regularMarketTime": 1798475738,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "OBCK.DE",
+"longName": "Ottobock SE & Co. KGaA",
+"currency": "EUR",
+"marketCap": 2460421376,
+"regularMarketPrice": 38.45,
+"regularMarketTime": 1798475712,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "ITH0.DE",
+"longName": "Nektar Therapeutics",
+"currency": "EUR",
+"marketCap": 878633088,
+"regularMarketPrice": 25.68,
+"regularMarketTime": 1798475738,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "VME.DE",
+"longName": "Viromed Medical AG",
+"currency": "EUR",
+"marketCap": 65025000,
+"regularMarketPrice": 3.06,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "PTP.DE",
+"longName": "Pentixapharm Holding AG",
+"currency": "EUR",
+"marketCap": 62654368,
+"regularMarketPrice": 1.75,
+"regularMarketTime": 1798475731,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "7V0.DE",
+"longName": "Novogenia AG",
+"currency": "EUR",
+"marketCap": 52800000,
+"regularMarketPrice": 4.4,
+"regularMarketTime": 1798475733,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "HIGH.DE",
+"longName": "Cantourage Group SE",
+"currency": "EUR",
+"marketCap": 36317880,
+"regularMarketPrice": 2.8,
+"regularMarketTime": 1798475737,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "BIG.DE",
+"longName": "Bio-Gate AG",
+"currency": "EUR",
+"marketCap": 3588178,
+"regularMarketPrice": 1.76,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "27N0.DE",
+"longName": "Cannovum Cannabis AG",
+"currency": "EUR",
+"marketCap": 834321,
+"regularMarketPrice": 0.361,
+"regularMarketTime": 1798475735,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Industrials",
+"quotes": [
+{
+"symbol": "UH3.DE",
+"longName": "Ferguson Enterprises Inc.",
+"currency": "EUR",
+"marketCap": 44171247616,
+"regularMarketPrice": 228.1,
+"regularMarketTime": 1798475746,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "TKCC.DE",
+"longName": "tk accelis Group AG & Co. KGaA",
+"currency": "EUR",
+"marketCap": 1760875520,
+"regularMarketPrice": 27.72,
+"regularMarketTime": 1798475715,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "V1NC.DE",
+"longName": "Vincorion SE",
+"currency": "EUR",
+"marketCap": 900749952,
+"regularMarketPrice": 18.015,
+"regularMarketTime": 1798475709,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "1AST.DE",
+"longName": "ASTA Energy Solutions AG",
+"currency": "EUR",
+"marketCap": 667728832,
+"regularMarketPrice": 46.9,
+"regularMarketTime": 1798475705,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "HE8.DE",
+"longName": "Helios Solar AG",
+"currency": "EUR",
+"marketCap": 116128000,
+"regularMarketPrice": 3.82,
+"regularMarketTime": 1798475737,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "BOG.DE",
+"longName": "Stock3 AG",
+"currency": "EUR",
+"marketCap": 32928000,
+"regularMarketPrice": 29.4,
+"regularMarketTime": 1798475731,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "FU0A.DE",
+"longName": "Cerdios SE",
+"currency": "EUR",
+"marketCap": 2120000,
+"regularMarketPrice": 1.06,
+"regularMarketTime": 1798475740,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "89C.DE",
+"longName": "Firefly Aerospace Inc",
+"currency": "EUR",
+"regularMarketPrice": 17.85,
+"regularMarketTime": 1798475753,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Real Estate",
+"quotes": [
+{
+"symbol": "BKC.DE",
+"longName": "Bkg Property Group Se",
+"currency": "EUR",
+"marketCap": 989728064,
+"regularMarketPrice": 39.4,
+"regularMarketTime": 1798475735,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "EXJ0.DE",
+"longName": "Readcrest Capital AG",
+"currency": "EUR",
+"marketCap": 37556356,
+"regularMarketPrice": 1.13,
+"regularMarketTime": 1798475726,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "SZ50.DE",
+"longName": "Lübke Kelber AG",
+"currency": "EUR",
+"marketCap": 11989200,
+"regularMarketPrice": 10.3,
+"regularMarketTime": 1798475738,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "BENH.DE",
+"longName": "BENO Holding AG",
+"currency": "EUR",
+"regularMarketPrice": 6.1,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Technology",
+"quotes": [
+{
+"symbol": "1ANT.DE",
+"longName": "Anthropic, PBC",
+"currency": "EUR",
+"marketCap": 1948054585344,
+"regularMarketPrice": 145.74,
+"regularMarketTime": 1798475732,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "MS51.DE",
+"longName": "Super Micro Computer, Inc.",
+"currency": "EUR",
+"marketCap": 16480685056,
+"regularMarketPrice": 25.0,
+"regularMarketTime": 1798475740,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "1INN.DE",
+"longName": "innoscripta SE",
+"currency": "EUR",
+"marketCap": 378000000,
+"regularMarketPrice": 37.8,
+"regularMarketTime": 1798475729,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "VRV.DE",
+"longName": "Verve Group Media SE",
+"currency": "EUR",
+"marketCap": 140081568,
+"regularMarketPrice": 0.7,
+"regularMarketTime": 1798475750,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "SIRM.DE",
+"longName": "Sirma Group JSC",
+"currency": "EUR",
+"marketCap": 42305140,
+"regularMarketPrice": 0.736,
+"regularMarketTime": 1798475732,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "1GBS.DE",
+"longName": "GBS Software AG",
+"currency": "EUR",
+"marketCap": 9095000,
+"regularMarketPrice": 5.35,
+"regularMarketTime": 1798475744,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "C3R.DE",
+"longName": "Cherry SE",
+"currency": "EUR",
+"marketCap": 4410450,
+"regularMarketPrice": 0.726,
+"regularMarketTime": 1798475718,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "WAI.DE",
+"longName": "Waydear AG",
+"currency": "EUR",
+"marketCap": 2780252,
+"regularMarketPrice": 1.03,
+"regularMarketTime": 1798475719,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "PO1.DE",
+"longName": "POB AG",
+"currency": "EUR",
+"marketCap": 1115129,
+"regularMarketPrice": 0.665,
+"regularMarketTime": 1798475740,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+},
+{
+"symbol": "EVAC.DE",
+"longName": "electrovac AG",
+"currency": "EUR",
+"regularMarketPrice": 8.6,
+"regularMarketTime": 1798475723,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+},
+{
+"sector": "Utilities",
+"quotes": [
+{
+"symbol": "3SQ1.DE",
+"longName": "AHT Syngas Technology N.V.",
+"currency": "EUR",
+"marketCap": 2578598,
+"regularMarketPrice": 0.97,
+"regularMarketTime": 1798475757,
+"exchangeTimezoneName": "Europe/Berlin",
+"corporateActions": []
+}
+]
+}
+]
+}

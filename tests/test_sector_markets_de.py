@@ -153,7 +153,8 @@ def test_the_real_xetra_capture_counts_each_exclusion_reason() -> None:
     assert report["retained"] == 360
     assert report["excluded"] == {M.EXCLUDED_FOREIGN: 385, M.EXCLUDED_UNKNOWN: 588,
                                   M.EXCLUDED_SHARE_CLASS: 8}
-    assert report["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 18, "named_exception": 1}
+    assert report["attached"] == {M.ATTACHED_BY_ISIN: 0, "named_exception": 1,
+                                  M.EXCLUDED_ATTACHED_PRIMARY: 18}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 0
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
@@ -199,8 +200,8 @@ def test_the_root_names_germany_xetra_and_its_calendar(monkeypatch) -> None:
     assert body["classification"] == "GICS" and body["method"] == "calcul"
     assert body["data"]["currency"] == "EUR" and "Xetra" in body["data"]["currency_note"]
     assert [e["isin"] for e in body["attachment"]["exceptions"]] == ["NL0015002SN0"]
-    assert body["attachment"]["attached"] == {M.EXCLUDED_ATTACHED_PRIMARY: 18,
-                                              "named_exception": 1}
+    assert body["attachment"]["attached"] == {M.ATTACHED_BY_ISIN: 0, "named_exception": 1,
+                                              M.EXCLUDED_ATTACHED_PRIMARY: 18}
     assert [e["isin"] for e in body["attachment"]["primary_listing_refusals"]] == [
         "AT0000A3FW25", "BG1100003166"]
     assert body["absent"] == []
@@ -317,7 +318,9 @@ def test_the_rule_is_measured_not_applied_in_france() -> None:
     listings = M.listings_for(cand, fr_rows)
     rows, report = M.capture_rows(list(pages.items()), FR_UNIVERSE, session_date=DAY,
                                   captured_at=FR_CAPTURED_AT, market="fr", listings=listings)
-    assert report["retained"] == 535 and "attached" not in report  # rien n'est appliqué
+    # 535 + 12 rattachées par l'ISIN FR ; la cotation d'origine n'est pas appliquée
+    assert report["retained"] == 547
+    assert M.EXCLUDED_ATTACHED_PRIMARY not in report["attached"]
     would = M.primary_listing_candidates(rows, FR_UNIVERSE, listings, "fr")
     assert len(would) == 15
     assert {r["symbol"]: r["excluded_reason"] for r in rows}["STMPA.PA"] is None  # l'exception

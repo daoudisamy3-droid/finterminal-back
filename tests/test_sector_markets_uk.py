@@ -354,7 +354,8 @@ def test_the_primary_listing_rule_is_measured_not_applied_in_london() -> None:
     listings = M.listings_for(cand, listing_rows)
     rows, report = M.capture_rows(_pages(), UNIVERSE, session_date=SESSION,
                                   captured_at=CAPTURED_AT, market="uk", listings=listings)
-    assert report["retained"] == 920 and "attached" not in report
+    assert report["retained"] == 920
+    assert M.EXCLUDED_ATTACHED_PRIMARY not in report["attached"]
     would = M.primary_listing_candidates(rows, UNIVERSE, listings, "uk")
     assert len(would) == 111
     crown = [r for r in would if r["domicile"] in M.CROWN_DEPENDENCIES]

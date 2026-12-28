@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-28 13:55 UTC — pilote local (Opus) : D33 (le passif reconstruit, Z″ d'EOG et Kirby) → #1454
+
+- **Entrée** : ni `PAUSE` ni verrou ; front#331 (F171-2) ouverte, CI en cours, laissée au pilote — le tour front est en vol, donc ligne back ; première dette `PRÊT` : D33 (option A, `#1421`). `#1441` sans réponse, pas de relance.
+- **Fait** : bloc `liabilities_reconstructed` à part du total publié (us-gaap), lu par `/quality` quand le total manque, `reconstructed_inputs` par score et sur la fiche synthèse ; cache `v22`. F178 (l'affichage) ajoutée.
+- **Mesuré** : règle servie rejouée sur le bulk : 95,36 % à 1 % près sur 6 296 bilans, 767 émetteurs servis. Premier passage faux (postes lus à leur dernier dépôt : EOG coupé avant 2024), corrigé. EOG = Yahoo 2022-2025 au million près, Z″ 4,50.
+- **Vérifié** : 930 tests liés verts en local ; suite complète tuée à 60 min sans verdict (limite du poste) → la CI tranche. `main` a reçu #1446-#1449 pendant le réveil : fusionné, seuls les compteurs en conflit.
+- **Au réveil suivant** : si front#331 est fusionnée, la PR back qui la consigne ; sinon la première ligne `F…` (F172).
+
 ## 2026-12-28 11:45 UTC — pilote local (Opus) : 22-3b (brut et retenue d'un dividende) → #1445
 
 - **Entrée** : ni `PAUSE` ni verrou ; aucune PR ouverte (back ni front) ; `#1441` toujours sans réponse, pas de relance. Dernière livrée F171-1 (front) → première ligne back `PRÊT` : 22-3b, débloquée par le DDL passé le 2026-12-27 (script → 0).

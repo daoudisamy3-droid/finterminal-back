@@ -1,0 +1,70 @@
+{
+  "routes": {
+    "get_summary": {
+      "lectures": 2,
+      "appels_reseau": 23,
+      "appels_reseau_connexion_tenue": 23,
+      "appels_tenus": [
+        "fx.get_eurusd_snapshot",
+        "yfinance.get_dividends",
+        "yfinance.get_quote_snapshot",
+        "yfinance.get_split_events",
+        "yfinance.get_splits"
+      ],
+      "payload_sha256": "89d9dc27023eee78516fa9c241a1610c9a0ac454453845fc6ebbd176873db58e"
+    },
+    "get_history": {
+      "lectures": 1,
+      "appels_reseau": 15,
+      "appels_reseau_connexion_tenue": 15,
+      "appels_tenus": [
+        "fx.get_eurusd_daily_series",
+        "yfinance.get_history",
+        "yfinance.get_splits"
+      ],
+      "payload_sha256": "29b3a8d3d450aa5a1cc98aafe531acd69b9a1e8a1b5812afd2992aa7ef5883c1"
+    },
+    "get_close_check": {
+      "lectures": 1,
+      "appels_reseau": 4,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "8a8b72a7b362f8614047f1b5838551b721f6626d19297fc3f6af3697ab5d10b8"
+    },
+    "get_benchmark": {
+      "lectures": 2,
+      "appels_reseau": 41,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "e7422e3684e12ba9cb41d5c878f559b796d7ce5f6b06cc8bd6cdc26ef3e53b6d"
+    },
+    "get_performance": {
+      "lectures": 2,
+      "appels_reseau": 70,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "a5c9b6f170e95aea58afd3a503e16e94348ea1877bb32b4af7a3a862978fc755"
+    },
+    "get_sizing": {
+      "lectures": 2,
+      "appels_reseau": 8,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "d4730fa8c776809bc5f44f475699036f74fa38b97cf192e39a1120a39fcbe78b"
+    },
+    "get_relative_valuation": {
+      "lectures": 3,
+      "appels_reseau": 11,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "b8ecff9cf7613452e32daa4c702dbb8fadf470ff7e329f0a6589759a0633aee7"
+    },
+    "sector_fundamentals": {
+      "lectures": 2,
+      "appels_reseau": 18,
+      "appels_reseau_connexion_tenue": 0,
+      "appels_tenus": [],
+      "payload_sha256": "ae5023a8f999e122ab25473b7c3609475a912f8a6c4b2e6c99e59fa20b4f6c21"
+    }
+  }
+}

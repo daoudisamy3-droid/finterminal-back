@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 617 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 618 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 663 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1051,7 +1051,7 @@
     { "ref": "F171", "type": "lot", "titre": "Front : petits libellés, dates et formats relevés par l'audit d'affichage", "etat": "LIVRÉ", "pr": "front#343", "note": "Vingt-quatre petits défauts d'affichage corrigés sur vingt-cinq ; seul reste laissé « Bn », une décision de notation pour tout le dépôt." },
     { "ref": "F172", "type": "lot", "titre": "Front : lire GET /api/v1/fund/attribution, servie et affichée nulle part", "etat": "LIVRÉ", "pr": "front#344", "note": "Page Fonds, onglet Livre fictif : pour chaque ligne fictive, la part de la variation due au cours de l'action et celle due au change euro-dollar. Vide tant que le comité n'a rien inscrit." },
     { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
-    { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "PRÊT", "pr": "—", "note": "Quand une page plante, l'écran dit « une nouvelle version est peut-être sortie, rechargez ». C'était faux pendant huit jours : recharger n'y changeait rien. À ne dire que lorsque c'est vraiment un morceau de code disparu après un déploiement." },
+    { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "LIVRÉ", "pr": "front#345", "note": "Quand une page plante, l'écran ne dit plus à tort « une nouvelle version est peut-être sortie ». Il ne le dit que si un morceau de code a vraiment disparu après un déploiement ; sinon il signale une erreur d'affichage." },
     { "ref": "F175", "type": "lot", "titre": "Front : présélection mondiale, écarter les activités exclues et montrer lesquelles", "etat": "PRÊT", "pr": "—", "note": "Une case « écarter les activités exclues (MSCI / S&P) » sur le filtre mondial, et la liste nommée des lignes écartées, banques islamiques comprises." },
     { "ref": "F176", "type": "lot", "titre": "Front : page Portefeuille, les cours vérifiés par une seconde source", "etat": "PRÊT", "pr": "—", "note": "Montrer, ligne par ligne, si les cours de clôture concordent avec la seconde source, les séances qui s'écartent, et les lignes non vérifiées avec leur raison." },
     { "ref": "F177", "type": "lot", "titre": "Front : saisie d'un dividende, les cases brut et retenue", "etat": "PRÊT", "pr": "—", "note": "Deux cases dans le formulaire d'un dividende : le montant brut et l'impôt retenu à l'étranger, lus sur le relevé." },

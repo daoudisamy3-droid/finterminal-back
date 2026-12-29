@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 06:25 UTC — pilote local (Opus) : F172 (attribution du fonds fictif) → front#344
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1483 déjà fusionnée, D299-1 `LIVRÉ` sur `main`), `#1441` et `#1467` sans réponse. Dernière livrée = D299-1 (back) → première ligne `F…` `PRÊT` : F172.
+- **Décidé** : `/fund/attribution` se lit dans 7 FONDS › Livre fictif, sous les lignes qu'elle décompose. `PENDING_ROUTES` vide (affichées 163 → 164).
+- **Mesuré** : production sans ligne fictive (`fund_book` : `lines: []`) → fixture de la vraie route sur base d'exemple. Trouvé : depuis D239, un double de cours sans colonne `Stock Splits` fait rendre `lines: []` (job du soir refuse de valoriser).
+- **Vérifié** : build 0, 138/139 `check:*` à 0, smoke 106/106 ; `check:unit` rouge sur le poste par délais dépassés (5 puis 2 tests différents, hors Fonds), 51/51 rejoués seuls.
+- **Suite** : le pilote fusionne front#344 si sa CI est verte ; puis PR back qui passe F172 `LIVRÉ` (`front#344`). Prochain tour back : D299-2.
+
 ## 2026-12-29 05:20 UTC — pilote local (Opus) : D299-1 (jeux trimestriels Form 3/4/5) → PR #1483
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière ligne passée `LIVRÉ` = F171 (D299-0 n'a passé aucune ligne `LIVRÉ`, D299 reste `EN COURS`) → ligne back : première dette `PRÊT`, D299-1. L'entrée précédente annonçait F172 : écart d'interprétation de l'alternance, dit ici.

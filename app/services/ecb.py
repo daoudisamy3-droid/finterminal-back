@@ -411,6 +411,39 @@ class EcbClient:
         await self.cache.set(cache_key, rates, ttl or CACHE_TTL["fx_reference"])
         return rates
 
+    async def get_reference_history(
+        self, currency: str, *, ttl: int = 3600
+    ) -> dict[str, float] | None:
+        """TOUT l'historique des taux de référence d'une devise (pour 1 EUR), depuis 1999.
+
+        **Sans `startPeriod` ni `endPeriod`, et c'est la raison d'être de cette
+        méthode** — mesuré le 2026-12-29 (R89-2d) sur les sept devises du panel :
+        l'adresse SANS borne répond en **0,95 à 1,66 s**, même demandée pour la
+        première fois ; la même série bornée (1999 à la veille) en **16 à 41 s**,
+        CSV comme JSON, au-delà des 30 s de ce client. Une borne de fin qui
+        change chaque jour rend chaque lecture froide. `get_reference_rates`
+        garde ses bornes : ses appelants lisent quelques semaines.
+
+        Rendus en `{date ISO: taux}` ; `None` si la série est indisponible.
+        Environ 1,1 Mo reçus, 7 166 fixings gardés (190 Ko en cache).
+        """
+        code = currency.strip().upper()
+        cache_key = Cache.build_key("ecb", "fx_history", code)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+        payload = await self._fetch_raw(self.FX_REFERENCE_SERIES.format(currency=code))
+        history = self._parse_history(payload)
+        if not history:
+            return None
+        rates = {d.isoformat(): v for d, v in history}
+        trop = payload_exceeds(rates, MAX_CACHED_PAYLOAD_BYTES)
+        if trop is None:
+            await self.cache.set(cache_key, rates, ttl)
+        else:
+            logger.info("ecb : %s non mis en cache (%d octets)", cache_key, trop)
+        return rates
+
     async def get_eurusd_reference_rates(
         self, start: date, end: date, *, ttl: int | None = None
     ) -> dict[str, float] | None:

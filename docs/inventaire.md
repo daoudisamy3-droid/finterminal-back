@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 179 |
-| Outils MCP (`list_tools()`) | 156 |
-| Modules de `app/services/` | 217 |
+| Routes HTTP | 180 |
+| Outils MCP (`list_tools()`) | 157 |
+| Modules de `app/services/` | 218 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 26 |
+| Modules sans fiche de décision (`docs/*.md`) | 27 |
 
 ## Routes HTTP
 
@@ -69,6 +69,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
+| `/api/v1/markets/forex/{pair}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/forex` | GET | `app.routes.markets` |
 | `/api/v1/markets/french-industries/{division}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/indices/{symbol}` | GET | `app.routes.discovery` |
@@ -249,6 +250,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
+| `markets_forex_detail` | `app.mcp_tools_data` |
 | `markets_forex` | `app.mcp_tools_data` |
 | `markets_french_industries` | `app.mcp_tools_data` |
 | `markets_index_detail` | `app.mcp_tools_data` |
@@ -449,6 +451,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
 | `app.services.fx` |
+| `app.services.fx_detail` |
 | `app.services.fx_sanity` |
 | `app.services.gdpnow` |
 | `app.services.goal_simulator` |
@@ -689,6 +692,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eurostat` | — |
 | `app.services.eurostat_read` | — |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
+| `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |

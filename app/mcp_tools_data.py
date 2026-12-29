@@ -3222,6 +3222,45 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/indices/{symbol.lstrip('^')}")
 
     @server.tool()
+    async def markets_forex_detail(
+        pair: Annotated[
+            Literal[
+                "EURUSD", "GBPUSD", "USDJPY", "USDCHF", "USDCAD", "AUDUSD",
+                "NZDUSD", "EURGBP", "EURJPY", "EURCHF",
+            ],
+            Field(description="Paire de devises, sans séparateur (EURUSD : dollars pour 1 euro)."),
+        ],
+    ) -> dict[str, Any]:
+        """Une paire de devises depuis 1999 : courbe, baisses dans les deux sens, sauts datés.
+
+        Le pas suivant après `markets_forex`, pour UNE des dix paires. Même
+        forme et même moteur que `markets_index_detail`, mais **la source est
+        la BCE, pas Yahoo** : depuis 2011 la « clôture » Yahoo d'une paire est
+        son cours d'ouverture (mesuré). Base servie : **taux de référence BCE
+        (14 h 15, Francfort), sans portage de taux** — un fixing indicatif,
+        pas un cours négociable, et le taux d'intérêt de chaque devise n'est
+        pas compté. Les six paires sans euro sont des CROISEMENTS le même jour
+        (`construction`), jamais comblés.
+
+        **Deux blocs de baisses** : `drawdown` (la devise de base exprimée
+        dans l'autre) et `drawdown_inverse` (l'autre sens). Leurs pires
+        baisses diffèrent de 5,8 à 30,8 points selon la paire (mesuré) : une
+        seule baisse dirait la moitié.
+
+        `jumps` nomme chaque variation d'un fixing au suivant au-delà de 5 %,
+        avec sa date, **sans dire si c'est le marché ou un défaut de source**
+        (EUR/CHF -14,40 % le 2015-01-15, fin du plancher de la BNS).
+        `stale_runs` nomme les suites d'au moins cinq fixings identiques, sans
+        couper l'historique (EUR/CHF, plancher de 2011-2015).
+
+        `rolling_returns` sert une fin d'année par point plus le dernier mois
+        (`sampling`, `months_computed`). `seasonality` : aucune des dix paires
+        ne s'écarte du hasard au seuil de 5 %. Environ 92 Ko au plus lourd.
+        AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
+        """
+        return await relay_get(f"/api/v1/markets/forex/{pair}")
+
+    @server.tool()
     async def markets_industry_recessions() -> dict[str, Any]:
         """Douze industries américaines pendant les récessions, l'écart au marché.
 

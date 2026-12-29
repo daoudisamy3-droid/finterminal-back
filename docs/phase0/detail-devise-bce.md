@@ -175,6 +175,30 @@ sur la BCE (base « taux de référence BCE, 14 h 15 à Francfort, sans portage 
 suites figées nommées sans coupure, deux blocs de baisses, note de
 saisonnalité « zéro paire sur dix »).
 
+## Relecture à la livraison de R89-2d (2026-12-29, 16:50 à 17:15 UTC)
+
+**B8 avait été pris sur l'adresse sans borne, et c'est elle seule qui est
+rapide.** La route, écrite d'abord avec des bornes (1999 à la veille), a vu la
+série JPY dépasser trois fois les 30 s du client. Sondé depuis le poste, sept
+devises chacune :
+
+| adresse | première demande | répétée |
+|---|---|---|
+| sans borne, JSON | 0,95 à 1,66 s (1,09 Mo) | 0,47 à 0,52 s |
+| sans borne, CSV | — | 0,64 à 0,83 s |
+| bornée (1999 à J-1 ou J-2), JSON | 16 à 41 s | 0,59 s |
+| bornée, CSV | 26 à 36 s | — |
+
+Une borne de fin qui change chaque jour rend donc chaque lecture froide : la
+route lit la série entière sans borne (`EcbClient.get_reference_history`, une
+heure de cache). Relue ainsi sur les dix paires, coupée au 2026-12-28 :
+**0 écart** au gel (fixings, premier et dernier jour, sauts et leur variation,
+suites figées, baisses et leurs dates dans les deux sens, dates des fins de
+mois) ; 92 268 octets au plus lourd (AUD/USD) sous l'enveloppe servie
+`"ecb"`, chaque série portant sa source. Le saut EUR/CHF du 2015-01-15 vaut
+-14,4047 % : le « -14,41 » du tableau B2 est l'arrondi à deux décimales d'un
+-14,405 déjà arrondi.
+
 ## Ce que cette Phase 0 ne fait pas
 
 Rien dans `app/`. Elle ne mesure pas le portage, ne compare pas la BCE à une

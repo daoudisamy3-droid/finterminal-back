@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 07:25 UTC — pilote local (Opus) : F172 passe `LIVRÉ` dans la file → PR #1485
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. `front#344` fusionnée à 06:58 UTC (CI `verifier` verte), `#1484` (D299-2a) aussi.
+- **Fait** : PR back de tenue, F172 `LIVRÉ` `front#344` dans `chantiers.md` et `etat-chantiers.json` (lots 615 → 616), `--check` et 23 tests de la file verts.
+- **Bloqué** : D299-2b attend toujours le service `cron-insider-lines` (Daoudi) ; R119 attend `#1467`.
+- **Suite** : dernière livrée = F172 (front) → prochain tour = ligne back `PRÊT` suivante (R85 EDINET, R125, R126 dans l'ordre du tableau).
+
 ## 2026-12-29 07:15 UTC — pilote local (Opus) : D299-2a (lignes d'initiés de tout le marché) → PR #1484
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `front#344` (F172) en CI au pilote, `#1441` et `#1467` sans réponse. Dernière livrée = D299-1 (back), F172 déjà prise → ligne back suivante : D299-2, découpée en 2a (table + job) et 2b (route).

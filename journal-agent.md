@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 01:57 UTC — pilote local (Sonnet) : état de F171-5 → PR #1478
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#342` (F171-5) déjà fusionnée à 01:41 mais la file disait encore « six à coder ».
+- **Fait** : PR back `#1478`, file et état seulement : F171-5 `LIVRÉ`, F171 garde Z6-6 (nombres au point anglais) plus Z6-9 laissé. Compteurs régénérés (613/661). CI verte (`etat` ok, `pytest` ignoré : docs seules).
+- **Suite** : F171-6 = Z6-6 (front), ou une ligne back `PRÊT` selon l'alternance après la fusion de `#1478`.
+
 ## 2026-12-29 01:25 UTC — pilote local (Opus) : F171-5 (cinq constats de l'audit d'affichage) → front#342
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = D262-a (back) → F171.

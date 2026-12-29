@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~19:10 UTC — pilote local (Sonnet) : F179 clos côté back → #1499
+
+- **Entrée** : ni `PAUSE` ni verrou frais, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#350` (F179) déjà fusionnée à 18:36 UTC mais la ligne restait `PRÊT` dans la file.
+- **Fait** : PR back `#1499` — F179 `LIVRÉ` (`front#350`) dans `chantiers.md` et `etat-chantiers.json` (629 lots livrés sur 668). `test_etat_chantiers` 16 verts, CI `etat` verte, `pytest` sauté (docs seules).
+- **Suite** : première ligne `PRÊT` back après alternance (dernière livrée = front) ; le pilote capture `/marches/devises?paire=EURUSD` en production.
+
 ## 2026-12-29 ~18:30 UTC — pilote local (Opus) : F179, une paire de devises en détail → front#350
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée R89-2d (back) → F179.

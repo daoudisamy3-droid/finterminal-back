@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 03:45 UTC — pilote local (Opus) : D296-a1 (contrat d'un `=F` par la seule `v7`) → PR #1480
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` sans réponse. `front#343` (F171-6) en CI, au pilote de la fusionner → ligne back : D296-a1.
+- **Fait** : `_listed_contract` lit la `v7` du seul symbole (`ticker._data.get_raw_json`) au lieu de `.info` ; une panne sort en `contract_read_error:HTTPError`, pas en `contract_not_named`. Sonde : `--gel <nom>`, contrat servi enregistré par ligne.
+- **Mesuré sur le réseau** (avant/après, 03:03 et 03:06 UTC) : **49 → 37 requêtes à froid, 42 → 36 ensuite**, 5 par contrat ; contrat et échéance identiques sur 18 lignes. 14,5 s théoriques, encore au-dessus de 12 s.
+- **Rattrapé** : le premier relevé après correctif refusait les six contrats (`ticker.symbol` n'existe pas, c'est `.ticker`) avec 41 tests verts — le faux objet ne porte plus que `.ticker`.
+- **CI** : `pytest` et `etat` verts. File et état mis à jour dans la même PR (D296-a1 `LIVRÉ`).
+- **Suite** : le pilote fusionne `front#343` puis `#1480` ; ensuite PR back F171 `LIVRÉ` ; D296-a2 attend le week-end du 02-03/01 ; relire `markets_commodities` au MCP après déploiement.
+
 ## 2026-12-29 03:55 UTC — pilote local (Sonnet) : F171-6 (Z6-6) → front#343
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = D296 (back) → ligne `F…` : F171, il restait Z6-6.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~09:10 UTC — pilote local (Sonnet) : F174 déjà livrée côté front → PR #1487 (file à jour)
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` toujours sans réponse. Dernière livrée = R72-1 (back), donc ligne front : F174.
+- **Constat** : `front#345` (F174) était déjà fusionnée à 08:41 UTC, la file back ne le disait pas. Aucun code à écrire.
+- **Fait** : PR back `#1487`, F174 → `LIVRÉ` (`front#345`), état régénéré (`lots_livres` 617 → 618). CI : `etat` verte, `pytest` sautée (docs seules).
+- **Suite** : F175 (présélection mondiale, activités exclues), puis F176 à F178, tout en front.
+
 ## 2026-12-29 ~08:05 UTC — pilote local (Sonnet) : R72-1, la couverture de l'indice hors bourse → PR #1486
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` toujours sans réponse. Dernière livrée = F172 (front), donc ligne back ; R72-1 est la première `PRÊT` dont la date est passée.

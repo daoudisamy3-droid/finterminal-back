@@ -157,3 +157,23 @@ absent du volume quotidien « sous ses quatre formes ». Une cinquième n'avait 
 sur 1 384 470,411321), l'API aussi (9 lignes du 09 au 11/12), et `BF/B` de même.
 `ticker_short_volume("BRK-B")` répond donc à tort que le titre n'est pas couvert :
 dette D155.
+
+## 6. R72-1 : dix séances neuves, lues le 2026-12-29
+
+Critère de § 4, inchangé : dix séances consécutives à partir du lundi 14/12/2026,
+**chacune** à 98 % au moins de ses titres avec une ligne FINRA et une clôture.
+Sonde : `python -m scripts.measure_indice_couverture` (gel :
+`docs/phase0/indice-hors-bourse-couverture.json`, lu **une fois**, composition et
+clôtures relues à neuf). Aucune lecture chez SqueezeMetrics.
+
+| séances | titres par séance | couverture | titres manquants |
+|---|---|---|---|
+| 14, 15, 16, 17, 18, 21, 22, 23, 24 et 28/12/2026 (le 25 est férié) | 503 | **100 % à chacune** | aucun |
+
+Le rééquilibrage trimestriel est dans la fenêtre : `LNG` remplace `ARE` et `ROIV`
+remplace `MOS` au 21/12, la composition reste à 503 titres et la couverture à
+100 % de part et d'autre. **Le critère est tenu** : les trous de § 4 venaient bien
+des titres sortis ou renommés lus en arrière, pas du jour le jour.
+
+Suite : `R72-2`, le jeu calculé le soir (planification, seuil d'âge dans
+`/health`, surveillant), sous un nom à nous et sans le mot « achat ».

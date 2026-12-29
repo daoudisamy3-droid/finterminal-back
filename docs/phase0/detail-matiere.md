@@ -113,6 +113,127 @@ sont faux, C4 le dira par un écart constant, et ils ne seront pas recalés.
    l'étape suivante la remesure.
 4. Un symbole qui manque C3 ou C6 est nommé, et sa vue attend.
 
-## Mesures
+## Mesures du 2026-12-29 (19:12 et 19:14 UTC, depuis le poste, sans clé)
 
-À remplir après la lecture, sans toucher aux critères ci-dessus.
+Protocole poussé au commit `4145f9a6` avant la lecture, critères inchangés.
+Deux lectures : celle de 19:12 UTC, puis celle de 19:14 UTC qui ajoute le
+diagnostic plus bas (barres plates, volume nul) et **qui est le gel commité**.
+Les chiffres de C1 à C7 sont identiques dans les deux (comparés ligne à ligne) ;
+seuls diffèrent la lecture à froid (C8) et l'unique écart C0 du gaz, dits à
+leur place. Pink Sheet : millésime « December 02, 2026 », URL découverte sur la
+page d'atterrissage, dernier mois 2026-11.
+
+| symbole | Yahoo depuis | séances | C3 sauts > 15 % (allers-retours) | C4 écart de niveau au Pink Sheet : médiane abs. / p95 / pire | C5 écart-type Pink / fin de mois | C6 pire année depuis 2011 | C7 p | C8 octets |
+|---|---|---|---|---|---|---|---|---|
+| `GC=F` or | 2000-08-30 | 6 608 | 0 | 0,13 % / 0,75 % / 1,61 % | **0,785** | **25,2 %** (2018) | 0,224 | 52 606 |
+| `SI=F` argent | 2000-08-30 | 6 609 | 2 (0) | 0,29 % / 1,15 % / 3,59 % | **0,828** | **36,0 %** (2018) | 0,367 | 53 175 |
+| `CL=F` WTI | 2000-08-23 | 6 616 | 15 (**1**) | 0,11 % / 0,67 % / 17,67 % (2020-04) | 0,909 | 5,2 % | 0,546 | 53 176 |
+| `BZ=F` Brent | 2007-07-30 | 4 834 | 3 (0) | 0,80 % / 3,21 % / −14,90 % (2026-04) | 0,922 | 11,5 % (2013) | 0,685 | 40 485 |
+| `NG=F` gaz US | 2000-08-30 | 6 613 | 35 (**3**) | 1,86 % / **15,42 %** / −43,69 % (2026-01) | 1,012 | 3,2 % | **0,046** | 53 254 |
+| `HG=F` cuivre | 2000-08-30 | 6 612 | 1 (0) | 0,60 % / 3,34 % / 22,49 % (2025-07) | **0,833** | 15,3 % (2026) | 0,739 | 53 015 |
+| `ZW=F` blé | 2000-07-17 | 6 631 | 1 (0) | **9,23 %** / **16,48 %** / −33,77 % (2022-12) | **0,825** | 9,2 % (2025) | 0,252 | 53 432 |
+| `ZC=F` maïs | 2000-07-17 | 6 619 | 3 (0) | **11,49 %** / **18,02 %** / −22,42 % (2006-08) | **0,735** | 4,0 % | **0,017** | 53 347 |
+| `PL=F` platine | 1997-10-29 | 6 635 | 6 (**1**) | 0,31 % / 2,73 % / −14,53 % (2008-09) | 0,906 | **77,6 %** (2023) | 0,132 | 54 891 |
+
+- **C0 tenu** : 0 écart entre cours ajusté et brut sur huit symboles ; le gaz en
+  porte **un** sur 6 613 à 19:12, **zéro** à 19:14 — même instabilité de la
+  source que l'USD/JPY de R89-2, pas une propriété du contrat. La mention
+  « contrat le plus proche, changements d'échéance sans raccord » reste
+  obligatoire.
+- **C1 tenu sur huit, manqué sur le platine** : aucun mois manquant, aucune
+  séance de week-end, sauf `PL=F` qui perd au moins **huit mois** entre 2002 et
+  2007 (2002-02, 2003-11, 2004-05, 2004-06, 2006-02, 2006-08, 2007-05,
+  2007-11, la sonde n'en liste que les huit premiers). Pink Sheet : aucun trou
+  sur les neuf séries appariées (or, argent, Brent, gaz, cuivre, maïs, platine
+  depuis 1960 ; blé SRW depuis 1979 ; WTI depuis 1982).
+- **C2 : une séance négative**, `CL=F` le **2020-04-20 à −37,63 $**. Le moteur
+  l'écarte (`dropped_rows: 1`), et la baisse maximale servie (−93,11 % du
+  2008-07-03 au 2020-04-21) se calcule donc **sans** elle. La vue devra le dire.
+- **C3 : cinq allers-retours sur trois symboles.** `CL=F` le 2008-09-22
+  (+15,66 % puis −11,83 %), `NG=F` les 2018-11-14, 2022-01-27 (+46,48 % puis
+  −25,95 %) et 2022-02-02, `PL=F` le 2000-04-25 (+37,10 % puis −43,47 %).
+  **Deux au moins ne ressemblent pas aux points aberrants du change** : le
+  22 septembre 2008 est le dernier jour de cotation du contrat d'octobre du WTI,
+  le 27 janvier 2022 celui du contrat de février du gaz, et la série continue
+  suit le contrat qui expire jusqu'à son dernier jour — la signature d'une
+  **fin d'échéance**. Ces deux dates sont rapprochées de mémoire du calendrier
+  des échéances, pas lues dans un calendrier : R89-3c devra les relire. Les
+  trois autres (gaz 2018-11-14 et 2022-02-02, platine 2000-04-25) ne sont pas
+  expliqués ici. Le protocole ne qualifie pas : la vue de ces trois symboles
+  attend une règle (comme R89-2c pour le change).
+- **C4 tenu sur six, manqué sur trois.** Or, argent, WTI, Brent, cuivre et
+  platine racontent le même prix que la référence publiée, à moins de 1 % en
+  médiane. **Le blé et le maïs sont sous la référence de 9,2 % et 11,5 % en
+  médiane, et c'est un écart de nature, pas d'unité** (médiane signée −8,95 % et
+  −11,49 % ; Yahoo sous la référence **92,4 %** des mois pour le blé et
+  **100 %** pour le maïs) : le Pink Sheet publie un
+  prix à l'**export, port du golfe du Mexique**, Yahoo le contrat de
+  **Chicago** ; la différence est le transport et la prime de livraison. Le gaz
+  a une médiane basse (1,86 %) mais un p95 de 15,42 % : en hiver, la moyenne du
+  contrat le plus proche et celle du comptant Henry Hub s'écartent. Le pire écart
+  du cuivre (+22,49 % en 2025-07) est la prime du COMEX sur le LME pendant
+  l'annonce des droits de douane américains, puis le saut de −22,25 % du
+  2025-07-31, à l'exemption du cuivre raffiné : deux places, deux prix, un
+  événement daté (rapproché de mémoire, pas d'une source déposée).
+- **C5 : le lissage est établi** (5 symboles sur 9 sous 0,85 : or, argent,
+  cuivre, blé, maïs). **Et la cause est isolée par Yahoo lui-même** : la moyenne
+  mensuelle des clôtures Yahoo, comparée à ses propres fins de mois, donne un
+  ratio de 0,786 à 0,883 **sur les neuf** — c'est la moyenne qui lisse, pas la
+  source. Le Pink Sheet colle à cette moyenne Yahoo (corrélation des rendements
+  0,931 à 0,995 sur sept symboles ; 0,888 blé, 0,832 gaz). Le pétrole, le gaz et
+  le platine passent le seuil (0,906 à 1,012) : l'écart entre deux sources y
+  ajoute du bruit qui compense le lissage, ce qui ne fait pas d'un rendement de
+  moyennes un rendement.
+- **C6 manqué sur trois : or, argent, platine — et ce n'est pas le défaut des
+  devises.** Le diagnostic (ajouté à la seconde lecture, hors critères) sépare
+  deux causes. Sur le change, la clôture valait l'ouverture alors que la barre
+  avait un plus haut et un plus bas. Ici, c'est la **barre plate** (ouverture =
+  plus haut = plus bas = clôture), souvent à **volume nul** : une séance où le
+  contrat suivi n'a pas échangé, le cours répété. Platine : **49 % à 76 %** de
+  barres plates chaque année depuis 2011, volume nul jusqu'à 58 % ; argent :
+  jusqu'à 28 % (2018) ; or : 14 % en 2018 et 11 % en 2019, rien depuis 2021.
+  Les clôtures « collées sans être plates » sont au plus à 13,1 % (or, 2017). Le critère
+  fixé est manqué tel qu'écrit, et il n'est pas réécrit : la vue de ces trois
+  symboles attend une règle sur les séances sans échange.
+- **C7 : deux symboles sur neuf sous 5 %**, le gaz (p = 0,046) et le maïs
+  (p = 0,017), ceux qu'on attendait (chauffage, récolte). Le blé, troisième
+  attendu, ne sort pas (p = 0,252). Les neuf essais ne sont pas indépendants
+  (deux pétroles).
+- **C8 : taille tenue, lecture manquée au premier appel.** Le plus lourd,
+  `PL=F`, pèse **54 891 octets**, 54 % du plafond (le bloc `drawdown` en fait
+  62 %). La lecture la plus longue est **14,08 s**, au tout premier appel de la
+  session de 19:12 (`GC=F`) ; les huit suivantes entre 0,14 et 0,22 s, et
+  0,5 s au plus à 19:14. Même effet qu'en R89-1 (3,97 s) et R89-2 (5,01 s),
+  plus marqué : le critère est manqué tel qu'écrit, et la route devra relire ce
+  temps en production.
+
+## Ce que ça tranche
+
+Application de la règle fixée avant lecture :
+
+1. **Yahoo sert la vue détaillée de quatre symboles sur neuf : Brent, cuivre,
+   blé, maïs** (C0, C3, C6 et C8 tenus). Pour le blé et le maïs, C4 manqué
+   impose une base qui nomme le prix : « contrat à terme de Chicago le plus
+   proche », jamais « le prix du blé » — la référence à l'export est 9 à 11 %
+   plus haute.
+2. **Cinq attendent une règle** : le WTI et le gaz (fins d'échéance, C3 ; plus
+   la séance négative du WTI, C2), le platine (C3, C6, et huit mois manquants),
+   l'or et l'argent (séances sans échange, C6).
+3. **Le Pink Sheet ne s'épisse pas à Yahoo**, et le lissage étant établi (C5),
+   il ne sert **ni rendement mensuel, ni rendement glissant, ni baisse** sous
+   ces noms. Sa profondeur (1960) peut se servir comme **bloc séparé de niveau
+   mensuel moyen**, avec sa définition, son unité et son millésime — y compris
+   pour les cinq symboles dont la vue Yahoo attend.
+
+Étapes suivantes, inscrites dans la file : **R89-3b** (la route et l'outil MCP
+pour les quatre symboles, plus le bloc de niveau Pink Sheet pour les neuf, les
+cinq autres refusés avec leur raison nommée) puis **R89-3c** (la règle des fins
+d'échéance et des séances sans échange, mesurée, pour rouvrir les cinq).
+
+## Ce que cette Phase 0 ne fait pas
+
+Elle ne touche pas `app/`. Elle ne mesure pas le rendement d'un placement qui
+roule ses contrats (il faudrait l'historique de chaque échéance, que Yahoo ne
+sert pas pour le passé), ni le calendrier exact des changements d'échéance de
+la série continue : les fins d'échéance de C3 sont rapprochées de dates de
+dernière cotation connues, pas d'un calendrier lu.

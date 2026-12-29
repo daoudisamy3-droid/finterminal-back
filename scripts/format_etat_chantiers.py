@@ -113,6 +113,103 @@ def ref_drift(data: dict[str, Any]) -> tuple[list[str], list[str]]:
             [r for r in seen if r not in set(queue)])
 
 
+# **6. Les deux copies d'une MÊME ligne qui se contredisent** (D303). Mesuré le
+# 2026-12-28 : en résolvant un conflit vers `feat/r89-1c-detail-indice`, la
+# ligne R89-1c du JSON a pris le côté `main` (`PRÊT`, PR vide) pendant que la
+# file de la même branche disait « **LIVRÉ** (#1424) ». La branche effaçait la
+# livraison qu'elle apportait, et `--check` comme les tests disaient oui : ils
+# comparaient les RÉFÉRENCES, jamais leur état. **La file fait foi** — c'est là
+# que la mesure s'écrit ; le JSON est la copie servie au téléphone, c'est donc
+# lui qu'on corrige.
+#
+# Le mot d'état se lit au DÉBUT de la cellule, comme le pilote le lit
+# (`LIVRÉE` est `LIVRÉ`, « **PRÊT après R89-2** » est `PRÊT`). Les PR se
+# comparent par NUMÉRO, sans préfixe `front` : la file écrit « `front#330`,
+# `#331` » pour six PR du front. Et seulement dans un sens : quand la cellule
+# d'état cite des PR, le JSON doit en citer au moins une. Mesuré le 2026-12-29
+# sur 1 081 lignes : 16 PR du JSON n'ont pas leur numéro dans la file (lignes
+# écrites « dans cette PR » avant qu'il existe) — une précision qui manque,
+# pas une contradiction — et 3 lignes à plusieurs PR (`13-1`, `F4`, `F171`)
+# gardent la dernière seule dans le JSON, ce qui est juste.
+ETATS = ("LIVRÉ", "PRÊT", "EN COURS", "OUVERTE", "BLOQUÉ", "À LIRE")
+_NUMERO_DE_PR = re.compile(r"#(\d+)")
+
+
+def queue_states() -> dict[str, tuple[int, str]]:
+    """La cellule d'état de chaque ligne de la file, avec son numéro de ligne.
+
+    Le rang de la colonne se lit dans l'en-tête de chaque tableau : `État` est
+    3ᵉ chez les lots, 4ᵉ chez les dettes.
+    """
+    out: dict[str, tuple[int, str]] = {}
+    rang = None
+    for numero, line in enumerate(FILE.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.startswith("|"):
+            continue
+        cells = [c.replace("\x00", "|").strip() for c in line.replace("\\|", "\x00").split("|")]
+        noms = [c.replace("*", "").strip().lower() for c in cells]
+        if "état" in noms:
+            rang = noms.index("état")
+            continue
+        ref = cells[1].replace("*", "").strip() if len(cells) > 1 else ""
+        if rang is None or rang >= len(cells) or not _A_UN_CHIFFRE.search(ref):
+            continue
+        if set(ref) <= set("-: "):
+            continue
+        out[ref] = (numero, cells[rang])
+    return out
+
+
+_TETE = re.compile(r"^\s*\*\*[^*]+\*\*\s*\(?\s*`?(?:front)?#\d+")
+_FIN_DE_TETE = re.compile(r" — |\. ")
+
+
+def _pr_de_tete(cellule: str) -> str:
+    """Les PR qui SUIVENT le mot d'état, jusqu'à la première coupure de phrase.
+
+    « **LIVRÉ** (#1424) » ou « **LIVRÉ** `#252` (sonde) + `#478` (lecture) » :
+    ce sont les PR de la ligne. Une PR citée plus loin est un contexte —
+    « **BLOQUÉ** — **D37-0 rendue** `#588` » ne dit pas que D37 est `#588`,
+    ni « **LIVRÉ** dans cette PR … `#126` » que D237 l'est.
+    """
+    if not _TETE.match(cellule):
+        return ""
+    corps = cellule.split("**", 2)[2]
+    return _FIN_DE_TETE.split(corps, maxsplit=1)[0]
+
+
+def _mot_d_etat(cellule: str) -> str | None:
+    tete = cellule.replace("*", "").strip().upper()
+    return next((e for e in ETATS if tete.startswith(e)), None)
+
+
+def row_disagreements(data: dict[str, Any]) -> list[str]:
+    """Les lignes dont l'état ou la PR diffère entre la file et la vue."""
+    if not FILE.exists():
+        return []
+    file = queue_states()
+    out = []
+    for row in data.get("chantiers", []):
+        if row["ref"] not in file:
+            continue  # absente de la file : `ref_drift` le dit déjà
+        numero, cellule = file[row["ref"]]
+        mot = _mot_d_etat(cellule)
+        if mot != row["etat"]:
+            out.append(
+                f"{row['ref']} : la file (ligne {numero}) dit {mot or cellule[:40]!r}, "
+                f"la vue dit {row['etat']!r}"
+            )
+        cites = set(_NUMERO_DE_PR.findall(_pr_de_tete(cellule)))
+        servis = set(_NUMERO_DE_PR.findall(row.get("pr") or ""))
+        if cites and not cites & servis:
+            out.append(
+                f"{row['ref']} : la file (ligne {numero}) cite "
+                f"{', '.join('#' + n for n in sorted(cites, key=int))}, "
+                f"la vue porte pr={row.get('pr')!r}"
+            )
+    return out
+
+
 # **5. Les feuilles comptées à la main.** Mesuré le 2026-12-19 (D222) : la barre
 # disait 172 sur 176 depuis le 2026-12-11, alors qu'une feuille avait été livrée
 # et deux écartées. `docs/feuilles.json` relie chaque feuille à ses lignes de la
@@ -217,6 +314,17 @@ def main(argv: list[str] | None = None) -> int:
             sys.stderr.write(f"la vue porte {ref}, la file ne le connait plus\n")
         # Les compteurs dériveraient juste d'un tableau incomplet : on refuse
         # de rendre un chiffre exact sur une matière qui ne l'est pas.
+        return 1
+    contradictions = row_disagreements(data)
+    if contradictions:
+        enc = sys.stderr.encoding or "utf-8"
+        for line in contradictions:
+            # La cellule citée peut porter une flèche : sur la console cp1252
+            # du poste, elle lèverait sur le chemin d'erreur même.
+            line = line.encode(enc, "replace").decode(enc)
+            sys.stderr.write(f"ligne en desaccord - {line}\n")
+        # Même refus que plus haut : un compteur dérivé d'une ligne fausse
+        # serait faux, et c'est la file qui fait foi, pas ce script.
         return 1
     pulls = next(b for b in data["barre"] if b["cle"] == "pr_ouvertes")
     if args.pr_ouvertes is not None:

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 05:20 UTC — pilote local (Opus) : D299-1 (jeux trimestriels Form 3/4/5) → PR #1483
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière ligne passée `LIVRÉ` = F171 (D299-0 n'a passé aucune ligne `LIVRÉ`, D299 reste `EN COURS`) → ligne back : première dette `PRÊT`, D299-1. L'entrée précédente annonçait F172 : écart d'interprétation de l'alternance, dit ici.
+- **Mesuré** (hors réseau, jeux `2024q4`-`2026q3` déjà sur disque, protocole `15877e26` poussé avant) : au critère écrit 65/78 et 13 lignes en plus — les mêmes 13, **le jeu SEC arrondit le prix au centime**. Au demi-centime (seconde lecture nommée) : 78/78, les 57 achats hors de portée tous retrouvés, 0 en plus. Retard 3-6 j sur les quatre derniers jeux, 44 au pire → 136 j au plus en direct. 52,8 Mo tout le marché sur 8 trimestres, 275 Ko le panel.
+- **Fait** : sonde `scripts/measure_d299_jeux_trimestriels.py`, gel et doc `docs/phase0/d299-1-*`, 3 tests. Aucune ligne dans `app/`. D299-1 `LIVRÉ`, D299-2 `PRÊT` (le lot de code ; premier choix : périmètre).
+- **Suite** : le pilote fusionne #1483 ; prochain tour = une ligne `F…` (F172).
+
 ## 2026-12-29 04:30 UTC — pilote local (Opus) : D299-0 (plafond de 50 Form 4) → PR #1482
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F171-6 (front) → ligne back : première dette `OUVERTE` actionnable, D299 (D296-a2 attend le 03/01).

@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 613 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 661 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 615 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 662 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 26 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -1046,7 +1046,8 @@
     { "ref": "F171-3", "type": "lot", "titre": "Front : troisième lot de F171 — dates du SKEW lisibles, infobulle de secteur au jour entier, poids d'industrie dit « du marché », médiane négative distincte", "etat": "LIVRÉ", "pr": "front#339", "note": "Sur la courbe SKEW, les dates se lisent en jour/mois/année : 152,37 le 24/12/2026, plus haut de l'année 168,59 le 16/10/2026." },
     { "ref": "F171-4", "type": "lot", "titre": "Front : quatrième lot de F171 — indices sans performance nommés, séances de la moyenne dites, unité de quantité des matières premières, cents de dollar lus sur la devise servie", "etat": "LIVRÉ", "pr": "front#341", "note": "Le cuivre s'affiche « 5,48 USD / livre » (environ 12 080 $ la tonne) et le blé servi en cents devient 5,38 $ par boisseau ; la moyenne des indices dit de quelles séances elle date." },
     { "ref": "F171-5", "type": "lot", "titre": "Front : cinquième lot de F171 — dates du TTM, raisons de la liste suivie, clôtures non triables, filtre « non renseigné », position non valorisée du rail", "etat": "LIVRÉ", "pr": "front#342", "note": "Dans la liste suivie, une case vide dit pourquoi : le PER de NVO est non calculé parce que le cours (dollars) et les comptes (couronnes danoises) n'ont pas la même devise." },
-    { "ref": "F171", "type": "lot", "titre": "Front : petits libellés, dates et formats relevés par l'audit d'affichage", "etat": "PRÊT", "pr": "—", "note": "Un petit défaut reste à corriger après F171-5 (Z6-6, nombres au point anglais), plus un laissé faute de décision sur la notation « Bn »." },
+    { "ref": "F171-6", "type": "lot", "titre": "Front : sixième lot de F171 — rapport de division à la française, EPS estimé de la frise", "etat": "LIVRÉ", "pr": "front#343", "note": "Un regroupement d'actions se lit « 1:10 » au lieu de « 0.1:1 », et les résultats attendus de EOG le 22 février 2027 s'écrivent 5,51 $ par action comme partout ailleurs." },
+    { "ref": "F171", "type": "lot", "titre": "Front : petits libellés, dates et formats relevés par l'audit d'affichage", "etat": "LIVRÉ", "pr": "front#343", "note": "Vingt-quatre petits défauts d'affichage corrigés sur vingt-cinq ; seul reste laissé « Bn », une décision de notation pour tout le dépôt." },
     { "ref": "F172", "type": "lot", "titre": "Front : lire GET /api/v1/fund/attribution, servie et affichée nulle part", "etat": "PRÊT", "pr": "—", "note": "Le back calcule l'attribution de performance du fonds, aucun écran ne la montre." },
     { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
     { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "PRÊT", "pr": "—", "note": "Quand une page plante, l'écran dit « une nouvelle version est peut-être sortie, rechargez ». C'était faux pendant huit jours : recharger n'y changeait rien. À ne dire que lorsque c'est vraiment un morceau de code disparu après un déploiement." },

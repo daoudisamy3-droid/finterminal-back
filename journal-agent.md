@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~15:15 UTC — pilote local (Opus) : F178, total des dettes recalculé sous le Z″ → front#349
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R89-2b (back) → F178.
+- **Mesuré** au MCP : EOG `altman_z` 4,503 avec `reconstructed_inputs: ["liabilities[2025]"]`, Z″ 2024 aussi, Zmijewski aussi ; `liabilities_reconstruction` servie sur tout corps SEC (AAPL compris, sans reconstruction).
+- **Fait** : mention « total des dettes (AAAA) recalculé, non publié » sous le Z″ de la fiche synthèse et du bloc Altman de Qualité, règle et 95,36 % sous le bloc seulement si un score de l'exercice la lit. Fixture des vraies routes (EOG, AAPL), 9 tests dont 5 rouges avant ; build 0, 138/139 `check:*` à 0 (`check:unit` : 2 délais hors lot, verts seuls), smoke 0.
+- **Pas fait** : Zmijewski n'est affiché nulle part ; l'historique des scores ne marque pas les exercices.
+- **Suite** : après fusion de front#349, PR back qui inscrit F178 `LIVRÉ` ; puis ligne back (R72-2b si `health` montre la ligne hors bourse, sinon R89-2c).
+
 ## 2026-12-29 ~14:30 UTC — pilote local (Opus) : R89-2b, taux de référence BCE contre Yahoo → PR #1494
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F177 (front) → ligne back. R85 exige `railway run` (interdit ici) ; R72-2b : `health` dit encore `offexchange_short_share` `no_rows` → R89-2b.

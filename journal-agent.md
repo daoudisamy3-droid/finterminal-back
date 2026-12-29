@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~19:40 UTC — pilote local (Opus) : R89-3, la matière première en détail, Phase 0 → PR #1500
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F179 (front) → back. R72-2b : `offexchange_short_share` toujours `no_rows` ; R85 exige `railway` → R89-3.
+- **Fait** : protocole poussé avant lecture (`4145f9a6`), sonde `scripts/measure_detail_matiere.py`, gel, `docs/phase0/detail-matiere.md`. Rien dans `app/`.
+- **Mesuré** : Yahoo sert 4/9 (Brent, cuivre, blé, maïs ; blé/maïs 9 à 11 % sous la référence à l'export, base « contrat de Chicago »). WTI/gaz : allers-retours sur fins d'échéance ; or/argent/platine : barres plates à volume nul (platine jusqu'à 76 %/an). Pink Sheet = moyenne mensuelle (lissage retrouvé sur Yahoo 9/9) → niveau seul, bloc séparé.
+- **File** : R89-3 `LIVRÉ`, R89-3b (route sur les quatre) et R89-3c (rouvrir les cinq) `PRÊT`. 77 tests file/inventaire verts au poste.
+- **Suite** : alternance → ligne front ; sinon R89-3b.
+
 ## 2026-12-29 ~19:10 UTC — pilote local (Sonnet) : F179 clos côté back → #1499
 
 - **Entrée** : ni `PAUSE` ni verrou frais, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#350` (F179) déjà fusionnée à 18:36 UTC mais la ligne restait `PRÊT` dans la file.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 02:20 UTC — pilote local (Opus) : D296 Phase 0 (requêtes d'une quote enrichie) → PR #1479
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F171-5 (front) → dette back `PRÊT` : D296.
+- **Mesuré** (poste, vrai limiteur, yfinance 0.2.66) : 49 requêtes à froid / 42 ensuite pour les 9 symboles de `/macro-context`, 20,8 s / 21,0 s ; indice = 2 requêtes, contrat à terme = 7. `history_metadata` re-télécharge 5d/1h (D59 faux) mais porte `previousClose` (absent de la 1y 9/9) ; `.info` d'un `=F` : les deux champs lus sont dans `v7` 6/6, dans `quoteSummary` 0/6.
+- **Fait** : sonde `scripts/measure_d296_requetes_par_symbole.py`, gels et doc `docs/phase0/d296-*` ; D296 découpée en D296-a1 (`PRÊT`, 37 req / 14,5 s), D296-a2 (`PRÊT après le 2027-01-03`, remesure week-end, 31 req / 11,5 s), D296-c (cron, `BLOQUÉ`). Aucune ligne dans `app/`.
+- **Suite** : une ligne `F…` (dernière livrée = back) ; D296-a1 au prochain tour back.
+
 ## 2026-12-29 01:57 UTC — pilote local (Sonnet) : état de F171-5 → PR #1478
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#342` (F171-5) déjà fusionnée à 01:41 mais la file disait encore « six à coder ».

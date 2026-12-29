@@ -59,6 +59,7 @@ from app.db.models import InstrumentReference, Universe
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
 from app.config import CACHE_TTL
 from app.services import (
+    commodity_detail,
     esef_filings,
     french_industries,
     fx_detail,
@@ -678,6 +679,71 @@ async def fx_detail_route(pair: str, request: Request) -> dict[str, Any]:
     if data is None:
         return _unavailable("empty_series", symbol=normalised)
     return {"source": fx_detail.SOURCE, "data": data}
+
+
+# --- Une matiere premiere en detail (R89-3b) -----------------------------------
+
+
+@router.get("/markets/commodities/{symbol}")
+async def commodity_detail_route(symbol: str, request: Request) -> dict[str, Any]:
+    """Une matiere premiere : le contrat le plus proche, et la reference mensuelle (R89-3b).
+
+    Mesures : `docs/phase0/detail-matiere.md` (R89-3). Meme moteur que les
+    secteurs, les indices et les devises (`app/services/market_detail.py`),
+    servi pour **quatre contrats sur neuf** (Brent, cuivre, ble, mais). Les
+    cinq autres (WTI, gaz, or, argent, platine) ne lisent PAS Yahoo : la
+    reponse nomme leurs raisons mesurees (`refusal`) au lieu de les servir en
+    silence. Les neuf portent `reference_monthly_level`, le niveau moyen du
+    mois publie par la Banque mondiale, sans rendement ni baisse, jamais
+    raccorde a la serie quotidienne.
+
+    `symbol` s'ecrit `BZ=F`, `BZ` ou `BRENT`. Hors des neuf -> 422 AVANT tout
+    appel. `source` nomme ce qui a repondu : `yfinance` si la vue quotidienne
+    est servie, `world_bank` si seule la reference l'est, `none` si rien.
+    """
+    normalised = commodity_detail.normalise(symbol)
+    if normalised is None:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_commodity",
+                "detail": f"Matière première inconnue : {symbol}",
+                "valid_symbols": list(commodity_detail.PANEL),
+            },
+        )
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    worldbank = getattr(request.app.state, "worldbank", None)
+
+    async def _daily() -> dict[str, Any]:
+        if normalised in commodity_detail.REFUSED:
+            return {}
+        if yfsvc is None:
+            return {"unavailable_reason": "yfinance_not_configured"}
+        return await _etf_series(yfsvc, normalised, commodity_detail.HISTORY_PERIOD, now=_utcnow())
+
+    async def _reference() -> tuple[dict[str, Any] | None, str | None]:
+        if worldbank is None:
+            return None, "client_missing"
+        return await worldbank.get_pink_sheet()
+
+    daily, (parsed, pink_reason) = await asyncio.gather(_daily(), _reference())
+    reference = commodity_detail.reference_block(normalised, parsed, pink_reason)
+    data = commodity_detail.build(
+        normalised, daily.get("rows"), daily.get("partial_last"), reference,
+        daily.get("unavailable_reason"),
+    )
+    if data["detail_unavailable_reason"] is None:
+        return {
+            "source": "yfinance",
+            "adjustment_rule": adjustment_rule_block("1d", "yfinance"),
+            "data": data,
+        }
+    if reference["unavailable_reason"] is None:
+        return {"source": commodity_detail.PINK_SOURCE, "data": data}
+    return _unavailable(
+        data["detail_unavailable_reason"], symbol=normalised,
+        reference_unavailable_reason=reference["unavailable_reason"],
+    )
 
 
 # --- Douze industries pendant les récessions (French et NBER) ------------------

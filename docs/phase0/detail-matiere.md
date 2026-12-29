@@ -230,6 +230,31 @@ pour les quatre symboles, plus le bloc de niveau Pink Sheet pour les neuf, les
 cinq autres refusés avec leur raison nommée) puis **R89-3c** (la règle des fins
 d'échéance et des séances sans échange, mesurée, pour rouvrir les cinq).
 
+## Relu en livrant R89-3b (2026-12-29, 20:50 UTC, depuis le poste)
+
+`GET /api/v1/markets/commodities/{symbol}` et l'outil `markets_commodity_detail`,
+relus avec les vrais clients Yahoo et Banque mondiale sur les neuf contrats
+(`mesures/relecture_r89_3b.py`, hors dépôt) :
+
+- **les quatre servis** (Brent, cuivre, blé, maïs) : niveau mensuel servi
+  contre les fins de mois du gel, en ratio, **écart au plus 1e-6** (arrondi à
+  4 décimales) sur 233 à 317 mois ; pire baisse **identique** au gel sur les
+  quatre (Brent −86,7675 %, cuivre −69,4053 %, blé −71,7969 %, maïs −63,7293 %) ;
+- **les cinq refusés** ne lisent pas Yahoo et rendent leurs raisons ;
+- **la référence mensuelle** : 803 mois (575 pour le blé depuis 1979, 539 pour
+  le WTI depuis 1982), millésime « December 02, 2026 », **0 écart** au gel ;
+- **taille** : 69 858 octets au plus lourd (cuivre, avec ses 803 mois de
+  référence), sous les 102 400 ; 10 316 à 15 717 pour un refus ;
+- **temps** : 0,69 à 1,47 s par appel, cache vide pour Yahoo mais classeur de la
+  Banque mondiale lu une fois. Le premier appel en production reste à relire
+  (14,08 s au poste en R89-3).
+
+**Une raison écrite autrement que dans la file** : la file nommait
+`expiry_round_trips`. La route sert `round_trips`, parce que deux dates sur
+cinq seulement ressemblent à des fins d'échéance, rapprochées de mémoire ;
+nommer la cause aurait été une explication non mesurée (même règle que R89-2c).
+R89-3c la lira dans un calendrier publié.
+
 ## Ce que cette Phase 0 ne fait pas
 
 Elle ne touche pas `app/`. Elle ne mesure pas le rendement d'un placement qui

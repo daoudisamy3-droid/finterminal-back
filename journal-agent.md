@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 03:55 UTC — pilote local (Sonnet) : F171-6 (Z6-6) → front#343
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = D296 (back) → ligne `F…` : F171, il restait Z6-6.
+- **Fait** : rapport de division à la française (`splitRatioLabel` : « 3:2 », « 1,5:1 », regroupement servi `0.1` lu « 1:10 ») et EPS estimé de la frise par `formatNumber`. Le prix d'introduction de l'agenda était déjà réglé par F171-2.
+- **Mesuré** : corps FMP réel de NVDA gelé (dont un 3:2), EOG au MCP : résultats du 22/02/2027, EPS 5,5122 → « 5,51 ». 4 tests ; build 0, tous les `check:*` 0, smoke 0.
+- **Suite** : le pilote fusionne front#343 ; ensuite une PR back passe F171 en `LIVRÉ` (Z6-9 « Bn » laissé : décision de convention) ; puis la première ligne back `PRÊT` (D296-a1).
+
 ## 2026-12-29 02:20 UTC — pilote local (Opus) : D296 Phase 0 (requêtes d'une quote enrichie) → PR #1479
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F171-5 (front) → dette back `PRÊT` : D296.

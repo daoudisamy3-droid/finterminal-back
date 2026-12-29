@@ -1,4 +1,4 @@
-"""Le moteur commun des vues détaillées : un secteur (R79) et un indice (R89-1c).
+"""Le moteur commun des vues détaillées : un secteur (R79), un indice (R89-1c), une devise (R89-2d).
 
 Module PUR : il reçoit les séances déjà lues, les routes les lisent.
 
@@ -76,10 +76,16 @@ def month_index(day: date) -> int:
     return day.year * 12 + day.month
 
 
-def series(points: list[list[Any]], frequency: str, unit: str) -> dict[str, Any]:
-    """Une série et ce qu'il faut pour la lire seule : début, source, fréquence."""
+def series(
+    points: list[list[Any]], frequency: str, unit: str, source: str = SOURCE
+) -> dict[str, Any]:
+    """Une série et ce qu'il faut pour la lire seule : début, source, fréquence.
+
+    `source` est un paramètre depuis R89-2d : une devise se lit à la BCE, et
+    chaque série d'un payload BCE qui porterait `"yfinance"` mentirait.
+    """
     return {
-        "source": SOURCE,
+        "source": source,
         "frequency": frequency,
         "unit": unit,
         "first": points[0][0] if points else None,
@@ -123,7 +129,7 @@ def annual_last(points: list[list[Any]]) -> list[list[Any]]:
     return gardes
 
 
-def rolling(ends: dict[int, float], years: int) -> dict[str, Any]:
+def rolling(ends: dict[int, float], years: int, source: str = SOURCE) -> dict[str, Any]:
     """Rendement annualisé sur `years` ans, à chaque fin de mois qui a son départ.
 
     **Les cinq statistiques sont calculées sur TOUS les mois, jamais sur les
@@ -140,7 +146,7 @@ def rolling(ends: dict[int, float], years: int) -> dict[str, Any]:
     ]
     values = [v for _, v in points]
     return {
-        **series(annual_last(points), "annual_last", "% par an"),
+        **series(annual_last(points), "annual_last", "% par an", source),
         "sampling": SAMPLING_ANNUAL,
         "months_computed": len(points),
         "latest": {"month": points[-1][0], "value_pct": points[-1][1]} if points else None,
@@ -192,11 +198,30 @@ def distribution(points: list[list[Any]], values: list[float]) -> dict[str, Any]
     }
 
 
+def drawdown_section(levels: dict[date, float], source: str = SOURCE) -> dict[str, Any]:
+    """Le bloc `drawdown` : pire baisse, baisse courante, courbe hebdomadaire.
+
+    Sorti de `compute` pour R89-2d : une devise sert DEUX blocs de baisses
+    (chaque devise contre l'autre), et le second doit être calculé par le même
+    code que le premier, pas par une copie.
+    """
+    drawdown = drawdown_block(levels)
+    for key in ("max_drawdown_pct", "current_drawdown_pct"):
+        if drawdown[key] is not None:
+            drawdown[key] = round(drawdown[key], 4)
+    drawdown["underwater"] = {
+        **series([[d, round(v, 4)] for d, v in underwater_weekly(levels)], "weekly", "%", source),
+        "rule": "pire baisse de la semaine ISO, datée de sa dernière séance",
+    }
+    return drawdown
+
+
 def compute(
     symbol: str,
     bars: list[dict[str, Any]],
     partial_last: str | None,
     seasonality_note: str,
+    source: str = SOURCE,
 ) -> dict[str, Any] | None:
     """Les blocs COMMUNS d'une vue détaillée ; `None` si aucune séance complète.
 
@@ -233,14 +258,7 @@ def compute(
             "return_pct": round((last_close / ends[newest - 1] - 1) * 100, 4),
         }
 
-    drawdown = drawdown_block(levels)
-    for key in ("max_drawdown_pct", "current_drawdown_pct"):
-        if drawdown[key] is not None:
-            drawdown[key] = round(drawdown[key], 4)
-    drawdown["underwater"] = {
-        **series([[d, round(v, 4)] for d, v in underwater_weekly(levels)], "weekly", "%"),
-        "rule": "pire baisse de la semaine ISO, datée de sa dernière séance",
-    }
+    drawdown = drawdown_section(levels, source)
 
     return {
         "symbol": symbol,
@@ -252,16 +270,16 @@ def compute(
         "level": {
             **series(
                 [[month_last[i][0].isoformat(), round(levels[month_last[i][0]], 4)] for i in ends],
-                "monthly", "base 100 à la première séance",
+                "monthly", "base 100 à la première séance", source,
             ),
             "latest": {"date": as_of.isoformat(), "level": round(levels[as_of], 4)},
         },
         "monthly_returns": {
-            **series(return_points, "monthly", "%"),
+            **series(return_points, "monthly", "%", source),
             "missing_months": missing,
         },
         "running_month": running,
-        "rolling_returns": {f"{y}y": rolling(ends, y) for y in ROLLING_YEARS},
+        "rolling_returns": {f"{y}y": rolling(ends, y, source) for y in ROLLING_YEARS},
         "drawdown": drawdown,
         "seasonality": seasonality(returns, seasonality_note),
         "distribution": distribution(return_points, list(returns.values())),

@@ -61,6 +61,7 @@ from app.config import CACHE_TTL
 from app.services import (
     esef_filings,
     french_industries,
+    fx_detail,
     industry_recessions,
     instrument_reference,
     isin_annotation,
@@ -628,6 +629,55 @@ async def index_detail_route(symbol: str, request: Request) -> dict[str, Any]:
         "adjustment_rule": adjustment_rule_block("1d", "yfinance"),
         "data": data,
     }
+
+
+# --- Une devise en detail, sur les fixings BCE (R89-2d) ------------------------
+
+
+@router.get("/markets/forex/{pair}")
+async def fx_detail_route(pair: str, request: Request) -> dict[str, Any]:
+    """Une paire de devises depuis 1999 : courbe, baisses dans les deux sens, sauts (R89-2d).
+
+    Mesures : `docs/phase0/detail-devise.md` (R89-2, Yahoo refuse),
+    `detail-devise-bce.md` (R89-2b, la BCE retenue) et
+    `aller-retour-deux-sources.md` (R89-2c). Meme moteur que les secteurs et
+    les indices (`app/services/market_detail.py`), mais la SOURCE n'est pas
+    Yahoo : depuis 2011 sa « cloture » d'une paire est son cours d'ouverture.
+
+    `pair` s'ecrit `EURUSD`, `EUR-USD` ou `EURUSD=X`. Paire hors des dix ->
+    422 AVANT tout appel ; BCE muette sur une jambe -> 200, `source: "none"`
+    et sa raison. Une paire croisee lit deux series, chacune une fois.
+    """
+    normalised = pair.strip().upper().removesuffix("=X").replace("-", "").replace("/", "").replace("_", "")
+    if normalised not in fx_detail.PANEL:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_pair",
+                "detail": f"Paire de devises inconnue : {pair}",
+                "valid_symbols": list(fx_detail.PANEL),
+            },
+        )
+    ecb = getattr(request.app.state, "ecb", None)
+    if ecb is None:
+        return _unavailable("ecb_not_configured", symbol=normalised)
+    currencies = fx_detail.legs(normalised)
+    # La serie ENTIERE, sans bornes : 1 a 1,7 s, contre 16 a 41 s bornee
+    # (mesure du 2026-12-29, `EcbClient.get_reference_history`). Une heure de
+    # cache : le fixing du jour parait vers 16:00 a Francfort.
+    read = await asyncio.gather(
+        *(ecb.get_reference_history(c, ttl=3600) for c in currencies),
+        return_exceptions=True,
+    )
+    fixings: dict[str, dict[str, float]] = {}
+    for currency, rates in zip(currencies, read):
+        if isinstance(rates, BaseException) or not rates:
+            return _unavailable("ecb_unreachable", symbol=normalised, missing_leg=currency)
+        fixings[currency] = rates
+    data = fx_detail.build(normalised, fixings)
+    if data is None:
+        return _unavailable("empty_series", symbol=normalised)
+    return {"source": fx_detail.SOURCE, "data": data}
 
 
 # --- Douze industries pendant les récessions (French et NBER) ------------------

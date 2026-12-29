@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 01:25 UTC — pilote local (Opus) : F171-5 (cinq constats de l'audit d'affichage) → front#342
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = D262-a (back) → F171.
+- **Détail des constats** : absent du rapport commité, lu dans `dev/finterminal-audit/front_audit/z2.md`, `z3.md`, `z6.md` sur le poste (Z2-7 compris).
+- **Fait** : Z2-7 (date du TTM en français ; le 2ᵉ défaut déjà réglé par F165), Z2-11 (quatre raisons servies traduites), Z3-7 (Clôture non triable), Z2-12 (« (non renseigné) » hors des filtres), Z6-10 (raison dans l'infobulle du rail).
+- **Mesuré** : vraie route `/watchlist/metrics` le 29/12 — PER de NVO retiré `quote_and_financial_currency_differ` ; vrai `fit_garch` → `fit_not_converged` / `degenerate_fit`. MCP : aucun champ vide dans les 331 signaux (Z2-12 latent).
+- **Vérifs** : 12 tests, 11 rouges avant ; build 0, 139 `check:*` 0, smoke 0. CI front en cours à la clôture.
+- **Au réveil suivant** : front#342 fusionnée → PR back de suivi (F171-5 `LIVRÉ`, reste Z6-6 + Z6-9) ; puis ligne back (alternance).
+
 ## 2026-12-29 00:50 UTC — pilote local (Opus) : D262-a (capitalisation d'émetteur B3) → #1477
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse (pas de relance). Dernière livrée = F171-4 (front) → ligne back ; dettes datées avant les lots → D262 (go du 27/12).

@@ -161,9 +161,15 @@ def test_le_tri_et_la_bande_de_pairs_ne_sont_PAS_corriges_par_ce_lot():
 
     Servir la capitalisation de l'émetteur demande une colonne de plus sur
     `discovery_metrics`. `refresh_b3_market_cap.py` porte la règle : un `ALTER
-    TABLE` sur une table peuplée est une décision du product owner. Le jour où
-    ce go arrive, ce test est à retourner avec le correctif.
+    TABLE` sur une table peuplée est une décision du product owner.
+
+    **Retourné à moitié par D262-a** (go de Daoudi le 2026-12-27) : la somme
+    des classes est calculée et comptée par `refresh_b3_market_cap`, son DDL
+    rendu par `scripts/discovery_metrics_issuer_ddl.py` — mais la colonne
+    n'est pas mappée avant l'`ALTER` de production, donc le tri, le filtre et
+    la bande de pairs lisent TOUJOURS `market_cap`. D262-b retourne la suite.
     """
     script = (RACINE / "scripts" / "refresh_b3_market_cap.py").read_text("utf-8")
     assert "décision du product owner" in script
-    assert "issuer_market_cap" not in script
+    assert route.DISCOVERY_SORTABLE["market_cap_usd"] is route.DiscoveryMetrics.market_cap
+    assert "issuer_market_cap" not in [c.name for c in route.DiscoveryMetrics.__table__.columns]

@@ -551,7 +551,52 @@ def build_rows(
                 "market_snapshot_date": today,
             }
         )
+    counters["capitalisation_emetteur"] = issuer_counters(scope, rows, b3_by_root)
     return rows, counters
+
+
+def issuer_counters(
+    scope: list[dict[str, Any]],
+    rows: list[dict[str, Any]],
+    b3_by_root: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """D262-a : la capitalisation de l'ÉMETTEUR, comptée, PAS ENCORE écrite.
+
+    Sa colonne n'existe pas sur la table peuplée : la mapper avant l'`ALTER`
+    de production ferait tomber toute lecture de `discovery_metrics` (même
+    ordre que 22-3a / 22-3b). `python -m scripts.discovery_metrics_issuer_ddl`
+    rend ce DDL ; jusque-là chaque passe dit ici ce qu'elle écrirait, racine par
+    racine pour celles à plusieurs classes, et D262-b l'écrit.
+    """
+    by_symbol = {row["symbol"]: row for row in rows}
+    lines = [
+        {
+            "symbol": line["symbol"],
+            "root": line["root"],
+            "class": line["class"],
+            "market_cap": by_symbol[line["symbol"]]["market_cap"],
+            "price_date": by_symbol[line["symbol"]]["price_date"],
+        }
+        for line in scope
+    ]
+    fiches = {root: (served or {}).get("supplement") for root, served in b3_by_root.items()}
+    caps = mc.issuer_market_caps(lines, fiches)
+
+    by_root: dict[str, list[str]] = {}
+    for line in lines:
+        by_root.setdefault(line["root"], []).append(line["symbol"])
+    statuts: dict[str, int] = {}
+    multi: dict[str, Any] = {}
+    for root, symbols in sorted(by_root.items()):
+        total, status = caps[symbols[0]]
+        statuts[status] = statuts.get(status, 0) + 1
+        if len(symbols) > 1:
+            multi[root] = {
+                "statut": status,
+                "emetteur_usd": total,
+                "classes_usd": {s: by_symbol[s]["market_cap"] for s in sorted(symbols)},
+            }
+    return {"racines_par_statut": statuts, "racines_a_plusieurs_lignes": multi}
 
 
 # ---------------------------------------------------------------------------

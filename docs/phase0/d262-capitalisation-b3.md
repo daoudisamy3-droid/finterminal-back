@@ -83,6 +83,34 @@ classe cotée de la racine n'a pas de chiffre, jamais une somme partielle
 présentée comme un total. C'est le même refus que celui qui a produit le défaut :
 un refus qui laisse derrière lui le chiffre qu'il refuse n'est pas un refus.
 
+## D262-a (2026-12-29, go de Daoudi du 2026-12-27) : la somme, calculée et comptée
+
+Découpée comme D285 : une colonne mappée sur `DiscoveryMetrics` avant
+l'`ALTER` de production ferait sortir chaque lecture du screener et des pairs
+en « column does not exist ». D262-a livre donc ce qui ne touche pas la table :
+
+- **`b3_market_cap.issuer_market_caps`** — la somme des classes cotées d'une
+  racine, le **même** montant sur chaque ligne (la taille de l'émetteur, qui ne
+  se somme pas d'une ligne à l'autre). Sur le relevé du 2026-12-25,
+  PETR3 + PETR4 = **100,58 Md $**. Trois refus nommés, jamais une somme
+  partielle : une classe sans chiffre (`share_class_without_market_cap` — EQPA),
+  une catégorie que B3 déclare sans ligne vivante
+  (`declared_share_category_not_listed` — aucun cours emprunté à l'autre
+  classe), deux clôtures de séances différentes
+  (`share_classes_priced_on_different_sessions` — même règle que les deux
+  jambes d'un taux croisé).
+- **`refresh_b3_market_cap`** compte à chaque passe ce qu'il écrirait
+  (`capitalisation_emetteur` dans la ligne `COMPTEURS`), sans l'écrire : l'upsert
+  nomme chaque clé des lignes, et une clé non mappée l'y ferait échouer.
+- **`scripts/discovery_metrics_issuer_ddl.py`** — `issuer_market_cap DOUBLE
+  PRECISION` (le type de `market_cap`, auquel la somme se compare) et
+  `issuer_market_cap_status VARCHAR`, `IF NOT EXISTS`, sortie 0 / 2 / 3.
+
+**Pas mesuré, et ce que le DDL permettra de mesurer** : combien des 41 racines
+du relevé (et des autres) sortiront `computed`. La règle « même séance » peut
+retirer des racines peu liquides ; la passe `--dry-run` le dit avant toute
+écriture, et D262-b le relira dans ses compteurs.
+
 ## Vérifications
 
 - `tests/test_d262_capitalisation_b3.py` — **18 tests**, dont le relevé des

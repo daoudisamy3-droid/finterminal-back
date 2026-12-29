@@ -77,6 +77,7 @@ __all__ = [
     "corroboration_ratio",
     "has_single_share_category",
     "issuer_is_corroborated",
+    "issuer_market_caps",
     "market_cap_usd",
     "share_count_is_disputed",
     "parse_b3_amount",
@@ -517,6 +518,87 @@ def preferred_classes_by_root(symbols: Sequence[str]) -> dict[str, list[str]]:
     return {
         root: sorted(lines) for root, lines in found.items() if len(lines) > 1
     }
+
+
+# --- D262 : la capitalisation de l'ÉMETTEUR, somme de ses classes cotées ------
+#
+# Mesuré en production le 2026-12-25 (`docs/phase0/d262-capitalisation-b3.md`) :
+# 8 racines sur 41 portent deux classes `computed`, et la plus grosse ne pèse que
+# 52 à 67 % de l'émetteur — PETR3 servie à 61,0 Md $ pour 100,6 Md $. La voie US
+# écrit, elle, l'émetteur entier. Pour comparer les deux voies, il faut donc la
+# somme des classes ; et **quand une classe manque, la somme n'existe pas** :
+# EQPA3 porte un chiffre, EQPA5 et EQPA6 sortent en
+# `preferred_share_count_shared_between_classes`. Une somme partielle servie
+# comme un total serait le défaut lui-même, rangé sous un autre nom.
+ISSUER_CAP_COMPUTED = "computed"
+#: Une classe cotée de la racine n'a pas de capitalisation (refus de la ligne).
+ISSUER_CAP_CLASS_WITHOUT_CAP = "share_class_without_market_cap"
+#: B3 déclare des actions d'une catégorie qu'aucune ligne vivante ne cote :
+#: pas de cours, donc pas de valeur — et aucun cours emprunté à l'autre classe.
+ISSUER_CAP_CATEGORY_NOT_LISTED = "declared_share_category_not_listed"
+#: Les classes ont clos à des séances différentes : la somme mêlerait deux jours,
+#: comme un taux croisé dont les jambes ne sont pas du même fixing.
+ISSUER_CAP_DIFFERENT_SESSIONS = "share_classes_priced_on_different_sessions"
+
+_CATEGORY_FIELDS: tuple[tuple[str, str], ...] = (
+    (SHARE_CLASS_COMMON, "numberCommonShares"),
+    (SHARE_CLASS_PREFERRED, "numberPreferredShares"),
+)
+
+
+def issuer_market_caps(
+    lines: Sequence[Mapping[str, Any]],
+    fiches: Mapping[str, Mapping[str, Any] | None],
+) -> dict[str, tuple[float | None, str]]:
+    """`{symbole: (capitalisation de l'émetteur en $, statut)}`, par racine.
+
+    `lines` porte, pour chaque ligne du périmètre : `symbol`, `root`, `class`,
+    `market_cap` (celle de la CLASSE, déjà calculée) et `price_date`. `fiches`
+    porte la fiche B3 de chaque racine (`GetListedSupplementCompany`).
+
+    Chaque ligne de la racine reçoit le MÊME montant : c'est la taille de
+    l'émetteur, ce que la bande de pairs et le tri comparent. Il ne se somme
+    donc pas d'une ligne à l'autre.
+
+    Refus, du plus structurel au plus circonstanciel :
+
+    1. une ligne de la racine sans capitalisation → `ISSUER_CAP_CLASS_WITHOUT_CAP`
+       (le refus de la ligne, émetteur non corroboré compris, se propage) ;
+    2. une catégorie déclarée par B3 (actions > 0) sans ligne vivante →
+       `ISSUER_CAP_CATEGORY_NOT_LISTED` ;
+    3. des clôtures de dates différentes → `ISSUER_CAP_DIFFERENT_SESSIONS`.
+    """
+    by_root: dict[str, list[Mapping[str, Any]]] = {}
+    for line in lines:
+        by_root.setdefault(str(line["root"]), []).append(line)
+
+    out: dict[str, tuple[float | None, str]] = {}
+    for root, members in by_root.items():
+        status = _issuer_cap_status(members, fiches.get(root))
+        total: float | None = None
+        if status == ISSUER_CAP_COMPUTED:
+            summed = sum(
+                (Decimal(str(m["market_cap"])) for m in members), Decimal(0)
+            )
+            total = float(summed)
+        for member in members:
+            out[str(member["symbol"])] = (total, status)
+    return out
+
+
+def _issuer_cap_status(
+    members: Sequence[Mapping[str, Any]], fiche: Mapping[str, Any] | None
+) -> str:
+    if any(_dec(m.get("market_cap")) is None for m in members):
+        return ISSUER_CAP_CLASS_WITHOUT_CAP
+    listed = {m.get("class") for m in members}
+    for klass, field in _CATEGORY_FIELDS:
+        declared = parse_b3_amount((fiche or {}).get(field)) is not None
+        if declared and klass not in listed:
+            return ISSUER_CAP_CATEGORY_NOT_LISTED
+    if len({m.get("price_date") for m in members}) > 1:
+        return ISSUER_CAP_DIFFERENT_SESSIONS
+    return ISSUER_CAP_COMPUTED
 
 
 def _dec(value: Any) -> Decimal | None:

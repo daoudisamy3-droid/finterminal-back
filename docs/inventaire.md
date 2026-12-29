@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 180 |
-| Outils MCP (`list_tools()`) | 157 |
-| Modules de `app/services/` | 218 |
+| Routes HTTP | 181 |
+| Outils MCP (`list_tools()`) | 158 |
+| Modules de `app/services/` | 219 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 27 |
+| Modules sans fiche de décision (`docs/*.md`) | 28 |
 
 ## Routes HTTP
 
@@ -66,6 +66,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
 | `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
 | `/api/v1/macro/world-bank/country/{code}` | GET | `app.routes.macro` |
+| `/api/v1/markets/commodities/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
 | `/api/v1/markets/esef-filings/{lei}` | GET | `app.routes.discovery` |
@@ -248,6 +249,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_world_bank_compare` | `app.mcp_tools_data` |
 | `macro_world_bank_country` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
+| `markets_commodity_detail` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
 | `markets_forex_detail` | `app.mcp_tools_data` |
@@ -397,6 +399,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.committee_risks` |
 | `app.services.committee_scoring` |
 | `app.services.committee_verdicts` |
+| `app.services.commodity_detail` |
 | `app.services.compliance_override` |
 | `app.services.cot_positioning` |
 | `app.services.currency_compare` |
@@ -685,6 +688,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.macro_bis` | — |
 | `app.services.bis` | — |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
+| `app.services.commodity_detail` | `docs/phase0/detail-matiere.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |

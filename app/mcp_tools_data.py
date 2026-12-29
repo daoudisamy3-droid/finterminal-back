@@ -3261,6 +3261,46 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/forex/{pair}")
 
     @server.tool()
+    async def markets_commodity_detail(
+        symbol: Annotated[
+            Literal["BZ=F", "HG=F", "ZW=F", "ZC=F", "CL=F", "NG=F", "GC=F", "SI=F", "PL=F"],
+            Field(description=(
+                "Contrat de `markets_commodities`. Vue quotidienne pour BZ=F, HG=F, "
+                "ZW=F, ZC=F ; les cinq autres rendent leurs raisons de refus et la "
+                "référence mensuelle seule."
+            )),
+        ],
+    ) -> dict[str, Any]:
+        """Une matière première : le contrat le plus proche sur tout son historique, et la référence mensuelle.
+
+        Le pas suivant après `markets_commodities`. Même forme et même moteur
+        que `markets_index_detail`, servi pour **quatre contrats sur neuf** :
+        Brent, cuivre, blé, maïs (depuis 2000 environ, Brent depuis 2007).
+        Base servie : **contrat à terme le plus proche, changements d'échéance
+        sans raccord** — ni le prix comptant, ni le rendement d'un placement
+        qui roule ses contrats. Blé et maïs : le contrat de **Chicago**, sous le
+        prix à l'export de 9 à 11 % en médiane (mesuré).
+
+        **Cinq contrats sont refusés, pas servis en silence** :
+        `detail_unavailable_reason` = `refused_by_measure`, et `refusal` dit
+        pourquoi avec ses dates — allers-retours au-delà de 15 % (WTI, gaz,
+        platine), clôture négative (WTI, 2020-04-20), séances sans échange
+        (or, argent, platine).
+
+        `reference_monthly_level`, pour les neuf : la moyenne mensuelle de la
+        Banque mondiale (Pink Sheet, depuis 1960 pour sept), avec unité et
+        millésime. **Un niveau seulement** : une moyenne lisse les variations
+        (mesuré), donc ni rendement ni baisse, et jamais raccordée à la série
+        quotidienne.
+
+        `rolling_returns` sert une fin d'année par point plus le dernier mois
+        (`sampling`, `months_computed`). `seasonality` : deux contrats sur neuf
+        s'écartent du hasard au seuil de 5 % (gaz, maïs). Environ 70 Ko au plus
+        lourd. AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
+        """
+        return await relay_get(f"/api/v1/markets/commodities/{symbol.removesuffix('=F')}")
+
+    @server.tool()
     async def markets_industry_recessions() -> dict[str, Any]:
         """Douze industries américaines pendant les récessions, l'écart au marché.
 

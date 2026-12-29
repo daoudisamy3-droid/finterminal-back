@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~16:05 UTC — pilote local (Sonnet) : R132 inscrite LIVRÉ (premier passage observé) → PR #1496
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F178 (front) → ligne back. R85 demande `railway run` (pas d'accès ici), R72-2b attend une ligne hors bourse que `health` ne montre pas (`offexchange_short_share` : `no_rows`).
+- **Mesuré** au MCP `health` : `valuation_multiples_capture` `snapshot_date` 2026-12-28, `last_run` ok, code 0 (22:43 → 22:45 UTC). Le nombre de lignes n'est pas servi.
+- **Fait** : R132 `EN COURS` → `LIVRÉ` dans la file et l'état (lots 625 → 626, `--check` d'accord), 45 tests de la file verts, CI verte (`pytest` ignoré, docs seules).
+- **Suite** : R89-2c (règle de l'aller-retour à deux sources, mesure neuve à critères écrits d'avance) : à prendre en Opus.
+
 ## 2026-12-29 ~16:00 UTC — pilote local (Sonnet) : F178 inscrite LIVRÉ dans la file → PR #1495
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. front#349 (F178) fusionnée à 15:29 UTC : l'étape est la PR back qui l'inscrit.

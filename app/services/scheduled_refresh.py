@@ -1227,6 +1227,38 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
+    # --- Hebdomadaire, les lignes d'initiés de tout le marché (D299-2a) -----
+    "insider_lines": Job(
+        name="insider_lines",
+        dataset="insider_form345_lines",
+        steps=(("scripts.refresh_insider_lines",),),
+        min_interval_days=5,
+        where="railway",
+        cron="30 5 * * 0",
+        declared_on=date(2026, 12, 29),
+        # D299 : clé tirée du numéro de la dette, aucun job ne la porte.
+        lock_key=_LOCK_BASE + 299,
+        purpose=(
+            "Les achats et ventes d'initiés de tout le marché US sur neuf "
+            "trimestres, lus dans les jeux trimestriels Form 3/4/5 de la SEC : "
+            "la partie ancienne de la fenêtre de 730 jours de `/insiders`, que "
+            "le plafond de 50 Form 4 lus en direct ne couvre pas (D299-0, "
+            "D299-1)."
+        ),
+        notes=(
+            "Dimanche 05:30 UTC : après `discovery_insiders` (05:00, un seul "
+            "jeu lu en quelques secondes) et avant `cron-watchdog` (06:00). "
+            "Hebdomadaire pour la même raison que lui : la SEC publie le jeu 3 "
+            "à 44 jours après la fin du trimestre, sans date garantie (D299-1).",
+            "Mesuré le 2026-12-29 sur les jeux du poste : huit jeux publiés, "
+            "228 801 lignes P/S, 30 s de lecture ; 81 Mo téléchargés par passage.",
+            "**Chaque jeu lu se remplace entier** ; un jeu en 404 n'est pas "
+            "touché ; un jeu sorti de la fenêtre est effacé.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`), comme `discovery_insiders` : sans contact "
+            "déclaré la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

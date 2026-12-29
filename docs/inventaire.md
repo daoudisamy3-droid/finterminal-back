@@ -8,8 +8,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Routes HTTP | 179 |
 | Outils MCP (`list_tools()`) | 156 |
 | Modules de `app/services/` | 216 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 27 |
-| Tables (`app/db/models.py`) | 55 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
+| Tables (`app/db/models.py`) | 56 |
 | Modules sans fiche de décision (`docs/*.md`) | 25 |
 
 ## Routes HTTP
@@ -607,6 +607,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
 | `ofr` | `ofr_observations` | `0 16 * * 1-5` | railway |
 | `sector_markets` | `sector_constituent_snapshot` | `15 18 * * 1-5` | railway |
+| `insider_lines` | `insider_form345_lines` | `30 5 * * 0` | railway |
 | `watchdog` | `watchdog` | `0 6 * * *` | railway |
 | `watchdog_witness` | `watchdog_witness` | `0 12 * * *` | railway |
 
@@ -646,6 +647,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_valuation` | `FundValuation` |
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |
+| `insider_form345_lines` | `InsiderForm345Line` |
 | `instrument_reference` | `InstrumentReference` |
 | `macro_regime_stress` | `MacroRegimeStress` |
 | `mcp_call_log` | `McpCallLog` |

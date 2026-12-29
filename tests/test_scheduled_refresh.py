@@ -872,6 +872,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (P30 étape 2, secteurs France).
     # Premier passage attendu le lendemain de sa fusion, à 18:15 UTC.
     "sector_markets": date(2026, 12, 28),
+    # Le jour du commit qui ajoute le `Job` (D299-2a). Premier passage attendu
+    # le dimanche 2027-01-03 à 05:30 UTC si le service existe.
+    "insider_lines": date(2026, 12, 29),
 }
 
 

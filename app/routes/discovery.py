@@ -686,16 +686,17 @@ async def fx_detail_route(pair: str, request: Request) -> dict[str, Any]:
 
 @router.get("/markets/commodities/{symbol}")
 async def commodity_detail_route(symbol: str, request: Request) -> dict[str, Any]:
-    """Une matiere premiere : le contrat le plus proche, et la reference mensuelle (R89-3b).
+    """Une matiere premiere : le contrat le plus proche, et la reference mensuelle (R89-3b, R89-3d).
 
-    Mesures : `docs/phase0/detail-matiere.md` (R89-3). Meme moteur que les
-    secteurs, les indices et les devises (`app/services/market_detail.py`),
-    servi pour **quatre contrats sur neuf** (Brent, cuivre, ble, mais). Les
-    cinq autres (WTI, gaz, or, argent, platine) ne lisent PAS Yahoo : la
-    reponse nomme leurs raisons mesurees (`refusal`) au lieu de les servir en
-    silence. Les neuf portent `reference_monthly_level`, le niveau moyen du
-    mois publie par la Banque mondiale, sans rendement ni baisse, jamais
-    raccorde a la serie quotidienne.
+    Mesures : `docs/phase0/detail-matiere.md` (R89-3) et
+    `docs/phase0/echeances-seances-sans-echange.md` (R89-3c). Meme moteur que
+    les secteurs, les indices et les devises (`app/services/market_detail.py`),
+    servi pour les **neuf contrats** : les cinq que R89-3 refusait (WTI, gaz,
+    or, argent, platine) sont rouverts par R89-3c, et ce qui les fondait est
+    nomme a cote (`round_trips`, `non_positive_closes`, `no_trade_sessions`).
+    Les neuf portent `reference_monthly_level`, le niveau moyen du mois publie
+    par la Banque mondiale, sans rendement ni baisse, jamais raccorde a la
+    serie quotidienne.
 
     `symbol` s'ecrit `BZ=F`, `BZ` ou `BRENT`. Hors des neuf -> 422 AVANT tout
     appel. `source` nomme ce qui a repondu : `yfinance` si la vue quotidienne
@@ -715,8 +716,6 @@ async def commodity_detail_route(symbol: str, request: Request) -> dict[str, Any
     worldbank = getattr(request.app.state, "worldbank", None)
 
     async def _daily() -> dict[str, Any]:
-        if normalised in commodity_detail.REFUSED:
-            return {}
         if yfsvc is None:
             return {"unavailable_reason": "yfinance_not_configured"}
         return await _etf_series(yfsvc, normalised, commodity_detail.HISTORY_PERIOD, now=_utcnow())

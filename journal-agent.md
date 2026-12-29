@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 00:20 UTC — pilote local (Opus) : suivi F171-4 (front#341 fusionnée) → #1476
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse (pas de relance). front#341 fusionnée le 28/12 à 23:43 UTC, #1474 et #1475 aussi.
+- **Fait** : PR back de suivi #1476 — F171-4 `LIVRÉ` `front#341`, F171 garde six constats à coder (Z2-7, Z2-11, Z2-12, Z3-7, Z6-6, Z6-10) plus Z6-9 laissé. Formateur : lots 612/660, `--check` 0 ; 21 tests de cohérence de la file passés.
+- **Au réveil suivant** : dernière livrée = F171-4 (front) → première ligne back `PRÊT` : D262 (colonne émetteur B3) puis D296 ; R85 exige `railway run`, hors de ce mode.
+
 ## 2026-12-28 23:40 UTC — pilote local (Opus) : D285-a (motif de sortie du livre fictif) → #1474, et main rouge réparée → #1475
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1441` et `#1467` sans réponse (pas de relance). front#341 (F171-4) verte, laissée au pilote : tour front en vol → ligne back. Dettes datées avant les lots neufs → D285 (première `PRÊT` du tableau des dettes).

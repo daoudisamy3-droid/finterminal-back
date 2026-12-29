@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~14:30 UTC — pilote local (Opus) : R89-2b, taux de référence BCE contre Yahoo → PR #1494
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F177 (front) → ligne back. R85 exige `railway run` (interdit ici) ; R72-2b : `health` dit encore `offexchange_short_share` `no_rows` → R89-2b.
+- **Mesuré** (critères poussés avant lecture, `7fe69426`) : 7 séries BCE, 7 166 fixings 1999-2026, 2 trous (TARGET 1999-12-31, 2001-12-31) ; chocs 6/6 au jour même ; 11 des 12 allers-retours Yahoo absents de la BCE (AUD/USD 2008-10-10 vu aussi : vrai) ; suites figées toutes dans le plancher EUR/CHF ; 91 119 o au plus ; saisonnalité 0/10.
+- **Bloquant de la route** : B3 manqué d'un cas, USD/CHF 2008-12-18 — vrai pic (Fed du 16/12, euro 1,4616 $), Yahoo le porte aussi. Décision fixée d'avance : route fermée tant qu'une règle n'est pas écrite.
+- **Fait** : sonde + gel + 9 tests, R89-2b → LIVRÉ, R89-2c (règle à deux sources, panel neuf) et R89-2d (route) ajoutées. CI lancée.
+- **Suite** : ligne `F…` (F178) ; côté back ensuite R72-2b si `health` montre la ligne hors bourse, sinon R89-2c.
+
 ## 2026-12-29 ~14:10 UTC — pilote local (Opus) : F177 inscrite LIVRÉ dans la file → PR #1493
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. front#348 (F177) fusionnée à 13:54 UTC par le pilote : l'étape est la PR back qui l'inscrit.

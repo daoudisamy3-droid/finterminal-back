@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~11:00 UTC — pilote local (Sonnet) : clôture de F175 côté back → PR #1489
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; front#346 (F175) déjà fusionnée à 10:43 UTC, la ligne restait `PRÊT` dans la file. `#1441` et `#1467` sans réponse.
+- **Fait** : PR back #1489, F175 → `LIVRÉ` (`front#346`) dans `docs/chantiers.md` et `docs/etat-chantiers.json` (lots livrés 619 → 620 par le script). Aucune ligne de code. `format_etat_chantiers --check` ok ; 23 tests de cohérence de la file verts ; CI `etat` verte, `pytest` sautée (docs seules).
+- **Suite** : après fusion de #1489, dernière livrée = F175 (front) → première ligne back `PRÊT` : R85 (clé EDINET, `railway run` hors de ce mode), R125 ou R126 ; R72-2b attend une ligne écrite par le job (MCP `health`).
+
 ## 2026-12-29 ~10:35 UTC — pilote local (Opus) : F175, la case « écarter les activités exclues » de Screener › Monde → front#346
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = R72-2a (back) → première ligne front `PRÊT` : F175.

@@ -227,6 +227,63 @@ def test_the_view_carries_every_line_of_the_queue_and_no_other():
     assert perimes == [], f"la vue les porte, la file ne les connaît plus : {perimes}"
 
 
+def test_the_queue_and_the_view_agree_row_by_row():
+    """Même référence des deux côtés ne suffit pas : même ÉTAT, même PR (D303).
+
+    Mesuré le 2026-12-28 : R89-1c était « **LIVRÉ** (#1424) » dans la file et
+    `PRÊT`, PR vide, dans la vue de la MÊME branche — et `--check` comme ce
+    fichier disaient oui. **La file fait foi** ; en cas d'échec, c'est la ligne
+    de `docs/etat-chantiers.json` qu'on corrige.
+    """
+    assert f.row_disagreements(_data()) == []
+
+
+def test_the_r89_1c_case_makes_the_check_fail(tmp_path, monkeypatch, capsys):
+    """Rejoue le cas réel : une ligne livrée dans la file, `PRÊT` sans PR dans la vue."""
+    data = _data()
+    tetes = {
+        ref: f._pr_de_tete(cellule) for ref, (_, cellule) in f.queue_states().items()
+    }
+    cible = next(
+        r for r in data["chantiers"]
+        if r["etat"] == f.LIVRE and f._NUMERO_DE_PR.search(tetes.get(r["ref"], ""))
+    )
+    cible["etat"], cible["pr"] = "PRÊT", ""
+    faux = tmp_path / "etat-chantiers.json"
+    faux.write_text(f.render(data), encoding="utf-8")
+    monkeypatch.setattr(f, "ETAT", faux)
+
+    assert f.main(["--check"]) == 1
+    erreurs = [l for l in capsys.readouterr().err.splitlines() if f"{cible['ref']} :" in l]
+    assert len(erreurs) == 2, erreurs  # l'état ET la PR, chacun nommé
+
+
+def test_the_state_word_is_read_where_the_pilot_reads_it():
+    assert f._mot_d_etat("**LIVRÉE** — arrivée sur `main` par `#271`") == "LIVRÉ"
+    assert f._mot_d_etat("**PRÊT après R89-2**") == "PRÊT"
+    assert f._mot_d_etat("**LIVRÉ — ÉCARTÉ** (2026-12-12)") == "LIVRÉ"
+    assert f._mot_d_etat("Fait le 2026-12-16") is None
+
+
+def test_only_the_prs_that_follow_the_state_word_are_the_line_s():
+    """Une PR citée plus loin dans la cellule est un contexte, pas la ligne.
+
+    Les quatre formes viennent de la file (`R89-1c`, `13-1`, `F4`, `D37`).
+    """
+    numeros = lambda c: set(f._NUMERO_DE_PR.findall(f._pr_de_tete(c)))  # noqa: E731
+    assert numeros("**LIVRÉ** (#1424)") == {"1424"}
+    assert numeros("**LIVRÉ** `#252` (protocole et sonde) + `#478` (la lecture)") == {
+        "252", "478"
+    }
+    assert numeros("**LIVRÉ** `front#158` à `front#163` — découpée en F4-a") == {
+        "158", "163"
+    }
+    assert numeros("**BLOQUÉ** — **D37-0 rendue** `#588` (`docs/phase0/x.md`)") == set()
+    assert numeros("**LIVRÉ** `#1325` (F2 : FastAPI) et `#1347` (F61). Mesuré `#9`") == {
+        "1325", "1347"
+    }
+
+
 def test_a_missing_or_invented_line_makes_the_check_fail(tmp_path, monkeypatch, capsys):
     """Le contrôle doit REFUSER, pas corriger en silence.
 

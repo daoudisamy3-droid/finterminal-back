@@ -168,6 +168,7 @@ from app.db.models import (
     FundValuation,
     InsiderForm345Line,
     MacroRegimeStress,
+    OffExchangeShortShare,
     OfrObservation,
     PresentedStatements,
     SectorConstituentSnapshot,
@@ -272,6 +273,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # l'âge se lirait « 0 ». Ce qui vieillit, c'est la donnée, pas l'écriture.
     "fund_valuation": FundValuation.session_date,
     "fund_close_check": FundCloseCheck.session_date,
+    # Part hors bourse vendue à découvert, S&P 500 (R72-2a) : seconde étape de
+    # `discovery_market`, entrée EN MÊME TEMPS que sa table et son étape. La
+    # SÉANCE calculée, comme le livre fictif : ce qui vieillit est la donnée.
+    "offexchange_short_share": OffExchangeShortShare.session_date,
     # Listes d'exclusion : la date de VÉRIFICATION, jamais l'instantané.
     # On n'écrit un instantané que si le fichier a changé, et le fichier
     # public d'AFSC n'a pas bougé depuis 16 mois : un seuil sur

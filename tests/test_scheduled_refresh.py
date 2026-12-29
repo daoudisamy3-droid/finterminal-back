@@ -337,10 +337,15 @@ def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_three_stages():
 def test_the_daily_market_stage_runs_WITHOUT_the_archive():
     """C'est ce qui le rend éligible à Railway : pas un octet sur le disque."""
     job = JOBS["discovery_market"]
+    # R72-2a y ajoute une SECONDE étape, la part hors bourse vendue à
+    # découvert du S&P 500, lue en mémoire elle aussi. Les cours d'abord :
+    # `run_steps` s'arrête au premier échec, donc cet ordre est ce qui
+    # garantit qu'une panne FINRA ou Wikipédia ne prive pas le soir de ses cours.
     assert job.steps == (
         ("scripts.refresh_discovery_metrics", "--stage", "market"),
+        ("scripts.refresh_offexchange_short_share",),
     )
-    assert "--archive" not in job.steps[0]
+    assert all("--archive" not in step for step in job.steps)
     assert job.where == "railway"
 
 
@@ -429,7 +434,7 @@ def test_a_stale_job_launches_its_steps_and_exits_zero(monkeypatch):
         )
     )
     assert code == 0
-    assert runner.calls == [("scripts.refresh_discovery_metrics", "--stage", "market")]
+    assert runner.calls == list(JOBS["discovery_market"].steps)
     assert sr.RECORDED[-1]["outcome"] == "ok"
 
 
@@ -518,7 +523,7 @@ def test_two_runs_do_NOT_step_on_each_other(monkeypatch):
     assert second.calls == [], "une exécution concurrente ne doit rien lancer"
     assert sr.RECORDED[0]["outcome"] == "locked"
     assert alone == 0
-    assert len(first.calls) == 1, "le verrou relâché, le travail se fait"
+    assert first.calls == list(job.steps), "le verrou relâché, le travail se fait"
 
 
 def test_dry_run_decides_and_says_so_without_launching_anything(monkeypatch):

@@ -177,3 +177,21 @@ des titres sortis ou renommés lus en arrière, pas du jour le jour.
 
 Suite : `R72-2`, le jeu calculé le soir (planification, seuil d'âge dans
 `/health`, surveillant), sous un nom à nous et sans le mot « achat ».
+
+## 7. R72-2a : le jeu calculé le soir, vérifié le 2026-12-29
+
+Seconde étape du job `discovery_market` (`0 23 * * 1-5`, 42 minutes après la
+publication FINRA mesurée à 22:18 UTC) : **aucun service Railway neuf**. Formule
+et seuil dans `app/services/offexchange_short_share.py`, passage dans
+`scripts/refresh_offexchange_short_share.py`, table `offexchange_short_share`.
+
+| vérification | résultat |
+|---|---|
+| le module rejoue le gel de § 4, sur la copie des fichiers lus le 12/12 (dans `mesures/`, hors dépôt) | **250 séances sur 250 identiques au millionième, mêmes titres manquants à chacune** |
+| passage à blanc sur les vraies sources, `--date 2026-12-28` | 9 séances (15 au 28/12), **503/503 titres à chacune**, part de 41,3 % à 47,1 %, 15 s |
+| séance fériée (25/12) | 403 FINRA, rien écrit |
+
+Ce que le jeu ne fait pas : il ne remonte pas avant le 14/12/2026 (la fenêtre
+mesurée par R72-1 ; avant, R72 a vu 98 séances sous 98 %) ; il ne réécrit jamais
+une séance tenue ; il ne lit rien chez SqueezeMetrics. Sous 98 % de couverture,
+la part sort `null` avec `coverage_below_98_percent`, titres manquants nommés.

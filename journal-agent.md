@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 00:50 UTC — pilote local (Opus) : D262-a (capitalisation d'émetteur B3) → #1477
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse (pas de relance). Dernière livrée = F171-4 (front) → ligne back ; dettes datées avant les lots → D262 (go du 27/12).
+- **Découpée** D262-a / D262-b, ordre de D285 : mapper la colonne avant l'`ALTER` ferait tomber screener et pairs. D262-a : somme des classes (`issuer_market_caps`, trois refus nommés, jamais de somme partielle), comptée par `refresh_b3_market_cap` sans écriture, DDL rendu par `scripts/discovery_metrics_issuer_ddl` (0/2/3, test Postgres en CI).
+- **Mesuré au MCP** (29/12) : PETR3 61,58 + PETR4 39,93 = 101,5 Md $ ; le tri sert 61,6.
+- **Vérifs** : 18 tests + 1 PG ; cassure `any`→`all` attrapée ; 528 tests voisins et 97 de la file verts ; `format_etat_chantiers --check` 0.
+- **Bloqué** : D262-b sur `python -m scripts.discovery_metrics_issuer_ddl` → 0 (session locale).
+- **Au réveil suivant** : dernière livrée = back → première ligne `F…` `PRÊT` (F171 constats restants, ou F172).
+
 ## 2026-12-29 00:20 UTC — pilote local (Opus) : suivi F171-4 (front#341 fusionnée) → #1476
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse (pas de relance). front#341 fusionnée le 28/12 à 23:43 UTC, #1474 et #1475 aussi.

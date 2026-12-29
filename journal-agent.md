@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~16:00 UTC — pilote local (Sonnet) : F178 inscrite LIVRÉ dans la file → PR #1495
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. front#349 (F178) fusionnée à 15:29 UTC : l'étape est la PR back qui l'inscrit.
+- **Fait** : F178 → `LIVRÉ` `front#349` dans la file et l'état (lots 624 → 625, `--check` d'accord), 20 tests de la file verts. CI lancée.
+- **Suite** : ligne back (R72-2b si `health` montre la ligne hors bourse, sinon R89-2c).
+
 ## 2026-12-29 ~15:15 UTC — pilote local (Opus) : F178, total des dettes recalculé sous le Z″ → front#349
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R89-2b (back) → F178.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~18:30 UTC — pilote local (Opus) : F179, une paire de devises en détail → front#350
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée R89-2d (back) → F179.
+- **Fait** : clic sur une paire de « Toutes les paires » → détail sur `GET /markets/forex/{pair}` (`?paire=EURUSD`), blocs du détail de secteur réutilisés, deux sens de baisse côte à côte, sauts > 5 % datés sans qualificatif, suites figées nommées. Fixture par la vraie route en ASGI (vrai `EcbClient`, EURUSD/USDCHF/EURCHF), 12 tests.
+- **Trouvé** : depuis `annual_last`, « En baisse » d'un rendement glissant écrivait « 154 sur 27 » (points de courbe contre mois) — aussi sur les secteurs Monde/Europe ; corrigé par `months_computed`.
+- **Vérifié** : build 0, smoke 106/106, 138/139 `check:*` puis `check:unit` 1 697/1 700 (trois délais de 5 s hors lot, verts seuls).
+- **Suite** : après fusion de front#350, PR back qui passe F179 `LIVRÉ` (file + état) ; puis ligne back (R72-2b si le job hors bourse a écrit).
+
 ## 2026-12-29 ~17:25 UTC — pilote local (Opus) : R89-2d, la devise en détail sur la BCE → PR #1498
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Aucune ligne `F…` `PRÊT` → back. R85 exige `railway`, R72-2b : `offexchange_short_share` encore `no_rows` (premier passage ce soir 23:00) → R89-2d.

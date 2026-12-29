@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~22:10 UTC — pilote local (Opus) : R89-3c, fins d'échéance et séances sans échange → PR #1503
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F180 (front) → back. R72-2b : `offexchange_short_share` toujours `no_rows` ; R85 exige `railway` → R89-3c.
+- **Fait** : règlements CME (WTI, gaz, platine, or, argent) lus et déposés ; protocole poussé avant lecture (`4cc8ccde`) ; sonde `scripts/measure_echeances_sans_echange.py`, gel, 7 tests. Rien dans `app/`.
+- **Mesuré** : calendrier contrôlé sur nov. 2026 (= D118). WTI 2008-09-22 et gaz 2022-01-27 = fin de cotation ; 3 autres non, sans effet sur les chiffres servis (E4). 57,1 % des sauts du gaz = changements de contrat. Barres plates = cours neufs (0,6-1,9 % répètent la veille), suivent GLD/SLV/PPLT (or de justesse, 0,8209).
+- **File** : R89-3c `LIVRÉ` `#1503`, R89-3d (servir les cinq) `PRÊT`.
+- **Suite** : alternance → front ; sinon R89-3d.
+
 ## 2026-12-29 ~21:30 UTC — pilote local (Opus) : F180, l'écran d'une matière première en détail → front#351
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée R89-3b (back) → front : F180.

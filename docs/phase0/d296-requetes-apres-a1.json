@@ -1,0 +1,1100 @@
+{
+ "mesure_le": "2026-12-29T03:06:37Z",
+ "yfinance": "0.2.66",
+ "symboles": [
+  "^FTSE",
+  "^GDAXI",
+  "^GSPC",
+  "BZ=F",
+  "CL=F",
+  "GC=F",
+  "HG=F",
+  "NG=F",
+  "SI=F"
+ ],
+ "passages": [
+  {
+   "passage": 1,
+   "symboles": [
+    {
+     "symbole": "^FTSE",
+     "duree_s": 0.767,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v1/test/getcrumb",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.171
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^FTSE",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.089
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^FTSE",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.052
+      }
+     ]
+    },
+    {
+     "symbole": "^GDAXI",
+     "duree_s": 0.48,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GDAXI",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.044
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GDAXI",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.047
+      }
+     ]
+    },
+    {
+     "symbole": "^GSPC",
+     "duree_s": 0.673,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GSPC",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.045
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GSPC",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.045
+      }
+     ]
+    },
+    {
+     "symbole": "BZ=F",
+     "duree_s": 0.324,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "BZH27.NYM",
+      "expires": "2027-02-01"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZ=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.051
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZ=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.05
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.043
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZH27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.048
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZH27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.045
+      }
+     ]
+    },
+    {
+     "symbole": "CL=F",
+     "duree_s": 2.374,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "CLG27.NYM",
+      "expires": "2027-01-20"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CL=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.365
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CL=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.461
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.46
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CLG27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.5
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CLG27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.472
+      }
+     ]
+    },
+    {
+     "symbole": "GC=F",
+     "duree_s": 2.512,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "GCG27.CMX",
+      "expires": "2027-02-24"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GC=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.483
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GC=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.48
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.49
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GCG27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.492
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GCG27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.472
+      }
+     ]
+    },
+    {
+     "symbole": "HG=F",
+     "duree_s": 2.499,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "HGH27.CMX",
+      "expires": "2027-03-29"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HG=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.47
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HG=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.461
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HGH27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.499
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HGH27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.476
+      }
+     ]
+    },
+    {
+     "symbole": "NG=F",
+     "duree_s": 2.506,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "NGG27.NYM",
+      "expires": "2027-01-27"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NG=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.468
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NG=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.471
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.463
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NGG27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.506
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NGG27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.473
+      }
+     ]
+    },
+    {
+     "symbole": "SI=F",
+     "duree_s": 2.488,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "SIH27.CMX",
+      "expires": "2027-03-29"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SI=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.465
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SI=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.466
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.469
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SIH27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.506
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SIH27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.459
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "passage": 2,
+   "symboles": [
+    {
+     "symbole": "^FTSE",
+     "duree_s": 1.006,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^FTSE",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.476
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^FTSE",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      }
+     ]
+    },
+    {
+     "symbole": "^GDAXI",
+     "duree_s": 0.986,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GDAXI",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.474
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GDAXI",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.482
+      }
+     ]
+    },
+    {
+     "symbole": "^GSPC",
+     "duree_s": 1.005,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "daily_bar",
+     "futures_contract": null,
+     "futures_contract_refusal": null,
+     "instrument_type": "INDEX",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GSPC",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.486
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/^GSPC",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.466
+      }
+     ]
+    },
+    {
+     "symbole": "BZ=F",
+     "duree_s": 2.512,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "BZH27.NYM",
+      "expires": "2027-02-01"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZ=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZ=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.47
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.466
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZH27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.496
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/BZH27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.464
+      }
+     ]
+    },
+    {
+     "symbole": "CL=F",
+     "duree_s": 2.484,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "CLG27.NYM",
+      "expires": "2027-01-20"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CL=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.472
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CL=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.478
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.463
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CLG27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.506
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/CLG27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.463
+      }
+     ]
+    },
+    {
+     "symbole": "GC=F",
+     "duree_s": 2.526,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "GCG27.CMX",
+      "expires": "2027-02-24"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GC=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.486
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GC=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.47
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.467
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GCG27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.51
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/GCG27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.484
+      }
+     ]
+    },
+    {
+     "symbole": "HG=F",
+     "duree_s": 2.495,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "HGH27.CMX",
+      "expires": "2027-03-29"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HG=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.458
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HG=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.464
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.471
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HGH27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.506
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/HGH27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.479
+      }
+     ]
+    },
+    {
+     "symbole": "NG=F",
+     "duree_s": 2.481,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "NGG27.NYM",
+      "expires": "2027-01-27"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NG=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.47
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NG=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.46
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NGG27.NYM",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.499
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/NGG27.NYM",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.47
+      }
+     ]
+    },
+    {
+     "symbole": "SI=F",
+     "duree_s": 2.503,
+     "repondu": true,
+     "erreur": null,
+     "closes_basis": "listed_contract",
+     "futures_contract": {
+      "symbol": "SIH27.CMX",
+      "expires": "2027-03-29"
+     },
+     "futures_contract_refusal": null,
+     "instrument_type": "FUTURE",
+     "weekend": false,
+     "requetes": [
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1914",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SI=F",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      },
+      {
+       "verbe": "get",
+       "origine": "_sync_fetch_market_history:1923",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SI=F",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.481
+      },
+      {
+       "verbe": "get",
+       "origine": "_v7_quote:2080",
+       "hote": "query1.finance.yahoo.com",
+       "chemin": "/v7/finance/quote",
+       "range": null,
+       "interval": null,
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.469
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2045",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SIH27.CMX",
+       "range": "1y",
+       "interval": "1d",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.49
+      },
+      {
+       "verbe": "get",
+       "origine": "_listed_contract:2046",
+       "hote": "query2.finance.yahoo.com",
+       "chemin": "/v8/finance/chart/SIH27.CMX",
+       "range": "5d",
+       "interval": "1h",
+       "modules": null,
+       "statut": 200,
+       "duree_s": 0.466
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

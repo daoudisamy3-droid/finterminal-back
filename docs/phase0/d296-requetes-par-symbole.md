@@ -98,7 +98,7 @@ durée d'un premier appel à froid.
 
 ## Ce que ce lot ne fait pas
 
-- **Aucune ligne dans `app/`.** Le correctif (a-1) touche `_listed_contract`,
+- **Aucune ligne dans `app/`** (à la Phase 0 ; (a-1) livrée plus bas). Le correctif (a-1) touche `_listed_contract`,
   dont les refus sont nommés et servis (`futures_contract_refusal`, D149) : lire
   `v7` par une méthode privée d'yfinance (`_quote._fetch_additional_info`)
   avale les `HTTPError` en `None` (`scrapers/quote.py:598-602`), donc une panne
@@ -108,3 +108,29 @@ durée d'un premier appel à froid.
 - **Pas de lecture groupée** (une `v7` pour les six contrats) : elle couperait le
   cache par symbole de D292, partagé avec la page Marchés.
 - **Le budget ne se desserre pas.**
+
+## D296-a1, relevé avant et après le correctif (2026-12-29, 03:03 et 03:06 UTC)
+
+`_listed_contract` lit la `v7` du seul symbole par `ticker._data.get_raw_json`
+(le jeton d'yfinance, la session du service, donc son limiteur), au lieu de
+`.info`. Deux gels sur le réseau, à trois minutes d'écart, même poste :
+
+    python -m scripts.measure_d296_requetes_par_symbole --gel d296-requetes-avant-a1.json
+    python -m scripts.measure_d296_requetes_par_symbole --gel d296-requetes-apres-a1.json
+
+| | passage 1 (froid) | passage 2 | par contrat |
+|---|---:|---:|---:|
+| avant | 49 | 42 | 7, puis 6 |
+| après | **37** | **36** | **5**, puis 5 |
+
+**37 : la prévision de la Phase 0, à la requête près.** Attente théorique à
+froid `(37 − 8) / 2 = 14,5 s`, encore au-dessus du critère de 12 s : D296-a2
+reste nécessaire. Le contrat servi (`closes_basis`, `futures_contract` avec son
+échéance, `futures_contract_refusal`) est **identique sur les 18 lignes** (six
+contrats, deux passages).
+
+**Le défaut qu'aucun test n'a vu.** Le premier relevé après correctif est sorti
+à 19 requêtes, et les six contrats en `contract_read_error:AttributeError` : le
+code lisait `ticker.symbol`, qu'un `yf.Ticker` n'a pas (son symbole est
+`.ticker`). Les 41 tests étaient verts, parce que le faux objet portait
+`.symbol`. Le faux n'a plus que `.ticker`, et son `.symbol` lève.

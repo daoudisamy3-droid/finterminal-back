@@ -1,6 +1,7 @@
 """Tests des snapshots marchés via yfinance (fetcher mocké)."""
 
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 
@@ -266,19 +267,38 @@ class _WheatTicker:
         "instrumentType": "FUTURE",
     }
 
+    v7_reads: list[tuple[str, dict]] = []
+
     def __init__(self, symbol, **_kwargs):
-        self.symbol = symbol
+        # `yf.Ticker` porte son symbole dans `.ticker`, pas `.symbol` (D296-a1 :
+        # six contrats refusés au premier relevé réseau, tests verts).
+        self.ticker = symbol
+        self._symbol = symbol
+        self._data = SimpleNamespace(get_raw_json=self.v7)
+
+    @property
+    def symbol(self):
+        raise AssertionError("`yf.Ticker` n'a pas de `.symbol`")
 
     @property
     def info(self):
-        return {"underlyingExchangeSymbol": self.contract, "expireIsoDate": "2027-03-12T00:00:00Z"}
+        """D296-a1 : `.info` tirait `quoteSummary` et `fundamentals-timeseries` en plus."""
+        raise AssertionError("`.info` ne doit plus être lu pour un contrat")
+
+    def v7(self, url, params=None, **_kwargs):
+        type(self).v7_reads.append((url, params))
+        return {"quoteResponse": {"result": [{
+            "symbol": self._symbol,
+            "underlyingExchangeSymbol": self.contract,
+            "expireIsoDate": "2027-03-12T00:00:00Z",
+        }], "error": None}}
 
     def history(self, **_kwargs):
         import pandas as pd
 
-        type(self).calls.append(self.symbol)
-        days = self.days if self.symbol == "ZW=F" else self.contract_days
-        values = self.rows[self.symbol][-len(days):] if days else []
+        type(self).calls.append(self._symbol)
+        days = self.days if self._symbol == "ZW=F" else self.contract_days
+        values = self.rows[self._symbol][-len(days):] if days else []
         index = pd.to_datetime(days).tz_localize("America/New_York")
         return pd.DataFrame({"Close": values}, index=index)
 
@@ -286,7 +306,7 @@ class _WheatTicker:
 def _wheat(monkeypatch, **overrides):
     from app.services import yfinance_service
 
-    fake = type("_Wheat", (_WheatTicker,), {"calls": [], **overrides})
+    fake = type("_Wheat", (_WheatTicker,), {"calls": [], "v7_reads": [], **overrides})
     monkeypatch.setattr(yfinance_service.yf, "Ticker", fake)
     return _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("ZW=F")), fake
 
@@ -333,7 +353,7 @@ def _named_quote(**quote):
 
     def metadata(self):
         base = _WheatTicker.history_metadata
-        return base if self.symbol == "ZW=F" else {**base, **quote}
+        return base if self._symbol == "ZW=F" else {**base, **quote}
 
     return property(metadata)
 
@@ -380,29 +400,71 @@ def test_future_whose_contract_starts_late_serves_no_history(monkeypatch):
     _assert_no_history(out)
 
 
-def _info_failing(times):
-    """`.info` du symbole lève `times` fois avant de répondre (D149)."""
+def _v7_failing(times, error=ConnectionError("source muette")):
+    """La `v7` du symbole lève `times` fois avant de répondre (D149)."""
     left = [times]
 
-    def info(self):
+    def v7(self, url, params=None, **kwargs):
         if left[0]:
             left[0] -= 1
-            raise ConnectionError("source muette")
-        return _WheatTicker.info.fget(self)
+            raise error
+        return _WheatTicker.v7(self, url, params, **kwargs)
 
-    return property(info)
+    return v7
+
+
+def _v7_result(result):
+    """La `v7` répond, avec `result` pour liste de cotations."""
+
+    def v7(self, url, params=None, **_kwargs):
+        return {"quoteResponse": {"result": result, "error": None}}
+
+    return v7
 
 
 def test_listed_contract_is_read_again_after_a_passing_failure(monkeypatch):
     """D149, relevé le 2026-12-11 : quatre contrats bien nommés refusés à 12:47,
     relus justes à 12:51."""
-    out, _ = _wheat(monkeypatch, info=_info_failing(1))
+    out, _ = _wheat(monkeypatch, v7=_v7_failing(1))
     assert out["closes_basis"] == "listed_contract"
     assert out["futures_contract_refusal"] is None
 
 
+def test_listed_contract_is_named_by_one_v7_read(monkeypatch):
+    """D296-a1, mesuré le 2026-12-29 : les deux champs lus sont dans la `v7`
+    6 fois sur 6, dans `quoteSummary` 0 fois sur 6 ; `.info` tirait les deux
+    plus `fundamentals-timeseries`, 1 à 2 requêtes de trop par contrat."""
+    out, fake = _wheat(monkeypatch)
+    assert out["futures_contract"] == {"symbol": "ZWH27.CBT", "expires": "2027-03-12"}
+    assert fake.v7_reads == [
+        ("https://query1.finance.yahoo.com/v7/finance/quote", {"symbols": "ZW=F", "formatted": "false"}),
+    ]
+
+
+def test_a_source_that_does_not_answer_is_not_a_missing_field(monkeypatch):
+    """D296-a1 : la `v7` d'yfinance (`_fetch_additional_info`) avale l'`HTTPError`
+    en `None`, qui serait sorti en `contract_not_named` — un champ manquant au
+    lieu d'une source muette. La lecture directe laisse l'erreur remonter."""
+    from curl_cffi.requests.exceptions import HTTPError
+
+    out, _ = _wheat(monkeypatch, v7=_v7_failing(2, HTTPError("500 Server Error")))
+    _assert_no_history(out)
+    assert out["futures_contract_refusal"] == "contract_read_error:HTTPError"
+
+
+@pytest.mark.parametrize("result", [
+    [],
+    # Une cotation qui n'est pas celle du symbole demandé ne nomme rien.
+    [{"symbol": "ZC=F", "underlyingExchangeSymbol": "ZCH27.CBT"}],
+])
+def test_a_v7_without_the_symbol_names_no_contract(monkeypatch, result):
+    out, _ = _wheat(monkeypatch, v7=_v7_result(result))
+    _assert_no_history(out)
+    assert out["futures_contract_refusal"] == "contract_not_named"
+
+
 @pytest.mark.parametrize("overrides, refusal", [
-    ({"info": _info_failing(2)}, "contract_read_error:ConnectionError"),
+    ({"v7": _v7_failing(2)}, "contract_read_error:ConnectionError"),
     ({"contract": None}, "contract_not_named"),
     ({"contract_days": []}, "contract_history_empty"),
     (
@@ -431,11 +493,11 @@ def test_a_rate_limited_contract_is_not_read_again(monkeypatch):
 
     reads = []
 
-    def info(self):
-        reads.append(self.symbol)
+    def v7(self, url, params=None, **_kwargs):
+        reads.append(self._symbol)
         raise YFRateLimitError()
 
-    out, _ = _wheat(monkeypatch, info=property(info))
+    out, _ = _wheat(monkeypatch, v7=v7)
     assert out["futures_contract_refusal"] == "contract_read_error:YFRateLimitError"
     assert reads == ["ZW=F"]
 

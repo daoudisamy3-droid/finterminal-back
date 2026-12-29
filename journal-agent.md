@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~10:35 UTC — pilote local (Opus) : F175, la case « écarter les activités exclues » de Screener › Monde → front#346
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = R72-2a (back) → première ligne front `PRÊT` : F175.
+- **Mesuré** : vraie route du back montée dans le processus (`gen_screener_activites_2026_12_29.py`) : `region=sa` 25 lues, 9 retirées dont Al Rajhi, Alinma, Albilad ; `region=fr` 4 retirées, 4 gardées en partie (défense), 6 sans industrie. Production au MCP : bloc servi, 10 lignes en 17 s → délai de 60 s pour cet appel.
+- **Fait** : case + méthodologie, bloc des lignes retirées nommées, gardées listées, pagination en lignes de la source, page entièrement retirée dite. 14 tests ; build 0, 138/139 `check:*` 0, smoke 0 ; `check:unit` : délais de 5 s dépassés sur des fichiers étrangers au lot, différents à chaque passage, verts seuls. CI `verifier` verte.
+- **Suite** : après fusion de front#346, PR back F175 → `LIVRÉ` (file et état). Puis ligne back : R72-2b si `health` montre la première ligne du jeu hors bourse.
+
 ## 2026-12-29 ~09:30 UTC — pilote local (Opus) : R72-2a, la part hors bourse vendue à découvert du S&P 500 chaque soir → PR #1488
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F174 (front) → ligne back : R72-2, découpée en 2a (le jeu) et 2b (route + outil MCP).

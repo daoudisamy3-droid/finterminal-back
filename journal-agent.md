@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~16:20 UTC — pilote local (Opus) : R89-2c, la règle de l'aller-retour à deux sources → PR #1497
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R132 (back) mais aucune ligne `F…` `PRÊT` → back. R85 exige `railway run` ; R72-2b : `offexchange_short_share` toujours `no_rows` → R89-2c.
+- **Mesuré** (protocole poussé avant lecture, `77a2dc58`) : huit paires neuves contre le dollar, BCE / Yahoo, arbitre FRED H.10 ; 78 allers-retours à 3 %, 73 d'accord (93,6 %) ; côté BCE 16/19, trois « confirmés » que l'arbitre dit « défaut » (real : 2008-11-27 Thanksgiving, 2015-09-24, 2025-04-09). À 5 % : 18/18. E4 comme prédit.
+- **Tranché** : E3 manqué → règle non adoptée ; R89-2d passe `PRÊT`, chaque saut > 5 % nommé daté, sans qualification.
+- **Fait** : sonde + gel (19 Ko) + 8 tests, R89-2c → LIVRÉ (lots 626 → 627, `--check` d'accord).
+- **Suite** : ligne `F…` s'il en vient une ; sinon R89-2d (route devise sur la BCE).
+
 ## 2026-12-29 ~16:05 UTC — pilote local (Sonnet) : R132 inscrite LIVRÉ (premier passage observé) → PR #1496
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F178 (front) → ligne back. R85 demande `railway run` (pas d'accès ici), R72-2b attend une ligne hors bourse que `health` ne montre pas (`offexchange_short_share` : `no_rows`).

@@ -1375,6 +1375,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # faux : les deux tombent avec `cron-estimates`.
     "yahoo_line_watch": 3,
     "discovery_metrics_market": 4,
+    # Part hors bourse vendue à découvert, S&P 500 (R72-2a) : SECONDE étape
+    # de `discovery_market`, datée par la SÉANCE calculée. Même seuil que sa
+    # première étape : un vendredi férié (dernier fichier FINRA le jeudi, lu
+    # lundi soir) donne 4 jours, sans alerte ; une étape morte pendant que les
+    # cours tournent se voit au cinquième.
+    "offexchange_short_share": 4,
     # Achats groupés d'initiés (D57) : job hebdomadaire (`0 5 * * 0`), daté par
     # `insider_snapshot_date`, qui avance à chaque passage même quand la SEC
     # n'a rien publié. Même invariant que les autres hebdomadaires :

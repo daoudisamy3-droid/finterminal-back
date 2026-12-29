@@ -3465,3 +3465,38 @@ class InsiderForm345Line(Base):
     notes = Column(Text, nullable=False)  # JSON : toutes les notes de la ligne
     trade_notes = Column(Text, nullable=False)  # JSON : hors détention
     snapshot_date = Column(Date, nullable=False)
+
+
+class OffExchangeShortShare(Base):
+    """La part du volume hors bourse déclarée vendue à découvert, S&P 500 (R72-2a).
+
+    Une ligne par séance : Σ(ShortVolume × clôture) / Σ(TotalVolume × clôture)
+    sur la composition du jour, depuis le fichier consolidé FINRA
+    `CNMSshvol` et les clôtures non ajustées de Yahoo. Formule et seuils :
+    `app/services/offexchange_short_share.py`, mesure :
+    `docs/phase0/indice-achats-hors-bourse.md` (R72, R72-1).
+
+    `value` NULL porte TOUJOURS `null_reason` (couverture sous 98 %, ou aucun
+    volume en dollars) ; les titres manquants sont nommés, séparément selon
+    qu'il manque la ligne FINRA ou la clôture (listes JSON en texte, même table
+    sous Postgres et sous le SQLite des tests).
+
+    Écrite par `scripts/refresh_offexchange_short_share.py`, seconde étape du
+    job `discovery_market` : une séance tenue n'est jamais réécrite, une séance
+    `null` est recalculée au passage suivant. `session_date` est ce que
+    `/health` vieillit — la donnée, pas son écriture, comme `fund_close_check`.
+    """
+
+    __tablename__ = "offexchange_short_share"
+
+    session_date = Column(Date, primary_key=True)
+    value = Column(Float, nullable=True)
+    null_reason = Column(String, nullable=True)
+    members = Column(Integer, nullable=False)
+    covered = Column(Integer, nullable=False)
+    coverage = Column(Float, nullable=False)
+    missing_finra = Column(Text, nullable=False)  # JSON
+    missing_close = Column(Text, nullable=False)  # JSON
+    short_dollar_volume = Column(Float, nullable=True)
+    total_dollar_volume = Column(Float, nullable=True)
+    computed_at = Column(DateTime(timezone=True), nullable=False)

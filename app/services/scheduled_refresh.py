@@ -366,7 +366,16 @@ JOBS: dict[str, Job] = {
     "discovery_market": Job(
         name="discovery_market",
         dataset="discovery_metrics_market",
-        steps=(("scripts.refresh_discovery_metrics", "--stage", "market"),),
+        # DEUX étapes depuis R72-2a, et la seconde ne coûte aucun service
+        # Railway neuf : la part hors bourse vendue à découvert du S&P 500 se
+        # calcule le même soir, sur le même marché, après la publication
+        # FINRA (22:18 UTC mesurée). Après l'étape `market` et jamais avant :
+        # `run_steps` s'arrête au premier échec, donc une panne FINRA ou
+        # Wikipédia ne peut pas priver le dépôt de ses cours du soir.
+        steps=(
+            ("scripts.refresh_discovery_metrics", "--stage", "market"),
+            ("scripts.refresh_offexchange_short_share",),
+        ),
         min_interval_days=1,
         where="railway",
         cron="0 23 * * 1-5",
@@ -386,6 +395,12 @@ JOBS: dict[str, Job] = {
             "clôtures du vendredi.",
             "1 h après `estimates`, qui dure quelques dizaines de secondes : "
             "les deux ne se croisent jamais sur le même conteneur.",
+            "**Seconde étape, la part hors bourse vendue à découvert du "
+            "S&P 500** (R72-2a, `scripts.refresh_offexchange_short_share`) : "
+            "deux pages Wikipédia, un fichier FINRA de ~520 Ko par séance et "
+            "les clôtures d'environ 503 titres, lus en mémoire — toujours pas "
+            "un octet sur le disque. Son âge se lit à part dans `/health` "
+            "(`offexchange_short_share`, 4 jours).",
         ),
     ),
     # --- Chaque séance B3 -------------------------------------------------

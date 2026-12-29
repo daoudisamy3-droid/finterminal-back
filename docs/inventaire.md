@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 179 |
 | Outils MCP (`list_tools()`) | 156 |
-| Modules de `app/services/` | 216 |
+| Modules de `app/services/` | 217 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
-| Tables (`app/db/models.py`) | 56 |
-| Modules sans fiche de décision (`docs/*.md`) | 25 |
+| Tables (`app/db/models.py`) | 57 |
+| Modules sans fiche de décision (`docs/*.md`) | 26 |
 
 ## Routes HTTP
 
@@ -488,6 +488,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.nyfed` |
 | `app.services.oauth_provider` |
 | `app.services.off_exchange` |
+| `app.services.offexchange_short_share` |
 | `app.services.ofr` |
 | `app.services.ohlcv_intervals` |
 | `app.services.option_chain` |
@@ -653,6 +654,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `mcp_call_log` | `McpCallLog` |
 | `oauth_authorization_codes` | `OAuthAuthorizationCode` |
 | `oauth_tokens` | `OAuthToken` |
+| `offexchange_short_share` | `OffExchangeShortShare` |
 | `ofr_observations` | `OfrObservation` |
 | `portfolio_settings` | `PortfolioSettings` |
 | `presented_statements` | `PresentedStatements` |
@@ -693,6 +695,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
 | `app.services.multiples_capture` | — |
+| `app.services.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.ofr` | — |
 | `app.services.pnl_attribution` | `docs/phase0/pnl-decomposition.md` |
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |

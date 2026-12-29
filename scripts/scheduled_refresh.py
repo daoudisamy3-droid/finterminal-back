@@ -101,6 +101,7 @@ from app.db.models import (
     FundValuation,
     InsiderForm345Line,
     MacroRegimeStress,
+    OffExchangeShortShare,
     OfrObservation,
     PresentedStatements,
     SectorConstituentSnapshot,
@@ -149,6 +150,8 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # jeu frais — ce qui vieillit est la donnée, pas son écriture.
     "fund_valuation": FundValuation.session_date,
     "fund_close_check": FundCloseCheck.session_date,
+    # R72-2a : la séance calculée, même raison que le livre fictif.
+    "offexchange_short_share": OffExchangeShortShare.session_date,
     # Même raison que dans `/health` : ce qui vieillit ici est la DATE DE
     # VÉRIFICATION, pas l'instantané — une liste inchangée depuis 16 mois
     # (AFSC) n'écrit rien et ne doit pas pour autant paraître périmée.

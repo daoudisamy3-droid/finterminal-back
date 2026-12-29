@@ -943,6 +943,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # voulu : si les deux âges divergent, c'est que l'étape de contrôle
         # est morte pendant que la valorisation tourne.
         "fund_close_check",
+        # Part hors bourse vendue à découvert, S&P 500 (R72-2a) : seconde
+        # étape de `discovery_market`, entrée EN MÊME TEMPS que sa table et
+        # son étape, sur sa propre colonne (`offexchange_short_share.session_date`).
+        "offexchange_short_share",
         # Listes d'exclusion éthique : le DIXIÈME jeu, et le premier dont la
         # colonne d'âge ne porte pas la donnée servie mais la date de
         # VÉRIFICATION (`exclusion_source_state.last_checked_on`). On n'écrit un

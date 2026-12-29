@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 618 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 663 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 619 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 664 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -735,7 +735,8 @@
     { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "LIVRÉ", "pr": "#1031", "note": "Six calendriers en une liste ; les titres détenus ont leurs résultats." },
     { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "LIVRÉ", "pr": "#1033", "note": "Notre calcul gratuit retombe sur l'indice vendu, à 0,04 point près. Pas encore branché : il manque des cours sur les séances anciennes." },
     { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "LIVRÉ", "pr": "#1486", "note": "Dix séances du 14 au 28/12 : 503 titres sur 503 à chacune, couverture 100 %, aucun trou, rééquilibrage du 21/12 compris." },
-    { "ref": "R72-2", "type": "lot", "titre": "Indice hors bourse : le jeu calculé le soir", "etat": "PRÊT", "pr": null, "note": "Planification, seuil d'âge dans /health et surveillant, sous un nom à nous, sans le mot achat. Un nouveau cron demande le go de Daoudi." },
+    { "ref": "R72-2a", "type": "lot", "titre": "Indice hors bourse : le jeu calculé le soir", "etat": "LIVRÉ", "pr": "#NUMPR", "note": "Chaque soir de semaine, FinTerminal calcule la part du volume hors bourse vendue à découvert sur les 503 titres du S&P 500 (de 41 % à 47 % du 15 au 28/12), sans nouveau service à créer. Rien à l'écran : la route suit en R72-2b." },
+    { "ref": "R72-2b", "type": "lot", "titre": "Indice hors bourse : la route et l'outil de l'assistant", "etat": "PRÊT", "pr": null, "note": "Servir la série par séance, avec sa couverture et les titres manquants nommés, sans le mot achat. Attend une première ligne écrite par le job du soir." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite", "etat": "LIVRÉ", "pr": "#1036", "note": "Le plan du terminal, ce qui est solide et ce qui est fragile. Premier point faible : hors États-Unis, tout part d'une seule source, Yahoo." },
     { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "LIVRÉ", "pr": "#1050", "note": "Aucun chiffre affiché ne change." },
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." },

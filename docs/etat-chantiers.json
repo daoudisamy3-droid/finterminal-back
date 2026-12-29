@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 624 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 625 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 667 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 27 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1059,7 +1059,7 @@
     { "ref": "F175", "type": "lot", "titre": "Front : présélection mondiale, écarter les activités exclues et montrer lesquelles", "etat": "LIVRÉ", "pr": "front#346", "note": "Dans la présélection mondiale, une case « écarter les activités exclues » (méthode MSCI ou S&P) retire des sociétés de la page et les nomme une à une, banques islamiques comprises, au lieu de les cacher." },
     { "ref": "F176", "type": "lot", "titre": "Front : page Portefeuille, les cours vérifiés par une seconde source", "etat": "LIVRÉ", "pr": "front#347", "note": "Sous tes positions de Portefeuille › Synthèse, un bloc « Cours vérifiés » dit, ligne par ligne, si les cours de clôture concordent avec la seconde source, nomme les séances qui s'écartent, et dit pourquoi une ligne (AIXA.DE) n'est pas vérifiée." },
     { "ref": "F177", "type": "lot", "titre": "Front : saisie d'un dividende, les cases brut et retenue", "etat": "LIVRÉ", "pr": "front#348", "note": "Dans Portefeuille › Transactions, un dividende a maintenant deux cases : le montant brut et l'impôt retenu à l'étranger, lus sur ton relevé. Tes 46 lignes existantes sont encore vides : à compléter avec « Modifier »." },
-    { "ref": "F178", "type": "lot", "titre": "Front : dire quand le score de solidité repose sur un total des dettes recalculé", "etat": "PRÊT", "pr": "—", "note": "Une mention courte à côté du score sur la fiche d'une action, seulement quand le total des dettes n'est pas publié par la société." },
+    { "ref": "F178", "type": "lot", "titre": "Front : dire quand le score de solidité repose sur un total des dettes recalculé", "etat": "LIVRÉ", "pr": "front#349", "note": "Sur la fiche d'une action (Synthèse et onglet Qualité), le score de solidité dit maintenant quand il repose sur un total des dettes que la société ne publie pas et que FinTerminal a recalculé. Sur EOG, le 4,50 porte cette mention." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

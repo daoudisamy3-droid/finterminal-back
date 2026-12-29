@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 612 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 660 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 23 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
   "chantiers": [
@@ -987,7 +987,9 @@
     { "ref": "D285-b", "type": "dette", "titre": "Livre fictif : la revente en attente écrit et sert son motif", "etat": "BLOQUÉ", "pr": "—", "note": "Attend que la base soit préparée en production (D285-a)." },
     { "ref": "D260", "type": "dette", "titre": "Unités : la dilution de `/shareholder-returns` compare deux exercices dans deux bases de split", "etat": "LIVRÉ", "pr": "#1349", "note": "Apple 2018 affichait +281 % de « dilution » : c'etait le split, pas de nouvelles actions. L'outil annonce maintenant -4,8 % de rachat. Sept exercices corriges sur quatre societes. Quand la division n'est pas connue, l'outil ne dit plus rien plutot qu'un chiffre faux." },
     { "ref": "D261", "type": "dette", "titre": "Unités : le screener sert un nombre d'actions et un prix sans dire leur base", "etat": "LIVRÉ", "pr": "—", "note": "Le screener peut montrer un nombre d'actions ou un prix sans dire dans quelle base ou quelle devise." },
-    { "ref": "D262", "type": "dette", "titre": "Unités : la capitalisation B3 d'une classe d'actions est comparée à des capitalisations d'émetteur", "etat": "PRÊT", "pr": "—", "note": "Go donné : le tri du screener pourra utiliser la capitalisation de toute la société." },
+    { "ref": "D262", "type": "dette", "titre": "Unités : la capitalisation B3 d'une classe d'actions est comparée à des capitalisations d'émetteur", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée en deux : d'abord calculer la taille de toute la société et préparer la base (D262-a), puis s'en servir pour trier et choisir les concurrents (D262-b)." },
+    { "ref": "D262-a", "type": "dette", "titre": "Unités : la capitalisation d'émetteur B3, calculée et comptée, son ALTER rendu par un script", "etat": "LIVRÉ", "pr": "#1477", "note": "Petrobras pèse la somme de ses deux actions, 100,6 Md $ et non 61,0 : calculé et compté à chaque passe, pas encore écrit. Il reste une commande à passer par Daoudi." },
+    { "ref": "D262-b", "type": "dette", "titre": "Unités : le tri, le filtre et la bande de pairs lisent la capitalisation d'émetteur", "etat": "BLOQUÉ", "pr": "—", "note": "Attend que la base soit préparée en production (D262-a)." },
     { "ref": "D263", "type": "dette", "titre": "Unités : les notices MCP taisent ou contredisent l'unité servie", "etat": "LIVRÉ", "pr": "—", "note": "Les notices lues par Claude ne disent pas toujours si 0,17 veut dire 0,17 % ou 17 %." },
     { "ref": "D264", "type": "dette", "titre": "Unités : `/ticker/{s}/ratios` mélange fractions et pourcentages, et la watchlist sert des ratios bi-devises", "etat": "LIVRÉ", "pr": "#1354", "note": "Unites de /ratios nommees (18 cles, 3 unites mesurees) et garde de devise appliquee a la watchlist ; 2 faux positifs verifies." },
     { "ref": "D265", "type": "dette", "titre": "Unités : `/holders` sert un `value_usd` qui n'est pas en dollars hors des États-Unis", "etat": "LIVRÉ", "pr": "—", "note": "value_usd servait des EUROS : 11 lignes sur 11 au cours de 30,12 EUR, 14,48 % d ecart. Nomme, pas converti." },

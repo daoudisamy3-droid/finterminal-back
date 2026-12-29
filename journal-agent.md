@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~14:10 UTC — pilote local (Opus) : F177 inscrite LIVRÉ dans la file → PR #1493
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. front#348 (F177) fusionnée à 13:54 UTC par le pilote : l'étape est la PR back qui l'inscrit.
+- **Mesuré** au MCP (`portfolio_transactions`) : 46 lignes, brut et retenue servis, tous `null` (4 dividendes : RIO, AIXA.DE, VOXR, EOG).
+- **Fait** : F177 → `LIVRÉ` `front#348` dans la file et l'état (lots 622 → 623, `--check` d'accord) ; 25 tests de la file verts. PR #1493, CI lancée.
+- **Suite** : ligne back (R72-2b si `health` montre la ligne hors bourse, sinon R89-2b).
+
 ## 2026-12-29 ~13:50 UTC — pilote local (Opus) : F177, brut et retenue d'un dividende à la saisie → front#348
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = D303 (back) → première ligne front `PRÊT` : F177.

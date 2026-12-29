@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 626 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 627 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 667 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 27 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -771,8 +771,8 @@
     { "ref": "R89-1c", "type": "lot", "titre": "Vue détaillée d'un indice : la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#1424", "note": "Moteur EXTRAIT dans market_detail.py plutot que recopie : le calcul de R79 etait generique, seul l'assemblage etait sectoriel. Payload des secteurs inchange au bit pres (22 empreintes, 0 ecart) et aucun test reecrit. Base servie « cours de l'indice, dividendes non reinvestis » sans condition et sans cle degradee (C0 : 24 850 seances, 0 ecart ajuste/non ajuste). Saisonnalite : six indices sur douze sous 5 %, douze essais non independants. ^VIX refuse en 422, panel epingle par test. ^GSPC ~92 790 o sous le plafond de 102 400." },
     { "ref": "R89-2", "type": "lot", "titre": "Vue détaillée d'une devise : mesures préalables", "etat": "LIVRÉ", "pr": "#1490", "note": "La présentation tient (deux sens de baisse, sous le plafond). La source non : depuis 2011 la « clôture » Yahoo d'une devise est son cours d'ouverture, donc décalée d'un jour, et août 2008 a des jours inversés. Suite : R89-2b." },
     { "ref": "R89-2b", "type": "lot", "titre": "Vue détaillée d'une devise : le cours officiel BCE comparé à Yahoo", "etat": "LIVRÉ", "pr": "#1494", "note": "La Banque centrale européenne date les grands chocs au bon jour et corrige onze erreurs de Yahoo : c'est la bonne source. Mais un vrai pic de décembre 2008 ressemble à une erreur selon la règle actuelle : la page attend une règle pour ces cas (R89-2c)." },
-    { "ref": "R89-2c", "type": "lot", "titre": "Vue détaillée d'une devise : distinguer un vrai pic d'une erreur de cours", "etat": "PRÊT", "pr": "", "note": "Un aller-retour vu par deux sources est un mouvement de marché, vu par une seule une erreur : écrire la règle et la tester sur des devises neuves, pas sur celles qui l'ont fait naître." },
-    { "ref": "R89-2d", "type": "lot", "titre": "Vue détaillée d'une devise : la page servie sur le cours BCE", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-2c**" },
+    { "ref": "R89-2c", "type": "lot", "titre": "Vue détaillée d'une devise : distinguer un vrai pic d'une erreur de cours", "etat": "LIVRÉ", "pr": "#1497", "note": "Règle testée sur huit devises neuves contre un troisième avis (la Réserve fédérale) : juste 73 fois sur 78, mais trois erreurs sur le real brésilien côté BCE. Non adoptée : la page montrera chaque gros saut daté, sans dire « marché » ni « erreur »." },
+    { "ref": "R89-2d", "type": "lot", "titre": "Vue détaillée d'une devise : la page servie sur le cours BCE", "etat": "PRÊT", "pr": "", "note": "Chaque saut de plus de 5 % montré tel quel avec sa date, sans étiquette (R89-2c)." },
     { "ref": "R89-3", "type": "lot", "titre": "Vue détaillée d'une matière première : mesures préalables", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-2**" },
     { "ref": "R89-4", "type": "lot", "titre": "Taux, taux réels, crédit et autres séries macro : mesures préalables", "etat": "PRÊT", "pr": "", "note": "**PRÊT après R89-3**" },
     { "ref": "R90", "type": "lot", "titre": "Fonds fictif : refuser un achat exclu ou sans statut charia", "etat": "LIVRÉ", "pr": "#1130", "note": "Chaque refus est gardé avec son motif et sa date. Aucune dérogation possible. Rien à l'écran avant F134." },

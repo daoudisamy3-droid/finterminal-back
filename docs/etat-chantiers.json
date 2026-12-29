@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 625 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 626 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 667 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 27 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -816,7 +816,7 @@
     { "ref": "R129", "type": "lot", "titre": "V1-3 — BRI : taux directeurs de 49 zones, crédit et écart crédit/PIB", "etat": "LIVRÉ", "pr": "#1450", "note": "Les taux directeurs de 49 zones et le crédit privé sont en ligne, sous Macro, Taux." },
     { "ref": "R130", "type": "lot", "titre": "V1-4 — Eurostat : inflation, chômage, PIB et production industrielle par pays", "etat": "LIVRÉ", "pr": "#1448", "note": "Inflation, chômage, PIB et production par pays européen sont en ligne, sous Macro, Inflation et activité." },
     { "ref": "R131", "type": "lot", "titre": "V1-5 — Banque mondiale : croissance, inflation, population, comparaison entre pays", "etat": "LIVRÉ", "pr": "#1451", "note": "La page Macro, Pays compare croissance, inflation et population de 33 pays et agrégats." },
-    { "ref": "R132", "type": "lot", "titre": "P26-0 — capturer chaque jour multiples et volatilité implicite (priorité 1 de l'entrepôt)", "etat": "EN COURS", "pr": "#1447", "note": "Le code est en ligne ; la première capture des multiples et de la volatilité se fait ce soir à 23h40." },
+    { "ref": "R132", "type": "lot", "titre": "P26-0 — capturer chaque jour multiples et volatilité implicite (priorité 1 de l'entrepôt)", "etat": "LIVRÉ", "pr": "#1447", "note": "La capture quotidienne des multiples et de la volatilité tourne : le premier passage a eu lieu le 28 décembre au soir, sans erreur." },
     { "ref": "R133", "type": "lot", "titre": "P30-0 — Secteurs par marché : mesures et plan", "etat": "LIVRÉ", "pr": "#1458", "note": "Mesures faites et accord reçu ; STMicroelectronics reste en France." },
     { "ref": "R134", "type": "lot", "titre": "P30-1 — Secteurs par marché, étape 1 : Monde et Europe par ETF", "etat": "LIVRÉ", "pr": "#1460", "note": "Marchés, Secteurs : boutons États-Unis, Monde et Europe ; chiffres vérifiés à la main sur la Deutsche Börse." },
     { "ref": "R135", "type": "lot", "titre": "P30-2 — Secteurs par marché, étape 2 : pays (France d'abord)", "etat": "EN COURS", "pr": "", "note": "Les secteurs de la Bourse de Paris arrivent en premier, puis Allemagne, Royaume-Uni et Japon." },

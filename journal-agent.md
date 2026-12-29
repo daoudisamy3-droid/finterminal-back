@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 07:15 UTC — pilote local (Opus) : D299-2a (lignes d'initiés de tout le marché) → PR #1484
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `front#344` (F172) en CI au pilote, `#1441` et `#1467` sans réponse. Dernière livrée = D299-1 (back), F172 déjà prise → ligne back suivante : D299-2, découpée en 2a (table + job) et 2b (route).
+- **Tranché** : périmètre tout le marché (`/insiders` accepte tout titre US), ~0,01 $/mois de disque.
+- **Mesuré** (passage à blanc, jeux du poste) : 228 801 lignes P/S sur `2024q4`-`2026q3` = chiffre de D299-1, autant de clés, 30 s ; achat EOG 2025 (Leitzell) présent. MCP : EOG à 730 j sert 0 acheteur sur 239 j effectifs.
+- **Fait** : table `insider_form345_lines`, `scripts/refresh_insider_lines.py`, job `insider_lines` (`30 5 * * 0`), seuil 10 j dans `/health`, 10 tests. CI `pytest` et `etat` verts ; suite locale arrêtée à ~70 %, 0 échec.
+- **Bloqué** : D299-2b attend le service Railway `cron-insider-lines` (commandes dans la file, à lancer par Daoudi) et son premier passage (dim. 03/01 05:30 UTC).
+- **Suite** : le pilote fusionne `front#344` et `#1484` ; puis PR back F172 `LIVRÉ` ; prochain tour = une ligne `F…` (F174).
+
 ## 2026-12-29 06:25 UTC — pilote local (Opus) : F172 (attribution du fonds fictif) → front#344
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1483 déjà fusionnée, D299-1 `LIVRÉ` sur `main`), `#1441` et `#1467` sans réponse. Dernière livrée = D299-1 (back) → première ligne `F…` `PRÊT` : F172.

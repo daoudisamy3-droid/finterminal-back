@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~09:30 UTC — pilote local (Opus) : R72-2a, la part hors bourse vendue à découvert du S&P 500 chaque soir → PR #1488
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F174 (front) → ligne back : R72-2, découpée en 2a (le jeu) et 2b (route + outil MCP).
+- **Tranché** : pas de service Railway neuf (aucun go) → seconde étape du job `discovery_market` (23:00 UTC, publication FINRA mesurée à 22:18), après les cours.
+- **Mesuré** : le module rejoue les 250 séances du gel R72 à l'identique (mêmes manquants) ; passage à blanc réel : 9 séances du 15 au 28/12, 503/503, part 41,3 à 47,1 %, 15 s, le 25/12 sans fichier.
+- **Fait** : table `offexchange_short_share`, `scripts/refresh_offexchange_short_share.py`, seuil 4 j dans `/health`, 17 tests, inventaire, file et état (lots 618 → 619). CI `pytest` et `etat` vertes, PR `clean` ; suite locale arrêtée à 49 %, 0 échec.
+- **Suite** : R72-2b quand `health` montrera une première ligne (soir de la fusion). Prochain tour = ligne front F175.
+
 ## 2026-12-29 ~09:10 UTC — pilote local (Sonnet) : F174 déjà livrée côté front → PR #1487 (file à jour)
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` toujours sans réponse. Dernière livrée = R72-1 (back), donc ligne front : F174.

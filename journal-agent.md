@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 04:30 UTC — pilote local (Opus) : D299-0 (plafond de 50 Form 4) → PR #1482
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F171-6 (front) → ligne back : première dette `OUVERTE` actionnable, D299 (D296-a2 attend le 03/01).
+- **Mesuré** (poste, `SEC_LIMITER`, protocole `854baf4e` poussé avant) : 1 013 Form 4 sur 10 titres (détenus + suivis), 0 illisible. Aucun plafond tenable sous 20 s, pas même 50 (31,0 s NAVN) ; 730 j entiers jusqu'à 76,5 s ; le limiteur seul borne à 120 dépôts. Payload ≤ 90 Ko. Plafond « dépôts utiles » écarté (67-79 lectures, jamais atteint sur 6 titres). Rien de tronqué à 180 j ; à 730 j, 7/9 tronqués, verdict changé sur 3.
+- **Fait** : sonde `scripts/measure_d299_plafond_depots.py`, gel et doc `docs/phase0/d299-*`, 5 tests hors réseau. Aucune ligne dans `app/`. D299 `EN COURS`, D299-1 `PRÊT` (jeux trimestriels Form 3/4/5).
+- **Suite** : le pilote fusionne #1482 ; prochain tour = une ligne `F…` (F172) ; D299-1 au tour back suivant.
+
 ## 2026-12-29 03:45 UTC — pilote local (Opus) : D296-a1 (contrat d'un `=F` par la seule `v7`) → PR #1480
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1441` et `#1467` sans réponse. `front#343` (F171-6) en CI, au pilote de la fusionner → ligne back : D296-a1.

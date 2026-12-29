@@ -1,0 +1,460 @@
+{
+ "mesure_le": "2026-12-29T02:03:56Z",
+ "champs_meta": [
+  "regularMarketPrice",
+  "previousClose",
+  "regularMarketChangePercent",
+  "regularMarketTime",
+  "currentTradingPeriod",
+  "exchangeTimezoneName",
+  "instrumentType",
+  "currency"
+ ],
+ "champs_info": [
+  "underlyingExchangeSymbol",
+  "expireIsoDate"
+ ],
+ "symboles": [
+  {
+   "symbole": "^FTSE",
+   "meta_1y": {
+    "regularMarketPrice": 10938.0,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.281,
+    "regularMarketTime": 1798129681,
+    "currentTradingPeriod": {
+     "regular_start": 1798531200
+    },
+    "exchangeTimezoneName": "Europe/London",
+    "instrumentType": "INDEX",
+    "currency": "GBP"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 10938.0,
+    "previousClose": 10907.4,
+    "regularMarketChangePercent": 0.281,
+    "regularMarketTime": 1798129681,
+    "currentTradingPeriod": {
+     "regular_start": 1798531200
+    },
+    "exchangeTimezoneName": "Europe/London",
+    "instrumentType": "INDEX",
+    "currency": "GBP"
+   }
+  },
+  {
+   "symbole": "^GDAXI",
+   "meta_1y": {
+    "regularMarketPrice": 26454.58,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.566,
+    "regularMarketTime": 1798477200,
+    "currentTradingPeriod": {
+     "regular_start": 1798531200
+    },
+    "exchangeTimezoneName": "Europe/Berlin",
+    "instrumentType": "INDEX",
+    "currency": "EUR"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 26454.58,
+    "previousClose": 26305.62,
+    "regularMarketChangePercent": 0.566,
+    "regularMarketTime": 1798477200,
+    "currentTradingPeriod": {
+     "regular_start": 1798531200
+    },
+    "exchangeTimezoneName": "Europe/Berlin",
+    "instrumentType": "INDEX",
+    "currency": "EUR"
+   }
+  },
+  {
+   "symbole": "^GSPC",
+   "meta_1y": {
+    "regularMarketPrice": 7418.97,
+    "previousClose": null,
+    "regularMarketChangePercent": -0.161,
+    "regularMarketTime": 1798493812,
+    "currentTradingPeriod": {
+     "regular_start": 1798468200
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "INDEX",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 7418.97,
+    "previousClose": 7430.93,
+    "regularMarketChangePercent": -0.161,
+    "regularMarketTime": 1798493812,
+    "currentTradingPeriod": {
+     "regular_start": 1798468200
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "INDEX",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "BZ=F",
+   "meta_1y": {
+    "regularMarketPrice": 88.7,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.807,
+    "regularMarketTime": 1798509142,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 88.7,
+    "previousClose": 87.99,
+    "regularMarketChangePercent": 0.807,
+    "regularMarketTime": 1798509142,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "BZH27.NYM",
+    "expireIsoDate": "2027-02-01T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "BZH27.NYM",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 88.7,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.807,
+    "regularMarketTime": 1798509142,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 88.7,
+    "previousClose": 87.99,
+    "regularMarketChangePercent": 0.807,
+    "regularMarketTime": 1798509142,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "CL=F",
+   "meta_1y": {
+    "regularMarketPrice": 80.56,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.839,
+    "regularMarketTime": 1798509216,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 80.56,
+    "previousClose": 79.89,
+    "regularMarketChangePercent": 0.839,
+    "regularMarketTime": 1798509216,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "CLG27.NYM",
+    "expireIsoDate": "2027-01-20T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "CLG27.NYM",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 80.56,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.839,
+    "regularMarketTime": 1798509216,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 80.56,
+    "previousClose": 79.89,
+    "regularMarketChangePercent": 0.839,
+    "regularMarketTime": 1798509216,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "GC=F",
+   "meta_1y": {
+    "regularMarketPrice": 3614.6,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.319,
+    "regularMarketTime": 1798509222,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 3614.6,
+    "previousClose": 3603.1,
+    "regularMarketChangePercent": 0.319,
+    "regularMarketTime": 1798509222,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "GCG27.CMX",
+    "expireIsoDate": "2027-02-24T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "GCG27.CMX",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 3614.5,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.316,
+    "regularMarketTime": 1798509223,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 3614.5,
+    "previousClose": 3603.1,
+    "regularMarketChangePercent": 0.316,
+    "regularMarketTime": 1798509223,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "HG=F",
+   "meta_1y": {
+    "regularMarketPrice": 5.468,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.2659,
+    "regularMarketTime": 1798509225,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 5.468,
+    "previousClose": 5.4535,
+    "regularMarketChangePercent": 0.2659,
+    "regularMarketTime": 1798509225,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "HGH27.CMX",
+    "expireIsoDate": "2027-03-29T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "HGH27.CMX",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 5.4685,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.2751,
+    "regularMarketTime": 1798509227,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 5.4685,
+    "previousClose": 5.4535,
+    "regularMarketChangePercent": 0.2751,
+    "regularMarketTime": 1798509227,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "NG=F",
+   "meta_1y": {
+    "regularMarketPrice": 2.751,
+    "previousClose": null,
+    "regularMarketChangePercent": -0.722,
+    "regularMarketTime": 1798509212,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 2.751,
+    "previousClose": 2.771,
+    "regularMarketChangePercent": -0.722,
+    "regularMarketTime": 1798509212,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "NGG27.NYM",
+    "expireIsoDate": "2027-01-27T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "NGG27.NYM",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 2.751,
+    "previousClose": null,
+    "regularMarketChangePercent": -0.722,
+    "regularMarketTime": 1798509212,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 2.751,
+    "previousClose": 2.771,
+    "regularMarketChangePercent": -0.722,
+    "regularMarketTime": 1798509212,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  },
+  {
+   "symbole": "SI=F",
+   "meta_1y": {
+    "regularMarketPrice": 42.28,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.921,
+    "regularMarketTime": 1798509231,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "meta_5d_1h": {
+    "regularMarketPrice": 42.285,
+    "previousClose": 41.894,
+    "regularMarketChangePercent": 0.933,
+    "regularMarketTime": 1798509232,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "info_v7": {
+    "underlyingExchangeSymbol": "SIH27.CMX",
+    "expireIsoDate": "2027-03-29T00:00:00Z"
+   },
+   "info_quoteSummary": {
+    "underlyingExchangeSymbol": null,
+    "expireIsoDate": null
+   },
+   "contrat": "SIH27.CMX",
+   "contrat_meta_1y": {
+    "regularMarketPrice": 42.285,
+    "previousClose": null,
+    "regularMarketChangePercent": 0.933,
+    "regularMarketTime": 1798509232,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   },
+   "contrat_meta_5d_1h": {
+    "regularMarketPrice": 42.285,
+    "previousClose": 41.894,
+    "regularMarketChangePercent": 0.933,
+    "regularMarketTime": 1798509232,
+    "currentTradingPeriod": {
+     "regular_start": 1798434000
+    },
+    "exchangeTimezoneName": "America/New_York",
+    "instrumentType": "FUTURE",
+    "currency": "USD"
+   }
+  }
+ ]
+}

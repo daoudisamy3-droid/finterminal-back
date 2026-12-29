@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~20:35 UTC — pilote local (Opus) : R89-3b, la matière première en détail, route et outil MCP → PR #1501
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Aucune ligne `F…` prête → back. R72-2b : `offexchange_short_share` toujours `no_rows` (premier passage ce soir 23:00) ; R85 exige `railway` → R89-3b.
+- **Fait** : `GET /markets/commodities/{symbol}`, outil `markets_commodity_detail` (158 outils), `app/services/commodity_detail.py`, 29 tests, compteurs et inventaire. Brent, cuivre, blé, maïs servis ; WTI, gaz, or, argent, platine refusés sans lire Yahoo, raisons datées ; référence Banque mondiale en niveau seul pour les neuf.
+- **Mesuré** : relu sur les vraies sources, niveau à 1e-6 du gel R89-3, pires baisses identiques, référence 0 écart, 69 858 o au plus lourd, ≤ 1,47 s. Écart à la file : `round_trips` au lieu de `expiry_round_trips` (cause non lue). Le harnais TestClient sans `with` casse le client Banque mondiale (boucle par requête) : artefact de mesure, pas de la route.
+- **File** : R89-3b `LIVRÉ` `#1501`, R89-3c `PRÊT`, F180 (l'écran) `PRÊT`. CI `pytest` et `etat` vertes.
+- **Suite** : alternance → F180 (front) ; après déploiement, relire `markets_commodity_detail("HG=F")` et le temps du premier appel.
+
 ## 2026-12-29 ~19:40 UTC — pilote local (Opus) : R89-3, la matière première en détail, Phase 0 → PR #1500
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F179 (front) → back. R72-2b : `offexchange_short_share` toujours `no_rows` ; R85 exige `railway` → R89-3.

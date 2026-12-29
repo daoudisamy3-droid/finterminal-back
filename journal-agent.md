@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~22:50 UTC — pilote local (Opus) : R89-3d, les cinq matières rouvertes → PR #1504
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-3c (back) → front, mais aucune ligne `F…` `PRÊT` ; R85 exige `railway` → R89-3d.
+- **Fait** : `REFUSED` retiré, neuf contrats servis ; `round_trips` (qualifié « fin d'échéance » pour WTI 2008-09-22 et gaz 2022-01-27 seulement, épinglé au gel), `non_positive_closes`, `no_trade_sessions` (métaux) ; base du gaz chiffrée (20/35). Tests réécrits d'abord (58 verts).
+- **Mesuré** : route rejouée sur Yahoo et Banque mondiale réels : 5 allers-retours = gel, barres plates = gel (751, 1 683, 3 070), pires baisses = E4 ; WTI −93,11 % sans la clôture négative ; 74 250 octets au plus lourd (platine).
+- **File** : R89-3d `LIVRÉ` `#1504` (CI verte : `etat`, `pytest`), laissée au pilote pour la fusion ; F181 (l'écran des cinq rouverts) `PRÊT`.
+- **Suite** : alternance → front : F181, après déploiement de `#1504`.
+
 ## 2026-12-29 ~22:10 UTC — pilote local (Opus) : R89-3c, fins d'échéance et séances sans échange → PR #1503
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F180 (front) → back. R72-2b : `offexchange_short_share` toujours `no_rows` ; R85 exige `railway` → R89-3c.

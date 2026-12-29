@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~13:50 UTC — pilote local (Opus) : F177, brut et retenue d'un dividende à la saisie → front#348
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = D303 (back) → première ligne front `PRÊT` : F177.
+- **Mesuré** : production au MCP (`portfolio_transactions`) : les deux champs servis sur toutes les lignes, tous `null`. Vraie route sur base d'exemple (`gen_dividende_brut_retenue_2026_12_29.py`) : `PUT` sans les clés → gardées, `null` → vidées ; trois refus de la base en 422 « règle ck_transactions_… », brut négatif en 422 pydantic.
+- **Fait** : deux cases sur `DIVIDEND` seulement, toujours envoyées (null si vides, jamais 0), refus de la base traduits en français. 14 tests (11 rouges avant), `check:transaction` 69/69 ; build 0, 138/139 `check:*` 0 (`check:unit` : 1 délai dépassé, test différent à chaque passage, vert seul), smoke 106/106. CI `verifier` lancée.
+- **Suite** : après fusion de front#348, PR back F177 → `LIVRÉ` ; puis ligne back (R72-2b si `health` montre la ligne hors bourse, sinon R89-2b).
+
 ## 2026-12-29 ~12:40 UTC — pilote local (Opus) : dette D303, la file et la vue comparées ligne à ligne → PR #1492
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F176 (front) → côté back, les dettes passent devant : D303 (OUVERTE, aucune décision de Daoudi requise). D294/D298/D301 attendent un arbitrage, D296-a2 le 03/01, D299-2b une ligne écrite par le job.

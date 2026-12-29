@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~11:30 UTC — pilote local (Opus) : R89-2, la vue détaillée d'une devise, Phase 0 → PR #1490
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F175 (front) → ligne back. R72-2b : `health` dit `offexchange_short_share` `no_rows` (premier passage ce soir 23:00 UTC) ; R85 exige `railway run` → R89-2.
+- **Mesuré** (critères poussés avant lecture, `ef27c752`) : le gabarit passe — 7 paires sur 10 à > 5 pts d'écart entre les deux sens de baisse, USD/JPY 97 530 o avec deux blocs (plafond 102 400). La source non : C1 manqué sur les dix (52-67 %) ; depuis 2011 la « clôture » Yahoo d'une paire = son ouverture (95-100 % des séances/an ; EUR/CHF 15/01/2015 : bas 0,8643, « clôture » 1,2008) ; août 2008 rangé jour/mois inversés sur 4 paires.
+- **Fait** : PR #1490 (sonde, gel, compte rendu, R89-2 → LIVRÉ, R89-2b ajoutée : taux BCE contre Yahoo). Rien dans `app/`.
+- **Suite** : R72-2b dès que `health` montre la première ligne hors bourse ; sinon, après une ligne F, R89-2b.
+
 ## 2026-12-29 ~11:00 UTC — pilote local (Sonnet) : clôture de F175 côté back → PR #1489
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; front#346 (F175) déjà fusionnée à 10:43 UTC, la ligne restait `PRÊT` dans la file. `#1441` et `#1467` sans réponse.

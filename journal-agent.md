@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~23:55 UTC — pilote local (Opus) : F181, l'écran des cinq matières rouvertes → front#352
+
+- **Entrée** : ni `PAUSE` ni verrou ; `#1505` (R89-3d livré dans la file) ouverte, CI toute verte, laissée au pilote ; `#1441` et `#1467` sans réponse. Dernière livrée R89-3d (back) → front : F181. Déploiement de `#1504` vérifié au MCP (`CL=F` servi, `detail_unavailable_reason: null`).
+- **Fait** : état « refusé » retiré ; bloc « Séances nommées par la mesure » sous la courbe (allers-retours, « fin d'échéance » seulement sur `expiry` ; clôture négative ; séances sans échange des métaux, définition en infobulle).
+- **Mesuré** : fixture de la vraie route (6 contrats réels) = MCP de prod. 7 tests neufs rouges sur l'ancien code ; build 0, 138/139 `check:*` à 0 (`check:unit` : délai de `shell.test.jsx`, vert seul), smoke 106/106.
+- **Suite** : après fusion de front#352, PR back : F181 `LIVRÉ` (`front#352`) ; puis alternance → back (file : R85 exige `railway`, R125/R126 `PRÊT`).
+
 ## 2026-12-29 ~22:50 UTC — pilote local (Opus) : R89-3d, les cinq matières rouvertes → PR #1504
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-3c (back) → front, mais aucune ligne `F…` `PRÊT` ; R85 exige `railway` → R89-3d.

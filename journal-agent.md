@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~17:25 UTC — pilote local (Opus) : R89-2d, la devise en détail sur la BCE → PR #1498
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Aucune ligne `F…` `PRÊT` → back. R85 exige `railway`, R72-2b : `offexchange_short_share` encore `no_rows` (premier passage ce soir 23:00) → R89-2d.
+- **Fait** : `GET /markets/forex/{pair}` + `markets_forex_detail` (157 outils, module data 99) ; moteur commun à source paramétrée (défaut `yfinance`), `drawdown_section` extrait ; 29 tests ; compteurs et inventaire.
+- **Mesuré** : série BCE bornée 16 à 41 s à froid (JPY hors délai 3 fois), sans borne 0,95 à 1,66 s → `get_reference_history`. Relue sur les dix paires : 0 écart au gel R89-2b, 92 268 o au plus lourd. EUR/CHF 2015-01-15 = -14,4047 % (le -14,41 était un double arrondi).
+- **File** : R89-2d LIVRÉ ; F179 (écran Marchés › Devises) ajoutée `PRÊT`.
+- **Suite** : F179 (alternance front), après fusion et déploiement de #1498 ; relire `markets_forex_detail("EURCHF")` au MCP.
+
 ## 2026-12-29 ~16:20 UTC — pilote local (Opus) : R89-2c, la règle de l'aller-retour à deux sources → PR #1497
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R132 (back) mais aucune ligne `F…` `PRÊT` → back. R85 exige `railway run` ; R72-2b : `offexchange_short_share` toujours `no_rows` → R89-2c.

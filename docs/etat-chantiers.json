@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 621 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 622 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 665 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1055,7 +1055,7 @@
     { "ref": "F173", "type": "lot", "titre": "Front : une source énergie muette ne casse plus /macro/energie-matieres", "etat": "LIVRÉ", "pr": "front#324", "note": "Macro, Énergie et matières premières : la page s'affiche de nouveau quand une source se tait ; le bloc Pétrole dit qu'il manque au lieu de faire tomber la page, et le bloc Gaz est protégé de la même façon." },
     { "ref": "F174", "type": "lot", "titre": "Front : la frontière d'erreur impute toute erreur de rendu à un déploiement récent", "etat": "LIVRÉ", "pr": "front#345", "note": "Quand une page plante, l'écran ne dit plus à tort « une nouvelle version est peut-être sortie ». Il ne le dit que si un morceau de code a vraiment disparu après un déploiement ; sinon il signale une erreur d'affichage." },
     { "ref": "F175", "type": "lot", "titre": "Front : présélection mondiale, écarter les activités exclues et montrer lesquelles", "etat": "LIVRÉ", "pr": "front#346", "note": "Dans la présélection mondiale, une case « écarter les activités exclues » (méthode MSCI ou S&P) retire des sociétés de la page et les nomme une à une, banques islamiques comprises, au lieu de les cacher." },
-    { "ref": "F176", "type": "lot", "titre": "Front : page Portefeuille, les cours vérifiés par une seconde source", "etat": "PRÊT", "pr": "—", "note": "Montrer, ligne par ligne, si les cours de clôture concordent avec la seconde source, les séances qui s'écartent, et les lignes non vérifiées avec leur raison." },
+    { "ref": "F176", "type": "lot", "titre": "Front : page Portefeuille, les cours vérifiés par une seconde source", "etat": "LIVRÉ", "pr": "front#347", "note": "Sous tes positions de Portefeuille › Synthèse, un bloc « Cours vérifiés » dit, ligne par ligne, si les cours de clôture concordent avec la seconde source, nomme les séances qui s'écartent, et dit pourquoi une ligne (AIXA.DE) n'est pas vérifiée." },
     { "ref": "F177", "type": "lot", "titre": "Front : saisie d'un dividende, les cases brut et retenue", "etat": "PRÊT", "pr": "—", "note": "Deux cases dans le formulaire d'un dividende : le montant brut et l'impôt retenu à l'étranger, lus sur le relevé." },
     { "ref": "F178", "type": "lot", "titre": "Front : dire quand le score de solidité repose sur un total des dettes recalculé", "etat": "PRÊT", "pr": "—", "note": "Une mention courte à côté du score sur la fiche d'une action, seulement quand le total des dettes n'est pas publié par la société." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },

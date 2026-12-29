@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~21:30 UTC — pilote local (Opus) : F180, l'écran d'une matière première en détail → front#351
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée R89-3b (back) → front : F180.
+- **Fait** : clic sur le nom d'une carte de Marchés › Matières premières → détail (`?matiere=BRENT`), `GET /markets/commodities/{symbol}` au gel et au manifeste (166 → 167). Quatre vues quotidiennes ; cinq refus affichés tels que servis ; référence Banque mondiale en niveau seul, graphique à part, `price` sous blé et maïs.
+- **Mesuré** : fixture produite par la vraie route au poste (Yahoo et Banque mondiale réels) : Brent −86,77 % du 03/07/2008 au 21/04/2020, encore −38,29 % ; 803 mois de référence depuis 1960. 14 tests ; build 0, 139 `check:*` sur 139 à 0, smoke 106/106.
+- **Obstacle** : la boucle complète (build + 139 contrôles + smoke) dépasse les 10 min d'une commande de fond : la relancer en deux temps, le reste avec un délai long.
+- **Suite** : après fusion de front#351, PR back : F180 `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json` ; puis alternance → back (R89-3c).
+
 ## 2026-12-29 ~20:35 UTC — pilote local (Opus) : R89-3b, la matière première en détail, route et outil MCP → PR #1501
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Aucune ligne `F…` prête → back. R72-2b : `offexchange_short_share` toujours `no_rows` (premier passage ce soir 23:00) ; R85 exige `railway` → R89-3b.

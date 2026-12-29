@@ -688,7 +688,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.macro_bis` | — |
 | `app.services.bis` | — |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
-| `app.services.commodity_detail` | `docs/phase0/detail-matiere.md` |
+| `app.services.commodity_detail` | `docs/phase0/detail-matiere.md`, `docs/phase0/echeances-seances-sans-echange.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |

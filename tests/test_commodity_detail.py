@@ -1,16 +1,20 @@
-"""R89-3b : la vue détaillée d'une matière première, quatre contrats sur neuf.
+"""R89-3b puis R89-3d : la vue détaillée d'une matière première, les neuf contrats.
 
-Mesures : `docs/phase0/detail-matiere.md` (R89-3). Les séances et le classeur
-sont écrits ici à la main, en petit nombre, parce que chaque test vise UNE
-règle : le panel épinglé, les cinq refus nommés sans lecture Yahoo, la base qui
-nomme le contrat, la référence mensuelle servie comme un niveau et jamais comme
-un rendement. La relecture sur les vraies séries est dans la PR.
+Mesures : `docs/phase0/detail-matiere.md` (R89-3) et
+`docs/phase0/echeances-seances-sans-echange.md` (R89-3c). Les séances et le
+classeur sont écrits ici à la main, en petit nombre, parce que chaque test vise
+UNE règle : le panel épinglé, la base qui nomme le contrat, les allers-retours
+nommés et qualifiés seulement là où le règlement le dit, la clôture négative
+nommée, les séances sans échange servies comme une information, la référence
+mensuelle servie comme un niveau et jamais comme un rendement. La relecture sur
+les vraies séries est dans la PR.
 """
 
 from __future__ import annotations
 
 import json
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -27,6 +31,31 @@ def _bars(n: int = 400, start: date = date(2015, 1, 1)) -> list[dict[str, Any]]:
             i += 1
         day += timedelta(days=1)
     return out
+
+
+def _ohlc(bars: list[dict[str, Any]], flat_every: int = 0) -> list[dict[str, Any]]:
+    """La forme servie par `get_history` (clés en capitales), une barre plate toutes les `flat_every`."""
+    out = []
+    for k, b in enumerate(bars):
+        c = b["close"]
+        flat = flat_every and k % flat_every == 0
+        out.append({
+            "Date": b["date"], "Open": c if flat else c - 0.5, "High": c if flat else c + 1.0,
+            "Low": c if flat else c - 1.0, "Close": c, "Volume": 0 if flat else 100,
+        })
+    return out
+
+
+def _with_jump(symbol_day: str, up: float, back: float, n: int = 400) -> list[dict[str, Any]]:
+    """Des séances dont celle de `symbol_day` saute de `up` puis la suivante de `back` (fractions)."""
+    bars = _bars(n, start=date.fromisoformat(symbol_day) - timedelta(days=200))
+    k = next(i for i, b in enumerate(bars) if b["date"] == symbol_day)
+    before = bars[k - 1]["close"]
+    bars[k]["close"] = before * (1 + up)
+    bars[k + 1]["close"] = bars[k]["close"] * (1 + back)
+    for b in bars[k + 2:]:
+        b["close"] = bars[k + 1]["close"]
+    return bars
 
 
 def _parsed() -> dict[str, Any]:
@@ -54,11 +83,10 @@ def test_the_panel_is_the_nine_yahoo_contracts() -> None:
     assert set(D.PANEL) == set(YFinanceService.YAHOO_COMMODITIES.values())
 
 
-def test_four_are_served_five_are_refused_and_none_is_both() -> None:
-    """R89-3 : Brent, cuivre, blé, maïs passent C0, C3, C6, C8 ; les cinq autres non."""
-    assert set(D.SERVED) == {"BZ=F", "HG=F", "ZW=F", "ZC=F"}
-    assert set(D.REFUSED) == {"CL=F", "NG=F", "GC=F", "SI=F", "PL=F"}
-    assert set(D.SERVED) | set(D.REFUSED) == set(D.PANEL)
+def test_the_nine_are_served_and_no_refusal_remains() -> None:
+    """R89-3c : les cinq refus de R89-3 tombent par la règle fixée avant lecture."""
+    assert set(D.SERVED) == set(D.PANEL)
+    assert not hasattr(D, "REFUSED")
 
 
 def test_the_pink_sheet_pairing_is_the_one_fixed_before_reading() -> None:
@@ -78,29 +106,131 @@ def test_a_symbol_outside_the_nine_is_none() -> None:
     assert D.normalise("KC=F") is None and D.normalise("") is None
 
 
-# --- Les refus -----------------------------------------------------------------------
+# --- Les allers-retours (R89-3c, E1 à E4) ------------------------------------------------
 
 
-def test_a_refused_contract_names_its_reasons_and_serves_no_daily_block() -> None:
-    data = D.build("CL=F", None, None, D.reference_block("CL=F", _parsed()))
-    assert data["detail_unavailable_reason"] == "refused_by_measure"
-    assert data["refusal"]["reasons"] == ["round_trips", "non_positive_close"]
-    assert "2008-09-22" in data["refusal"]["detail"] and "2020-04-20" in data["refusal"]["detail"]
-    for key in ("level", "monthly_returns", "drawdown", "rolling_returns", "basis"):
-        assert key not in data
+def _trips(symbol: str, bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    data = D.build(symbol, bars, None, D.reference_block(symbol, _parsed()))
+    return data["round_trips"]["events"]
 
 
-def test_a_refused_contract_is_refused_even_when_bars_are_handed_over() -> None:
-    """La règle de R89-3 ne cède pas à une série lisible : servir l'or serait servir C6 manqué."""
-    data = D.build("GC=F", _bars(), None, D.reference_block("GC=F", _parsed()))
-    assert data["refusal"]["reasons"] == ["no_trade_sessions"]
-    assert "level" not in data
+def test_a_round_trip_is_named_with_its_date_and_both_moves_and_never_cut() -> None:
+    bars = _with_jump("2019-06-12", 0.20, -0.16)
+    data = D.build("BZ=F", bars, None, D.reference_block("BZ=F", _parsed()))
+    (event,) = data["round_trips"]["events"]
+    assert event["date"] == "2019-06-12"
+    assert event["move_pct"] == 20.0 and event["next_move_pct"] == -16.0
+    assert event["expiry"] is None
+    # Servi tel quel : la séance du saut reste dans le moteur.
+    assert data["sessions"] == len(bars) and data["dropped_rows"] == 0
 
 
-def test_round_trips_are_stated_never_explained() -> None:
-    """Deux dates sur cinq ressemblent à des fins d'échéance, rapprochées de mémoire : rien ne les qualifie."""
-    corps = json.dumps(D.REFUSED, ensure_ascii=False).lower()
-    assert "échéance" not in corps and "expiry" not in corps
+def test_a_jump_that_stays_is_not_a_round_trip() -> None:
+    """Seuils de R89-3 : au-delà de 15 %, et la séance suivante en efface au moins 80 %."""
+    assert _trips("BZ=F", _with_jump("2019-06-12", 0.20, -0.05)) == []
+    assert _trips("BZ=F", _with_jump("2019-06-12", 0.14, -0.12)) == []
+
+
+@pytest.mark.parametrize("symbol, day, rule", [
+    ("CL=F", "2008-09-22", "200102.F"),
+    ("NG=F", "2022-01-27", "220102.F"),
+])
+def test_only_the_two_measured_on_the_last_trading_day_are_qualified(symbol: str, day: str, rule: str) -> None:
+    (event,) = _trips(symbol, _with_jump(day, 0.30, -0.22))
+    assert event["expiry"]["qualification"] == "fin d'échéance"
+    assert rule in event["expiry"]["rule"]
+    assert event["expiry"]["source"] == "docs/sources/cme-fin-de-cotation-2026-12-29.md"
+
+
+@pytest.mark.parametrize("symbol, day", [
+    ("NG=F", "2018-11-14"), ("NG=F", "2022-02-02"), ("PL=F", "2000-04-25"),
+])
+def test_the_three_unexplained_round_trips_are_named_without_qualification(symbol: str, day: str) -> None:
+    (event,) = _trips(symbol, _with_jump(day, 0.30, -0.22))
+    assert event["expiry"] is None
+    assert "non qualifié" in event["note"]
+
+
+def test_the_same_date_on_another_contract_is_not_qualified() -> None:
+    """La qualification est un couple (contrat, date) lu dans un règlement, pas une date."""
+    (event,) = _trips("BZ=F", _with_jump("2008-09-22", 0.30, -0.22))
+    assert event["expiry"] is None and event["note"] is None
+
+
+def test_the_qualified_dates_are_exactly_those_measured_at_distance_zero() -> None:
+    """E1 : « fin d'échéance » si et seulement si le saut tombe LE jour de la fin de cotation."""
+    gel = json.loads(
+        (Path(__file__).resolve().parents[1] / "docs/phase0/echeances-sans-echange-gel.json").read_text("utf-8")
+    )
+    zero = {(s, t["date"]) for s, v in gel["symbols"].items() for t in v["round_trips"] if t["sessions_from_it"] == 0}
+    other = {(s, t["date"]) for s, v in gel["symbols"].items() for t in v["round_trips"] if t["sessions_from_it"] != 0}
+    assert set(D.EXPIRY) == zero
+    assert set(D.UNQUALIFIED) == other
+
+
+# --- La clôture négative, les séances sans échange ---------------------------------------
+
+
+def test_a_negative_close_is_named_and_the_drawdown_is_computed_without_it() -> None:
+    from app.services import market_detail
+
+    bars = _bars()
+    bars[200]["close"] = -37.63
+    data = D.build("CL=F", bars, None, D.reference_block("CL=F", _parsed()))
+    assert data["non_positive_closes"]["sessions"] == [{"date": bars[200]["date"], "close": -37.63}]
+    assert "sans elle" in data["non_positive_closes"]["rule"]
+    assert data["dropped_rows"] == 1
+    sans = market_detail.compute("CL=F", bars[:200] + bars[201:], None, D.SEASONALITY_NOTE)
+    assert data["drawdown"] == sans["drawdown"]
+
+
+def test_no_negative_close_is_an_empty_list() -> None:
+    data = D.build("CL=F", _bars(), None, D.reference_block("CL=F", _parsed()))
+    assert data["non_positive_closes"]["sessions"] == []
+
+
+@pytest.mark.parametrize("symbol", ["GC=F", "SI=F", "PL=F"])
+def test_the_metals_serve_their_no_trade_share_by_year_as_information(symbol: str) -> None:
+    bars = _ohlc(_bars(), flat_every=4)
+    data = D.build(symbol, bars, None, D.reference_block(symbol, _parsed()))
+    block = data["no_trade_sessions"]
+    assert block["unavailable_reason"] is None
+    years = {r["year"]: r for r in block["by_year"]}
+    assert sum(r["sessions"] for r in years.values()) == len(bars)
+    assert sum(r["flat"] for r in years.values()) == 100
+    assert years[2015]["share_pct"] == round(years[2015]["flat"] / years[2015]["sessions"] * 100, 2)
+    assert "pas un refus" in block["definition"]
+    assert "répètent la clôture de la veille" in block["measured"]
+    # Une information : le moteur garde chaque séance.
+    assert data["sessions"] == len(bars)
+
+
+def test_the_no_trade_block_names_missing_bars_rather_than_counting_zero() -> None:
+    """Sans ouverture ni extrêmes, compter 0 barre plate serait fabriquer une mesure."""
+    block = D.build("GC=F", _bars(), None, D.reference_block("GC=F", _parsed()))["no_trade_sessions"]
+    assert block["by_year"] == [] and block["unavailable_reason"] == "ohlc_missing"
+
+
+@pytest.mark.parametrize("symbol", ["BZ=F", "HG=F", "ZW=F", "ZC=F", "CL=F", "NG=F"])
+def test_the_no_trade_share_is_only_served_where_it_was_measured(symbol: str) -> None:
+    data = D.build(symbol, _ohlc(_bars(), 4), None, D.reference_block(symbol, _parsed()))
+    assert data["no_trade_sessions"] is None
+
+
+def test_the_gas_basis_weighs_the_contract_changes() -> None:
+    """E2 : 20 des 35 sauts au-delà de 15 % sont des changements de contrat, ×6 leur part."""
+    basis = D.build("NG=F", _bars(), None, D.reference_block("NG=F", _parsed()))["basis"]
+    assert "20 des 35" in basis and "sans raccord" in basis
+
+
+@pytest.mark.parametrize("symbol, exchange", [
+    ("CL=F", "NYMEX"), ("NG=F", "NYMEX"), ("PL=F", "NYMEX"), ("GC=F", "COMEX"), ("SI=F", "COMEX"),
+])
+def test_the_five_reopened_name_their_contract(symbol: str, exchange: str) -> None:
+    data = D.build(symbol, _bars(), None, D.reference_block(symbol, _parsed()))
+    assert data["detail_unavailable_reason"] is None
+    assert exchange in data["contract"]
+    assert "refusal" not in data
 
 
 # --- La vue servie ---------------------------------------------------------------------
@@ -223,11 +353,12 @@ def test_a_served_contract_says_yfinance_and_carries_the_reference(client) -> No
     assert client.state["asked"] == ["BZ=F"]
 
 
-def test_a_refused_contract_never_reads_yahoo_and_says_world_bank(client) -> None:
-    body = client.get("/api/v1/markets/commodities/NG=F").json()
-    assert body["source"] == "world_bank"
-    assert body["data"]["refusal"]["reasons"] == ["round_trips"]
-    assert client.state["asked"] == []
+@pytest.mark.parametrize("symbol", ["NG=F", "CL", "GOLD", "SI=F", "platinum"])
+def test_the_five_reopened_now_read_yahoo_and_say_yfinance(client, symbol: str) -> None:
+    body = client.get(f"/api/v1/markets/commodities/{symbol}").json()
+    assert body["source"] == "yfinance"
+    assert body["data"]["detail_unavailable_reason"] is None
+    assert client.state["asked"] == [D.normalise(symbol)]
 
 
 def test_a_silent_yahoo_on_a_served_contract_falls_back_to_the_reference_named(client) -> None:
@@ -268,8 +399,15 @@ def test_the_mcp_enum_is_the_panel_itself() -> None:
     assert set(_tool().inputSchema["properties"]["symbol"]["enum"]) == set(D.PANEL)
 
 
-def test_the_mcp_description_names_the_basis_the_refusals_and_the_level_only_reference() -> None:
+def test_the_mcp_description_names_the_basis_the_new_mentions_and_the_level_only_reference() -> None:
     d = _tool().description
     assert "sans raccord" in d and "Chicago" in d
-    assert "refused_by_measure" in d and "refusal" in d
+    assert "refused_by_measure" not in d and "refusés" not in d
+    assert "round_trips" in d and "fin d'échéance" in d
+    assert "non_positive_closes" in d and "no_trade_sessions" in d
     assert "Un niveau seulement" in d and "jamais raccordée" in d
+
+
+def test_the_mcp_symbol_field_no_longer_announces_refusals() -> None:
+    field = _tool().inputSchema["properties"]["symbol"]["description"]
+    assert "refus" not in field

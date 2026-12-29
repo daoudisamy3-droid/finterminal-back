@@ -3265,27 +3265,30 @@ def register_discovery(server: FastMCP) -> None:
         symbol: Annotated[
             Literal["BZ=F", "HG=F", "ZW=F", "ZC=F", "CL=F", "NG=F", "GC=F", "SI=F", "PL=F"],
             Field(description=(
-                "Contrat de `markets_commodities`. Vue quotidienne pour BZ=F, HG=F, "
-                "ZW=F, ZC=F ; les cinq autres rendent leurs raisons de refus et la "
-                "référence mensuelle seule."
+                "Contrat de `markets_commodities` : or, argent, WTI, Brent, gaz, "
+                "cuivre, blé, maïs, platine. Vue quotidienne pour les neuf."
             )),
         ],
     ) -> dict[str, Any]:
         """Une matière première : le contrat le plus proche sur tout son historique, et la référence mensuelle.
 
         Le pas suivant après `markets_commodities`. Même forme et même moteur
-        que `markets_index_detail`, servi pour **quatre contrats sur neuf** :
-        Brent, cuivre, blé, maïs (depuis 2000 environ, Brent depuis 2007).
-        Base servie : **contrat à terme le plus proche, changements d'échéance
-        sans raccord** — ni le prix comptant, ni le rendement d'un placement
-        qui roule ses contrats. Blé et maïs : le contrat de **Chicago**, sous le
-        prix à l'export de 9 à 11 % en médiane (mesuré).
+        que `markets_index_detail`, servi pour les **neuf contrats** (depuis
+        2000 environ, Brent depuis 2007). Base servie : **contrat à terme le
+        plus proche, changements d'échéance sans raccord** — ni le prix
+        comptant, ni le rendement d'un placement qui roule ses contrats. Blé et
+        maïs : le contrat de **Chicago**, sous le prix à l'export de 9 à 11 %
+        en médiane (mesuré). Gaz : 20 des 35 sauts au-delà de 15 % sont des
+        changements de contrat (mesuré, dit dans `basis`).
 
-        **Cinq contrats sont refusés, pas servis en silence** :
-        `detail_unavailable_reason` = `refused_by_measure`, et `refusal` dit
-        pourquoi avec ses dates — allers-retours au-delà de 15 % (WTI, gaz,
-        platine), clôture négative (WTI, 2020-04-20), séances sans échange
-        (or, argent, platine).
+        Ce qui pèse sur la lecture est nommé, jamais coupé :
+        `round_trips` liste chaque aller-retour au-delà de 15 % avec sa date et
+        ses deux variations ; deux seulement portent `expiry`
+        (« fin d'échéance », règle CME citée : WTI 2008-09-22, gaz 2022-01-27).
+        `non_positive_closes` nomme la clôture négative du WTI (2020-04-20),
+        que la pire baisse écarte. `no_trade_sessions` (or, argent, platine,
+        sinon `null`) sert la part de séances sans échange par année : des
+        cours de compensation, une information et pas un refus.
 
         `reference_monthly_level`, pour les neuf : la moyenne mensuelle de la
         Banque mondiale (Pink Sheet, depuis 1960 pour sept), avec unité et
@@ -3295,8 +3298,8 @@ def register_discovery(server: FastMCP) -> None:
 
         `rolling_returns` sert une fin d'année par point plus le dernier mois
         (`sampling`, `months_computed`). `seasonality` : deux contrats sur neuf
-        s'écartent du hasard au seuil de 5 % (gaz, maïs). Environ 70 Ko au plus
-        lourd. AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
+        s'écartent du hasard au seuil de 5 % (gaz, maïs). Environ 75 Ko au plus
+        lourd (platine). AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
         """
         return await relay_get(f"/api/v1/markets/commodities/{symbol.removesuffix('=F')}")
 

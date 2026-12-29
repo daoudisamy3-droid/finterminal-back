@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~11:35 UTC — pilote local (Opus) : F176, bloc « Cours vérifiés » de Portefeuille › Synthèse → front#347
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R89-2 (back) → première ligne front `PRÊT` : F176.
+- **Mesuré** : production au MCP (`portfolio_close_check`, `as_of` 28/12) : 4 lignes recoupées sur 5, 60/60 séances chacune, écart max 0,00036 à 0,00054 pb ; AIXA.DE `second_source_not_covered`. Vraie route montée sur base d'exemple (`gen_cours_verifies_2026_12_29.py`), second avis fabriqué depuis Yahoo faute de clé Twelve Data (dit dans la provenance).
+- **Fait** : bloc sous les positions, hors garde `/summary`, au défilement ; « — » pour une ligne non vérifiée, « moins de 0,01 pb » au lieu de « 0,00 », aucun verdict. Route ajoutée au gel à la main (164 → 165). 12 tests ; build 0, 138/139 `check:*` 0 (`check:unit` : 2 délais de 5 s hors lot, verts seuls), smoke 106/106. CI `verifier` verte.
+- **Suite** : après fusion de front#347, PR back F176 → `LIVRÉ` ; puis ligne back (R72-2b si `health` montre la ligne hors bourse, sinon R89-2b).
+
 ## 2026-12-29 ~11:30 UTC — pilote local (Opus) : R89-2, la vue détaillée d'une devise, Phase 0 → PR #1490
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée = F175 (front) → ligne back. R72-2b : `health` dit `offexchange_short_share` `no_rows` (premier passage ce soir 23:00 UTC) ; R85 exige `railway run` → R89-2.

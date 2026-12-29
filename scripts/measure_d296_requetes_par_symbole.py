@@ -18,6 +18,10 @@ le premier paie le jeton (`getcrumb`) et le cookie, le second montre le régime
     python -m scripts.measure_d296_requetes_par_symbole --fetch   # réseau, fige le JSON
     python -m scripts.measure_d296_requetes_par_symbole           # relit le gel
 
+`--gel <nom>` écrit (ou relit) un autre gel de `docs/phase0/` : D296-a1 a figé
+`d296-requetes-avant-a1.json` et `d296-requetes-apres-a1.json`, le même jour, pour
+comparer le compte ET le contrat servi sans écraser le relevé de départ.
+
 Sortie 3 si Yahoo ne répond à aucun symbole (rien n'est écrit) : une panne du
 poste ne doit pas se figer en « zéro requête ».
 """
@@ -92,7 +96,7 @@ def _instrumenter(journal: list[dict]):
         envelopper(nom)
 
 
-def fetch() -> int:
+def fetch(gel_path: Path = GEL) -> int:
     from app.cache import Cache
     from app.services.yfinance_service import YFinanceService
 
@@ -117,6 +121,9 @@ def fetch() -> int:
                     "repondu": raw is not None,
                     "erreur": erreur,
                     "closes_basis": (raw or {}).get("closes_basis"),
+                    # D296-a1 : le contrat servi doit rester le même, requêtes en moins.
+                    "futures_contract": ((raw or {}).get("quote") or {}).get("futures_contract"),
+                    "futures_contract_refusal": ((raw or {}).get("quote") or {}).get("futures_contract_refusal"),
                     "instrument_type": ((raw or {}).get("quote") or {}).get("instrument_type"),
                     "weekend": "last_traded" in ((raw or {}).get("quote") or {}),
                     "requetes": journal[avant:],
@@ -132,8 +139,8 @@ def fetch() -> int:
         "symboles": SYMBOLES,
         "passages": passages,
     }
-    GEL.write_text(json.dumps(gel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"gel ecrit : {GEL.relative_to(ROOT)}")
+    gel_path.write_text(json.dumps(gel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"gel ecrit : {gel_path.relative_to(ROOT)}")
     return 0
 
 
@@ -234,15 +241,16 @@ def rapport_champs() -> int:
     return 0
 
 
-def rapport() -> int:
-    gel = json.loads(GEL.read_text(encoding="utf-8"))
+def rapport(gel_path: Path = GEL) -> int:
+    gel = json.loads(gel_path.read_text(encoding="utf-8"))
     print(f"mesure le {gel['mesure_le']}, yfinance {gel['yfinance']}")
     for p in gel["passages"]:
         total = sum(len(l["requetes"]) for l in p["symboles"])
         print(f"\npassage {p['passage']} : {total} requetes pour {len(p['symboles'])} symboles")
         par_origine: Counter = Counter()
         for l in p["symboles"]:
-            print(f"  {l['symbole']:8} {len(l['requetes']):2} req  {l['duree_s']:6.2f} s  {l['instrument_type']}  {l['closes_basis']}")
+            contrat = (l.get("futures_contract") or {}).get("symbol") or l.get("futures_contract_refusal") or ""
+            print(f"  {l['symbole']:8} {len(l['requetes']):2} req  {l['duree_s']:6.2f} s  {l['instrument_type']}  {l['closes_basis']}  {contrat}")
             for r in l["requetes"]:
                 cle = f"{r['origine']} {r['chemin']} range={r['range']} interval={r['interval']} modules={r['modules']}"
                 par_origine[cle] += 1
@@ -256,13 +264,15 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--champs", action="store_true", help="réseau : fige les champs lus, 1y contre 5d/1h")
+    parser.add_argument("--gel", help="nom d'un autre gel de docs/phase0/ (ex. d296-requetes-apres-a1.json)")
     args = parser.parse_args()
+    gel_path = GEL.parent / args.gel if args.gel else GEL
     if args.fetch:
-        return fetch()
+        return fetch(gel_path)
     if args.champs:
         return champs()
-    rapport()
-    return rapport_champs() if GEL_CHAMPS.exists() else 0
+    rapport(gel_path)
+    return rapport_champs() if GEL_CHAMPS.exists() and not args.gel else 0
 
 
 if __name__ == "__main__":

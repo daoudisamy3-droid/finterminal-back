@@ -91,6 +91,11 @@ NEWS_SEARCH_FIELDS = ("uuid", "providerPublishTime", "publisher", "title", "type
 CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{}"
 CHART_MAX_SECONDS = 3122064000
 
+# La cotation `v7`, celle que `.info` lit parmi trois requêtes (D296-a1). Elle
+# exige le jeton (`crumb`) d'yfinance, d'où une lecture par `ticker._data` et
+# non par `self.session.get` comme `CHART_URL`.
+YAHOO_V7_QUOTE_URL = "https://query1.finance.yahoo.com/v7/finance/quote"
+
 _HISTORY_TTL_KEY: dict[str, str] = {
     interval: _INTRADAY_TTL_KEY for interval in INTRADAY_BUCKET_MINUTES
 }
@@ -1949,8 +1954,8 @@ class YFinanceService:
         # par symbole, 0,17 à 0,29 s mesurées le 2026-12-06).
         elif quote["instrument_type"] == "FUTURE":
             listed = self._listed_contract(ticker, closes[0][0], quote)
-            # D149 : une reprise, sur un objet neuf (`.info` se garde sur
-            # l'objet qui l'a lu). Pas sur « Too Many Requests » : la source
+            # D149 : une reprise, sur un objet neuf (il gardait son `.info`,
+            # que D296-a1 ne lit plus). Pas sur « Too Many Requests » : la source
             # demande d'attendre, la minute de cache s'en charge.
             if (
                 isinstance(listed, str)
@@ -2022,9 +2027,16 @@ class YFinanceService:
         D149 : un refus rend le NOM de sa branche, servi dans
         `futures_contract_refusal` — les journaux de production ne se lisent
         pas d'ici.
+
+        D296-a1, mesuré le 2026-12-29 (`docs/phase0/d296-requetes-par-symbole.md`) :
+        les deux champs lus sont dans la `v7` 6 fois sur 6, dans `quoteSummary`
+        0 fois sur 6 ; `.info` tirait les deux plus `fundamentals-timeseries`.
+        Lue directement et non par `_quote._fetch_additional_info`, qui avale
+        l'`HTTPError` en `None` : une source muette sortirait en
+        `contract_not_named`.
         """
         try:
-            info = ticker.info or {}
+            info = self._v7_quote(ticker)
             symbol = info.get("underlyingExchangeSymbol")
             if not symbol:
                 logger.warning("yfinance : contrat coté non nommé")
@@ -2055,6 +2067,21 @@ class YFinanceService:
             return "contract_history_too_short"
         expires = info.get("expireIsoDate")
         return closes, {"symbol": symbol, "expires": expires[:10] if expires else None}
+
+    @staticmethod
+    def _v7_quote(ticker: Any) -> dict[str, Any]:
+        """La cotation `v7` du seul symbole de `ticker`, `{}` s'il n'y figure pas.
+
+        Par la session du service, donc par le limiteur Yahoo ; une `HTTPError`
+        ou un « Too Many Requests » (`YFRateLimitError`) remonte. Le symbole
+        d'un `yf.Ticker` est `.ticker` : `.symbol` n'existe pas, et le premier
+        relevé sur le réseau a refusé les six contrats en `AttributeError`.
+        """
+        raw = ticker._data.get_raw_json(
+            YAHOO_V7_QUOTE_URL, params={"symbols": ticker.ticker, "formatted": "false"}
+        )
+        results = ((raw or {}).get("quoteResponse") or {}).get("result") or []
+        return next((r for r in results if r.get("symbol") == ticker.ticker), {})
 
     @staticmethod
     def _hourly_bars(ticker: Any, period: str) -> list[tuple[datetime, float]] | None:

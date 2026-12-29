@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~12:40 UTC — pilote local (Opus) : dette D303, la file et la vue comparées ligne à ligne → PR #1492
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = F176 (front) → côté back, les dettes passent devant : D303 (OUVERTE, aucune décision de Daoudi requise). D294/D298/D301 attendent un arbitrage, D296-a2 le 03/01, D299-2b une ligne écrite par le job.
+- **Mesuré** sur 1 081 lignes : états 1 081/1 081 d'accord ; une seule PR fausse (D286 `1377` sans `#`). Lire toutes les PR d'une cellule sortait 15 faux désaccords : seules comptent celles qui suivent le mot d'état.
+- **Fait** : `row_disagreements` dans le formateur (donc `--check` en CI et pilote de fusion), la file fait foi ; cas R89-1c rejoué en test (`--check` en 1, ligne nommée deux fois). 16 + 60 tests verts. D303 → LIVRÉ.
+- **Suite** : ligne `F…` (F177) ; côté back ensuite R72-2b si `health` montre la ligne hors bourse.
+
 ## 2026-12-29 ~11:35 UTC — pilote local (Opus) : F176, bloc « Cours vérifiés » de Portefeuille › Synthèse → front#347
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée = R89-2 (back) → première ligne front `PRÊT` : F176.

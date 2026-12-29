@@ -1380,6 +1380,10 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # n'a rien publié. Même invariant que les autres hebdomadaires :
     # `min_interval_days` 5 < cadence 7 < `max_age_days` 10.
     "discovery_metrics_insiders": 10,
+    # Lignes d'initiés de tout le marché (D299-2a) : job hebdomadaire
+    # (`30 5 * * 0`), daté par `insider_form345_lines.snapshot_date`, réécrit à
+    # chaque passage sur chaque jeu publié. Même invariant : 5 < 7 < 10.
+    "insider_form345_lines": 10,
     # Capitalisation BVMF : job à chaque séance B3 (`30 21 * * 1-5`), donc au
     # plus 3 jours entre deux passages (vendredi → lundi). 4 laisse exactement
     # un jour de marge, comme son homologue américaine — assez pour qu'un

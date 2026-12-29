@@ -3411,3 +3411,57 @@ class SectorConstituentSnapshot(Base):
     split_events = Column(Text, nullable=True)  # JSON des divisions annoncées par Yahoo
     source = Column(String, nullable=False)
     captured_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class InsiderForm345Line(Base):
+    """Les achats et ventes d'initiés de tout le marché US, lus dans les jeux SEC (D299-2a).
+
+    Une ligne par ligne `NONDERIV_TRANS` au code `P` ou `S` des « Insider
+    Transactions Data Sets » trimestriels, sur les neuf derniers trimestres
+    civils : la matière de la partie ancienne de la fenêtre de 730 jours de
+    `/insiders`, que le plafond de 50 Form 4 lus en direct ne couvre pas
+    (D299-0 : 12 transactions sur 17 hors de portée sur EOG, dont le seul achat).
+    D299-1 a mesuré que ces jeux portent les 57 achats hors de portée du panel,
+    **au prix arrondi au centime** : `price` est celui du jeu, jamais celui du
+    XML, et une ligne d'ici ne se mêle jamais à une ligne du XML pour un même
+    dépôt.
+
+    **Tout le marché** (228 801 lignes, 52,8 Mo en JSON sur huit trimestres,
+    D299-1 C4) et non les seuls titres suivis : `/insiders` accepte n'importe
+    quel titre US.
+
+    Les colonnes sont celles dont `form345_declaration` a besoin pour rejouer
+    les filtres de la route (quantité nulle, plan, doublons entre dépôts) ; rien
+    n'est filtré à l'écriture. `shares` et `price` NULL restent NULL, `0`
+    déclaré reste `0`. `notes` et `trade_notes` sont des listes JSON en texte
+    (même table sous Postgres et sous le SQLite des tests).
+
+    Écrite par `scripts/refresh_insider_lines.py` : chaque jeu lu se remplace
+    entier, dans une transaction ; un jeu sorti de la fenêtre est effacé.
+    `snapshot_date` date NOTRE passage, c'est ce que `/health` vieillit.
+    """
+
+    __tablename__ = "insider_form345_lines"
+
+    dataset = Column(String, primary_key=True)  # « 2026q3 »
+    accession_number = Column(String, primary_key=True)
+    line_key = Column(String, primary_key=True)  # `NONDERIV_TRANS_SK`
+
+    document_type = Column(String, nullable=True)  # « 4 », « 4/A », « 5 »
+    filing_date = Column(Date, nullable=True)
+    issuer_cik = Column(Integer, nullable=True, index=True)
+    issuer_symbol = Column(String, nullable=True)
+    filing_10b5_1_plan = Column(Boolean, nullable=True)  # `AFF10B5ONE`, vide = NULL
+    owner_ciks = Column(Text, nullable=False)  # JSON
+    owner_names = Column(Text, nullable=False)  # JSON
+    security_title = Column(String, nullable=True)
+    trans_date = Column(Date, nullable=True)
+    trans_code = Column(String, nullable=False)  # P ou S
+    acquired_disposed = Column(String, nullable=True)  # A ou D
+    shares = Column(Float, nullable=True)
+    price = Column(Float, nullable=True)
+    direct_indirect = Column(String, nullable=True)  # D ou I
+    nature_of_ownership = Column(String, nullable=True)
+    notes = Column(Text, nullable=False)  # JSON : toutes les notes de la ligne
+    trade_notes = Column(Text, nullable=False)  # JSON : hors détention
+    snapshot_date = Column(Date, nullable=False)

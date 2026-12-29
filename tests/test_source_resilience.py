@@ -995,6 +995,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # servis du 2026-09-18 sans que ce bloc le dise. Daté par
         # `insider_snapshot_date`, colonne qu'aucun autre jeu ne partage.
         "discovery_metrics_insiders",
+        # Lignes d'initiés de tout le marché (D299-2a) : entrées EN MÊME TEMPS
+        # que leur table et leur job, datées par `snapshot_date`, colonne
+        # qu'aucun autre jeu ne partage.
+        "insider_form345_lines",
         # La saisie à la main (lot 26-1) : le seul jeu qu'aucun job n'écrit.
         # Daté par la dernière OPÉRATION (`transactions.date`).
         "transactions_entry",

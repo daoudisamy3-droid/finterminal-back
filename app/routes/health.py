@@ -166,6 +166,7 @@ from app.db.models import (
     FundPosition,
     FundCloseCheck,
     FundValuation,
+    InsiderForm345Line,
     MacroRegimeStress,
     OfrObservation,
     PresentedStatements,
@@ -230,6 +231,9 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # 2026-09-18 (70 jours) sans qu'aucune ligne de ce bloc ne le dise. La
     # colonne n'est écrite que par ce job : pas de filtre à tenir en phase.
     "discovery_metrics_insiders": DiscoveryMetrics.insider_snapshot_date,
+    # Lignes d'initiés de tout le marché (D299-2a) : entrées EN MÊME TEMPS que
+    # leur table et leur job, datées par NOTRE passage.
+    "insider_form345_lines": InsiderForm345Line.snapshot_date,
     # `cvm_financial_metrics` entre en même temps que la table, et pas après :
     # c'est la doctrine appliquée à l'écriture même. Un jeu peuplé dont l'âge
     # n'est lisible nulle part est une panne qui attend son heure, et le cas

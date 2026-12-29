@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-29 ~08:05 UTC — pilote local (Sonnet) : R72-1, la couverture de l'indice hors bourse → PR #1486
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` toujours sans réponse. Dernière livrée = F172 (front), donc ligne back ; R72-1 est la première `PRÊT` dont la date est passée.
+- **Mesuré** : dix séances du 14 au 28/12 (le 25 férié), composition et clôtures relues à neuf, rien chez SqueezeMetrics : **503 titres sur 503 à chacune**, couverture 100 %, rééquilibrage du 21/12 compris (`LNG`/`ARE`, `ROIV`/`MOS`). Critère tenu.
+- **Fait** : sonde `scripts/measure_indice_couverture.py` (+ 4 tests), gel JSON, § 6 de la Phase 0, R72-1 `LIVRÉ`, R72-2 (le jeu calculé le soir) `PRÊT`. CI verte (pytest, état). Rien dans `app/`.
+- **Suite** : R72-2 pose un jeu planifié : un nouveau cron demande le go de Daoudi. Prochain tour = ligne front `F174` à `F178`.
+
 ## 2026-12-29 07:25 UTC — pilote local (Opus) : F172 passe `LIVRÉ` dans la file → PR #1485
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. `front#344` fusionnée à 06:58 UTC (CI `verifier` verte), `#1484` (D299-2a) aussi.

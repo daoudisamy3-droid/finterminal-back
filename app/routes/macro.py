@@ -398,20 +398,29 @@ async def macro_series(
     }
 
 
-# --- Un taux, un taux réel ou un écart de crédit en détail (R89-4b) ----------
+# --- Une série macro en détail (R89-4b : les taux ; R89-5b : les niveaux) -----
 
-LEVEL_DETAIL_CACHE_VERSION = "v1"
+# v2 (R89-5b) : unité de variation par série, % à côté, règle de rang nommée,
+# dates sans valeur, révisions.
+LEVEL_DETAIL_CACHE_VERSION = "v2"
 
 
 @router.get("/us/series/{series_key}/detail")
 async def macro_series_detail(series_key: str, request: Request) -> dict[str, Any]:
-    """Une série de niveau en détail, sur tout son historique FRED (R89-4b).
+    """Une série macro en détail, sur tout son historique FRED (R89-4b, R89-5b).
 
     Les 37 clés des groupes `rates`, `real_rates` et `credit`. Gabarit mesuré
     par `docs/phase0/detail-serie-niveau.md` : variations en POINTS, plus haut
     et plus bas datés, deux rangs du jour, trous nommés ; épisodes sous zéro
     des deux écarts de courbe ; moyenne mensuelle longue du 10 ans, d'Aaa et
     de Baa ; « 10 ans moins inflation, calcul » sur le taux réel à 10 ans.
+
+    Et les 40 « autres séries » (liquidité, cycle hors NBER, stress, profits,
+    incertitude), mesurées par `docs/phase0/detail-serie-niveau-autres.md` :
+    variation dans l'unité de la série et en % si toute l'histoire est
+    strictement positive, un seul rang (aucun pour les 7 séries de tendance),
+    et pour les 7 séries révisées la première publication de la dernière
+    valeur, lue dans ALFRED APRÈS la série (il faut sa dernière date).
 
     Clé hors du panel → 422 avant tout appel ; clé FRED absente →
     `fred_key_missing`, sans appel. Une lecture annexe muette sort à `null`
@@ -452,25 +461,43 @@ async def macro_series_detail(series_key: str, request: Request) -> dict[str, An
         reads["gs10"] = (mld.APPROX_REAL_SERIES[0], "macro_monthly")
         reads["cpi"] = (mld.APPROX_REAL_SERIES[1], "macro_monthly")
     started = time.monotonic()
+    # La série elle-même se lit BRUTE : les dates sans valeur (« . ») que
+    # `get_series_history` écarte se comptent (ON RRP : 2 836, mesuré).
     results = await asyncio.gather(
         *(
-            fred.get_series_history(sid, last_n=FRED_MAX_LIMIT, ttl_key=ttl)  # type: ignore[union-attr]
-            for sid, ttl in reads.values()
+            fred.get_series_observations(sid, limit=FRED_MAX_LIMIT, ttl_key=ttl)  # type: ignore[union-attr]
+            if name == "main"
+            else fred.get_series_history(sid, last_n=FRED_MAX_LIMIT, ttl_key=ttl)  # type: ignore[union-attr]
+            for name, (sid, ttl) in reads.items()
         ),
         return_exceptions=True,
     )
     histories: dict[str, list[tuple[date, float]] | None] = {}
+    missing: int | None = None
     for name, res in zip(reads, results):
         if isinstance(res, BaseException):
             logger.warning("macro/us/series/%s/detail %s : %s", key, name, type(res).__name__)
             res = None
+        if name == "main" and isinstance(res, dict):
+            raw = [o for o in res.get("observations") or [] if isinstance(o, dict)]
+            missing = sum(1 for o in raw if FredClient._parse_value(o.get("value")) is None)
+            res = FredClient._parse_history(res)
         histories[name] = res
-    logger.info(
-        "macro/us/series/%s/detail en %.0fms, %d lectures",
-        key, (time.monotonic() - started) * 1000, len(reads),
-    )
     if not histories["main"]:
         return {"source": "none", "data": None, "unavailable_reason": "source_unavailable"}
+
+    realtime: list[dict[str, Any]] | None = None
+    realtime_reason: str | None = None
+    if key in mld.REVISIONS_MEASURED:
+        last_day = max(d for d, _ in histories["main"])
+        realtime, realtime_reason = await fred.get_realtime_observations(  # type: ignore[union-attr]
+            spec.series_id, realtime_start=last_day, observation_start=last_day,  # type: ignore[union-attr]
+        )
+    logger.info(
+        "macro/us/series/%s/detail en %.0fms, %d lectures",
+        key, (time.monotonic() - started) * 1000,
+        len(reads) + (key in mld.REVISIONS_MEASURED),
+    )
 
     data = mld.build(
         key,
@@ -481,6 +508,9 @@ async def macro_series_detail(series_key: str, request: Request) -> dict[str, An
         monthly=histories.get("monthly"),
         gs10=histories.get("gs10"),
         cpi=histories.get("cpi"),
+        missing=missing,
+        realtime=realtime,
+        realtime_reason=realtime_reason,
     )
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": "empty_series"}

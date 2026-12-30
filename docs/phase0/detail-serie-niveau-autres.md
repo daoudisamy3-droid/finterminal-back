@@ -220,6 +220,31 @@ plus haut et plus bas datés, un rang, épisodes d'inversion fusionnés à 20
 séances sans récession datée (C4). Suite : **R89-5b** (les séries FRED) et
 **R89-5c** (la courbe zone euro), deux PR.
 
+## Relecture à la livraison de R89-5b (2026-12-30, vers 05:30 UTC)
+
+`GET /api/v1/macro/us/series/{clé}/detail` et l'outil `macro_us_series_detail`
+servent désormais 77 clés : les 37 taux de R89-4b et les 40 niveaux d'ici
+(NBER hors panel, 422). Le module servi, rejoué sur l'export public des 40
+séries (`mesures/verif_r89_5b.py`, hors dépôt) : **0 écart au gel** — début,
+nombre de valeurs, dates sans valeur, plus haut et plus bas datés, rang sur
+tout l'historique, règle du % (C1), variations à 1 mois, 1 an et 10 ans dans
+l'unité et en %. Plus lourde : les demandeurs en cours, **79 928 octets** sous
+l'enveloppe servie (78 833 au gel, sans les champs de règle et de dates sans
+valeur), sous les 102 400.
+
+Ce que la route ajoute et que le gel ne pouvait pas porter : pour les sept
+séries révisées (C3), la **première publication de la dernière valeur** se
+lit dans ALFRED après la série (`realtime_start` = `observation_start` = sa
+dernière date), avec le nombre de valeurs publiées pour elle (1 = jamais
+révisée). Lecture muette : bloc nommé, payload non caché. La révision mesurée
+sur 2025 est servie telle que mesurée ici, avec ses deux millésimes.
+
+**Pas mesuré, à relire au MCP après déploiement** :
+`macro_us_series_detail("NONFARM_PAYROLLS")` — pas de rang, `change_pct` à
+côté de `change` en milliers de personnes, `revisions.last_value` daté de la
+publication de début décembre 2026 ; et `macro_us_series_detail("RRP_ON")` —
+2 836 dates sans valeur, aucun `change_pct`.
+
 ## Ce que cette Phase 0 ne fait pas
 
 Elle ne touche pas `app/`, ne mesure pas les matières premières FRED (prix,

@@ -708,7 +708,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
-| `app.services.macro_level_detail` | `docs/phase0/detail-serie-niveau.md` |
+| `app.services.macro_level_detail` | `docs/phase0/detail-serie-niveau-autres.md`, `docs/phase0/detail-serie-niveau.md` |
 | `app.services.multiples_capture` | — |
 | `app.services.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.ofr` | — |

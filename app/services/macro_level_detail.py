@@ -25,6 +25,21 @@ plus haut ne décrit la perte de personne. Ce que la Phase 0 a tranché :
 - **C5** : le 10 ans moins l'inflation sur un an est à 0,65 point médian du
   taux réel des TIPS : bloc à part, nommé « calcul », jamais « taux réel ».
 - **C6** : à la semaine pour une quotidienne, 70 074 octets au plus lourd.
+
+R89-5b étend la vue aux 40 « autres séries » (liquidité, cycle hors NBER,
+stress, profits, incertitude), mesurées par `docs/phase0/detail-serie-niveau-autres.md`
+(R89-5, critères C0 à C6). Trois changements, et seulement pour elles :
+
+- **C1** : la variation se sert dans l'UNITÉ DE LA SÉRIE (personnes, dollars,
+  points d'indice ; en points pour une série `rate_like`), et en % à côté
+  seulement si toute l'histoire est strictement positive — 3 séries sur 32
+  touchent zéro (ON RRP, dette souveraine, réglementation financière).
+- **C2** : 4 séries sur 41 seulement changent de plus de 25 points de centile
+  selon la fenêtre : UN seul rang, sur tout l'historique. Et aucun pour les
+  7 séries de tendance (au 90ᵉ centile 8 fins d'année sur 10 ou plus).
+- **C3** : 7 séries sur 11 sont révisées au-delà de 0,25 fois la variation
+  d'une période (emplois : 4,41) ; leur vue sert la date de première
+  publication de la dernière valeur et la révision mesurée.
 """
 
 from __future__ import annotations
@@ -39,17 +54,110 @@ Rows = list[tuple[date, float]]
 
 SOURCE = "fred"
 
-#: Les 37 clés mesurées par R89-4. Les « autres séries macro » (emploi,
-#: liquidité, stress, incertitude, profits) sont des niveaux d'une autre
-#: nature et attendent R89-5.
-PANEL: tuple[str, ...] = (*GROUPS["rates"], *GROUPS["real_rates"], *GROUPS["credit"])
+#: Les 37 clés mesurées par R89-4 : des taux, servis avec deux rangs.
+RATES_PANEL: tuple[str, ...] = (*GROUPS["rates"], *GROUPS["real_rates"], *GROUPS["credit"])
 
-#: C1 — l'unité de toute variation servie, dérivée et non recopiée.
+#: Les 40 clés de R89-5 : tout le registre hors taux, hors matières premières
+#: (des PRIX, servis par `markets_commodity_detail`) et hors indicateur NBER —
+#: un 0/1 dont le « rang centile » (72ᵉ) ne dit rien ; sa vue est la liste des
+#: récessions datées, que les épisodes des écarts de courbe servent déjà.
+LEVEL_GROUPS: tuple[str, ...] = (
+    "liquidity", "cycle", "stress", "profits", "uncertainty", "uncertainty_topics",
+)
+NOT_A_LEVEL: frozenset[str] = frozenset({"NBER_RECESSION"})
+LEVELS_PANEL: tuple[str, ...] = tuple(
+    k for g in LEVEL_GROUPS for k in GROUPS[g] if k not in NOT_A_LEVEL
+)
+
+PANEL: tuple[str, ...] = (*RATES_PANEL, *LEVELS_PANEL)
+
+#: C1 — l'unité d'une variation d'un TAUX, dérivée et non recopiée. Les autres
+#: séries passent par `unit_labels.difference_unit(spec.unit)`, qui rend la
+#: même chose pour un taux.
 CHANGE_UNIT = unit_labels.difference_unit("percent")
 CHANGES_MONTHS: dict[str, int] = {"1m": 1, "3m": 3, "1y": 12, "5y": 60, "10y": 120}
 
-#: C2 — la fenêtre courte du second rang.
+#: C1 de R89-5 — pourquoi une série n'a pas de variation en %.
+PCT_RATE_LIKE = "rate_like"
+PCT_NOT_STRICTLY_POSITIVE = "history_not_strictly_positive"
+
+#: C2 — la fenêtre courte du second rang (taux seulement).
 RECENT_WINDOW_MONTHS = 120
+
+#: C2b de R89-5 — au 90ᵉ centile de leur passé 8 fins d'année sur 10 ou plus
+#: (2016-2025, mesuré le 2026-12-30). Liste mesurée, pas règle recalculée : le
+#: rang d'une fin d'année dépend de l'histoire connue à cette date.
+TREND_SERIES: frozenset[str] = frozenset({
+    "NONFARM_PAYROLLS", "INDUSTRIAL_PRODUCTION", "CORPORATE_PROFITS_AFTER_TAX",
+    "CORPORATE_PROFITS_ADJUSTED", "POLICY_UNCERTAINTY_NEWS",
+    "GLOBAL_UNCERTAINTY_GDP", "GLOBAL_UNCERTAINTY_PPP",
+})
+RANK_RULE_TWO = "two_windows"
+RANK_RULE_FULL = "full_history"
+RANK_RULE_NONE = "trend_series"
+RANK_NOTES: dict[str, str] = {
+    RANK_RULE_TWO: (
+        "Deux rangs, depuis l'origine et sur dix ans : sur les taux, 13 séries "
+        "sur 26 de vingt ans et plus changent de plus de 25 points de centile "
+        "selon la fenêtre (mesuré le 2026-12-30)."
+    ),
+    RANK_RULE_FULL: (
+        "Un seul rang, sur tout l'historique : 4 séries sur 41 seulement "
+        "changent de plus de 25 points de centile selon la fenêtre (mesuré le "
+        "2026-12-30). Un rang dit où est la valeur dans son passé, pas ce "
+        "qu'elle annonce."
+    ),
+    RANK_RULE_NONE: (
+        "Aucun rang : série de tendance, au-dessus de 90 % de son passé à 8 "
+        "fins d'année sur 10 ou plus de 2016 à 2025 (mesuré le 2026-12-30). "
+        "Son rang dirait seulement qu'elle a grandi ; les variations et le "
+        "plus haut daté restent servis."
+    ),
+}
+
+#: C3 de R89-5 — révisions mesurées dans ALFRED, valeurs datées de 2025, entre
+#: le millésime du 2025-12-30 et celui du 2026-12-29. `ratio` = révision
+#: médiane / variation médiane d'une période (2015-2025), en valeur absolue,
+#: dans l'unité de la série. Seules les séries au-delà de 0,25.
+REVISION_VINTAGES: tuple[str, str] = ("2025-12-30", "2026-12-29")
+REVISIONS_MEASURED: dict[str, dict[str, Any]] = {
+    "NONFARM_PAYROLLS": {"compared": 11, "changed": 11, "median_abs_revision": 961.0,
+                         "median_abs_step": 218.0, "ratio": 4.41,
+                         "max_abs_revision": {"date": "2025-11-01", "value": 1103.0}},
+    "CAPACITY_UTILIZATION": {"compared": 11, "changed": 11, "median_abs_revision": 0.9316,
+                             "median_abs_step": 0.3312, "ratio": 2.81,
+                             "max_abs_revision": {"date": "2025-01-01", "value": 1.3033}},
+    "JOB_OPENINGS": {"compared": 10, "changed": 10, "median_abs_revision": 302.5,
+                     "median_abs_step": 250.0, "ratio": 1.21,
+                     "max_abs_revision": {"date": "2025-10-01", "value": 500.0}},
+    "INDUSTRIAL_PRODUCTION": {"compared": 11, "changed": 11, "median_abs_revision": 0.4427,
+                              "median_abs_step": 0.3939, "ratio": 1.12,
+                              "max_abs_revision": {"date": "2025-11-01", "value": 1.3524}},
+    "QUITS_RATE": {"compared": 10, "changed": 6, "median_abs_revision": 0.1,
+                   "median_abs_step": 0.1, "ratio": 1.0,
+                   "max_abs_revision": {"date": "2025-03-01", "value": 0.1}},
+    "CORPORATE_PROFITS_ADJUSTED": {"compared": 3, "changed": 3, "median_abs_revision": 22.144,
+                                   "median_abs_step": 55.626, "ratio": 0.4,
+                                   "max_abs_revision": {"date": "2025-01-01", "value": 27.017}},
+    "CORPORATE_PROFITS_AFTER_TAX": {"compared": 3, "changed": 3, "median_abs_revision": 23.945,
+                                    "median_abs_step": 75.496, "ratio": 0.32,
+                                    "max_abs_revision": {"date": "2025-04-01", "value": 24.544}},
+}
+REVISIONS_NOTE = (
+    "Valeurs récentes révisables : sur les valeurs datées de 2025, la révision "
+    "médiane entre le millésime du 2025-12-30 et celui du 2026-12-29 vaut "
+    "`ratio` fois la variation médiane d'une période à la suivante (mesuré "
+    "dans ALFRED le 2026-12-30). Une variation sur une période lue juste après "
+    "publication peut changer de signe. Rien n'est corrigé ici : la série est "
+    "servie telle que FRED la publie aujourd'hui."
+)
+
+MISSING_NOTE = (
+    "Dates que FRED liste sans valeur (« . »), jamais comblées : jours fériés "
+    "pour une quotidienne, périodes où la série n'était pas publiée sinon (ON "
+    "RRP : facilité fermée ou inutilisée ; confiance du Michigan : publiée par "
+    "trimestre avant 1978)."
+)
 
 #: C3 — seulement les deux écarts de courbe. La même règle découpe aussi la
 #: prime de terme (9 épisodes) et l'écart Aaa (2), qui ne sont pas des
@@ -115,22 +223,43 @@ def value_at_or_before(rows: Rows, day: date) -> tuple[date, float] | None:
     return best
 
 
-def changes_in_points(rows: Rows) -> dict[str, Any]:
-    """Variation en points sur chaque horizon, avec la valeur et la date de départ.
+def changes_in_points(rows: Rows, *, with_pct: bool = False) -> dict[str, Any]:
+    """Variation sur chaque horizon, avec la valeur et la date de départ.
 
-    `None` quand l'historique ne remonte pas jusque-là — jamais la première
-    valeur à la place, qui servirait une variation sur une autre durée.
+    `change` est une différence, dans l'unité de la série (des points pour un
+    taux). `with_pct` ajoute `change_pct` — seulement pour une série dont
+    toute l'histoire est strictement positive (C1 de R89-5), sinon la clé n'y
+    est pas. `None` quand l'historique ne remonte pas jusque-là — jamais la
+    première valeur à la place, qui servirait une variation sur une autre durée.
     """
     last_day, last = rows[-1]
     out: dict[str, Any] = {}
     for name, months in CHANGES_MONTHS.items():
         then = value_at_or_before(rows, months_back(last_day, months))
-        out[name] = None if then is None else {
+        if then is None:
+            out[name] = None
+            continue
+        out[name] = {
             "from_date": then[0].isoformat(),
             "from_value": then[1],
             "change": round(last - then[1], 4),
         }
+        if with_pct:
+            out[name]["change_pct"] = round((last / then[1] - 1) * 100, 2)
     return out
+
+
+def pct_unavailable_reason(spec: SeriesSpec, rows: Rows) -> str | None:
+    """C1 de R89-5 : pourquoi pas de variation en %, ou `None` si elle se sert.
+
+    Lu sur l'histoire servie, pas sur une liste : l'ON RRP (0,0 le
+    2019-11-25) et les deux incertitudes à zéros réels sortent ici.
+    """
+    if spec.rate_like:
+        return PCT_RATE_LIKE
+    if min(v for _, v in rows) <= 0:
+        return PCT_NOT_STRICTLY_POSITIVE
+    return None
 
 
 def percentile_rank(values: list[float], value: float) -> float:
@@ -158,6 +287,57 @@ def percentiles(rows: Rows) -> dict[str, Any]:
             "values": len(recent),
         }
     return {"full": full, "last_10y": last_10y}
+
+
+def rank_rule(key: str) -> str:
+    """C2 : deux rangs pour un taux, un seul pour un niveau, aucun pour une tendance."""
+    if key in RATES_PANEL:
+        return RANK_RULE_TWO
+    if key in TREND_SERIES:
+        return RANK_RULE_NONE
+    return RANK_RULE_FULL
+
+
+def ranks_for(rule: str, rows: Rows) -> dict[str, Any] | None:
+    if rule == RANK_RULE_NONE:
+        return None
+    ranks = percentiles(rows)
+    return ranks if rule == RANK_RULE_TWO else {"full": ranks["full"]}
+
+
+def first_publication(realtime_rows: list[dict[str, Any]], last_day: date) -> dict[str, Any]:
+    """C3 — quand la dernière valeur a paru, et combien de fois depuis.
+
+    `realtime_rows` : lignes ALFRED de la dernière observation, une par
+    millésime qui l'a publiée ou révisée. La première publication est le plus
+    petit `realtime_start` ; aucune ligne pour cette date : bloc absent, dit.
+    """
+    starts = sorted(
+        r["realtime_start"] for r in realtime_rows
+        if r.get("date") == last_day.isoformat() and r.get("realtime_start")
+        and r.get("value") not in (None, ".")
+    )
+    if not starts:
+        return {"unavailable_reason": "no_vintage_for_last_value"}
+    # Une ligne ALFRED par valeur publiée : 1 = jamais révisée depuis.
+    return {"first_published": starts[0], "published_values": len(starts)}
+
+
+def revisions(key: str, last_day: date, realtime_rows: list[dict[str, Any]] | None,
+              reason: str | None) -> dict[str, Any] | None:
+    """C3 — le bloc des séries révisées : `null` pour les autres."""
+    measured = REVISIONS_MEASURED.get(key)
+    if measured is None:
+        return None
+    last = (
+        first_publication(realtime_rows, last_day) if realtime_rows
+        else {"unavailable_reason": reason or "source_unavailable"}
+    )
+    return {
+        "last_value": last,
+        "measured": {**measured, "vintages": list(REVISION_VINTAGES), "year": "2025"},
+        "note": REVISIONS_NOTE,
+    }
 
 
 def extremes(rows: Rows) -> dict[str, Any]:
@@ -320,18 +500,24 @@ def build(
     monthly: Rows | None = None,
     gs10: Rows | None = None,
     cpi: Rows | None = None,
+    missing: int | None = None,
+    realtime: list[dict[str, Any]] | None = None,
+    realtime_reason: str | None = None,
 ) -> dict[str, Any] | None:
     """La vue détaillée d'une clé du panel, sur son historique FRED entier.
 
     Les blocs annexes ne concernent que certaines clés ; une clé qui n'en a
     pas sert `null` sans raison, une clé dont la lecture annexe a échoué sert
     `{"unavailable_reason": "source_unavailable"}` — les deux absences ne se
-    confondent pas.
+    confondent pas. `missing` : les dates que FRED liste sans valeur.
+    `realtime` : les lignes ALFRED de la dernière valeur (séries révisées).
     """
     if not rows:
         return None
     rows = sorted(rows)
     last_day, last = rows[-1]
+    pct_reason = pct_unavailable_reason(spec, rows)
+    rule = rank_rule(key)
     sampling = "weekly_last" if spec.frequency == "daily" else "native"
     points = sample_weekly_last(rows) if sampling == "weekly_last" else rows
 
@@ -359,19 +545,24 @@ def build(
         "label": label,
         "group": spec.group,
         "unit": spec.unit,
-        "change_unit": CHANGE_UNIT,
+        "change_unit": unit_labels.difference_unit(spec.unit),
+        "change_pct_unavailable_reason": pct_reason,
         "frequency": spec.frequency,
         "first_date": rows[0][0].isoformat(),
         "last_date": last_day.isoformat(),
         "last_value": last,
         "values": len(rows),
+        "missing_values": None if missing is None else {"count": missing, "note": MISSING_NOTE},
         "note": spec.note,
         "sampling": sampling,
         "points": [[d.isoformat(), v] for d, v in points],
         "gaps": gaps(rows, spec.frequency),
-        "changes": changes_in_points(rows),
+        "changes": changes_in_points(rows, with_pct=pct_reason is None),
         "extremes": extremes(rows),
-        "percentile": percentiles(rows),
+        "percentile_rule": rule,
+        "percentile_note": RANK_NOTES[rule],
+        "percentile": ranks_for(rule, rows),
+        "revisions": revisions(key, last_day, realtime, realtime_reason),
         "episodes_below_zero": episodes,
         "monthly_long": long_block,
         "approx_real_rate": approx,
@@ -385,6 +576,9 @@ def is_complete(data: dict[str, Any]) -> bool:
     """
     episodes = data.get("episodes_below_zero")
     if episodes is not None and not episodes["recessions_read"]:
+        return False
+    revs = data.get("revisions")
+    if revs is not None and "unavailable_reason" in revs["last_value"]:
         return False
     return all(
         not (isinstance(data.get(b), dict) and "unavailable_reason" in data[b])

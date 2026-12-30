@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 635 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 673 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 636 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 674 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 27 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -736,7 +736,7 @@
     { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "LIVRÉ", "pr": "#1033", "note": "Notre calcul gratuit retombe sur l'indice vendu, à 0,04 point près. Pas encore branché : il manque des cours sur les séances anciennes." },
     { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "LIVRÉ", "pr": "#1486", "note": "Dix séances du 14 au 28/12 : 503 titres sur 503 à chacune, couverture 100 %, aucun trou, rééquilibrage du 21/12 compris." },
     { "ref": "R72-2a", "type": "lot", "titre": "Indice hors bourse : le jeu calculé le soir", "etat": "LIVRÉ", "pr": "#1488", "note": "Chaque soir de semaine, FinTerminal calcule la part du volume hors bourse vendue à découvert sur les 503 titres du S&P 500 (de 41 % à 47 % du 15 au 28/12), sans nouveau service à créer. Rien à l'écran : la route suit en R72-2b." },
-    { "ref": "R72-2b", "type": "lot", "titre": "Indice hors bourse : la route et l'outil de l'assistant", "etat": "PRÊT", "pr": null, "note": "Servir la série par séance, avec sa couverture et les titres manquants nommés, sans le mot achat. Attend une première ligne écrite par le job du soir." },
+    { "ref": "R72-2b", "type": "lot", "titre": "Indice hors bourse : la route et l'outil de l'assistant", "etat": "LIVRÉ", "pr": "#1507", "note": "La part hors bourse vendue à découvert du S&P 500 est servie séance par séance, avec sa couverture et les titres manquants nommés, sans le mot achat. Rien à l'écran : F182." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite", "etat": "LIVRÉ", "pr": "#1036", "note": "Le plan du terminal, ce qui est solide et ce qui est fragile. Premier point faible : hors États-Unis, tout part d'une seule source, Yahoo." },
     { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "LIVRÉ", "pr": "#1050", "note": "Aucun chiffre affiché ne change." },
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." },
@@ -1066,6 +1066,7 @@
     { "ref": "F179", "type": "lot", "titre": "Front : Marchés › Devises, l'histoire d'une paire depuis 1999", "etat": "LIVRÉ", "pr": "front#350", "note": "La courbe, les deux pires baisses côte à côte et les gros sauts datés d'une paire de devises, sur le cours officiel de la BCE." },
     { "ref": "F180", "type": "lot", "titre": "Front : Marchés › Matières premières, l'histoire d'un contrat", "etat": "LIVRÉ", "pr": "front#351", "note": "La courbe et les pires baisses du Brent, du cuivre, du blé et du maïs, et la raison pour laquelle les cinq autres attendent." },
     { "ref": "F181", "type": "lot", "titre": "Front : Marchés › Matières premières, les cinq contrats rouverts", "etat": "LIVRÉ", "pr": "front#352", "note": "Montrer à l'écran l'histoire du WTI, du gaz, de l'or, de l'argent et du platine, avec chaque séance anormale datée." },
+    { "ref": "F182", "type": "lot", "titre": "Front : Marchés, la part hors bourse vendue à découvert du S&P 500", "etat": "PRÊT", "pr": null, "note": "Une courbe par séance, avec la couverture du jour et les titres manquants nommés, sans verdict ni mot achat." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

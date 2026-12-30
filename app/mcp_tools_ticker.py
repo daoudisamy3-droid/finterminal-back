@@ -787,6 +787,41 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
 
     @server.tool()
+    async def ticker_fundamentals_as_of(
+        symbol: str, date: str, years: int | None = None
+    ) -> dict[str, Any]:
+        """Fondamentaux annuels TELS QU'ON LES CONNAISSAIT à une date passée.
+
+        US seulement (companyfacts de la SEC). `date` : AAAA-MM-JJ, passée.
+        Règle `filed <= as_of` : seuls comptent les dépôts faits ce jour-là ou
+        avant. Les 37 concepts de `ticker_fundamentals_long`, même extracteur,
+        donc la balise se choisit exercice par exercice. `years` : 1 à 10
+        exercices par concept, les plus récents connus à la date, 3 par défaut.
+
+        Chaque point : `fiscal_year`, `end`, `value`, `filed`, `accn`, `form`,
+        `tag_used`, puis `today_status` — `same`, `revised` (le chiffre servi
+        AUJOURD'HUI pour le même exercice est dans `today`, avec son dépôt) ou
+        `absent_today`. RIO, résultat part du groupe 2021 : 21 094 M$ connu au
+        2022-03-15, 21 115 M$ aujourd'hui. Un backtest qui lit
+        `ticker_fundamentals_long` lit les chiffres d'aujourd'hui, pas ceux
+        qu'on avait : c'est ce que cet outil corrige.
+
+        RIEN DE CONNU À LA DATE : `annual_reports_known: 0` et `reason` —
+        `not_yet_public` (aucun rapport annuel déposé encore), `before_xbrl`
+        (un rapport existait, mais pas en XBRL : RIO avant 2019),
+        `index_does_not_reach_date`, `index_unavailable`. Concept vide alors
+        que des rapports étaient connus : `not_reported_by_date`.
+        `next_annual_report` nomme le premier dépôt après la date. Le
+        document ne dit pas l'heure : un rapport accepté le soir porte la date
+        du lendemain, donc la règle peut retarder un chiffre de quelques
+        heures, jamais l'avancer.
+        """
+        params: dict[str, Any] = {"date": date}
+        if years is not None:
+            params["years"] = years
+        return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/as-of", params)
+
+    @server.tool()
     async def ticker_presented_statements(symbol: str) -> dict[str, Any]:
         """Les trois états TELS QUE L'ÉMETTEUR LES PRÉSENTE, une colonne par dépôt.
 

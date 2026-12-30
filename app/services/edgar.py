@@ -51,6 +51,7 @@ from app.services import (
     ownership,
     sec_exchange,
     xbrl_facts,
+    xbrl_pit,
     xbrl_quarters,
     xbrl_ttm,
 )
@@ -741,6 +742,67 @@ class EDGARService:
         )
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
         return parsed
+
+    async def get_fundamentals_as_of(
+        self, symbol: str, as_of: str, years: int = xbrl_pit.DEFAULT_YEARS
+    ) -> dict[str, Any]:
+        """Les fondamentaux tels que connus à `as_of` (R121-1), sans table.
+
+        Les companyfacts bruts portent chaque dépôt avec sa date : on les
+        filtre `filed ≤ as_of` (`xbrl_pit`). Mêmes gates et même résolution du
+        CIK que `get_fundamentals_long`, lues sur le payload d'AUJOURD'HUI —
+        l'entité qui publie les comptes ne dépend pas de la date demandée.
+
+        **Pas de cache** : la réponse dépend de la date, et le brut n'est pas
+        caché (D251). Un appel = un companyfacts, plus l'index des dépôts
+        quand rien n'est connu à la date (il est caché, lui).
+        """
+        facts = await self.get_company_facts(symbol)
+        available = ((facts or {}).get("facts") or {}) if isinstance(facts, dict) else {}
+        if not any(available.get(t) for t in xbrl_facts.SUPPORTED_TAXONOMIES):
+            taxonomy = xbrl_facts.detect_taxonomy(facts)
+            raise OutOfCoverageError(
+                symbol.upper(),
+                "Fondamentaux à une date limités aux taxonomies us-gaap et "
+                "ifrs-full ; cet émetteur dépose en "
+                f"{taxonomy or 'aucune taxonomie exploitable'}.",
+            )
+        today = xbrl_facts.extract_fundamentals(facts)
+        resolution = None
+        if today["coverage"]["concepts_with_data"] == 0:
+            resolution = await self.resolve_reporting_cik(symbol, facts)
+            if resolution is None:
+                raise EntityWithoutXBRLFactsError(
+                    symbol.upper(),
+                    today.get("cik") or await self.get_cik(symbol),
+                    today.get("entity_name"),
+                    today.get("taxonomy"),
+                    xbrl_facts.forms_present(facts),
+                )
+            facts = await self.get_company_facts_by_cik(resolution["cik"])
+            today = xbrl_facts.extract_fundamentals(facts)
+            cik_source = resolution
+        else:
+            cik_source = cik_resolution.provenance_from_table(
+                today.get("cik"), today.get("entity_name")
+            )
+
+        body = xbrl_pit.build(facts, as_of, years, today=today)
+        body["cik_source"] = cik_source
+        if body["annual_reports_known"] == 0:
+            try:
+                index = (
+                    await self.get_submissions_by_cik(resolution["cik"])
+                    if resolution is not None
+                    else await self.get_submissions(symbol)
+                )
+            except (
+                SourceUnavailableError, RateLimitError, DataIncompleteError, TickerNotFoundError
+            ) as e:
+                logger.warning("edgar index des dépôts %s indisponible : %s", symbol, e)
+                index = None
+            body["reason"] = xbrl_pit.reason_without_report(index, as_of)
+        return body
 
     # Version de FORME du témoin trimestriel 10-Q (R2-2). v1 : première forme.
     # v2 : trimestres de 16 semaines, `days` et `long_quarter` (D235).

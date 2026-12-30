@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 650 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 651 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 690 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -818,7 +818,7 @@
     { "ref": "R120", "type": "lot", "titre": "P26-3 — S26 : `backtest_rule`, tester une règle de panier sur le passé", "etat": "PRÊT", "pr": "", "note": "Tester une règle de panier d'actions sur le passé, sans se mentir." },
     { "ref": "R121", "type": "lot", "titre": "P29-0 — fondations point-in-time : les chiffres « tels que connus à la date X »", "etat": "EN COURS", "pr": "", "note": "Pouvoir retrouver ce qu'on savait d'une société à une date passée, sans tricher avec ce qu'on a appris depuis. Découpé en quatre étapes." },
     { "ref": "R121-0", "type": "lot", "titre": "P29-0 — la mesure : la SEC garde-t-elle ce qui était public à chaque date ?", "etat": "LIVRÉ", "pr": "#1524", "note": "Oui : chaque rapport garde son chiffre. Rio Tinto, bénéfice 2021 : 22 575 M$ publié en 2022, 22 597 M$ aujourd'hui." },
-    { "ref": "R121-1", "type": "lot", "titre": "P29-0 — « les chiffres tels que connus à la date X », pour un titre", "etat": "PRÊT", "pr": "", "note": "Demander à Claude ce qu'on savait d'une société à une date passée." },
+    { "ref": "R121-1", "type": "lot", "titre": "P29-0 — « les chiffres tels que connus à la date X », pour un titre", "etat": "LIVRÉ", "pr": "#1525", "note": "Demander à Claude ce qu'on savait d'une société à une date passée. Rio Tinto, bénéfice 2021 : 21 094 M$ connu en mars 2022, 21 115 M$ aujourd'hui." },
     { "ref": "R121-2", "type": "lot", "titre": "P29-0 — le journal des verdicts, en ajout seul", "etat": "PRÊT", "pr": "", "note": "Garder chaque verdict du comité tel qu'il a été rendu, sans pouvoir le réécrire." },
     { "ref": "R121-3", "type": "lot", "titre": "P29-0 — les chiffres datés de tous les titres, dans l'entrepôt", "etat": "PRÊT", "pr": "", "note": "Pour filtrer tout l'univers sur ce qu'on savait à une date passée." },
     { "ref": "R122", "type": "lot", "titre": "P27-1 — la couche d'analyse sur l'entrepôt : tables dérivées et première question de la maquette", "etat": "PRÊT", "pr": "", "note": "Faire parler l'entrepôt : des calculs sur toute l'histoire, chaque conclusion avec ses preuves." },

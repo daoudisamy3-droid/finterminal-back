@@ -148,6 +148,9 @@ _US_ROUTING: dict[str, list[str]] = {
     # seul : le témoin se lit À CÔTÉ des trimestres Yahoo de `fundamentals`,
     # jamais à leur place, donc pas de repli qui servirait Yahoo sous son nom.
     "fundamentals_quarters_10q": ["edgar"],
+    # Fondamentaux tels que connus à une date (R121-1) : EDGAR seul, la date
+    # de dépôt de chaque fait n'existe que dans les companyfacts.
+    "fundamentals_as_of": ["edgar"],
     # FMP 0/7 à froid, et `/stable/ratios` « ne répond plus pour aucun titre,
     # AAPL compris » depuis le 2026-09-14. Reculé, pas retiré.
     "ratios": ["yfinance", "fmp"],
@@ -254,6 +257,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "fundamentals_long": ["yfinance"],
     "quality": ["yfinance"],
     "fundamentals_quarters_10q": [],
+    "fundamentals_as_of": [],
     "ratios": ["yfinance"],
     # yfinance seul hors US. Ce commentaire disait « yfinance n'en publie tout
     # simplement pas » : c'était vrai de l'accesseur alors branché

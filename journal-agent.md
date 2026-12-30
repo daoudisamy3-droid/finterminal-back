@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~23:00 UTC — pilote local (Sonnet) : D294, SQLAlchemy 2.0.59 contre 2.1.10 → PR #1538 (verte)
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` : « oui » déjà appliqué, horizon et lignes sans réponse neuve, laissé ouvert. Seules lignes `PRÊT` : R85 et R119-3 (Railway, hors de ce mode) ; F187 close par `#1536`.
+- **Prise** : la dette D294, que sa mesure suffit à trancher (pas de ticket).
+- **Mesuré** : suite entière `-n 4` hors réseau, chaque version par `pip --target` (version chargée prouvée) : **14 134 réussis, 238 ignorés, 0 échec sous 2.1.10 (24 min) et sous 2.0.59 (22 min)**. Le poste est sur 2.1.8, plus 2.0.52 : le constat était périmé.
+- **Fait** : D294 close sans code, `docs/phase0/sqlalchemy-deux-versions.md`, `scripts/measure_sqlalchemy_deux_versions.py`. Hors mesure : la 2.2 à venir, Postgres.
+- **Suite** : D295 (état du pilote), D298 (arbitrage de Daoudi), D301 (décision), D302 (clé EIA Railway), D296-a2 après le 03/01 ; sans décision ni Railway, la file n'a plus de ligne faisable.
+
 ## 2026-12-30 ~20:30 UTC — pilote local (Sonnet) : la file complétée, F187 → PR #1535
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` : « oui » déjà traité, rien de neuf.

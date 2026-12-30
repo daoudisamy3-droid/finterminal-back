@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~10:05 UTC — pilote local (Opus) : F185, profits et incertitude dans Macro → front#356
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441`, `#1467`, `#1516` sans réponse. Dernière livrée R89-5c (back) → front : F185.
+- **Fait** : trois sections Macro sur un groupe étendu chacune (profits sous Inflation et activité, incertitude et incertitude par sujet sous Liquidité et stress) ; chaque tuile ouvre la vue de F184. Corrigé en passant : une tuile à note disait « historique limité » quelle que soit la note.
+- **Mesuré** : fixture des vraies routes (19 séries, 7 détails, vrai `FredClient` sur fredgraph/alfredgraph) ; `EPU_SOVEREIGN_DEBT` recoupé au MCP (rang 83,27, pas de %). Build 0, 138/139 `check:*` à 0, `check:unit` 3 délais dépassés sous charge puis 112/112 seuls, smoke 0.
+- **Suite** : front#356 à fusionner par le pilote quand la CI est verte ; ensuite PR back (F185 `LIVRÉ` `front#356`, état). Puis back : R126 ou F186 selon l'alternance.
+
 ## 2026-12-30 ~08:25 UTC — pilote local (Sonnet) : R125, brouillon de la charte d'investissement → PR #1517, ticket #1516
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5c (back) mais F185 est `PRÊT` ; R85 exige `railway run`, R135 est `EN COURS` en session locale : R125 prise (aucun code, un document).

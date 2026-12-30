@@ -3222,7 +3222,7 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def markets_sector_performance(
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de", "uk", "jp", "au"],
+            Literal["us", "world", "europe", "fr", "de", "uk", "jp", "au", "sa"],
             Field(description=(
                 "us (défaut) : onze SPDR, GICS ; world : dix Xtrackers MSCI World, "
                 "GICS, immobilier absent ; europe : iShares STOXX Europe 600, ICB "
@@ -3237,7 +3237,10 @@ def register_discovery(server: FastMCP) -> None:
                 "uk : Londres (calendrier XLON), cours en pence, valeur en livres "
                 "(`value`) et en euros (`value_eur`, fixing BCE). jp : Tokyo "
                 "(calendrier XTKS), valeur en yens et en euros (fixing BCE). au : "
-                "ASX (calendrier XASX), valeur en dollars australiens et en euros."
+                "ASX (calendrier XASX), valeur en dollars australiens et en euros. "
+                "sa : Tadawul (calendrier XSAU, séances du dimanche au jeudi), "
+                "valeur en riyals ; pas de valeur en euros (la BCE ne publie pas "
+                "le riyal, `value_eur_unavailable_reason`)."
             )),
         ] = "us",
     ) -> dict[str, Any]:
@@ -3273,7 +3276,8 @@ def register_discovery(server: FastMCP) -> None:
         même forme pour Xetra (Allemagne). `uk` : Londres, plus `value_eur`
         et ses deux fixings BCE par horizon (`fx`, convention `fx_convention`).
         `jp` : Tokyo, la forme de Londres, en yens. `au` : l'ASX, la même
-        forme, en dollars australiens.
+        forme, en dollars australiens. `sa` : Tadawul, la même forme, en
+        riyals, `value_eur` toujours absente (`fx_not_published`).
         """
         if market == "us":
             return await relay_get("/api/v1/markets/sector-performance")
@@ -3304,14 +3308,15 @@ def register_discovery(server: FastMCP) -> None:
                 "ETF sectoriel SPDR (XLK : technologies de l'information) pour "
                 "market=us ; sinon un symbole du panneau du marché "
                 "(markets_sector_performance le liste : XDWT.DE, EXV1.DE…) ; "
-                "pour market=fr, de, uk, jp ou au, la clé GICS du secteur (materials, financials…)."
+                "pour market=fr, de, uk, jp, au ou sa, la clé GICS du secteur (materials, financials…)."
             )),
         ],
         market: Annotated[
-            Literal["us", "world", "europe", "fr", "de", "uk", "jp", "au"],
+            Literal["us", "world", "europe", "fr", "de", "uk", "jp", "au", "sa"],
             Field(description=(
                 "us (défaut), world (MSCI World, GICS), europe (STOXX Europe 600, "
-                "ICB), fr (place de Paris), de (Xetra), uk (Londres), jp (Tokyo) ou au (ASX) : "
+                "ICB), fr (place de Paris), de (Xetra), uk (Londres), jp (Tokyo), au (ASX) ou "
+                "sa (Tadawul) : "
                 "calcul sur captures, la "
                 "ligne du secteur, ses industries puis ses sociétés, une par société."
             )),
@@ -3319,7 +3324,7 @@ def register_discovery(server: FastMCP) -> None:
         companies_offset: Annotated[
             int,
             Field(ge=0, description=(
-                "fr, de, uk, jp, au : première société de la page (250 par page, "
+                "fr, de, uk, jp, au, sa : première société de la page (250 par page, "
                 "capitalisation décroissante ; `companies_page.total` donne le compte)."
             )),
         ] = 0,
@@ -3348,7 +3353,7 @@ def register_discovery(server: FastMCP) -> None:
         """
         if market == "us":
             return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
-        if market in ("fr", "de", "uk", "jp", "au"):
+        if market in ("fr", "de", "uk", "jp", "au", "sa"):
             # P30 : 250 sociétés par page ; l'industrie de Tokyo (975) pèse
             # 393 ko entière, les matériaux de l'ASX (676) 244 ko : plus que
             # le plafond de 204 800 octets.

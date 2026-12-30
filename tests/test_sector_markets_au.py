@@ -337,7 +337,7 @@ def test_the_mcp_tools_take_au_and_page_the_companies() -> None:
             start:src.index('"""', start)]
     start = src.index("async def markets_sector_detail(")
     body = src[start:src.index("async def markets_index_detail(")]
-    assert 'market in ("fr", "de", "uk", "jp", "au")' in body
+    assert 'market in ("fr", "de", "uk", "jp", "au"' in body
 
 
 # --- Le script : la cinquième place du même job ----------------------------------
@@ -352,7 +352,7 @@ def test_the_asx_is_read_in_thirteen_sequential_calls_and_written() -> None:
     assert report["calls"] == 13 and report["session_date"] == "2026-12-30"
     assert asked[:3] == [("Basic Materials", 0), ("Basic Materials", 250),
                          ("Basic Materials", 500)]
-    assert job.MARKETS == ("fr", "de", "uk", "jp", "au")
+    assert job.MARKETS == ("fr", "de", "uk", "jp", "au", "sa")
 
 
 def test_the_asx_session_is_read_on_the_utc_day_until_the_next_open() -> None:
@@ -375,7 +375,7 @@ def test_the_asx_session_is_read_on_the_utc_day_until_the_next_open() -> None:
 
 def test_the_current_cron_reads_the_asx_every_weekday_of_both_time_regimes() -> None:
     cron = JOBS["sector_markets"].cron
-    assert cron == "15 18 * * 1-5"
+    assert cron == "15 18 * * 0-5"  # dimanche : Tadawul
     for start in ("2027-01-04T00:00:00+00:00", "2027-07-05T00:00:00+00:00"):
         run_at = next_run_after(cron, datetime.fromisoformat(start))
         assert M.settled("au", run_at) == run_at.date()

@@ -372,7 +372,7 @@ def test_the_tokyo_session_is_read_on_the_utc_day_after_the_bell() -> None:
 
 def test_the_current_cron_reads_tokyo_every_weekday_of_both_time_regimes() -> None:
     cron = JOBS["sector_markets"].cron
-    assert cron == "15 18 * * 1-5"
+    assert cron == "15 18 * * 0-5"  # dimanche : Tadawul
     for start in ("2026-12-28T00:00:00+00:00", "2027-07-05T00:00:00+00:00"):
         run_at = next_run_after(cron, datetime.fromisoformat(start))
         assert M.settled("jp", run_at) == run_at.date()

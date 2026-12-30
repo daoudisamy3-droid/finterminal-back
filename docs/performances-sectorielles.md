@@ -284,6 +284,61 @@ place Yahoo `ASX`, calendrier `XASX`, dollars australiens. Le même job
 - **Plafond MCP** : le détail des Matériaux (676 sociétés) pèse 244 ko entier ;
   l'outil `markets_sector_detail` en demande des pages de 250 (102 ko).
 
+## P30 étape 2 — Arabie saoudite, le même calcul sur Tadawul (2026-12-30)
+
+`market=sa` : même route, mêmes outils, même forme de réponse ; place Yahoo
+`SAU` (suffixe `.SR`), calendrier `XSAU` (`exchange_calendars` 4.13.3),
+riyals. Le même job (`sector_markets`) capture Tadawul après l'ASX.
+
+- **Mesure du 30/12 à 15:05 UTC** (un seul passage, `run(dry_run=True)`) :
+  373 lignes, **11 appels** (aucun secteur ne passe 250 lignes). Aucun seuil
+  de capitalisation.
+- **Comptes** : **366 retenues** ; 4 inconnues de `universe` (Watani Iron,
+  Saleh Al Rashed, Service Equipment, Alwaha REIT), 1 émetteur étranger
+  (Americana Restaurants, domicile Émirats, double cotation ADX), 2 lignes
+  sans devise servie par Yahoo (Armah Sports, Ladun : `currency_not_local`) ;
+  1 exception nommée (Takween Advanced Industries, ISIN SA130G50IOH8, que
+  FinanceDatabase domicilie à Taïwan : erreur de la source).
+- **Semaine du dimanche au jeudi** : le cron du job passe de `15 18 * * 1-5`
+  à **`15 18 * * 0-5`**. Sans le dimanche, la séance du dimanche n'était
+  jamais capturée et la « séance » du lundi aurait comparé le lundi au jeudi
+  (deux séances sous l'horizon `day`). Mesuré sur janvier-février 2027 : avec
+  `0-5`, chaque séance XSAU est lue une fois et une seule. Le dimanche, les
+  cinq autres places n'ont pas de séance (`no_settled_session`, aucun appel
+  Yahoo) ; le vendredi, Tadawul non plus. Aucun autre job à 18 h aucun jour.
+  Écart maximal entre deux passages : 2 jours (vendredi → dimanche), sous le
+  seuil d'âge de 5. **Le service Railway `cronSchedule` doit être aligné**
+  (`scripts/check_services.py` le signale tant qu'il ne l'est pas).
+- **Séance** : 10:00-15:00 heure de Riyad (07:00-12:00 UTC, pas de
+  changement d'heure) ; à 18:15 UTC il est 21:15 à Riyad : l'heure de la
+  place suffit, ni `settle_tz` ni `settle_before_next_open`.
+- **Nomu (marché parallèle) compris** : Yahoo sert Nomu et le marché
+  principal sous la même place (`exchange` SAU, `market` sr_market, aucune
+  autre clé) et `universe` n'a aucun champ de segment. Seule la numérotation
+  des codes (95xx-96xx, convention de la place, pas une donnée) les sépare :
+  100 sociétés retenues, 0,31 % de la capitalisation listée (5,0 % au plus,
+  Technologie). Comptées, et écrit dans `attachment_rule`.
+- **Premières sociétés** : Aramco **98,8 %** de l'Énergie, Saudi Telecom
+  **69,6 %** de la Communication, Elm **74,7 %** de la Technologie, ACWA
+  Power **61,2 %** des Services aux collectivités (quatre `top_over_half`,
+  signalés, jamais corrigés) ; Maaden 41,1 % des Matériaux, Al Rajhi 34,5 %
+  de la Finance, Kingdom Holding 26,0 % de l'Industrie, Almarai 40,5 % de la
+  Conso de base, Umm Al Qura 22,9 % de l'Immobilier, Dr. Sulaiman Al Habib
+  47,9 % de la Santé, Jabal Omar 19,0 % de la Conso discrétionnaire. Services
+  aux collectivités : 5 sociétés, le seuil (5) est atteint.
+- **Petro Rabigh** (2380.SR) : capitalisation de Yahoo 1,315 fois cours ×
+  actions de la ligne ; gardée et nommée (`source_market_cap_above_line_shares`).
+- **Euros : aucun**. La BCE ne publie pas le riyal (`EXR.D.SAR.EUR.SP00.A` :
+  404, et la liste des devises de référence ne le porte pas, lu le 30/12).
+  Le riyal est arrimé au dollar, mais aucun taux n'est déduit : `value_eur`
+  est absente avec `value_eur_unavailable_reason` = `fx_not_published`, et la
+  route ne demande rien à la BCE pour cette place.
+- **Fraîcheur** : `/health` sert la place `XSAU` dans `venues`. Limite connue :
+  les fermetures de l'Aïd durent jusqu'à 10 jours (XSAU : 21/05 → 31/05/2026,
+  13/05 → 23/05/2027), au-delà du seuil de 5 : la place se dira vieille
+  pendant quelques jours, comme Tokyo à la Golden Week (6 jours).
+- **Plafond MCP** : la plus grosse page (Industrie, 60 sociétés) pèse 64 ko.
+
 ## Cotation d'origine : « cotée d'abord ici » compte pour le pays de la place (2026-12-28)
 
 Décision de Daoudi du 28/12 : les sociétés cotées d'abord à Xetra mais

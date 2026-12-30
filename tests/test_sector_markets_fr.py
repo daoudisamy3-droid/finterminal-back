@@ -406,7 +406,7 @@ def test_the_job_is_planned_aged_and_watched() -> None:
     assert _FRESHNESS_SOURCES[j.dataset] is SectorConstituentSnapshot.session_date
     assert _SNAPSHOT_COLUMNS[j.dataset] is SectorConstituentSnapshot.session_date
     cadence = max_interval_between_runs(j.cron)
-    assert cadence == timedelta(days=3)
+    assert cadence == timedelta(days=2)  # vendredi -> dimanche (Tadawul), depuis le 30/12
     assert j.min_interval_days < cadence.days < config.FRESHNESS_MAX_AGE_DAYS[j.dataset]
     assert len({x.lock_key for x in JOBS.values()}) == len(JOBS)
 

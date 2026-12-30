@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~14:50 UTC — pilote local (Opus) : R121-1, les fondamentaux tels que connus à une date → PR #1525
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée R121-0 (back) → front, mais aucune ligne `F…` en `PRÊT` sous aucune forme. R85, R119-3 : Railway, hors de ce mode. Prise : R121-1.
+- **Fait** : #1525, route `/fundamentals/as-of?date=` + outil `ticker_fundamentals_as_of` (163). Sans table : filtre `filed <= date` puis l'extracteur de `/fundamentals/long`, donc la balise par exercice.
+- **Mesuré** : 90/90 cas du gel R121-0 rejoués ; les 10 du piège servent l'exercice récent (BSX 2021 = 11 888 M$). RIO, résultat part du groupe 2021 = 21 094 M$ au 2022-03-15, 21 115 M$ aujourd'hui (recoupé au MCP). 75 Ko au pire à 10 exercices.
+- **CI** : deux rouges corrigés (date lue à la collecte dans mon test ; classement de la route dans `quote_symbol`), puis verte sur `72e91a0`, PR `clean`, laissée au pilote.
+- **Suite** : R121-2 (`decision_log`, écrit côté serveur) — ou une ligne front si une passe `PRÊT`.
+
 ## 2026-12-30 ~13:45 UTC — pilote local (Opus) : R121-0, mesure du point-in-time → PR #1524
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte (front#358 et #359 : sessions locales de Daoudi), `#1516` sans réponse neuve. Dernière livrée F186 (front) → ligne back. R85, R119-3 : Railway, hors de ce mode. D296-a2 : pas avant le 03/01. Prise : R121 (R118 livrée).

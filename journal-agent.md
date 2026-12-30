@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~20:30 UTC — pilote local (Sonnet) : la file complétée, F187 → PR #1535
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` : « oui » déjà traité, rien de neuf.
+- **Constat** : les seules lignes `PRÊT` (R85, R119-3) demandent Railway ; les feuilles de « Reste à faire » ont toutes leur ligne.
+- **Relevé** : le front ne connaît que `fr`, `de`, `uk` ; le back sert `jp`, `au`, `sa` (MCP : Japon 10 secteurs, 3 746 sociétés, performances `null` jusqu'à la 2e capture). R135 reste `EN COURS` (session locale), non touchée.
+- **Fait** : F187 `PRÊT` ajoutée (file + état, formateur `--check` vert, 16 tests). Aucun code.
+- **Suite** : F187 dans `../depot-front` (alternance : dernière livrée = ligne back).
+
 ## 2026-12-30 ~20:00 UTC — pilote local (Opus) : D306, le pilote de fusion recalcule les compteurs → PR #1534
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` ; R85 et R119-3 : Railway ; D296-a2 après le 03/01. Prise : la dette ouverte D306 (D301 attend une décision, D302 la clé EIA).

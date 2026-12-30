@@ -84,6 +84,7 @@ from app.services import (
     tear_sheet,
     technicals,
     valuation,
+    xbrl_pit,
     xbrl_quarters,
     yahoo_discovery,
     yf_fundamentals,
@@ -4072,6 +4073,61 @@ async def get_fundamentals_quarters(
     return await _route(
         symbol,
         "fundamentals_quarters_10q",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Fondamentaux tels que connus à une date (R121-1) —
+# `docs/phase0/r121-pit-companyfacts.md`.
+
+
+@router.get("/{symbol}/fundamentals/as-of")
+async def get_fundamentals_as_of(
+    symbol: str,
+    as_of: date = Query(
+        ..., alias="date",
+        description="Date passée (AAAA-MM-JJ) : seuls les dépôts faits ce jour-là ou avant comptent.",
+    ),
+    years: int = Query(
+        xbrl_pit.DEFAULT_YEARS, ge=1, le=xbrl_pit.MAX_YEARS,
+        description="Exercices servis par concept, les plus récents connus à la date.",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Les fondamentaux annuels TELS QU'ON LES CONNAISSAIT à une date passée.
+
+    Un fait compte si son dépôt est daté au plus tard de `date` (`rule:
+    "filed <= as_of"`). Mêmes 37 concepts que `/fundamentals/long`, même
+    extracteur, donc la balise se choisit exercice par exercice. Chaque point
+    porte sa valeur, son exercice, sa fin, son dépôt, son accession, son
+    formulaire et sa balise, puis `today_status` : `same`, `revised` (le
+    chiffre servi aujourd'hui pour le même exercice est dans `today`) ou
+    `absent_today`.
+
+    Mesuré à R121-0 : RIO, résultat part du groupe 2021 = 21 094 M$ connu le
+    2022-03-15, 21 115 M$ servi aujourd'hui (20-F de 2024).
+
+    Rien de connu à la date : 200 avec `annual_reports_known: 0` et une
+    `reason` — `not_yet_public` (aucun rapport annuel encore déposé),
+    `before_xbrl` (un rapport existait, hors XBRL), `index_does_not_reach_date`,
+    `index_unavailable`. Un concept vide alors que des rapports étaient connus :
+    `reason: "not_reported_by_date"`. `next_annual_report` dit le premier dépôt
+    après la date. Date future : 422. Non-US : 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Fondamentaux à une date")
+    if as_of > date.today():
+        raise HTTPException(422, "`date` doit être passée : la règle point-in-time ne voit pas l'avenir")
+    _, edgar, _ = services
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        return await edgar.get_fundamentals_as_of(s, as_of.isoformat(), years)
+
+    return await _route(
+        symbol,
+        "fundamentals_as_of",
         fmp_func=None,
         edgar_func=_fetch,
         yf_func=None,

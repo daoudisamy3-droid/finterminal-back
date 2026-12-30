@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 185 |
-| Outils MCP (`list_tools()`) | 162 |
-| Modules de `app/services/` | 222 |
+| Routes HTTP | 186 |
+| Outils MCP (`list_tools()`) | 163 |
+| Modules de `app/services/` | 223 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 32 |
+| Modules sans fiche de décision (`docs/*.md`) | 33 |
 
 ## Routes HTTP
 
@@ -160,6 +160,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/ticker/{symbol}/filing-alerts` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/filings/search` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/filings` | GET | `app.routes.ticker` |
+| `/api/v1/ticker/{symbol}/fundamentals/as-of` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/fundamentals/long` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/fundamentals/quarters` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/fundamentals/ttm` | GET | `app.routes.ticker` |
@@ -326,6 +327,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_filing_alerts` | `app.mcp_tools_ticker` |
 | `ticker_filings_search` | `app.mcp_tools_ticker` |
 | `ticker_filings` | `app.mcp_tools_ticker` |
+| `ticker_fundamentals_as_of` | `app.mcp_tools_ticker` |
 | `ticker_fundamentals_long` | `app.mcp_tools_ticker` |
 | `ticker_fundamentals` | `app.mcp_tools_ticker` |
 | `ticker_governance` | `app.mcp_tools_ticker` |
@@ -585,6 +587,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.wdi` |
 | `app.services.worldbank` |
 | `app.services.xbrl_facts` |
+| `app.services.xbrl_pit` |
 | `app.services.xbrl_quarters` |
 | `app.services.xbrl_ttm` |
 | `app.services.xirr` |
@@ -726,6 +729,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.texte_libre` | — |
 | `app.services.wdi` | — |
+| `app.services.xbrl_pit` | `docs/phase0/r121-pit-companyfacts.md` |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 
 ## Écritures laissées hors de la planification

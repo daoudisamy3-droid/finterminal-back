@@ -103,3 +103,126 @@ notation servies (`aaa` = `G_N_A`, `all_ratings` = `G_N_C`),
   mêmes dates : **0 écart** attendu (à 1e-9 près pour la BCE, dont le MCP sert
   dix décimales). Un seul écart, et la source lue ne vaut pas pour la
   production sur cette famille : ses mesures s'arrêtent là.
+
+## Mesures du 2026-12-30 (04:20 UTC, depuis le poste, sans clé)
+
+Protocole poussé au commit `4dee6116` avant la lecture. Une seule lecture,
+celle du gel commité : 41 séries FRED, 11 paires de millésimes ALFRED, 22
+séries BCE, 0,06 à 4,6 s chacune.
+
+| famille | séries | depuis | plus lourde à la semaine ou au natif |
+|---|---|---|---|
+| liquidité de la Fed | 5 | 2002-12-18 (ON RRP : 2003-02-07) | 31 658 o (bilan) |
+| cycle et emploi | 13 | 1854-12 (NBER) ; emplois 1939-01 ; production 1919-01 | 78 833 o (demandeurs en cours, hebdomadaire depuis 1967) |
+| stress | 4 | 1971-01-08 (NFCI) ; VIX 1990-01-02 | 63 537 o (NFCI) |
+| profits | 2 | 1947-01-01 | 7 896 o |
+| incertitude, ensemble et sujets | 17 | 1900-01 (presse) ; quotidienne 1985-01-01 | 47 879 o (quotidienne) |
+| courbe zone euro | 22 | 2004-09-06, 5 704 séances | 39 443 o (AAA 3 mois) |
+
+- **C6 tenu, en premier** : 0 écart sur 12 valeurs des emplois, 20 du VIX, et
+  13 points de courbe par variante (onze maturités au 2026-12-28, le 10 ans au
+  2026-11-27 et au 2025-12-24), à 1e-9 près. Les sources lues valent pour la
+  production : la suite se lit.
+- **C0 tenu** : les 41 fréquences lues sur les dates sont celles du registre.
+  L'incertitude quotidienne a bien 0 date sans valeur et un écart médian d'un
+  jour : la note « sept jours sur sept » est juste. Deux séries ont des dates
+  sans valeur à nommer et à ne pas combler : l'ON RRP (2 836, la facilité était
+  fermée ou inutilisée sur de longues périodes) et la confiance du Michigan
+  (210, publiée par trimestre avant 1978).
+- **C1 : 3 séries sur les 32 non `rate_like` touchent zéro** — l'ON RRP (0,0 le
+  2019-11-25), et les incertitudes « dette souveraine » et « réglementation
+  financière » (les zéros réels de `EPU_REAL_ZERO_NOTE`). **Elles n'ont pas de
+  variation en %**, seulement dans leur unité, raison nommée. Les 29 autres
+  reçoivent les deux. Côté `rate_like`, six passent à zéro ou dessous (Sahm,
+  probabilité de récession, NBER, NFCI, ANFCI, STLFSI) : en points, comme
+  prévu. **Courbe zone euro : 19 maturités sur 22 sont passées sous zéro**
+  (toutes sauf 15, 20 et 30 ans « toutes notations ») ; le 3 ans AAA est
+  descendu à -1,0021 le 2020-03-09. Variations en points.
+- **C2a : un seul rang.** 4 séries sur 41 de vingt ans et plus (seuil 13,7)
+  changent de plus de 25 points de centile selon la fenêtre (bilan de la Fed,
+  réserves, NBER, taux de démissions) ; côté zone euro 3 sur 22 (15, 20 et
+  30 ans AAA). **Contrairement aux taux de R89-4, la vue sert le rang sur tout
+  l'historique seul.** Un cas au bord, nommé : le 10 ans AAA est au 72,7ᵉ
+  centile depuis 2004 et au 97,6ᵉ sur dix ans, 24,9 points d'écart, juste sous
+  le seuil. La règle s'applique telle qu'écrite.
+- **C2b : 7 séries de tendance**, sans rang servi : emplois salariés (au
+  100ᵉ centile 8 fins d'année sur 10), production industrielle, les deux
+  profits, l'incertitude « presse depuis 1900 » et les deux incertitudes
+  mondiales. Les quatre dernières ne « croissent » pas avec l'économie, et
+  c'est un résultat : leur niveau est au-dessus de 90 % de leur passé presque
+  chaque année depuis 2016, et un rang « 97ᵉ centile » ne distinguerait pas
+  2026 de 2018. Le bilan de la Fed (8 fins d'année sur 10 sous 90, sauf 2020
+  à 2022) n'en est pas.
+- **C3 : 7 séries sur 11 sont révisées au-delà du seuil**, et ALFRED a rendu
+  les deux colonnes demandées pour chacune. Révision médiane des valeurs
+  datées de 2025, rapportée à la variation médiane d'un mois au suivant :
+
+  | série | valeurs changées | révision médiane | variation médiane | rapport |
+  |---|---|---|---|---|
+  | emplois salariés (`PAYEMS`) | 11 / 11 | 961 000 emplois | 218 000 | **4,41** |
+  | taux d'utilisation des capacités (`TCU`) | 11 / 11 | 0,93 pt | 0,33 pt | **2,81** |
+  | offres d'emploi (`JTSJOL`) | 10 / 10 | 302 500 | 250 000 | **1,21** |
+  | production industrielle (`INDPRO`) | 11 / 11 | 0,44 pt d'indice | 0,39 | **1,12** |
+  | taux de démissions (`JTSQUR`) | 6 / 10 | 0,1 pt | 0,1 pt | **1,00** |
+  | profits avec ajustements (`CPATAX`) | 3 / 3 | 22,1 Md$ | 55,6 Md$ | **0,40** |
+  | profits sans ajustements (`CP`) | 3 / 3 | 23,9 Md$ | 75,5 Md$ | **0,32** |
+  | demandeurs en cours (`CCSA`) | 40 / 50 | 2 500 | 18 000 | 0,14 |
+  | inscriptions au chômage (`ICSA`) | 39 / 51 | 1 000 | 7 000 | 0,14 |
+  | commandes d'équipement (`NEWORDER`) | 2 / 10 | 0 | 641 M$ | 0,00 |
+  | confiance du Michigan (`UMCSENT`) | 0 / 12 | 0 | 2,5 | 0,00 |
+
+  Les emplois : **une révision d'un an vaut quatre mois de variation**, et la
+  plus forte est de 1,1 million sur novembre 2025. Une variation sur un mois
+  lue sans le dire tromperait. Deux limites nommées : la confiance du Michigan
+  a une valeur préliminaire puis finale **dans le même mois**, que deux
+  millésimes distants d'un an ne voient pas ; et les commandes d'équipement
+  n'ont pas encore reçu leur révision annuelle sur 2025 dans le millésime du
+  jour (2 valeurs changées sur 10) — leur 0 est un instantané, pas une
+  stabilité prouvée.
+- **C4 : la fusion est retenue** sur les quatre écarts (naïf contre
+  fusionné : AAA 10a-2a 5 et 2, AAA 10a-3m 12 et 3, toutes notations 10a-2a 13
+  et 4, 10a-3m 6 et 1). Épisodes fusionnés d'au moins 20 séances, un par
+  écart, tous depuis 2022 :
+
+  | variante | écart | épisode | séances sous zéro |
+  |---|---|---|---|
+  | AAA | 10a-2a | 2022-11-23 → 2024-09-04 | 447 |
+  | AAA | 10a-3m | 2023-01-13 → 2025-01-09 | 489 |
+  | toutes notations | 10a-2a | 2023-06-16 → 2023-07-31 | 30 |
+  | toutes notations | 10a-3m | 2023-05-04 → 2024-12-10 | 376 |
+
+  Aucune récession n'est datée à leur suite, comme fixé.
+- **C5 tenu** : la plus lourde est celle des demandeurs d'allocations en
+  cours, **78 833 octets** (hebdomadaire depuis 1967, au natif), sous les
+  102 400 (marge 23 %) ; chaque maturité de la courbe zone euro pèse 38 à
+  39 Ko à la semaine. Lecture la plus longue 4,6 s (BCE).
+
+Une remarque hors critère, vue en lisant : l'indicateur NBER est un 0/1 ; son
+« rang centile » (72ᵉ) et sa « variation en points » ne disent rien. Il se
+sert comme une **liste de récessions datées**, ce que R89-4b fait déjà dans ses
+épisodes, et pas dans le gabarit de niveau.
+
+## Ce que ça tranche
+
+**Le gabarit de niveau s'étend aux 40 séries (hors NBER) et à la courbe zone
+euro, avec trois changements** :
+
+1. une variation en % à côté de la variation dans l'unité, pour les 29 séries
+   non `rate_like` strictement positives ; jamais pour l'ON RRP et les deux
+   incertitudes à zéros réels (C1) ;
+2. **un seul rang**, sur tout l'historique (C2a), et **aucun rang** pour les
+   sept séries de tendance (C2b) ;
+3. pour les sept séries révisées (C3), la date de publication de la dernière
+   valeur et la révision mesurée servies avec la vue, sans rien corriger.
+
+La courbe zone euro reçoit une vue par maturité et par variante : points,
+plus haut et plus bas datés, un rang, épisodes d'inversion fusionnés à 20
+séances sans récession datée (C4). Suite : **R89-5b** (les séries FRED) et
+**R89-5c** (la courbe zone euro), deux PR.
+
+## Ce que cette Phase 0 ne fait pas
+
+Elle ne touche pas `app/`, ne mesure pas les matières premières FRED (prix,
+déjà servis par R89-3b), ne date aucune récession européenne, ne mesure pas la
+révision préliminaire-finale du Michigan, et ne dit rien de ce qu'un niveau
+annonce.

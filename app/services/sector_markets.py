@@ -48,9 +48,10 @@ from app.services.sector_performance import (
 )
 
 #: Marchés servis. `us` est la vue d'origine, servie par `sector_performance` ;
-#: `fr`, `de`, `uk`, `jp` et `au` (étape 2) sont un CALCUL sur les captures de
-#: la place de Paris, de Xetra, de Londres, de Tokyo et de l'ASX.
-MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk", "jp", "au")
+#: `fr`, `de`, `uk`, `jp`, `au` et `sa` (étape 2) sont un CALCUL sur les
+#: captures de la place de Paris, de Xetra, de Londres, de Tokyo, de l'ASX et
+#: de Tadawul.
+MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk", "jp", "au", "sa")
 
 MEASURED_ON = "2026-12-28"
 
@@ -863,6 +864,94 @@ AU_FX: dict[str, Any] = {
 }
 
 
+# --- Étape 2, sixième pays : l'Arabie saoudite, place Tadawul (30/12/2026) -----
+#
+# Mesure du 30/12 à 15:05 UTC sur l'écran Yahoo de la place `SAU` (11 appels en
+# séquence, 373 cotations, aucune coupe de capitalisation), rejouée contre
+# `universe` (FinanceDatabase, 369 symboles connus). Faits propres à Tadawul :
+#
+# - **semaine du dimanche au jeudi** (calendrier `XSAU` d'`exchange_calendars`,
+#   10:00 à 15:00 heure de Riyad, 07:00 à 12:00 UTC, sans changement d'heure) :
+#   à 18:15 UTC il est 21:15 à Riyad, la séance du jour est close depuis six
+#   heures, l'heure de la place suffit (ni `settle_tz` ni
+#   `settle_before_next_open`). Le cron du job passe au dimanche (`0-5`) : sans
+#   lui la séance du dimanche n'est jamais capturée, et la « séance » du lundi
+#   comparerait le lundi au jeudi (deux séances) ;
+# - **Nomu (marché parallèle) COMPRIS** : Yahoo sert Nomu et le marché
+#   principal sous la même place (`exchange` SAU, `market` sr_market), et
+#   `universe` n'a aucun champ de segment. Seule la numérotation des codes
+#   (95xx-96xx) les sépare, une convention de la place et non une donnée : 100
+#   sociétés retenues, 0,31 % de la capitalisation listée (5,0 % au plus, en
+#   Technologie). Comptées, et dit dans `attachment_rule` ;
+# - **riyal, aucune sous-unité** : cours et capitalisations en `SAR` ; deux
+#   lignes sans devise servie (Armah Sports, Ladun) sont écartées et comptées
+#   (`currency_not_local`) ;
+# - **aucun fixing BCE du riyal** : `EXR.D.SAR.EUR.SP00.A` répond 404 (lu le
+#   30/12) et la liste des devises de la BCE ne le porte pas. Le riyal est
+#   arrimé au dollar, mais aucun taux n'est fabriqué : `value_eur` absente avec
+#   sa raison (`fx_not_published`) ;
+# - **Takween Advanced Industries** (1201.SR, ISIN SA130G50IOH8) : domicile
+#   « Taiwan » dans FinanceDatabase, une erreur de la source (ISIN saoudien,
+#   seule cotation à Tadawul) : exception NOMMÉE par ISIN ;
+# - **Aramco** pèse 98,8 % de l'Énergie : signalé (`top_over_half`), jamais
+#   corrigé ; Saudi Telecom 69,6 % de la Communication, Elm 74,7 % de la
+#   Technologie, ACWA Power 61,2 % des Services aux collectivités ;
+# - **Petro Rabigh** (2380.SR) : capitalisation de Yahoo 1,315 fois cours ×
+#   actions de la ligne, gardée et nommée (`source_market_cap_above_line_shares`).
+
+SA_VENUE = "SAU"
+SA_MIC = "XSAU"
+SA_TZ = "Asia/Riyadh"
+SA_DOMICILE = "Saudi Arabia"
+SA_CURRENCY = "SAR"
+
+SA_EXCLUSION_REASONS: tuple[str, ...] = EXCLUSION_REASONS + (EXCLUDED_CURRENCY_NOT_LOCAL,)
+
+#: Exception NOMMÉE par ISIN : un domicile faux dans FinanceDatabase (mesuré le 30/12).
+SA_ATTACHMENT_EXCEPTIONS: dict[str, str] = {
+    "SA130G50IOH8": (
+        "Takween Advanced Industries (1201.SR) : domicile « Taiwan » dans "
+        "FinanceDatabase, ISIN saoudien, cotée à Tadawul seulement"
+    ),
+}
+
+SA_META: dict[str, Any] = {
+    "market_label": "Arabie saoudite",
+    "classification": "GICS",
+    "classification_note": FR_META["classification_note"],
+    "calendar_mic": SA_MIC,
+    "timezone": SA_TZ,
+    "venue": SA_VENUE,
+    "attachment_rule": (
+        "une société par ISIN, cotée à Tadawul (écran Yahoo, place SAU, marché "
+        "principal ET marché parallèle Nomu, que ni Yahoo ni `universe` ne "
+        "distinguent), comptée pour l'Arabie saoudite si son domicile "
+        "(`universe.country`) est l'Arabie saoudite ; émetteurs étrangers, "
+        "lignes sans devise ou dans une autre devise que le riyal, domicile "
+        "inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; "
+        "domicile absent mais ISIN SA : comptée (`attached_by_isin`) ; une "
+        "exception nommée par ISIN (Takween, domicile faux dans la source)"
+    ),
+}
+
+#: La BCE ne publie pas de fixing du riyal (`EXR.D.SAR.EUR.SP00.A` : 404, lu le
+#: 30/12/2026) : aucune valeur en euros, et la raison est servie.
+FX_NOT_PUBLISHED = "fx_not_published"
+SA_FX: dict[str, Any] = {
+    "currency": "SAR",
+    "source": None,
+    "series": None,
+    "unavailable_reason": FX_NOT_PUBLISHED,
+    "convention": (
+        "aucune valeur en euros : la BCE ne publie pas de fixing de référence du "
+        "riyal saoudien (série EXR.D.SAR.EUR.SP00.A absente, vérifié le "
+        "30/12/2026). Le riyal est arrimé au dollar, mais aucun taux n'est "
+        "déduit ni fabriqué : `value_eur` est absente, avec "
+        "`value_eur_unavailable_reason` = `fx_not_published`"
+    ),
+}
+
+
 #: Les pays servis par calcul : la place, son domicile, ses exceptions et les
 #: phrases qui nomment le pays. Un pays de plus = une entrée ici.
 COUNTRY: dict[str, dict[str, Any]] = {
@@ -986,6 +1075,31 @@ COUNTRY: dict[str, dict[str, Any]] = {
             "en euros (`value_eur`, fixing BCE, convention dans `fx_convention`) ; "
             "une société du pays cotée dans une autre devise est écartée et "
             "comptée (`currency_not_local`)"
+        ),
+    },
+    "sa": {
+        **SA_META,
+        "domicile": SA_DOMICILE,
+        "isin_prefix": "SA",
+        "currency": SA_CURRENCY,
+        "exceptions": SA_ATTACHMENT_EXCEPTIONS,
+        "quote_currencies": ("SAR",),
+        "currency_reason": EXCLUDED_CURRENCY_NOT_LOCAL,
+        "exclusion_reasons": SA_EXCLUSION_REASONS,
+        "fx": SA_FX,
+        "price_unit_note": (
+            "`price`, `market_cap` et `market_cap_total` en SAR (riyal, aucune "
+            "sous-unité)"
+        ),
+        "absent_reason": (
+            "aucune société retenue pour l'Arabie saoudite dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cours et capitalisations en riyals saoudiens (SAR) à Tadawul, aucune "
+            "sous-unité. Valeur en riyals (`value`) seulement : la BCE ne publie "
+            "pas le riyal, `value_eur` est absente avec sa raison "
+            "(`fx_not_published`, `fx_convention`) ; une ligne sans devise ou "
+            "dans une autre devise est écartée et comptée (`currency_not_local`)"
         ),
     },
 }
@@ -1529,6 +1643,10 @@ def to_eur(res: dict[str, Any], fx: dict[str, float] | None, conv: dict[str, Any
     if res.get("value") is None:
         res.update(value_eur=None, value_eur_unavailable_reason=None, fx=None)
         return res
+    if conv.get("unavailable_reason"):  # Tadawul : aucun fixing BCE du riyal
+        res.update(value_eur=None, value_eur_unavailable_reason=conv["unavailable_reason"],
+                   fx=None)
+        return res
     a = fx_rate_on(fx, start_date, conv["max_age_days"])
     b = fx_rate_on(fx, end_date, conv["max_age_days"])
     if a is None or b is None:
@@ -1882,6 +2000,7 @@ __all__ = [
     "EXCLUDED_GROUP_MARKET_CAP",
     "FR_ATTACHMENT_EXCEPTIONS",
     "FR_META",
+    "FX_NOT_PUBLISHED",
     "GICS_SECTORS",
     "ICB_SUPERSECTORS",
     "JP_EXCLUSION_REASONS",
@@ -1889,6 +2008,10 @@ __all__ = [
     "JP_META",
     "MARKETS",
     "META",
+    "SA_ATTACHMENT_EXCEPTIONS",
+    "SA_EXCLUSION_REASONS",
+    "SA_FX",
+    "SA_META",
     "SEASONALITY_NOTE",
     "UK_EXCLUSION_REASONS",
     "UK_FX",

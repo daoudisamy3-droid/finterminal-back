@@ -1196,28 +1196,30 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
-    # --- Chaque séance de Paris, Xetra, Londres, Tokyo et l'ASX, les sociétés par secteur (P30 étape 2)
+    # --- Chaque séance de Paris, Xetra, Londres, Tokyo, l'ASX et Tadawul, les sociétés par secteur (P30 étape 2)
     "sector_markets": Job(
         name="sector_markets",
         dataset="sector_constituent_snapshot",
         steps=(("scripts.refresh_sector_markets",),),
         min_interval_days=1,
         where="railway",
-        cron="15 18 * * 1-5",
+        # Dimanche compris (`0-5`) : Tadawul cote du dimanche au jeudi (30/12/2026).
+        cron="15 18 * * 0-5",
         declared_on=date(2026, 12, 28),
         # P30 : clé tirée du lot (300), aucun rang ni numéro de ligne n'y est.
         lock_key=_LOCK_BASE + 300,
         purpose=(
             "La liste des sociétés de la place de Paris, de Xetra, de Londres, "
-            "de Tokyo puis de l'ASX par secteur (écran Yahoo, onze appels en "
-            "séquence à Paris, douze à Xetra et à Londres, vingt et un à Tokyo, "
-            "treize à l'ASX), leur cours et leur capitalisation au soir de la "
-            "séance : la seule matière de la performance sectorielle France, "
-            "Allemagne, Royaume-Uni, Japon et Australie, calculée sur ces captures."
+            "de Tokyo, de l'ASX puis de Tadawul par secteur (écran Yahoo, onze "
+            "appels en séquence à Paris, douze à Xetra et à Londres, vingt et un "
+            "à Tokyo, treize à l'ASX, onze à Tadawul), leur cours et leur "
+            "capitalisation au soir de la séance : la seule matière de la "
+            "performance sectorielle France, Allemagne, Royaume-Uni, Japon, "
+            "Australie et Arabie saoudite, calculée sur ces captures."
         ),
         notes=(
             (
-                "18:15 UTC du lundi au vendredi : Paris clôt à 17:30 heure locale "
+                "18:15 UTC du dimanche au vendredi : Paris clôt à 17:30 heure locale "
                 "(16:30 UTC l'hiver, 15:30 l'été), le cours de Yahoo a 15 min de "
                 "retard et la règle d'une heure après la cloche (D146) est tenue "
                 "dans les deux régimes. Xetra clôt à la même heure (17:30 heure "
@@ -1230,12 +1232,21 @@ JOBS: dict[str, Job] = {
                 "l'ouverture suivante (00:00 UTC). L'ASX clôt à 16:00 heure de "
                 "Sydney, 05:00 UTC l'été austral et 06:00 UTC l'hiver : même "
                 "lecture sur le jour UTC, jusqu'à l'ouverture suivante (23:00 UTC "
-                "l'été austral, `settle_before_next_open`). Aucun autre job de la grille à "
-                "cette minute (21:30, 22:00, 22:40, 23:00 et 23:30 sont prises)."
+                "l'été austral, `settle_before_next_open`). Tadawul cote du "
+                "DIMANCHE au jeudi, de 07:00 à 12:00 UTC (calendrier XSAU, heure "
+                "de Riyad sans changement d'heure) : 18:15 UTC est 21:15 à Riyad, "
+                "la séance du jour est close depuis six heures. D'où le dimanche "
+                "dans le cron (`0-5`, depuis le 30/12/2026) : sans lui la séance "
+                "du dimanche n'était jamais capturée et la « séance » du lundi "
+                "aurait comparé le lundi au jeudi. Le dimanche, les cinq autres "
+                "places n'ont pas de séance : rien n'y est lu "
+                "(`no_settled_session`) ; le vendredi, Tadawul non plus. Aucun "
+                "autre job de la grille à cette minute, ni à 18 h aucun jour "
+                "(21:30, 22:00, 22:40, 23:00 et 23:30 sont prises)."
             ),
             (
                 "Un jour férié d'une place : le script lit son calendrier (XPAR, "
-                "XETR, XLON, XTKS, XASX), ne lit rien pour elle et passe à la suivante "
+                "XETR, XLON, XTKS, XASX, XSAU), ne lit rien pour elle et passe à la suivante "
                 "(`no_settled_session`) ; Londres était fermée le 28/12/2026."
             ),
             (

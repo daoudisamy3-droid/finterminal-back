@@ -1522,7 +1522,8 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # `min_interval_days` 1 <= écart min 1 ; écart max 3 (vendredi -> lundi)
     # < 4, même seuil que `discovery_metrics_market`, l'autre job des jours ouvrés.
     "ofr_observations": 4,
-    # Secteurs France (P30 étape 2) : job de SÉANCE (`15 18 * * 1-5`). Le seuil
+    # Secteurs France (P30 étape 2) : job de SÉANCE (`15 18 * * 0-5` depuis
+    # Tadawul, qui cote le dimanche). Le seuil
     # porte sur la SÉANCE capturée (`sector_constituent_snapshot.session_date`),
     # qui n'avance qu'un jour de séance XPAR. Écart normal 1 à 3 jours
     # (week-end) ; le plus long attendu est Pâques, jeudi -> mardi = 5 jours,

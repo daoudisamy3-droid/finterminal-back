@@ -263,7 +263,7 @@ async def _etf_series(
 
 
 def _check_market(market: str) -> str:
-    """P30 : `us` (défaut), `world`, `europe`, `fr`, `de`, `uk`, `jp` ou `au` ; autre chose -> 422 AVANT tout appel."""
+    """P30 : `us` (défaut), `world`, `europe`, `fr`, `de`, `uk`, `jp`, `au` ou `sa` ; autre chose -> 422 AVANT tout appel."""
     normalised = market.strip().lower()
     if normalised not in sector_markets.MARKETS:
         raise HTTPException(
@@ -380,7 +380,8 @@ async def _country_fx(request: Request, market: str, found: Any) -> dict[str, fl
     """
     conv = sector_markets.COUNTRY[market].get("fx")
     dates, by_date, _ = found
-    if conv is None or len(dates) < 2:
+    # Tadawul : la BCE ne publie pas le riyal, rien à lui demander.
+    if conv is None or conv.get("unavailable_reason") or len(dates) < 2:
         return None
     ecb = getattr(request.app.state, "ecb", None)
     if ecb is None:
@@ -396,7 +397,7 @@ async def _country_fx(request: Request, market: str, found: Any) -> dict[str, fl
 @router.get("/markets/sector-performance")
 async def sector_performance_route(
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe, fr, de, uk, jp ou au (P30)"),
+    market: str = Query("us", description="us (défaut), world, europe, fr, de, uk, jp, au ou sa (P30)"),
 ) -> dict[str, Any]:
     """Performance des onze ETF sectoriels SPDR sur une seance, une semaine,
     un mois et un an, avec le poids Yahoo du secteur apparie (F12-1).
@@ -425,7 +426,9 @@ async def sector_performance_route(
     (fixing BCE, `fx_convention`). `market=jp` : Tokyo (place `JPX`,
     calendrier XTKS), valeur en yens et en euros, même convention.
     `market=au` : l'ASX (place `ASX`, calendrier XASX), valeur en dollars
-    australiens et en euros, même convention.
+    australiens et en euros, même convention. `market=sa` : Tadawul (place
+    `SAU`, calendrier XSAU), valeur en riyals ; aucun fixing BCE du riyal,
+    `value_eur` absente avec sa raison (`fx_not_published`).
     """
     market = _check_market(market)
     if market in sector_markets.COUNTRY:
@@ -473,11 +476,11 @@ async def sector_performance_route(
 async def sector_detail_route(
     symbol: str,
     request: Request,
-    market: str = Query("us", description="us (défaut), world, europe, fr, de, uk, jp ou au (P30)"),
-    companies_offset: int = Query(0, ge=0, description="fr|de|uk|jp|au : première société servie"),
+    market: str = Query("us", description="us (défaut), world, europe, fr, de, uk, jp, au ou sa (P30)"),
+    companies_offset: int = Query(0, ge=0, description="fr|de|uk|jp|au|sa : première société servie"),
     companies_limit: int | None = Query(
         None, ge=1, le=500,
-        description="fr|de|uk|jp|au : nombre de sociétés servies (défaut : toutes)"),
+        description="fr|de|uk|jp|au|sa : nombre de sociétés servies (défaut : toutes)"),
 ) -> dict[str, Any]:
     """Un secteur depuis la cotation de son ETF SPDR : courbe, baisses, saisons (R79).
 
@@ -493,7 +496,7 @@ async def sector_detail_route(
     `market=world|europe` (P30) : l'ETF doit être du panneau de ce marché
     (`XDWT.DE`, `EXV1.DE`…), sinon 422 avec la liste valide.
 
-    `market=fr|de|uk|jp|au` : `symbol` est la clé GICS du secteur (`materials`…) ; la
+    `market=fr|de|uk|jp|au|sa` : `symbol` est la clé GICS du secteur (`materials`…) ; la
     réponse sert sa ligne, ses industries, puis ses sociétés (une ligne par
     société, avec son symbole pour ouvrir la fiche). `companies_limit` et
     `companies_offset` : une page de sociétés (`companies_page`), pour l'outil

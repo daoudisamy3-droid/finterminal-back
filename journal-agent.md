@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~05:42 UTC — pilote local (Opus) : F184, l'emploi, la liquidité et le stress en détail à l'écran → front#355
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5b (back) → F184 ; `#1513` déployée (MCP : `NONFARM_PAYROLLS` sans rang, publiée le 2026-12-04, 4,41).
+- **Fait** : clic sur une tuile de Cycle, Stress et Liquidité → vue détaillée ; variation dans l'unité servie et % à côté s'il est servi ; un rang ou aucun (note servie) ; révisions (première publication, mesure) ; dates sans valeur comptées. Fixture de la vraie route (FRED + ALFRED publics), 14 tests.
+- **Trouvé** : la tuile « liquidité nette » aurait appelé la route pour une clé refusée (422) — c'est un calcul, pas une série FRED ; écartée.
+- **Mesuré** : build 0, 138 `check:*` sur 139 à 0, smoke 0 ; `check:unit` 4 délais dépassés sous charge, 63/63 relancés seuls.
+- **Pas fait** : profits et incertitude (19 clés) servis mais sans tuile dans Macro.
+- **Suite** : après fusion de front#355, PR back « F184 LIVRÉ » (+ ligne F185 profits/incertitude) ; puis R89-5c (alternance → back).
+
 ## 2026-12-30 ~05:45 UTC — pilote local (Opus) : R89-5b, les 40 autres séries macro en détail → PR #1513
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5 (back) → front, mais aucune ligne `F…` prête ; R85 exige `railway` → R89-5b.

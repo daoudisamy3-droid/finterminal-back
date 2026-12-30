@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~21:50 UTC — pilote local (Opus) : la file complétée, F188 et D304-3 → PR #1539 (verte)
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; `#1516` sans réponse neuve depuis le « oui », laissé ouvert.
+- **Constat** : `PRÊT` libres = R85, R119-3 (Railway) ; R119-4, R120, R121-3, R122, R123 attendent une étape ; D296-a2 attend le 03/01 ; D285-b, D262-b, D299-2b attendent une commande de Daoudi.
+- **Relevé** : la route « fondamentaux tels que connus à une date » (`#1525`) n'a aucun écran (`git grep` vide sur le front). MCP : RIO 2021 = 21 094 M$ au 2022-03-15, révisé 21 115 M$ ; piège : passif courant RIO servi sur l'exercice 2017 au 2022-03-15.
+- **Fait** : F188 (cet écran, page `/ticker/RIO/fundamentals`) et D304-3 (le plafond de l'appel Yahoo de 35 min, Phase 0 d'abord) inscrites `PRÊT`.
+- **Suite** : F188 (alternance : la dernière livrée est back), puis D304-3. Non inscrits, à peser : P25 (budgets des États, parseur FMI), P20 (équipe automatique, go requis).
+
 ## 2026-12-30 ~23:00 UTC — pilote local (Sonnet) : D294, SQLAlchemy 2.0.59 contre 2.1.10 → PR #1538 (verte)
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` : « oui » déjà appliqué, horizon et lignes sans réponse neuve, laissé ouvert. Seules lignes `PRÊT` : R85 et R119-3 (Railway, hors de ce mode) ; F187 close par `#1536`.

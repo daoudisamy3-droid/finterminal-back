@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 647 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 648 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 686 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -812,7 +812,7 @@
     { "ref": "R118", "type": "lot", "titre": "P26-1 — S24 : l'entrepôt de prix en masse, la mesure avant tout stockage", "etat": "LIVRÉ", "pr": "#1468", "note": "Mesuré : tous les cours US sur douze ans tiennent dans environ 120 Mo, la question « tout le marché sur six mois » répond en 0,3 s ; le stockage attend ton go (ticket #1467)." },
     { "ref": "R119", "type": "lot", "titre": "P26-2 — S25 : `universe_returns`, la performance de tout l'univers en un appel", "etat": "EN COURS", "pr": "", "note": "Classer toutes les actions par performance sur une période, en un seul appel. Découpé en quatre morceaux : le code, puis l'accès depuis Claude, puis le stockage en ligne, puis les euros et les filtres." },
     { "ref": "R119-1", "type": "lot", "titre": "P26-2 — l'entrepôt écrit et lu, hors production", "etat": "LIVRÉ", "pr": "#1520", "note": "Le calcul existe et retrouve les deux cas de référence sur de vrais cours : Regeneron +69,2 %, Sandisk −66,2 % sans erreur due à sa division. Rien n'est encore en ligne." },
-    { "ref": "R119-2", "type": "lot", "titre": "P26-2 — `universe_returns` : la route REST et l'outil MCP", "etat": "PRÊT", "pr": "", "note": "Rendre le classement interrogeable depuis Claude ; il répondra « entrepôt vide » tant que les cours ne sont pas stockés." },
+    { "ref": "R119-2", "type": "lot", "titre": "P26-2 — `universe_returns` : la route REST et l'outil MCP", "etat": "LIVRÉ", "pr": "#1521", "note": "Le classement de tout l'univers est interrogeable depuis Claude ; il répond « entrepôt absent » tant que les cours ne sont pas stockés (R119-3)." },
     { "ref": "R119-3", "type": "lot", "titre": "P26-2 — le volume Railway et le premier remplissage", "etat": "PRÊT", "pr": "", "note": "Opération Railway (toi ou le pilote) : créer le stockage sur le service de l'API et le remplir, environ 9 minutes. La mise à jour quotidienne reste à décider." },
     { "ref": "R119-4", "type": "lot", "titre": "P26-2 — `universe_returns` en euros, et les filtres de S25", "etat": "PRÊT", "pr": "", "note": "Rendements en euros, filtres par secteur, taille et liquidité." },
     { "ref": "R120", "type": "lot", "titre": "P26-3 — S26 : `backtest_rule`, tester une règle de panier sur le passé", "etat": "PRÊT", "pr": "", "note": "Tester une règle de panier d'actions sur le passé, sans se mentir." },

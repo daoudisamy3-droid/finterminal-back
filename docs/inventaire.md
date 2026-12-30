@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 182 |
-| Outils MCP (`list_tools()`) | 159 |
-| Modules de `app/services/` | 219 |
+| Routes HTTP | 183 |
+| Outils MCP (`list_tools()`) | 160 |
+| Modules de `app/services/` | 220 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 29 |
+| Modules sans fiche de décision (`docs/*.md`) | 30 |
 
 ## Routes HTTP
 
@@ -62,6 +62,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/regime/stress` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/revisions/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/search` | GET | `app.routes.macro` |
+| `/api/v1/macro/us/series/{series_key}/detail` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
 | `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
@@ -245,6 +246,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_net_liquidity` | `app.mcp_tools_data` |
 | `macro_us_revisions` | `app.mcp_tools_data` |
 | `macro_us_search` | `app.mcp_tools_data` |
+| `macro_us_series_detail` | `app.mcp_tools_data` |
 | `macro_us_series` | `app.mcp_tools_data` |
 | `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
 | `macro_world_bank_compare` | `app.mcp_tools_data` |
@@ -478,6 +480,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.macro_enrichment` |
 | `app.services.macro_extended` |
 | `app.services.macro_inflation_liquidity` |
+| `app.services.macro_level_detail` |
 | `app.services.macro_prewarm` |
 | `app.services.macro_regime` |
 | `app.services.market_cap_basis` |
@@ -705,6 +708,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
+| `app.services.macro_level_detail` | `docs/phase0/detail-serie-niveau.md` |
 | `app.services.multiples_capture` | — |
 | `app.services.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.ofr` | — |

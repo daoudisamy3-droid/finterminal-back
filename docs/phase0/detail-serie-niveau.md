@@ -170,6 +170,35 @@ le 10 ans, Aaa et Baa (C4) ; bloc « 10 ans moins inflation, calcul » sur la vu
 du taux réel à 10 ans (C5). Chaque série sert sa source, sa date de début et sa
 fréquence (P14). La note ICE se corrige à part (D307).
 
+## Relecture à la livraison de R89-4b (2026-12-30, vers 03:00 UTC)
+
+`GET /api/v1/macro/us/series/{clé}/detail` et l'outil `macro_us_series_detail`
+(`app/services/macro_level_detail.py`). Le module servi, rejoué sur l'export
+public des 37 séries (`mesures/verif_r89_4b.py`, hors dépôt) : **0 écart au
+gel** — début, nombre de valeurs, plus haut et plus bas datés, les deux rangs,
+les cinq variations en points, épisodes fusionnés et récession suivante, comptes
+naïf et fusionné. Bloc mensuel : 10 ans depuis 1953-04 (105 mois), Aaa depuis
+1919-01 (768), Baa (804). « 10 ans moins inflation, calcul » : 882 mois depuis
+1953-04. Plus lourd : le 10 ans, **70 946 octets** sous l'enveloppe servie
+(43 350 pour le taux réel à 10 ans avec son calcul).
+
+Deux choses vues en livrant :
+
+- **Le seul épisode commencé pendant une récession est celui du 1981-12-28** :
+  la limite « 104 mois » de C3 se lit donc dans le payload
+  (`starts_during_recession: true`) au lieu d'être tue ou recalculée.
+- **Le 30 ans n'a pas de trou chez FRED** : 12 461 valeurs depuis 1977, 1 250
+  entre 2002 et 2006, plus grand écart 5 jours. Le commentaire de
+  `CURVE_REFERENCE_KEY` (« le 30 ans 2002-2006 ») est donc inexact ; seul le
+  20 ans a un trou nommé (1986-12-31 → 1993-10-01). Rien corrigé ici.
+
+**Pas mesuré, à relire au MCP après déploiement** : la lecture à froid par
+l'API FRED (le gel a lu l'export CSV, 0,05 à 0,40 s par série). Le 10 ans
+entier dépasse le plafond d'écriture du cache, donc c'est le payload calculé
+qui se cache (6 h pour une quotidienne). Relecture attendue :
+`macro_us_series_detail("TREASURY_10Y")`, rangs 46,7 et 98,8 au 2026-12-28 si
+aucune séance n'a été publiée depuis, bloc mensuel depuis 1953-04.
+
 ## Ce que cette Phase 0 ne fait pas
 
 Elle ne touche pas `app/`, ne mesure ni les « autres séries macro » ni la

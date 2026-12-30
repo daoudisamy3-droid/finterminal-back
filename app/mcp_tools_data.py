@@ -123,6 +123,19 @@ RevisionSeriesKey = Literal[
     "NONFARM_PAYROLLS", "GDP", "UNEMPLOYMENT", "CPI", "RETAIL_SALES",
     "INDUSTRIAL_PRODUCTION",
 ]
+# Panel de `/macro/us/series/{clé}/detail` (R89-4b, les 37 séries mesurées par
+# R89-4), dans l'ordre des groupes ; un test le compare à `macro_level_detail.PANEL`.
+LevelDetailKey = Literal[
+    "TREASURY_1M", "TREASURY_3M", "TREASURY_6M", "TREASURY_1Y", "TREASURY_2Y",
+    "TREASURY_3Y", "TREASURY_5Y", "TREASURY_7Y", "TREASURY_10Y", "TREASURY_20Y",
+    "TREASURY_30Y", "SPREAD_10Y_2Y", "SPREAD_10Y_3M", "EFFR", "SOFR", "IORB",
+    "FED_TARGET_UPPER", "FED_TARGET_LOWER", "TERM_PREMIUM_10Y",
+    "TIPS_5Y", "TIPS_10Y", "TIPS_30Y", "BREAKEVEN_5Y", "BREAKEVEN_10Y",
+    "FORWARD_INFLATION_5Y5Y",
+    "IG_OAS", "BBB_OAS", "HIGH_YIELD_SPREAD", "CCC_OAS", "EM_CORP_OAS",
+    "EURO_HY_OAS", "MOODYS_AAA", "MOODYS_BAA", "AAA_SPREAD_10Y",
+    "BAA_SPREAD_10Y", "SLOOS_CI_LARGE", "SLOOS_CI_SMALL",
+]
 
 
 def register(server: FastMCP) -> None:
@@ -1471,6 +1484,45 @@ def register(server: FastMCP) -> None:
             params or None,
             narrow_with="`frequency` (m, q, a) ou un `limit` plus petit",
         )
+
+    @server.tool()
+    async def macro_us_series_detail(series_key: LevelDetailKey) -> dict[str, Any]:
+        """Un taux, un taux réel ou un écart de crédit en détail, sur tout son historique FRED.
+
+        Le pas suivant après `macro_us_series`, pour une des 37 séries des
+        groupes `rates`, `real_rates` et `credit` de `macro_us_extended`. Un
+        taux est un NIVEAU, pas un prix : **toute variation est servie en
+        points** (`change_unit`), jamais en % — 13 de ces séries passent à
+        zéro ou dessous (mesuré). Pas de « baisse depuis le plus haut ».
+
+        `points` : l'historique entier, à la semaine pour une quotidienne
+        (dernière séance de chaque semaine, `sampling`), natif sinon. `gaps`
+        nomme les trous (20 ans : 1986-12-31 → 1993-10-01), jamais comblés.
+        `changes` : 1 et 3 mois, 1, 5 et 10 ans, chacune avec sa valeur et sa
+        date de départ (`null` si l'histoire est plus courte). `extremes` :
+        plus haut et plus bas datés. `percentile` : **deux rangs** de la
+        dernière valeur, depuis l'origine et sur dix ans, chacun avec sa base
+        — le 10 ans était au 46,7ᵉ centile depuis 1962 et au 98,8ᵉ sur dix ans
+        le 2026-12-30 : les deux disent vrai, un seul tromperait.
+
+        `episodes_below_zero` (les deux écarts de courbe seulement) : suites
+        sous zéro fusionnées à 20 séances, à partir de 20 séances, avec le
+        premier début de récession NBER qui a SUIVI et le délai en mois. Des
+        faits datés du passé : ni moyenne, ni prévision, ni signal.
+        `monthly_long` (10 ans, Aaa, Baa) : la moyenne mensuelle publiée
+        AVANT le premier jour quotidien (depuis 1919 pour Aaa et Baa), bloc
+        séparé. `approx_real_rate` (taux réel 10 ans seulement) : « 10 ans
+        moins inflation sur un an, calcul », à 0,65 point médian du TIPS —
+        jamais un taux réel. Bloc sans objet pour la série : `null` ; lecture
+        annexe muette : `{"unavailable_reason": …}`.
+
+        Séries ICE BofA (`*_OAS`, `HIGH_YIELD_SPREAD`) : trois ans
+        d'historique seulement (licence ICE) — `first_date` dit le vrai
+        début. 70 Ko au plus lourd (le 10 ans). Clé FRED absente :
+        `source: "none"`, `unavailable_reason: "fred_key_missing"`.
+        AUCUN VERDICT : des niveaux, des rangs et des dates.
+        """
+        return await relay_get(f"/api/v1/macro/us/series/{series_key}/detail")
 
     @server.tool()
     async def macro_us_search(

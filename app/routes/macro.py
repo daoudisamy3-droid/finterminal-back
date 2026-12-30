@@ -74,6 +74,7 @@ from app.services import unit_labels
 from app.services import wdi
 from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
+from app.services import macro_level_detail as mld
 from app.services import macro_inflation_liquidity as mil
 from app.services.cftc import CftcClient
 from app.services.euro_curve_service import fetch_euro_curve
@@ -395,6 +396,97 @@ async def macro_series(
         "count": len(observations),
         "data": observations,
     }
+
+
+# --- Un taux, un taux réel ou un écart de crédit en détail (R89-4b) ----------
+
+LEVEL_DETAIL_CACHE_VERSION = "v1"
+
+
+@router.get("/us/series/{series_key}/detail")
+async def macro_series_detail(series_key: str, request: Request) -> dict[str, Any]:
+    """Une série de niveau en détail, sur tout son historique FRED (R89-4b).
+
+    Les 37 clés des groupes `rates`, `real_rates` et `credit`. Gabarit mesuré
+    par `docs/phase0/detail-serie-niveau.md` : variations en POINTS, plus haut
+    et plus bas datés, deux rangs du jour, trous nommés ; épisodes sous zéro
+    des deux écarts de courbe ; moyenne mensuelle longue du 10 ans, d'Aaa et
+    de Baa ; « 10 ans moins inflation, calcul » sur le taux réel à 10 ans.
+
+    Clé hors du panel → 422 avant tout appel ; clé FRED absente →
+    `fred_key_missing`, sans appel. Une lecture annexe muette sort à `null`
+    avec sa raison, sans faire tomber la série.
+
+    **Le payload CALCULÉ se cache, pas les observations** : le 10 ans entier
+    pèse plus que le plafond d'écriture du cache (16 955 observations
+    brutes), sa vue servie 70 Ko au plus lourd (C6). Un payload dont un bloc
+    annexe a manqué ne se cache pas : il se relit à l'appel suivant.
+    """
+    key = series_key.upper()
+    if key not in mld.PANEL:
+        raise HTTPException(
+            422,
+            detail={
+                "error": "unknown_series",
+                "detail": f"Série inconnue pour la vue détaillée : {series_key}",
+                "valid_keys": list(mld.PANEL),
+            },
+        )
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {"source": "none", "data": None, "unavailable_reason": "fred_key_missing"}
+
+    spec = mx.spec_for(key)
+    cache = request.app.state.cache
+    cache_key = Cache.build_key("fred", "level_detail", LEVEL_DETAIL_CACHE_VERSION, key)
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return {"source": mld.SOURCE, "data": cached, "cached": True}
+
+    reads: dict[str, tuple[str, str]] = {"main": (spec.series_id, mx.ttl_key_for(spec))}  # type: ignore[union-attr]
+    if key in mld.CURVE_SPREADS:
+        reads["usrec"] = (mld.RECESSION_SERIES, "macro_monthly")
+    if key in mld.LONG_MONTHLY:
+        reads["monthly"] = (mld.LONG_MONTHLY[key], "macro_monthly")
+    if key == mld.APPROX_REAL_KEY:
+        reads["gs10"] = (mld.APPROX_REAL_SERIES[0], "macro_monthly")
+        reads["cpi"] = (mld.APPROX_REAL_SERIES[1], "macro_monthly")
+    started = time.monotonic()
+    results = await asyncio.gather(
+        *(
+            fred.get_series_history(sid, last_n=FRED_MAX_LIMIT, ttl_key=ttl)  # type: ignore[union-attr]
+            for sid, ttl in reads.values()
+        ),
+        return_exceptions=True,
+    )
+    histories: dict[str, list[tuple[date, float]] | None] = {}
+    for name, res in zip(reads, results):
+        if isinstance(res, BaseException):
+            logger.warning("macro/us/series/%s/detail %s : %s", key, name, type(res).__name__)
+            res = None
+        histories[name] = res
+    logger.info(
+        "macro/us/series/%s/detail en %.0fms, %d lectures",
+        key, (time.monotonic() - started) * 1000, len(reads),
+    )
+    if not histories["main"]:
+        return {"source": "none", "data": None, "unavailable_reason": "source_unavailable"}
+
+    data = mld.build(
+        key,
+        spec,  # type: ignore[arg-type]
+        FredClient.LABELS[key],
+        histories["main"],
+        usrec=histories.get("usrec"),
+        monthly=histories.get("monthly"),
+        gs10=histories.get("gs10"),
+        cpi=histories.get("cpi"),
+    )
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "empty_series"}
+    if mld.is_complete(data):
+        await cache.set(cache_key, data, CACHE_TTL[mx.ttl_key_for(spec)])  # type: ignore[arg-type]
+    return {"source": mld.SOURCE, "data": data, "cached": False}
 
 
 @router.get("/eu/dashboard")

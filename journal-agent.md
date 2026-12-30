@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~08:25 UTC — pilote local (Sonnet) : R125, brouillon de la charte d'investissement → PR #1517, ticket #1516
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5c (back) mais F185 est `PRÊT` ; R85 exige `railway run`, R135 est `EN COURS` en session locale : R125 prise (aucun code, un document).
+- **Fait** : `docs/parallele/P11-charte.md` ; 11 règles déjà en vigueur recopiées avec leur test (20 % par ligne, 40 % par secteur, frais 1 %, stop −15 %, conviction 1 à 5, veto du poste risque, limites en lecture seule), 9 cases laissées vides, un écart d'horizon (3 à 10 ans contre le plafond de 5 ans du journal). Ticket `arbitrage` `#1516`.
+- **Vérifié** : les valeurs relues dans `fund_limits.py` et `fund_journal.py`, les fichiers de test cités existent ; CI verte (pytest, état).
+- **Suite** : PR `#1517` à fusionner par le pilote ; la charte n'est PAS en vigueur sans la réponse de Daoudi au `#1516`. F185 (front) au prochain tour, puis R126.
+
 ## 2026-12-30 ~07:20 UTC — pilote local (Opus) : R89-5c, la courbe zone euro en détail → PR #1515
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F184 (front) → back : R85 exige `railway run` (interdit ici), donc R89-5c.

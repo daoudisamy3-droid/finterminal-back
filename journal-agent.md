@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~07:20 UTC — pilote local (Opus) : R89-5c, la courbe zone euro en détail → PR #1515
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F184 (front) → back : R85 exige `railway run` (interdit ici), donc R89-5c.
+- **Fait** : `GET /macro/eu/curve/{variante}/{clé}/detail` + `macro_eu_curve_detail` (161 outils) ; 26 vues (11 maturités + 2 écarts × 2 variantes), points, un rang, épisodes sans récession. File : R89-5c `LIVRÉ`, F186 ouverte.
+- **Mesuré** : rejoué sur l'export BCE des 22 séries, 0 écart au gel sur 26 vues, 40 944 o au plus lourd.
+- **Suite** : F185 (alternance → front) ; après déploiement, relire `macro_eu_curve_detail("aaa","10Y")` (rang 72,69).
+
 ## 2026-12-30 ~06:45 UTC — pilote local (Opus) : F184 marquée livrée (front#355) et F185 ouverte → PR #1514
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. front#355 fusionnée à 06:31 UTC.

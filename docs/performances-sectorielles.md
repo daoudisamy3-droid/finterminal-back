@@ -232,6 +232,59 @@ la Bourse de Tokyo ; `XJPX` est le code de l'opérateur), yens. Le même job
   pages de 250 (Industrie : 149 ko). Sans ces paramètres, la réponse REST
   est celle d'avant.
 
+## P30 étape 2 — Australie, le même calcul sur l'ASX (2026-12-30)
+
+`market=au` : même route, mêmes outils, même forme de réponse que Tokyo ;
+place Yahoo `ASX`, calendrier `XASX`, dollars australiens. Le même job
+(`sector_markets`, cron `15 18 * * 1-5` inchangé) capture l'ASX après Tokyo.
+
+- **Pagination mesurée le 30/12 à 12:50 UTC** : 1 709 lignes, **13 appels**
+  séquentiels de 250 (Matériaux 714 lignes en 3 pages, le reste en 1). Aucun
+  seuil de capitalisation.
+- **Comptes** : **1 533 retenues** ; 127 émetteurs étrangers
+  (`foreign_domicile`, 17,8 % de la capitalisation listée, dont 45 sociétés
+  néo-zélandaises et les CDI de Newmont, Glencore, Block, ResMed, Amcor, News
+  Corp, James Hardie, Alcoa), 34 inconnues de `universe` (titres hybrides des
+  banques, fonds cotés récents), 8 sans domicile ni ISIN AU (cinq
+  obligations d'État `GSBxxx`/`GSIQ30`, deux titres de dette ou hybrides
+  NFNG et NACGA, Jacaranda), 7 catégories d'actions (hybrides CBA, NAB,
+  Westpac, Macquarie, BOQ, Ramsay connus de `universe` sous le nom de
+  l'émetteur), 0 hors dollar australien ; 15 retenues sans domicile mais ISIN
+  AU (`attached_by_isin`), 6 sans capitalisation.
+- **Dollars, pas cents** : cours et capitalisation en `AUD` sur les 1 709
+  lignes (BHP : 58,33 AUD le titre, 5,08 Md d'actions). `price_unit_changed`
+  reste la garde si Yahoo changeait d'unité entre deux captures.
+- **CDI d'étrangères** : ISIN AU, domicile étranger dans FinanceDatabase ;
+  la règle du domicile les écarte, comme à Londres et à Tokyo.
+- **Nouvelle-Zélande** : 45 sociétés (Fisher & Paykel Healthcare, Xero,
+  Auckland Airport, Meridian, Infratil…) écartées comme étrangères. Variante
+  MESURÉE, non appliquée : la règle « cotation d'origine » de Xetra
+  rattacherait 48 émetteurs étrangers sans autre cotation dans `universe`
+  (15,6 Md AUD, BSP Financial 4,0 Md en tête) ; Xero n'en est pas, sa ligne de
+  Francfort (0XE.F) comptant comme cotation dans un pays tiers.
+- **Rio Tinto Limited** (RIO.AX, domicile Australie, ISIN AU000000RIO1) compte
+  en Australie. Yahoo lui sert la capitalisation du **groupe** (240 Md AUD =
+  cours × 1,63 Md d'actions implicites), alors que Limited a 371,75 M
+  d'actions (`sharesOutstanding`, lu le 30/12) : poids 26,4 % des Matériaux
+  servi, 7,6 % sur les seules actions de Limited (BHP passerait de 32,6 % à
+  41,0 %). Servi tel que Yahoo le donne, et dit dans `price_unit_note` ; la
+  même limite touche RIO.L à Londres.
+- **Premières sociétés** : BHP 32,6 % des Matériaux, Telstra **51,9 %** de la
+  Communication (`top_over_half`), Woodside 42,4 % de l'Énergie, CBA 27,2 % de
+  la Finance, Transurban 19,1 % de l'Industrie, WiseTech 24,6 % de la
+  Technologie, Woolworths 42,9 % de la Conso de base, Goodman 34,6 % de
+  l'Immobilier, Origin 49,3 % des Services aux collectivités, CSL 42,4 % de la
+  Santé, Wesfarmers 42,9 % de la Conso discrétionnaire.
+- **Séance** : l'ASX clôt à 16:00 heure de Sydney, 05:00 UTC l'été austral et
+  06:00 UTC l'hiver ; lue sur le jour UTC (`settle_tz`) comme Tokyo. Mais
+  l'ouverture suivante (10:00 Sydney) tombe à **23:00 UTC l'été austral** :
+  `settle_before_next_open` refuse la séance dès que la suivante a ouvert. Le
+  cron de 18:15 UTC convient.
+- **Euros** : fixing BCE `EXR.D.AUD.EUR.SP00.A`, convention de Londres ; le
+  fixing (14:15 CET) suit la clôture de Sydney.
+- **Plafond MCP** : le détail des Matériaux (676 sociétés) pèse 244 ko entier ;
+  l'outil `markets_sector_detail` en demande des pages de 250 (102 ko).
+
 ## Cotation d'origine : « cotée d'abord ici » compte pour le pays de la place (2026-12-28)
 
 Décision de Daoudi du 28/12 : les sociétés cotées d'abord à Xetra mais

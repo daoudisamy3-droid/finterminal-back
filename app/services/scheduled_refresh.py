@@ -1196,7 +1196,7 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
-    # --- Chaque séance de Paris, Xetra, Londres et Tokyo, les sociétés par secteur (P30 étape 2)
+    # --- Chaque séance de Paris, Xetra, Londres, Tokyo et l'ASX, les sociétés par secteur (P30 étape 2)
     "sector_markets": Job(
         name="sector_markets",
         dataset="sector_constituent_snapshot",
@@ -1208,12 +1208,12 @@ JOBS: dict[str, Job] = {
         # P30 : clé tirée du lot (300), aucun rang ni numéro de ligne n'y est.
         lock_key=_LOCK_BASE + 300,
         purpose=(
-            "La liste des sociétés de la place de Paris, de Xetra, de Londres "
-            "puis de Tokyo par secteur (écran Yahoo, onze appels en séquence à "
-            "Paris, douze à Xetra et à Londres, vingt et un à Tokyo), leur cours "
-            "et leur capitalisation au soir de la séance : la seule matière de la "
-            "performance sectorielle France, Allemagne, Royaume-Uni et Japon, "
-            "calculée sur ces captures."
+            "La liste des sociétés de la place de Paris, de Xetra, de Londres, "
+            "de Tokyo puis de l'ASX par secteur (écran Yahoo, onze appels en "
+            "séquence à Paris, douze à Xetra et à Londres, vingt et un à Tokyo, "
+            "treize à l'ASX), leur cours et leur capitalisation au soir de la "
+            "séance : la seule matière de la performance sectorielle France, "
+            "Allemagne, Royaume-Uni, Japon et Australie, calculée sur ces captures."
         ),
         notes=(
             (
@@ -1227,12 +1227,15 @@ JOBS: dict[str, Job] = {
                 "06:30 UTC, sans changement d'heure : à 18:15 UTC il est 03:15 le "
                 "lendemain à Tokyo, la séance se lit donc sur le jour UTC "
                 "(`settle_tz`), close depuis onze heures trois quarts, avant "
-                "l'ouverture suivante (00:00 UTC). Aucun autre job de la grille à "
+                "l'ouverture suivante (00:00 UTC). L'ASX clôt à 16:00 heure de "
+                "Sydney, 05:00 UTC l'été austral et 06:00 UTC l'hiver : même "
+                "lecture sur le jour UTC, jusqu'à l'ouverture suivante (23:00 UTC "
+                "l'été austral, `settle_before_next_open`). Aucun autre job de la grille à "
                 "cette minute (21:30, 22:00, 22:40, 23:00 et 23:30 sont prises)."
             ),
             (
                 "Un jour férié d'une place : le script lit son calendrier (XPAR, "
-                "XETR, XLON, XTKS), ne lit rien pour elle et passe à la suivante "
+                "XETR, XLON, XTKS, XASX), ne lit rien pour elle et passe à la suivante "
                 "(`no_settled_session`) ; Londres était fermée le 28/12/2026."
             ),
             (

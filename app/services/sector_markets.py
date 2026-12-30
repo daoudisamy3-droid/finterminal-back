@@ -48,9 +48,9 @@ from app.services.sector_performance import (
 )
 
 #: Marchés servis. `us` est la vue d'origine, servie par `sector_performance` ;
-#: `fr`, `de`, `uk` et `jp` (étape 2) sont un CALCUL sur les captures de la
-#: place de Paris, de Xetra, de Londres et de Tokyo.
-MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk", "jp")
+#: `fr`, `de`, `uk`, `jp` et `au` (étape 2) sont un CALCUL sur les captures de
+#: la place de Paris, de Xetra, de Londres, de Tokyo et de l'ASX.
+MARKETS: tuple[str, ...] = ("us", "world", "europe", "fr", "de", "uk", "jp", "au")
 
 MEASURED_ON = "2026-12-28"
 
@@ -300,10 +300,23 @@ def row_for(market: str, symbol: str) -> dict[str, Any] | None:
 def settled(market: str, now: datetime) -> date | None:
     """La séance du jour sur la place du marché, close depuis une heure (D146).
 
-    « Du jour » se lit à l'heure de la place, sauf `settle_tz` (Tokyo : UTC).
+    « Du jour » se lit à l'heure de la place, sauf `settle_tz` (Tokyo, ASX :
+    UTC). `settle_before_next_open` (ASX) : `None` dès que la séance suivante a
+    ouvert — 23:00 UTC l'été austral, avant minuit UTC.
     """
     m = COUNTRY[market] if market in COUNTRY else META[market]
-    return settled_evening(now, mic=m["calendar_mic"], tz=m.get("settle_tz", m["timezone"]))
+    day = settled_evening(now, mic=m["calendar_mic"], tz=m.get("settle_tz", m["timezone"]))
+    if day is None or not m.get("settle_before_next_open"):
+        return day
+    import exchange_calendars as xcals
+    import pandas as pd
+
+    try:
+        cal = xcals.get_calendar(m["calendar_mic"])
+        next_open = cal.session_open(cal.next_session(pd.Timestamp(day))).to_pydatetime()
+    except Exception:  # noqa: BLE001 — même repli que `settled_evening`
+        return None
+    return None if next_open <= now else day
 
 
 def root_fields(market: str) -> dict[str, Any]:
@@ -712,6 +725,82 @@ JP_FX: dict[str, Any] = {
 }
 
 
+# --- Étape 2, cinquième pays : l'Australie, place ASX (30/12/2026) -------------
+#
+# Mesure du 30/12 à 12:50 UTC sur l'écran Yahoo de la place `ASX` (13 appels en
+# séquence, 1 709 cotations, aucune coupe de capitalisation), rejouée contre
+# `universe` (FinanceDatabase `ASX.csv`, lu en production le 30/12). Faits
+# propres à l'ASX :
+#
+# - **dollars, pas cents** : cours et capitalisation en `AUD` sur les 1 709
+#   lignes (aucune ligne en cents) ; une ligne cotée dans une autre devise
+#   serait écartée et comptée (`currency_not_local`), et `price_unit_changed`
+#   reste la garde si Yahoo changeait d'unité entre deux captures ;
+# - **la séance se termine à 16:00 heure de Sydney** : 05:00 UTC l'été austral
+#   (AEDT), 06:00 UTC l'hiver (AEST). Comme Tokyo, elle se lit sur le jour UTC
+#   (`settle_tz`) ; mais l'ouverture suivante (10:00 Sydney) tombe à 23:00 UTC
+#   l'été, AVANT minuit UTC : passé cette heure le cours n'est plus la
+#   clôture, d'où `settle_before_next_open` ;
+# - **CDI d'étrangères** : Newmont, Block, ResMed, News Corp, Alcoa… cotent à
+#   l'ASX par des CDI à ISIN AU, domicile étranger : écartées et comptées
+#   (`foreign_domicile`), la règle du domicile s'applique telle quelle ;
+# - **Nouvelle-Zélande** : 45 sociétés néo-zélandaises (Fisher & Paykel
+#   Healthcare, Xero, Auckland Airport, Meridian…) : domicile étranger, donc
+#   écartées et comptées comme les autres ; la variante « cotation d'origine »
+#   (Allemagne) est MESURÉE, pas appliquée (question ouverte) ;
+# - **Rio Tinto Limited** (RIO.AX, domicile Australie) compte en Australie ;
+#   Yahoo lui sert la capitalisation du GROUPE (plc + Limited, 1,63 Md
+#   d'actions implicites) et non celle de Limited (371,75 M d'actions) :
+#   servie telle quelle, la limite est écrite dans la note de la place ;
+# - **le fixing BCE est arrêté APRÈS la clôture de Sydney** (14:15 CET contre
+#   06:00 ou 08:00 CET) : l'écart d'heure est assumé, comme à Tokyo.
+
+AU_VENUE = "ASX"
+AU_MIC = "XASX"
+AU_TZ = "Australia/Sydney"
+AU_DOMICILE = "Australia"
+AU_CURRENCY = "AUD"
+
+AU_EXCLUSION_REASONS: tuple[str, ...] = EXCLUSION_REASONS + (EXCLUDED_CURRENCY_NOT_LOCAL,)
+
+AU_META: dict[str, Any] = {
+    "market_label": "Australie",
+    "classification": "GICS",
+    "classification_note": FR_META["classification_note"],
+    "calendar_mic": AU_MIC,
+    "timezone": AU_TZ,
+    "settle_tz": "UTC",
+    "settle_before_next_open": True,
+    "venue": AU_VENUE,
+    "attachment_rule": (
+        "une société par ISIN, cotée à l'ASX (écran Yahoo, place ASX), comptée "
+        "pour l'Australie si son domicile (`universe.country`) est l'Australie ; "
+        "sociétés néo-zélandaises, CDI d'émetteurs étrangers (ISIN AU, domicile "
+        "étranger), sociétés du pays cotées dans une autre devise que le dollar "
+        "australien, domicile inconnu, lignes absentes de `universe` (dont les "
+        "titres hybrides des banques) et doublons : exclus et comptés ; domicile "
+        "absent mais ISIN AU : comptée (`attached_by_isin`)"
+    ),
+}
+
+#: La convention de change de la performance en euros (ASX) : celle de Londres.
+AU_FX: dict[str, Any] = {
+    "currency": "AUD",
+    "source": "ecb_reference_rate",
+    "series": "EXR.D.AUD.EUR.SP00.A",
+    "max_age_days": 5,
+    "convention": (
+        "performance en dollars australiens convertie en euros par le fixing de "
+        "référence BCE (dollars australiens pour un euro) : le dernier fixing "
+        "publié au plus tard à la séance de début, et le dernier au plus tard à "
+        "la séance de fin, chacun de moins de cinq jours ; valeur en euros = "
+        "(1 + valeur en dollars australiens) × taux de début / taux de fin − 1. "
+        "Le fixing est arrêté à 14:15 CET, après la clôture de l'ASX (16:00 "
+        "heure de Sydney, 06:00 ou 08:00 CET) : l'écart d'heure est assumé"
+    ),
+}
+
+
 #: Les pays servis par calcul : la place, son domicile, ses exceptions et les
 #: phrases qui nomment le pays. Un pays de plus = une entrée ici.
 COUNTRY: dict[str, dict[str, Any]] = {
@@ -809,6 +898,32 @@ COUNTRY: dict[str, dict[str, Any]] = {
             "Valeur en yens (`value`) et en euros (`value_eur`, fixing BCE, "
             "convention dans `fx_convention`) ; une société du pays cotée dans une "
             "autre devise est écartée et comptée (`currency_not_local`)"
+        ),
+    },
+    "au": {
+        **AU_META,
+        "domicile": AU_DOMICILE,
+        "isin_prefix": "AU",
+        "currency": AU_CURRENCY,
+        "exceptions": {},
+        "quote_currencies": ("AUD",),
+        "currency_reason": EXCLUDED_CURRENCY_NOT_LOCAL,
+        "exclusion_reasons": AU_EXCLUSION_REASONS,
+        "fx": AU_FX,
+        "price_unit_note": (
+            "`price`, `market_cap` et `market_cap_total` en AUD (dollars, pas "
+            "cents) ; RIO.AX porte la capitalisation du groupe Rio Tinto (plc + "
+            "Limited), telle que Yahoo la sert"
+        ),
+        "absent_reason": (
+            "aucune société retenue pour l'Australie dans ce secteur à cette séance"
+        ),
+        "currency_note": (
+            "cours et capitalisations en dollars australiens (AUD) à l'ASX, en "
+            "dollars et non en cents. Valeur en dollars australiens (`value`) et "
+            "en euros (`value_eur`, fixing BCE, convention dans `fx_convention`) ; "
+            "une société du pays cotée dans une autre devise est écartée et "
+            "comptée (`currency_not_local`)"
         ),
     },
 }
@@ -1628,6 +1743,9 @@ def build_fr_detail(
 
 
 __all__ = [
+    "AU_EXCLUSION_REASONS",
+    "AU_FX",
+    "AU_META",
     "COUNTRY",
     "CROWN_DEPENDENCIES",
     "DE_ATTACHMENT_EXCEPTIONS",

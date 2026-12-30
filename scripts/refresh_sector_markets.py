@@ -1,26 +1,29 @@
-"""Capture quotidienne des sociétés de Paris, de Xetra, de Londres et de Tokyo, secteur par secteur.
+"""Capture quotidienne des sociétés de Paris, de Xetra, de Londres, de Tokyo et de l'ASX, secteur par secteur.
 
-P30 étape 2 (France, Allemagne, Royaume-Uni, puis Japon). Sans IA, sans clé :
+P30 étape 2 (France, Allemagne, Royaume-Uni, Japon, puis Australie). Sans IA, sans clé :
 
     python -m scripts.refresh_sector_markets            # la séance close du jour
     python -m scripts.refresh_sector_markets --dry-run  # lit, n'écrit rien
     python -m scripts.refresh_sector_markets --market de  # une seule place
 
-UN SEUL job capture les quatre places, l'une après l'autre (Paris, Xetra,
-Londres, puis Tokyo) : chaque place a son calendrier (XPAR, XETR, XLON, XTKS),
-sa séance et son « tout ou rien ». Tokyo, close à 06:30 UTC, est lue à 18:15
-UTC sur sa séance du même jour UTC (`settle_tz`), avant l'ouverture suivante.
+UN SEUL job capture les cinq places, l'une après l'autre (Paris, Xetra,
+Londres, Tokyo, puis l'ASX) : chaque place a son calendrier (XPAR, XETR, XLON,
+XTKS, XASX), sa séance et son « tout ou rien ». Tokyo, close à 06:30 UTC, et
+l'ASX, close à 05:00 UTC l'été austral (06:00 l'hiver), sont lues à 18:15 UTC
+sur leur séance du même jour UTC (`settle_tz`), avant l'ouverture suivante
+(00:00 UTC à Tokyo ; 23:00 UTC l'été austral à l'ASX, `settle_before_next_open`).
 Une place illisible n'empêche pas l'autre d'être écrite ; le job sort alors en
 1, et le passage est rouge dans `scheduler_runs`.
 
 Planifié par `scheduled_refresh --job sector_markets` (cron proposé
 `15 18 * * 1-5`, après la clôture de Paris, de Xetra et de Londres dans les
-deux régimes d'heure ; Tokyo est close depuis 06:30 UTC).
+deux régimes d'heure ; Tokyo et l'ASX sont closes depuis le matin UTC).
 
-**Ce qu'il lit** : l'écran Yahoo de la place (`PAR`, `GER`, `LSE`, `JPX`), un appel par
+**Ce qu'il lit** : l'écran Yahoo de la place (`PAR`, `GER`, `LSE`, `JPX`, `ASX`), un appel par
 secteur (onze, plus une page par tranche de 250 lignes au-delà ; douze à Xetra,
 où l'industrie passe 250 lignes, douze à Londres, où la finance les passe,
-vingt et un à Tokyo, 3 772 lignes le 28/12), EN SÉQUENCE avec une pause
+vingt et un à Tokyo, 3 772 lignes le 28/12, treize à l'ASX, 1 709
+lignes le 30/12), EN SÉQUENCE avec une pause
 d'une seconde — le quota Yahoo est partagé avec les autres jobs. Puis
 `universe` (domicile, ISIN, industrie), en LECTURE seule.
 
@@ -220,7 +223,7 @@ async def run(
     pause: float = PAUSE_S,
     market: str = "fr",
 ) -> tuple[int, dict[str, Any]]:
-    """Une place (`fr` : Paris, `de` : Xetra, `uk` : Londres, `jp` : Tokyo) pour sa séance close du jour."""
+    """Une place (`fr` : Paris, `de` : Xetra, `uk` : Londres, `jp` : Tokyo, `au` : ASX) pour sa séance close du jour."""
     session_date = M.settled(market, now)
     if session_date is None:
         return EXIT_OK, {"written": False, "reason": "no_settled_session",
@@ -298,7 +301,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="lit, n'écrit rien")
     parser.add_argument("--market", choices=MARKETS, action="append",
-                        help="une place (fr, de, uk, jp) ; défaut : toutes")
+                        help="une place (fr, de, uk, jp, au) ; défaut : toutes")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     logging.basicConfig(

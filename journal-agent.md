@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~20:00 UTC — pilote local (Opus) : D306, le pilote de fusion recalcule les compteurs → PR #1534
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` ; R85 et R119-3 : Railway ; D296-a2 après le 03/01. Prise : la dette ouverte D306 (D301 attend une décision, D302 la clé EIA).
+- **Trouvé** : `lots_livres`, `lots_total`, `dettes_ouvertes` se comptent sur le JSON lui-même ; le temporaire de Git suffit, ni hook ni pilote externe. Recalcul de ces trois valeurs dans le pilote de fusion ; feuilles laissées à `--check`.
+- **Mesuré** (vraies fusions Git, dépôt jetable) : deux lots ajoutés → Git fusionne SANS conflit sur 3, vérité 4 ; 4 et 2 dettes → D289 gardait 4, vérité 3. Rouges avant, verts après. En route : un fichier CRLF ressortait LF du pilote (`read_text`), corrigé.
+- **Clone du pilote** : le pilote de fusion n'y était pas enregistré (`--verifier` 2) ; enregistré, 0.
+- **Suite** : la file n'a plus de ligne faisable ici sans Railway ou sans décision (D301 : étiquette des soldes SLOOS ; D302 : clé EIA ; D304 (3) : plafond Yahoo, à mesurer).
+
 ## 2026-12-30 ~19:55 UTC — pilote local (Opus) : D305 (fin), un second couplage entre fichiers → PR #1533
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Lignes `PRÊT` toutes hors de ce mode (R85, R119-3 : Railway ; le reste en dépend ; D296-a2 après le 03/01). Prise : la suite de D305.

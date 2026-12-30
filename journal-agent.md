@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~11:05 UTC — pilote local (Opus) : R119-1, l'entrepôt de prix écrit et lu → PR #1520
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F185 (front) → ligne back. R85 sautée : sa clé se lit par `railway run`, hors de ce mode. Prise : R119.
+- **Découpage** (écrit dans la file) : R119-1 le code, R119-2 route et outil MCP, R119-3 volume et premier remplissage (opération Railway), R119-4 euros et filtres.
+- **Fait** : #1520 — module `entrepot_prix` (lots avec reprise, compactage place/année, `universe_returns` par DuckDB) et script de remplissage. Sur la collecte réelle de R118 : REGN +69,22 %, SNDK −66,19 % avec drapeau `division`, 2 + 1 + 1 = 4. Page de 400 lignes : 159 330 o → `LIMIT_MAX = 400`, listes d'exclus bornées à 500. `duckdb==2.0.1` (+1 paquet).
+- **Trouvé** : un volume Railway ne s'attache qu'à un service → c'est celui de l'API qui le porte et qui se remplit ; la mise à jour quotidienne reste à décider (écrit dans R119-3).
+- **Suite** : R119-2 (route + outil, compteurs `list_tools()`), après la ligne front F186 selon l'alternance.
+
 ## 2026-12-30 ~09:55 UTC — pilote local (Opus) : réponses à #1467 et #1441, F185 inscrite LIVRÉ → PR #1519
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. front#356 (F185) fusionnée à 09:27 UTC, ligne encore `PRÊT` sur `main`. Neuf : Daoudi a répondu « oui » à `#1467` (09:03) et « Non » à `#1441` (09:02).

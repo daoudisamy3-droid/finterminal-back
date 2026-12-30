@@ -298,9 +298,11 @@ def test_route_years_par_defaut(client: Any):
 @pytest.mark.parametrize("query", [
     "", "?date=15/03/2022", "?date=2022-03-15&years=0",
     f"?date=2022-03-15&years={xbrl_pit.MAX_YEARS + 1}",
-    f"?date={(date.today() + timedelta(days=1)).isoformat()}",
+    "?date=DEMAIN",
 ])
 def test_route_refuse_en_422(client: Any, query: str):
+    # La date de demain se calcule à l'EXÉCUTION, jamais à la collecte.
+    query = query.replace("DEMAIN", (date.today() + timedelta(days=1)).isoformat())
     assert client.get(f"/api/v1/ticker/RIO/fundamentals/as-of{query}").status_code == 422
     assert client.fake.seen == []
 

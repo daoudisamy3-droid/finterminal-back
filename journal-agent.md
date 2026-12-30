@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~22:55 UTC — pilote local (Opus) : F188, Financiers › À une date → front#362
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; `#1516` sans réponse neuve, laissé ouvert. Alternance : dernière livrée back → F188.
+- **Fait** : vue « À une date » (`/actions/:s/financiers/a-une-date?date=`) sur `/fundamentals/as-of` ; fixture de la vraie route (SEC réelle : RIO 2022, EOG 2024, TTAN 2024, RIO 2018, 404, 422), recoupée au MCP de production.
+- **Mesuré** : RIO au 15/03/2022, 89 chiffres connus, 4 corrigés (résultat 21 094 → 21 115 M $) ; exercice écrit par ligne (passif courant 2017, actions EOG 2012) ; montants en millions pour ne pas perdre 8 258 contre 8 236 M $.
+- **Vérifié** : build, 140 `check:*` et smoke (107 pages) en code 0 ; `check:unit` rouge une fois sur `shell.test.jsx` (délai sous charge), vert seul puis au second passage complet.
+- **Suite** : après la fusion de front#362, une PR back passe F188 `LIVRÉ` (`front#362`) ; puis D304-3 (Phase 0 du plafond Yahoo).
+
 ## 2026-12-30 ~21:50 UTC — pilote local (Opus) : la file complétée, F188 et D304-3 → PR #1539 (verte)
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; `#1516` sans réponse neuve depuis le « oui », laissé ouvert.

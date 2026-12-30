@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~04:15 UTC — pilote local (Sonnet) : F183 passée LIVRÉ → PR #1511
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; front#354 trouvée fusionnée (03:58 UTC), la file disait encore `PRÊT`. `#1441` et `#1467` sans réponse.
+- **Fait** : PR back #1511, deux fichiers de suivi (`chantiers.md`, `etat-chantiers.json`), compteur lots 639 → 640, `--check` vert. CI : `etat` verte, `pytest` sautée (aucun code).
+- **Suite** : alternance → back, R89-5 (Phase 0, autres séries macro et courbe zone euro).
+
 ## 2026-12-30 ~03:55 UTC — pilote local (Opus) : F183, l'écran du taux en détail → PR front#354
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back et front), `#1441` et `#1467` sans réponse. Dernière livrée R89-4b (back) → front : F183. R135 `EN COURS` en session locale, non touchée.

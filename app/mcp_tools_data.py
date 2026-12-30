@@ -123,8 +123,9 @@ RevisionSeriesKey = Literal[
     "NONFARM_PAYROLLS", "GDP", "UNEMPLOYMENT", "CPI", "RETAIL_SALES",
     "INDUSTRIAL_PRODUCTION",
 ]
-# Panel de `/macro/us/series/{clé}/detail` (R89-4b, les 37 séries mesurées par
-# R89-4), dans l'ordre des groupes ; un test le compare à `macro_level_detail.PANEL`.
+# Panel de `/macro/us/series/{clé}/detail` (R89-4b : les 37 taux mesurés par
+# R89-4 ; R89-5b : les 40 niveaux mesurés par R89-5), dans l'ordre des groupes ;
+# un test le compare à `macro_level_detail.PANEL`.
 LevelDetailKey = Literal[
     "TREASURY_1M", "TREASURY_3M", "TREASURY_6M", "TREASURY_1Y", "TREASURY_2Y",
     "TREASURY_3Y", "TREASURY_5Y", "TREASURY_7Y", "TREASURY_10Y", "TREASURY_20Y",
@@ -135,6 +136,19 @@ LevelDetailKey = Literal[
     "IG_OAS", "BBB_OAS", "HIGH_YIELD_SPREAD", "CCC_OAS", "EM_CORP_OAS",
     "EURO_HY_OAS", "MOODYS_AAA", "MOODYS_BAA", "AAA_SPREAD_10Y",
     "BAA_SPREAD_10Y", "SLOOS_CI_LARGE", "SLOOS_CI_SMALL",
+    "FED_BALANCE_SHEET", "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "RRP_ON", "RESERVES",
+    "SAHM_RULE", "RECESSION_PROBABILITY", "INITIAL_CLAIMS", "CONTINUING_CLAIMS",
+    "NONFARM_PAYROLLS", "JOB_OPENINGS", "QUITS_RATE", "INDUSTRIAL_PRODUCTION",
+    "CAPACITY_UTILIZATION", "CORE_CAPEX_ORDERS", "CONSUMER_SENTIMENT",
+    "OECD_LEADING_INDICATOR",
+    "NFCI", "ANFCI", "STLFSI", "VIX",
+    "CORPORATE_PROFITS_AFTER_TAX", "CORPORATE_PROFITS_ADJUSTED",
+    "POLICY_UNCERTAINTY_DAILY", "POLICY_UNCERTAINTY", "POLICY_UNCERTAINTY_NEWS",
+    "POLICY_UNCERTAINTY_CATEGORICAL", "GLOBAL_UNCERTAINTY_GDP",
+    "GLOBAL_UNCERTAINTY_PPP",
+    "EPU_TRADE", "EPU_MONETARY", "EPU_FISCAL", "EPU_SOVEREIGN_DEBT", "EPU_FINREG",
+    "EPU_REGULATION", "EPU_HEALTHCARE", "EPU_GOVT_SPENDING",
+    "EPU_NATIONAL_SECURITY", "EPU_TAXES", "EPU_ENTITLEMENTS",
 ]
 
 
@@ -1487,23 +1501,45 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def macro_us_series_detail(series_key: LevelDetailKey) -> dict[str, Any]:
-        """Un taux, un taux réel ou un écart de crédit en détail, sur tout son historique FRED.
+        """Une série macro US en détail (taux, emploi, liquidité, stress, profits, incertitude), sur tout son historique FRED.
 
-        Le pas suivant après `macro_us_series`, pour une des 37 séries des
-        groupes `rates`, `real_rates` et `credit` de `macro_us_extended`. Un
-        taux est un NIVEAU, pas un prix : **toute variation est servie en
-        points** (`change_unit`), jamais en % — 13 de ces séries passent à
-        zéro ou dessous (mesuré). Pas de « baisse depuis le plus haut ».
+        Le pas suivant après `macro_us_series` / `macro_us_extended`, pour
+        77 séries : les 37 des groupes `rates`, `real_rates` et `credit`, et
+        les 40 de `liquidity`, `cycle` (sans l'indicateur NBER, un 0/1),
+        `stress`, `profits`, `uncertainty` et `uncertainty_topics`. Pas les
+        matières premières (des prix : `markets_commodity_detail`).
+
+        Un taux est un NIVEAU, pas un prix : **sa variation est servie en
+        points**, jamais en % — 13 de ces séries passent à zéro ou dessous
+        (mesuré). Pas de « baisse depuis le plus haut ». Les autres séries :
+        variation dans leur unité (`change_unit` : personnes, millions de
+        dollars, points d'indice…), et `change_pct` à côté seulement si toute
+        l'histoire est strictement positive ; sinon
+        `change_pct_unavailable_reason` le dit (ON RRP, incertitudes « dette
+        souveraine » et « réglementation financière » : des zéros réels).
 
         `points` : l'historique entier, à la semaine pour une quotidienne
         (dernière séance de chaque semaine, `sampling`), natif sinon. `gaps`
         nomme les trous (20 ans : 1986-12-31 → 1993-10-01), jamais comblés.
         `changes` : 1 et 3 mois, 1, 5 et 10 ans, chacune avec sa valeur et sa
         date de départ (`null` si l'histoire est plus courte). `extremes` :
-        plus haut et plus bas datés. `percentile` : **deux rangs** de la
-        dernière valeur, depuis l'origine et sur dix ans, chacun avec sa base
-        — le 10 ans était au 46,7ᵉ centile depuis 1962 et au 98,8ᵉ sur dix ans
-        le 2026-12-30 : les deux disent vrai, un seul tromperait.
+        plus haut et plus bas datés. `percentile` (règle dans
+        `percentile_rule`) : pour un taux, **deux rangs** de la dernière
+        valeur, depuis l'origine et sur dix ans, chacun avec sa base — le
+        10 ans était au 46,7ᵉ centile depuis 1962 et au 98,8ᵉ sur dix ans le
+        2026-12-30 : les deux disent vrai, un seul tromperait. Pour les autres,
+        un seul rang sur tout l'historique (4 sur 41 seulement changent de
+        25 points selon la fenêtre) ; et `null` pour 7 séries de tendance
+        (emplois, production industrielle, profits, incertitude presse et
+        mondiale), presque toujours au-dessus de 90 % de leur passé.
+        `missing_values` : les dates que FRED liste sans valeur, jamais
+        comblées.
+
+        `revisions` (emplois, offres d'emploi, démissions, production
+        industrielle, utilisation des capacités, deux profits) : date de
+        première publication de la dernière valeur et nombre de valeurs
+        publiées pour elle (ALFRED), et la révision mesurée sur 2025 — pour les
+        emplois, une révision médiane de 4,41 fois la variation d'un mois.
 
         `episodes_below_zero` (les deux écarts de courbe seulement) : suites
         sous zéro fusionnées à 20 séances, à partir de 20 séances, avec le
@@ -1518,7 +1554,8 @@ def register(server: FastMCP) -> None:
 
         Séries ICE BofA (`*_OAS`, `HIGH_YIELD_SPREAD`) : trois ans
         d'historique seulement (licence ICE) — `first_date` dit le vrai
-        début. 70 Ko au plus lourd (le 10 ans). Clé FRED absente :
+        début. 80 Ko au plus lourd (demandeurs d'allocations en cours,
+        hebdomadaire depuis 1967 ; le 10 ans : 71 Ko). Clé FRED absente :
         `source: "none"`, `unavailable_reason: "fred_key_missing"`.
         AUCUN VERDICT : des niveaux, des rangs et des dates.
         """

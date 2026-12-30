@@ -65,6 +65,31 @@ SYNTHETIC: dict[str, list[tuple[date, float]]] = {
     "BAMLC0A0CM": _wave(_business_days(date(2023, 12, 31), END), 1.0, 0.2, 50.0),
     "DRTSCILM": [(d, round(10 * math.sin(i / 5), 1)) for i, d in
                  enumerate(_months(date(1990, 4, 1), date(2026, 10, 1))[::3])],
+    # R89-5b — des niveaux. Emplois : une tendance qui croît, en milliers.
+    "PAYEMS": [(d, 30_000.0 + 120.0 * i) for i, d in
+               enumerate(_months(date(1939, 1, 1), date(2026, 11, 1)))],
+    # ON RRP : des dates sans valeur (« . ») et un zéro réel.
+    "RRPONTSYD": [(d, None if i % 3 == 0 else (0.0 if i == 4000 else round(1.0 + i / 10, 3)))
+                  for i, d in enumerate(_business_days(date(2003, 2, 7), END))],
+    # Inscriptions au chômage, hebdomadaires depuis 1967, toujours positives.
+    "ICSA": [(date(1967, 1, 7) + timedelta(weeks=i), round(300_000 + 50_000 * math.sin(i / 40), -3))
+             for i in range(3129)],
+    # Conditions financières, centrées sur zéro : `rate_like`.
+    "NFCI": [(date(1971, 1, 8) + timedelta(weeks=i), round(0.5 * math.sin(i / 60), 3))
+             for i in range(2920)],
+    # Confiance du Michigan : par trimestre avant 1978, des mois sans valeur.
+    "UMCSENT": [(d, None if d.year < 1978 and d.month % 3 != 2 else 80.0 + (i % 17))
+                for i, d in enumerate(_months(date(1952, 11, 1), date(2026, 11, 1)))],
+}
+
+#: Lignes ALFRED de la dernière valeur (2026-11-01) : publiée, puis révisée.
+ALFRED: dict[str, list[dict[str, str]]] = {
+    "PAYEMS": [
+        {"realtime_start": "2026-12-04", "realtime_end": "2026-12-19",
+         "date": "2026-11-01", "value": "156400"},
+        {"realtime_start": "2026-12-20", "realtime_end": "9999-12-31",
+         "date": "2026-11-01", "value": "156480"},
+    ],
 }
 
 
@@ -76,11 +101,15 @@ class FredReplay:
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
         sid = request.url.params["series_id"]
-        if sid in self.fail:
+        realtime = "realtime_start" in request.url.params
+        if sid in self.fail or (realtime and f"{sid}@alfred" in self.fail):
             return httpx.Response(500, json={})
+        if realtime:
+            rows = ALFRED[sid]
+            return httpx.Response(200, json={"count": len(rows), "observations": rows})
         obs = [
             {"realtime_start": "2026-12-30", "realtime_end": "2026-12-30",
-             "date": d.isoformat(), "value": str(v)}
+             "date": d.isoformat(), "value": "." if v is None else str(v)}
             for d, v in SYNTHETIC[sid]
         ]
         obs.sort(key=lambda o: o["date"], reverse=True)
@@ -123,11 +152,14 @@ def path(key: str) -> str:
 # --- le panel ----------------------------------------------------------------
 
 
-def test_the_panel_is_the_37_keys_measured_by_r89_4_and_the_mcp_schema_says_so():
+def test_the_panel_is_the_37_rates_then_the_40_levels_and_the_mcp_schema_says_so():
+    """R89-5b ajoute les 40 niveaux mesurés par R89-5 APRÈS les 37 taux."""
     from app.mcp_tools_data import LevelDetailKey
 
-    assert len(mld.PANEL) == 37
-    assert mld.PANEL == (*GROUPS["rates"], *GROUPS["real_rates"], *GROUPS["credit"])
+    assert len(mld.RATES_PANEL) == 37
+    assert mld.RATES_PANEL == (*GROUPS["rates"], *GROUPS["real_rates"], *GROUPS["credit"])
+    assert len(mld.LEVELS_PANEL) == 40 and "NBER_RECESSION" not in mld.LEVELS_PANEL
+    assert mld.PANEL == mld.RATES_PANEL + mld.LEVELS_PANEL
     assert typing.get_args(LevelDetailKey) == mld.PANEL
     assert all(spec_for(k) is not None for k in mld.PANEL)
 
@@ -293,6 +325,11 @@ def test_the_ten_year_reads_its_daily_history_and_its_monthly_average_whole():
     assert data["monthly_long"]["first_month"] == "1953-04"
     assert data["monthly_long"]["months"] == 105
     assert data["percentile"]["last_10y"] is not None
+    # Ce que R89-5b ajoute ne change rien à un taux : points, deux rangs, pas de %.
+    assert data["percentile_rule"] == "two_windows"
+    assert data["change_pct_unavailable_reason"] == "rate_like"
+    assert "change_pct" not in data["changes"]["1y"]
+    assert data["revisions"] is None and data["missing_values"]["count"] == 0
 
 
 def test_a_curve_spread_reads_the_nber_recessions_too():
@@ -363,6 +400,130 @@ def test_the_computed_payload_is_cached_at_the_ttl_of_its_frequency():
 def test_the_heaviest_view_stays_under_the_phase_0_ceiling():
     """C6 : 70 074 octets mesurés sur le vrai 10 ans, plafond 102 400."""
     body = make_app(FredReplay()).get(path("TREASURY_10Y")).json()
+    assert len(json.dumps(body, separators=(",", ":"), ensure_ascii=False)) < 102_400
+
+
+# --- R89-5b : les autres séries, des niveaux ----------------------------------
+
+
+def test_a_level_change_is_served_in_its_unit_and_in_percent_beside():
+    """C1 de R89-5 : 200 → 220 est +20 dans l'unité, et +10 %."""
+    rows = [(date(2025, 11, 1), 200.0), (date(2026, 11, 1), 220.0)]
+    one_year = mld.changes_in_points(rows, with_pct=True)["1y"]
+    assert one_year == {"from_date": "2025-11-01", "from_value": 200.0,
+                        "change": 20.0, "change_pct": 10.0}
+
+
+def test_a_series_touching_zero_gets_no_percent_and_says_why():
+    """ON RRP à 0,0 le 2019-11-25 : un % depuis zéro n'existe pas."""
+    level = spec_for("RRP_ON")
+    assert mld.pct_unavailable_reason(level, [(date(2019, 11, 25), 0.0), (date(2026, 1, 2), 5.0)]) \
+        == "history_not_strictly_positive"
+    assert mld.pct_unavailable_reason(level, [(date(2019, 11, 25), 0.1)]) is None
+    assert mld.pct_unavailable_reason(spec_for("NFCI"), [(date(2020, 1, 3), 1.0)]) == "rate_like"
+
+
+def test_the_rank_rule_follows_the_two_phase_0():
+    """Deux rangs pour un taux (R89-4), un seul pour un niveau, aucun pour une tendance (R89-5)."""
+    assert mld.rank_rule("TREASURY_10Y") == "two_windows"
+    assert mld.rank_rule("VIX") == "full_history"
+    assert mld.rank_rule("NONFARM_PAYROLLS") == "trend_series"
+    assert mld.TREND_SERIES <= set(mld.LEVELS_PANEL) and len(mld.TREND_SERIES) == 7
+    # Le bilan de la Fed n'en est pas : 8 fins d'année sur 10 sous le 90ᵉ.
+    assert "FED_BALANCE_SHEET" not in mld.TREND_SERIES
+
+
+def test_the_revised_series_are_the_seven_above_the_threshold():
+    """C3 de R89-5 : rapport ≥ 0,25 ; inscriptions, commandes et Michigan en dessous."""
+    assert set(mld.REVISIONS_MEASURED) == {
+        "NONFARM_PAYROLLS", "CAPACITY_UTILIZATION", "JOB_OPENINGS",
+        "INDUSTRIAL_PRODUCTION", "QUITS_RATE", "CORPORATE_PROFITS_ADJUSTED",
+        "CORPORATE_PROFITS_AFTER_TAX",
+    }
+    assert all(m["ratio"] >= 0.25 for m in mld.REVISIONS_MEASURED.values())
+    assert set(mld.REVISIONS_MEASURED) <= set(mld.LEVELS_PANEL)
+
+
+def test_the_first_publication_is_the_earliest_vintage_of_the_last_value():
+    rows = [
+        {"date": "2026-10-01", "realtime_start": "2026-11-06", "value": "1"},
+        {"date": "2026-11-01", "realtime_start": "2026-12-20", "value": "3"},
+        {"date": "2026-11-01", "realtime_start": "2026-12-04", "value": "2"},
+    ]
+    assert mld.first_publication(rows, date(2026, 11, 1)) == {
+        "first_published": "2026-12-04", "published_values": 2,
+    }
+    assert mld.first_publication(rows, date(2026, 12, 1)) == {
+        "unavailable_reason": "no_vintage_for_last_value",
+    }
+
+
+def test_payrolls_serve_a_percent_no_rank_and_the_first_publication():
+    replay = FredReplay()
+    data = make_app(replay).get(path("NONFARM_PAYROLLS")).json()["data"]
+    assert replay.ids() == ["PAYEMS", "PAYEMS"]
+    [alfred] = [r for r in replay.requests if "realtime_start" in r.url.params]
+    assert alfred.url.params["realtime_start"] == "2026-11-01"
+    assert alfred.url.params["observation_start"] == "2026-11-01"
+    assert data["change_unit"] == "thousands_persons"
+    assert data["change_pct_unavailable_reason"] is None
+    assert data["changes"]["1y"]["change"] == 1440.0
+    assert data["changes"]["1y"]["change_pct"] == round((156_480 / 155_040 - 1) * 100, 2)
+    assert data["percentile_rule"] == "trend_series" and data["percentile"] is None
+    assert "Aucun rang" in data["percentile_note"]
+    revs = data["revisions"]
+    assert revs["last_value"] == {"first_published": "2026-12-04", "published_values": 2}
+    assert revs["measured"]["ratio"] == 4.41
+    assert revs["measured"]["vintages"] == ["2025-12-30", "2026-12-29"]
+    assert data["sampling"] == "native" and data["episodes_below_zero"] is None
+
+
+def test_the_on_rrp_names_its_dates_without_value_and_has_no_percent():
+    data = make_app(FredReplay()).get(path("RRP_ON")).json()["data"]
+    raw = SYNTHETIC["RRPONTSYD"]
+    assert data["missing_values"]["count"] == sum(v is None for _, v in raw)
+    assert data["values"] == sum(v is not None for _, v in raw)
+    assert data["change_unit"] == "billions_usd"
+    assert data["change_pct_unavailable_reason"] == "history_not_strictly_positive"
+    assert all("change_pct" not in c for c in data["changes"].values() if c)
+    assert data["percentile_rule"] == "full_history"
+    assert set(data["percentile"]) == {"full"}
+    assert data["revisions"] is None and data["sampling"] == "weekly_last"
+
+
+def test_the_michigan_gaps_before_1978_are_named_not_filled():
+    data = make_app(FredReplay()).get(path("CONSUMER_SENTIMENT")).json()["data"]
+    assert data["missing_values"]["count"] > 0
+    assert data["gaps"] and all(g["to"] < "1978-03-01" for g in data["gaps"])
+    assert data["revisions"] is None  # rapport 0,00 : sous le seuil
+
+
+def test_a_rate_like_level_is_served_in_its_points_with_one_rank():
+    data = make_app(FredReplay()).get(path("NFCI")).json()["data"]
+    assert data["change_unit"] == "index"
+    assert data["change_pct_unavailable_reason"] == "rate_like"
+    assert data["percentile_rule"] == "full_history" and set(data["percentile"]) == {"full"}
+
+
+def test_a_mute_alfred_read_is_named_and_never_cached():
+    cache = MemoryCache()
+    tc = make_app(FredReplay(fail={"PAYEMS@alfred"}), cache=cache)
+    body = tc.get(path("NONFARM_PAYROLLS")).json()
+    assert body["source"] == "fred"
+    assert body["data"]["revisions"]["last_value"] == {"unavailable_reason": "fred_unavailable"}
+    assert body["data"]["revisions"]["measured"]["ratio"] == 4.41
+    assert not any("LEVEL_DETAIL" in k for k in cache.store)
+
+
+def test_the_nber_indicator_is_not_a_level_view():
+    replay = FredReplay()
+    assert make_app(replay).get(path("NBER_RECESSION")).status_code == 422
+    assert replay.requests == []
+
+
+def test_the_heaviest_level_stays_under_the_phase_0_ceiling():
+    """C5 de R89-5 : 78 833 octets mesurés (demandeurs en cours), plafond 102 400."""
+    body = make_app(FredReplay()).get(path("INITIAL_CLAIMS")).json()
     assert len(json.dumps(body, separators=(",", ":"), ensure_ascii=False)) < 102_400
 
 

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~15:50 UTC — pilote local (Opus) : R121-2, le journal des verdicts → PR #1527
+
+- **Entrée** : ni `PAUSE` ni verrou, #1525 fusionnée, aucune PR ouverte, `#1516` sans réponse neuve (le « oui » est déjà appliqué). Dernière livrée R121-1 (back) → front, mais aucune ligne `F…` `PRÊT`. R85 : Railway, hors de ce mode. Prise : R121-2.
+- **Mesuré** (`scripts.measure_r121_2_decision_log`) : la porte de limites affichait ses règles (`fee_unknown`, `line_limit`, `sector_unknown`) et AUCUNE table ne les gardait ; un achat bloqué ne laissait rien. Production : 0 proposition, 0 refus.
+- **Fait** : table `decision_log` écrite par `record_proposal` (BLOCK compris), `rules_version` = empreinte des règles, prévision optionnelle NULL par défaut, CHECK en base, ajout seul par triggers (45). Lue par `fund_proposals`, page de 25 : 100 verdicts au pire = 213 759 octets.
+- **Reste à Daoudi** : après déploiement, `python -m scripts.audit_trail_ddl` puis le DDL dans `psql`.
+- **Suite** : alternance → ligne front si une passe `PRÊT`, sinon R126 (taxonomie banque de financement) ; R121-3 attend R119-3 (Railway).
+
 ## 2026-12-30 ~14:50 UTC — pilote local (Opus) : R121-1, les fondamentaux tels que connus à une date → PR #1525
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée R121-0 (back) → front, mais aucune ligne `F…` en `PRÊT` sous aucune forme. R85, R119-3 : Railway, hors de ce mode. Prise : R121-1.

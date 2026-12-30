@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~02:15 UTC — pilote local (Sonnet) : F182 passée LIVRÉ dans la file → PR #1508
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#353` fusionnée à 01:55 UTC.
+- **Fait** : ligne F182 de `docs/chantiers.md` et `docs/etat-chantiers.json` à `LIVRÉ` (`front#353`), compteur 636 → 637. CI : `etat` verte, `pytest` ignoré (docs seulement).
+- **Suite** : alternance → back : R125 (charte d'investissement, brouillon) puis R126 ; R85 exige `railway`.
+
 ## 2026-12-30 ~01:50 UTC — pilote local (Opus) : F182, la part hors bourse vendue à découvert du S&P 500 à l'écran → front#353
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R72-2b (back) → front : F182. `#1507` fusionnée à 00:55 UTC ; le connecteur MCP de la session ne liste pas encore `markets_offexchange_short_share` : non relu au MCP.

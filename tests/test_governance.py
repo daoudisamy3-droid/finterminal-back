@@ -2509,6 +2509,10 @@ def test_fetch_governance_sync_degraded_field_is_named_for_ceo_mismatch(monkeypa
             )
         ),
     )
+    # D305 : le faux `edgar` n'est pas un paquet ; sans le vrai `edgar.proxy` en cache,
+    # ce test seul dans son processus sortait « 'edgar' is not a package ».
+    from edgar.proxy import html_extractor  # noqa: F401
+
     monkeypatch.setitem(sys.modules, "edgar", module)
 
     payload = _fetch_governance_sync("NVDA", dict(SELECTION), _Limiter())

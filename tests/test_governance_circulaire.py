@@ -264,6 +264,11 @@ class _Frame:
 def _sync_with(monkeypatch, statement):
     import sys
 
+    # D305 : le faux `edgar` n'est pas un paquet, et le code lit ensuite `edgar.proxy`.
+    # Le vrai sous-module ne se trouvait que si un test d'avant, dans le même processus,
+    # l'avait chargé : seul (ou sous xdist --dist loadfile), ce fichier sortait 3 rouges.
+    from edgar.proxy import html_extractor  # noqa: F401 — met le vrai `edgar.proxy` en cache
+
     module = SimpleNamespace(Company=None, Filing=lambda **kwargs: SimpleNamespace(obj=lambda: statement))
     monkeypatch.setitem(sys.modules, "edgar", module)
     selection = {"form": "DEF 14A", "filed_date": "2026-03-27",

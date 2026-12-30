@@ -85,9 +85,22 @@ rapidfuzz>=3.0
 # fois pour pression memoire sur ce poste. **Ne pas monter -n sans mesurer la
 # memoire.**
 #
-# La forme a utiliser, donc :
+# **D305 a leve les deux couplages, le 2026-12-30** : `reading.titles` se cree
+# dans son fil (#1532), et deux tests qui posaient un faux `edgar` (qui n'est pas
+# un paquet) ne trouvaient `edgar.proxy` que si un test d'avant, dans le meme
+# processus, l'avait charge — `test_governance_circulaire.py` seul sortait
+# 3 rouges, et c'est `loadfile` qui le mettait seul. Remesure sur
+# `test_governance.py` + circulaire (1 212 tests, poste, 4 processus) :
 #
-#   ./.venv/Scripts/python.exe -m pytest -n 4 --dist loadfile
+#   serie                      412 s   1 212 passes
+#   -n 4   --dist loadfile     392 s   3 ROUGES avant le correctif
+#   -n 4   --dist loadfile     405 s   1 212 passes apres
+#   -n 4   (defaut `load`)     241 s   1 212 passes
+#
+# `load` repartit les cas d'un meme fichier : le plancher du plus gros fichier
+# tombe, donc `test_governance.py` n'a pas a etre decoupe. La forme a utiliser :
+#
+#   ./.venv/Scripts/python.exe -m pytest -n 4
 #
 # Il vit ici et nulle part ailleurs : la production ne lance pas de tests.
 pytest-xdist==3.9.0

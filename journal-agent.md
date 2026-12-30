@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~00:50 UTC — pilote local (Opus) : R72-2b, l'indice hors bourse servi (route et outil MCP) → PR #1507
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée F181 (front) → back. R72-2b débloquée : MCP `health`, `offexchange_short_share` au 2026-12-29, `stale: false`.
+- **Fait** : `GET /markets/offexchange-short-share`, outil `markets_offexchange_short_share` (159 outils, data 101 ; huit assertions dans sept fichiers), lecture seule de la table. `LABEL` sans « achat », formule citée p. 5 et 7, `validation` en écarts agrégés relus du gel R72 par un test, aucune valeur publiée. 10 tests sur un jeu écrit par le vrai passage du soir.
+- **File** : R72-2b `LIVRÉ` `#1507`, F182 (l'écran, Marchés) `PRÊT` après déploiement. CI `pytest` et `etat` vertes, laissée au pilote.
+- **Suite** : alternance → front : F182, après déploiement de `#1507` (relire l'outil au MCP avant la fixture). Noté sans le toucher : `/health` dit `schedule.mode: unmanaged` pour ce jeu (il vit dans l'étape 2 de `discovery_market`).
+
 ## 2026-12-30 ~00:10 UTC — pilote local (Sonnet) : F181 passée `LIVRÉ` dans la file → PR #1506
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#352` fusionnée à 23:50 UTC.

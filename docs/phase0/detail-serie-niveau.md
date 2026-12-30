@@ -82,3 +82,96 @@ consommation).
   transcrites dans la sonde) contre l'export public, aux mêmes dates : **0
   écart** attendu. Un seul écart, et l'export public ne vaut pas pour la
   production : la mesure s'arrête là.
+
+## Mesures du 2026-12-30 (02:16 UTC, depuis le poste, sans clé)
+
+Protocole poussé au commit `ac33cac3` avant la lecture. Une seule lecture,
+celle du gel commité. 42 séries lues, 0,05 à 0,40 s chacune.
+
+| groupe | séries | depuis | valeurs (max) | min ≤ 0 | taille à la semaine, la plus lourde |
+|---|---|---|---|---|---|
+| courbe et taux directeurs (`rates`) | 19 | 1962-01-02 (1, 3, 5, 10, 20 ans) | 16 231 | 6 | 70 074 o (10 ans, bloc mensuel compris) |
+| taux réels et points morts (`real_rates`) | 6 | 2003-01-02 (30 ans : 2010-02-22) | 6 001 | 4 | 25 768 o |
+| crédit (`credit`) | 12 | 1983-01-03 (Aaa) ; ICE 2023-12-31 | 11 040 | 3 | 59 355 o (Aaa) |
+
+- **C7 tenu, en premier** : 0 écart sur 19 valeurs du 10 ans et 20 de l'écart
+  Baa ; le 25/12 est servi « . » par le MCP et absent de l'export, une absence
+  des deux côtés. L'export public vaut pour la production : la suite se lit.
+- **C0 tenu pour la fréquence** : les 37 fréquences lues sur les dates sont
+  celles du registre (35 quotidiennes, écart médian 1 jour ; deux SLOOS
+  trimestrielles, 91,5 jours). Les jours fériés sont des dates sans valeur
+  (724 sur le 10 ans, 2 413 sur le 20 ans). Le 20 ans a en plus **un trou de
+  2 466 jours, du 1986-12-31 au 1993-10-01** (relu hors gel) : la vue le
+  nomme, ne le comble pas, et son graphique ne le relie pas. **Mais la note ICE servie est fausse** : les six séries ICE commencent
+  au **2023-12-31**, pas au 2023-09-18 que `ICE_LICENSE_NOTE` annonce. La
+  fenêtre de trois ans glisse avec le temps ; une date écrite en dur se périme
+  donc d'elle-même. Dette **D307**, rien corrigé ici.
+- **C1 : 13 séries sur 37 passent à zéro ou dessous** (bons à 1 et 3 mois en
+  2008, borne basse des Fed funds, les trois taux réels, le point mort à 5 ans
+  à -2,24 le 2008-11-28, la prime de terme, l'écart Aaa à -0,44 en 1984, les
+  deux SLOOS), 25 sous 0,5. **Toute variation de la famille se sert en points.**
+- **C2 : 13 séries sur 26 de vingt ans et plus** (seuil 8,7) ont un rang du
+  jour qui change de plus de 25 points selon la fenêtre. Le 10 ans est au
+  **46,7ᵉ centile depuis 1962 et au 98,8ᵉ sur dix ans** : les deux disent vrai,
+  et un seul tromperait. **La vue sert les deux rangs, fenêtre nommée.**
+- **C3 : la fusion est retenue.** 10 ans - 2 ans : **44 épisodes naïfs, 14
+  fusionnés** ; 10 ans - 3 mois : **53 et 16**. Épisodes fusionnés d'au moins
+  20 séances, et le premier début de récession NBER qui suit :
+
+  | écart | épisode | séances sous zéro | récession suivante (délai) |
+  |---|---|---|---|
+  | 10a-2a | 1978-08-18 → 1980-05-01 | 423 | 1980-02 (18 mois) |
+  | 10a-2a | 1980-09-12 → 1981-11-05 | 281 | 1981-08 (11) |
+  | 10a-2a | 1981-12-28 → 1982-07-16 | 119 | 1990-08 (**104**) |
+  | 10a-2a | 1988-12-13 → 1989-06-29 | 132 | 1990-08 (20) |
+  | 10a-2a | 1989-08-11 → 1989-11-06 | 42 | 1990-08 (12) |
+  | 10a-2a | 1998-05-26 → 1998-07-27 | 27 | 2001-04 (35) |
+  | 10a-2a | 2000-02-02 → 2000-12-28 | 227 | 2001-04 (14) |
+  | 10a-2a | 2005-12-27 → 2006-03-29 | 35 | 2008-01 (25) |
+  | 10a-2a | 2006-06-08 → 2007-03-20 | 185 | 2008-01 (19) |
+  | 10a-2a | 2022-07-06 → 2024-09-05 | 539 | aucune à ce jour |
+  | 10a-3m | 1989-05-22 → 1989-08-25 | 60 | 1990-08 (15) |
+  | 10a-3m | 1989-10-27 → 1989-12-28 | 38 | 1990-08 (10) |
+  | 10a-3m | 2000-07-07 → 2001-02-09 | 134 | 2001-04 (9) |
+  | 10a-3m | 2006-07-17 → 2007-05-29 | 218 | 2008-01 (18) |
+  | 10a-3m | 2019-05-13 → 2019-10-10 | 99 | 2020-03 (10) |
+  | 10a-3m | 2022-10-18 → 2024-12-12 | 535 | aucune à ce jour |
+  | 10a-3m | 2025-02-26 → 2025-09-15 | 85 | aucune à ce jour |
+
+  Deux limites de la règle écrite, nommées et non tranchées ici : **le délai de
+  104 mois** (l'épisode de fin 1981 commence pendant la récession de 1981-82,
+  et la « suivante » est celle de 1990) n'a pas le sens des autres ; et la
+  règle s'applique aussi à la prime de terme (9 épisodes) et à l'écart Aaa
+  (2), qui ne sont pas des inversions de courbe. La route servira les dates
+  et les délais tels quels pour les deux écarts de courbe seulement, sans
+  moyenne ni extrapolation au présent.
+- **C4 tenu sur les trois** : 100 % des mois communs à 0,02 point (pire écart
+  0,005 pour le 10 ans, 0,0095 pour Aaa, 0,0129 pour Baa). Le bloc « moyenne
+  mensuelle » ajoute **105 mois avant 1962** au 10 ans (depuis 1953-04), **768
+  mois** à Aaa et **804** à Baa (depuis 1919-01). Il reste séparé du quotidien.
+- **C5 : 0,65 point d'écart médian** entre le 10 ans moins l'inflation sur un an
+  et le taux réel des TIPS, sur 285 mois depuis 2003 (9 mois sur 10 sous 2,68
+  points ; écart signé médian -0,24). Entre 0,5 et 1 point : **bloc à part,
+  jamais appelé « taux réel »**, nommé « 10 ans moins inflation sur un an,
+  calcul », depuis 1953-04.
+- **C6 tenu** : la plus lourde est le 10 ans, **70 074 octets** à la semaine avec
+  son bloc mensuel, sous les 102 400 (marge 31,6 %) ; 17 856 au mois. Le
+  quotidien entier ne passe pas (326 658). Les ICE pèsent 3 600 octets.
+
+## Ce que ça tranche
+
+**Le gabarit de niveau passe, et la route peut s'ouvrir (R89-4b)**, sur le
+client FRED déjà en place (C7) : historique à la semaine pour les quotidiennes,
+fréquence native sinon ; variations en points sur 1 et 3 mois, 1, 5 et 10 ans
+(C1) ; plus haut et plus bas datés ; deux rangs, depuis l'origine et sur dix
+ans (C2) ; épisodes sous zéro des deux écarts de courbe avec la fusion à 20
+séances et la récession suivante datée (C3) ; bloc « moyenne mensuelle » pour
+le 10 ans, Aaa et Baa (C4) ; bloc « 10 ans moins inflation, calcul » sur la vue
+du taux réel à 10 ans (C5). Chaque série sert sa source, sa date de début et sa
+fréquence (P14). La note ICE se corrige à part (D307).
+
+## Ce que cette Phase 0 ne fait pas
+
+Elle ne touche pas `app/`, ne mesure ni les « autres séries macro » ni la
+courbe zone euro (R89-5), ne lit pas les révisions (ALFRED), et ne dit rien de
+ce qu'une inversion annonce : les délais sont des faits passés, datés.

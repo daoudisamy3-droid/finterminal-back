@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~03:55 UTC — pilote local (Opus) : F183, l'écran du taux en détail → PR front#354
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back et front), `#1441` et `#1467` sans réponse. Dernière livrée R89-4b (back) → front : F183. R135 `EN COURS` en session locale, non touchée.
+- **Fait** : Macro › Taux, clic sur le nom d'une série (Courbe, Taux réels, Crédit ; ligne « Autres séries en détail » pour maturités, cible et prime de terme) → vue détaillée dans la section, `?serie=` dans l'adresse. 17 tests ; gel des routes 168 → 169 affichées.
+- **Mesuré** : fixture de la vraie route (vrai `FredClient`, export public) ; 10 ans 5,04 % au 28/12 = `macro_us_series` en production ; 46,7ᵉ / 98,8ᵉ centile ; 10 épisodes du 10-2 ans, le dernier « aucun début de récession jusqu'en nov. 2026 ».
+- **Contrôles** : build 0, 138/139 `check:*` à 0 (`check:unit` : deux délais hors lot, 17/17 seuls), smoke 106/106 ; CI `verifier` verte.
+- **Suite** : après fusion de front#354, PR back pour passer F183 `LIVRÉ` dans la file ; puis alternance → back (R89-5, Phase 0).
+
 ## 2026-12-30 ~03:15 UTC — pilote local (Opus) : R89-4b, la vue détaillée d'un taux servie (route et outil MCP) → PR #1510
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-4 (back) → front, mais aucune ligne `F…` prête ; R85 exige `railway` → R89-4b.

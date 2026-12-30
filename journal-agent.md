@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~16:20 UTC — pilote local (Opus) : D307, la note des écarts ICE ne date plus le premier point → PR #1530
+
+- **Entrée** : ni `PAUSE` ni verrou ; `front#361` (P30 Arabie saoudite) en CI, au pilote ; `#1516` sans réponse neuve. Dernière livrée R110 (back) → front, aucune ligne `F…` `PRÊT`. D307 prise avant R126 : dette au symptôme daté d'aujourd'hui (les dettes passent devant un lot neuf).
+- **Mesuré** : MCP `macro_us_series HIGH_YIELD_SPREAD` mensuel depuis 2020 → 37 mois, premier en 2023-12, `note` « 2023-09-18 ». Avec R89-4 : la fenêtre ICE glisse (2023-09-18 au 17/09, 2023-12-31 au 30/12).
+- **Fait** : note sans date (la fenêtre glisse, la plus ancienne date servie est le vrai début) ; test rouge puis vert ; 130 tests des fichiers touchés passés.
+- **À relire après déploiement** : `note` de `HIGH_YIELD_SPREAD` au MCP.
+- **Suite** : front si une ligne `F…` passe `PRÊT`, sinon R126 (taxonomie banque de financement).
+
 ## 2026-12-30 ~16:05 UTC — pilote local (Opus) : R110, les six vidéos restantes du tri → PR #1529
 
 - **Entrée** : ni `PAUSE` ni verrou ; #1528 ouverte (P30 Arabie saoudite, session locale de Daoudi, pas la mienne) ; `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` → back. R85 : Railway. R110 débloquée par R111 (livrée) : prise.

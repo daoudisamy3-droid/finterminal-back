@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~06:45 UTC — pilote local (Opus) : F184 marquée livrée (front#355) et F185 ouverte → PR #1514
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. front#355 fusionnée à 06:31 UTC.
+- **Fait** : F184 `LIVRÉ` `front#355` dans la file et l'état (lots 643/681) ; F185 `PRÊT` (entrée vers les 19 clés profits/incertitude servies sans tuile).
+- **Vérifié** : MCP `NONFARM_PAYROLLS` — `trend_series`, publiée le 2026-12-04, ratio 4,41, −6 milliers sur un mois, comme à l'écran.
+- **Suite** : R89-5c (alternance → back), puis F185.
+
 ## 2026-12-30 ~05:42 UTC — pilote local (Opus) : F184, l'emploi, la liquidité et le stress en détail à l'écran → front#355
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5b (back) → F184 ; `#1513` déployée (MCP : `NONFARM_PAYROLLS` sans rang, publiée le 2026-12-04, 4,41).

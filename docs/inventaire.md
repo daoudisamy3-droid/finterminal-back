@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 183 |
-| Outils MCP (`list_tools()`) | 160 |
-| Modules de `app/services/` | 220 |
+| Routes HTTP | 184 |
+| Outils MCP (`list_tools()`) | 161 |
+| Modules de `app/services/` | 221 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 30 |
+| Modules sans fiche de décision (`docs/*.md`) | 31 |
 
 ## Routes HTTP
 
@@ -40,6 +40,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/commodities/pink-sheet` | GET | `app.routes.macro` |
 | `/api/v1/macro/energy/gas-storage` | GET | `app.routes.macro` |
 | `/api/v1/macro/energy/petroleum` | GET | `app.routes.macro` |
+| `/api/v1/macro/eu/curve/{variant}/{key}/detail` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/curve` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/dashboard` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/series/{series_key}` | GET | `app.routes.macro` |
@@ -226,6 +227,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_bis_policy_rates` | `app.mcp_tools_data` |
 | `macro_calendar` | `app.mcp_tools_data` |
 | `macro_chokepoints` | `app.mcp_tools_data` |
+| `macro_eu_curve_detail` | `app.mcp_tools_data` |
 | `macro_eu_curve` | `app.mcp_tools_data` |
 | `macro_eu_dashboard` | `app.mcp_tools_data` |
 | `macro_eu_series` | `app.mcp_tools_data` |
@@ -429,6 +431,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.estimates_snapshot` |
 | `app.services.eur_equivalent` |
 | `app.services.euro_curve` |
+| `app.services.euro_curve_detail` |
 | `app.services.euro_curve_service` |
 | `app.services.eurostat` |
 | `app.services.eurostat_read` |
@@ -699,6 +702,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
+| `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |
 | `app.services.eurostat` | — |
 | `app.services.eurostat_read` | — |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |

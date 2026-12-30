@@ -245,6 +245,31 @@ côté de `change` en milliers de personnes, `revisions.last_value` daté de la
 publication de début décembre 2026 ; et `macro_us_series_detail("RRP_ON")` —
 2 836 dates sans valeur, aucun `change_pct`.
 
+## Relecture à la livraison de R89-5c (2026-12-30, vers 07:00 UTC)
+
+`GET /api/v1/macro/eu/curve/{variante}/{clé}/detail` et l'outil
+`macro_eu_curve_detail` servent 26 vues : onze maturités et les deux écarts
+(10a-2a, 10a-3m, recalculés aux séances communes, six décimales), dans chacune
+des deux variantes. Le module servi (`app/services/euro_curve_detail.py`),
+rejoué sur l'export public BCE des 22 séries (`mesures/verif_r89_5c.py`, hors
+dépôt) : **0 écart au gel sur les 26 vues** — début, fin, nombre de séances,
+plus haut et plus bas datés, rang sur tout l'historique, variations en points
+aux cinq horizons, et pour les quatre écarts les épisodes fusionnés et le
+compte naïf. Plus lourde : AAA 3 mois, **40 944 octets** sous l'enveloppe
+servie (39 443 au gel), sous les 102 400.
+
+Ce que la route tient sans que le gel le porte : aucun champ de récession sur
+un épisode européen (`recessions_dated: false`, ni « récession suivante » ni
+délai) ; la méthode (`CURVE_METHOD`, Svensson, zéro-coupon au comptant) servie
+dans chaque vue. Payload calculé caché six heures ; une borne d'écart muette
+rend `source: "none"` et ne se cache pas.
+
+**Pas mesuré, à relire au MCP après déploiement** :
+`macro_eu_curve_detail("aaa", "10Y")` — rang 72,69 au 2026-12-28 (5 704 séances), temps à
+froid (la lecture BCE sans borne a pris jusqu'à 4,6 s) ; et
+`macro_eu_curve_detail("aaa", "10Y_3M")` — un épisode, 2023-01-13 → 2025-01-09,
+489 séances sous zéro.
+
 ## Ce que cette Phase 0 ne fait pas
 
 Elle ne touche pas `app/`, ne mesure pas les matières premières FRED (prix,

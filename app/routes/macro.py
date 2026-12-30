@@ -67,6 +67,7 @@ from app.services import alfred_revisions as alfred
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
 from app.services import euro_curve
+from app.services import euro_curve_detail as ecd
 from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import fred_search
@@ -763,6 +764,75 @@ async def macro_eu_curve(
         return {"source": "none", "data": None, "cached": False}
     await cache.set(key, curve, CACHE_TTL["macro"])
     return {"source": "ecb", "data": curve, "cached": False}
+
+
+EURO_CURVE_DETAIL_CACHE_VERSION = "v1"
+
+
+@router.get("/eu/curve/{variant}/{key}/detail")
+async def macro_eu_curve_detail(variant: str, key: str, request: Request) -> dict[str, Any]:
+    """Une maturité de la courbe zone euro en détail, depuis le 2004-09-06 (R89-5c).
+
+    `variant` : `aaa` ou `all_ratings` ; `key` : une des onze maturités (`3M`
+    à `30Y`) ou un des deux écarts (`10Y_2Y`, `10Y_3M`). Gabarit mesuré par
+    `docs/phase0/detail-serie-niveau-autres.md` (partie BCE) : variations en
+    points, plus haut et plus bas datés, un seul rang, et pour un écart les
+    épisodes sous zéro fusionnés à 20 séances, sans récession datée.
+
+    Clé ou variante inconnue → 422 avant tout appel. **Le payload CALCULÉ se
+    cache**, pas les séries : l'historique entier d'une maturité compte
+    environ 5 700 séances, sa vue à la semaine 41 Ko au plus lourd (C5).
+    """
+    variant_l, key_u = variant.lower(), key.upper()
+    if variant_l not in ecd.VARIANTS or key_u not in ecd.KEYS:
+        raise HTTPException(
+            422,
+            detail={
+                "error": "unknown_series",
+                "detail": f"Courbe zone euro inconnue pour la vue détaillée : {variant}/{key}",
+                "valid_variants": list(ecd.VARIANTS),
+                "valid_keys": list(ecd.KEYS),
+            },
+        )
+    ecb = getattr(request.app.state, "ecb", None)
+    if ecb is None:
+        return {"source": "none", "data": None, "unavailable_reason": "ecb_unavailable"}
+
+    cache = request.app.state.cache
+    cache_key = Cache.build_key(
+        "macro", "eu_curve_detail", EURO_CURVE_DETAIL_CACHE_VERSION, variant_l, key_u
+    )
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return {"source": ecd.SOURCE, "data": cached, "cached": True}
+
+    tenors = ecd.tenors_for(key_u)
+    started = time.monotonic()
+    results = await asyncio.gather(
+        *(
+            ecb.get_curve_series_history(
+                ecd.series_key(variant_l, t), ecd.FIRST_SESSION, today_local()
+            )
+            for t in tenors
+        ),
+        return_exceptions=True,
+    )
+    histories: dict[str, list[tuple[date, float]]] = {}
+    for tenor, res in zip(tenors, results):
+        if isinstance(res, BaseException):
+            logger.warning("macro/eu/curve/%s/%s/detail %s : %s", variant_l, key_u, tenor, type(res).__name__)
+            continue
+        if res:
+            histories[tenor] = res
+    logger.info(
+        "macro/eu/curve/%s/%s/detail en %.0fms, %d lectures",
+        variant_l, key_u, (time.monotonic() - started) * 1000, len(tenors),
+    )
+    data = ecd.build(variant_l, key_u, histories)
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "source_unavailable"}
+    await cache.set(cache_key, data, CACHE_TTL["macro"])
+    return {"source": ecd.SOURCE, "data": data, "cached": False}
 
 
 @router.get("/us/net-liquidity")

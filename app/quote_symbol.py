@@ -34,6 +34,9 @@ MARKET_FAMILIES = frozenset({
     # `shariah-ratios` (3-1b) : états, clôtures et nombres d'actions Yahoo, une
     # lecture de marché comme `fundamentals` ; `AIXA` n'y a aucune ligne.
     "shariah-ratios",
+    # `fundamentals/as-of` (R121-1) : les companyfacts de `fundamentals/long`
+    # et `fundamentals/quarters`, filtrés à une date ; même classement qu'eux.
+    "fundamentals/as-of",
 })
 
 HELD_FORM_FAMILIES = frozenset({

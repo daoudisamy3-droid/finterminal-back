@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~19:55 UTC — pilote local (Opus) : D305 (fin), un second couplage entre fichiers → PR #1533
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Lignes `PRÊT` toutes hors de ce mode (R85, R119-3 : Railway ; le reste en dépend ; D296-a2 après le 03/01). Prise : la suite de D305.
+- **Mesuré** (xdist par `pip --target mesures/xdist`) : `-n 4` (load) 241 s vert ; `--dist loadfile` 392 s et **3 rouges** — un faux `edgar` (pas un paquet) masquait `edgar.proxy`, trouvé seulement si un test d'avant l'avait chargé. Deux tests en cause, corrigés (rouge seul → vert).
+- **Après** : load 232 s, loadfile 405 s, 1 212 verts ; les 58 tests à faux `edgar`, chacun seul : 58 verts. Point (2) tranché : pas de découpage. D305 → LIVRÉ.
+- **Reste** : mesure mémoire avant `-n 4` sur toute la suite. D301/D302/D306 ouvertes ; la file n'a plus de ligne faisable sans Railway ou sans décision de Daoudi.
+
 ## 2026-12-30 ~18:50 UTC — pilote local (Sonnet) : D305 (1), l'état d'une lecture de noms → PR #1532 (verte, non fusionnée)
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` : « oui » déjà appliqué (#1518), horizon et lignes toujours sans réponse. Aucune ligne `PRÊT` faisable ici (R85 : clé Railway ; R119-3 : opération Railway ; le reste en dépend).

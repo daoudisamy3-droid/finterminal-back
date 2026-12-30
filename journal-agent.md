@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~04:50 UTC — pilote local (Opus) : R89-5, Phase 0 des autres séries macro et de la courbe zone euro → PR #1512
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F183 (front) → back ; R85 exige `railway` → R89-5.
+- **Fait** : protocole poussé avant lecture (`4dee6116`), sonde `measure_detail_serie_niveau_autres` (FRED, ALFRED, BCE sans clé), gel, 6 tests. R89-5 `LIVRÉ`, R89-5b et R89-5c ajoutées `PRÊT`.
+- **Mesuré** : 0 écart au MCP sur 58 valeurs ; 3 non-taux sur 32 touchent zéro (pas de %) ; 4 sur 41 seulement changent de rang selon la fenêtre → un seul rang ; 7 séries de tendance sans rang ; 7 sur 11 révisées (emplois : révision médiane 961 000 contre 218 000 de variation) ; courbe euro 19 maturités sur 22 sous zéro, un épisode d'inversion par écart depuis 2022 ; 78 833 o au plus.
+- **Suite** : alternance → front, mais aucune ligne `F…` prête liée à R89-5 ; R89-5b (route des 40 séries FRED).
+
 ## 2026-12-30 ~04:15 UTC — pilote local (Sonnet) : F183 passée LIVRÉ → PR #1511
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; front#354 trouvée fusionnée (03:58 UTC), la file disait encore `PRÊT`. `#1441` et `#1467` sans réponse.

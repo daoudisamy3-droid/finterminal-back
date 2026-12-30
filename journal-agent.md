@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~03:15 UTC — pilote local (Opus) : R89-4b, la vue détaillée d'un taux servie (route et outil MCP) → PR #1510
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-4 (back) → front, mais aucune ligne `F…` prête ; R85 exige `railway` → R89-4b.
+- **Fait** : `GET /macro/us/series/{clé}/detail` + `macro_us_series_detail` (159 → 160 outils, huit compteurs), 37 clés ; 27 tests ; inventaire régénéré. Dans la même PR : R89-4b `LIVRÉ`, R89-5 `PRÊT`, F183 (l'écran) ajoutée `PRÊT`.
+- **Mesuré** : module rejoué sur l'export public des 37 séries, 0 écart au gel de R89-4 ; 70 946 o au plus lourd (10 ans). L'épisode du 1981-12-28 est le seul né pendant une récession : marqué `starts_during_recession`. Le 30 ans n'a pas de trou chez FRED (commentaire de `CURVE_REFERENCE_KEY` inexact, non corrigé).
+- **CI** : `etat` et `pytest` vertes (02:53 → 03:09 UTC). Suite locale arrêtée à ~10 % (lente), la CI fait foi.
+- **Pas mesuré** : lecture à froid par l'API FRED depuis Railway ; à relire au MCP après déploiement (`macro_us_series_detail("TREASURY_10Y")`).
+- **Suite** : alternance → front : F183 (l'écran du taux en détail), après fusion de `#1510`.
+
 ## 2026-12-30 ~02:45 UTC — pilote local (Opus) : R89-4, Phase 0 de la vue détaillée d'un taux → PR #1509
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F182 (front) → back. R85 exige `railway` ; R89-3 entièrement livrée, donc R89-4 est la première ligne back prête dans l'ordre du tableau (avant R125).

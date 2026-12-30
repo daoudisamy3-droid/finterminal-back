@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~05:45 UTC — pilote local (Opus) : R89-5b, les 40 autres séries macro en détail → PR #1513
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R89-5 (back) → front, mais aucune ligne `F…` prête ; R85 exige `railway` → R89-5b.
+- **Fait** : `macro_us_series_detail` passe de 37 à 77 clés (même outil, cache `v2`) : variation dans l'unité et en % si l'histoire est strictement positive, un seul rang, aucun pour 7 séries de tendance, `revisions` (première publication lue dans ALFRED) pour 7 séries, dates sans valeur comptées. 14 tests ; F184 (l'écran) ajoutée `PRÊT après déploiement`, R89-5c `PRÊT`.
+- **Mesuré** : rejoué sur l'export public des 40 séries, 0 écart au gel ; 79 928 o au plus lourd ; suite locale 13 852 réussis, 0 échec ; CI verte.
+- **À relire au MCP après déploiement** : `NONFARM_PAYROLLS` (pas de rang, publiée le 2026-12-04) et `RRP_ON` (2 836 dates sans valeur, pas de %).
+- **Suite** : alternance → F184 une fois `#1513` déployée, sinon R89-5c.
+
 ## 2026-12-30 ~04:50 UTC — pilote local (Opus) : R89-5, Phase 0 des autres séries macro et de la courbe zone euro → PR #1512
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F183 (front) → back ; R85 exige `railway` → R89-5.

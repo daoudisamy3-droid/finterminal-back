@@ -49,6 +49,9 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 | `bofip-plus-values-pmp-2026-12-01.md` (pages web, empreintes citées) | BOFiP BOI-RPPM-PVBMI-20-10-20-40, 20-10-20-20, 20-10-20-10, 20-10-10-10 | lot 29, le PMP et son exemple (= 103 €), le change de chaque opération, les frais |
 | `impots-formulaire-2074-2026.pdf` | impots.gouv.fr, formulaire 2074 « réalisées en 2025 » (n° 11905*26) | lot 29, les lignes 512 à 524 du cadre 510 (`impots-formulaire-2074-2026.md`) |
 | `impots-notice-2074-2026.pdf` | impots.gouv.fr, notice 2074-NOT « revenus 2025 » (n° 50789*26) | lot 29, la dispense, la date de règlement-livraison, le PMP obligatoire (`impots-notice-2074-2026.md`) |
+| `omb-familles-metiers-2026-12-30.md` (pages web, empreintes citées, **aucun texte recopié** : tous droits réservés) | Observatoire des métiers de la banque, 12 familles sur 22 | R126 (P12-1), l'ossature de la taxonomie des métiers de BFI |
+| `rome-v463-2026-12-30.md` (archive open data, empreinte citée) | France Travail, ROME 4.0 v63 « 26M12 », Licence Ouverte | R126 (P12-1), 22 fiches et la recherche dans 14 330 appellations |
+| `onet-2026-12-30.md` (pages web, empreintes citées) | O*NET OnLine, US Department of Labor, CC BY 4.0 | R126 (P12-1), le quant et le risque de marché, absents du ROME |
 
 ## Ce qui manque encore, et pourquoi
 

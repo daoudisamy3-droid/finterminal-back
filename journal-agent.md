@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~18:50 UTC — pilote local (Sonnet) : D305 (1), l'état d'une lecture de noms → PR #1532 (verte, non fusionnée)
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` : « oui » déjà appliqué (#1518), horizon et lignes toujours sans réponse. Aucune ligne `PRÊT` faisable ici (R85 : clé Railway ; R119-3 : opération Railway ; le reste en dépend).
+- **Complétion de la file** : l'onglet « Reste à faire » commité (21/11) est entièrement cartographié dans `chantiers.md` (livré ou BLOQUÉ) : rien à ajouter. Pris à la place la dette ouverte D305.
+- **Mesuré** : `test_one_name_cell[Statutory Manager (10)-]` seul → `AttributeError` sur `reading.titles` (reproduit sur `main`). Corrigé ; 1 212 tests passés (412 s) ; CI verte.
+- **Reste** : D305 point (2) après `-n 4 --dist load` (xdist absent du `.venv` du pilote). D301/D302/D306 ouvertes (D302 exige `EIA_API_KEY` Railway). Si la file reste sans `PRÊT`, Daoudi doit décider quoi rouvrir.
+
 ## 2026-12-30 ~16:45 UTC — pilote local (Opus) : R126, la taxonomie des métiers de BFI → PR #1531
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` → back. R85 : Railway, hors de ce mode. Prise : R126.

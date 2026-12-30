@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~13:45 UTC — pilote local (Opus) : R121-0, mesure du point-in-time → PR #1524
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte (front#358 et #359 : sessions locales de Daoudi), `#1516` sans réponse neuve. Dernière livrée F186 (front) → ligne back. R85, R119-3 : Railway, hors de ce mode. D296-a2 : pas avant le 03/01. Prise : R121 (R118 livrée).
+- **Fait** : #1524, mesure seule, critères poussés avant (`47ee3047`). companyfacts garde la valeur de CHAQUE dépôt (C1) ; date du bulk = `filingDate` SEC 29/29 (C3) ; 4/4 lus dans les rapports, RIO 2021 = 22 575 M$ (20-F 2022) contre 22 597 M$ (20-F 2024) (C4) ; 120/140 rapports annuels depuis 2010 (C5) ; 127,3 M lignes sur le bulk (C6).
+- **Trouvé** : une balise unique sert des chiffres périmés (BSX `Revenues` finit en 2016) ; `log_verdict` en outil MCP contredit la règle n° 6 → journal écrit côté serveur.
+- **Découpage** : R121-1 route + outil pour un titre, sans table ; R121-2 `decision_log` ; R121-3 `pit_facts` dans l'entrepôt.
+- **Suite** : alternance → ligne front ; s'il n'y en a pas de `PRÊT`, R121-1.
+
 ## 2026-12-30 ~11:50 UTC — pilote local (Opus) : R119-2, `universe_returns` servi → PR #1521
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. R85 sautée (clé lue par `railway run`, hors de ce mode). Prise : R119-2.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~00:30 Paris — pilote local (Sonnet) : la file complétée, PR back #1541
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. `#1516` : « oui » de Daoudi déjà traité, les deux autres blocs sans réponse ; laissé ouvert, pas de relance.
+- **Constat** : toutes les lignes `PRÊT` attendent Railway (R85, R119-3) ou une autre ligne. La copie commitée de « Reste à faire » (`arborescence-sources.md`, `feuilles.json`) ne porte plus aucune feuille non livrée ni refusée par mesure : barre 174/174. L'onglet vivant n'est pas lisible ici.
+- **Fait** : PR `#1541` (docs) : R136 (P3-0 matrice des routes), R137 (P4-0 inventaire des travaux planifiés, D8), R138 (P2-0 clés dans l'historique git), tous `PRÊT`, sans Railway. P1 non ajouté (demande un « go » et un domaine payant). `format_etat_chantiers --check` d'accord, 39 tests passés.
+- **Suite** : prendre R136 ; en alternance, une ligne `F…` n'existe pas en `PRÊT`. Si l'onglet vivant porte des feuilles neuves, Daoudi peut le dire.
+
 ## 2026-12-30 ~23:25 UTC — pilote local (Sonnet) : F188 passée LIVRÉE, PR back #1540
 
 - **Entrée** : ni `PAUSE` ni verrou ; `front#362` (F188) déjà fusionnée à 23:00 UTC, mais la file la disait encore `PRÊT`.

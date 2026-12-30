@@ -88,6 +88,24 @@ def _jeton_configure() -> str | None:
     return valeur or None
 
 
+def cle_statique() -> str | None:
+    """La cle d'en-tete, telle qu'un appelant SANS NAVIGATEUR la presente.
+
+    Publique parce qu'elle a un consommateur HORS de ce module, et que ce
+    consommateur est le plus facile a oublier : le relais du serveur MCP
+    (`app/mcp_server.py`) rappelle l'application par son propre transport
+    ASGI, donc il retraverse la pile de middlewares et doit s'authentifier
+    aupres d'elle comme n'importe quel autre client. Les dix scripts de
+    mesure qui appellent une route personnelle sont dans le meme cas.
+
+    Lue a CHAQUE appel, jamais figee a l'import : une variable posee sur
+    Railway doit valoir au redemarrage du service, pas au redeploiement du
+    code. C'est ce que `config.API_SHARED_KEY` ne fait pas, et c'est
+    tenable pour une variable posee depuis des mois seulement.
+    """
+    return _jeton_configure()
+
+
 def _secret_de_signature() -> bytes:
     """Le secret qui signe les cookies de session.
 

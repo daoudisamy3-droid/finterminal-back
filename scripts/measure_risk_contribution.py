@@ -82,6 +82,7 @@ from app.services.risk import (
     covariance_block,
     simple_returns,
 )
+from scripts._acces_api import en_tete_proprietaire
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = REPO_ROOT / "tests" / "fixtures" / "risk"
@@ -414,7 +415,8 @@ def fetch_prod(base: str, key: str) -> dict[str, Any]:
     import httpx
 
     url = f"{base.rstrip('/')}/api/v1/portfolio/risk"
-    response = httpx.get(url, headers={"X-FinTerminal-Key": key}, timeout=60.0)
+    en_tetes = {"X-FinTerminal-Key": key, **en_tete_proprietaire()}
+    response = httpx.get(url, headers=en_tetes, timeout=60.0)
     response.raise_for_status()
     return response.json()
 

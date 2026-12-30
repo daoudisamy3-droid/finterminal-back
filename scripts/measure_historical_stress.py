@@ -71,6 +71,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from scripts._acces_api import en_tete_proprietaire
 
 # --- Panels sondés, et chacun protège une décision nommée --------------------
 
@@ -298,7 +299,7 @@ def measure_coverage(
         # qui est exactement l'endroit où une capture se corrompt.
         risk = risk.get("body", risk)
     else:
-        headers = {"X-FinTerminal-Key": key}
+        headers = {"X-FinTerminal-Key": key, **en_tete_proprietaire()}
         with httpx.Client(timeout=60.0, headers=headers) as client:
             risk = client.get(f"{base}/api/v1/portfolio/risk").json()
 

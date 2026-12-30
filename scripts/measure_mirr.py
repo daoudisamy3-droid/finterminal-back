@@ -79,6 +79,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from app.services import mirr as mirr_module  # noqa: E402
 from app.services.portfolio_engine import typed_portfolio_cash_flows  # noqa: E402
 from app.services.xirr import xirr  # noqa: E402
+from scripts._acces_api import en_tete_proprietaire
 
 DEFAULT_BASE = "https://finterminal-back-production.up.railway.app"
 FIXTURE = REPO_ROOT / "tests" / "fixtures" / "risk_metrics" / "portfolio.json"
@@ -213,7 +214,8 @@ def measure_prod(out: list[str], base: str, key: str | None) -> dict[str, Any] |
     url = f"{base.rstrip('/')}/api/v1/portfolio/performance"
     out.append(f"GET {url}")
     try:
-        response = httpx.get(url, headers={"X-FinTerminal-Key": token}, timeout=30.0)
+        en_tetes = {"X-FinTerminal-Key": token, **en_tete_proprietaire()}
+        response = httpx.get(url, headers=en_tetes, timeout=30.0)
     except Exception as error:  # noqa: BLE001 — une sonde ne doit pas lever
         out.append(f"appel impossible : {error!r}")
         out.append("")

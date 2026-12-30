@@ -94,7 +94,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
 
-from app import config
+from app import config, owner_access
 from app.services import texte_libre
 
 logger = logging.getLogger(__name__)
@@ -260,6 +260,32 @@ async def relay_get(
     headers: dict[str, str] = {}
     if config.API_SHARED_KEY is not None:
         headers[config.API_KEY_HEADER] = config.API_SHARED_KEY
+
+    # D244 ETAPE 3 - LE RELAIS S'AUTHENTIFIE AUPRES DE SA PROPRE APPLICATION.
+    #
+    # Le relais retraverse la pile complete de middlewares (c'est tout
+    # l'interet de `ASGITransport`), donc il est pour elle un client comme un
+    # autre. Sans cet en-tete, le jour ou l'etape 3 exige l'identifiant
+    # proprietaire, les outils `portfolio_*`, `watchlist*`, `fund_*` et
+    # `halal` se font refuser en 401 par l'application du MEME PROCESSUS,
+    # alors que la cle est dans son environnement. **Rien dans le code ne le
+    # dirait** : l'agent lirait un refus d'acces et personne ne saurait que
+    # le refus vient d'ici.
+    #
+    # C'est le symetrique exact de la bascule en trois temps de la cle
+    # partagee (`CLAUDE.md`) : le lecteur devient tolerant avant que
+    # l'ecrivain ne change, et l'ecrivain change avant que la route
+    # n'exige. Ici l'ecrivain c'est ce relais, et il ecrit DES MAINTENANT,
+    # pendant que l'application accepte encore sans exiger.
+    #
+    # Lue a l'appel et non a l'import, contrairement a la cle partagee :
+    # celle-ci vient d'etre posee, et un redemarrage de service ne doit pas
+    # demander un redeploiement de code. Absente, on ne presente RIEN -- un
+    # en-tete vide se lirait comme une authentification refusee, et l'etape 1
+    # la journaliserait comme telle.
+    cle_proprietaire = owner_access.cle_statique()
+    if cle_proprietaire is not None:
+        headers[owner_access.EN_TETE_PROPRIETAIRE] = cle_proprietaire
 
     # D254 (F63) — L'EXCEPTION DE L'APPLICATION NE REMONTE PLUS AU CLIENT.
     #

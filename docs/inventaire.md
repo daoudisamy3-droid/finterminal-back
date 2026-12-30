@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 181 |
-| Outils MCP (`list_tools()`) | 158 |
+| Routes HTTP | 182 |
+| Outils MCP (`list_tools()`) | 159 |
 | Modules de `app/services/` | 219 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 28 |
+| Modules sans fiche de décision (`docs/*.md`) | 29 |
 
 ## Routes HTTP
 
@@ -80,6 +80,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/ipo-calendar` | GET | `app.routes.markets` |
 | `/api/v1/markets/movers` | GET | `app.routes.discovery` |
 | `/api/v1/markets/news` | GET | `app.routes.markets` |
+| `/api/v1/markets/offexchange-short-share` | GET | `app.routes.offexchange_short_share` |
 | `/api/v1/markets/sector-fundamentals` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sector-performance/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sector-performance` | GET | `app.routes.discovery` |
@@ -261,6 +262,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_industry` | `app.mcp_tools_data` |
 | `markets_ipo_calendar` | `app.mcp_tools_data` |
 | `markets_movers` | `app.mcp_tools_data` |
+| `markets_offexchange_short_share` | `app.mcp_tools_data` |
 | `markets_sector_detail` | `app.mcp_tools_data` |
 | `markets_sector_fundamentals` | `app.mcp_tools_data` |
 | `markets_sector_performance` | `app.mcp_tools_data` |
@@ -686,6 +688,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.routes.macro_bis` | — |
+| `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.bis` | — |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.commodity_detail` | `docs/phase0/detail-matiere.md`, `docs/phase0/echeances-seances-sans-echange.md` |

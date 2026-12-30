@@ -3332,6 +3332,27 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get("/api/v1/markets/industry-recessions")
 
     @server.tool()
+    async def markets_offexchange_short_share() -> dict[str, Any]:
+        """Part du volume hors bourse déclarée vendue à découvert, S&P 500, pondérée en dollars.
+
+        Une entrée par séance depuis le 2026-12-14, calculée chaque soir de
+        semaine (23:00 UTC) sur les fichiers gratuits de FINRA et les clôtures
+        non ajustées : Σ(volume vendu à découvert × clôture) / Σ(volume total ×
+        clôture), sur la composition du jour. `value` est une FRACTION ;
+        `null` seulement avec `null_reason` (couverture sous 98 %, ou aucun
+        volume en dollars), et les titres manquants sont NOMMÉS, à part selon
+        qu'il manque la ligne FINRA ou la clôture.
+
+        La formule est celle d'un livre blanc publié (`sources.formula`, pages
+        citées) ; `validation` dit l'écart à la série publiée qu'elle rejoue
+        (0,04 point en médiane sur 250 séances), en écarts agrégés seulement :
+        aucune valeur de cette série n'est servie. Un volume DÉCLARÉ vendu à
+        découvert n'est PAS un volume d'achat. AUCUN SEUIL, AUCUN VERDICT.
+        `stale` au-delà de 4 jours. Moins de 1 Ko par séance.
+        """
+        return await relay_get("/api/v1/markets/offexchange-short-share")
+
+    @server.tool()
     async def markets_french_industries(
         division: Literal["5", "10", "12", "17", "30", "38", "48", "49"],
         portfolio: str | None = None,

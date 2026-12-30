@@ -45,6 +45,7 @@ from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.treasury import router as treasury_router
 from app.routes.markets import router as markets_router
+from app.routes.offexchange_short_share import router as offexchange_short_share_router
 from app.routes.agenda import router as agenda_router
 from app.routes.morning import router as morning_router
 from app.routes.oauth_consent import router as oauth_consent_router
@@ -564,6 +565,9 @@ app.include_router(treasury_router)
 # BRI (R129) : lecture seule du jeu reconstruit chaque jour, jamais la BRI à la requête.
 app.include_router(macro_bis_router)
 app.include_router(markets_router)
+# Même préfixe, chemin littéral (`/offexchange-short-share`) : lecture seule du
+# jeu calculé chaque soir de semaine (R72-2b), jamais FINRA à la requête.
+app.include_router(offexchange_short_share_router)
 app.include_router(screener_router)
 # Screener MONDIAL, monté APRÈS le screener de base et sous un préfixe plus
 # long (`/api/v1/screener/global`). Les chemins sont littéraux des deux

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~11:50 UTC — pilote local (Opus) : R119-2, `universe_returns` servi → PR #1521
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. R85 sautée (clé lue par `railway run`, hors de ce mode). Prise : R119-2.
+- **Écart d'alternance** : la dernière livrée était back (R119-1), donc F186 passait avant. Elle était `PRÊT après le déploiement de #1515` (condition remplie), et mon `grep "| **PRÊT**"` ne l'a pas vue. Au réveil suivant : chercher `PRÊT` sous toutes ses formes.
+- **Fait** : #1521 — route `/api/v1/markets/universe/returns` et outil MCP `universe_returns`, 503 `entrepot_absent` sans entrepôt (variable absente OU dossier vide). Page de 400 lignes, pire cas, enveloppe comprise : 176 608 o, passée par le vrai relais MCP en 200 ; 50 lignes : 22 957 o.
+- **Compteurs** : 162 outils, 104 dans `register()` du module data ; huit assertions trouvées en lançant les 65 fichiers à `list_tools()` (9 rouges → 0), inventaire régénéré.
+- **Suite** : F186 (front, courbe euro par maturité). R119-3 est `PRÊT` mais c'est une opération Railway (volume + remplissage) : pour Daoudi ou le pilote.
+
 ## 2026-12-30 ~11:05 UTC — pilote local (Opus) : R119-1, l'entrepôt de prix écrit et lu → PR #1520
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F185 (front) → ligne back. R85 sautée : sa clé se lit par `railway run`, hors de ce mode. Prise : R119.

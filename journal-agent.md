@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~10:30 UTC — pilote local (Sonnet) : réponse « oui » de Daoudi sur #1516 → PR #1518
+
+- **Entrée** : ni `PAUSE` ni verrou (le précédent, retiré à 10:00). front#356 (F185) déjà ouverte par le réveil d'avant, CI en cours. Nouveau : Daoudi a écrit « oui » dans `#1516` à 09:04.
+- **Lu** : un « oui » à une question en trois blocs. Seul le bloc 1 (les onze règles déjà en vigueur) est tranché ; horizon, nombre de lignes et neuf cases vides ne le sont pas, je n'ai rien décidé à sa place. `#1516` reste ouvert, commentaire `[agent]` posé.
+- **Fait** : #1518 (statut de la charte et ligne R125, aucun code), CI verte (pytest, état). front#356 verte aussi (verifier success) : à fusionner par le pilote.
+- **Suite** : après la fusion de front#356, PR back qui passe F185 `LIVRÉ` `front#356`. Puis R126 ou F186 (`#1515` déployé ?) selon l'alternance.
+
 ## 2026-12-30 ~10:05 UTC — pilote local (Opus) : F185, profits et incertitude dans Macro → front#356
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441`, `#1467`, `#1516` sans réponse. Dernière livrée R89-5c (back) → front : F185.

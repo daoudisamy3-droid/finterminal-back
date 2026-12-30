@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 634 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 635 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 673 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 27 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1065,7 +1065,7 @@
     { "ref": "F178", "type": "lot", "titre": "Front : dire quand le score de solidité repose sur un total des dettes recalculé", "etat": "LIVRÉ", "pr": "front#349", "note": "Sur la fiche d'une action (Synthèse et onglet Qualité), le score de solidité dit maintenant quand il repose sur un total des dettes que la société ne publie pas et que FinTerminal a recalculé. Sur EOG, le 4,50 porte cette mention." },
     { "ref": "F179", "type": "lot", "titre": "Front : Marchés › Devises, l'histoire d'une paire depuis 1999", "etat": "LIVRÉ", "pr": "front#350", "note": "La courbe, les deux pires baisses côte à côte et les gros sauts datés d'une paire de devises, sur le cours officiel de la BCE." },
     { "ref": "F180", "type": "lot", "titre": "Front : Marchés › Matières premières, l'histoire d'un contrat", "etat": "LIVRÉ", "pr": "front#351", "note": "La courbe et les pires baisses du Brent, du cuivre, du blé et du maïs, et la raison pour laquelle les cinq autres attendent." },
-    { "ref": "F181", "type": "lot", "titre": "Front : Marchés › Matières premières, les cinq contrats rouverts", "etat": "PRÊT", "pr": "", "note": "Montrer à l'écran l'histoire du WTI, du gaz, de l'or, de l'argent et du platine, avec chaque séance anormale datée." },
+    { "ref": "F181", "type": "lot", "titre": "Front : Marchés › Matières premières, les cinq contrats rouverts", "etat": "LIVRÉ", "pr": "front#352", "note": "Montrer à l'écran l'histoire du WTI, du gaz, de l'or, de l'argent et du platine, avec chaque séance anormale datée." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

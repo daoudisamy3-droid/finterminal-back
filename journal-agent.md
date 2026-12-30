@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~02:45 UTC — pilote local (Opus) : R89-4, Phase 0 de la vue détaillée d'un taux → PR #1509
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée F182 (front) → back. R85 exige `railway` ; R89-3 entièrement livrée, donc R89-4 est la première ligne back prête dans l'ordre du tableau (avant R125).
+- **Fait** : découpée (R89-4b la route, R89-5 autres séries macro et courbe zone euro) ; protocole C0-C7 poussé avant lecture (`ac33cac3`) ; sonde, gel 27 Ko, 11 tests. Rien dans `app/`.
+- **Mesuré** (37 séries, FRED public = MCP, 0 écart) : 13 séries à ≤ 0 → points ; deux rangs (10 ans 46,7ᵉ depuis 1962, 98,8ᵉ sur dix ans) ; inversions 44 → 14 fusionnées, récession suivante datée ; Aaa/Baa mensuels depuis 1919 à 0,02 pt ; 10 ans moins inflation à 0,65 pt du TIPS ; 70 074 o au plus.
+- **Dette** : D307, la note ICE servie date le premier point au 2023-09-18, il est au 2023-12-31.
+- **Suite** : alternance → front, mais aucune ligne `F…` prête ; sinon R89-4b (la route).
+
 ## 2026-12-30 ~02:15 UTC — pilote local (Sonnet) : F182 passée LIVRÉ dans la file → PR #1508
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#353` fusionnée à 01:55 UTC.

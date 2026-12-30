@@ -87,12 +87,14 @@ class SeriesSpec:
     note: str | None = None
 
 
-# Avertissement de licence, servi avec chaque série ICE BofA. Mesuré le
-# 2026-09-17 : l'export FRED de ces séries commence au 2023-09-18, quelle que
-# soit la date de début demandée.
+# Avertissement de licence, servi avec chaque série ICE BofA. La fenêtre de
+# trois ans GLISSE (D307) : l'export FRED commençait au 2023-09-18 le
+# 2026-09-17, au 2023-12-31 le 2026-12-30, quelle que soit la date de début
+# demandée. D'où aucune date ici : elle se périmait d'elle-même.
 ICE_LICENSE_NOTE = (
     "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans "
-    "d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    "d'historique (licence ICE), sur une fenêtre qui glisse : le premier "
+    "point avance chaque jour, et la plus ancienne date servie est le vrai début."
 )
 
 # Prime de terme : une estimation de modèle, pas un prix observé (famille de

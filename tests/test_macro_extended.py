@@ -184,6 +184,19 @@ def test_every_ice_series_carries_the_license_note():
         assert "3 ans" in FredClient.NOTES[key]
 
 
+def test_the_ice_note_names_no_fixed_first_date():
+    """D307 : la fenêtre de trois ans de la licence ICE GLISSE. Mesuré sur
+    l'export FRED : premier point au 2023-09-18 le 2026-09-17, au 2023-12-31
+    le 2026-12-30. Une date écrite dans la note se périme donc d'elle-même ;
+    le vrai début est la plus ancienne date servie (`first_date` du détail)."""
+    import re
+
+    note = mx.ICE_LICENSE_NOTE
+    assert re.search(r"\d{4}-\d{2}-\d{2}", note) is None
+    assert "licence ICE" in note and "3 ans" in note
+    assert "glisse" in note
+
+
 def test_ttl_keys_follow_the_measured_frequency():
     assert CACHE_TTL["macro"] == 21600
     assert CACHE_TTL["macro_weekly"] == 43200

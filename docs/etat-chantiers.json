@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 642 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 680 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 643 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 681 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 28 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -1072,7 +1072,8 @@
     { "ref": "F181", "type": "lot", "titre": "Front : Marchés › Matières premières, les cinq contrats rouverts", "etat": "LIVRÉ", "pr": "front#352", "note": "Montrer à l'écran l'histoire du WTI, du gaz, de l'or, de l'argent et du platine, avec chaque séance anormale datée." },
     { "ref": "F182", "type": "lot", "titre": "Front : Marchés, la part hors bourse vendue à découvert du S&P 500", "etat": "LIVRÉ", "pr": "front#353", "note": "Une courbe par séance, avec la couverture du jour et les titres manquants nommés, sans verdict ni mot achat." },
     { "ref": "F183", "type": "lot", "titre": "Front : Macro, l'histoire d'un taux ou d'un écart de crédit", "etat": "LIVRÉ", "pr": "front#354", "note": "La courbe d'un taux sur toute son histoire, ses variations en points, ses deux rangs du jour et, pour les écarts de courbe, les inversions datées avec la récession qui a suivi." },
-    { "ref": "F184", "type": "lot", "titre": "Front : Macro, l'histoire des emplois, de la liquidité, du stress, des profits et de l'incertitude", "etat": "PRÊT", "pr": "", "note": "La vue détaillée de F183 étendue à 40 séries, avec la variation en %, les chiffres révisables signalés et leur date de publication." },
+    { "ref": "F184", "type": "lot", "titre": "Front : Macro, l'histoire des emplois, de la liquidité, du stress, des profits et de l'incertitude", "etat": "LIVRÉ", "pr": "front#355", "note": "La vue détaillée de F183 étendue à 40 séries, avec la variation en %, les chiffres révisables signalés et leur date de publication." },
+    { "ref": "F185", "type": "lot", "titre": "Front : Macro, une entrée vers les profits des entreprises et les indices d'incertitude", "etat": "PRÊT", "pr": "", "note": "19 séries servies en détail qu'aucune case de la page Macro n'ouvre encore : leur donner une porte d'entrée." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

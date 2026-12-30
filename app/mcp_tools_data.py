@@ -2622,6 +2622,59 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get("/api/v1/markets/sessions", params={"at": at} if at else None)
 
+    @server.tool()
+    async def universe_returns(
+        start: str | None = None,
+        end: str | None = None,
+        horizon: str | None = None,
+        place: str | None = None,
+        sort: str = "rendement",
+        order: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+        mode: str = "full",
+    ) -> dict[str, Any]:
+        """Performance de TOUT l'univers coté US sur une fenêtre, en un appel, triée.
+
+        Fenêtre : `start` (AAAA-MM-JJ) OU `horizon` (1m, 3m, 6m, 1y, 2y, 5y,
+        10y, 12y), jamais les deux ; `end` = dernière séance de l'entrepôt par
+        défaut. SÉANCE DE RÉFÉRENCE = dernière séance de la place ≤ la date
+        demandée, nommée par place dans `fenetre.seances_de_reference` (le
+        19/06/2026, Juneteenth, devient le 18). `place` : place SEC (`Nasdaq`,
+        `NYSE`…). `sort` : `rendement`, `volatilite` ou `drawdown` ; `order` :
+        `asc` / `desc`.
+
+        Par ligne : `prix_debut` / `prix_fin` (clôture ajustée dividendes et
+        divisions, Yahoo), `rendement` (fraction, devise locale), `volatilite`
+        annualisée, `drawdown_max`, `volume_moyen_devise`, `seances`, et
+        `drapeaux` qui nomment sans rien retirer : `division`, `prix_fige`
+        (≥ 5 séances au même cours), `trou`, `incomplet`.
+
+        RIEN NE DISPARAÎT : `servis + exclus.nombre + sans_donnee.nombre =
+        univers`. Exclu = aucun cours à la séance de début (coté après) ; sans
+        donnée = aucune séance dans l'entrepôt. Listes bornées à 500 noms
+        (`liste_complete`). `distribution` (médiane, p5…p95, part en hausse)
+        et `rendement_parts_egales` portent sur TOUS les servis, pas la page.
+        `biais_survivant` : les titres radiés n'y sont pas, non corrigé.
+        `instantane` : date de la collecte, l'entrepôt n'est pas lu en direct.
+
+        Pagination : `limit` 1 à 400, `offset` ; `mode="summary"` = en-tête et
+        les `limit` premières lignes. Poids mesuré à R119-1 : 176 Ko pour 400
+        lignes avec les quatre drapeaux ; 50 lignes : 23 Ko (pire cas, nom
+        de 100 caractères, mesuré à R119-2).
+
+        `http_status` 503 `entrepot_absent` : l'entrepôt n'est pas encore
+        posé ou rempli — ce n'est PAS « aucun titre ». 422 : paramètres
+        incohérents. Enveloppe `{source: "entrepot_prix", data}`.
+        """
+        params = {
+            "start": start, "end": end, "horizon": horizon, "place": place, "sort": sort,
+            "order": order, "limit": limit, "offset": offset, "mode": mode,
+        }
+        return await relay_get(
+            "/api/v1/markets/universe/returns", params={k: v for k, v in params.items() if v is not None}
+        )
+
     # --- Screener -----------------------------------------------------------
 
     @server.tool()

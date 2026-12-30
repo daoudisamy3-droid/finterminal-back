@@ -5,8 +5,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 184 |
-| Outils MCP (`list_tools()`) | 161 |
+| Routes HTTP | 185 |
+| Outils MCP (`list_tools()`) | 162 |
 | Modules de `app/services/` | 222 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
@@ -90,6 +90,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/sectors` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sessions` | GET | `app.routes.markets` |
 | `/api/v1/markets/splits-calendar` | GET | `app.routes.markets` |
+| `/api/v1/markets/universe/returns` | GET | `app.routes.markets` |
 | `/api/v1/markets/valuation-history` | GET | `app.routes.discovery` |
 | `/api/v1/markets/volatility` | GET | `app.routes.markets` |
 | `/api/v1/morning-note` | GET | `app.routes.morning` |
@@ -362,6 +363,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_volatility_cones` | `app.mcp_tools_ticker` |
 | `ticker_volatility` | `app.mcp_tools_ticker` |
 | `tickers_batch` | `app.mcp_tools_batch` |
+| `universe_returns` | `app.mcp_tools_data` |
 | `watchlist_calendar` | `app.mcp_tools_data` |
 | `watchlist_filings` | `app.mcp_tools_data` |
 | `watchlist_metrics` | `app.mcp_tools_data` |

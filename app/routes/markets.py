@@ -9,6 +9,7 @@ IPO calendar via Finnhub.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from datetime import date, timedelta
@@ -16,13 +17,15 @@ from typing import Any
 
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.config_routing import ROUTING_POLICY
 from app.exceptions import RateLimitError, SourceUnavailableError
+from app.models.responses import ErrorResponse
 from app.routing import try_sources_chain
-from app.services import exchange_sessions, market_news, normalize, yahoo_splits
+from app.services import entrepot_prix, exchange_sessions, market_news, normalize, yahoo_splits
 from app.services.markets_enrichment import passing_refusal
 
 logger = logging.getLogger(__name__)
@@ -255,6 +258,47 @@ async def sessions(
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"source": "computed", "data": data}
+
+
+@router.get("/universe/returns")
+async def universe_returns_route(
+    start: date | None = Query(None, description="Date de début (AAAA-MM-JJ) ; `start` OU `horizon`."),
+    end: date | None = Query(None, description="Date de fin ; la dernière séance de l'entrepôt par défaut."),
+    horizon: str | None = Query(None, description=f"Fenêtre glissante jusqu'à `end` : {', '.join(entrepot_prix.HORIZONS)}."),
+    place: str | None = Query(None, description="Place SEC (`Nasdaq`, `NYSE`, …) ; toutes par défaut."),
+    sort: str = Query("rendement", description="rendement, volatilite ou drawdown."),
+    order: str = Query("desc", description="asc ou desc."),
+    limit: int = Query(50, ge=1, le=entrepot_prix.LIMIT_MAX),
+    offset: int = Query(0, ge=0),
+    mode: str = Query("full", description="full (une page) ou summary (en-tête et `limit` premières lignes)."),
+) -> Any:
+    """La performance de tout l'univers en un appel (S25, R119-2).
+
+    Lit l'entrepôt de prix (`app/services/entrepot_prix.py`), jamais la source
+    à la volée. `LIMIT_MAX = 400` : 176 Ko pour une page pleine avec les quatre
+    drapeaux sur chaque ligne (mesuré le 2026-12-30 à R119-1), sous le plafond
+    MCP de 204 800 octets.
+
+    503 `entrepot_absent` tant que `ENTREPOT_PRIX_DIR` n'est pas posée ou que
+    rien n'y est compacté : jamais une liste vide, qui se lirait « aucun
+    titre ». Paramètre incohérent (start ET horizon, start ≥ end, tri
+    inconnu) -> 422.
+    """
+    try:
+        # DuckDB lit des fichiers et bloque : hors de la boucle, comme `portfolio`.
+        rep = await asyncio.to_thread(
+            entrepot_prix.universe_returns,
+            start=start, end=end, horizon=horizon, place=place, sort=sort, order=order,
+            limit=limit, offset=offset, mode=mode,
+        )
+    except entrepot_prix.EntrepotAbsent as exc:
+        return JSONResponse(
+            status_code=503,
+            content=ErrorResponse(error="entrepot_absent", detail=str(exc)).model_dump(),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"source": "entrepot_prix", "data": rep}
 
 
 @router.get("/news")

@@ -177,6 +177,109 @@ def test_summary_ne_sert_que_le_haut(entrepot):
     assert rep["pagination"]["offset"] == 0
 
 
+# --- la route et l'outil MCP (R119-2) ---------------------------------------
+
+ROUTE = "/api/v1/markets/universe/returns"
+
+
+def _app():
+    from fastapi import FastAPI
+
+    from app.routes.markets import router
+
+    app = FastAPI()
+    app.include_router(router)
+    return app
+
+
+def _client():
+    from fastapi.testclient import TestClient
+
+    return TestClient(_app())
+
+
+def test_route_entrepot_absent_503_nomme(monkeypatch, tmp_path):
+    monkeypatch.delenv("ENTREPOT_PRIX_DIR", raising=False)
+    r = _client().get(ROUTE, params={"horizon": "6m"})
+    assert r.status_code == 503 and r.json()["error"] == "entrepot_absent"
+    # Posée mais vide (le volume monté, rien de rempli) : le même refus, pas une liste vide.
+    monkeypatch.setenv("ENTREPOT_PRIX_DIR", str(tmp_path))
+    r = _client().get(ROUTE, params={"horizon": "6m"})
+    assert r.status_code == 503 and r.json()["error"] == "entrepot_absent"
+
+
+def test_route_sert_regn_de_s25(monkeypatch, entrepot):
+    monkeypatch.setenv("ENTREPOT_PRIX_DIR", str(entrepot))
+    r = _client().get(ROUTE, params={"start": "2026-06-19", "end": "2026-12-18"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "entrepot_prix"
+    regn = _ligne(body["data"], "REGN")
+    assert round(regn["rendement"], 3) == 0.692
+    assert body["data"]["fenetre"]["seances_de_reference"]["Nasdaq"]["debut"] == "2026-06-18"
+    d = body["data"]
+    assert d["servis"] + d["exclus"]["nombre"] + d["sans_donnee"]["nombre"] == d["univers"] == 4
+
+
+@pytest.mark.parametrize("params", [
+    {"start": "2026-06-19", "horizon": "6m"}, {}, {"horizon": "7m"},
+    {"start": "2026-12-18", "end": "2026-06-19"}, {"horizon": "6m", "sort": "nom"},
+    {"horizon": "6m", "limit": ep.LIMIT_MAX + 1}, {"horizon": "6m", "offset": -1},
+    {"start": "19/06/2026"},
+])
+def test_route_parametres_refuses_en_422(monkeypatch, entrepot, params):
+    monkeypatch.setenv("ENTREPOT_PRIX_DIR", str(entrepot))
+    assert _client().get(ROUTE, params=params).status_code == 422
+
+
+def test_outil_mcp_relaie_la_route(monkeypatch):
+    import asyncio
+
+    import app.mcp_tools_data as tools_mod
+    from app.mcp_server import build_server
+
+    vus: list = []
+
+    async def faux_relais(path, params=None, narrow_with=None, app=None):
+        vus.append((path, params))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(tools_mod, "relay_get", faux_relais)
+    server = build_server()
+    asyncio.run(server.call_tool("universe_returns", {"horizon": "6m"}))
+    asyncio.run(server.call_tool("universe_returns", {
+        "start": "2026-06-19", "end": "2026-12-18", "place": "Nasdaq", "sort": "drawdown",
+        "order": "asc", "limit": 10, "offset": 20, "mode": "summary",
+    }))
+    # Un paramètre absent n'est pas envoyé : `horizon=None` serait lu « None » par la route.
+    assert vus[0] == (ROUTE, {"horizon": "6m", "sort": "rendement", "order": "desc", "limit": 50,
+                              "offset": 0, "mode": "full"})
+    assert vus[1] == (ROUTE, {"start": "2026-06-19", "end": "2026-12-18", "place": "Nasdaq",
+                              "sort": "drawdown", "order": "asc", "limit": 10, "offset": 20,
+                              "mode": "summary"})
+
+
+def test_page_pleine_traverse_le_relais_mcp(monkeypatch, tmp_path):
+    # Bout en bout, par le vrai relais : une page de LIMIT_MAX lignes passe le plafond
+    # mesuré sur les octets SERVIS (enveloppe comprise), donc `http_status` 200.
+    import asyncio
+
+    from app.mcp_server import relay_get
+
+    s = _seances()
+    regn = s[s["symbole"] == "REGN"]
+    n = ep.LIMIT_MAX
+    copies = pd.concat([regn.assign(symbole=f"R{i:04d}.WS") for i in range(n)], ignore_index=True)
+    titres = [{"symbole": f"R{i:04d}.WS", "cik": i, "nom": "N" * 100, "place": "Nasdaq", "devise": "USD"}
+              for i in range(n)]
+    racine = _bati(tmp_path / "e", copies, titres)
+    monkeypatch.setenv("ENTREPOT_PRIX_DIR", str(racine))
+    rep = asyncio.run(relay_get(ROUTE, params={"start": "2026-06-19", "end": "2026-12-18", "limit": n},
+                                app=_app()))
+    assert rep["http_status"] == 200, rep
+    assert len(rep["body"]["data"]["lignes"]) == n
+
+
 # --- le remplissage --------------------------------------------------------
 
 

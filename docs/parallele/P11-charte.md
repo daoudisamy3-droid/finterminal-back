@@ -1,10 +1,17 @@
 # P11 — la charte d'investissement : BROUILLON à valider par Daoudi (R125)
 
-> **Statut : brouillon. Aucune règle de ce document n'est en vigueur.** Une règle
-> n'entre en vigueur que par une validation écrite de Daoudi, dans le ticket
-> `arbitrage` ouvert avec ce brouillon (cas « go » : règles de la charte,
-> `lots.md` §P11). Ce document ne conseille aucun achat et ne rend aucun
-> verdict : il écrit des limites d'exposition, que quelqu'un d'autre applique.
+> **Statut : brouillon, partiellement validé le 2026-12-30.** Daoudi a répondu
+> « oui » dans le ticket `#1516` (09:04, `[Daoudi via Telegram] #1516 oui`). Lue
+> comme la réponse au bloc 1 de la section 10 (« les règles EN VIGUEUR sont-elles
+> bien ce que tu veux ? »), c'est la **seule** lecture que le texte permet : la
+> réponse ne tranche ni l'horizon (H1), ni le nombre de lignes (N1), ni aucune
+> des neuf cases vides. **Entrent dans la charte les onze règles EN VIGUEUR**
+> (R1, U1, U2, P1, P2, E1, E2, S1, S4, S5, D2) : elles existent déjà dans le code
+> avec leur test, la validation les constate. **Restent à l'état de brouillon,
+> sans aucune autorité** : toutes les règles PROPOSÉES (R2, N1, P4, D1), l'écart
+> d'horizon de H1, et les neuf cases vides. Ce document ne conseille aucun achat
+> et ne rend aucun verdict : il écrit des limites d'exposition, que quelqu'un
+> d'autre applique.
 
 ## Comment lire ce brouillon
 

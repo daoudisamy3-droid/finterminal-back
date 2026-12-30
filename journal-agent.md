@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~16:45 UTC — pilote local (Opus) : R126, la taxonomie des métiers de BFI → PR #1531
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` → back. R85 : Railway, hors de ce mode. Prise : R126.
+- **Mesuré** : ROME v63 (Licence Ouverte) : sur 14 330 appellations, 0 « front office », 0 « sales », 0 C++, 0 C#, un seul quant. JSON de l'archive en cp1252, pas UTF-8. O*NET (CC BY 4.0) comble quant et risque ; sa fiche « Compliance Officers » est le contrôle des permis, écartée. OMB : tous droits réservés, rien recopié.
+- **Fait** : `docs/parallele/P12-metiers-bfi.md` + trois fiches dans `docs/sources/`. 14 postes sur 16 ont un métier public en face ; seul manque la validation indépendante (lot 20).
+- **Reste à Daoudi** : relire, et écrire la section « Ce que Daoudi sait » (dév C++/C# de salle des marchés, IT quant, BA, support : aucune source publique).
+- **Suite** : front si une ligne `F…` passe `PRÊT` ; sinon R85 (Railway) et R119-3 attendent une opération de production : la file back sera vide de lignes faisables ici, à compléter depuis l'onglet « Reste à faire ».
+
 ## 2026-12-30 ~16:20 UTC — pilote local (Opus) : D307, la note des écarts ICE ne date plus le premier point → PR #1530
 
 - **Entrée** : ni `PAUSE` ni verrou ; `front#361` (P30 Arabie saoudite) en CI, au pilote ; `#1516` sans réponse neuve. Dernière livrée R110 (back) → front, aucune ligne `F…` `PRÊT`. D307 prise avant R126 : dette au symptôme daté d'aujourd'hui (les dettes passent devant un lot neuf).

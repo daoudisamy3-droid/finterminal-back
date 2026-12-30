@@ -1,0 +1,3288 @@
+{
+  "_provenance": {
+    "script": "scripts/measure_matrice_routes.py --matrice",
+    "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
+    "front_gel": {
+      "script": "scripts/measure-route-coverage.mjs",
+      "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
+      "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
+      "front_files_parsed": 758
+    }
+  },
+  "comptes": {
+    "routes_api": 182,
+    "outils_mcp": 163,
+    "front_seul": 16,
+    "mcp_et_front": 155,
+    "mcp_seul": 9,
+    "orpheline": 2,
+    "sans_ecran": 11,
+    "sans_ecran_avec_decision_ecrite": 4,
+    "sans_ecran_a_trancher": 7,
+    "outils_sans_chemin_propre": [
+      "tickers_batch"
+    ],
+    "outils_sans_route_servie": [
+      "tickers_batch"
+    ]
+  },
+  "echecs": [],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/agenda",
+      "module": "app.routes.agenda",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "agenda"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news"
+      ],
+      "front_api_functions": [
+        "fetchAgenda"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "module": "app.routes.auth",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "connecterProprietaire"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "module": "app.routes.auth",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "deconnecterProprietaire"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions",
+      "module": "app.routes.exclusions",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "exclusions_list"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/exclusions"
+      ],
+      "front_api_functions": [
+        "fetchExclusions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions/check",
+      "module": "app.routes.exclusions",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "exclusions_check"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/exclusions"
+      ],
+      "front_api_functions": [
+        "fetchExclusionsCheck"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions/sources",
+      "module": "app.routes.exclusions",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "exclusions_sources"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/exclusions"
+      ],
+      "front_api_functions": [
+        "fetchExclusionSources"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/attribution",
+      "module": "app.routes.fund",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundAttribution"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/book",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_book"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundBook"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_committee"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundCommittee"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee/ranking",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_committee_ranking"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundCommitteeRanking"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee/scores",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_committee_scores"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundCommitteeScores"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/proposals",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_proposals"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundProposals"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/scorecard",
+      "module": "app.routes.fund",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "fund_scorecard"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/fonds"
+      ],
+      "front_api_functions": [
+        "fetchFundScorecard"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/goal/simulate",
+      "module": "app.routes.goal",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "goal_simulator"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/outils"
+      ],
+      "front_api_functions": [
+        "fetchGoalSimulation"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "module": "app.routes.health",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "health"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchHealth"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/bis/credit",
+      "module": "app.routes.macro_bis",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_bis_credit"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroBisCredit"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/bis/policy-rates",
+      "module": "app.routes.macro_bis",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_bis_policy_rates"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroBisPolicyRates"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/cftc/positioning",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "cftc_positioning"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchCftcPositioning"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "commodities_pink_sheet"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchPinkSheetCatalogue"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet/definitions",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "commodities_pink_sheet_definitions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchPinkSheetDefinitions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet/series",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "commodities_pink_sheet_series"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchPinkSheetSeries"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/energy/gas-storage",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "energy_gas_storage"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchEnergyGasStorage"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/energy/petroleum",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "energy_petroleum_status"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchEnergyPetroleum"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/curve",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_eu_curve"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroEuCurve"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/curve/{variant}/{key}/detail",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_eu_curve_detail"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroEuCurveDetail"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/dashboard",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_eu_dashboard"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroEu"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/series/{series_key}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_eu_series"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroEuSeries"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eurostat/{indicator}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_eurostat"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroEurostat"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/fomc/meetings",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_fomc_meetings"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news"
+      ],
+      "front_api_functions": [
+        "fetchFomcMeetings"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/fomc/meetings/{meeting_date}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_fomc_documents"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news"
+      ],
+      "front_api_functions": [
+        "fetchFomcDocuments"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/geopolitical-risk",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_geopolitical_risk"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroGeopolitical"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/ofr/series",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_ofr_series"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroOfr"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/portwatch/chokepoints",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_chokepoints"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroChokepoints"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/portwatch/ports/{port_id}",
+      "module": "app.routes.macro",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "macro_port_traffic"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": "Aucune liste de ports n'est servie pour en choisir un (api.js, au-dessus de fetchMacroChokepoints)."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/primary-dealers/positions",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_primary_dealers"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroPrimaryDealers"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/soma/holdings",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_fed_holdings"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroFedHoldings"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/calendar",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroCalendar"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/curve",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_curve"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroCurve"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/dashboard",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_dashboard"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroUs"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/extended",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_extended"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroExtendedGroup"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/gdpnow",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_gdpnow"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroGdpnow"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/net-liquidity",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_net_liquidity"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroNetLiquidity"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/regime/inflation-liquidity",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_regime_inflation_liquidity"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroRegimeInflationLiquidity"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/regime/stress",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_regime_stress"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroRegimeStress"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/revisions/{series_key}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_revisions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroRevisions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/series/search",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_search"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroSeriesSearch"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/series/{series_key}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_series"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroUsSeries"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/series/{series_key}/detail",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_series_detail"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroSeriesDetail"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/treasury/{dataset}",
+      "module": "app.routes.treasury",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_us_treasury_fiscal"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchMacroTreasury"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/world-bank/compare",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_world_bank_compare"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchWorldBankCompare"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/world-bank/country/{code}",
+      "module": "app.routes.macro",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "macro_world_bank_country"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchWorldBankCountry"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/commodities",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_commodities"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchMarketsCommodities"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/commodities/{symbol}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_commodity_detail"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsCommodityDetail"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/esef-coverage",
+      "module": "app.routes.discovery",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "markets_esef_coverage"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/esef-filings/{lei}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "markets_esef_filings"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/forex",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_forex"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchMarketsForex"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/forex/{pair}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_forex_detail"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsForexDetail"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/french-industries/{division}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "markets_french_industries"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/indices",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_indices"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchMarketsIndices"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/indices/{symbol}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "markets_index_detail"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/industries/{key}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_industry"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchIndustry"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/industry-recessions",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_industry_recessions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsIndustryRecessions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/ipo-calendar",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_ipo_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsIpoCalendar"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/movers",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_movers"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsMovers"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/news",
+      "module": "app.routes.markets",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news"
+      ],
+      "front_api_functions": [
+        "fetchMarketNews"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/offexchange-short-share",
+      "module": "app.routes.offexchange_short_share",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_offexchange_short_share"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsOffExchangeShortShare"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-fundamentals",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sector_fundamentals"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchSectorFundamentals"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-performance",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sector_performance"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsSectorPerformance"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-performance/{symbol}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sector_detail"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsSectorDetail"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sectors",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sectors"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchSectors"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sectors/{key}",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sector"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchSector"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sessions",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_sessions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsSessions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/splits-calendar",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_splits_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsSplitsCalendar"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/universe/returns",
+      "module": "app.routes.markets",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "universe_returns"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/valuation-history",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_valuation_history"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketValuationHistory"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/volatility",
+      "module": "app.routes.markets",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "markets_volatility"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsVolatility"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/morning-note",
+      "module": "app.routes.morning",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news"
+      ],
+      "front_api_functions": [
+        "fetchMorningNote"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_benchmark"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioBenchmark"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark/composition",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchBenchmarkComposition"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark/sector-gaps",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchBenchmarkSectorGaps"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/capital-gains",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_capital_gains"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchCapitalGains"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/close-check",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_close_check"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchCloseCheck"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dca",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_dca"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioDca"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dca/projection",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_dca_projection"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/outils"
+      ],
+      "front_api_functions": [
+        "fetchDcaProjection"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/portfolio/dca/target",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "putDcaTarget"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dividends/by-country",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_dividends_by_country"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchDividendsByCountry"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dividends/calendar",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_dividends_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchDividendsCalendar"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dividends/unrecorded",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_missing_dividends"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchUnrecordedDividends"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/fx/eurusd",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_fx_eurusd"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchEurUsd"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/halal-etf-costs",
+      "module": "app.routes.halal_etf_costs",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_halal_etf_costs"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchHalalEtfCosts"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/history",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_history"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioHistory"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/import",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "importTransactions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/isin/{isin}",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchIsinTicker"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/macro-context",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_macro_context"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets",
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioMacroContext"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/order-ticket",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_order_ticket"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchOrderTicket"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/performance",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_performance"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioPerformance"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/risk",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_risk"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioRisk"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/sizing",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_sizing"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioSizing"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/stress/historical",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_historical_stress"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioHistoricalStress"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/summary",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_summary"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchPortfolioSummary"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/tax-sheet",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_tax_sheet"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchTaxSheet"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/transactions",
+      "module": "app.routes.portfolio",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "portfolio_transactions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchTransactions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/transactions",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "createTransaction"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/transactions/bulk",
+      "module": "app.routes.portfolio",
+      "classe": "orpheline",
+      "outils_mcp": [],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": "Restauration complète, qui peut écraser l'historique."
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "deleteTransaction"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "module": "app.routes.portfolio",
+      "classe": "orpheline",
+      "outils_mcp": [],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien."
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "module": "app.routes.portfolio",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "updateTransaction"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist",
+      "module": "app.routes.watchlist",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "watchlist"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchWatchlist"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/watchlist",
+      "module": "app.routes.watchlist",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "addToWatchlist"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/calendar",
+      "module": "app.routes.watchlist",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "watchlist_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchWatchlistCalendar"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/chart",
+      "module": "app.routes.watchlist",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchWatchlistChart"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/filings",
+      "module": "app.routes.watchlist",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "watchlist_filings"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchWatchlistFilings"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/metrics",
+      "module": "app.routes.watchlist",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "watchlist_metrics"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "fetchWatchlistMetrics"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/portfolio/watchlist/{symbol}",
+      "module": "app.routes.watchlist",
+      "classe": "front_seul",
+      "outils_mcp": [],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio"
+      ],
+      "front_api_functions": [
+        "removeFromWatchlist"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/signals",
+      "module": "app.routes.research",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "research_signals"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/outils"
+      ],
+      "front_api_functions": [
+        "fetchResearchSignals"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/signals/{acronym}",
+      "module": "app.routes.research",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "research_signal"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/outils"
+      ],
+      "front_api_functions": [
+        "fetchResearchSignal"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener",
+      "module": "app.routes.screener",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "screener"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/portfolio",
+        "/screener"
+      ],
+      "front_api_functions": [
+        "fetchScreener",
+        "searchUniverse"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/global",
+      "module": "app.routes.screener_global",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "screener_global"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/screener"
+      ],
+      "front_api_functions": [
+        "fetchGlobalScreener"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/global/options",
+      "module": "app.routes.screener_global",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "screener_global_options"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/screener"
+      ],
+      "front_api_functions": [
+        "fetchGlobalScreenerOptions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/insider-cluster-buys",
+      "module": "app.routes.screener",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "screener_insider_cluster_buys"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/screener"
+      ],
+      "front_api_functions": [
+        "fetchInsiderClusterBuys"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/options",
+      "module": "app.routes.screener",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "screener_options"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/screener"
+      ],
+      "front_api_functions": [
+        "fetchScreenerOptions"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/search",
+      "module": "app.routes.discovery",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "symbol_search"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchSymbolSearch"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/short-positions/aggregated",
+      "module": "app.routes.short_positions",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "short_positions_intl"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/macro"
+      ],
+      "front_api_functions": [
+        "fetchShortPositionsEurope"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/also-viewed",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_also_viewed"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerAlsoViewed"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-actions",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_analyst_actions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-estimates",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_analyst_estimates"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerAnalystEstimates"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-grades",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_analyst_grades"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/calendar-dates",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_calendar_dates"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/comment-letters",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_comment_letters"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/quality"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/cost-of-capital",
+      "module": "app.routes.ticker",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "ticker_cost_of_capital"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": "/dcf en embarque le payload complet : deux appels pourraient afficher un WACC et une valeur par action calculés sur deux cours (api.js, commentaire de COST_OF_CAPITAL)."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/dcf",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_dcf"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/dividends-splits",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_dividends_splits"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-calendar",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_earnings_calendar"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-documents",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_earnings_documents"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/calendar"
+      ],
+      "front_api_functions": [
+        "fetchTickerEarningsDocument"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-surprises",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_earnings_surprises"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/equity-valuation",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_equity_valuation"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/esef-filings",
+      "module": "app.routes.discovery",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "ticker_esef_filings"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/estimate-revisions",
+      "module": "app.routes.estimate_revisions",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_estimate_revisions"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/event-study",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_event_study"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/calendar"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fails-to-deliver",
+      "module": "app.routes.fails_to_deliver",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fails_to_deliver"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filing-alerts",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_filing_alerts"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filings",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_filings"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/news"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filings/search",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_filings_search"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/news"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fundamentals"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/as-of",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fundamentals_as_of"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/long",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fundamentals_long"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/quarters",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fundamentals_long"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/ttm",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_fundamentals_long"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerFundamentalsTtm"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/governance",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_governance"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/governance"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/growth-estimates",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_growth_estimates"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/halal",
+      "module": "app.routes.halal",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_halal_status"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/holders",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_holders"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/implied-volatility",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_implied_volatility"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "front_api_functions": [
+        "fetchTickerImpliedVolatility"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/industry-reference",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_industry_reference"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/insiders",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_insiders"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/intraday-volatility",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_intraday_volatility"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/islamic-funds",
+      "module": "app.routes.islamic_funds",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_islamic_funds"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/halal"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/news",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_news"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/news",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/off-exchange",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_off_exchange_volume"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ohlcv",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_ohlcv"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ownership-filings",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_ownership_filings"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/peers",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_peers"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerPeers"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/presented-statements",
+      "module": "app.routes.presented_statements",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_presented_statements"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/price-target",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_price_target"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/profile",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_profile"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/quality",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_quality"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/quote",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_quote"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ratios",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_ratios"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/recommendations",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_recommendations"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/relative-valuation",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_relative_valuation"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/revenue-segments",
+      "module": "app.routes.revenue_segments",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_revenue_segments"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/risk-metrics",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_risk_metrics"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/shareholder-returns",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_shareholder_returns"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/shariah-ratios",
+      "module": "app.routes.shariah_ratios",
+      "classe": "mcp_seul",
+      "outils_mcp": [
+        "ticker_shariah_ratios"
+      ],
+      "front_status": "absent",
+      "front_pages": [],
+      "front_api_functions": [],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/short-interest",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_short_interest"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/short-volume",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_short_volume"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/tear-sheet",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_tear_sheet"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/technicals",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_technicals"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/prices"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/tenk-sections",
+      "module": "app.routes.tenk_sections",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_tenk_sections"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/news"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/valuation-bands",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_valuation_bands"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/volatility",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_volatility"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/volatility-cones",
+      "module": "app.routes.ticker",
+      "classe": "mcp_et_front",
+      "outils_mcp": [
+        "ticker_volatility_cones"
+      ],
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "front_api_functions": [
+        "fetchTickerVolatilityCones"
+      ],
+      "decision_ecrite_front": null
+    }
+  ]
+}

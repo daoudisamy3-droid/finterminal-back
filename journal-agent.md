@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~01:50 UTC — pilote local (Opus) : F182, la part hors bourse vendue à découvert du S&P 500 à l'écran → front#353
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. Dernière livrée R72-2b (back) → front : F182. `#1507` fusionnée à 00:55 UTC ; le connecteur MCP de la session ne liste pas encore `markets_offexchange_short_share` : non relu au MCP.
+- **Fait** : bloc sous Marchés › Indices (pas l'Aperçu), monté au défilement : part par séance en %, couverture, titres non lus nommés, séance `null` = trou nommé, `label` et `not_a_purchase` tels quels, formule et pages en infobulle, validation en écarts agrégés. Gel des routes : ajout à la main.
+- **Mesuré** : fixture de la vraie route remplie par le vrai passage du soir sur les vraies sources (FINRA, Wikipédia, Yahoo) : 9 séances du 16 au 29/12, 503/503 titres, part de 41,3 % à 47,1 %. 13 tests ; build 0, smoke 106/106, 138/139 `check:*` à 0 ; `check:unit` : délais sous charge différents à chaque passage + un réel (`manifest.test.js` 167 → 168, corrigé), les six fichiers verts seuls. CI `verifier` verte.
+- **Suite** : après fusion de `front#353` par le pilote, PR back : F182 `LIVRÉ` (`front#353`) dans la file et l'état. Puis alternance → back : R125, R126 (R85 exige `railway`).
+
 ## 2026-12-30 ~00:50 UTC — pilote local (Opus) : R72-2b, l'indice hors bourse servi (route et outil MCP) → PR #1507
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1441` et `#1467` sans réponse. Dernière livrée F181 (front) → back. R72-2b débloquée : MCP `health`, `offexchange_short_share` au 2026-12-29, `stale: false`.

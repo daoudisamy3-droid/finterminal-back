@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 654 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 655 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 691 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -1083,7 +1083,7 @@
     { "ref": "F184", "type": "lot", "titre": "Front : Macro, l'histoire des emplois, de la liquidité, du stress, des profits et de l'incertitude", "etat": "LIVRÉ", "pr": "front#355", "note": "La vue détaillée de F183 étendue à 40 séries, avec la variation en %, les chiffres révisables signalés et leur date de publication." },
     { "ref": "F185", "type": "lot", "titre": "Front : Macro, une entrée vers les profits des entreprises et les indices d'incertitude", "etat": "LIVRÉ", "pr": "front#356", "note": "Les profits des entreprises américaines et les indices d'incertitude ont leur place dans Macro ; chaque série s'ouvre sur toute son histoire." },
     { "ref": "F186", "type": "lot", "titre": "Front : Macro, la courbe zone euro en détail, par maturité", "etat": "LIVRÉ", "pr": "front#357", "note": "Un clic sur un taux européen ouvre son histoire depuis 2004, ses records et ses inversions datées." },
-    { "ref": "F187", "type": "lot", "titre": "Front : Marchés › Secteurs, le Japon, l'Australie et l'Arabie saoudite", "etat": "PRÊT", "pr": null, "note": "Les secteurs de Tokyo, de Sydney et de Riyad rejoignent ceux de Paris, Francfort et Londres, avec leur devise locale." },
+    { "ref": "F187", "type": "lot", "titre": "Front : Marchés › Secteurs, le Japon, l'Australie et l'Arabie saoudite", "etat": "LIVRÉ", "pr": "front#361", "note": "Les secteurs de Tokyo, de Sydney et de Riyad rejoignent ceux de Paris, Francfort et Londres, avec leur devise locale." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

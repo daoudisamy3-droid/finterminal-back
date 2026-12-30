@@ -448,7 +448,7 @@ def test_health_serves_each_place_and_a_late_one_is_stale() -> None:
 
 def test_health_both_places_fresh_is_fresh() -> None:
     entry = _health_sector({"PAR": DAY, "GER": date(2026, 12, 23), "LSE": date(2026, 12, 24),
-                            "JPX": DAY})
+                            "JPX": DAY, "ASX": DAY})
     assert (entry["age_days"], entry["stale"]) == (5, False)
     assert entry["venues_never_captured"] == []
 
@@ -456,7 +456,7 @@ def test_health_both_places_fresh_is_fresh() -> None:
 def test_health_a_place_never_captured_forbids_saying_fresh() -> None:
     entry = _health_sector({"PAR": DAY})
     assert entry["stale"] is None and entry["unavailable_reason"] == "venue_never_captured"
-    assert entry["venues_never_captured"] == ["XETR", "XLON", "XTKS"]
+    assert entry["venues_never_captured"] == ["XETR", "XLON", "XTKS", "XASX"]
     assert entry["venues"]["XETR"]["unavailable_reason"] == "no_rows"
 
 
@@ -524,14 +524,16 @@ def test_one_job_captures_both_places_and_one_failure_spares_the_other() -> None
     code, reports = asyncio.run(job.run_all(
         now=now, dry_run=False, pause=0.5, sleep=sleep, session_factory=factory,
         fetch={"fr": fr_broken, "de": _replay(SCREEN)[0], "jp": jp_muted}))
-    assert job.MARKETS == ("fr", "de", "uk", "jp")
-    assert list(reports) == ["fr", "de", "uk", "jp"]
+    assert job.MARKETS == ("fr", "de", "uk", "jp", "au")
+    assert list(reports) == ["fr", "de", "uk", "jp", "au"]
     assert code == job.EXIT_PARTIAL and reports["fr"]["failed_sectors"] == ["Utilities"]
     assert reports["de"]["written"] and slept[:3] == [0.5, 0.5, 0.5]
     # Tokyo (séance du 28/12 close à 06:30 UTC) est lue ; muette, rien n'est écrit.
     assert reports["jp"]["reason"] == "sector_unreadable" and not reports["jp"]["written"]
     # Londres est fermée le 28/12 (jour férié) : rien n'y est lu ni écrit.
     assert reports["uk"]["reason"] == "no_settled_session"
+    # l'ASX aussi (lendemain de Noël reporté au lundi 28/12).
+    assert reports["au"]["reason"] == "no_settled_session"
     assert _venues(factory) == {"GER": 1341}
 
 

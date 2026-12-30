@@ -353,7 +353,7 @@ def test_tokyo_is_read_in_twenty_one_sequential_calls_and_written(monkeypatch) -
     assert asked[12:16] == [("Industrials", 0), ("Industrials", 250),
                            ("Industrials", 500), ("Industrials", 750)]
     assert report["yahoo_totals"]["Industrials"] == 980
-    assert job.MARKETS == ("fr", "de", "uk", "jp")
+    assert job.MARKETS[:4] == ("fr", "de", "uk", "jp")
 
 
 def test_the_tokyo_session_is_read_on_the_utc_day_after_the_bell() -> None:

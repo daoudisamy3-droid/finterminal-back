@@ -58,11 +58,12 @@ ETAT = ROOT / "docs" / "etat-chantiers.json"
 # relit dans ce module plutôt que de les recopier : une clé ajoutée là-bas doit
 # devenir résoluble ici sans que personne y pense.
 sys.path.insert(0, str(ROOT))
-from scripts.format_etat_chantiers import DERIVED  # noqa: E402
+from scripts.format_etat_chantiers import DERIVED, derive_rows  # noqa: E402
 
 _DEBUT = re.compile(r"^<{7}")
 _MILIEU = re.compile(r"^={7}$")
 _FIN = re.compile(r"^>{7}")
+_VALEUR = re.compile(r'("valeur":\s*)-?\d+(\s*\}\s*,?\s*)$')
 
 
 def _ligne_est_un_compteur_derive(ligne: str) -> bool:
@@ -129,6 +130,41 @@ def resoudre_texte(texte: str) -> tuple[str, list[str], list[str]]:
     return "".join(sortie), resolus, refuses
 
 
+def recalculer_texte(texte: str) -> tuple[str, list[tuple[str, int, int]]]:
+    """Recale la VALEUR des compteurs que le tableau fusionné porte seul (D306).
+
+    Garder un côté (`resoudre_texte`) résout la LIGNE, pas le nombre : mesuré
+    le 2026-12-28, #1453 et #1460 sont sorties rouges ainsi. Et quand les deux
+    côtés écrivent la MÊME valeur — chacun ajoute un lot, 2 → 3 — Git fusionne
+    sans conflit sur un 3 quand le tableau en porte 4. Le recalcul vaut pour les
+    deux cas. Il ne lit que le JSON fusionné : les compteurs de feuilles, qui
+    lisent aussi `docs/feuilles.json` (dont Git ne nous montre ici que notre
+    version), restent tels que fusionnés, et `--check` les juge en CI.
+
+    Seul le nombre de la ligne change : ni la forme, ni les fins de ligne.
+    """
+    voulus = derive_rows(json.loads(texte))
+    sortie: list[str] = []
+    recales: list[tuple[str, int, int]] = []
+    for ligne in texte.splitlines(keepends=True):
+        corps = ligne.strip().rstrip(",")
+        try:
+            entree = json.loads(corps)
+        except (json.JSONDecodeError, ValueError):
+            entree = None
+        if (
+            isinstance(entree, dict)
+            and entree.get("cle") in voulus
+            and entree.get("valeur") != voulus[entree["cle"]]
+        ):
+            fin = ligne[len(ligne.rstrip("\r\n")):]
+            neuve = _VALEUR.sub(rf"\g<1>{voulus[entree['cle']]}\g<2>", ligne.rstrip("\r\n"))
+            recales.append((entree["cle"], entree["valeur"], voulus[entree["cle"]]))
+            ligne = neuve + fin
+        sortie.append(ligne)
+    return "".join(sortie), recales
+
+
 def fusionner(base: pathlib.Path, nous: pathlib.Path, eux: pathlib.Path) -> str:
     """Fusion à trois branches par `git merge-file`, sans toucher au dépôt."""
     with tempfile.TemporaryDirectory() as d:
@@ -139,7 +175,9 @@ def fusionner(base: pathlib.Path, nous: pathlib.Path, eux: pathlib.Path) -> str:
             capture_output=True,
             check=False,
         )
-        return cible.read_text(encoding="utf-8")
+        # En octets : `read_text` traduit les fins de ligne, et un fichier
+        # CRLF ressortait en LF du pilote (trouvé à D306 par une vraie fusion).
+        return cible.read_bytes().decode("utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -167,12 +205,27 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write("des marqueurs subsistent apres resolution\n")
         return 1
 
+    recales: list[tuple[str, int, int]] = []
+    if cible != ETAT:
+        try:
+            fusionne, recales = recalculer_texte(fusionne)
+        except (json.JSONDecodeError, KeyError, TypeError) as e:
+            # Une fusion qui ne rend pas un JSON de la file n'est pas à nous de
+            # trancher : on la rend à l'humain en conflit, telle quelle.
+            cible.write_bytes(fusionne.encode("utf-8"))
+            sys.stderr.write(f"fusion illisible, rien recalcule - {type(e).__name__}\n")
+            return 1
+
     cible.write_bytes(fusionne.encode("utf-8"))
     for cle in resolus:
         print(f"compteur derive resolu : {cle} (il sera recalcule)")
+    for cle, avant, apres in recales:
+        print(f"compteur derive recalcule : {cle} {avant} -> {apres}")
     if cible == ETAT:
-        # Le recalcul n'a de sens que sur le vrai fichier : en pilote de fusion,
-        # Git nous donne un temporaire et le tableau n'est pas encore en place.
+        # Le formateur COMPLET ne tourne que sur le vrai fichier : il confronte
+        # le JSON à `docs/chantiers.md`, qu'une fusion n'a pas encore écrit. En
+        # pilote de fusion, `recalculer_texte` a recalé plus haut ce que le JSON
+        # fusionné suffit à compter (D306).
         rc = subprocess.run(
             [sys.executable, "-m", "scripts.format_etat_chantiers"],
             cwd=str(ROOT),

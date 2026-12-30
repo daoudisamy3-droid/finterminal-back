@@ -239,9 +239,18 @@ def derive_leaves(data: dict[str, Any]) -> dict[str, int]:
 
 def derive(data: dict[str, Any]) -> dict[str, int]:
     """Les compteurs que le tableau et le registre des feuilles portent déjà."""
+    return {**derive_leaves(data), **derive_rows(data)}
+
+
+def derive_rows(data: dict[str, Any]) -> dict[str, int]:
+    """Les compteurs que le tableau du JSON porte SEUL, sans autre fichier.
+
+    Séparés de `derive_leaves` pour le pilote de fusion (D306) : pendant une
+    fusion, il ne voit que le JSON fusionné, et `docs/feuilles.json` dans
+    NOTRE version seulement.
+    """
     rows = data["chantiers"]
     return {
-        **derive_leaves(data),
         "lots_livres": sum(
             1 for r in rows if r["type"] == "lot" and r["etat"] == LIVRE
         ),

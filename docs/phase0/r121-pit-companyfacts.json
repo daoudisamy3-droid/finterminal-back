@@ -1,0 +1,1834 @@
+{
+ "panel": [
+  {
+   "symbol": "EOG",
+   "cik": 821189,
+   "in_zip": true
+  },
+  {
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "in_zip": true
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826,
+   "in_zip": true
+  },
+  {
+   "symbol": "RIO",
+   "cik": 863064,
+   "in_zip": true
+  },
+  {
+   "symbol": "BSX",
+   "cik": 885725,
+   "in_zip": true
+  },
+  {
+   "symbol": "ADBE",
+   "cik": 796343,
+   "in_zip": true
+  },
+  {
+   "symbol": "PODD",
+   "cik": 1145197,
+   "in_zip": true
+  },
+  {
+   "symbol": "NAVN",
+   "cik": 1639723,
+   "in_zip": true
+  },
+  {
+   "symbol": "RS",
+   "cik": 861884,
+   "in_zip": true
+  },
+  {
+   "symbol": "MPWR",
+   "cik": 1280452,
+   "in_zip": true
+  }
+ ],
+ "dates": [
+  "2022-03-15",
+  "2024-03-15",
+  "2026-03-15"
+ ],
+ "zip": "mesures/companyfacts.zip",
+ "zip_entries": 20609,
+ "c1": {
+  "EOG": {
+   "annual_filings_in_zip": 17,
+   "facts_under_2plus_filings": 3203,
+   "facts_restated_between_filings": 430
+  },
+  "TMDX": {
+   "annual_filings_in_zip": 7,
+   "facts_under_2plus_filings": 874,
+   "facts_restated_between_filings": 18
+  },
+  "TTAN": {
+   "annual_filings_in_zip": 3,
+   "facts_under_2plus_filings": 296,
+   "facts_restated_between_filings": 12
+  },
+  "RIO": {
+   "annual_filings_in_zip": 10,
+   "facts_under_2plus_filings": 2528,
+   "facts_restated_between_filings": 158
+  },
+  "BSX": {
+   "annual_filings_in_zip": 18,
+   "facts_under_2plus_filings": 3961,
+   "facts_restated_between_filings": 249
+  },
+  "ADBE": {
+   "annual_filings_in_zip": 17,
+   "facts_under_2plus_filings": 3392,
+   "facts_restated_between_filings": 407
+  },
+  "PODD": {
+   "annual_filings_in_zip": 16,
+   "facts_under_2plus_filings": 2757,
+   "facts_restated_between_filings": 488
+  },
+  "NAVN": {
+   "annual_filings_in_zip": 1,
+   "facts_under_2plus_filings": 0,
+   "facts_restated_between_filings": 0
+  },
+  "RS": {
+   "annual_filings_in_zip": 16,
+   "facts_under_2plus_filings": 2795,
+   "facts_restated_between_filings": 194
+  },
+  "MPWR": {
+   "annual_filings_in_zip": 15,
+   "facts_under_2plus_filings": 2725,
+   "facts_restated_between_filings": 203
+  }
+ },
+ "c2": [
+  {
+   "symbol": "EOG",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2021-12-31",
+   "val": 18642000000,
+   "filed": "2022-02-24",
+   "accn": "0000821189-22-000017",
+   "form": "10-K",
+   "val_today": 18642000000,
+   "filed_today": "2024-02-22",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-31",
+   "val": 24186000000,
+   "filed": "2024-02-22",
+   "accn": "0000821189-24-000011",
+   "form": "10-K",
+   "val_today": 24186000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2025-12-31",
+   "val": 22632000000,
+   "filed": "2026-02-24",
+   "accn": "0000821189-26-000054",
+   "form": "10-K",
+   "val_today": 22632000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "EOG",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2021-12-31",
+   "val": 4664000000,
+   "filed": "2022-02-24",
+   "accn": "0000821189-22-000017",
+   "form": "10-K",
+   "val_today": 4664000000,
+   "filed_today": "2024-02-22",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2023-12-31",
+   "val": 7594000000,
+   "filed": "2024-02-22",
+   "accn": "0000821189-24-000011",
+   "form": "10-K",
+   "val_today": 7594000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-12-31",
+   "val": 4980000000,
+   "filed": "2026-02-24",
+   "accn": "0000821189-26-000054",
+   "form": "10-K",
+   "val_today": 4980000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "EOG",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 38236000000,
+   "filed": "2022-02-24",
+   "accn": "0000821189-22-000017",
+   "form": "10-K",
+   "val_today": 38236000000,
+   "filed_today": "2024-02-22",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 43857000000,
+   "filed": "2024-02-22",
+   "accn": "0000821189-24-000011",
+   "form": "10-K",
+   "val_today": 43857000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "EOG",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 51799000000,
+   "filed": "2026-02-24",
+   "accn": "0000821189-26-000054",
+   "form": "10-K",
+   "val_today": 51799000000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2021-12-31",
+   "val": 30262000,
+   "filed": "2022-03-01",
+   "accn": "0001564590-22-008045",
+   "form": "10-K",
+   "val_today": 30262000,
+   "filed_today": "2024-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-31",
+   "val": 241623000,
+   "filed": "2024-02-27",
+   "accn": "0000950170-24-021155",
+   "form": "10-K",
+   "val_today": 241623000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2025-12-31",
+   "val": 605494000,
+   "filed": "2026-02-24",
+   "accn": "0001193125-26-067032",
+   "form": "10-K",
+   "val_today": 605494000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2021-12-31",
+   "val": -44215000,
+   "filed": "2022-03-01",
+   "accn": "0001564590-22-008045",
+   "form": "10-K",
+   "val_today": -44215000,
+   "filed_today": "2024-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2023-12-31",
+   "val": -25028000,
+   "filed": "2024-02-27",
+   "accn": "0000950170-24-021155",
+   "form": "10-K",
+   "val_today": -25028000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-12-31",
+   "val": 190291000,
+   "filed": "2026-02-24",
+   "accn": "0001193125-26-067032",
+   "form": "10-K",
+   "val_today": 190291000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 134893000,
+   "filed": "2022-03-01",
+   "accn": "0001564590-22-008045",
+   "form": "10-K",
+   "val_today": 134893000,
+   "filed_today": "2023-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 706047000,
+   "filed": "2024-02-27",
+   "accn": "0000950170-24-021155",
+   "form": "10-K",
+   "val_today": 706047000,
+   "filed_today": "2025-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TMDX",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 1068373000,
+   "filed": "2026-02-24",
+   "accn": "0001193125-26-067032",
+   "form": "10-K",
+   "val_today": 1068373000,
+   "filed_today": "2026-02-24",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "end": "2025-01-31",
+   "val": 771878000,
+   "filed": "2025-04-02",
+   "accn": "0000950170-25-048834",
+   "form": "10-K",
+   "val_today": 771878000,
+   "filed_today": "2026-03-25",
+   "naive_end": "2026-01-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-01-31",
+   "val": -239094000,
+   "filed": "2025-04-02",
+   "accn": "0000950170-25-048834",
+   "form": "10-K",
+   "val_today": -239094000,
+   "filed_today": "2026-03-25",
+   "naive_end": "2026-01-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "TTAN",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-01-31",
+   "val": 1768648000,
+   "filed": "2025-04-02",
+   "accn": "0000950170-25-048834",
+   "form": "10-K",
+   "val_today": 1768648000,
+   "filed_today": "2026-03-25",
+   "naive_end": "2026-01-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "ifrs-full:Revenue",
+   "end": "2021-12-31",
+   "val": 63495000000,
+   "filed": "2022-02-25",
+   "accn": "0001628280-22-003937",
+   "form": "20-F",
+   "val_today": 63495000000,
+   "filed_today": "2024-02-23",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "ifrs-full:Revenue",
+   "end": "2023-12-31",
+   "val": 54041000000,
+   "filed": "2024-02-23",
+   "accn": "0001628280-24-006512",
+   "form": "20-F",
+   "val_today": 54041000000,
+   "filed_today": "2026-02-19",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "ifrs-full:Revenue",
+   "end": "2025-12-31",
+   "val": 57638000000,
+   "filed": "2026-02-19",
+   "accn": "0001628280-26-009531",
+   "form": "20-F",
+   "val_today": 57638000000,
+   "filed_today": "2026-02-19",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "RIO",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "ifrs-full:ProfitLoss",
+   "end": "2021-12-31",
+   "val": 22575000000,
+   "filed": "2022-02-25",
+   "accn": "0001628280-22-003937",
+   "form": "20-F",
+   "val_today": 22597000000,
+   "filed_today": "2024-02-23",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "ifrs-full:ProfitLoss",
+   "end": "2023-12-31",
+   "val": 9953000000,
+   "filed": "2024-02-23",
+   "accn": "0001628280-24-006512",
+   "form": "20-F",
+   "val_today": 9953000000,
+   "filed_today": "2026-02-19",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "ifrs-full:ProfitLoss",
+   "end": "2025-12-31",
+   "val": 10249000000,
+   "filed": "2026-02-19",
+   "accn": "0001628280-26-009531",
+   "form": "20-F",
+   "val_today": 10249000000,
+   "filed_today": "2026-02-19",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "RIO",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "ifrs-full:Assets",
+   "end": "2021-12-31",
+   "val": 102896000000,
+   "filed": "2022-02-25",
+   "accn": "0001628280-22-003937",
+   "form": "20-F",
+   "val_today": 102896000000,
+   "filed_today": "2023-03-30",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "ifrs-full:Assets",
+   "end": "2023-12-31",
+   "val": 103549000000,
+   "filed": "2024-02-23",
+   "accn": "0001628280-24-006512",
+   "form": "20-F",
+   "val_today": 103549000000,
+   "filed_today": "2025-02-20",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RIO",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "ifrs-full:Assets",
+   "end": "2025-12-31",
+   "val": 128102000000,
+   "filed": "2026-02-19",
+   "accn": "0001628280-26-009531",
+   "form": "20-F",
+   "val_today": 128102000000,
+   "filed_today": "2026-02-19",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "BSX",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2016-12-31",
+   "val": 9076000000,
+   "filed": "2017-02-23",
+   "accn": "0000885725-17-000006",
+   "form": "10-K",
+   "val_today": 9076000000,
+   "filed_today": "2017-02-23",
+   "naive_end": "2016-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "BSX",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2016-12-31",
+   "val": 9076000000,
+   "filed": "2017-02-23",
+   "accn": "0000885725-17-000006",
+   "form": "10-K",
+   "val_today": 9076000000,
+   "filed_today": "2017-02-23",
+   "naive_end": "2016-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "BSX",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2016-12-31",
+   "val": 9076000000,
+   "filed": "2017-02-23",
+   "accn": "0000885725-17-000006",
+   "form": "10-K",
+   "val_today": 9076000000,
+   "filed_today": "2017-02-23",
+   "naive_end": "2016-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "BSX",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": null,
+   "known": null,
+   "naive_end": null,
+   "differs": "aucune_serie"
+  },
+  {
+   "symbol": "BSX",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": null,
+   "known": null,
+   "naive_end": null,
+   "differs": "aucune_serie"
+  },
+  {
+   "symbol": "BSX",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": null,
+   "known": null,
+   "naive_end": null,
+   "differs": "aucune_serie"
+  },
+  {
+   "symbol": "BSX",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 32229000000,
+   "filed": "2022-02-23",
+   "accn": "0000885725-22-000006",
+   "form": "10-K",
+   "val_today": 32229000000,
+   "filed_today": "2023-02-23",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "BSX",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 35136000000,
+   "filed": "2024-02-20",
+   "accn": "0000885725-24-000017",
+   "form": "10-K",
+   "val_today": 35136000000,
+   "filed_today": "2025-02-18",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "BSX",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 43673000000,
+   "filed": "2026-02-17",
+   "accn": "0000885725-26-000010",
+   "form": "10-K",
+   "val_today": 43673000000,
+   "filed_today": "2026-02-17",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2021-12-03",
+   "val": 15785000000,
+   "filed": "2022-01-21",
+   "accn": "0000796343-22-000032",
+   "form": "10-K",
+   "val_today": 15785000000,
+   "filed_today": "2024-01-17",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-01",
+   "val": 19409000000,
+   "filed": "2024-01-17",
+   "accn": "0000796343-24-000006",
+   "form": "10-K",
+   "val_today": 19409000000,
+   "filed_today": "2026-01-15",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2025-11-28",
+   "val": 23769000000,
+   "filed": "2026-01-15",
+   "accn": "0000796343-26-000003",
+   "form": "10-K",
+   "val_today": 23769000000,
+   "filed_today": "2026-01-15",
+   "naive_end": "2025-11-28",
+   "differs": null
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2021-12-03",
+   "val": 4822000000,
+   "filed": "2022-01-21",
+   "accn": "0000796343-22-000032",
+   "form": "10-K",
+   "val_today": 4822000000,
+   "filed_today": "2024-01-17",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2023-12-01",
+   "val": 5428000000,
+   "filed": "2024-01-17",
+   "accn": "0000796343-24-000006",
+   "form": "10-K",
+   "val_today": 5428000000,
+   "filed_today": "2026-01-15",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-11-28",
+   "val": 7130000000,
+   "filed": "2026-01-15",
+   "accn": "0000796343-26-000003",
+   "form": "10-K",
+   "val_today": 7130000000,
+   "filed_today": "2026-01-15",
+   "naive_end": "2025-11-28",
+   "differs": null
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-03",
+   "val": 27241000000,
+   "filed": "2022-01-21",
+   "accn": "0000796343-22-000032",
+   "form": "10-K",
+   "val_today": 27241000000,
+   "filed_today": "2023-01-17",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-01",
+   "val": 29779000000,
+   "filed": "2024-01-17",
+   "accn": "0000796343-24-000006",
+   "form": "10-K",
+   "val_today": 29779000000,
+   "filed_today": "2025-01-13",
+   "naive_end": "2025-11-28",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "ADBE",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-11-28",
+   "val": 29496000000,
+   "filed": "2026-01-15",
+   "accn": "0000796343-26-000003",
+   "form": "10-K",
+   "val_today": 29496000000,
+   "filed_today": "2026-01-15",
+   "naive_end": "2025-11-28",
+   "differs": null
+  },
+  {
+   "symbol": "PODD",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2017-12-31",
+   "val": 463768000,
+   "filed": "2018-02-22",
+   "accn": "0001145197-18-000004",
+   "form": "10-K",
+   "val_today": 463768000,
+   "filed_today": "2018-02-22",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-31",
+   "val": 1697100000,
+   "filed": "2024-02-23",
+   "accn": "0001145197-24-000011",
+   "form": "10-K",
+   "val_today": 1697100000,
+   "filed_today": "2026-02-18",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2025-12-31",
+   "val": 2708100000,
+   "filed": "2026-02-18",
+   "accn": "0001145197-26-000028",
+   "form": "10-K",
+   "val_today": 2708100000,
+   "filed_today": "2026-02-18",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "PODD",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2021-12-31",
+   "val": 16800000,
+   "filed": "2022-02-24",
+   "accn": "0001145197-22-000012",
+   "form": "10-K",
+   "val_today": 16800000,
+   "filed_today": "2024-02-23",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2023-12-31",
+   "val": 206300000,
+   "filed": "2024-02-23",
+   "accn": "0001145197-24-000011",
+   "form": "10-K",
+   "val_today": 206300000,
+   "filed_today": "2026-02-18",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-12-31",
+   "val": 247100000,
+   "filed": "2026-02-18",
+   "accn": "0001145197-26-000028",
+   "form": "10-K",
+   "val_today": 247100000,
+   "filed_today": "2026-02-18",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "PODD",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 2048800000,
+   "filed": "2022-02-24",
+   "accn": "0001145197-22-000012",
+   "form": "10-K",
+   "val_today": 2048800000,
+   "filed_today": "2023-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 2588200000,
+   "filed": "2024-02-23",
+   "accn": "0001145197-24-000011",
+   "form": "10-K",
+   "val_today": 2588200000,
+   "filed_today": "2025-02-21",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "PODD",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 3190400000,
+   "filed": "2026-02-18",
+   "accn": "0001145197-26-000028",
+   "form": "10-K",
+   "val_today": 3190400000,
+   "filed_today": "2026-02-18",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "NAVN",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "known": null,
+   "naive_end": "2026-01-31",
+   "differs": "rien_de_public"
+  },
+  {
+   "symbol": "RS",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2021-12-31",
+   "val": 14093300000,
+   "filed": "2022-02-24",
+   "accn": "0001558370-22-001918",
+   "form": "10-K",
+   "val_today": 14093300000,
+   "filed_today": "2024-02-29",
+   "naive_end": "2023-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RS",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-31",
+   "val": 14805900000,
+   "filed": "2024-02-29",
+   "accn": "0001558370-24-002166",
+   "form": "10-K",
+   "val_today": 14805900000,
+   "filed_today": "2024-02-29",
+   "naive_end": "2023-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "RS",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2023-12-31",
+   "val": 14805900000,
+   "filed": "2024-02-29",
+   "accn": "0001558370-24-002166",
+   "form": "10-K",
+   "val_today": 14805900000,
+   "filed_today": "2024-02-29",
+   "naive_end": "2023-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "RS",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2010-12-31",
+   "val": 194353000,
+   "filed": "2011-02-25",
+   "accn": "0001193125-11-047561",
+   "form": "10-K",
+   "val_today": 194353000,
+   "filed_today": "2011-02-25",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RS",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2010-12-31",
+   "val": 194353000,
+   "filed": "2011-02-25",
+   "accn": "0001193125-11-047561",
+   "form": "10-K",
+   "val_today": 194353000,
+   "filed_today": "2011-02-25",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RS",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-12-31",
+   "val": 739400000,
+   "filed": "2026-02-26",
+   "accn": "0001104659-26-020651",
+   "form": "10-K",
+   "val_today": 739400000,
+   "filed_today": "2026-02-26",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "RS",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 9536000000,
+   "filed": "2022-02-24",
+   "accn": "0001558370-22-001918",
+   "form": "10-K",
+   "val_today": 9536000000,
+   "filed_today": "2023-02-28",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RS",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 10480300000,
+   "filed": "2024-02-29",
+   "accn": "0001558370-24-002166",
+   "form": "10-K",
+   "val_today": 10480300000,
+   "filed_today": "2025-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "RS",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 10373300000,
+   "filed": "2026-02-26",
+   "accn": "0001104659-26-020651",
+   "form": "10-K",
+   "val_today": 10373300000,
+   "filed_today": "2026-02-26",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2022-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2015-12-31",
+   "val": 333067000,
+   "filed": "2016-02-29",
+   "accn": "0001437749-16-026344",
+   "form": "10-K",
+   "val_today": 333067000,
+   "filed_today": "2016-02-29",
+   "naive_end": "2015-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2024-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2015-12-31",
+   "val": 333067000,
+   "filed": "2016-02-29",
+   "accn": "0001437749-16-026344",
+   "form": "10-K",
+   "val_today": 333067000,
+   "filed_today": "2016-02-29",
+   "naive_end": "2015-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2026-03-15",
+   "notion": "chiffre_affaires",
+   "concept": "us-gaap:Revenues",
+   "end": "2015-12-31",
+   "val": 333067000,
+   "filed": "2016-02-29",
+   "accn": "0001437749-16-026344",
+   "form": "10-K",
+   "val_today": 333067000,
+   "filed_today": "2016-02-29",
+   "naive_end": "2015-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2022-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2021-12-31",
+   "val": 242023000,
+   "filed": "2022-02-25",
+   "accn": "0001437749-22-004460",
+   "form": "10-K",
+   "val_today": 242023000,
+   "filed_today": "2024-02-29",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2024-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2023-12-31",
+   "val": 427374000,
+   "filed": "2024-02-29",
+   "accn": "0001437749-24-006133",
+   "form": "10-K",
+   "val_today": 427374000,
+   "filed_today": "2026-02-27",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2026-03-15",
+   "notion": "resultat_net",
+   "concept": "us-gaap:NetIncomeLoss",
+   "end": "2025-12-31",
+   "val": 621483000,
+   "filed": "2026-02-27",
+   "accn": "0001437749-26-006113",
+   "form": "10-K",
+   "val_today": 621483000,
+   "filed_today": "2026-02-27",
+   "naive_end": "2025-12-31",
+   "differs": null
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2022-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2021-12-31",
+   "val": 1585825000,
+   "filed": "2022-02-25",
+   "accn": "0001437749-22-004460",
+   "form": "10-K",
+   "val_today": 1585825000,
+   "filed_today": "2023-02-24",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2024-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2023-12-31",
+   "val": 2434353000,
+   "filed": "2024-02-29",
+   "accn": "0001437749-24-006133",
+   "form": "10-K",
+   "val_today": 2434353000,
+   "filed_today": "2025-03-03",
+   "naive_end": "2025-12-31",
+   "differs": "exercice_plus_recent_aujourd_hui"
+  },
+  {
+   "symbol": "MPWR",
+   "date": "2026-03-15",
+   "notion": "actif_total",
+   "concept": "us-gaap:Assets",
+   "end": "2025-12-31",
+   "val": 4194199000,
+   "filed": "2026-02-27",
+   "accn": "0001437749-26-006113",
+   "form": "10-K",
+   "val_today": 4194199000,
+   "filed_today": "2026-02-27",
+   "naive_end": "2025-12-31",
+   "differs": null
+  }
+ ],
+ "c3": [
+  {
+   "symbol": "EOG",
+   "accn": "0000821189-22-000017",
+   "filed_zip": "2022-02-24",
+   "filing_date_sec": "2022-02-24",
+   "acceptance_sec": "2022-02-24T21:51:16.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "EOG",
+   "accn": "0000821189-24-000011",
+   "filed_zip": "2024-02-22",
+   "filing_date_sec": "2024-02-22",
+   "acceptance_sec": "2024-02-22T21:43:31.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "EOG",
+   "accn": "0000821189-26-000054",
+   "filed_zip": "2026-02-24",
+   "filing_date_sec": "2026-02-24",
+   "acceptance_sec": "2026-02-24T21:26:06.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "TMDX",
+   "accn": "0001564590-22-008045",
+   "filed_zip": "2022-03-01",
+   "filing_date_sec": "2022-03-01",
+   "acceptance_sec": "2022-03-01T21:16:41.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "TMDX",
+   "accn": "0000950170-24-021155",
+   "filed_zip": "2024-02-27",
+   "filing_date_sec": "2024-02-27",
+   "acceptance_sec": "2024-02-27T21:15:09.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "TMDX",
+   "accn": "0001193125-26-067032",
+   "filed_zip": "2026-02-24",
+   "filing_date_sec": "2026-02-24",
+   "acceptance_sec": "2026-02-24T21:16:02.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "TTAN",
+   "accn": "0000950170-25-048834",
+   "filed_zip": "2025-04-02",
+   "filing_date_sec": "2025-04-02",
+   "acceptance_sec": "2025-04-02T01:28:20.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "RIO",
+   "accn": "0001628280-22-003937",
+   "filed_zip": "2022-02-25",
+   "filing_date_sec": "2022-02-25",
+   "acceptance_sec": "2022-02-25T15:52:24.000Z",
+   "form_sec": "20-F",
+   "ok": true
+  },
+  {
+   "symbol": "RIO",
+   "accn": "0001628280-24-006512",
+   "filed_zip": "2024-02-23",
+   "filing_date_sec": "2024-02-23",
+   "acceptance_sec": "2024-02-23T12:30:25.000Z",
+   "form_sec": "20-F",
+   "ok": true
+  },
+  {
+   "symbol": "RIO",
+   "accn": "0001628280-26-009531",
+   "filed_zip": "2026-02-19",
+   "filing_date_sec": "2026-02-19",
+   "acceptance_sec": "2026-02-19T15:19:58.000Z",
+   "form_sec": "20-F",
+   "ok": true
+  },
+  {
+   "symbol": "BSX",
+   "accn": "0000885725-17-000006",
+   "filed_zip": "2017-02-23",
+   "filing_date_sec": "2017-02-23",
+   "acceptance_sec": "2017-02-23T21:07:23.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "BSX",
+   "accn": "0000885725-22-000006",
+   "filed_zip": "2022-02-23",
+   "filing_date_sec": "2022-02-23",
+   "acceptance_sec": "2022-02-23T21:34:25.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "BSX",
+   "accn": "0000885725-24-000017",
+   "filed_zip": "2024-02-20",
+   "filing_date_sec": "2024-02-20",
+   "acceptance_sec": "2024-02-20T21:23:27.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "BSX",
+   "accn": "0000885725-26-000010",
+   "filed_zip": "2026-02-17",
+   "filing_date_sec": "2026-02-17",
+   "acceptance_sec": "2026-02-17T21:08:52.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "ADBE",
+   "accn": "0000796343-22-000032",
+   "filed_zip": "2022-01-21",
+   "filing_date_sec": "2022-01-21",
+   "acceptance_sec": "2022-01-21T21:03:34.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "ADBE",
+   "accn": "0000796343-24-000006",
+   "filed_zip": "2024-01-17",
+   "filing_date_sec": "2024-01-17",
+   "acceptance_sec": "2024-01-17T01:01:55.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "ADBE",
+   "accn": "0000796343-26-000003",
+   "filed_zip": "2026-01-15",
+   "filing_date_sec": "2026-01-15",
+   "acceptance_sec": "2026-01-15T22:01:55.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "PODD",
+   "accn": "0001145197-18-000004",
+   "filed_zip": "2018-02-22",
+   "filing_date_sec": "2018-02-22",
+   "acceptance_sec": "2018-02-21T22:47:11.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "PODD",
+   "accn": "0001145197-24-000011",
+   "filed_zip": "2024-02-23",
+   "filing_date_sec": "2024-02-23",
+   "acceptance_sec": "2024-02-22T22:49:33.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "PODD",
+   "accn": "0001145197-26-000028",
+   "filed_zip": "2026-02-18",
+   "filing_date_sec": "2026-02-18",
+   "acceptance_sec": "2026-02-18T21:03:03.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "PODD",
+   "accn": "0001145197-22-000012",
+   "filed_zip": "2022-02-24",
+   "filing_date_sec": "2022-02-24",
+   "acceptance_sec": "2022-02-23T23:06:58.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "RS",
+   "accn": "0001558370-22-001918",
+   "filed_zip": "2022-02-24",
+   "filing_date_sec": "2022-02-24",
+   "acceptance_sec": "2022-02-24T20:57:30.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "RS",
+   "accn": "0001558370-24-002166",
+   "filed_zip": "2024-02-29",
+   "filing_date_sec": "2024-02-29",
+   "acceptance_sec": "2024-02-29T20:16:15.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "RS",
+   "accn": "0001193125-11-047561",
+   "filed_zip": "2011-02-25",
+   "filing_date_sec": "2011-02-25",
+   "acceptance_sec": "2011-02-25T21:57:51.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "RS",
+   "accn": "0001104659-26-020651",
+   "filed_zip": "2026-02-26",
+   "filing_date_sec": "2026-02-26",
+   "acceptance_sec": "2026-02-26T22:20:04.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "MPWR",
+   "accn": "0001437749-16-026344",
+   "filed_zip": "2016-02-29",
+   "filing_date_sec": "2016-02-29",
+   "acceptance_sec": "2016-02-29T21:21:23.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "MPWR",
+   "accn": "0001437749-22-004460",
+   "filed_zip": "2022-02-25",
+   "filing_date_sec": "2022-02-25",
+   "acceptance_sec": "2022-02-25T21:03:32.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "MPWR",
+   "accn": "0001437749-24-006133",
+   "filed_zip": "2024-02-29",
+   "filing_date_sec": "2024-02-29",
+   "acceptance_sec": "2024-02-29T21:55:31.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  },
+  {
+   "symbol": "MPWR",
+   "accn": "0001437749-26-006113",
+   "filed_zip": "2026-02-27",
+   "filing_date_sec": "2026-02-27",
+   "acceptance_sec": "2026-02-27T21:33:25.000Z",
+   "form_sec": "10-K",
+   "ok": true
+  }
+ ],
+ "c5": {
+  "EOG": {
+   "annual_reports_since_2010": 17,
+   "present_in_zip": 17,
+   "missing": []
+  },
+  "TMDX": {
+   "annual_reports_since_2010": 7,
+   "present_in_zip": 7,
+   "missing": []
+  },
+  "TTAN": {
+   "annual_reports_since_2010": 3,
+   "present_in_zip": 3,
+   "missing": []
+  },
+  "RIO": {
+   "annual_reports_since_2010": 21,
+   "present_in_zip": 10,
+   "missing": [
+    {
+     "accn": "0001564590-18-004161",
+     "form": "20-F",
+     "filed": "2018-03-01"
+    },
+    {
+     "accn": "0001193125-17-067251",
+     "form": "20-F",
+     "filed": "2017-03-02"
+    },
+    {
+     "accn": "0001193125-16-490690",
+     "form": "20-F",
+     "filed": "2016-03-03"
+    },
+    {
+     "accn": "0001193125-15-079473",
+     "form": "20-F",
+     "filed": "2015-03-06"
+    },
+    {
+     "accn": "0001193125-14-098467",
+     "form": "20-F",
+     "filed": "2014-03-14"
+    },
+    {
+     "accn": "0001193125-13-108628",
+     "form": "20-F",
+     "filed": "2013-03-15"
+    },
+    {
+     "accn": "0001193125-12-118415",
+     "form": "20-F",
+     "filed": "2012-03-16"
+    },
+    {
+     "accn": "0000950123-11-025507",
+     "form": "20-F",
+     "filed": "2011-03-15"
+    },
+    {
+     "accn": "0000950123-10-107203",
+     "form": "20-F/A",
+     "filed": "2010-11-19"
+    },
+    {
+     "accn": "0000950123-10-096467",
+     "form": "20-F/A",
+     "filed": "2010-10-27"
+    },
+    {
+     "accn": "0000950123-10-053740",
+     "form": "20-F",
+     "filed": "2010-05-27"
+    }
+   ]
+  },
+  "BSX": {
+   "annual_reports_since_2010": 20,
+   "present_in_zip": 18,
+   "missing": [
+    {
+     "accn": "0000885725-17-000008",
+     "form": "10-K/A",
+     "filed": "2017-03-17"
+    },
+    {
+     "accn": "0000885725-13-000009",
+     "form": "10-K/A",
+     "filed": "2013-02-26"
+    }
+   ]
+  },
+  "ADBE": {
+   "annual_reports_since_2010": 17,
+   "present_in_zip": 17,
+   "missing": []
+  },
+  "PODD": {
+   "annual_reports_since_2010": 20,
+   "present_in_zip": 16,
+   "missing": [
+    {
+     "accn": "0001145197-19-000005",
+     "form": "10-K/A",
+     "filed": "2019-02-28"
+    },
+    {
+     "accn": "0000950123-11-024185",
+     "form": "10-K",
+     "filed": "2011-03-10"
+    },
+    {
+     "accn": "0000950123-10-075058",
+     "form": "10-K/A",
+     "filed": "2010-08-09"
+    },
+    {
+     "accn": "0000950123-10-022584",
+     "form": "10-K",
+     "filed": "2010-03-09"
+    }
+   ]
+  },
+  "NAVN": {
+   "annual_reports_since_2010": 1,
+   "present_in_zip": 1,
+   "missing": []
+  },
+  "RS": {
+   "annual_reports_since_2010": 17,
+   "present_in_zip": 16,
+   "missing": [
+    {
+     "accn": "0000950123-10-018335",
+     "form": "10-K",
+     "filed": "2010-02-26"
+    }
+   ]
+  },
+  "MPWR": {
+   "annual_reports_since_2010": 17,
+   "present_in_zip": 15,
+   "missing": [
+    {
+     "accn": "0001437749-11-001307",
+     "form": "10-K",
+     "filed": "2011-03-04"
+    },
+    {
+     "accn": "0001193125-10-030881",
+     "form": "10-K",
+     "filed": "2010-02-16"
+    }
+   ]
+  }
+ },
+ "c6_panel": {
+  "EOG": {
+   "rows": 23649,
+   "filings": 70,
+   "bytes_json": 3557053
+  },
+  "TMDX": {
+   "rows": 8923,
+   "filings": 32,
+   "bytes_json": 1374040
+  },
+  "TTAN": {
+   "rows": 2939,
+   "filings": 10,
+   "bytes_json": 518464
+  },
+  "RIO": {
+   "rows": 9728,
+   "filings": 19,
+   "bytes_json": 1430122
+  },
+  "BSX": {
+   "rows": 32540,
+   "filings": 74,
+   "bytes_json": 4838434
+  },
+  "ADBE": {
+   "rows": 29088,
+   "filings": 71,
+   "bytes_json": 4334956
+  },
+  "PODD": {
+   "rows": 23696,
+   "filings": 68,
+   "bytes_json": 3522496
+  },
+  "NAVN": {
+   "rows": 1818,
+   "filings": 4,
+   "bytes_json": 361969
+  },
+  "RS": {
+   "rows": 22145,
+   "filings": 66,
+   "bytes_json": 3281237
+  },
+  "MPWR": {
+   "rows": 24125,
+   "filings": 63,
+   "bytes_json": 3578783
+  }
+ },
+ "c6_bulk": {
+  "entries": 20609,
+  "rows": 127301136,
+  "seconds": 548.3
+ }
+}

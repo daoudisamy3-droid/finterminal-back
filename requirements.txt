@@ -54,6 +54,15 @@ python-multipart>=0.0.9
 # prévoyait exactement cette descente.
 pypdf>=6.0
 
+# DuckDB — le moteur de l'entrepôt de prix (S24, `app/services/entrepot_prix.py`).
+# Contenant décidé par Daoudi le 2026-12-20 (DuckDB sur Parquet) ; version
+# mesurée à R118 (`docs/parallele/P26.md`, MIT, dernier commit 2026-12-28).
+# Installé le 2026-12-30 sous ces épingles : +1 paquet, aucune dépendance
+# tirée, aucune épingle déplacée. Roue de 47 Mo dans l'image ; importé à
+# l'appel, jamais au démarrage. Il lit le Parquet écrit par pyarrow, qui est
+# déjà dans l'image (transitif d'edgartools).
+duckdb==2.0.1
+
 # Pins de version — même raisonnement que le bloc arch/scipy ci-dessous et que
 # le pin de l'interpréteur (PR #29) : ce qui n'est pas épinglé bouge sans
 # commit, et les paquets à wheels compilés (cp313) suivent en silence.

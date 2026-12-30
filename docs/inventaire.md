@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 184 |
 | Outils MCP (`list_tools()`) | 161 |
-| Modules de `app/services/` | 221 |
+| Modules de `app/services/` | 222 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 31 |
+| Modules sans fiche de décision (`docs/*.md`) | 32 |
 
 ## Routes HTTP
 
@@ -424,6 +424,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.edgar_smart_money` |
 | `app.services.eia` |
 | `app.services.eia_energy` |
+| `app.services.entrepot_prix` |
 | `app.services.equity_models` |
 | `app.services.esef_client` |
 | `app.services.esef_filings` |
@@ -700,6 +701,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.commodity_detail` | `docs/phase0/detail-matiere.md`, `docs/phase0/echeances-seances-sans-echange.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
+| `app.services.entrepot_prix` | — |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |

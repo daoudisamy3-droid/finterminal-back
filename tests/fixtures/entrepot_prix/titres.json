@@ -1,0 +1,30 @@
+[
+ {
+  "symbole": "MBGL",
+  "cik": 2090312,
+  "nom": "Mobility Global Inc.",
+  "place": "NYSE",
+  "devise": "USD"
+ },
+ {
+  "symbole": "REGN",
+  "cik": 872589,
+  "nom": "REGENERON PHARMACEUTICALS, INC.",
+  "place": "Nasdaq",
+  "devise": "USD"
+ },
+ {
+  "symbole": "SMX",
+  "cik": 1940674,
+  "nom": "SMX (Security Matters) Public Ltd Co",
+  "place": "Nasdaq",
+  "devise": "USD"
+ },
+ {
+  "symbole": "SNDK",
+  "cik": 2023554,
+  "nom": "Sandisk Corp",
+  "place": "Nasdaq",
+  "devise": "USD"
+ }
+]

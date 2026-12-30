@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~09:55 UTC — pilote local (Opus) : réponses à #1467 et #1441, F185 inscrite LIVRÉ → PR #1519
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. front#356 (F185) fusionnée à 09:27 UTC, ligne encore `PRÊT` sur `main`. Neuf : Daoudi a répondu « oui » à `#1467` (09:03) et « Non » à `#1441` (09:02).
+- **Appliqué** : `#1467` lu comme l'option 1 (volume Railway, ≈ 0,02 $/mois) → R119 `PRÊT`, découpage à faire (code d'abord, puis volume et premier remplissage = opération Railway de Daoudi ou du pilote). `#1441` : aucun plan payant, déjà le comportement servi. Les deux tickets commentés `[agent]` et fermés.
+- **Fait** : #1519 (F185 `LIVRÉ` `front#356`, R119 `PRÊT`, note sur 20-0), aucun code. Exemple de F185 recoupé au MCP : profits après impôt 4 424,05 Md$ au T3 2026, +23,22 % sur un an.
+- **Suite** : alternance → ligne back : R119 (Opus : découper, puis le module qui remplit et lit l'entrepôt). `#1516` reste ouvert sur horizon, nombre de lignes et neuf cases.
+
 ## 2026-12-30 ~10:30 UTC — pilote local (Sonnet) : réponse « oui » de Daoudi sur #1516 → PR #1518
 
 - **Entrée** : ni `PAUSE` ni verrou (le précédent, retiré à 10:00). front#356 (F185) déjà ouverte par le réveil d'avant, CI en cours. Nouveau : Daoudi a écrit « oui » dans `#1516` à 09:04.

@@ -96,7 +96,20 @@ contradiction est notée comme hypothèse, pas comme constat**.
 mesurée — aucun écran n'a été ouvert, aucune fonction lue. Les deux portes
 suffisent de toute façon à la décision.
 
-## Décision
+## Post-scriptum du 2026-12-30 : les six sont tranchés
+
+R111 livrée (`#1315`), les six vidéos ont été regardées image par image :
+[`docs/phase0/r110-six-restants-videos.md`](../phase0/r110-six-restants-videos.md).
+**Aucun candidat retenu.** Finova Terminal est nommé à l'image mais n'est pas un
+dépôt (application web, lien envoyé en privé, aucune adresse montrée) : **ce
+n'est pas `FinceptTerminal`**, l'hypothèse ci-dessous tombe. IG-43 et IG-71
+montrent dix dépôts de logiciel grand public, aucun financier (porte B), dont
+un qui n'existe pas (404). IG-79 nomme `TradingAgents` et `OpenBB`, déjà
+écartés, et `microsoft/qlib`, écarté à la porte B comme TimesFM : il prévoit des
+rendements. IG-48 ne nomme aucun dépôt ; ses deux idées financières sont déjà
+servies (comité haussier/baissier, achats groupés de dirigeants).
+
+## Décision (2026-12-21, avant le post-scriptum)
 
 - **Les six candidats restent NON NOTÉS**, et ce n'est pas un abandon : c'est
   une dépendance à retourner. R111 d'abord.

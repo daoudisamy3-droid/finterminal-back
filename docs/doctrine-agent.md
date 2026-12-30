@@ -287,6 +287,10 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `.venv/Scripts/python -m pip install --target mesures/<dossier> <paquet>`
   (le `.venv` du back reste intact, vérifier par `pip show`), puis un lanceur
   Python dans `mesures/` qui met ce dossier en tête de `sys.path`.
+- **Sur le pilote, `yt-dlp` lancé en ligne de commande demande une approbation**
+  (mesuré le 2026-12-30 à R110) : un script Python dans `mesures/` qui appelle
+  l'exécutable par son chemin complet (et `ffmpeg` de même) passe
+  (`mesures/r110_videos.py`).
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

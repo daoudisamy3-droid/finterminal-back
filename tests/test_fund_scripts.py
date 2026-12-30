@@ -23,12 +23,14 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.db import database as db_module
 from app.db.models import (
     Base,
+    DecisionLog,
     ExclusionEntry,
     FundPosition,
     FundProposal,
     HalalStatus,
     Universe,
 )
+from app.services.decision_log import RULES_VERSION
 from app.services.exclusion_sources import SOURCE_KEYS
 from app.services.ticker_mapping import resolve_quote_ticker
 from scripts import record_proposal, value_fund_book
@@ -232,6 +234,98 @@ def test_un_REVIEW_s_inscrit_et_dit_pourquoi(capsys: pytest.CaptureFixture[str])
     out = capsys.readouterr().out
     assert "porte de limites : REVIEW" in out
     assert "sector_unknown" in out and "fee_unknown" in out
+
+
+def test_un_REVIEW_inscrit_garde_son_verdict_et_ses_regles_au_journal():
+    """R121-2 : ce que la porte AFFICHAIT seulement est maintenant gardé."""
+    with _Engine() as db:
+        assert record_proposal.main(BUY_ARGS) == 0
+        proposal = db.rows(FundProposal)[0]
+        decisions = db.rows(DecisionLog)
+
+    assert len(decisions) == 1
+    decision = decisions[0]
+    assert decision["proposal_id"] == proposal["id"]
+    assert decision["outcome"] == "written"
+    assert decision["gate_verdict"] == "REVIEW"
+    assert {r["code"] for r in decision["rules_triggered"]} == {"sector_unknown", "fee_unknown"}
+    assert decision["snapshot"]["cash"]["cash_eur"] == 10_000.0
+    assert decision["snapshot"]["weights"]["line_after"] == pytest.approx(1000 / 9990)
+    assert decision["rules_version"] == RULES_VERSION
+    assert decision["recorded_at"] is not None  # posé par la BASE
+    # Aucune prévision donnée : NULL, pas un défaut.
+    assert [decision[k] for k in ("probability", "p10", "p50", "p90", "model")] == [None] * 5
+
+
+def test_un_BLOCK_entre_au_journal_sans_proposition():
+    with _Engine() as db:
+        assert record_proposal.main([*BUY_ARGS, "--notional-eur", "5000"]) == 2
+        assert db.rows(FundProposal) == []
+        decisions = db.rows(DecisionLog)
+
+    assert len(decisions) == 1
+    assert decisions[0]["outcome"] == "blocked"
+    assert decisions[0]["proposal_id"] is None
+    assert decisions[0]["gate_verdict"] == "BLOCK"
+    assert "line_limit" in {r["code"] for r in decisions[0]["rules_triggered"]}
+
+
+def test_la_prevision_donnee_est_gardee_telle_quelle():
+    with _Engine() as db:
+        args = [
+            *BUY_ARGS, "--probability", "0.55", "--range", "-12", "4", "18.5",
+            "--prompt-version", "comite-v1", "--model", "claude-opus-5-5",
+        ]
+        assert record_proposal.main(args) == 0
+        decision = db.rows(DecisionLog)[0]
+
+    assert decision["probability"] == 0.55
+    assert (decision["p10"], decision["p50"], decision["p90"]) == (-12.0, 4.0, 18.5)
+    assert decision["prompt_version"] == "comite-v1"
+    assert decision["model"] == "claude-opus-5-5"
+
+
+def test_une_prevision_incoherente_sort_en_2_et_n_ecrit_rien():
+    with _Engine() as db:
+        assert record_proposal.main([*BUY_ARGS, "--range", "5", "1", "9"]) == 2
+        assert record_proposal.main([*BUY_ARGS, "--probability", "1.2"]) == 2
+        assert db.rows(FundProposal) == []
+        assert db.rows(DecisionLog) == []
+
+
+def test_un_EXIT_entre_au_journal_sans_porte():
+    exit_args = [
+        "--symbol", "MPWR", "--role", "FO · analyste actions", "--action", "EXIT",
+        "--conviction", "2", "--horizon-days", "1", "--thesis", "Thèse invalidée.",
+    ]
+    with _Engine() as db:
+        assert record_proposal.main(BUY_ARGS) == 0
+        assert record_proposal.main(exit_args) == 0
+        decisions = db.rows(DecisionLog)
+
+    assert [d["action"] for d in decisions] == ["BUY", "EXIT"]
+    assert decisions[1]["gate_verdict"] is None
+    assert decisions[1]["rules_triggered"] is None
+
+
+def test_la_route_du_journal_sert_les_verdicts_filtres_et_fenetres():
+    """Le MCP LIT le journal par `fund_proposals` ; aucun outil ne l'écrit."""
+    from app.routes import fund
+
+    with _Engine():
+        assert record_proposal.main([*BUY_ARGS, "--notional-eur", "5000"]) == 2
+        args = [*BUY_ARGS]
+        args[args.index("--symbol") + 1] = "AIXA"
+        assert record_proposal.main(args) == 0
+        data = asyncio.run(fund.get_fund_proposals(role=None, symbol=None, limit=1))["data"]
+        only = asyncio.run(fund.get_fund_proposals(role=None, symbol="mpwr", limit=100))["data"]
+
+    page = data["decisions"]
+    assert [r["symbol"] for r in page["rows"]] == ["AIXA"]  # le plus récent d'abord
+    assert page["rows_available"] == 2 and page["truncated"] is True
+    assert page["rules_version_current"] == RULES_VERSION
+    assert page["rows"][0]["rules_triggered"][0]["code"] in {"sector_unknown", "fee_unknown"}
+    assert [r["outcome"] for r in only["decisions"]["rows"]] == ["blocked"]
 
 
 def test_sans_base_le_script_sort_en_3_et_le_dit():

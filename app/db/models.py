@@ -27,6 +27,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 
 from sqlalchemy import (
@@ -1589,6 +1590,106 @@ class FundRefusal(Base):
             "notional_eur": self.notional_eur,
             "motifs": self.motifs.split(",") if self.motifs else [],
             "detail": self.detail,
+        }
+
+
+class DecisionLog(Base):
+    """Le journal des verdicts (R121-2, lot P29) : chaque passage des portes, tel quel.
+
+    Une ligne par proposition INSCRITE (`proposal_id` UNIQUE) et une par achat
+    BLOQUÉ par la porte de limites (`proposal_id` NULL) : le verdict, les règles
+    déclenchées, l'instantané qui les a produites, la version des règles, et la
+    prévision quand il y en a une. Mesuré avant (`docs/phase0/r121-2-decision-log.md`) :
+    la porte calculait tout cela et ne faisait que l'afficher.
+
+    Écrite par `scripts.record_proposal` seul, dans la transaction de la
+    proposition ; jamais par un outil MCP (règle n° 6), le MCP la LIT. Ajout
+    seul garanti par la base (`audit_trail.APPEND_ONLY_TABLES`), hors de la
+    chaîne pour la raison de `fund_refusal`. Les colonnes sont celles que
+    `decision_log.decision_row` rend, et rien d'autre. Table neuve :
+    `create_all` suffit.
+
+    `rules_triggered` et `snapshot` sont du `text` (JSON compact) et non du
+    `jsonb`, qui réordonnerait les clés : la ligne se relit comme elle a été
+    écrite.
+    """
+
+    __tablename__ = "decision_log"
+    __table_args__ = (
+        CheckConstraint("outcome IN ('written', 'blocked')", name="ck_decision_log_outcome"),
+        CheckConstraint(
+            "(outcome = 'written') = (proposal_id IS NOT NULL)",
+            name="ck_decision_log_outcome_proposal",
+        ),
+        CheckConstraint(
+            "probability IS NULL OR (probability >= 0 AND probability <= 1)",
+            name="ck_decision_log_probability",
+        ),
+        CheckConstraint(
+            "(p10 IS NULL AND p50 IS NULL AND p90 IS NULL) "
+            "OR (p10 IS NOT NULL AND p50 IS NOT NULL AND p90 IS NOT NULL "
+            "AND p10 <= p50 AND p50 <= p90)",
+            name="ck_decision_log_fan",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, comme la proposition.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    proposal_id = Column(
+        Integer, ForeignKey("fund_proposal.id"), nullable=True, unique=True, index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    role = Column(String, nullable=False)
+    action = Column(String, nullable=False)
+    horizon_days = Column(Integer, nullable=False)
+    notional_eur = Column(Float, nullable=False)
+
+    outcome = Column(String, nullable=False)  # `decision_log.OUTCOMES`
+    # NULL : la porte n'a pas été passée (un EXIT), pas « rien de déclenché ».
+    gate_verdict = Column(String, nullable=True)
+    rules_triggered = Column(Text, nullable=True)
+    snapshot = Column(Text, nullable=True)
+    # L'empreinte des règles elles-mêmes (`decision_log.RULES_VERSION`).
+    rules_version = Column(String(64), nullable=False, index=True)
+    override_id = Column(Integer, ForeignKey("compliance_override.id"), nullable=True)
+
+    # La prévision, NULL tant qu'aucune n'est produite — jamais un défaut.
+    probability = Column(Float, nullable=True)
+    p10 = Column(Float, nullable=True)  # points de pourcentage à l'horizon
+    p50 = Column(Float, nullable=True)
+    p90 = Column(Float, nullable=True)
+    prompt_version = Column(String, nullable=True)
+    model = Column(String, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne ; les deux colonnes JSON sont resservies décodées."""
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "proposal_id": self.proposal_id,
+            "symbol": self.symbol,
+            "role": self.role,
+            "action": self.action,
+            "horizon_days": self.horizon_days,
+            "notional_eur": self.notional_eur,
+            "outcome": self.outcome,
+            "gate_verdict": self.gate_verdict,
+            "rules_triggered": (
+                json.loads(self.rules_triggered) if self.rules_triggered is not None else None
+            ),
+            "snapshot": json.loads(self.snapshot) if self.snapshot is not None else None,
+            "rules_version": self.rules_version,
+            "override_id": self.override_id,
+            "probability": self.probability,
+            "p10": self.p10,
+            "p50": self.p50,
+            "p90": self.p90,
+            "prompt_version": self.prompt_version,
+            "model": self.model,
         }
 
 

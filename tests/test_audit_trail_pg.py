@@ -35,6 +35,7 @@ from app.db.models import (
     ComplianceOverride,
     ComplianceOverrideApproval,
     ComplianceOverrideUse,
+    DecisionLog,
     FundPosition,
     FundProposal,
     FundValuation,
@@ -65,6 +66,7 @@ _TABLES = [
     ComplianceOverrideUse.__table__,
     AuditChain.__table__,
     McpCallLog.__table__,
+    DecisionLog.__table__,
 ]
 
 
@@ -150,7 +152,8 @@ def test_le_script_voit_la_base_nue_puis_la_piste_posee(engine):
     # 32 au lot 16-1b, +6 pour les deux registres de la dérogation (16-2a).
     # +3 pour la liaison proposition ↔ dérogation (16-2b).
     # +2 pour le journal des appels MCP, en ajout seul hors chaîne (23-1).
-    assert len(reasons) == 3 + 43
+    # +2 pour le journal des verdicts, en ajout seul hors chaîne (R121-2).
+    assert len(reasons) == 3 + 45
     assert STATES["apres"] == ("ok", [])
 
 
@@ -680,3 +683,65 @@ def test_une_valorisation_du_soir_est_chainee(engine):
     link = run(_go())
     assert link.table_name == "fund_valuation"
     assert link.hash == at.chain_hash(link.prev_hash, "fund_valuation", link.row_json)
+
+
+def _decision(proposal_id, **over):
+    from app.services import decision_log as dl
+
+    fields = {
+        "symbol": "RIO", "role": "analyste", "action": "BUY",
+        "horizon_days": 90, "notional_eur": 1000.0,
+    }
+    gate = {"verdict": "PASS", "reasons": [], "state": "ALLOWED", "weights": None, "cash": {}}
+    row = dl.decision_row(
+        fields, gate, outcome=dl.OUTCOME_WRITTEN, proposal_id=proposal_id,
+        forecast=dl.validate_forecast(),
+    )
+    return {**row, **over}
+
+
+def test_le_journal_des_verdicts_refuse_update_delete_sans_maillon(engine):
+    """R121-2 : ajout seul par la base, hors de la chaîne comme `fund_refusal`."""
+
+    async def _go():
+        async with engine.begin() as conn:
+            pid = await _new_proposal(conn, "RIO")
+            before = await _last_link(conn)
+            did = (
+                await conn.execute(
+                    insert(DecisionLog).values(**_decision(pid)).returning(DecisionLog.id)
+                )
+            ).scalar_one()
+            after = await _last_link(conn)
+        return did, before, after
+
+    did, before, after = run(_go())
+    assert after.id == before.id  # aucun maillon pour le journal
+    assert "UPDATE" in _refused(
+        engine, update(DecisionLog).where(DecisionLog.id == did).values(gate_verdict="BLOCK")
+    )
+    assert "DELETE" in _refused(engine, DecisionLog.__table__.delete())
+    assert "TRUNCATE" in _refused(engine, text(f'TRUNCATE "{SCHEMA}".decision_log'))
+
+
+@pytest.mark.parametrize(
+    "over",
+    [
+        {"outcome": "blocked"},  # bloquée avec une proposition
+        {"probability": 1.5},
+        {"p10": 5.0, "p50": 1.0, "p90": 9.0},
+        {"p10": 1.0},  # fourchette incomplète
+    ],
+)
+def test_la_base_refuse_un_verdict_incoherent(engine, over):
+    """Les gardes de `decision_log.decision_row`, recopiées en CHECK : un autre
+    écrivain que le script les rencontre aussi."""
+
+    async def _go():
+        async with engine.begin() as conn:
+            pid = await _new_proposal(conn, "EOG")
+            await conn.execute(insert(DecisionLog).values(**_decision(pid, **over)))
+
+    with pytest.raises(DBAPIError) as excinfo:
+        run(_go())
+    assert "ck_decision_log_" in str(excinfo.value)

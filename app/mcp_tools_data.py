@@ -4249,6 +4249,23 @@ def register_discovery(server: FastMCP) -> None:
         regarder — ce n'est alors PAS une accusation. Un refus n'est pas une
         proposition et n'entre dans aucune note. Aucune dérogation ne le lève.
 
+        `decisions` est le JOURNAL DES VERDICTS, en ajout seul garanti par la
+        base : une ligne par proposition inscrite (`outcome: "written"`,
+        `proposal_id` posé) et une par achat BLOQUÉ par la porte de limites
+        (`outcome: "blocked"`, `proposal_id: null`). Chacune garde le verdict
+        de la porte (`gate_verdict` PASS, REVIEW ou BLOCK ; `null` pour un
+        EXIT, qui ne passe pas la porte), les règles déclenchées mot pour mot,
+        l'instantané qui les a produites (poids de la ligne et du secteur,
+        trésorerie, limites) et `rules_version`, l'empreinte des règles : une
+        ligne dont la version diffère de `rules_version_current` a été jugée
+        sous d'autres règles. `probability` (battre l'indice de référence à
+        l'horizon), `p10`/`p50`/`p90` (rendement total à l'horizon, en points
+        de pourcentage), `prompt_version` et `model` sont `null` quand aucune
+        prévision n'a été donnée — jamais un défaut. Au plus 25 verdicts
+        (`max_rows`), quel que soit `limit` — 100 au pire pèsent plus que le
+        plafond de transport ; `truncated` et `rows_available` disent le
+        reste, et un `symbol` resserre la fenêtre.
+
         Base injoignable → `source: "none"` et `unavailable_reason:
         "store_unreachable"`. « Je n'ai pas pu regarder » n'est pas « il n'y a
         rien ».

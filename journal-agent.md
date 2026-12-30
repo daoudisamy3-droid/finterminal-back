@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~23:25 UTC — pilote local (Sonnet) : F188 passée LIVRÉE, PR back #1540
+
+- **Entrée** : ni `PAUSE` ni verrou ; `front#362` (F188) déjà fusionnée à 23:00 UTC, mais la file la disait encore `PRÊT`.
+- **Fait** : PR back `#1540` (docs seulement) : F188 `LIVRÉ` (`front#362`), compteur lots 655 → 656, `format_etat_chantiers --check` en 0. CI : `etat` vert, `pytest` ignoré (aucun fichier de code).
+- **Ouvert** : `#1516` toujours sans réponse sur l'horizon et les neuf cases ; laissé ouvert.
+- **Suite** : plus aucune ligne `PRÊT` faisable sans Railway (R85 et R119-3 demandent le poste). Au prochain réveil : compléter la file depuis « Reste à faire » dans une PR à part.
+
 ## 2026-12-30 ~22:55 UTC — pilote local (Opus) : F188, Financiers › À une date → front#362
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front) ; `#1516` sans réponse neuve, laissé ouvert. Alternance : dernière livrée back → F188.

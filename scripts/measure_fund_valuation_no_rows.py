@@ -33,6 +33,7 @@ import httpx
 from app import config
 from app.routes.health import _freshness_entry
 from scripts.check_schedules import _verdict
+from scripts._acces_api import en_tete_proprietaire
 
 TIMEOUT = 30.0
 
@@ -82,6 +83,7 @@ def measure_cause() -> dict[str, Any]:
     key = os.environ.get("FINTERMINAL_API_KEY", "")
     if key:
         headers["X-FinTerminal-Key"] = key
+    headers.update(en_tete_proprietaire())
     with httpx.Client(timeout=TIMEOUT, headers=headers, follow_redirects=True) as client:
         proposals = client.get(base + "/api/v1/fund/proposals", params={"limit": 1})
         book = client.get(base + "/api/v1/fund/book")

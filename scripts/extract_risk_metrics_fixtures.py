@@ -36,6 +36,7 @@ from app.services.fx import FXService
 from app.services.risk import parse_closes
 from app.services.risk_metrics import LOOKBACK_PERIOD, parse_dividends
 from app.services.yfinance_service import YFinanceService
+from scripts._acces_api import en_tete_proprietaire
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "risk_metrics"
 
@@ -109,7 +110,8 @@ async def extract(cutoff: date) -> None:
     key = os.environ.get("FINTERMINAL_API_KEY")
     if not base or not key:
         raise SystemExit("FINTERMINAL_API_BASE / FINTERMINAL_API_KEY requises")
-    async with httpx.AsyncClient(timeout=60, headers={"X-FinTerminal-Key": key}) as client:
+    en_tetes = {"X-FinTerminal-Key": key, **en_tete_proprietaire()}
+    async with httpx.AsyncClient(timeout=60, headers=en_tetes) as client:
         history = (await client.get(f"{base}/api/v1/portfolio/history")).raise_for_status().json()
         transactions = (
             await client.get(f"{base}/api/v1/portfolio/transactions")

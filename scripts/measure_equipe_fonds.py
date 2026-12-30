@@ -65,6 +65,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from scripts._acces_api import en_tete_proprietaire
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "phase0"
@@ -205,6 +206,7 @@ def _api() -> tuple[str, dict[str, str]]:
     headers = {"Accept": "application/json"}
     if key:
         headers["X-FinTerminal-Key"] = key
+    headers.update(en_tete_proprietaire())
     return base, headers
 
 

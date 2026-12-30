@@ -43,6 +43,7 @@ from typing import Any
 import httpx
 import numpy as np
 import pandas as pd
+from scripts._acces_api import en_tete_proprietaire
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICES = ROOT / "docs" / "phase0" / "backtest-isdw-1y.json"
@@ -146,6 +147,7 @@ def measure_inputs() -> dict[str, Any]:
     headers = {}
     if key := os.environ.get("FINTERMINAL_API_KEY"):
         headers["X-FinTerminal-Key"] = key
+    headers.update(en_tete_proprietaire())
     r = httpx.get(f"{base}/api/v1/fund/proposals", params={"limit": 1},
                   headers=headers, timeout=TIMEOUT)
     r.raise_for_status()

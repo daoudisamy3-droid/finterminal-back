@@ -1,0 +1,15 @@
+{
+  "source": "src/navigation/manifest.js EXCLUDED_ROUTES et PENDING_ROUTES",
+  "front_commit": "96285b9",
+  "excluded": {
+    "GET /": "Page technique du service.",
+    "GET /health": "Sonde de Railway, distincte de /api/v1/health.",
+    "GET /authorize/consent": "Écran de consentement du connecteur (OAuth), servi par le back lui-même.",
+    "POST /authorize/consent": "Écran de consentement du connecteur (OAuth), servi par le back lui-même.",
+    "GET /api/v1/ticker/{symbol}/cost-of-capital": "/dcf en embarque le payload complet : deux appels pourraient afficher un WACC et une valeur par action calculés sur deux cours (api.js, commentaire de COST_OF_CAPITAL).",
+    "GET /api/v1/macro/portwatch/ports/{port_id}": "Aucune liste de ports n'est servie pour en choisir un (api.js, au-dessus de fetchMacroChokepoints).",
+    "GET /api/v1/portfolio/transactions/{tx_id}": "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
+    "POST /api/v1/portfolio/transactions/bulk": "Restauration complète, qui peut écraser l'historique."
+  },
+  "pending": {}
+}

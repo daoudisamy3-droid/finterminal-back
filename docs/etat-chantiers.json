@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 656 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 657 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 695 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
@@ -835,7 +835,7 @@
     { "ref": "R133", "type": "lot", "titre": "P30-0 — Secteurs par marché : mesures et plan", "etat": "LIVRÉ", "pr": "#1458", "note": "Mesures faites et accord reçu ; STMicroelectronics reste en France." },
     { "ref": "R134", "type": "lot", "titre": "P30-1 — Secteurs par marché, étape 1 : Monde et Europe par ETF", "etat": "LIVRÉ", "pr": "#1460", "note": "Marchés, Secteurs : boutons États-Unis, Monde et Europe ; chiffres vérifiés à la main sur la Deutsche Börse." },
     { "ref": "R135", "type": "lot", "titre": "P30-2 — Secteurs par marché, étape 2 : pays (France d'abord)", "etat": "EN COURS", "pr": "", "note": "Les secteurs de la Bourse de Paris arrivent en premier, puis Allemagne, Royaume-Uni et Japon." },
-    { "ref": "R136", "type": "lot", "titre": "P3-0 — la matrice des routes : chaque route du back est servie, affichée ou orpheline", "etat": "PRÊT", "pr": "", "note": "Un état des lieux en lecture seule : quelles pages et quels outils utilisent chaque route. Rien n'est supprimé." },
+    { "ref": "R136", "type": "lot", "titre": "P3-0 — la matrice des routes : chaque route du back est servie, affichée ou orpheline", "etat": "LIVRÉ", "pr": "#1542", "note": "Sur 182 routes, 155 sont à la fois dans une page et dans l'assistant ; 7 n'ont ni page ni décision écrite. Rien n'est supprimé." },
     { "ref": "R137", "type": "lot", "titre": "P4-0 — l'inventaire des travaux planifiés : source, cadence, dernier succès, seuil, action en cas d'échec", "etat": "PRÊT", "pr": "", "note": "La liste de ce qui se met à jour tout seul, avec son rythme et ce qui prévient quand ça s'arrête." },
     { "ref": "R138", "type": "lot", "titre": "P2-0 — chercher des clés dans l'historique git, back et front", "etat": "PRÊT", "pr": "", "note": "Une recherche de mots de passe oubliés dans l'historique du code ; aucune valeur n'est écrite." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },

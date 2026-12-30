@@ -150,6 +150,13 @@ LevelDetailKey = Literal[
     "EPU_REGULATION", "EPU_HEALTHCARE", "EPU_GOVT_SPENDING",
     "EPU_NATIONAL_SECURITY", "EPU_TAXES", "EPU_ENTITLEMENTS",
 ]
+# Clés de `/macro/eu/curve/{variante}/{clé}/detail` (R89-5c) : onze maturités
+# puis deux écarts ; un test les compare à `euro_curve_detail.KEYS` et `VARIANTS`.
+EuCurveVariant = Literal["aaa", "all_ratings"]
+EuCurveDetailKey = Literal[
+    "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "15Y", "20Y", "30Y",
+    "10Y_2Y", "10Y_3M",
+]
 
 
 def register(server: FastMCP) -> None:
@@ -1855,6 +1862,39 @@ def register(server: FastMCP) -> None:
         """
         params = {"date": date} if date is not None else None
         return await relay_get("/api/v1/macro/eu/curve", params)
+
+    @server.tool()
+    async def macro_eu_curve_detail(
+        variant: EuCurveVariant, key: EuCurveDetailKey
+    ) -> dict[str, Any]:
+        """Une maturité de la courbe zone euro en détail, sur tout l'historique BCE (depuis le 2004-09-06).
+
+        Le pas suivant après `macro_eu_curve`, qui ne sert que trois dates.
+        `variant` : `aaa` ou `all_ratings` — jamais l'une pour l'autre (72 pb
+        d'écart au 10 ans). `key` : une maturité (`3M` à `30Y`) ou un écart
+        recalculé aux séances communes (`10Y_2Y`, `10Y_3M`).
+
+        Taux zéro-coupon au comptant d'un modèle de Svensson (`method`), PAS
+        des rendements au pair cotés : pas comparable tel quel à
+        `macro_us_series_detail("TREASURY_10Y")`.
+
+        19 séries sur 22 sont passées sous zéro : **la variation est servie
+        en points**, jamais en %. `points` : à la semaine (dernière séance de
+        chaque semaine). `changes` : 1 et 3 mois, 1, 5 et 10 ans, chacune avec
+        sa valeur et sa date de départ. `extremes` : plus haut et plus bas
+        datés. `percentile` : UN rang, sur tout l'historique (3 séries sur 22
+        seulement changent de 25 points de centile selon la fenêtre ; au
+        bord, le 10 ans AAA : 72,7e depuis 2004, 97,6e sur dix ans).
+
+        `episodes_below_zero` (écarts seulement) : suites sous zéro fusionnées
+        à 20 séances, à partir de 20 séances, datées et comptées. AUCUNE
+        récession n'est datée à leur suite (`recessions_dated: false`) : pas
+        de datation européenne lue, et le NBER est américain.
+
+        41 Ko au plus lourd. BCE muette : `source: "none"` et
+        `unavailable_reason`. AUCUN VERDICT : des niveaux, un rang et des dates.
+        """
+        return await relay_get(f"/api/v1/macro/eu/curve/{variant}/{key}/detail")
 
     @server.tool()
     async def macro_us_net_liquidity(

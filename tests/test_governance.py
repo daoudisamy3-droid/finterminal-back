@@ -7983,3 +7983,23 @@ def test_a_title_cut_after_the_is_not_a_person(untitled_extractor):
                      ["", "2021", "542,207", "—", "542,207"])
     assert [(r["name"], r["year"]) for r in _served_pay(untitled_extractor, page)] == [
         ("Dana L. Stonestreet", 2023), ("Dana L. Stonestreet", 2022), ("Dana L. Stonestreet", 2021)]
+
+
+def test_a_name_cell_read_in_a_fresh_thread_does_not_need_a_previous_case():
+    # D305 : l'état d'une lecture est propre à son fil. Un fil neuf n'a ni
+    # `titles` ni `rows` : le découpeur ne doit pas en dépendre (avant, un
+    # AttributeError sur `Statutory Manager (10)` quand le cas passait seul).
+    from edgar.proxy import html_extractor
+
+    governance.read_people_names(html_extractor)
+    out: list[Any] = []
+
+    def run():
+        html_extractor._split_name_title("Ann Smith")
+        out.append(html_extractor._split_name_title("Statutory Manager (10)")[0])
+
+    import threading
+    worker = threading.Thread(target=run)
+    worker.start()
+    worker.join()
+    assert out == [""]

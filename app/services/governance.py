@@ -2271,6 +2271,14 @@ def read_people_names(extractor: Any) -> None:
     extract = extractor.extract_summary_compensation
     reading = threading.local()
 
+    def titles_read() -> dict[str, list[str]]:
+        # D305 : `person` et `rows` se lisent avec un défaut, `titles` non — un cas qui
+        # appelle le découpeur sans passer par `extract_summary_compensation` (le
+        # test d'une cellule, seul dans son processus xdist) levait AttributeError.
+        if not hasattr(reading, "titles"):
+            reading.titles = {}
+        return reading.titles
+
     def split_name_title(cell: str) -> tuple[str, str]:
         text = " ".join(cell.replace("​", "").split())
         text = _INVISIBLE.sub("", text)
@@ -2279,7 +2287,7 @@ def read_people_names(extractor: Any) -> None:
         if lead:
             cell = text = text[lead.end():]
             if lead["company"] and person:  # la fin du poste de la personne d'avant
-                reading.titles.setdefault(person, []).append(lead["company"])
+                titles_read().setdefault(person, []).append(lead["company"])
         cut = _GLUED_TITLE.search(text)
         if cut and len(text[: cut.start()].split()) < 2:
             whole = _unglued_name(text[: cut.start()].strip(), text, getattr(reading, "rows", []))
@@ -2298,7 +2306,7 @@ def read_people_names(extractor: Any) -> None:
         ):
             if not person:
                 return split(cell)
-            lines = reading.titles.setdefault(person, [])
+            lines = titles_read().setdefault(person, [])
             text = re.sub(r"^jr\.,?\s*", "", text, flags=re.I)
             if text and text not in lines:
                 lines.append(text)

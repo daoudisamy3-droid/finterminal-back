@@ -54,7 +54,8 @@ from typing import Any, Iterable, Mapping, Sequence
 from sqlalchemy import insert, select, update
 
 from app.config_portfolio import PORTFOLIO_BENCHMARK
-from app.db.models import FundPosition, FundProposal, FundRefusal, FundValuation
+from app.db.models import DecisionLog, FundPosition, FundProposal, FundRefusal, FundValuation
+from app.services.decision_log import RULES_VERSION
 from app.services.fund_journal import (
     BOOK_CURRENCIES,
     PENDING_REASON_FX_RATE_UNAVAILABLE,
@@ -157,6 +158,45 @@ async def read_refusals(session_factory: Any) -> list[dict]:
     async with session_factory() as session:
         rows = (await session.execute(select(FundRefusal).order_by(FundRefusal.id))).scalars().all()
     return [row.to_dict() for row in rows]
+
+
+#: La page du journal des verdicts servie par `/fund/proposals` (R121-2).
+DECISIONS_MAX_ROWS = 25
+
+
+async def read_decisions(session_factory: Any) -> list[dict]:
+    """Le journal des verdicts (R121-2). Lève si la base est muette."""
+    if session_factory is None:
+        raise RuntimeError("DATABASE_URL absente")
+    async with session_factory() as session:
+        rows = (await session.execute(select(DecisionLog).order_by(DecisionLog.id))).scalars().all()
+    return [row.to_dict() for row in rows]
+
+
+def build_decisions_payload(
+    decisions: Sequence[Mapping[str, Any]],
+    *,
+    role: str | None = None,
+    symbol: str | None = None,
+    limit: int | None = None,
+) -> dict[str, Any]:
+    """Les verdicts, du plus récent au plus ancien, sous les filtres du journal.
+
+    `rules_version_current` est servi à côté : une ligne dont la version
+    diffère a été jugée sous d'autres règles, et ça se voit sans relire le code.
+
+    Au plus `DECISIONS_MAX_ROWS` lignes, quel que soit `limit` : mesuré au pire
+    cas (six raisons, instantané complet, prévision), 100 verdicts pèsent
+    213 759 octets en JSON compact, au-dessus du plafond MCP à eux seuls, et
+    25 en pèsent 53 481 (`python -m scripts.measure_r121_2_decision_log`).
+    `truncated` et `rows_available` disent ce qui n'est pas servi ; un filtre
+    `symbol` resserre la fenêtre.
+    """
+    cap = DECISIONS_MAX_ROWS if limit is None else min(limit, DECISIONS_MAX_ROWS)
+    page = build_refusals_payload(decisions, role=role, symbol=symbol, limit=cap)
+    page["max_rows"] = DECISIONS_MAX_ROWS
+    page["rules_version_current"] = RULES_VERSION
+    return page
 
 
 def build_refusals_payload(

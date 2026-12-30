@@ -66,6 +66,12 @@ Garanties :
   transaction, chaînée. Le manque de liquidités ne se déroge pas
   (`compliance_override.check_use`) ; une porte qui ne bloque pas non plus :
   rien n'est alors consommé, rien n'est écrit, code 2 ;
+- **chaque verdict entre au journal des verdicts** (R121-2, `decision_log`) :
+  une proposition écrite y porte, dans la même transaction, le verdict de la
+  porte de limites, les règles déclenchées, l'instantané du fonds et la
+  version des règles ; un BUY BLOQUÉ y entre aussi, sans proposition. La
+  prévision (`--probability`, `--range P10 P50 P90`, `--prompt-version`,
+  `--model`) est optionnelle et reste NULL quand elle manque ;
 - `--dry-run` valide et affiche sans ouvrir de transaction (donc sans la
   porte, qui lit la base, ni la dérogation).
 
@@ -89,6 +95,7 @@ from app.db.models import (
     ComplianceOverride,
     ComplianceOverrideApproval,
     ComplianceOverrideUse,
+    DecisionLog,
     FundPosition,
     FundProposal,
     FundRefusal,
@@ -99,6 +106,13 @@ from app.db.models import (
 from app.routes.exclusions import check_exclusions
 from app.routes.halal import get_halal_status
 from app.services.compliance_override import ComplianceOverrideError, check_use
+from app.services.decision_log import (
+    OUTCOME_BLOCKED,
+    OUTCOME_WRITTEN,
+    DecisionLogError,
+    decision_row,
+    validate_forecast,
+)
 from app.services.fund_compliance import refusal_reasons
 from app.services.fund_limits import BLOCK, check_proposal, fund_snapshot
 from app.services.order_ticket import compute_order_ticket
@@ -261,8 +275,12 @@ async def _override(
 
 
 async def _write(
-    fields: dict[str, Any], quote_symbol: str, override_id: int | None = None
+    fields: dict[str, Any],
+    quote_symbol: str,
+    override_id: int | None = None,
+    forecast: dict[str, Any] | None = None,
 ) -> int:
+    forecast = forecast if forecast is not None else validate_forecast()
     session_factory = db_module.AsyncSessionLocal
     if session_factory is None:
         logger.error(
@@ -299,6 +317,7 @@ async def _write(
                 return 2
 
         lifted: dict[str, Any] | None = None
+        gate: dict[str, Any] | None = None
         if override_id is not None and fields["action"] != ACTION_BUY:
             logger.error("--override-id ne lève qu'un BUY bloqué : rien n'est écrit.")
             return 2
@@ -334,11 +353,38 @@ async def _write(
                     f"  ·  reste {lifted['remaining_eur']:.2f} € sous son plafond"
                 )
             elif gate["verdict"] == BLOCK:
-                logger.error("porte de limites : BLOCK, rien n'est écrit.")
+                # R121-2 : le verdict s'écrit au journal, la proposition non.
+                # Un journal qui ne garderait que les achats passés ne dirait
+                # pas combien ont été tentés.
+                await session.execute(
+                    insert(DecisionLog).values(
+                        **decision_row(
+                            fields, gate, outcome=OUTCOME_BLOCKED, proposal_id=None,
+                            forecast=forecast,
+                        )
+                    )
+                )
+                await session.commit()
+                logger.error(
+                    "porte de limites : BLOCK, aucune proposition écrite ; le verdict "
+                    "est inscrit au journal des verdicts."
+                )
                 return 2
 
         result = await session.execute(insert(FundProposal).values(**fields))
         proposal_id = result.inserted_primary_key[0]
+
+        # R121-2 : le verdict, les règles déclenchées et l'instantané, dans la
+        # MÊME transaction — une proposition sans son verdict n'existe jamais.
+        await session.execute(
+            insert(DecisionLog).values(
+                **decision_row(
+                    fields, gate, outcome=OUTCOME_WRITTEN, proposal_id=proposal_id,
+                    forecast=forecast,
+                    override_id=override_id if lifted is not None else None,
+                )
+            )
+        )
 
         if lifted is not None:
             await session.execute(
@@ -410,8 +456,37 @@ def main(argv: Iterable[str] | None = None) -> int:
         default=None,
         help="dérogation approuvée qui lève un BLOCK de limite (lot 16-2b)",
     )
+    # R121-2 : la prévision qui accompagne le verdict, toute optionnelle.
+    # Absente, elle reste NULL au journal — jamais un défaut.
+    parser.add_argument(
+        "--probability",
+        type=float,
+        default=None,
+        help="probabilité de battre l'indice de référence à l'horizon, entre 0 et 1",
+    )
+    parser.add_argument(
+        "--range",
+        type=float,
+        nargs=3,
+        default=None,
+        metavar=("P10", "P50", "P90"),
+        help="fourchette du rendement total à l'horizon, en points de pourcentage",
+    )
+    parser.add_argument("--prompt-version", default=None)
+    parser.add_argument("--model", default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
+
+    try:
+        forecast = validate_forecast(
+            probability=args.probability,
+            fan=args.range,
+            prompt_version=args.prompt_version,
+            model=args.model,
+        )
+    except DecisionLogError as exc:
+        logger.error("prévision refusée : %s", exc)
+        return 2
 
     try:
         fields = validate_proposal(
@@ -435,7 +510,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     if args.dry_run:
         print("\n--dry-run : rien n'a été écrit.")
         return 0
-    return asyncio.run(_write(fields, quote_symbol, args.override_id))
+    return asyncio.run(_write(fields, quote_symbol, args.override_id, forecast))
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 186 |
 | Outils MCP (`list_tools()`) | 163 |
-| Modules de `app/services/` | 223 |
+| Modules de `app/services/` | 224 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
-| Tables (`app/db/models.py`) | 57 |
-| Modules sans fiche de décision (`docs/*.md`) | 33 |
+| Tables (`app/db/models.py`) | 58 |
+| Modules sans fiche de décision (`docs/*.md`) | 34 |
 
 ## Routes HTTP
 
@@ -416,6 +416,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cvm_facts` |
 | `app.services.dca_projection` |
 | `app.services.dcf` |
+| `app.services.decision_log` |
 | `app.services.defauts` |
 | `app.services.discovery_metrics` |
 | `app.services.dividend_calendar` |
@@ -651,6 +652,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `compliance_override_use` | `ComplianceOverrideUse` |
 | `compliance_override` | `ComplianceOverride` |
 | `cvm_financial_metrics` | `CvmFinancialMetrics` |
+| `decision_log` | `DecisionLog` |
 | `discovery_metrics` | `DiscoveryMetrics` |
 | `eurostat_observations` | `EurostatObservation` |
 | `exclusion_entry` | `ExclusionEntry` |
@@ -705,6 +707,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.commodity_detail` | `docs/phase0/detail-matiere.md`, `docs/phase0/echeances-seances-sans-echange.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
+| `app.services.decision_log` | `docs/phase0/r121-2-decision-log.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
 | `app.services.entrepot_prix` | — |
 | `app.services.esef_client` | — |

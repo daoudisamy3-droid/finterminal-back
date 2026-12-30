@@ -38,10 +38,12 @@ from app.services.fund_book import (
     FAMILY,
     benchmark_price_returns,
     build_book_payload,
+    build_decisions_payload,
     build_journal_payload,
     build_refusals_payload,
     build_attribution_payload,
     build_scorecard_payload,
+    read_decisions,
     read_refusals,
     read_rows,
 )
@@ -92,15 +94,22 @@ async def get_fund_proposals(
     `refusals` : les achats que la porte de conformité a refusés (R90,
     `#1091`), avec leurs motifs et leur date. Un refus n'est pas une
     proposition : il n'ouvre aucune ligne et n'entre dans aucune note.
+
+    `decisions` : le journal des verdicts (R121-2), une ligne par proposition
+    inscrite et une par achat bloqué par la porte de limites — le verdict,
+    les règles déclenchées, l'instantané qui les a produites, la version des
+    règles et la prévision quand il y en a une. Écrit par le script, LU ici.
     """
     try:
         proposals, _, _ = await read_rows(db_module.AsyncSessionLocal)
         refusals = await read_refusals(db_module.AsyncSessionLocal)
+        decisions = await read_decisions(db_module.AsyncSessionLocal)
     except Exception as e:  # noqa: BLE001
         logger.warning("fund/proposals : lecture impossible : %s", e)
         return _unavailable()
     data = build_journal_payload(proposals, role=role, symbol=symbol, limit=limit)
     data["refusals"] = build_refusals_payload(refusals, role=role, symbol=symbol, limit=limit)
+    data["decisions"] = build_decisions_payload(decisions, role=role, symbol=symbol, limit=limit)
     return {"source": "fund_journal", "data": data, "family": FAMILY}
 
 

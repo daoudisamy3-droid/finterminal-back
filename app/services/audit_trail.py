@@ -9,7 +9,8 @@ Deux garanties, posées DANS POSTGRES et non dans le code qui écrit :
    dérogation (16-2a, `compliance_override` et son approbation), sa
    consommation (16-2b, `compliance_override_use`), et `audit_chain`
    elle-même. Le journal des appels MCP (23-1, `mcp_call_log`) aussi, mais
-   sans entrer dans la chaîne (`APPEND_ONLY_TABLES`).
+   sans entrer dans la chaîne (`APPEND_ONLY_TABLES`), comme le journal des
+   verdicts (R121-2, `decision_log`).
    `fund_position` est écrite UNE FOIS PAR COLONNE : chaque UPDATE du code
    porte `entry_price IS NULL`, `exit_price IS NULL` ou `exit_proposal_id IS
    NULL` dans son `WHERE` ; son trigger refuse qu'une colonne déjà posée
@@ -67,7 +68,11 @@ WRITE_ONCE_TABLE = "fund_position"
 # `audit_chain.row_json` (stockage doublé) et prendrait le verrou de la chaîne
 # à chaque appel MCP (appels sérialisés avec les écritures du fonds). La ligne
 # porte sa propre empreinte ; le refus d'UPDATE, DELETE et TRUNCATE suffit.
-APPEND_ONLY_TABLES: tuple[str, ...] = ("mcp_call_log",)
+#
+# Le journal des verdicts (R121-2, `decision_log`) aussi, hors de la chaîne pour
+# la raison de `fund_refusal` : une ligne écrite avant que ce DDL soit passé
+# resterait hors chaîne pour toujours, et `audit_trail_verify` en échec.
+APPEND_ONLY_TABLES: tuple[str, ...] = ("mcp_call_log", "decision_log")
 
 # `sha256()` est native depuis Postgres 11 ; `EXECUTE FUNCTION` dans
 # `CREATE TRIGGER` aussi. En dessous, le script refuse au lieu de rendre un
@@ -163,7 +168,7 @@ def _trigger_ddl(table: str, trigger: str, timing: str, level: str, function: st
 
 
 def expected_triggers() -> dict[tuple[str, str], str]:
-    """(table, trigger) → la fonction qu'il doit appeler. Quarante-trois triggers."""
+    """(table, trigger) → la fonction qu'il doit appeler. Quarante-cinq triggers."""
     expected: dict[tuple[str, str], str] = {}
     for table in (*CHAINED_TABLES, CHAIN_TABLE, *APPEND_ONLY_TABLES):
         expected[(table, TRG_APPEND_ONLY)] = FN_APPEND_ONLY

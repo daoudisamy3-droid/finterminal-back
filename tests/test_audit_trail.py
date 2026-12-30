@@ -68,10 +68,12 @@ def test_transactions_et_halal_status_ne_sont_jamais_touchees():
 # +3 au lot 16-2b, les mêmes trois pour la liaison proposition ↔ dérogation.
 # +2 au lot 23-1 : le journal des appels MCP refuse UPDATE/DELETE et TRUNCATE,
 # SANS maillon de chaîne (`docs/phase0/journal-mcp.md` §2.3).
-TRIGGERS = 43
+# +2 à R121-2 : le journal des verdicts, de même, sans maillon (une ligne écrite
+# avant le DDL resterait hors chaîne pour toujours, raison de `fund_refusal`).
+TRIGGERS = 45
 
 
-def test_quarante_trois_triggers_tous_crees_par_le_ddl():
+def test_quarante_cinq_triggers_tous_crees_par_le_ddl():
     expected = at.expected_triggers()
     assert len(expected) == TRIGGERS
     created = set(
@@ -97,13 +99,24 @@ def test_la_chaine_est_verrouillee_elle_aussi():
 def test_le_journal_mcp_est_en_ajout_seul_hors_de_la_chaine():
     """23-0 §2.3 : le maillon recopierait chaque corps et verrouillerait la chaîne."""
     expected = at.expected_triggers()
-    assert at.APPEND_ONLY_TABLES == ("mcp_call_log",)
+    assert at.APPEND_ONLY_TABLES == ("mcp_call_log", "decision_log")
     assert "mcp_call_log" in Base.metadata.tables
     assert "mcp_call_log" not in at.CHAINED_TABLES
     assert expected[("mcp_call_log", at.TRG_APPEND_ONLY)] == at.FN_APPEND_ONLY
     assert expected[("mcp_call_log", at.TRG_APPEND_ONLY_TRUNCATE)] == at.FN_APPEND_ONLY
     assert ("mcp_call_log", at.TRG_CHAIN_APPEND) not in expected
     assert "BEFORE UPDATE OR DELETE ON mcp_call_log" in at.required_ddl()
+
+
+def test_le_journal_des_verdicts_est_en_ajout_seul_hors_de_la_chaine():
+    """R121-2 : « ajout seul garanti par la base », sans maillon."""
+    expected = at.expected_triggers()
+    assert "decision_log" in Base.metadata.tables
+    assert "decision_log" not in at.CHAINED_TABLES
+    assert expected[("decision_log", at.TRG_APPEND_ONLY)] == at.FN_APPEND_ONLY
+    assert expected[("decision_log", at.TRG_APPEND_ONLY_TRUNCATE)] == at.FN_APPEND_ONLY
+    assert ("decision_log", at.TRG_CHAIN_APPEND) not in expected
+    assert "BEFORE UPDATE OR DELETE ON decision_log" in at.required_ddl()
 
 
 def test_sans_journal_mcp_il_faut_deployer_d_abord():

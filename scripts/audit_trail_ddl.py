@@ -4,13 +4,13 @@ Les triggers qui verrouillent les registres et remplissent `audit_chain` sont
 du DDL : ils se passent À LA MAIN, une fois, par le product owner
 (`docs/no-nominal-ddl.md`). Ce script lit la base et :
 
-- sort en **0** si les 3 fonctions et les 43 triggers sont posés, à jour
+- sort en **0** si les 3 fonctions et les 45 triggers sont posés, à jour
   (le nombre affiché se lit dans `expected_triggers`, jamais écrit à la main) ;
 - sort en **2** et rend le DDL exact s'il en manque un (le DDL est idempotent,
   il se repasse en entier) ;
-- sort en **2** SANS DDL si Postgres est antérieur à 11, ou si `audit_chain`
-  ou `mcp_call_log` n'existe pas encore (elles naissent du `create_all` du
-  démarrage : déployer d'abord) ;
+- sort en **2** SANS DDL si Postgres est antérieur à 11, ou si `audit_chain`,
+  `mcp_call_log` ou `decision_log` n'existe pas encore (elles naissent du
+  `create_all` du démarrage : déployer d'abord) ;
 - sort en **3** sans base, en **1** sur toute autre erreur.
 
 Il ne passe jamais le DDL lui-même : il n'a aucun chemin d'écriture.

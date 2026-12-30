@@ -125,17 +125,20 @@ def test_the_asx_is_read_whole_in_thirteen_pages_without_a_cap_threshold() -> No
 def test_the_real_asx_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "ASX" and report["listed"] == len(rows) == 1709
-    assert report["retained"] == 1533
+    # Fixture lue avant le contrôle de double cotation, sans `sharesOutstanding` :
+    # Rio Tinto Limited est écartée (`group_market_cap`), pas pesée au groupe.
+    assert report["retained"] == 1532
     assert report["excluded"] == {M.EXCLUDED_FOREIGN: 127, M.EXCLUDED_UNKNOWN: 34,
                                   M.EXCLUDED_DOMICILE_MISSING: 8,
-                                  M.EXCLUDED_SHARE_CLASS: 7}
+                                  M.EXCLUDED_SHARE_CLASS: 7,
+                                  M.EXCLUDED_GROUP_MARKET_CAP: 1}
     assert report["attached"] == {M.ATTACHED_BY_ISIN: 15, "named_exception": 0}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 6
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
     assert report["repeated_symbols"] == []
     assert report["by_sector"] == {
-        "materials": 676, "communication-services": 36, "energy": 94, "financials": 151,
+        "materials": 675, "communication-services": 36, "energy": 94, "financials": 151,
         "industrials": 121, "information-technology": 125, "consumer-staples": 46,
         "real-estate": 50, "utilities": 20, "health-care": 132,
         "consumer-discretionary": 82}
@@ -163,15 +166,17 @@ def test_foreign_cdis_and_new_zealand_companies_are_excluded_and_counted() -> No
     assert {r["isin"][:2] for r in retained if r["domicile"] is None} == {"AU"}
 
 
-def test_rio_tinto_limited_counts_in_australia_with_the_group_cap_as_served() -> None:
+def test_rio_tinto_limited_without_its_own_shares_is_not_weighted_by_the_group() -> None:
     by = _by_symbol()
     rio, bhp = by["RIO.AX"], by["BHP.AX"]
-    assert rio["excluded_reason"] is None and rio["domicile"] == "Australia"
-    assert rio["isin"] == "AU000000RIO1"
+    assert rio["domicile"] == "Australia" and rio["isin"] == "AU000000RIO1"
     assert bhp["excluded_reason"] is None and bhp["isin"] == "AU000000BHP4"
     # Yahoo sert la capitalisation du GROUPE (plc + Limited) : 1,63 Md d'actions
     # implicites au cours de RIO.AX ; Limited n'en a que 371,75 M (mesuré le 30/12).
     assert rio["market_cap"] / rio["price"] == pytest.approx(1.6265e9, rel=1e-3)
+    # Cette fixture ne porte pas `sharesOutstanding` : la ligne est écartée et
+    # comptée. Avec le nombre d'actions : test_sector_markets_dual_listing.py.
+    assert rio["excluded_reason"] == M.EXCLUDED_GROUP_MARKET_CAP
     assert "RIO.AX" in M.COUNTRY["au"]["price_unit_note"]
 
 
@@ -243,7 +248,7 @@ def test_each_sector_names_its_first_company_and_telstra_passes_half(monkeypatch
     tops = {k: (r["companies_count"], r["top_company"]["symbol"],
                 round(r["top_company"]["weight"], 3)) for k, r in rows.items()}
     assert tops == {
-        "materials": (676, "BHP.AX", 0.326),
+        "materials": (675, "BHP.AX", 0.443),
         "communication-services": (36, "TLS.AX", 0.519),
         "energy": (94, "WDS.AX", 0.424),
         "financials": (151, "CBA.AX", 0.272),

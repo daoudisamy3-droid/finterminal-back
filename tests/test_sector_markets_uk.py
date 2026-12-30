@@ -111,14 +111,18 @@ def _filled(monkeypatch: pytest.MonkeyPatch) -> TestClient:
 def test_the_real_london_capture_counts_each_exclusion_reason() -> None:
     rows, report = _rows()
     assert report["venue"] == "LSE" and report["listed"] == len(rows) == 1415
-    # 920 britanniques + 54 de Jersey, Guernesey et l'île de Man (décision du 28/12)
-    assert report["retained"] == 974
+    # 919 britanniques + 54 de Jersey, Guernesey et l'île de Man (décision du 28/12)
+    # Fixture lue AVANT le contrôle de double cotation, sans `sharesOutstanding` :
+    # Rio Tinto plc (RIO.L) n'a pas son propre nombre d'actions, elle est écartée
+    # (`group_market_cap`) au lieu de peser la capitalisation du groupe.
+    assert report["retained"] == 973
     assert report["attached"] == {M.ATTACHED_BY_ISIN: 0, "named_exception": 0,
                                   M.ATTACHED_CROWN: 54}
     assert report["excluded"] == {M.EXCLUDED_FOREIGN: 236, M.EXCLUDED_UNKNOWN: 183,
                                   M.EXCLUDED_CURRENCY_NOT_LOCAL: 18,
                                   M.EXCLUDED_DUPLICATE_ISIN: 1,
-                                  M.EXCLUDED_SHARE_CLASS: 3}
+                                  M.EXCLUDED_SHARE_CLASS: 3,
+                                  M.EXCLUDED_GROUP_MARKET_CAP: 1}
     assert report["retained_without_price"] == 0
     assert report["retained_without_market_cap"] == 4
     assert report["listed"] == report["retained"] + sum(report["excluded"].values())
@@ -189,7 +193,7 @@ def test_crown_dependencies_count_for_the_uk_but_keep_the_currency_rule() -> Non
     # La lecture d'avant (domicile remplacé par le Royaume-Uni) donne le même compte.
     alt = {s: ({**u, "country": M.UK_DOMICILE} if u.get("country") in M.CROWN_DEPENDENCIES
                else u) for s, u in UNIVERSE.items()}
-    assert _rows(alt)[1]["retained"] == _rows()[1]["retained"] == 974
+    assert _rows(alt)[1]["retained"] == _rows()[1]["retained"] == 973
 
 
 def test_a_crown_isin_counts_only_when_the_domicile_is_absent() -> None:
@@ -234,14 +238,16 @@ def test_the_root_names_london_its_calendar_and_the_fx_convention(monkeypatch) -
             assert h["unavailable_reason"] == "capture_too_recent"
 
 
-def test_rio_shell_and_astrazeneca_weigh_over_half_of_their_sector(monkeypatch) -> None:
+def test_shell_and_astrazeneca_weigh_over_half_of_their_sector(monkeypatch) -> None:
     rows = {r["sector_key"]: r
             for r in _filled(monkeypatch).get(f"{P}?market=uk").json()["data"]["sectors"]}
-    for key, sym in (("materials", "RIO.L"), ("energy", "SHEL.L"), ("health-care", "AZN.L")):
+    for key, sym in (("materials", "AAL.L"), ("energy", "SHEL.L"), ("health-care", "AZN.L")):
         assert rows[key]["top_company"]["symbol"] == sym
         assert rows[key]["top_over_half"] is (rows[key]["top_company"]["weight"] > 0.5)
     assert rows["energy"]["top_over_half"] and rows["health-care"]["top_over_half"]
-    assert round(rows["materials"]["top_company"]["weight"], 2) == 0.50
+    # RIO.L, ~50 % avec la capitalisation du groupe, est écartée sur cette
+    # fixture sans nombre d'actions (`group_market_cap`) : Anglo American en tête.
+    assert round(rows["materials"]["top_company"]["weight"], 2) == 0.34
     assert all(not r["sample_too_small"] for r in rows.values())
 
 
@@ -372,7 +378,7 @@ def test_the_primary_listing_rule_is_measured_not_applied_in_london() -> None:
     listings = M.listings_for(cand, listing_rows)
     rows, report = M.capture_rows(_pages(), UNIVERSE, session_date=SESSION,
                                   captured_at=CAPTURED_AT, market="uk", listings=listings)
-    assert report["retained"] == 974
+    assert report["retained"] == 973
     assert M.EXCLUDED_ATTACHED_PRIMARY not in report["attached"]
     would = M.primary_listing_candidates(rows, UNIVERSE, listings, "uk")
     # 111 avant le 28/12, dont 28 de Jersey, Guernesey et l'île de Man : comptées

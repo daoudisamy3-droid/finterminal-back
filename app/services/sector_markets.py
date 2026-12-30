@@ -484,9 +484,70 @@ EXCLUDED_SHARE_CLASS = "share_class_duplicate"
 #: 20 lignes Paris sans domicile ont l'ISIN du pays. Sans ISIN, ou ISIN d'un
 #: autre pays, la ligne reste `domicile_missing`.
 ATTACHED_BY_ISIN = "attached_by_isin"
+#: Une entité d'une double cotation dont le nombre d'actions PROPRE manque :
+#: Yahoo ne lui sert que la capitalisation du groupe, jamais servie comme poids.
+EXCLUDED_GROUP_MARKET_CAP = "group_market_cap"
 EXCLUSION_REASONS: tuple[str, ...] = (
     EXCLUDED_FOREIGN, EXCLUDED_DOMICILE_MISSING, EXCLUDED_UNKNOWN, EXCLUDED_DUPLICATE_ISIN,
-    EXCLUDED_SHARE_CLASS,
+    EXCLUDED_SHARE_CLASS, EXCLUDED_GROUP_MARKET_CAP,
+)
+
+# --- La base de la capitalisation (`market_cap_basis`) -------------------------
+#
+# Mesure du 30/12/2026 (une lecture de l'écran par place, Basic Materials et
+# tous les secteurs) : `marketCap / (cours × sharesOutstanding)` vaut 1 à 2 %
+# près sur 7 124 des 7 188 lignes retenues des cinq places qui servent cours,
+# capitalisation et actions ; 64 sont au-dessus (Australie 5, Londres 15,
+# Paris 16, Xetra 20, Tokyo 8), AUCUNE sous 0,9. Au-dessus, trois natures que le ratio
+# seul ne sépare PAS :
+#
+# - **double cotation** (deux sociétés cotées, une entreprise économique) :
+#   Rio Tinto Limited (RIO.AX, ×4,38) et Rio Tinto plc (RIO.L, ×1,30 — sous
+#   tout seuil de 1,5) reçoivent la capitalisation du GROUPE. Faux pour une
+#   place : corrigé, cours × actions de l'entité (`sharesOutstanding`, propre
+#   à l'entité : 371,75 M pour Limited, 1,25 Md pour plc, contre 1,63 Md
+#   d'`impliedSharesOutstanding` pour le groupe) ;
+# - **plusieurs catégories d'un même émetteur** (VOW3, HEN3, Merck KGaA,
+#   Porsche, CCI des caisses régionales du Crédit Agricole, Shinkin Central
+#   Bank…) : la capitalisation est celle de la SOCIÉTÉ entière, la bonne pour
+#   peser l'émetteur (le dédoublonnage `share_class_duplicate` n'en garde
+#   qu'une ligne). La « corriger » au nombre d'actions de la ligne sous-pèserait
+#   Volkswagen de plus de moitié ;
+# - **un nombre d'actions de Yahoo douteux** (SGH.AX, L1G.AX, AFG.AX à ×2,0) :
+#   non tranché, gardé et NOMMÉ.
+#
+# D'où une LISTE nommée par ISIN pour la correction, et une règle générale pour
+# le signalement : toute ligne au-dessus de 1,02 est servie avec
+# `source_market_cap_above_line_shares` et listée dans le rapport de capture —
+# une nouvelle double cotation se voit là. BHP (unifiée en 2022), Unilever,
+# Shell, Mondi : ratio 1,000, non touchées. Investec (plc/Ltd) : Yahoo sert
+# déjà la seule plc (ratio 1,000), non touchée.
+#
+# La base est écrite dans `source` (`yahoo_screener;<base>`) : aucune colonne
+# neuve (pas d'`ALTER` au démarrage, `docs/no-nominal-ddl.md`). Une ligne
+# écrite avant ce contrôle (`yahoo_screener` seul) se lit « non vérifiée ».
+DUAL_LISTED_ENTITIES: dict[str, str] = {
+    "GB0007188757": "Rio Tinto plc (Londres), double cotation avec Rio Tinto Limited",
+    "AU000000RIO1": "Rio Tinto Limited (ASX), double cotation avec Rio Tinto plc",
+}
+BASIS_SOURCE = "source_market_cap"
+BASIS_SOURCE_ABOVE_LINE_SHARES = "source_market_cap_above_line_shares"
+BASIS_SOURCE_UNCHECKED = "source_market_cap_unchecked"
+BASIS_ENTITY_SHARES = "price_x_entity_shares"
+#: Au-delà, `marketCap` dépasse cours × actions de la ligne (mesure ci-dessus).
+LINE_SHARES_TOLERANCE = 1.02
+MARKET_CAP_BASIS_NOTE = (
+    "`market_cap_basis` de chaque société : `source_market_cap` = capitalisation "
+    "de Yahoo, égale à 2 % près au cours × actions de la ligne ; "
+    "`source_market_cap_above_line_shares` = capitalisation de Yahoo gardée, "
+    "au-dessus du cours × actions de la ligne (plusieurs catégories d'actions "
+    "d'un même émetteur : la société entière) ; `price_x_entity_shares` = "
+    "cours × actions de l'entité cotée elle-même, pour une entité de double "
+    "cotation (`dual_listed_entities`) à qui Yahoo sert la capitalisation du "
+    "groupe ; `source_market_cap_unchecked` = capitalisation de Yahoo, nombre "
+    "d'actions non servi ou capture antérieure au contrôle. Une entité de "
+    "double cotation sans son propre nombre d'actions est écartée et comptée "
+    "(`group_market_cap`)"
 )
 #: Les motifs servis pour Londres : ceux de Paris et Xetra, plus deux.
 UK_EXCLUSION_REASONS: tuple[str, ...] = EXCLUSION_REASONS + (
@@ -751,7 +812,8 @@ JP_FX: dict[str, Any] = {
 # - **Rio Tinto Limited** (RIO.AX, domicile Australie) compte en Australie ;
 #   Yahoo lui sert la capitalisation du GROUPE (plc + Limited, 1,63 Md
 #   d'actions implicites) et non celle de Limited (371,75 M d'actions) :
-#   servie telle quelle, la limite est écrite dans la note de la place ;
+#   corrigée depuis le 30/12 (`DUAL_LISTED_ENTITIES`, cours × actions de
+#   Limited), le poids passe de 26,4 % à ~7,6 % des Matériaux ;
 # - **le fixing BCE est arrêté APRÈS la clôture de Sydney** (14:15 CET contre
 #   06:00 ou 08:00 CET) : l'écart d'heure est assumé, comme à Tokyo.
 
@@ -912,8 +974,8 @@ COUNTRY: dict[str, dict[str, Any]] = {
         "fx": AU_FX,
         "price_unit_note": (
             "`price`, `market_cap` et `market_cap_total` en AUD (dollars, pas "
-            "cents) ; RIO.AX porte la capitalisation du groupe Rio Tinto (plc + "
-            "Limited), telle que Yahoo la sert"
+            "cents) ; RIO.AX pèse Rio Tinto Limited seule (cours × ses actions, "
+            "`price_x_entity_shares`), pas le groupe que Yahoo lui sert"
         ),
         "absent_reason": (
             "aucune société retenue pour l'Australie dans ce secteur à cette séance"
@@ -1174,6 +1236,48 @@ def _splits(quote: dict[str, Any]) -> str | None:
     return json.dumps(out) if out else None
 
 
+def _major_price(price: float | None, currency: str | None) -> float | None:
+    """Le cours dans l'unité MAJEURE de la devise (pence → livres), comme `marketCap`."""
+    from app.services.total_return import MINOR_UNIT_FACTOR, is_minor_unit_currency
+    from app.services.yahoo_global_screener import EXTRA_MINOR_UNIT_PARENT
+
+    if price is None or currency in EXTRA_MINOR_UNIT_PARENT:
+        return None
+    return price / MINOR_UNIT_FACTOR if is_minor_unit_currency(currency) else price
+
+
+def _cap_basis(
+    quote: dict[str, Any], isin: str | None
+) -> tuple[float | None, str, float | None]:
+    """(capitalisation retenue, base, ratio `marketCap / (cours × actions de la ligne)`)."""
+    cap = _num(quote.get("marketCap"))
+    shares = _num(quote.get("sharesOutstanding"))
+    price = _major_price(_num(quote.get("regularMarketPrice")), quote.get("currency"))
+    own = price * shares if price and shares else None
+    if isin in DUAL_LISTED_ENTITIES:
+        return (own, BASIS_ENTITY_SHARES, None) if own else (cap, BASIS_SOURCE_UNCHECKED, None)
+    if cap is None or own is None:
+        return cap, BASIS_SOURCE_UNCHECKED, None
+    ratio = cap / own
+    return cap, (BASIS_SOURCE_ABOVE_LINE_SHARES if ratio > LINE_SHARES_TOLERANCE
+                 else BASIS_SOURCE), ratio
+
+
+def market_cap_basis(row: dict[str, Any]) -> str:
+    """La base de `market_cap` d'une ligne capturée, lue dans `source`."""
+    _, _, basis = str(row.get("source") or "").partition(";")
+    return basis or BASIS_SOURCE_UNCHECKED
+
+
+def read_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Une ligne lue en base : une entité de double cotation écrite AVANT le
+    contrôle porte la capitalisation du groupe — écartée et comptée, pas pesée."""
+    if (row.get("excluded_reason") is None and row.get("isin") in DUAL_LISTED_ENTITIES
+            and market_cap_basis(row) != BASIS_ENTITY_SHARES):
+        return {**row, "excluded_reason": EXCLUDED_GROUP_MARKET_CAP}
+    return row
+
+
 def capture_rows(
     pages: list[tuple[str, list[dict[str, Any]]]],
     universe: dict[str, dict[str, Any]],
@@ -1200,6 +1304,7 @@ def capture_rows(
     venue = country["venue"]
     rows: dict[str, dict[str, Any]] = {}
     volumes: dict[str, float | None] = {}
+    ratios: dict[str, float] = {}
     repeated: list[str] = []
     for yahoo_sector, quotes in pages:
         key = YAHOO_SCREENER_SECTORS[yahoo_sector]
@@ -1226,18 +1331,24 @@ def capture_rows(
             elif (reason is None and "quote_currencies" in country
                   and currency not in country["quote_currencies"]):
                 reason = country["currency_reason"]
+            isin = (u or {}).get("isin")
+            cap, basis, ratio = _cap_basis(q, isin)
+            if reason is None and isin in DUAL_LISTED_ENTITIES and basis != BASIS_ENTITY_SHARES:
+                reason = EXCLUDED_GROUP_MARKET_CAP
+            if basis == BASIS_SOURCE_ABOVE_LINE_SHARES and ratio is not None:
+                ratios[symbol] = round(ratio, 3)
             rows[symbol] = {
                 "session_date": session_date,
                 "venue": venue,
                 "symbol": symbol,
-                "isin": (u or {}).get("isin"),
+                "isin": isin,
                 "name": q.get("longName") or q.get("shortName") or (u or {}).get("name"),
                 "yahoo_sector": yahoo_sector,
                 "sector_key": key,
                 "industry": (u or {}).get("industry"),
                 "domicile": (u or {}).get("country"),
                 "excluded_reason": reason,
-                "market_cap": _num(q.get("marketCap")),
+                "market_cap": cap,
                 "market_cap_unit": market_cap_unit(currency)[0],
                 "currency": currency,
                 "price": _num(q.get("regularMarketPrice")),
@@ -1245,7 +1356,7 @@ def capture_rows(
                 "quote_time": (datetime.fromtimestamp(stamp, tz=UTC)
                                if stamp else None),
                 "split_events": _splits(q),
-                "source": SCREENER_SOURCE,
+                "source": f"{SCREENER_SOURCE};{basis}",
                 "captured_at": captured_at,
             }
     kept = sorted(
@@ -1300,6 +1411,10 @@ def capture_rows(
         "retained_without_price": sum(1 for r in retained if r["price"] is None),
         "retained_without_market_cap": sum(1 for r in retained if r["market_cap"] is None),
         "repeated_symbols": repeated,
+        "market_cap_basis": dict(sorted(Counter(
+            market_cap_basis(r) for r in retained).items())),
+        "market_cap_above_line_shares": {
+            r["symbol"]: ratios[r["symbol"]] for r in retained if r["symbol"] in ratios},
         "attached": _attached_counts(retained, market),
         "by_sector": {k: sum(1 for r in retained if r["sector_key"] == k)
                       for k in GICS_SECTORS},
@@ -1386,7 +1501,8 @@ def _top(members: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, float | 
         return None, None
     top = max(capped, key=lambda m: (m["market_cap"], m["symbol"]))
     w = round(top["market_cap"] / total, 6)
-    return {"symbol": top["symbol"], "name": top["name"], "weight": w}, total
+    return {"symbol": top["symbol"], "name": top["name"], "weight": w,
+            "market_cap_basis": market_cap_basis(top)}, total
 
 
 def fx_rate_on(fx: dict[str, float] | None, day: date, max_age_days: int = 5
@@ -1556,6 +1672,11 @@ def _country_root(
             "retained_without_price": sum(1 for r in retained if r["price"] is None),
             "retained_without_market_cap": sum(
                 1 for r in retained if r["market_cap"] is None),
+            "market_cap_basis": dict(sorted(Counter(
+                market_cap_basis(r) for r in retained).items())),
+            "market_cap_basis_note": MARKET_CAP_BASIS_NOTE,
+            "dual_listed_entities": [{"isin": k, "reason": v}
+                                     for k, v in DUAL_LISTED_ENTITIES.items()],
             "attached": _attached_counts(retained, market),
             **({"primary_listing_refusals": [
                     {"isin": k, "reason": v}
@@ -1703,6 +1824,7 @@ def build_country_detail(
             "domicile": r["domicile"],
             "market_cap": r["market_cap"],
             "market_cap_unit": r["market_cap_unit"],
+            "market_cap_basis": market_cap_basis(r),
             "weight": (round(r["market_cap"] / total, 6)
                        if r["market_cap"] is not None and total else None),
             "price": r["price"],
@@ -1746,12 +1868,18 @@ __all__ = [
     "AU_EXCLUSION_REASONS",
     "AU_FX",
     "AU_META",
+    "BASIS_ENTITY_SHARES",
+    "BASIS_SOURCE",
+    "BASIS_SOURCE_ABOVE_LINE_SHARES",
+    "BASIS_SOURCE_UNCHECKED",
     "COUNTRY",
     "CROWN_DEPENDENCIES",
     "DE_ATTACHMENT_EXCEPTIONS",
     "DE_META",
+    "DUAL_LISTED_ENTITIES",
     "EUROPE_ABSENT",
     "EUROPE_PANEL",
+    "EXCLUDED_GROUP_MARKET_CAP",
     "FR_ATTACHMENT_EXCEPTIONS",
     "FR_META",
     "GICS_SECTORS",
@@ -1778,7 +1906,9 @@ __all__ = [
     "fx_rate_on",
     "is_iob",
     "issuer_key",
+    "market_cap_basis",
     "panel",
+    "read_row",
     "ref_capture",
     "root_fields",
     "row_for",

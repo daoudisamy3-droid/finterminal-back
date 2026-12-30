@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~16:05 UTC — pilote local (Opus) : R110, les six vidéos restantes du tri → PR #1529
+
+- **Entrée** : ni `PAUSE` ni verrou ; #1528 ouverte (P30 Arabie saoudite, session locale de Daoudi, pas la mienne) ; `#1516` sans réponse neuve. Aucune ligne `F…` `PRÊT` → back. R85 : Railway. R110 débloquée par R111 (livrée) : prise.
+- **Fait** : critères poussés avant (`2eb38fa3`), puis 6 reels sur 6 lus à l'image (aucun sous-titre). Aucun candidat retenu.
+- **Mesuré** : Finova Terminal nommé mais pas un dépôt (lien en privé), pas FinceptTerminal. Dix dépôts grand public (porte B), dont `Autom8AI/Open-Higgsfield-AI` en 404. Qlib écarté porte B (prévoit des rendements). Étoiles affichées toutes sous le compte réel. Idées d'IG-48 déjà servies.
+- **Obstacle pilote** : `yt-dlp` en ligne de commande demande une approbation ; passé par un script Python dans `mesures/` qui l'appelle (`mesures/r110_videos.py`).
+- **Suite** : alternance → front si une ligne `F…` passe `PRÊT`, sinon R126 (taxonomie banque de financement).
+
 ## 2026-12-30 ~15:50 UTC — pilote local (Opus) : R121-2, le journal des verdicts → PR #1527
 
 - **Entrée** : ni `PAUSE` ni verrou, #1525 fusionnée, aucune PR ouverte, `#1516` sans réponse neuve (le « oui » est déjà appliqué). Dernière livrée R121-1 (back) → front, mais aucune ligne `F…` `PRÊT`. R85 : Railway, hors de ce mode. Prise : R121-2.

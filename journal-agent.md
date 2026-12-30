@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-30 ~00:10 UTC — pilote local (Sonnet) : F181 passée `LIVRÉ` dans la file → PR #1506
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1441` et `#1467` sans réponse. `front#352` fusionnée à 23:50 UTC.
+- **Fait** : PR back #1506, ligne F181 `LIVRÉ` (`front#352`) dans `chantiers.md` et `etat-chantiers.json` (lots livrés 634 → 635, `--check` d'accord). CI : `etat` vert, `pytest` sauté (docs seules).
+- **Suite** : alternance → back. Lignes `PRÊT` : R125 (charte, brouillon à faire valider), R126 ; R85 exige `railway` ; R89-4 dépend de R89-3 (livré) à vérifier.
+
 ## 2026-12-29 ~23:55 UTC — pilote local (Opus) : F181, l'écran des cinq matières rouvertes → front#352
 
 - **Entrée** : ni `PAUSE` ni verrou ; `#1505` (R89-3d livré dans la file) ouverte, CI toute verte, laissée au pilote ; `#1441` et `#1467` sans réponse. Dernière livrée R89-3d (back) → front : F181. Déploiement de `#1504` vérifié au MCP (`CL=F` servi, `detail_unavailable_reason: null`).

@@ -177,8 +177,8 @@ n'empêche pas l'autre d'être écrite, et le job sort alors en 1.
   arbitrer : comptées au Royaume-Uni, 974 retenues (+54, dont 9 cotées en
   dollars ou euros passent en `currency_not_local`), Finance 215 → 235,
   Énergie 49 → 57, Matériaux 101 → 113 ; les premières sociétés ne changent pas.
-- **Premières sociétés** : Rio Tinto 50 % des Matériaux (sous le seuil de
-  `top_over_half`, à 0,5 près), Shell 68 % de l'Énergie, AstraZeneca 61 % de la
+- **Premières sociétés** : Rio Tinto 50 % des Matériaux avec la capitalisation
+  du groupe, 43,3 % sur les seules actions de plc (correction du 30/12), Shell 68 % de l'Énergie, AstraZeneca 61 % de la
   Santé (`top_over_half`).
 - **Euros** : `value_eur` = (1 + `value`) × taux de début / taux de fin − 1,
   taux = fixing de référence BCE `EXR.D.GBP.EUR.SP00.A` (livres pour un euro),
@@ -267,8 +267,7 @@ place Yahoo `ASX`, calendrier `XASX`, dollars australiens. Le même job
   cours × 1,63 Md d'actions implicites), alors que Limited a 371,75 M
   d'actions (`sharesOutstanding`, lu le 30/12) : poids 26,4 % des Matériaux
   servi, 7,6 % sur les seules actions de Limited (BHP passerait de 32,6 % à
-  41,0 %). Servi tel que Yahoo le donne, et dit dans `price_unit_note` ; la
-  même limite touche RIO.L à Londres.
+  41,0 %). **Corrigé le 30/12** (voir « Double cotation » ci-dessous).
 - **Premières sociétés** : BHP 32,6 % des Matériaux, Telstra **51,9 %** de la
   Communication (`top_over_half`), Woodside 42,4 % de l'Énergie, CBA 27,2 % de
   la Finance, Transurban 19,1 % de l'Industrie, WiseTech 24,6 % de la
@@ -322,3 +321,41 @@ Market de Milan). Motif compté : `attachment.attached.attached_primary_listing`
 - `universe` de production est ré-ingéré le 28/12 au soir (FinanceDatabase du
   27/12) : les fixtures des cotations (`listings_*.json`) sont FinanceDatabase
   du 28/12, les fixtures de domicile restent celles d'avant l'ingestion.
+
+### Double cotation : la capitalisation de l'entité cotée, pas du groupe (30/12/2026)
+
+**Le défaut** : Yahoo sert à chaque ligne d'un groupe à double structure (deux
+sociétés cotées, une entreprise économique) la capitalisation du **groupe**.
+Rio Tinto Limited (RIO.AX) : 240,1 Md AUD = cours × 1,63 Md d'actions
+(`impliedSharesOutstanding`), alors que Limited a 371,75 M d'actions
+(`sharesOutstanding`). Rio Tinto plc (RIO.L) : 98,8 Md GBP pour 76,2 Md sur
+ses 1,25 Md d'actions.
+
+**La mesure** (une lecture de l'écran par place, 30/12 vers 13:36 UTC) :
+`marketCap / (cours × sharesOutstanding)` vaut 1 à 2 % près sur 7 124 des
+7 188 lignes retenues qui servent les trois nombres ; 64 au-dessus (Australie
+5, Londres 15, Paris 16, Xetra 20, Tokyo 8), aucune sous 0,9. Le ratio seul ne
+sépare pas trois natures : la double cotation (Rio, ×4,38 à l'ASX et ×1,30 à
+Londres, sous tout seuil de 1,5), les catégories multiples d'un même émetteur
+(VOW3, HEN3, Merck KGaA, Porsche, CCI du Crédit Agricole, Shinkin Central
+Bank : la capitalisation est celle de la SOCIÉTÉ, la bonne pour la peser), et
+des nombres d'actions Yahoo douteux (SGH.AX, L1G.AX, AFG.AX à ×2,0). BHP
+(unifiée), Unilever, Shell, Mondi, Investec : ratio 1,000, non touchées.
+
+**La décision** : une liste nommée par ISIN (`DUAL_LISTED_ENTITIES` :
+GB0007188757, AU000000RIO1) pour la correction, cours × `sharesOutstanding` de
+l'entité ; sans ce nombre, la ligne est écartée et comptée
+(`group_market_cap`), jamais pesée au groupe. Une règle générale pour le
+signalement : toute ligne au-dessus de 1,02 sort en
+`source_market_cap_above_line_shares` et est listée dans le rapport de
+capture (`market_cap_above_line_shares`) — une nouvelle double cotation s'y
+verrait. Chaque société du détail porte `market_cap_basis`, et la racine les
+compte (`attachment.market_cap_basis`). La base est écrite dans `source`
+(`yahoo_screener;<base>`) : aucune colonne neuve. Une capture antérieure
+(`yahoo_screener` seul) se lit `source_market_cap_unchecked`, et une entité de
+la liste y est écartée à la lecture (`group_market_cap`).
+
+**Effet sur les Matériaux** (lecture du 30/12) : RIO.AX 26,4 % → 7,6 %, BHP
+32,6 % → 41,0 % ; RIO.L 49,7 % → 43,3 %, Anglo American 17,3 % → 19,5 %. Rio
+Tinto plc à Xetra (RIO1.DE) est corrigée aussi, mais reste écartée comme
+étrangère. Paris et Tokyo : aucune ligne corrigée.

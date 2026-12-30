@@ -28,10 +28,25 @@
 "domicile_missing": 8,
 "unknown_in_universe": 6,
 "duplicate_isin": 0,
-"share_class_duplicate": 2
+"share_class_duplicate": 2,
+"group_market_cap": 0
 },
 "retained_without_price": 0,
 "retained_without_market_cap": 4,
+"market_cap_basis": {
+"source_market_cap_unchecked": 547
+},
+"market_cap_basis_note": "`market_cap_basis` de chaque société : `source_market_cap` = capitalisation de Yahoo, égale à 2 % près au cours × actions de la ligne ; `source_market_cap_above_line_shares` = capitalisation de Yahoo gardée, au-dessus du cours × actions de la ligne (plusieurs catégories d'actions d'un même émetteur : la société entière) ; `price_x_entity_shares` = cours × actions de l'entité cotée elle-même, pour une entité de double cotation (`dual_listed_entities`) à qui Yahoo sert la capitalisation du groupe ; `source_market_cap_unchecked` = capitalisation de Yahoo, nombre d'actions non servi ou capture antérieure au contrôle. Une entité de double cotation sans son propre nombre d'actions est écartée et comptée (`group_market_cap`)",
+"dual_listed_entities": [
+{
+"isin": "GB0007188757",
+"reason": "Rio Tinto plc (Londres), double cotation avec Rio Tinto Limited"
+},
+{
+"isin": "AU000000RIO1",
+"reason": "Rio Tinto Limited (ASX), double cotation avec Rio Tinto plc"
+}
+],
 "attached": {
 "attached_by_isin": 12,
 "named_exception": 1
@@ -68,7 +83,8 @@
 "top_company": {
 "symbol": "AI.PA",
 "name": "L'Air Liquide S.A.",
-"weight": 0.865829
+"weight": 0.865829,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -124,7 +140,8 @@
 "top_company": {
 "symbol": "ORA.PA",
 "name": "Orange S.A.",
-"weight": 0.46364
+"weight": 0.46364,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -180,7 +197,8 @@
 "top_company": {
 "symbol": "TTE.PA",
 "name": "TotalEnergies SE",
-"weight": 0.86758
+"weight": 0.86758,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -236,7 +254,8 @@
 "top_company": {
 "symbol": "BNP.PA",
 "name": "BNP Paribas SA",
-"weight": 0.281898
+"weight": 0.281898,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -292,7 +311,8 @@
 "top_company": {
 "symbol": "SU.PA",
 "name": "Schneider Electric S.E.",
-"weight": 0.207103
+"weight": 0.207103,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -348,7 +368,8 @@
 "top_company": {
 "symbol": "STMPA.PA",
 "name": "STMicroelectronics N.V.",
-"weight": 0.285928
+"weight": 0.285928,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -404,7 +425,8 @@
 "top_company": {
 "symbol": "OR.PA",
 "name": "L'Oréal S.A.",
-"weight": 0.740076
+"weight": 0.740076,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -460,7 +482,8 @@
 "top_company": {
 "symbol": "URW.PA",
 "name": "Unibail-Rodamco-Westfield SE",
-"weight": 0.264845
+"weight": 0.264845,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -516,7 +539,8 @@
 "top_company": {
 "symbol": "ENGI.PA",
 "name": "Engie SA",
-"weight": 0.967326
+"weight": 0.967326,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -572,7 +596,8 @@
 "top_company": {
 "symbol": "SAN.PA",
 "name": "Sanofi",
-"weight": 0.455562
+"weight": 0.455562,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -628,7 +653,8 @@
 "top_company": {
 "symbol": "MC.PA",
 "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
-"weight": 0.386954
+"weight": 0.386954,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -704,10 +730,25 @@
 "domicile_missing": 8,
 "unknown_in_universe": 6,
 "duplicate_isin": 0,
-"share_class_duplicate": 2
+"share_class_duplicate": 2,
+"group_market_cap": 0
 },
 "retained_without_price": 0,
 "retained_without_market_cap": 4,
+"market_cap_basis": {
+"source_market_cap_unchecked": 547
+},
+"market_cap_basis_note": "`market_cap_basis` de chaque société : `source_market_cap` = capitalisation de Yahoo, égale à 2 % près au cours × actions de la ligne ; `source_market_cap_above_line_shares` = capitalisation de Yahoo gardée, au-dessus du cours × actions de la ligne (plusieurs catégories d'actions d'un même émetteur : la société entière) ; `price_x_entity_shares` = cours × actions de l'entité cotée elle-même, pour une entité de double cotation (`dual_listed_entities`) à qui Yahoo sert la capitalisation du groupe ; `source_market_cap_unchecked` = capitalisation de Yahoo, nombre d'actions non servi ou capture antérieure au contrôle. Une entité de double cotation sans son propre nombre d'actions est écartée et comptée (`group_market_cap`)",
+"dual_listed_entities": [
+{
+"isin": "GB0007188757",
+"reason": "Rio Tinto plc (Londres), double cotation avec Rio Tinto Limited"
+},
+{
+"isin": "AU000000RIO1",
+"reason": "Rio Tinto Limited (ASX), double cotation avec Rio Tinto plc"
+}
+],
 "attached": {
 "attached_by_isin": 12,
 "named_exception": 1
@@ -744,7 +785,8 @@
 "top_company": {
 "symbol": "STMPA.PA",
 "name": "STMicroelectronics N.V.",
-"weight": 0.285928
+"weight": 0.285928,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -800,7 +842,8 @@
 "top_company": {
 "symbol": "STMPA.PA",
 "name": "STMicroelectronics N.V.",
-"weight": 0.889118
+"weight": 0.889118,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -854,7 +897,8 @@
 "top_company": {
 "symbol": "DSY.PA",
 "name": "Dassault Systèmes SE",
-"weight": 0.859464
+"weight": 0.859464,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -908,7 +952,8 @@
 "top_company": {
 "symbol": "CAP.PA",
 "name": "Capgemini SE",
-"weight": 0.599746
+"weight": 0.599746,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -962,7 +1007,8 @@
 "top_company": {
 "symbol": "RXL.PA",
 "name": "Rexel S.A.",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1016,7 +1062,8 @@
 "top_company": {
 "symbol": "VU.PA",
 "name": "Vusion S.A.",
-"weight": 0.853666
+"weight": 0.853666,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -1070,7 +1117,8 @@
 "top_company": {
 "symbol": "ARTO.PA",
 "name": "Société Industrielle et Financière de l'Artois Société anonyme",
-"weight": 0.804416
+"weight": 0.804416,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": false,
@@ -1124,7 +1172,8 @@
 "top_company": {
 "symbol": "PARRO.PA",
 "name": "Parrot S.A.",
-"weight": 0.483681
+"weight": 0.483681,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": false,
 "sample_too_small": false,
@@ -1178,7 +1227,8 @@
 "top_company": {
 "symbol": "ALLDL.PA",
 "name": "Groupe LDLC société anonyme",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1232,7 +1282,8 @@
 "top_company": {
 "symbol": "MLOCT.PA",
 "name": "Octopus Biosafety SA",
-"weight": 0.506438
+"weight": 0.506438,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1286,7 +1337,8 @@
 "top_company": {
 "symbol": "ALNTG.PA",
 "name": "Netgem SA",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1340,7 +1392,8 @@
 "top_company": {
 "symbol": "ALDRV.PA",
 "name": "Drone Volt SA",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1394,7 +1447,8 @@
 "top_company": {
 "symbol": "ALTRA.PA",
 "name": "Tractial S.A.",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1448,7 +1502,8 @@
 "top_company": {
 "symbol": "ALBOO.PA",
 "name": "Boostheat SA",
-"weight": 1.0
+"weight": 1.0,
+"market_cap_basis": "source_market_cap_unchecked"
 },
 "top_over_half": true,
 "sample_too_small": true,
@@ -1502,6 +1557,7 @@
 "domicile": "Netherlands",
 "market_cap": 37451427840.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.285928,
 "price": 41.98,
 "price_unit": "EUR",
@@ -1516,6 +1572,7 @@
 "domicile": "France",
 "market_cap": 31084302336.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.237318,
 "price": 23.65,
 "price_unit": "EUR",
@@ -1530,6 +1587,7 @@
 "domicile": "France",
 "market_cap": 21237452800.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.16214,
 "price": 130.05,
 "price_unit": "EUR",
@@ -1544,6 +1602,7 @@
 "domicile": "France",
 "market_cap": 10457697280.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.079841,
 "price": 33.58,
 "price_unit": "EUR",
@@ -1558,6 +1617,7 @@
 "domicile": "France",
 "market_cap": 3947847680.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.03014,
 "price": 110.3,
 "price_unit": "EUR",
@@ -1572,6 +1632,7 @@
 "domicile": "France",
 "market_cap": 3940335872.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.030083,
 "price": 204.0,
 "price_unit": "EUR",
@@ -1586,6 +1647,7 @@
 "domicile": "France",
 "market_cap": 3357406208.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.025633,
 "price": 98.15,
 "price_unit": "EUR",
@@ -1600,6 +1662,7 @@
 "domicile": "France",
 "market_cap": 2721406976.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.020777,
 "price": 163.0,
 "price_unit": "EUR",
@@ -1614,6 +1677,7 @@
 "domicile": "France",
 "market_cap": 2698653952.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.020603,
 "price": 17.65,
 "price_unit": "EUR",
@@ -1628,6 +1692,7 @@
 "domicile": "France",
 "market_cap": 2315940096.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.017681,
 "price": 8700.0,
 "price_unit": "EUR",
@@ -1642,6 +1707,7 @@
 "domicile": "France",
 "market_cap": 1840656128.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.014053,
 "price": 26.6,
 "price_unit": "EUR",
@@ -1656,6 +1722,7 @@
 "domicile": "France",
 "market_cap": 1111299840.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.008484,
 "price": 45.45,
 "price_unit": "EUR",
@@ -1670,6 +1737,7 @@
 "domicile": "France",
 "market_cap": 1055028672.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.008055,
 "price": 44.25,
 "price_unit": "EUR",
@@ -1684,6 +1752,7 @@
 "domicile": "France",
 "market_cap": 978731200.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.007472,
 "price": 78.0,
 "price_unit": "EUR",
@@ -1698,6 +1767,7 @@
 "domicile": "France",
 "market_cap": 770338432.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.005881,
 "price": 21.05,
 "price_unit": "EUR",
@@ -1712,6 +1782,7 @@
 "domicile": "France",
 "market_cap": 663196544.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.005063,
 "price": 11.726,
 "price_unit": "EUR",
@@ -1726,6 +1797,7 @@
 "domicile": "France",
 "market_cap": 566142592.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.004322,
 "price": 16.6,
 "price_unit": "EUR",
@@ -1740,6 +1812,7 @@
 "domicile": "France",
 "market_cap": 514042848.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.003925,
 "price": 26.48,
 "price_unit": "EUR",
@@ -1754,6 +1827,7 @@
 "domicile": "France",
 "market_cap": 431645760.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.003295,
 "price": 41.9,
 "price_unit": "EUR",
@@ -1768,6 +1842,7 @@
 "domicile": "France",
 "market_cap": 424006656.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.003237,
 "price": 18.77,
 "price_unit": "EUR",
@@ -1782,6 +1857,7 @@
 "domicile": "France",
 "market_cap": 330061408.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00252,
 "price": 48.45,
 "price_unit": "EUR",
@@ -1796,6 +1872,7 @@
 "domicile": "France",
 "market_cap": 288982816.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.002206,
 "price": 9.34,
 "price_unit": "EUR",
@@ -1810,6 +1887,7 @@
 "domicile": "France",
 "market_cap": 283055360.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.002161,
 "price": 198.2,
 "price_unit": "EUR",
@@ -1824,6 +1902,7 @@
 "domicile": "France",
 "market_cap": 229931904.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001755,
 "price": 48.4,
 "price_unit": "EUR",
@@ -1838,6 +1917,7 @@
 "domicile": "France",
 "market_cap": 227617776.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001738,
 "price": 31.95,
 "price_unit": "EUR",
@@ -1852,6 +1932,7 @@
 "domicile": "France",
 "market_cap": 180953904.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001382,
 "price": 8.63,
 "price_unit": "EUR",
@@ -1866,6 +1947,7 @@
 "domicile": "France",
 "market_cap": 176446432.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001347,
 "price": 15.05,
 "price_unit": "EUR",
@@ -1880,6 +1962,7 @@
 "domicile": "France",
 "market_cap": 156404944.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001194,
 "price": 57.8,
 "price_unit": "EUR",
@@ -1894,6 +1977,7 @@
 "domicile": "France",
 "market_cap": 148311312.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001132,
 "price": 45.0,
 "price_unit": "EUR",
@@ -1908,6 +1992,7 @@
 "domicile": "France",
 "market_cap": 131037544.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.001,
 "price": 8.24,
 "price_unit": "EUR",
@@ -1922,6 +2007,7 @@
 "domicile": "France",
 "market_cap": 119156032.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00091,
 "price": 3.075,
 "price_unit": "EUR",
@@ -1936,6 +2022,7 @@
 "domicile": "France",
 "market_cap": 86011472.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000657,
 "price": 3.185,
 "price_unit": "EUR",
@@ -1950,6 +2037,7 @@
 "domicile": "France",
 "market_cap": 83573264.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000638,
 "price": 17.7,
 "price_unit": "EUR",
@@ -1964,6 +2052,7 @@
 "domicile": "France",
 "market_cap": 75495880.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000576,
 "price": 25.3,
 "price_unit": "EUR",
@@ -1978,6 +2067,7 @@
 "domicile": "France",
 "market_cap": 73565568.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000562,
 "price": 9.3,
 "price_unit": "EUR",
@@ -1992,6 +2082,7 @@
 "domicile": "France",
 "market_cap": 71655800.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000547,
 "price": 3.77,
 "price_unit": "EUR",
@@ -2006,6 +2097,7 @@
 "domicile": "France",
 "market_cap": 70440024.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000538,
 "price": 11.54,
 "price_unit": "EUR",
@@ -2020,6 +2112,7 @@
 "domicile": "France",
 "market_cap": 54176952.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000414,
 "price": 3.8,
 "price_unit": "EUR",
@@ -2034,6 +2127,7 @@
 "domicile": "France",
 "market_cap": 44813796.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000342,
 "price": 7.33,
 "price_unit": "EUR",
@@ -2048,6 +2142,7 @@
 "domicile": "France",
 "market_cap": 43210368.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00033,
 "price": 7.6,
 "price_unit": "EUR",
@@ -2062,6 +2157,7 @@
 "domicile": "France",
 "market_cap": 38444704.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000294,
 "price": 5.06,
 "price_unit": "EUR",
@@ -2076,6 +2172,7 @@
 "domicile": "France",
 "market_cap": 31858848.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000243,
 "price": 0.952,
 "price_unit": "EUR",
@@ -2090,6 +2187,7 @@
 "domicile": "France",
 "market_cap": 28656494.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000219,
 "price": 28.5,
 "price_unit": "EUR",
@@ -2104,6 +2202,7 @@
 "domicile": "France",
 "market_cap": 28361062.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000217,
 "price": 0.497,
 "price_unit": "EUR",
@@ -2118,6 +2217,7 @@
 "domicile": "France",
 "market_cap": 26791934.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000205,
 "price": 15.8,
 "price_unit": "EUR",
@@ -2132,6 +2232,7 @@
 "domicile": "France",
 "market_cap": 26266686.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000201,
 "price": 0.301,
 "price_unit": "EUR",
@@ -2146,6 +2247,7 @@
 "domicile": "France",
 "market_cap": 20436020.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000156,
 "price": 3.26,
 "price_unit": "EUR",
@@ -2160,6 +2262,7 @@
 "domicile": "France",
 "market_cap": 19144834.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000146,
 "price": 1.74,
 "price_unit": "EUR",
@@ -2174,6 +2277,7 @@
 "domicile": "France",
 "market_cap": 18814826.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000144,
 "price": 0.148,
 "price_unit": "EUR",
@@ -2188,6 +2292,7 @@
 "domicile": "France",
 "market_cap": 18547908.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000142,
 "price": 1.485,
 "price_unit": "EUR",
@@ -2202,6 +2307,7 @@
 "domicile": "France",
 "market_cap": 18336476.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00014,
 "price": 0.566,
 "price_unit": "EUR",
@@ -2216,6 +2322,7 @@
 "domicile": "France",
 "market_cap": 18274464.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00014,
 "price": 11.0,
 "price_unit": "EUR",
@@ -2230,6 +2337,7 @@
 "domicile": "France",
 "market_cap": 18224116.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000139,
 "price": 2.97,
 "price_unit": "EUR",
@@ -2244,6 +2352,7 @@
 "domicile": "France",
 "market_cap": 17590066.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000134,
 "price": 0.303,
 "price_unit": "EUR",
@@ -2258,6 +2367,7 @@
 "domicile": "France",
 "market_cap": 16319569.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000125,
 "price": 0.825,
 "price_unit": "EUR",
@@ -2272,6 +2382,7 @@
 "domicile": "France",
 "market_cap": 15207702.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000116,
 "price": 5.05,
 "price_unit": "EUR",
@@ -2286,6 +2397,7 @@
 "domicile": "France",
 "market_cap": 14354361.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.00011,
 "price": 0.151,
 "price_unit": "EUR",
@@ -2300,6 +2412,7 @@
 "domicile": "France",
 "market_cap": 13199497.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 0.000101,
 "price": 1.065,
 "price_unit": "EUR",
@@ -2314,6 +2427,7 @@
 "domicile": "France",
 "market_cap": 12654314.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 9.7e-05,
 "price": 4.64,
 "price_unit": "EUR",
@@ -2328,6 +2442,7 @@
 "domicile": "France",
 "market_cap": 11822171.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 9e-05,
 "price": 11.7,
 "price_unit": "EUR",
@@ -2342,6 +2457,7 @@
 "domicile": "France",
 "market_cap": 10760846.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 8.2e-05,
 "price": 3.81,
 "price_unit": "EUR",
@@ -2356,6 +2472,7 @@
 "domicile": "France",
 "market_cap": 10352880.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 7.9e-05,
 "price": 270.0,
 "price_unit": "EUR",
@@ -2370,6 +2487,7 @@
 "domicile": "France",
 "market_cap": 10232318.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 7.8e-05,
 "price": 1.22,
 "price_unit": "EUR",
@@ -2384,6 +2502,7 @@
 "domicile": "France",
 "market_cap": 8255925.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 6.3e-05,
 "price": 0.0097,
 "price_unit": "EUR",
@@ -2398,6 +2517,7 @@
 "domicile": "France",
 "market_cap": 8025474.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 6.1e-05,
 "price": 2.68,
 "price_unit": "EUR",
@@ -2412,6 +2532,7 @@
 "domicile": "France",
 "market_cap": 7395447.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 5.6e-05,
 "price": 0.98,
 "price_unit": "EUR",
@@ -2426,6 +2547,7 @@
 "domicile": "France",
 "market_cap": 6674792.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 5.1e-05,
 "price": 0.105,
 "price_unit": "EUR",
@@ -2440,6 +2562,7 @@
 "domicile": "France",
 "market_cap": 6613989.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 5e-05,
 "price": 1.49,
 "price_unit": "EUR",
@@ -2454,6 +2577,7 @@
 "domicile": "France",
 "market_cap": 6276586.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 4.8e-05,
 "price": 0.84,
 "price_unit": "EUR",
@@ -2468,6 +2592,7 @@
 "domicile": "France",
 "market_cap": 6094876.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 4.7e-05,
 "price": 0.045,
 "price_unit": "EUR",
@@ -2482,6 +2607,7 @@
 "domicile": "France",
 "market_cap": 6002336.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 4.6e-05,
 "price": 1.0,
 "price_unit": "EUR",
@@ -2496,6 +2622,7 @@
 "domicile": "France",
 "market_cap": 5571482.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 4.3e-05,
 "price": 2.82,
 "price_unit": "EUR",
@@ -2510,6 +2637,7 @@
 "domicile": "France",
 "market_cap": 5273531.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 4e-05,
 "price": 0.595,
 "price_unit": "EUR",
@@ -2524,6 +2652,7 @@
 "domicile": "France",
 "market_cap": 5007930.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 3.8e-05,
 "price": 0.111,
 "price_unit": "EUR",
@@ -2538,6 +2667,7 @@
 "domicile": "France",
 "market_cap": 3226635.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 2.5e-05,
 "price": 9.0,
 "price_unit": "EUR",
@@ -2552,6 +2682,7 @@
 "domicile": "France",
 "market_cap": 3043871.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 2.3e-05,
 "price": 0.0412,
 "price_unit": "EUR",
@@ -2566,6 +2697,7 @@
 "domicile": "France",
 "market_cap": 2670473.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 2e-05,
 "price": 0.1442,
 "price_unit": "EUR",
@@ -2580,6 +2712,7 @@
 "domicile": "France",
 "market_cap": 2529160.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.9e-05,
 "price": 0.76,
 "price_unit": "EUR",
@@ -2594,6 +2727,7 @@
 "domicile": "France",
 "market_cap": 2522046.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.9e-05,
 "price": 0.6,
 "price_unit": "EUR",
@@ -2608,6 +2742,7 @@
 "domicile": "France",
 "market_cap": 2512770.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.9e-05,
 "price": 0.374,
 "price_unit": "EUR",
@@ -2622,6 +2757,7 @@
 "domicile": "France",
 "market_cap": 2257556.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.7e-05,
 "price": 1.78,
 "price_unit": "EUR",
@@ -2636,6 +2772,7 @@
 "domicile": "France",
 "market_cap": 1877153.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.4e-05,
 "price": 0.188,
 "price_unit": "EUR",
@@ -2650,6 +2787,7 @@
 "domicile": "France",
 "market_cap": 1700923.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1.3e-05,
 "price": 1.155,
 "price_unit": "EUR",
@@ -2664,6 +2802,7 @@
 "domicile": "France",
 "market_cap": 1045466.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 8e-06,
 "price": 0.0007,
 "price_unit": "EUR",
@@ -2678,6 +2817,7 @@
 "domicile": "France",
 "market_cap": 124674.0,
 "market_cap_unit": "EUR",
+"market_cap_basis": "source_market_cap_unchecked",
 "weight": 1e-06,
 "price": 0.38,
 "price_unit": "EUR",

@@ -362,7 +362,8 @@ async def _fr_captures(market: str = "fr") -> tuple[Any, str | None]:
     cols = [c.name for c in T.__table__.columns]
     by_date: dict[date, list[dict[str, Any]]] = {x: [] for x in need}
     for rec in records:
-        by_date[rec.session_date].append({c: getattr(rec, c) for c in cols})
+        by_date[rec.session_date].append(
+            sector_markets.read_row({c: getattr(rec, c) for c in cols}))
     splits: dict[str, list[date]] = {}
     for symbol, raw in split_rows:
         for ev in json.loads(raw):

@@ -1,0 +1,26 @@
+{
+  "_transcription": "Champs recopiés de la réponse du MCP FinTerminal `health(deep=true)` du 2026-12-31 à 16:33 UTC (HTTP 200). Le bloc `freshness` (30 jeux) n'est pas recopié : D310 ne le lit pas.",
+  "timestamp": "2026-12-31T16:33:48.272953+00:00",
+  "sources": {
+    "fmp": {"configured": true, "key_present": true},
+    "yfinance": {"configured": true},
+    "finnhub": {"configured": true, "key_present": true},
+    "fred": {"configured": true, "key_present": true},
+    "twelvedata": {"configured": true, "key_present": true},
+    "ecb": {"configured": true, "key_required": false},
+    "eia": {"configured": true, "key_present": true}
+  },
+  "deep_checks": {
+    "fmp": {"ok": true, "latency_ms": 344.6},
+    "yfinance": {"ok": true, "latency_ms": 2.5},
+    "finnhub": {"ok": true, "latency_ms": 130.7},
+    "fred": {"ok": true, "latency_ms": 256},
+    "twelvedata": {"ok": true, "latency_ms": 215.8},
+    "ecb": {"ok": true, "latency_ms": 4333},
+    "eia": {"ok": true, "latency_ms": 1}
+  },
+  "watchdog": {
+    "cron": "0 6 * * *",
+    "last_run_reason": "ALERTE | 3 à signaler, 1 arriéré(s) amont, 2 indécidable(s), 26 sain(s)"
+  }
+}

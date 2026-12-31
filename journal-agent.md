@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~15:00 Paris — pilote local (Opus) : D302, le rapport pétrole repasse par l'API v2 de l'EIA, PR back #1565
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; R85 et la pile R119/R12x attendent Railway, D296-a2 le 03/01 : D302.
+- **Symptôme relu au MCP** avant code : `energy_petroleum_status` = `source: none`, `eia_unreachable`.
+- **Fait** : semaine, précédente (7 j) et an dernier (364 j) relues à date exacte dans les historiques v2 déjà chargés pour la moyenne 5 ans (aucun appel de plus) ; CSV en repli ; 7 postes sur 10, 3 en `no_v2_series` ; `published_at` `null` sur la v2 ; `eia_refused` distinct de `eia_unreachable` ; EIA dans `/health`. 9 tests D302.
+- **Ouvert** : D302-2 `BLOQUÉ`, sonde `scripts/measure_d302_2_series_v2.py` à lancer par `railway run` depuis le poste.
+- **Après fusion** : relire `energy_petroleum_status` (`origin: eia_api_v2`).
+
 ## 2026-12-31 ~12:10 Paris — pilote local (Sonnet) : R146, ZAP bloqué faute de Java/Docker, PR back #1563
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve.

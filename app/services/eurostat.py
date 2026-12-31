@@ -58,6 +58,7 @@ from app.config import (
     EUROSTAT_RATE_LIMIT_PER_SEC,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -318,11 +319,11 @@ class EurostatClient:
     def __init__(self, cache: Cache | None = None, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or EUROSTAT_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(60.0, connect=10.0),
             headers={"User-Agent": _UA, "Accept": "application/json"},
             follow_redirects=True,
-        )
+        ), "eurostat")
 
     async def close(self) -> None:
         await self.client.aclose()

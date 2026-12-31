@@ -408,6 +408,9 @@ def build_server() -> FastMCP:
 
         Sans argument : présence des clés, Redis, Postgres, et le bloc
         `access_control` qui dit si le contrôle d'accès est configuré.
+        `source_calls` compte, par source, les requêtes et les échecs
+        (HTTP ≥ 500 ou transport ; 429 à part) depuis `since`, le dernier
+        démarrage ; `null` = aucun appel depuis.
 
         `deep=true` interroge réellement chaque source (FMP, yfinance,
         Finnhub, FRED, TwelveData, ECB) et rend leur latence. Utile pour

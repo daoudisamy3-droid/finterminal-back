@@ -57,6 +57,7 @@ from app.services import (
     xbrl_ttm,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -140,13 +141,13 @@ class EDGARService:
         # Injectable pour les tests ; en prod tout le monde partage SEC_LIMITER.
         self.limiter = limiter or SEC_LIMITER
         if user_agent:
-            self.client: httpx.AsyncClient | None = httpx.AsyncClient(
+            self.client: httpx.AsyncClient | None = count_calls(httpx.AsyncClient(
                 timeout=15.0,
                 headers={
                     "User-Agent": user_agent,
                     "Accept-Encoding": "gzip, deflate",
                 },
-            )
+            ), "edgar")
         else:
             self.client = None
 

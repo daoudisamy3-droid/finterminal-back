@@ -48,6 +48,7 @@ import lxml.html
 from app.cache import Cache
 from app.config import CACHE_TTL, FED_BASE_URL, FED_RATE_BURST, FED_RATE_LIMIT_PER_SEC
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -268,7 +269,7 @@ class FomcClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or FED_LIMITER
-        self.client = httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=10.0), follow_redirects=True)
+        self.client = count_calls(httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=10.0), follow_redirects=True), "fomc")
 
     async def close(self) -> None:
         await self.client.aclose()

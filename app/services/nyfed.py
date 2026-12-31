@@ -47,6 +47,7 @@ from app.config import (
 from app.services import primary_dealers as pd
 from app.services import soma
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -67,10 +68,10 @@ class NyFedClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or NYFED_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(20.0, connect=10.0),
             headers={"Accept": "application/json"},
-        )
+        ), "nyfed")
 
     async def close(self) -> None:
         await self.client.aclose()

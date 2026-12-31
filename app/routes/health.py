@@ -194,7 +194,7 @@ from app.models.universe import (
     upstream_reference_select,
     withdrawn_from_upstream_clause,
 )
-from app.services import eia_energy, yahoo_line_watch
+from app.services import eia_energy, source_calls, yahoo_line_watch
 from app.services.exclusion_sources import SOURCE_KEYS
 from app.services.exclusions import not_reverified
 from app.services.fred import FredClient
@@ -1796,6 +1796,10 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         # Ce que la surveillance des lignes Yahoo a VU, à côté de son âge :
         # `freshness` dit si le passage est frais, jamais ce qu'il a trouvé.
         "yahoo_lines": await _yahoo_lines(),
+        # D310-1 : appels et échecs par module depuis le démarrage (`since`).
+        # Aucun appel sortant, aucune requête SQL. Pas de seuil ici : chaque
+        # fusion remet la mémoire à zéro (C4 de D310-0), l'alerte attend D310-2.
+        "source_calls": source_calls.REGISTRY.snapshot(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 

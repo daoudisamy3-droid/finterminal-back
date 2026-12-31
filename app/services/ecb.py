@@ -38,6 +38,7 @@ from app.services.macro_enrichment import (
     build_enriched_indicator,
     parse_ecb_period,
 )
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -154,10 +155,10 @@ class EcbClient:
         # tests, comme `SEC_LIMITER` ; en production tout le monde partage
         # `ECB_LIMITER`.
         self.limiter = limiter or ECB_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0),
             headers={"Accept": "application/json"},
-        )
+        ), "ecb")
 
     async def close(self) -> None:
         await self.client.aclose()

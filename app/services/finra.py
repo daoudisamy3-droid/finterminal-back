@@ -68,6 +68,7 @@ from app.services import off_exchange as oe
 from app.services import reg_sho_daily as rsd
 from app.services import short_interest as si
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +126,7 @@ class FinraService:
         self.client_id = client_id
         self.client_secret = client_secret
         self.limiter = limiter or FINRA_LIMITER
-        self.client = httpx.AsyncClient(timeout=20.0)
+        self.client = count_calls(httpx.AsyncClient(timeout=20.0), "finra")
         self._token: str | None = None
         self._token_expires_at: float = 0.0
 

@@ -17,6 +17,7 @@ from app.cache import Cache
 from app.config import CACHE_TTL, FINNHUB_BASE_URL
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.services.defauts import journaliser_exception
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ class FinnhubClient:
     def __init__(self, api_key: str | None, cache: Cache) -> None:
         self.api_key = api_key
         self.cache = cache
-        self.client = httpx.AsyncClient(timeout=15.0)
+        self.client = count_calls(httpx.AsyncClient(timeout=15.0), "finnhub")
 
     async def close(self) -> None:
         await self.client.aclose()

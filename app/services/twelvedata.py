@@ -56,6 +56,7 @@ from app.config import (
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.services.rate_limiter import RateLimiter
 from app.services.defauts import journaliser_exception
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -98,7 +99,7 @@ class TwelveDataClient:
         # En prod tout le monde partage `TD_LIMITER`. L'injection n'existe que
         # pour les tests, exactement comme `EDGARService(limiter=...)`.
         self.limiter = limiter or TD_LIMITER
-        self.client = httpx.AsyncClient(timeout=15.0)
+        self.client = count_calls(httpx.AsyncClient(timeout=15.0), "twelvedata")
 
     async def close(self) -> None:
         await self.client.aclose()

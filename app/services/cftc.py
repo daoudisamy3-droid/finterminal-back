@@ -50,6 +50,7 @@ from app.config import (
 )
 from app.services import cot_positioning as cot
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -84,9 +85,9 @@ class CftcClient:
         if app_token:
             headers["X-App-Token"] = app_token
         self.authenticated = bool(app_token)
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(20.0, connect=10.0), headers=headers
-        )
+        ), "cftc")
 
     async def close(self) -> None:
         await self.client.aclose()

@@ -59,6 +59,7 @@ from app.config import (
 )
 from app.services.ecb import EcbClient
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -97,11 +98,11 @@ class BundesbankClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or BUNDESBANK_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0),
             # Aucun paramètre de format, et `Accept` explicite : cf. le piège 1.
             headers={"Accept": "application/json"},
-        )
+        ), "bundesbank")
 
     async def close(self) -> None:
         await self.client.aclose()

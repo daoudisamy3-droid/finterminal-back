@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 186 |
 | Outils MCP (`list_tools()`) | 163 |
-| Modules de `app/services/` | 224 |
+| Modules de `app/services/` | 225 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
 | Tables (`app/db/models.py`) | 58 |
-| Modules sans fiche de décision (`docs/*.md`) | 34 |
+| Modules sans fiche de décision (`docs/*.md`) | 35 |
 
 ## Routes HTTP
 
@@ -559,6 +559,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.short_positions_intl` |
 | `app.services.soma` |
 | `app.services.sort_comparability` |
+| `app.services.source_calls` |
 | `app.services.split_previous_close` |
 | `app.services.split_series` |
 | `app.services.spread_edge` |
@@ -730,6 +731,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.portfolio_close_check` | `docs/phase0/controle-clotures.md` |
 | `app.services.ratio_units` | `docs/phase0/d264-unites-ratios.md` |
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
+| `app.services.source_calls` | `docs/phase0/d310-echecs-sources.md` |
 | `app.services.texte_libre` | — |
 | `app.services.wdi` | — |
 | `app.services.xbrl_pit` | `docs/phase0/r121-pit-companyfacts.md` |

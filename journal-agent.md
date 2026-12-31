@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~10:00 Paris — pilote local (Sonnet) : R142, les branches mortes, PR back #1553
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse, `#1516` déjà traité. Aucune `F…` `PRÊT` : R142.
+- **Mesuré** (critères poussés avant, `b606a57a`) : back 1 325 branches, front 286 ; 1 230 et 284 fusionnées sans rien en plus ; 5 fusionnées puis prolongées, 6 sans PR, 81 PR fermées sans fusion (80 avec commits hors `main`). Somme des cases = branches lues.
+- **Rien supprimé** : décision de Daoudi. PR verte (pytest, état), à fusionner par le pilote.
+- **Suite** : plus aucune ligne `PRÊT` prenable sauf celles qui attendent Railway : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-31 ~08:50 Paris — pilote local (Opus) : R141, l'analyse de sécurité, PR back #1552
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; R85 demande Railway : R141.

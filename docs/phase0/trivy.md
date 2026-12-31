@@ -49,3 +49,64 @@ chacune nommée avec son paquet, sa version et sa version corrigée. Une faille
 **neuve** rangée *atteignable* ouvre **un** ticket `arbitrage` ; une faille
 déjà portée par `#1551` ne se re-signale pas. Chaque détection a une case :
 une détection sans case est un défaut du script (sortie 1).
+
+## La mesure (2026-12-31, back `ea6d24fe`)
+
+Trivy 0.77.0 (base trivy-db du jour), rejouable par les commandes en tête de
+`scripts/measure_trivy.py` ; le détail ligne par ligne dans
+`docs/phase0/trivy.json`, la résolution gelée dans
+`docs/phase0/trivy-resolution-linux.txt` (92 paquets). **0 détection sans
+case, 0 fausse, 0 neuve atteignable : aucun ticket ouvert.**
+
+| lecture | détections | déjà vues (R141) | neuves | critiques |
+|---|---:|---:|---:|---:|
+| A — construction neuve pour Linux | 21 | 21 | 0 | 1 (orjson) |
+| B — `.venv` du poste | 61 | 52 | 9 | 2 (orjson, certifi de pip) |
+| C — configuration du dépôt | 0 | — | — | — |
+
+- **Trivy retrouve les 52 avis de R141, aucun de manqué**, par une autre base
+  (trivy-db, identifiants CVE rapprochés par leur GHSA).
+- **Les 9 neuves de B sont toutes la copie interne de pip** (`pip/_vendor/vendor.txt`
+  de pip 26.2.1) : certifi 2026.6.17 (critique : confiance retirée à une
+  autorité de certification), urllib3 2.7.0 ×3, msgpack 1.1.2 ×2,
+  setuptools 70.3.0 ×3. Les paquets du back ont leur propre certifi
+  (2026.10.23) et urllib3 (2.8.0), hors de ces avis ; `app/` n'importe jamais
+  `pip`. Non atteintes.
+- **Critère de fin, à la lettre : non rempli**, comme en R141 : la seule
+  critique de A est `orjson` 3.13.0 (GHSA-x24x, `dumps` jamais appelé, aucun
+  correctif publié).
+
+### Ce que la construction neuve change par rapport au poste
+
+**26 paquets** ont une version différente entre A et B (non épinglés dans
+`requirements.txt`, ou absents du poste : `uvloop`, Linux seul). Deux comptent :
+
+- **pypdf 7.4.2 au lieu de 7.1.0** : la faille GHSA-vxwm (cron des exclusions),
+  l'une des trois de `#1551`, **n'existe pas dans une construction neuve**.
+- **filelock 4.7.0 au lieu de 4.2.10** : ses 30 avis disparaissent aussi.
+
+Restent dans A les deux atteignables de Starlette (GHSA-86qp, la porte `Host`,
+et GHSA-2c2j), déjà portées par `#1551`.
+
+## Ce que cette mesure ne fait pas
+
+- **L'image de Railway n'est pas lue** : pas de Docker sur le pilote, pas
+  d'accès à Railway. A est ce qu'une construction neuve installerait le
+  2026-12-31 ; si Railway réutilise un cache de construction, la production
+  peut garder pypdf 7.1.0. **Non mesuré.**
+- Les paquets du système de l'image de base (Debian/Ubuntu) : invisibles sans
+  l'image.
+- Rien n'est corrigé ; aucune ligne ajoutée à `#1551`, qui porte déjà les deux
+  failles restantes.
+
+## La grille P0 des outils (lue le 2026-12-31)
+
+| outil | licence | dernier commit | archivé |
+|---|---|---|---|
+| `aquasecurity/trivy` | Apache-2.0 | 2026-12-30 | non |
+| `astral-sh/uv` | Apache-2.0 (déclarée ; MIT aussi dans le dépôt) | 2026-12-24 | non |
+
+Trivy : l'archive Windows publiée, empreinte SHA-256 vérifiée contre la liste
+de la version (`mesures/r145_telecharge.py`), rien dans le `.venv`. uv par
+`pip install --target mesures/r145_uv`. Trivy télécharge sa base (150 Mo) de
+son registre ; il n'envoie rien du dépôt.

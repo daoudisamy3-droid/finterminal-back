@@ -1,0 +1,1250 @@
+{
+ "outils": {
+  "trivy": "0.77.0",
+  "uv": "pip compile, x86_64-manylinux_2_28, CPython 3.13"
+ },
+ "A_resolution_linux": {
+  "total": 21,
+  "par_provenance": {
+   "déjà vue": 21
+  },
+  "par_case": {
+   "dans l'image, non atteinte": 19,
+   "dans l'image, atteignable": 2
+  },
+  "par_severite": {
+   "high": 10,
+   "medium": 9,
+   "critical": 1,
+   "low": 1
+  },
+  "par_paquet": {
+   "mcp": 8,
+   "starlette": 7,
+   "orjson": 4,
+   "curl-cffi": 1,
+   "python-dotenv": 1
+  },
+  "paquets_lus": 92,
+  "detections": [
+   {
+    "paquet": "curl-cffi",
+    "version": "0.7.4",
+    "id": "CVE-2026-33752",
+    "ghsa": "GHSA-qw2m-4pqf-rmpp",
+    "severite": "high",
+    "corrige": "0.15.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qw2m-4pqf-rmpp : l'avis vise une URL fournie par un tiers ; app/ n'appelle curl_cffi que sur les adresses de ses sources, écrites dans le dépôt"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2025-66416",
+    "ghsa": "GHSA-9h52-p55h-vw2f",
+    "severite": "high",
+    "corrige": "1.23.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-9h52-p55h-vw2f : protection contre le rebinding DNS posée (mcp_server.py, TransportSecuritySettings, D254)"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-115563",
+    "ghsa": "GHSA-qx49-fqc8-xw99",
+    "severite": "high",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qx49-fqc8-xw99 : client OAuth MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-52869",
+    "ghsa": "GHSA-jpw9-pfvf-9f58",
+    "severite": "high",
+    "corrige": "1.27.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jpw9-pfvf-9f58 : stateless_http=True : aucune session à détourner"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-59950",
+    "ghsa": "GHSA-vj7q-gjh5-988w",
+    "severite": "high",
+    "corrige": "1.28.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-vj7q-gjh5-988w : transport WebSocket jamais monté"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116684",
+    "ghsa": "GHSA-w4fh-qvv9-3v23",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-w4fh-qvv9-3v23 : AuthSettings / token_verifier du SDK non employés : le jeton est vérifié par app/services/oauth_provider.py"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116685",
+    "ghsa": "GHSA-5h93-6whr-6q8j",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-5h93-6whr-6q8j : client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116686",
+    "ghsa": "GHSA-rwrf-2pqf-9j8j",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-rwrf-2pqf-9j8j : client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-59951",
+    "ghsa": "GHSA-84m7-p3x7-pcfv",
+    "severite": "medium",
+    "corrige": "1.30.0, 2.2.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-84m7-p3x7-pcfv : stateless_http=True : aucune session accumulée"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-120506",
+    "ghsa": "GHSA-x24x-6cph-g679",
+    "severite": "critical",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-x24x-6cph-g679 : vise orjson.dumps ; personne ne l'appelle dans l'image (edgartools et curl_cffi n'emploient que loads, ORJSONResponse jamais utilisée)"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111182",
+    "ghsa": "GHSA-8w9h-qcf8-jg86",
+    "severite": "high",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-8w9h-qcf8-jg86 : orjson.loads ne lit que les réponses des sources (SEC, Yahoo), jamais une requête entrante ; aucun champ d'autorisation n'y est lu"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111186",
+    "ghsa": "GHSA-gxwc-9pfr-x84p",
+    "severite": "high",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-gxwc-9pfr-x84p : vise orjson.dumps, jamais appelé dans l'image"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111189",
+    "ghsa": "GHSA-xx49-6mph-j9xm",
+    "severite": "medium",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-xx49-6mph-j9xm : exige un memoryview libéré passé à loads : aucun appel de ce type"
+   },
+   {
+    "paquet": "python-dotenv",
+    "version": "1.0.1",
+    "id": "CVE-2026-28684",
+    "ghsa": "GHSA-mf9w-mj56-hr94",
+    "severite": "medium",
+    "corrige": "1.2.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-mf9w-mj56-hr94 : set_key jamais appelé"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2025-62727",
+    "ghsa": "GHSA-7f5h-v6xp-fcq8",
+    "severite": "high",
+    "corrige": "0.49.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-7f5h-v6xp-fcq8 : FileResponse jamais employée"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48818",
+    "ghsa": "GHSA-wqp7-x3pw-xc5r",
+    "severite": "high",
+    "corrige": "1.1.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-wqp7-x3pw-xc5r : StaticFiles jamais monté, et le serveur est sous Linux"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-54283",
+    "ghsa": "GHSA-82w8-qh3p-5jfq",
+    "severite": "high",
+    "corrige": "1.3.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-82w8-qh3p-5jfq : formulaire urlencodé seulement sur le flux OAuth, plafonné à 16 Ko avant la route (OAuthBodyLimitMiddleware, D245)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2025-54121",
+    "ghsa": "GHSA-2c2j-9gv5-cj73",
+    "severite": "medium",
+    "corrige": "0.47.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, atteignable",
+    "raison": "R141 GHSA-2c2j-9gv5-cj73 : UploadFile sur l'import de transactions (routes/portfolio.py), derrière la clé publique : un gros fichier bloque la boucle"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48710",
+    "ghsa": "GHSA-86qp-5c8j-p5mr",
+    "severite": "medium",
+    "corrige": "1.0.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, atteignable",
+    "raison": "R141 GHSA-86qp-5c8j-p5mr : la garde de la clé (middleware.py) et la garde propriétaire (owner_access.py) décident sur request.url.path : mesuré hors réseau, un Host « …/health? » fait passer une route protégée (401 -> 200)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48817",
+    "ghsa": "GHSA-x746-7m8f-x49c",
+    "severite": "medium",
+    "corrige": "1.1.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-x746-7m8f-x49c : HTTPEndpoint jamais employé"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-54282",
+    "ghsa": "GHSA-jp82-jpqv-5vv3",
+    "severite": "low",
+    "corrige": "1.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jp82-jpqv-5vv3 : request.url.hostname / netloc jamais lus"
+   }
+  ]
+ },
+ "B_venv": {
+  "total": 61,
+  "par_provenance": {
+   "déjà vue": 52,
+   "neuve": 9
+  },
+  "par_case": {
+   "dans l'image, non atteinte": 58,
+   "dans l'image, atteignable": 3
+  },
+  "par_severite": {
+   "low": 27,
+   "high": 16,
+   "medium": 16,
+   "critical": 2
+  },
+  "par_paquet": {
+   "filelock": 30,
+   "mcp": 8,
+   "starlette": 7,
+   "orjson": 4,
+   "setuptools": 3,
+   "urllib3": 3,
+   "msgpack": 2,
+   "certifi": 1,
+   "curl-cffi": 1,
+   "pypdf": 1,
+   "python-dotenv": 1
+  },
+  "detections": [
+   {
+    "paquet": "certifi",
+    "version": "2026.6.17",
+    "id": "CVE-2026-144304",
+    "ghsa": "GHSA-6q48-6c7w-9gw2",
+    "severite": "critical",
+    "corrige": "2026.10.18",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "curl-cffi",
+    "version": "0.7.4",
+    "id": "CVE-2026-33752",
+    "ghsa": "GHSA-qw2m-4pqf-rmpp",
+    "severite": "high",
+    "corrige": "0.15.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qw2m-4pqf-rmpp : l'avis vise une URL fournie par un tiers ; app/ n'appelle curl_cffi que sur les adresses de ses sources, écrites dans le dépôt"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144334",
+    "ghsa": "GHSA-fmp2-7mgr-gp5h",
+    "severite": "medium",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-fmp2-7mgr-gp5h : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144335",
+    "ghsa": "GHSA-cx2x-xp53-fq3w",
+    "severite": "medium",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-cx2x-xp53-fq3w : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144340",
+    "ghsa": "GHSA-c7vg-7rqj-fjhq",
+    "severite": "medium",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-c7vg-7rqj-fjhq : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144349",
+    "ghsa": "GHSA-jcf5-mpj4-xfg8",
+    "severite": "medium",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jcf5-mpj4-xfg8 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144395",
+    "ghsa": "GHSA-22wc-j8c9-7gxg",
+    "severite": "medium",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-22wc-j8c9-7gxg : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144333",
+    "ghsa": "GHSA-f65c-c2qh-wf3m",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-f65c-c2qh-wf3m : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144336",
+    "ghsa": "GHSA-qg3h-xpfc-449f",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qg3h-xpfc-449f : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144338",
+    "ghsa": "GHSA-5qxg-3g64-7g62",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-5qxg-3g64-7g62 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144339",
+    "ghsa": "GHSA-57mc-wxv7-332q",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-57mc-wxv7-332q : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144342",
+    "ghsa": "GHSA-jcqr-c9r9-vgjh",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jcqr-c9r9-vgjh : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144350",
+    "ghsa": "GHSA-gvhc-qmqx-22pq",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-gvhc-qmqx-22pq : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144351",
+    "ghsa": "GHSA-69rv-9gxw-r2jh",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-69rv-9gxw-r2jh : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144352",
+    "ghsa": "GHSA-v72p-9mx4-gh3c",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-v72p-9mx4-gh3c : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144353",
+    "ghsa": "GHSA-hjx8-83j4-9x3q",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-hjx8-83j4-9x3q : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144381",
+    "ghsa": "GHSA-gqj6-5294-r46r",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-gqj6-5294-r46r : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144382",
+    "ghsa": "GHSA-7mx6-8qvh-pvc4",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-7mx6-8qvh-pvc4 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144383",
+    "ghsa": "GHSA-8gxc-gmm5-cjc4",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-8gxc-gmm5-cjc4 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144384",
+    "ghsa": "GHSA-h4mc-mqxc-5vrm",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-h4mc-mqxc-5vrm : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144385",
+    "ghsa": "GHSA-vggp-mrgc-7g8j",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-vggp-mrgc-7g8j : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144386",
+    "ghsa": "GHSA-x3f4-g3q6-f985",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-x3f4-g3q6-f985 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144387",
+    "ghsa": "GHSA-j77v-qg7h-37qr",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-j77v-qg7h-37qr : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144388",
+    "ghsa": "GHSA-8f2v-28m2-26xx",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-8f2v-28m2-26xx : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144389",
+    "ghsa": "GHSA-6hxh-7x44-pwfg",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-6hxh-7x44-pwfg : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144391",
+    "ghsa": "GHSA-q5j8-xrw5-8mhf",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-q5j8-xrw5-8mhf : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144392",
+    "ghsa": "GHSA-f37p-fqrx-f498",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-f37p-fqrx-f498 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144393",
+    "ghsa": "GHSA-jw9g-h6rh-jp8v",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jw9g-h6rh-jp8v : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144394",
+    "ghsa": "GHSA-fff3-xpx8-wvvv",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-fff3-xpx8-wvvv : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144403",
+    "ghsa": "GHSA-6w8w-m5rc-xhvp",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-6w8w-m5rc-xhvp : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144404",
+    "ghsa": "GHSA-qhq2-c99f-cqjv",
+    "severite": "low",
+    "corrige": "4.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qhq2-c99f-cqjv : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "id": "CVE-2026-144405",
+    "ghsa": "GHSA-386w-3w6q-9c53",
+    "severite": "low",
+    "corrige": "4.2.12",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-386w-3w6q-9c53 : app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2025-66416",
+    "ghsa": "GHSA-9h52-p55h-vw2f",
+    "severite": "high",
+    "corrige": "1.23.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-9h52-p55h-vw2f : protection contre le rebinding DNS posée (mcp_server.py, TransportSecuritySettings, D254)"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-115563",
+    "ghsa": "GHSA-qx49-fqc8-xw99",
+    "severite": "high",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-qx49-fqc8-xw99 : client OAuth MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-52869",
+    "ghsa": "GHSA-jpw9-pfvf-9f58",
+    "severite": "high",
+    "corrige": "1.27.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jpw9-pfvf-9f58 : stateless_http=True : aucune session à détourner"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-59950",
+    "ghsa": "GHSA-vj7q-gjh5-988w",
+    "severite": "high",
+    "corrige": "1.28.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-vj7q-gjh5-988w : transport WebSocket jamais monté"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116684",
+    "ghsa": "GHSA-w4fh-qvv9-3v23",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-w4fh-qvv9-3v23 : AuthSettings / token_verifier du SDK non employés : le jeton est vérifié par app/services/oauth_provider.py"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116685",
+    "ghsa": "GHSA-5h93-6whr-6q8j",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-5h93-6whr-6q8j : client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-116686",
+    "ghsa": "GHSA-rwrf-2pqf-9j8j",
+    "severite": "medium",
+    "corrige": "2.2.0, 1.30.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-rwrf-2pqf-9j8j : client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "id": "CVE-2026-59951",
+    "ghsa": "GHSA-84m7-p3x7-pcfv",
+    "severite": "medium",
+    "corrige": "1.30.0, 2.2.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-84m7-p3x7-pcfv : stateless_http=True : aucune session accumulée"
+   },
+   {
+    "paquet": "msgpack",
+    "version": "1.1.2",
+    "id": "CVE-2026-114613",
+    "ghsa": "GHSA-j586-36cw-2gc2",
+    "severite": "high",
+    "corrige": "1.2.3",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "msgpack",
+    "version": "1.1.2",
+    "id": "GHSA-6v7p-g79w-8964",
+    "ghsa": null,
+    "severite": "high",
+    "corrige": "1.2.1",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-120506",
+    "ghsa": "GHSA-x24x-6cph-g679",
+    "severite": "critical",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-x24x-6cph-g679 : vise orjson.dumps ; personne ne l'appelle dans l'image (edgartools et curl_cffi n'emploient que loads, ORJSONResponse jamais utilisée)"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111182",
+    "ghsa": "GHSA-8w9h-qcf8-jg86",
+    "severite": "high",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-8w9h-qcf8-jg86 : orjson.loads ne lit que les réponses des sources (SEC, Yahoo), jamais une requête entrante ; aucun champ d'autorisation n'y est lu"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111186",
+    "ghsa": "GHSA-gxwc-9pfr-x84p",
+    "severite": "high",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-gxwc-9pfr-x84p : vise orjson.dumps, jamais appelé dans l'image"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "id": "CVE-2026-111189",
+    "ghsa": "GHSA-xx49-6mph-j9xm",
+    "severite": "medium",
+    "corrige": null,
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-xx49-6mph-j9xm : exige un memoryview libéré passé à loads : aucun appel de ce type"
+   },
+   {
+    "paquet": "pypdf",
+    "version": "7.1.0",
+    "id": "CVE-2026-150312",
+    "ghsa": "GHSA-vxwm-8m4v-3m2w",
+    "severite": "high",
+    "corrige": "7.2.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, atteignable",
+    "raison": "R141 GHSA-vxwm-8m4v-3m2w : app/services/exclusion_sources.parse_ohchr extrait le texte du PDF de l'ONU ; un PDF piégé ferait gonfler la mémoire du cron, pas du serveur"
+   },
+   {
+    "paquet": "python-dotenv",
+    "version": "1.0.1",
+    "id": "CVE-2026-28684",
+    "ghsa": "GHSA-mf9w-mj56-hr94",
+    "severite": "medium",
+    "corrige": "1.2.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-mf9w-mj56-hr94 : set_key jamais appelé"
+   },
+   {
+    "paquet": "setuptools",
+    "version": "70.3.0",
+    "id": "CVE-2025-47273",
+    "ghsa": "GHSA-5rjg-fvgr-3xxf",
+    "severite": "high",
+    "corrige": "78.1.1",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "setuptools",
+    "version": "70.3.0",
+    "id": "CVE-2026-59890",
+    "ghsa": "GHSA-h35f-9h28-mq5c",
+    "severite": "medium",
+    "corrige": "83.0.0",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "setuptools",
+    "version": "70.3.0",
+    "id": "GHSA-xmj3-9gf7-h52w",
+    "ghsa": null,
+    "severite": "low",
+    "corrige": "84.1.0",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2025-62727",
+    "ghsa": "GHSA-7f5h-v6xp-fcq8",
+    "severite": "high",
+    "corrige": "0.49.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-7f5h-v6xp-fcq8 : FileResponse jamais employée"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48818",
+    "ghsa": "GHSA-wqp7-x3pw-xc5r",
+    "severite": "high",
+    "corrige": "1.1.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-wqp7-x3pw-xc5r : StaticFiles jamais monté, et le serveur est sous Linux"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-54283",
+    "ghsa": "GHSA-82w8-qh3p-5jfq",
+    "severite": "high",
+    "corrige": "1.3.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-82w8-qh3p-5jfq : formulaire urlencodé seulement sur le flux OAuth, plafonné à 16 Ko avant la route (OAuthBodyLimitMiddleware, D245)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2025-54121",
+    "ghsa": "GHSA-2c2j-9gv5-cj73",
+    "severite": "medium",
+    "corrige": "0.47.2",
+    "provenance": "déjà vue",
+    "case": "dans l'image, atteignable",
+    "raison": "R141 GHSA-2c2j-9gv5-cj73 : UploadFile sur l'import de transactions (routes/portfolio.py), derrière la clé publique : un gros fichier bloque la boucle"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48710",
+    "ghsa": "GHSA-86qp-5c8j-p5mr",
+    "severite": "medium",
+    "corrige": "1.0.1",
+    "provenance": "déjà vue",
+    "case": "dans l'image, atteignable",
+    "raison": "R141 GHSA-86qp-5c8j-p5mr : la garde de la clé (middleware.py) et la garde propriétaire (owner_access.py) décident sur request.url.path : mesuré hors réseau, un Host « …/health? » fait passer une route protégée (401 -> 200)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-48817",
+    "ghsa": "GHSA-x746-7m8f-x49c",
+    "severite": "medium",
+    "corrige": "1.1.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-x746-7m8f-x49c : HTTPEndpoint jamais employé"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "id": "CVE-2026-54282",
+    "ghsa": "GHSA-jp82-jpqv-5vv3",
+    "severite": "low",
+    "corrige": "1.3.0",
+    "provenance": "déjà vue",
+    "case": "dans l'image, non atteinte",
+    "raison": "R141 GHSA-jp82-jpqv-5vv3 : request.url.hostname / netloc jamais lus"
+   },
+   {
+    "paquet": "urllib3",
+    "version": "2.7.0",
+    "id": "CVE-2026-97687",
+    "ghsa": "GHSA-8988-9cw3-xx77",
+    "severite": "high",
+    "corrige": "2.8.0",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "urllib3",
+    "version": "2.7.0",
+    "id": "CVE-2026-97689",
+    "ghsa": "GHSA-vxq7-64xx-v4gw",
+    "severite": "high",
+    "corrige": "2.8.0",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   },
+   {
+    "paquet": "urllib3",
+    "version": "2.7.0",
+    "id": "CVE-2026-97688",
+    "ghsa": "GHSA-gh4c-6fx4-qh6g",
+    "severite": "medium",
+    "corrige": "2.8.0",
+    "provenance": "neuve",
+    "case": "dans l'image, non atteinte",
+    "raison": "copie interne de pip (pip/_vendor/vendor.txt), jamais importée par app/ ni chargée par le serveur ; les paquets du back ont leur propre version, plus récente"
+   }
+  ]
+ },
+ "C_config": {
+  "detections": 0
+ },
+ "r141_non_vus_par_trivy": {},
+ "seulement_venv": [
+  [
+   "certifi",
+   "GHSA-6q48-6c7w-9gw2"
+  ],
+  [
+   "filelock",
+   "GHSA-22wc-j8c9-7gxg"
+  ],
+  [
+   "filelock",
+   "GHSA-386w-3w6q-9c53"
+  ],
+  [
+   "filelock",
+   "GHSA-57mc-wxv7-332q"
+  ],
+  [
+   "filelock",
+   "GHSA-5qxg-3g64-7g62"
+  ],
+  [
+   "filelock",
+   "GHSA-69rv-9gxw-r2jh"
+  ],
+  [
+   "filelock",
+   "GHSA-6hxh-7x44-pwfg"
+  ],
+  [
+   "filelock",
+   "GHSA-6w8w-m5rc-xhvp"
+  ],
+  [
+   "filelock",
+   "GHSA-7mx6-8qvh-pvc4"
+  ],
+  [
+   "filelock",
+   "GHSA-8f2v-28m2-26xx"
+  ],
+  [
+   "filelock",
+   "GHSA-8gxc-gmm5-cjc4"
+  ],
+  [
+   "filelock",
+   "GHSA-c7vg-7rqj-fjhq"
+  ],
+  [
+   "filelock",
+   "GHSA-cx2x-xp53-fq3w"
+  ],
+  [
+   "filelock",
+   "GHSA-f37p-fqrx-f498"
+  ],
+  [
+   "filelock",
+   "GHSA-f65c-c2qh-wf3m"
+  ],
+  [
+   "filelock",
+   "GHSA-fff3-xpx8-wvvv"
+  ],
+  [
+   "filelock",
+   "GHSA-fmp2-7mgr-gp5h"
+  ],
+  [
+   "filelock",
+   "GHSA-gqj6-5294-r46r"
+  ],
+  [
+   "filelock",
+   "GHSA-gvhc-qmqx-22pq"
+  ],
+  [
+   "filelock",
+   "GHSA-h4mc-mqxc-5vrm"
+  ],
+  [
+   "filelock",
+   "GHSA-hjx8-83j4-9x3q"
+  ],
+  [
+   "filelock",
+   "GHSA-j77v-qg7h-37qr"
+  ],
+  [
+   "filelock",
+   "GHSA-jcf5-mpj4-xfg8"
+  ],
+  [
+   "filelock",
+   "GHSA-jcqr-c9r9-vgjh"
+  ],
+  [
+   "filelock",
+   "GHSA-jw9g-h6rh-jp8v"
+  ],
+  [
+   "filelock",
+   "GHSA-q5j8-xrw5-8mhf"
+  ],
+  [
+   "filelock",
+   "GHSA-qg3h-xpfc-449f"
+  ],
+  [
+   "filelock",
+   "GHSA-qhq2-c99f-cqjv"
+  ],
+  [
+   "filelock",
+   "GHSA-v72p-9mx4-gh3c"
+  ],
+  [
+   "filelock",
+   "GHSA-vggp-mrgc-7g8j"
+  ],
+  [
+   "filelock",
+   "GHSA-x3f4-g3q6-f985"
+  ],
+  [
+   "msgpack",
+   "GHSA-6v7p-g79w-8964"
+  ],
+  [
+   "msgpack",
+   "GHSA-j586-36cw-2gc2"
+  ],
+  [
+   "pypdf",
+   "GHSA-vxwm-8m4v-3m2w"
+  ],
+  [
+   "setuptools",
+   "GHSA-5rjg-fvgr-3xxf"
+  ],
+  [
+   "setuptools",
+   "GHSA-h35f-9h28-mq5c"
+  ],
+  [
+   "setuptools",
+   "GHSA-xmj3-9gf7-h52w"
+  ],
+  [
+   "urllib3",
+   "GHSA-8988-9cw3-xx77"
+  ],
+  [
+   "urllib3",
+   "GHSA-gh4c-6fx4-qh6g"
+  ],
+  [
+   "urllib3",
+   "GHSA-vxq7-64xx-v4gw"
+  ]
+ ],
+ "seulement_image": [],
+ "ecarts_de_version": {
+  "annotated-types": {
+   "image": "0.9.0",
+   "venv": "0.8.0"
+  },
+  "anyio": {
+   "image": "4.17.0",
+   "venv": "4.16.0"
+  },
+  "certifi": {
+   "image": "2026.11.20",
+   "venv": "2026.10.23"
+  },
+  "charset-normalizer": {
+   "image": "3.5.3",
+   "venv": "3.5.2"
+  },
+  "filelock": {
+   "image": "4.7.0",
+   "venv": "4.2.10"
+  },
+  "httpxthrottlecache": {
+   "image": "0.7.1",
+   "venv": "0.7.0"
+  },
+  "idna": {
+   "image": "3.22",
+   "venv": "3.20"
+  },
+  "lxml": {
+   "image": "6.2.1",
+   "venv": "6.1.3"
+  },
+  "markdown-it-py": {
+   "image": "4.4.0",
+   "venv": "4.3.0"
+  },
+  "packaging": {
+   "image": "26.4",
+   "venv": "26.3"
+  },
+  "peewee": {
+   "image": "4.5.5",
+   "venv": "4.5.3"
+  },
+  "platformdirs": {
+   "image": "4.16.0",
+   "venv": "4.14.5"
+  },
+  "protobuf": {
+   "image": "7.37.1",
+   "venv": "7.36.2"
+  },
+  "pyarrow": {
+   "image": "27.0.0",
+   "venv": "26.0.1"
+  },
+  "pygments": {
+   "image": "2.21.1",
+   "venv": "2.21.0"
+  },
+  "pypdf": {
+   "image": "7.4.2",
+   "venv": "7.1.0"
+  },
+  "pyrate-limiter": {
+   "image": "4.6.0",
+   "venv": "4.5.1"
+  },
+  "python-multipart": {
+   "image": "0.0.37",
+   "venv": "0.0.33"
+  },
+  "pyyaml": {
+   "image": "6.0.5",
+   "venv": "6.0.3"
+  },
+  "rapidfuzz": {
+   "image": "4.0.1",
+   "venv": "3.14.6"
+  },
+  "rpds-py": {
+   "image": "2026.12.2",
+   "venv": "2026.9.1"
+  },
+  "soupsieve": {
+   "image": "4.1.6",
+   "venv": "4.1.1"
+  },
+  "sqlalchemy": {
+   "image": "2.1.10",
+   "venv": "2.1.8"
+  },
+  "tqdm": {
+   "image": "4.70.2",
+   "venv": "4.70.1"
+  },
+  "urllib3": {
+   "image": "2.8.1",
+   "venv": "2.8.0"
+  },
+  "uvloop": {
+   "image": "0.24.0",
+   "venv": null
+  }
+ },
+ "critiques_image": [
+  {
+   "paquet": "orjson",
+   "version": "3.13.0",
+   "avis": "GHSA-x24x-6cph-g679",
+   "corrige": null,
+   "case": "dans l'image, non atteinte"
+  }
+ ],
+ "neuves_atteignables": [],
+ "sans_case": 0
+}

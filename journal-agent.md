@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~09:40 Paris — pilote local (Sonnet) : la file complétée, R143, PR back #1554
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse, `#1516` déjà traité. Aucune `F…` ouverte.
+- **Constat** : les seules lignes `PRÊT` (R85, R119-3) demandent `railway`, absent ici ; R119-4, R120 à R123, R121-3 en dépendent.
+- **Fait** : la file est complétée avec R143 (P3-3, complexité et doublons, `radon` et `jscpd`, lecture seule). PR `#1554`, CI verte (`etat` succès, `pytest` ignoré : documents seuls). Pas fusionnée (le pilote s'en charge).
+- **Au réveil suivant** : prendre R143.
+
 ## 2026-12-31 ~10:00 Paris — pilote local (Sonnet) : R142, les branches mortes, PR back #1553
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse, `#1516` déjà traité. Aucune `F…` `PRÊT` : R142.

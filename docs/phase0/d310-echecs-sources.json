@@ -1,0 +1,289 @@
+{
+  "measured_at": "2026-12-31T16:35:27+00:00",
+  "criteria": {
+    "C1_single_site_per_module": true,
+    "C2_keys_bounded": true,
+    "C3_single_process": true,
+    "C4_watchdog_window": false,
+    "C5_transport_keeps_env_proxy": false
+  },
+  "M1_clients": {
+    "httpx_modules": 24,
+    "httpx_constructions": {
+      "app/services/bis.py": 1,
+      "app/services/bundesbank.py": 1,
+      "app/services/cftc.py": 1,
+      "app/services/ecb.py": 1,
+      "app/services/edgar.py": 1,
+      "app/services/eia.py": 1,
+      "app/services/esef_client.py": 1,
+      "app/services/eurostat.py": 1,
+      "app/services/finnhub.py": 1,
+      "app/services/finra.py": 1,
+      "app/services/fmp.py": 1,
+      "app/services/fomc.py": 1,
+      "app/services/fred.py": 1,
+      "app/services/gpr.py": 1,
+      "app/services/industry_recessions.py": 1,
+      "app/services/multpl.py": 1,
+      "app/services/nyfed.py": 1,
+      "app/services/ofr.py": 1,
+      "app/services/portwatch.py": 1,
+      "app/services/research_signals.py": 1,
+      "app/services/short_positions_intl.py": 1,
+      "app/services/treasury.py": 1,
+      "app/services/twelvedata.py": 1,
+      "app/services/worldbank.py": 1
+    },
+    "single_site_per_module": true,
+    "outside_httpx": {
+      "curl_cffi": [
+        "app/config.py",
+        "app/main.py",
+        "app/services/atlantafed.py",
+        "app/services/cboe.py",
+        "app/services/fx.py",
+        "app/services/yahoo_discovery.py",
+        "app/services/yahoo_splits.py",
+        "app/services/yfinance_service.py"
+      ],
+      "yfinance": [
+        "app/services/fx.py",
+        "app/services/yahoo_discovery.py",
+        "app/services/yahoo_global_screener.py",
+        "app/services/yfinance_service.py"
+      ],
+      "edgartools": [
+        "app/services/edgar.py"
+      ],
+      "urllib": [
+        "app/services/b3_listed.py"
+      ]
+    }
+  },
+  "M2_hosts": {
+    "hosts_per_module": {
+      "app/services/bis.py": [
+        "data.bis.org"
+      ],
+      "app/services/bundesbank.py": [],
+      "app/services/cftc.py": [],
+      "app/services/ecb.py": [
+        "data-api.ecb.europa.eu",
+        "data.ecb.europa.eu"
+      ],
+      "app/services/edgar.py": [],
+      "app/services/eia.py": [
+        "www.eia.gov"
+      ],
+      "app/services/esef_client.py": [],
+      "app/services/eurostat.py": [
+        "ec.europa.eu"
+      ],
+      "app/services/finnhub.py": [
+        "finnhub.io"
+      ],
+      "app/services/finra.py": [],
+      "app/services/fmp.py": [],
+      "app/services/fomc.py": [],
+      "app/services/fred.py": [
+        "api.stlouisfed.org"
+      ],
+      "app/services/gpr.py": [],
+      "app/services/industry_recessions.py": [],
+      "app/services/multpl.py": [
+        "github.com"
+      ],
+      "app/services/nyfed.py": [],
+      "app/services/ofr.py": [],
+      "app/services/portwatch.py": [
+        "www.imf.org"
+      ],
+      "app/services/research_signals.py": [
+        "huggingface.co"
+      ],
+      "app/services/short_positions_intl.py": [
+        "www.fca.org.uk",
+        "www.finanstilsynet.dk"
+      ],
+      "app/services/treasury.py": [],
+      "app/services/twelvedata.py": [
+        "api.twelvedata.com"
+      ],
+      "app/services/worldbank.py": []
+    },
+    "distinct_hosts_in_literals": 13,
+    "hosts": [
+      "api.stlouisfed.org",
+      "api.twelvedata.com",
+      "data-api.ecb.europa.eu",
+      "data.bis.org",
+      "data.ecb.europa.eu",
+      "ec.europa.eu",
+      "finnhub.io",
+      "github.com",
+      "huggingface.co",
+      "www.eia.gov",
+      "www.fca.org.uk",
+      "www.finanstilsynet.dk",
+      "www.imf.org"
+    ],
+    "is_lower_bound": true
+  },
+  "M3_routers": {
+    "call_sites": {
+      "app/routes/estimate_revisions.py": 1,
+      "app/routes/halal.py": 1,
+      "app/routes/markets.py": 1,
+      "app/routes/ticker.py": 2,
+      "app/services/watchlist.py": 1,
+      "app/services/watchlist_calendar.py": 1,
+      "app/services/watchlist_chart.py": 1,
+      "app/services/watchlist_metrics.py": 1
+    },
+    "call_sites_total": 9,
+    "route_files": 31,
+    "route_files_through_a_router": 4
+  },
+  "M4_health_sources": {
+    "named_by_health": [
+      "fmp",
+      "yfinance",
+      "finnhub",
+      "fred",
+      "twelvedata",
+      "ecb",
+      "eia"
+    ],
+    "count": 7,
+    "httpx_modules": 24,
+    "failure_counter_served": false
+  },
+  "M5_deep_probe": {
+    "frozen_at": "2026-12-31T16:33:48.272953+00:00",
+    "checks": {
+      "fmp": {
+        "ok": true,
+        "latency_ms": 344.6
+      },
+      "yfinance": {
+        "ok": true,
+        "latency_ms": 2.5
+      },
+      "finnhub": {
+        "ok": true,
+        "latency_ms": 130.7
+      },
+      "fred": {
+        "ok": true,
+        "latency_ms": 256
+      },
+      "twelvedata": {
+        "ok": true,
+        "latency_ms": 215.8
+      },
+      "ecb": {
+        "ok": true,
+        "latency_ms": 4333
+      },
+      "eia": {
+        "ok": true,
+        "latency_ms": 1
+      }
+    },
+    "answered_under_ms": 20.0,
+    "probably_cached": {
+      "yfinance": 2.5,
+      "eia": 1
+    },
+    "symbol_hardcoded": "AAPL"
+  },
+  "M6_process": {
+    "web": "web: uvicorn app.main:app --host 0.0.0.0 --port $PORT --forwarded-allow-ips=\"*\"",
+    "workers_flag": false
+  },
+  "M7_watchdog_window": {
+    "days": 14,
+    "main_commits": 363,
+    "commits_per_day": {
+      "2026-12-16": 5,
+      "2026-12-17": 17,
+      "2026-12-18": 29,
+      "2026-12-19": 28,
+      "2026-12-20": 33,
+      "2026-12-21": 16,
+      "2026-12-25": 52,
+      "2026-12-26": 11,
+      "2026-12-27": 35,
+      "2026-12-28": 47,
+      "2026-12-29": 30,
+      "2026-12-30": 36,
+      "2026-12-31": 24
+    },
+    "windows": [
+      {
+        "watchdog_at": "2026-12-30T06:00:00+00:00",
+        "hours_since_last_deploy": 0.32
+      },
+      {
+        "watchdog_at": "2026-12-29T06:00:00+00:00",
+        "hours_since_last_deploy": 0.6
+      },
+      {
+        "watchdog_at": "2026-12-28T06:00:00+00:00",
+        "hours_since_last_deploy": 0.17
+      },
+      {
+        "watchdog_at": "2026-12-27T06:00:00+00:00",
+        "hours_since_last_deploy": 0.1
+      },
+      {
+        "watchdog_at": "2026-12-26T06:00:00+00:00",
+        "hours_since_last_deploy": 6.73
+      },
+      {
+        "watchdog_at": "2026-12-25T06:00:00+00:00",
+        "hours_since_last_deploy": 90.85
+      },
+      {
+        "watchdog_at": "2026-12-24T06:00:00+00:00",
+        "hours_since_last_deploy": 66.85
+      },
+      {
+        "watchdog_at": "2026-12-23T06:00:00+00:00",
+        "hours_since_last_deploy": 42.85
+      },
+      {
+        "watchdog_at": "2026-12-22T06:00:00+00:00",
+        "hours_since_last_deploy": 18.85
+      },
+      {
+        "watchdog_at": "2026-12-21T06:00:00+00:00",
+        "hours_since_last_deploy": 2.31
+      },
+      {
+        "watchdog_at": "2026-12-20T06:00:00+00:00",
+        "hours_since_last_deploy": 0.18
+      },
+      {
+        "watchdog_at": "2026-12-19T06:00:00+00:00",
+        "hours_since_last_deploy": 0.51
+      },
+      {
+        "watchdog_at": "2026-12-18T06:00:00+00:00",
+        "hours_since_last_deploy": 0.99
+      },
+      {
+        "watchdog_at": "2026-12-17T06:00:00+00:00",
+        "hours_since_last_deploy": 0.09
+      }
+    ],
+    "median_window_hours": 0.79,
+    "windows_under_min": 10
+  },
+  "M8_proxy": {
+    "httpx_version": "0.28.1",
+    "default_client_uses_env_proxy": true,
+    "explicit_transport_uses_env_proxy": false
+  }
+}

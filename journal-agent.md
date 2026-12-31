@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~19:00 Paris — pilote local (Opus) : D310-3, la sonde profonde de `/health` n'est plus servie par le cache, PR back #1572
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée D310-1 (back), aucune `F…` `PRÊT` ; D310-2 attend une semaine de D310-1 : D310-3.
+- **D310-1 relue au MCP** : `source_calls` servi en production (`since` 17:30 UTC), compte juste.
+- **Mesuré en production avant correctif** : 4 « ok » sur 7 depuis le cache (fred 3,7 ms, ecb 0,5, eia 2,3, yfinance 1,3) ; le compteur de D310-1 le confirme : 1 appel fmp/finnhub/twelvedata, aucun fred/ecb/eia. Dans le code, les 7 sondes lisaient un cache.
+- **Fait** : chaque sonde saute la lecture du cache, garde l'écriture. Banc vrais clients + cache périmé + source en panne : 7 `ok: true` avant, 7 `ok: false` après. 587 tests locaux verts, CI verte, non fusionnée (pilote).
+- **Au prochain réveil** : relire `health deep=true` puis `health` (fred/ecb/eia à 1 appel). D310-2 après une semaine de comptes ; sinon compléter la file.
+
 ## 2026-12-31 ~18:30 Paris — pilote local (Opus) : D310-1, `/health` compte requêtes et échecs des 24 sources, PR back #1571
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée D310-0 (back), aucune `F…` en attente : D310-1.

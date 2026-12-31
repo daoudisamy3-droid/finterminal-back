@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~11:00 Paris — pilote local (Opus) : R143, complexité et doublons, PR back #1555
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` et `#1516` sans réponse neuve. Aucune `F…` `PRÊT` : R143.
+- **Mesuré** (critères poussés avant, `af0ae12e`) : radon, 21 532 fonctions, 527 à relire dans `app/` ; les dix plus complexes toutes couvertes (suite sous coverage, 14 201 tests, 46 min) ; 7 des 527 jamais atteintes sur le poste. jscpd (50 lignes) : 10 doublons, 1 seul dans le code servi (ForexTable / IndicesTable).
+- **Trouvé en vérifiant** : méthodes comptées deux fois, jscpd saute en silence les fichiers > 1 000 lignes, un doublon à position inversée ; épinglés par `tests/test_complexite.py`. Doctrine : couverture en `COVERAGE_CORE=sysmon`, 238 tests Postgres sautés sur le poste.
+- **Rien modifié.** PR à fusionner par le pilote.
+- **Suite** : l'audit qualité P3 est fini ; seules R85 et R119-3 (Railway) restent `PRÊT` : compléter la file depuis « Reste à faire » ou attendre Railway.
+
 ## 2026-12-31 ~09:40 Paris — pilote local (Sonnet) : la file complétée, R143, PR back #1554
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse, `#1516` déjà traité. Aucune `F…` ouverte.

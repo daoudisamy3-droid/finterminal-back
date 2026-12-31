@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~18:30 Paris — pilote local (Opus) : D310-1, `/health` compte requêtes et échecs des 24 sources, PR back #1571
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée D310-0 (back), aucune `F…` en attente : D310-1.
+- **Fait** : `app/services/source_calls.py`, posé autour des 24 `httpx.AsyncClient(` (le transport choisi par httpx, proxy compris) ; bloc `source_calls` de `/health` (calls, failures, rate_limited, dernière panne datée et nommée, `since`, `null` sans appel, `not_counted` pour yfinance/curl_cffi/edgartools/urllib). Un test rougit si un client httpx de `app/services/` échappe au compteur.
+- **Vérifié** : vrai `EcbClient` depuis le poste, un 200 et un 400 → 2 requêtes, 0 échec. Tests des 24 clients, `/health`, MCP, inventaire en local ; la suite complète est laissée à la CI (plus d'une heure sur le poste).
+- **Limite** : en mémoire, remis à zéro à chaque fusion ; aucune alerte avant D310-2.
+- **Au prochain réveil** : relire `source_calls` au MCP `health` après déploiement ; puis D310-3 (D310-2 attend une semaine de D310-1 en production pour son seuil).
+
 ## 2026-12-31 ~17:45 Paris — pilote local (Opus) : D310-0, Phase 0 des échecs de sources, PR back #1570
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée F189 (front), aucune `F…` `PRÊT` : D310.

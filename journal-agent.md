@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~11:40 Paris — pilote local (Sonnet) : la file complétée, PR back #1556
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse (reste ouvert), `#1516` : « oui » déjà traité par `#1518`, deux blocs attendent encore.
+- **Constat** : plus aucune ligne `PRÊT` faisable sans Railway (R85, R119-3 ; les autres suivent R119-3) ; « Reste à faire » vide.
+- **Fait** : R144 (P3-4, sept routes sans écran, un ticket à Daoudi), R145 (P2-2, Trivy), R146 (P2-3, ZAP passif en local) ajoutées en `PRÊT` ; `lots_total` 700 → 703, `--check` d'accord. CI : `etat` vert, `pytest` sauté (docs seules).
+- **Prochain réveil** : après fusion de `#1556`, prendre R144 (lecture seule).
+
 ## 2026-12-31 ~11:00 Paris — pilote local (Opus) : R143, complexité et doublons, PR back #1555
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` et `#1516` sans réponse neuve. Aucune `F…` `PRÊT` : R143.

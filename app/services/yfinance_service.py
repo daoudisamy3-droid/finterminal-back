@@ -501,6 +501,18 @@ class _SessionMesuree(curl_requests.Session):
         return super().post(*args, **kwargs)
 
 
+def session_yahoo(impersonate: str) -> _SessionMesuree:
+    """La session à passer à yfinance HORS de ce service (D308).
+
+    `YfData` est un singleton et chaque `yf.Ticker(..., session=X)` remplace
+    sa session pour tout le processus. Mesuré le 2026-12-31 (m7 de D304-3b) :
+    après un `Ticker` de `fx.py` sur une `Session` ordinaire, même un `Ticker`
+    du service créé AVANT émettait hors du budget (D252) et sans le drapeau
+    d'abandon (D304-3b). Chaque module garde son empreinte navigateur.
+    """
+    return _SessionMesuree(impersonate=impersonate, limiter=YAHOO_LIMITER)
+
+
 class YFinanceService:
     """Wrapper async pour yfinance."""
 

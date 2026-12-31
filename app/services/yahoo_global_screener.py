@@ -529,9 +529,11 @@ class YahooGlobalScreener:
 
     def _get_session(self) -> Any:
         if self._session is None:
-            from curl_cffi import requests as curl_requests
+            # D308 : la session mesurée, sinon elle remplace celle du service
+            # dans le singleton de yfinance, budget et drapeau d'abandon compris.
+            from app.services.yfinance_service import session_yahoo
 
-            self._session = curl_requests.Session(impersonate="chrome")
+            self._session = session_yahoo("chrome")
         return self._session
 
     async def close(self) -> None:

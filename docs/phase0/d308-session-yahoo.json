@@ -1,0 +1,31 @@
+{
+  "mesure": "D308",
+  "date": "2026-12-31T12:50:46Z",
+  "python": "3.13.15",
+  "m7_session_singleton_sonde_d_avant": {
+    "apres_un_ticker_du_service": "_SessionMesuree",
+    "apres_un_ticker_de_fx": "Session",
+    "ticker_du_service_cree_avant_fx_voit": "Session"
+  },
+  "m8_sessions_des_modules": {
+    "fx": {
+      "session_vue_apres": "_SessionMesuree",
+      "budget_commun": true,
+      "empreinte": "chrome124",
+      "ticker_du_service_cree_avant_voit": "_SessionMesuree"
+    },
+    "yahoo_discovery": {
+      "session_vue_apres": "_SessionMesuree",
+      "budget_commun": true,
+      "empreinte": "chrome",
+      "ticker_du_service_cree_avant_voit": "_SessionMesuree"
+    },
+    "yahoo_global_screener": {
+      "session_vue_apres": "_SessionMesuree",
+      "budget_commun": true,
+      "empreinte": "chrome",
+      "ticker_du_service_cree_avant_voit": "_SessionMesuree"
+    },
+    "critere_toutes_mesurees": true
+  }
+}

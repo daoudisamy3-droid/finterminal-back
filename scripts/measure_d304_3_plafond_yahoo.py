@@ -39,6 +39,15 @@ D304-3b, après le correctif (`--correctif`, ne rejoue que ces deux-là) :
 
     .venv/Scripts/python -m scripts.measure_d304_3_plafond_yahoo --correctif --out docs/phase0/d304-3b-correctif.json
 
+D308, après le correctif des trois modules (`--d308`, hors réseau) :
+
+- `m7_session_singleton` : la sonde d'avant, inchangée (elle crée elle-même
+  une `Session` ordinaire : elle doit toujours voir `Session`, c'est le témoin).
+- `m8_sessions_des_modules` : la même question posée aux VRAIS `fx.py`,
+  `yahoo_discovery.py` et `yahoo_global_screener.py`.
+
+    .venv/Scripts/python -m scripts.measure_d304_3_plafond_yahoo --d308 --out docs/phase0/d308-session-yahoo.json
+
 Sortie 0 quand la mesure a tourné, 1 sur une erreur. Sortie standard en ASCII
 (console cp1252 du poste).
 """
@@ -454,6 +463,54 @@ def m7_session_singleton() -> dict[str, Any]:
     }
 
 
+def m8_sessions_des_modules() -> dict[str, Any]:
+    """D308 : m7 rejoué avec les VRAIS modules, chacun par la porte de
+    yfinance qu'il emprunte (`yf.Ticker` pour le change, `yf.Sector` pour la
+    découverte, `YfData(session=...)` comme `yf.screen` pour le screener — ce
+    dernier émet dès sa construction, d'où l'appel direct). Aucune requête."""
+    import yfinance as yf
+    from yfinance.data import YfData
+
+    from app.services import yfinance_service as yfs
+    from app.services.fx import FXService
+    from app.services.yahoo_discovery import YahooDiscoveryService
+    from app.services.yahoo_global_screener import YahooGlobalScreener
+
+    class _Rien:
+        async def get(self, *a: Any, **k: Any) -> None:
+            return None
+
+    portes = {
+        "fx": lambda: yf.Ticker("EURUSD=X", session=FXService(cache=_Rien()).session),  # type: ignore[arg-type]
+        "yahoo_discovery": lambda: yf.Sector(
+            "technology", session=YahooDiscoveryService(cache=_Rien())._get_session()  # type: ignore[arg-type]  # noqa: SLF001
+        ),
+        "yahoo_global_screener": lambda: YfData(
+            session=YahooGlobalScreener(cache=_Rien())._get_session()  # type: ignore[arg-type]  # noqa: SLF001
+        ),
+    }
+    out: dict[str, Any] = {}
+    for nom, porte in portes.items():
+        service = yfs.YFinanceService.__new__(yfs.YFinanceService)
+        service.session = yfs._SessionMesuree(  # noqa: SLF001
+            impersonate="chrome124", limiter=yfs.YAHOO_LIMITER
+        )
+        avant = yf.Ticker("^GSPC", session=service.session)
+        porte()
+        vue = YfData()._session  # noqa: SLF001
+        out[nom] = {
+            "session_vue_apres": type(vue).__name__,
+            "budget_commun": getattr(vue, "_fin_limiter", None) is yfs.YAHOO_LIMITER,
+            "empreinte": getattr(vue, "impersonate", None),
+            "ticker_du_service_cree_avant_voit": type(avant._data._session).__name__,  # noqa: SLF001
+        }
+    out["critere_toutes_mesurees"] = all(
+        v["session_vue_apres"] == "_SessionMesuree" and v["budget_commun"]
+        for v in out.values()
+    )
+    return out
+
+
 # --------------------------------------------------------------------------
 # m4 — prototype du drapeau d'abandon
 # --------------------------------------------------------------------------
@@ -564,8 +621,24 @@ def main() -> int:
         action="store_true",
         help="D304-3b : ne rejouer que m6 (m3 à travers le correctif du dépôt)",
     )
+    ap.add_argument(
+        "--d308",
+        action="store_true",
+        help="D308 : m7 avec la sonde d'avant, puis m8 avec les vrais modules",
+    )
     args = ap.parse_args()
     try:
+        if args.d308:
+            resultat = {
+                "mesure": "D308",
+                "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "python": sys.version.split()[0],
+                "m7_session_singleton_sonde_d_avant": m7_session_singleton(),
+                "m8_sessions_des_modules": m8_sessions_des_modules(),
+            }
+            args.out.write_text(json.dumps(resultat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            sys.stdout.write(f"ecrit : {args.out}\n")
+            return 0
         if args.correctif:
             resultat = {
                 "mesure": "D304-3b",

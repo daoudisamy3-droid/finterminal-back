@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~12:45 Paris — pilote local (Opus) : D304-3 Phase 0, PR back #1560
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; la dette D304-3 (symptôme du 28/12) passe devant R146.
+- **Mesuré** (hors réseau, boucle locale) : aucune requête Yahoo ne dure 35 min (`curl_cffi` borne la durée totale) ; Yahoo muet, les appels yfinance passent EN SÉRIE sous `YfData._cookie_lock` (6 appels → 12 s pour 12 requêtes d'1 s) ; à l'échelle, 32 symboles Marchés = 1 920 s contre 2 080 s en prod. `/markets/indices` ne passe pas par `_safe_call`.
+- **Piège** : yfinance récrit `session.proxies` ; la 1re version de la sonde a joint le vrai Yahoo (écrit dans la doctrine).
+- **Fait** : D304-3 `LIVRÉ` (Phase 0), D304-3b `PRÊT` (drapeau d'abandon + plafond sur les deux portes). Rien dans `app/`.
+- **Prochain réveil** : D304-3b, puis R146.
+
 ## 2026-12-31 ~12:20 Paris — pilote local (Opus) : R145, Trivy, PR back #1559
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` : R145.

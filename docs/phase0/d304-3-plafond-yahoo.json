@@ -1,0 +1,207 @@
+{
+  "mesure": "D304-3",
+  "date": "2026-12-31T11:19:34Z",
+  "python": "3.13.15",
+  "inventaire": {
+    "sites_total": 48,
+    "sites_sous_wait_for": 0,
+    "par_module": {
+      "app/routes/markets.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/routes/portfolio.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/routes/ticker.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/atlantafed.py": {
+        "sites": 2,
+        "sous_wait_for": 0
+      },
+      "app/services/cboe.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/edgar.py": {
+        "sites": 3,
+        "sous_wait_for": 0
+      },
+      "app/services/fx.py": {
+        "sites": 4,
+        "sous_wait_for": 0
+      },
+      "app/services/gpr.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/industry_recessions.py": {
+        "sites": 2,
+        "sous_wait_for": 0
+      },
+      "app/services/multpl.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/portfolio_service.py": {
+        "sites": 7,
+        "sous_wait_for": 0
+      },
+      "app/services/portfolio_stress.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/risk.py": {
+        "sites": 9,
+        "sous_wait_for": 0
+      },
+      "app/services/worldbank.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/yahoo_discovery.py": {
+        "sites": 8,
+        "sous_wait_for": 0
+      },
+      "app/services/yahoo_global_screener.py": {
+        "sites": 2,
+        "sous_wait_for": 0
+      },
+      "app/services/yahoo_splits.py": {
+        "sites": 1,
+        "sous_wait_for": 0
+      },
+      "app/services/yfinance_service.py": {
+        "sites": 2,
+        "sous_wait_for": 0
+      }
+    },
+    "yfinance_service_sites": [
+      {
+        "module": "app/services/yfinance_service.py",
+        "fonction": "_safe_call",
+        "ligne": 639,
+        "sous_wait_for": false
+      },
+      {
+        "module": "app/services/yfinance_service.py",
+        "fonction": "get_yahoo_quote_enriched",
+        "ligne": 2156,
+        "sous_wait_for": false
+      }
+    ],
+    "yfinance_service_hors_safe_call": 1,
+    "appels_a_safe_call": 3,
+    "modules_qui_importent_yfinance": [
+      "app/services/fx.py",
+      "app/services/yahoo_discovery.py",
+      "app/services/yahoo_global_screener.py",
+      "app/services/yfinance_service.py"
+    ]
+  },
+  "m1_wait_for": {
+    "fils_executeur": 4,
+    "duree_fonction_s": 3.0,
+    "plafond_wait_for_s": 0.5,
+    "expirations": 4,
+    "wait_for_rendu_a_s": 0.52,
+    "fonctions_encore_en_cours": 4,
+    "appel_instantane_suivant_attend_s": 2.49
+  },
+  "m2_curl_timeout": {
+    "timeout_par_defaut_session_s": 30,
+    "muet": {
+      "timeout_demande_s": 2.0,
+      "duree_s": 2.02,
+      "issue": "Timeout"
+    },
+    "goutte_a_goutte": {
+      "timeout_demande_s": 2.0,
+      "duree_s": 2.01,
+      "issue": "Timeout"
+    }
+  },
+  "m3_verrou_yfinance": {
+    "delai_par_requete_s": 1.0,
+    "hotes_demandes_par_yfinance": [
+      "fc.yahoo.com"
+    ],
+    "hotes_joints": [
+      "127.0.0.1"
+    ],
+    "appel_seul": {
+      "fin_s": 2.09,
+      "duree_s": 2.09,
+      "issue": "Timeout",
+      "requetes": 2
+    },
+    "fils_simultanes": 6,
+    "requetes_emises": 12,
+    "fins_triees_s": [
+      7.15,
+      8.17,
+      9.16,
+      10.19,
+      11.2,
+      12.21
+    ],
+    "par_symbole": {
+      "^GSPC": {
+        "fin_s": 7.15,
+        "duree_s": 7.15,
+        "issue": "Timeout"
+      },
+      "^IXIC": {
+        "fin_s": 8.17,
+        "duree_s": 8.17,
+        "issue": "rendu"
+      },
+      "^DJI": {
+        "fin_s": 9.16,
+        "duree_s": 9.16,
+        "issue": "rendu"
+      },
+      "^RUT": {
+        "fin_s": 10.19,
+        "duree_s": 10.18,
+        "issue": "rendu"
+      },
+      "^VIX": {
+        "fin_s": 11.2,
+        "duree_s": 11.19,
+        "issue": "rendu"
+      },
+      "^FCHI": {
+        "fin_s": 12.21,
+        "duree_s": 12.2,
+        "issue": "rendu"
+      }
+    },
+    "lecture": "serialise"
+  },
+  "m4_drapeau": {
+    "requetes_de_0_5_s": 8,
+    "plafond_s": 1.2,
+    "sans_drapeau": {
+      "reponse_rendue_s": 1.21,
+      "fil_libre_s": 4.07
+    },
+    "avec_drapeau": {
+      "reponse_rendue_s": 1.21,
+      "fil_libre_s": 1.51
+    }
+  },
+  "m5_limiteur": {
+    "debit_par_s": 2.0,
+    "rafale": 8,
+    "plafond_attente_s": 60.0,
+    "demandeurs": 200,
+    "accordes": 128,
+    "refuses": 72,
+    "attente_du_12e_s": 2.0,
+    "attente_du_dernier_accorde_s": 60.0
+  }
+}

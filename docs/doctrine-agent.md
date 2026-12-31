@@ -303,6 +303,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   en 46 min (`mesures/r143_couverture.py`). Et **238 tests y sont sautés faute
   de Postgres** (`TEST_DATABASE_URL`), joués en CI : une ligne « jamais
   atteinte » sur le poste peut l'être en CI.
+- **Une doublure « hors réseau » de yfinance ne passe pas par `proxies`** —
+  mesuré le 2026-12-31 à D304-3 : `YfData._set_session` récrit
+  `session.proxies` avec le sien (vide), les requêtes sont parties vers le vrai
+  Yahoo et la mesure a conclu « parallèle » sur un Yahoo qui répondait (0,35 s
+  pour un délai de 1 s). Réécrire l'ADRESSE dans une sous-classe de la session
+  et faire sortir l'hôte voulu et l'hôte joint (`measure_d304_3_plafond_yahoo.py`).
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

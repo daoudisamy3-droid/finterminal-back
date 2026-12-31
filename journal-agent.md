@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~01:20 Paris — pilote local (Sonnet) : R137, l'inventaire des travaux planifiés, PR back #1544
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. `#1516` : « oui » déjà traité, autres blocs sans réponse ; laissé ouvert.
+- **Pris** : R137 (première `PRÊT` sans Railway ; aucune ligne `F…` `PRÊT`, donc pas d'alternance possible).
+- **Mesuré** : 30 jeux, 25 avec un cron, 0 trou de seuil, de surveillant ou de cadence ; seuil > écart maximal entre deux passages pour les 25. Script `scripts/measure_inventaire_travaux.py`, gel de `health` du 30/12 23:58 UTC.
+- **Trouvé** : `exclusions` en échec depuis le 26/12 (52 j pour 10 j) ; passage `b3_market_cap` du 30/12 non constaté ; `insider_form345_lines` sans ligne (normal, déclaré le 29/12). Le surveillant ne fait que rougir Railway.
+- **Ouvert** : ticket `arbitrage` `#1543` (alerte Telegram par le pilote, option par défaut). PR `#1544` verte (pytest + etat), à fusionner par le pilote hors fenêtre cron.
+- **Suite** : R138 (clés dans l'historique git) ; débloquer `exclusions` (échec de `scripts.refresh_exclusions`, source `ohchr`) mériterait une dette.
+
 ## 2026-12-31 ~00:30 Paris — pilote local (Sonnet) : la file complétée, PR back #1541
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. `#1516` : « oui » de Daoudi déjà traité, les deux autres blocs sans réponse ; laissé ouvert, pas de relance.

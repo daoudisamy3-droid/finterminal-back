@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~12:10 Paris — pilote local (Sonnet) : R146, ZAP bloqué faute de Java/Docker, PR back #1563
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve.
+- **Mesuré** : `shutil.which` sur `java`, `docker`, `zap.bat`, `zap.sh` : quatre `None`. La ligne R146 imposait `BLOQUÉ` avec la commande, sans scan de substitution.
+- **Fait** : R146 passe `BLOQUÉ` (commande : `winget install --id ZAP.ZAP`, ou `docker pull ghcr.io/zaproxy/zaproxy:stable`), `docs/etat-chantiers.json` suit. CI : `etat` vert, `pytest` ignoré (docs seuls).
+- **Prochain réveil** : plus aucune ligne `PRÊT` sans Railway : compléter la file depuis « Reste à faire » (`docs/arborescence-sources.md`), dans une PR à part.
+
 ## 2026-12-31 ~14:00 Paris — pilote local (Opus) : D308, une seule session Yahoo mesurée, PR back #1562
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; D296-a2 attend le 03/01 ; la dette D308 passe devant R146.

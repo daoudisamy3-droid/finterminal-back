@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~14:00 Paris — pilote local (Opus) : D308, une seule session Yahoo mesurée, PR back #1562
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; D296-a2 attend le 03/01 ; la dette D308 passe devant R146.
+- **Fait** : `session_yahoo(empreinte)` (une `_SessionMesuree` sur `YAHOO_LIMITER`), prise par `fx.py`, `yahoo_discovery.py` et `yahoo_global_screener.py`, empreintes gardées. 9 tests rouges avant le code, verts après.
+- **Mesuré** (m8, hors réseau, `--d308`) : après chacun des trois vrais modules, yfinance voit `_SessionMesuree` sur le budget commun, 3 sur 3 ; témoin m7 toujours `Session`.
+- **Hors lot** : `yahoo_splits.py` parle à Yahoo sans yfinance, hors budget.
+- **Tests locaux** : 237 + 261 verts (modules touchés et voisins). CI de `#1562` : voir le rapport du pilote.
+- **Prochain réveil** : R146 (ZAP passif en local), D296-a2 à partir du 03/01.
+
 ## 2026-12-31 ~13:30 Paris — pilote local (Opus) : D304-3b, plafond Yahoo, PR back #1561
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; la dette D304-3b passe devant R146.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~20:30 Paris — pilote local (Opus) : réponse de Daoudi à `#1551` appliquée, D311-1 (porte de l'en-tête `Host`) corrigée, PR back #1574
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. **Réponse neuve de Daoudi sur `#1551` (19:04 UTC), priorité haute** : prise avant F190.
+- **Fait** : `SharedKeyMiddleware` et `owner_access.est_chemin_personnel` lisent `scope["path"]`. Test à quatre `Host` piégés : 8 rouges avant, 11 verts après (le 401 → 200 de R141 compris). Rien d'essayé en production.
+- **File** : D311-1 LIVRÉ (#1574), D311-2 (FastAPI + Starlette, plafond de l'import, PR séparée) et D311-3 (minimum de `pypdf`) `PRÊT`. Ticket fermé par un commentaire `[agent]`. L'étape 3 de D244 attend le déploiement de #1574.
+- **Vérifié** : 139 tests d'accès verts en local, file `--check` d'accord ; CI à lire par le pilote. Non fusionnée (pilote).
+- **Au prochain réveil** : D311-2 ou D311-3 (sécurité, priorité haute de Daoudi) avant F190.
+
 ## 2026-12-31 ~20:15 Paris — pilote local (Opus) : réponse de Daoudi à `#1557` appliquée, F190 à F193 ouvertes, PR back #1573
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. **Réponse neuve de Daoudi sur `#1557` (19:03 UTC)** : priorité de ce réveil.

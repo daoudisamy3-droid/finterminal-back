@@ -303,5 +303,7 @@ def est_chemin_personnel(request: Request) -> bool:
         motifs = motifs_personnels(request.app)
     except Exception:  # noqa: BLE001 - jamais au prix de la requete
         return False
-    chemin = request.url.path
+    # Le chemin ROUTE, pas `request.url.path` : celle-ci est reconstruite depuis
+    # `Host`, et `Host: x/health?` y faisait lire `/health` (D311-1, R141).
+    chemin = request.scope["path"]
     return any(m.match(chemin) for m in motifs)

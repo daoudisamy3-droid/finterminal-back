@@ -76,6 +76,17 @@ EXEMPT_PATHS: frozenset[str] = frozenset({"/health", "/api/v1/health"})
 _OAUTH_EXEMPT_PATHS: frozenset[str] = OAUTH_FLOW_PATHS
 
 
+def _chemin_route(request: Request) -> str:
+    """Le chemin que Starlette ROUTE, seul juge d'une garde.
+
+    Jamais `request.url.path` : `request.url` est reconstruite depuis l'en-tête
+    `Host`, que le client choisit. Mesuré par R141 (avis GHSA-86qp-5c8j-p5mr),
+    hors réseau, clé factice : `Host: api.example/health?` y fait lire
+    `/health` pendant que `/api/v1/protege` est servie — 401 devenait 200.
+    """
+    return request.scope["path"]
+
+
 def _is_oauth_path(path: str) -> bool:
     """Vrai pour les chemins du flux OAuth, qui doivent rester joignables."""
     return path in _OAUTH_EXEMPT_PATHS or path.startswith(WELL_KNOWN_PREFIX)
@@ -97,7 +108,7 @@ def _challenge_header(request: Request) -> dict[str, str]:
     L'URL est construite depuis la requête plutôt que codée en dur : le même
     code sert en local, en test et derrière le domaine de production.
     """
-    if request.url.path != MCP_PATH:
+    if _chemin_route(request) != MCP_PATH:
         return {}
     metadata_url = str(
         request.url.replace(path=PROTECTED_RESOURCE_METADATA_PATH, query="")
@@ -275,7 +286,7 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
                 "D244 : %s %s servie SANS identifiant propriétaire "
                 "(configuré=%s)",
                 request.method,
-                request.url.path,
+                _chemin_route(request),
                 owner_access.configure(),
             )
 
@@ -296,14 +307,15 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
 
         if not configured or request.method == "OPTIONS":
             return await call_next(request)
-        if request.url.path in EXEMPT_PATHS or _is_oauth_path(request.url.path):
+        chemin = _chemin_route(request)
+        if chemin in EXEMPT_PATHS or _is_oauth_path(chemin):
             return await call_next(request)
 
         # Seconde preuve, et seulement sur le chemin MCP. La vérification de
         # la clé est ENTIÈREMENT faite au-dessus : on n'arrive ici que parce
         # qu'elle a échoué, et le jeton est vérifié de son côté tout aussi
         # complètement. Deux échecs restent deux échecs.
-        if state != "valide" and request.url.path == MCP_PATH:
+        if state != "valide" and chemin == MCP_PATH:
             verdict = await verify_bearer(request)
             if verdict == _BearerVerdict.GRANTED:
                 request.state.oauth_authenticated = True
@@ -327,7 +339,7 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
                 "Clé partagée %s sur %s %s (client=%s) — requête rejetée",
                 state,
                 request.method,
-                request.url.path,
+                chemin,
                 request.client.host if request.client else "inconnu",
             )
             # Corps plat et étiqueté, comme les autres erreurs du dépôt

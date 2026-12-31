@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~02:10 Paris — pilote local (Sonnet) : PR #1546 (D298) remise d'équerre
+
+- `#1546` était verte mais `dirty` après la fusion de R139. `git merge origin/main` dans la branche : aucun conflit, `format_etat_chantiers --check` d'accord, 16 tests de l'état verts.
+- Section `## Pour Daoudi` absente du corps : ajoutée. CI du commit de fusion : pytest et etat verts. Prête à fusionner par le pilote.
+- Reste : `#1516` sans réponse neuve. Prochaine ligne PRÊT : R138 (clés dans l'historique git).
+
 ## 2026-12-31 ~01:20 Paris — pilote local (Sonnet) : R137, l'inventaire des travaux planifiés, PR back #1544
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. `#1516` : « oui » déjà traité, autres blocs sans réponse ; laissé ouvert.

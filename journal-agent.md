@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~07:30 Paris — pilote local (Opus) : R140, le code mort, PR back #1550
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` sans réponse neuve (laissé ouvert). Aucune ligne `F…` `PRÊT` : R140, première ligne back sans Railway.
+- **Mesuré** (critères poussés avant, `c852e5d6`) : vulture 514, deptry 32, knip 366, 0 sans case. Vraies : 25 au back (4 fonctions, 2 modèles, 19 constantes ou variables), 21 au front (dont `LandingPage.jsx` et les 5 calculs de `technicalIndicators.js`). Aucune dépendance déclarée morte ; `starlette`, `bs4`, `rapidfuzz` importés sans être déclarés.
+- **Vérifié** : la relecture des vraies a fait ajouter deux règles (surcharge de `HTMLParser`, attribut écrit dans edgartools) : 29 → 25. `tests/test_code_mort.py`.
+- **Rien supprimé.** PR `#1550`, à fusionner par le pilote hors fenêtre cron.
+- **Suite** : R141 (analyse statique et dépendances) ou R142 (branches mortes).
+
 ## 2026-12-31 ~02:10 Paris — pilote local (Sonnet) : PR #1546 (D298) remise d'équerre
 
 - `#1546` était verte mais `dirty` après la fusion de R139. `git merge origin/main` dans la branche : aucun conflit, `format_etat_chantiers --check` d'accord, 16 tests de l'état verts.

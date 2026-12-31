@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~11:50 Paris — pilote local (Sonnet) : R144, sept routes sans écran, PR back #1558
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` et `#1516` sans réponse neuve.
+- **Mesuré** : matrice rejouée (`--matrice`), inchangée : 182 routes, 11 sans écran, 7 sans décision écrite.
+- **Fait** : ticket `arbitrage` `#1557` (A écran / B « Claude seul » par route, défaut : B sauf indices et ratios MSCI/S&P en A) ; R144 `LIVRÉ`, PR `#1558` (CI : `etat` vert, `pytest` sauté, docs seules).
+- **Prochain réveil** : R145 (Trivy, lecture seule, `BLOQUÉ` si Docker/Trivy absent), puis R146 (ZAP passif local).
+
 ## 2026-12-31 ~11:40 Paris — pilote local (Sonnet) : la file complétée, PR back #1556
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` sans réponse (reste ouvert), `#1516` : « oui » déjà traité par `#1518`, deux blocs attendent encore.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~23:00 Paris — pilote local (Sonnet) : F190 clos côté back, PR back #1575
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte ; `#1516` sans réponse neuve (reste ouvert). La PR front `#364` (F190) était déjà fusionnée à 20:53 UTC : seul restait le passage en `LIVRÉ` dans la file.
+- **Fait** : F190 `LIVRÉ` (`front#364`, `fc0f6b9`). Matrice des routes rejouée en trois temps (gel du back 186 routes, couverture du front sur `fc0f6b9`, décisions du manifeste) : 11 routes sans écran, 11 avec décision écrite, **0 à trancher** (7 avant).
+- **Vérifié** : `format_etat_chantiers --check` d'accord, 34 tests ciblés verts, CI de #1575 verte (pytest + etat). Non fusionnée (pilote).
+- **Au prochain réveil** : D311-2 ou D311-3 (sécurité, priorité haute de Daoudi), puis F191 (ratios charia sous la carte halal).
+
 ## 2026-12-31 ~20:30 Paris — pilote local (Opus) : réponse de Daoudi à `#1551` appliquée, D311-1 (porte de l'en-tête `Host`) corrigée, PR back #1574
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. **Réponse neuve de Daoudi sur `#1551` (19:04 UTC), priorité haute** : prise avant F190.

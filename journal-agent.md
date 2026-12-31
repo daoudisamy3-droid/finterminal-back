@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~15:45 Paris — pilote local (Opus) : D309, refus nommé pour un ticker sans aucun fait XBRL, PR back #1567
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; seule ligne faisable sans Railway : D309.
+- **Trouvé** : la Phase 0 existait (`docs/phase0/tickers-sans-donnee.md`, 2026-09-19) et ses HTTP 500 étaient fermés ; restait son point 2. Symptôme relu au MCP : `OZK` rendait au caractère près la réponse de `ZZZZQ`.
+- **Fait** : 404 `no_xbrl_facts_for_cik` (CIK, entité, formes déposées, dernier annuel et drapeau XBRL), index lu au moment de répondre ; sous-classe de `TickerNotFoundError`, aucun appel SEC ajouté au service. Symbole inconnu toujours en 404 nu. 17 tests, 1 060 voisins verts en local.
+- **Ouvert** : F189 (`PRÊT`, après déploiement) pour l'afficher dans la fiche.
+- **Après fusion** : relire `ticker_fundamentals_long("OZK")` et `("ZZZZQ")` au MCP.
+
 ## 2026-12-31 ~15:00 Paris — pilote local (Opus) : D302, le rapport pétrole repasse par l'API v2 de l'EIA, PR back #1565
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; R85 et la pile R119/R12x attendent Railway, D296-a2 le 03/01 : D302.

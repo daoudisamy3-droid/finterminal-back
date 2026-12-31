@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~01:10 Paris — pilote local (Opus) : F191, ratios des filtres charia MSCI et S&P sous la carte halal, PR front #365
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1576 fusionnée à 23:01 UTC), `#1516` sans réponse neuve. Dernière livrée D311-2 (back) → ligne front : F191.
+- **Fait** : carte « Ratios des filtres charia (MSCI et S&P) » sous les blocs de la Synthèse, sur `/shariah-ratios` ; deux blocs jamais mêlés, seuils et pages servis, libellé de position servi, aucun statut ni teinte ; un vide dit sa raison (NVO : comptes DKK / capitalisation USD ; CRWV : moins de 36 mois). Route sortie de `PENDING_ROUTES` (affichées 171 → 172).
+- **Mesuré** : fixture de la vraie route (EOG, TMDX, NVO, CRWV, 404 réel, 503 simulé), recoupée au MCP de production : EOG 16,23 % / 12,03 %, TMDX 48,60 % / 14,84 %.
+- **Vérifié** : build 0, smoke 107/107, 141/142 `check:*` à 0 ; `check:unit` en délais dépassés sous la charge (six tests hors lot, différents à chaque passage), 143/143 relancés seuls. `check:shariah-ratios` déclaré (54). Non fusionnée (pilote).
+- **Au prochain réveil** : après fusion de front#365, PR back qui passe F191 `LIVRÉ` ; puis D311-3 (`pypdf`), ligne back.
+
 ## 2026-12-31 ~23:45 Paris — pilote local (Opus) : D311-2, FastAPI 0.133.1 + Starlette 1.3.1, import plafonné à 5 Mo, PR back #1576
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1516` sans réponse neuve. Dernière livrée F190 (front) → ligne back ; D310-2 attend une semaine de comptes → D311-2.

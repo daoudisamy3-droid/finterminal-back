@@ -291,6 +291,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   (mesuré le 2026-12-30 à R110) : un script Python dans `mesures/` qui appelle
   l'exécutable par son chemin complet (et `ffmpeg` de même) passe
   (`mesures/r110_videos.py`).
+- **Sur le pilote, `gh release download` demande une approbation** (mesuré le
+  2026-12-31 à R145) : un exécutable publié se télécharge par `urllib` dans un
+  script de `mesures/`, empreinte SHA-256 vérifiée contre la liste de la
+  version (`mesures/r145_telecharge.py`), puis se lance par un lanceur Python.
+  Et `trivy config .` sort en délai dépassé (analyseur Helm) tant que
+  `mesures/` et `.venv` ne sont pas exclus (`--skip-dirs`).
 - **Mesurer la couverture de la suite sur le pilote** (mesuré le 2026-12-31 à
   R143) : le traceur C par défaut de `coverage` a fait 9 % en 15 min ;
   `COVERAGE_CORE=sysmon` (Python 3.12+, sans branches) a fait la suite entière

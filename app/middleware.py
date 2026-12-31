@@ -385,12 +385,14 @@ class OAuthBodyLimitMiddleware:
     tel quel à la route.
     """
 
+    paths: frozenset[str] = OAUTH_FLOW_PATHS
+
     def __init__(self, app: ASGIApp, max_bytes: int = OAUTH_BODY_MAX_BYTES) -> None:
         self.app = app
         self.max_bytes = max_bytes
 
     async def __call__(self, scope, receive, send) -> None:
-        if scope["type"] != "http" or scope["path"] not in OAUTH_FLOW_PATHS:
+        if scope["type"] != "http" or scope["path"] not in self.paths:
             await self.app(scope, receive, send)
             return
 
@@ -442,5 +444,46 @@ class OAuthBodyLimitMiddleware:
                 "error_description": f"corps au-delà de {self.max_bytes} octets",
             },
             headers={"Cache-Control": "no-store"},
+        )
+        await response(scope, receive, send)
+
+
+# --- D311-2 : un plafond de taille sur l'import du classeur --------------------
+#
+# Avis GHSA-2c2j-9gv5-cj73 : sous Starlette < 0.47.2, un gros fichier de
+# formulaire bloque la boucle. La montée de version ferme l'avis, pas la taille :
+# la route lit tout le fichier en mémoire (`await file.read()`) puis pandas le
+# décompresse. Mesuré (`docs/phase0/d311-2-poids-import.json`) : le plus lourd
+# classeur que l'import accepte — 10 000 lignes (`MAX_IMPORT_ROWS`), toutes les
+# colonnes lues, valeurs toutes distinctes — pèse 1,03 Mo ; le portefeuille réel
+# (46 lignes) 10 Ko. 5 Mo laissent cinq fois cette marge à un classeur qui porte
+# d'autres feuilles que `Transactions`.
+IMPORT_PATHS: frozenset[str] = frozenset({"/api/v1/portfolio/import"})
+IMPORT_BODY_MAX_BYTES = 5 * 1024 * 1024
+
+
+class ImportBodyLimitMiddleware(OAuthBodyLimitMiddleware):
+    """Même compteur au fil de `receive`, sur la route d'import, refus étiqueté.
+
+    Le corps plat du dépôt (`error`, `detail`), pas la forme OAuth : c'est le
+    front qui lit ce refus, comme `import_aborted`.
+    """
+
+    paths = IMPORT_PATHS
+
+    def __init__(self, app: ASGIApp, max_bytes: int = IMPORT_BODY_MAX_BYTES) -> None:
+        super().__init__(app, max_bytes)
+
+    async def _refuse(self, scope, receive, send) -> None:
+        response = JSONResponse(
+            status_code=413,
+            content={
+                "error": "payload_too_large",
+                "detail": (
+                    f"Fichier au-delà de {self.max_bytes // (1024 * 1024)} Mo : "
+                    "l'import ne l'a pas lu."
+                ),
+                "max_bytes": self.max_bytes,
+            },
         )
         await response(scope, receive, send)

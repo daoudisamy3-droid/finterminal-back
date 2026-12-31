@@ -1,0 +1,24 @@
+{
+  "mesure_le": "2026-12-31",
+  "max_import_rows": 10000,
+  "mesures": [
+    {
+      "cas": "portefeuille_reel_46_lignes",
+      "lignes": 46,
+      "colonnes": 15,
+      "octets": 9966
+    },
+    {
+      "cas": "plafond_lignes_valeurs_repetees",
+      "lignes": 10000,
+      "colonnes": 15,
+      "octets": 1005977
+    },
+    {
+      "cas": "plafond_lignes_valeurs_distinctes",
+      "lignes": 10000,
+      "colonnes": 15,
+      "octets": 1034246
+    }
+  ]
+}

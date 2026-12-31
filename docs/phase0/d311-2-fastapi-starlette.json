@@ -1,0 +1,1198 @@
+{
+  "mesure_le": "2026-12-31",
+  "avis_starlette": [
+    {
+      "ghsa": "GHSA-82w8-qh3p-5jfq",
+      "publie": "2026-06-15",
+      "plage": ">= 0.4.1, < 1.3.1",
+      "corrige": "1.3.1"
+    },
+    {
+      "ghsa": "GHSA-jp82-jpqv-5vv3",
+      "publie": "2026-06-15",
+      "plage": "< 1.3.0",
+      "corrige": "1.3.0"
+    },
+    {
+      "ghsa": "GHSA-wqp7-x3pw-xc5r",
+      "publie": "2026-06-15",
+      "plage": "< 1.1.0",
+      "corrige": "1.1.0"
+    },
+    {
+      "ghsa": "GHSA-x746-7m8f-x49c",
+      "publie": "2026-06-15",
+      "plage": "< 1.1.0",
+      "corrige": "1.1.0"
+    },
+    {
+      "ghsa": "GHSA-86qp-5c8j-p5mr",
+      "publie": "2026-06-04",
+      "plage": "<= 1.0.0",
+      "corrige": "1.0.1"
+    },
+    {
+      "ghsa": "GHSA-7f5h-v6xp-fcq8",
+      "publie": "2025-10-28",
+      "plage": ">= 0.39.0, <= 0.49.0",
+      "corrige": "0.49.1"
+    },
+    {
+      "ghsa": "GHSA-2c2j-9gv5-cj73",
+      "publie": "2025-07-21",
+      "plage": "< 0.47.2",
+      "corrige": "0.47.2"
+    },
+    {
+      "ghsa": "GHSA-f96h-pmfr-66vw",
+      "publie": "2024-10-15",
+      "plage": "< 0.40.0",
+      "corrige": "0.40.0"
+    },
+    {
+      "ghsa": "GHSA-93gm-qmq6-w238",
+      "publie": "2024-02-05",
+      "plage": "<= 0.36.1",
+      "corrige": "0.36.2"
+    },
+    {
+      "ghsa": "GHSA-qj8w-rv5x-2v9h",
+      "publie": "2023-06-01",
+      "plage": ">= 0.13.5, < 0.27.0",
+      "corrige": "0.27.0"
+    },
+    {
+      "ghsa": "GHSA-v5gw-mw7f-84px",
+      "publie": "2023-05-17",
+      "plage": ">= 0.13.5, < 0.27.0",
+      "corrige": "0.27.0"
+    },
+    {
+      "ghsa": "GHSA-3qj8-93xh-pwh2",
+      "publie": "2023-04-21",
+      "plage": "< 0.25.0",
+      "corrige": "0.25.0"
+    },
+    {
+      "ghsa": "GHSA-74m5-2c7w-9w3x",
+      "publie": "2023-02-14",
+      "plage": "< 0.25.0",
+      "corrige": "0.25.0"
+    }
+  ],
+  "starlette_retenue": "1.3.1",
+  "fastapi_premiere_compatible": "0.133.0",
+  "fastapi_retenue": "0.133.1",
+  "bornes_fastapi": [
+    {
+      "fastapi": "0.115.0",
+      "starlette": "<0.39.0,>=0.37.2",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.1",
+      "starlette": "<0.39.0,>=0.37.2",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.2",
+      "starlette": "<0.41.0,>=0.37.2",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.3",
+      "starlette": "<0.42.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.4",
+      "starlette": "<0.42.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.5",
+      "starlette": "<0.42.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.6",
+      "starlette": "<0.42.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.7",
+      "starlette": "<0.46.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.8",
+      "starlette": "<0.46.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.9",
+      "starlette": "<0.46.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.10",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.11",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.12",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.13",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.115.14",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.116.0",
+      "starlette": "<0.47.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.116.1",
+      "starlette": "<0.48.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.116.2",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.117.0",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.117.1",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.118.0",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.118.1",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.118.2",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.118.3",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.119.0",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.119.1",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.120.0",
+      "starlette": "<0.49.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.120.1",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.120.2",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.120.3",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.120.4",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.121.0",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.121.1",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.121.2",
+      "starlette": "<0.50.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.121.3",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.122.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.122.1",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.1",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.2",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.3",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.4",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.5",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.6",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.7",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.8",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.9",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.123.10",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.124.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.124.1",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.124.2",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.124.3",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.124.4",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.125.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.126.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.127.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.127.1",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.0",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.1",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.2",
+      "starlette": "<0.51.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.3",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.4",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.5",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.6",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.7",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.128.8",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.129.0",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.129.1",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.129.2",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.130.0",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.131.0",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.132.0",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.132.1",
+      "starlette": "<1.0.0,>=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.133.0",
+      "starlette": ">=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.133.1",
+      "starlette": ">=0.40.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.134.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.135.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.135.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.7.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.135.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.135.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.135.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.136.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.136.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.136.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.137.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.137.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.137.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.138.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.138.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.138.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.139.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.139.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.139.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.5",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.6",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.7",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.8",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.9",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.10",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.11",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.12",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.140.13",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.141.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.141.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.142.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.142.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.142.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.142.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.142.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.143.5",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.144.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.145.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.146.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.147.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.148.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.149.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.150.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.151.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.152.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.153.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.154.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.155.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.5",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.6",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.7",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.156.8",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.157.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.158.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.158.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.158.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.159.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.159.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.160.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.161.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.161.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.3",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.4",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.5",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.6",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.162.7",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.163.0",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.163.1",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.163.2",
+      "starlette": ">=0.46.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": true
+    },
+    {
+      "fastapi": "0.164.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.165.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.165.1",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.165.2",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.166.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.167.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.1",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.2",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.3",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.4",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.168.5",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.169.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.169.1",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.0",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.1",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.2",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.3",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.4",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.5",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.6",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.7",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.8",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    },
+    {
+      "fastapi": "0.170.9",
+      "starlette": ">=1.6.0",
+      "pydantic": ">=2.9.0",
+      "admet_le_couple": false
+    }
+  ]
+}

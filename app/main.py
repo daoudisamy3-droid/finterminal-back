@@ -25,7 +25,11 @@ from app.exceptions import (
 from app.mcp_server import attach as attach_mcp
 from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
-from app.middleware import OAuthBodyLimitMiddleware, SharedKeyMiddleware
+from app.middleware import (
+    ImportBodyLimitMiddleware,
+    OAuthBodyLimitMiddleware,
+    SharedKeyMiddleware,
+)
 from app.models.responses import ErrorResponse
 from app.quote_symbol import QuoteSymbolMiddleware
 from app.routes.discovery import router as discovery_router
@@ -333,6 +337,9 @@ app.add_middleware(
 # D245 (F61) : hors de `SharedKeyMiddleware`, qui laisse passer ces chemins
 # sans les lire ; sous CORS, pour que le 413 porte ses en-têtes.
 app.add_middleware(OAuthBodyLimitMiddleware)
+# D311-2 : même place, même raison ; le refus part avant que la route ne lise
+# le fichier, et avant la clé (publique, `doctrine` règle 5) qui ne borne rien.
+app.add_middleware(ImportBodyLimitMiddleware)
 
 # CORS restreint aux origines connues.
 #

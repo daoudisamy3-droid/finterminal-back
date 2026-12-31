@@ -5,7 +5,9 @@
 # Épinglé à 0.26.0, et c'est une mesure : `pip install --dry-run` de
 # marimo==0.26.0 dans le `.venv` du back ajoute 12 paquets et ne déplace AUCUNE
 # épingle (starlette 0.46.2, uvicorn 0.32.0, fastapi 0.115.14, pydantic 2.9.2
-# « already satisfied » — remesuré le 2026-12-28 après D245). Sans épingle, le
+# « already satisfied » — remesuré le 2026-12-28 après D245 ; après D311-2,
+# fastapi 0.133.1 et starlette 1.3.1, les métadonnées de marimo 0.26.0
+# demandent `starlette>=0.37.2` et `uvicorn>=0.23.0` : rien à déplacer). Sans épingle, le
 # résolveur prend 0.26.1, qui exige uvicorn>=0.50.0 : l'épingle du back
 # bougerait. À chaque montée, refaire le dry-run avant tout
 # (`docs/phase0/r124-marimo-maquette.md`). `tests/test_recherche_note_livre.py`

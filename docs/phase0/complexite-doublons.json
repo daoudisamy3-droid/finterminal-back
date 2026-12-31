@@ -1,0 +1,8679 @@
+{
+ "outils": {
+  "radon": "6.0.1",
+  "jscpd": "4.3.1 (npx jscpd@4)",
+  "coverage": "7.18.1"
+ },
+ "radon": {
+  "fichiers": 1469,
+  "illisibles": [],
+  "fonctions": 21532,
+  "par_case": {
+   "test": 13624,
+   "cadre": 4454,
+   "code produit": 3454
+  },
+  "a_relire": 1733,
+  "a_relire_par_case": {
+   "cadre": 962,
+   "code produit": 527,
+   "test": 244
+  },
+  "a_relire_par_case_et_rang": {
+   "cadre : C": 647,
+   "code produit : C": 381,
+   "test : C": 240,
+   "cadre : D": 182,
+   "code produit : D": 96,
+   "cadre : F": 70,
+   "cadre : E": 63,
+   "code produit : E": 28,
+   "code produit : F": 22,
+   "test : D": 4
+  },
+  "top_code_produit": [
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1724,
+    "fin": 2429,
+    "nom": "PortfolioService.get_portfolio_summary",
+    "complexite": 80,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 162,
+     "lignes_executables": 162,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 418,
+    "fin": 500,
+    "nom": "read_table",
+    "complexite": 70,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 71,
+     "lignes_executables": 73,
+     "part": 0.973
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1395,
+    "fin": 1536,
+    "nom": "capture_rows",
+    "complexite": 65,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 60,
+     "lignes_executables": 62,
+     "part": 0.968
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5347,
+    "fin": 5408,
+    "nom": "_grouped_director_grid",
+    "complexite": 64,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 44,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/markets_enrichment.py",
+    "ligne": 225,
+    "fin": 443,
+    "nom": "build_enriched_quote",
+    "complexite": 63,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 79,
+     "lignes_executables": 80,
+     "part": 0.988
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6738,
+    "fin": 6808,
+    "nom": "read_every_proposal.extract_voting_proposals",
+    "complexite": 59,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 44,
+     "part": 0.977
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 747,
+    "fin": 958,
+    "nom": "aggregate_insider_buys",
+    "complexite": 57,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 64,
+     "lignes_executables": 66,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/services/presented_statements.py",
+    "ligne": 122,
+    "fin": 267,
+    "nom": "assemble_statement",
+    "complexite": 54,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 74,
+     "lignes_executables": 74,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 222,
+    "fin": 552,
+    "nom": "compute_positions",
+    "complexite": 51,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 116,
+     "lignes_executables": 118,
+     "part": 0.983
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 357,
+    "fin": 415,
+    "nom": "_transposed",
+    "complexite": 50,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 46,
+     "part": 1.0
+    }
+   }
+  ],
+  "code_produit_a_relire_non_atteintes": 7,
+  "code_produit_a_relire": [
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1724,
+    "fin": 2429,
+    "nom": "PortfolioService.get_portfolio_summary",
+    "complexite": 80,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 162,
+     "lignes_executables": 162,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 418,
+    "fin": 500,
+    "nom": "read_table",
+    "complexite": 70,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 71,
+     "lignes_executables": 73,
+     "part": 0.973
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1395,
+    "fin": 1536,
+    "nom": "capture_rows",
+    "complexite": 65,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 60,
+     "lignes_executables": 62,
+     "part": 0.968
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5347,
+    "fin": 5408,
+    "nom": "_grouped_director_grid",
+    "complexite": 64,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 44,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/markets_enrichment.py",
+    "ligne": 225,
+    "fin": 443,
+    "nom": "build_enriched_quote",
+    "complexite": 63,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 79,
+     "lignes_executables": 80,
+     "part": 0.988
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6738,
+    "fin": 6808,
+    "nom": "read_every_proposal.extract_voting_proposals",
+    "complexite": 59,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 44,
+     "part": 0.977
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 747,
+    "fin": 958,
+    "nom": "aggregate_insider_buys",
+    "complexite": 57,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 64,
+     "lignes_executables": 66,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/services/presented_statements.py",
+    "ligne": 122,
+    "fin": 267,
+    "nom": "assemble_statement",
+    "complexite": 54,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 74,
+     "lignes_executables": 74,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 222,
+    "fin": 552,
+    "nom": "compute_positions",
+    "complexite": 51,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 116,
+     "lignes_executables": 118,
+     "part": 0.983
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 357,
+    "fin": 415,
+    "nom": "_transposed",
+    "complexite": 50,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 46,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_performance.py",
+    "ligne": 763,
+    "fin": 1016,
+    "nom": "build_performance",
+    "complexite": 50,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 64,
+     "lignes_executables": 66,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/services/volatility_sizing.py",
+    "ligne": 92,
+    "fin": 202,
+    "nom": "allocate",
+    "complexite": 48,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 55,
+     "part": 0.782
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4065,
+    "fin": 4110,
+    "nom": "_unclassified_in",
+    "complexite": 47,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/services/eurostat.py",
+    "ligne": 207,
+    "fin": 294,
+    "nom": "parse_jsonstat",
+    "complexite": 46,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 56,
+     "part": 0.821
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1167,
+    "fin": 1228,
+    "nom": "settle_departures",
+    "complexite": 46,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 45,
+     "lignes_executables": 46,
+     "part": 0.978
+    }
+   },
+   {
+    "fichier": "app/services/entrepot_prix.py",
+    "ligne": 256,
+    "fin": 383,
+    "nom": "universe_returns",
+    "complexite": 43,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 62,
+     "lignes_executables": 62,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 430,
+    "fin": 529,
+    "nom": "residual_income_block",
+    "complexite": 43,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 41,
+     "part": 0.951
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 1078,
+    "fin": 1184,
+    "nom": "beneish",
+    "complexite": 43,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 64,
+     "lignes_executables": 71,
+     "part": 0.901
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 2283,
+    "fin": 2539,
+    "nom": "build_dcf",
+    "complexite": 42,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 44,
+     "lignes_executables": 44,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_etf_costs.py",
+    "ligne": 282,
+    "fin": 329,
+    "nom": "class_reduction",
+    "complexite": 42,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 2701,
+    "fin": 3079,
+    "nom": "_fetch_governance_sync",
+    "complexite": 41,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 143,
+     "lignes_executables": 190,
+     "part": 0.753
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 676,
+    "fin": 792,
+    "nom": "build_pay_ratio",
+    "complexite": 41,
+    "rang": "F",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 39,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4136,
+    "fin": 4178,
+    "nom": "add_unclassified",
+    "complexite": 40,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4516,
+    "fin": 4553,
+    "nom": "_lone_pay_holds",
+    "complexite": 40,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/yf_fundamentals.py",
+    "ligne": 487,
+    "fin": 643,
+    "nom": "build_fundamentals_long",
+    "complexite": 40,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 40,
+     "lignes_executables": 40,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dividend_reconciliation.py",
+    "ligne": 443,
+    "fin": 588,
+    "nom": "reconcile_ticker",
+    "complexite": 39,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 47,
+     "part": 0.979
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1030,
+    "fin": 1119,
+    "nom": "build_peo_years",
+    "complexite": 38,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 43,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5806,
+    "fin": 5834,
+    "nom": "_proven_board",
+    "complexite": 38,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 16,
+     "part": 0.938
+    }
+   },
+   {
+    "fichier": "app/services/order_ticket.py",
+    "ligne": 218,
+    "fin": 374,
+    "nom": "compute_order_ticket",
+    "complexite": 38,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/benchmark_composition.py",
+    "ligne": 623,
+    "fin": 776,
+    "nom": "build_sector_gaps",
+    "complexite": 37,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 31,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar_smart_money.py",
+    "ligne": 545,
+    "fin": 696,
+    "nom": "compute_smart_money_signal",
+    "complexite": 37,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 48,
+     "lignes_executables": 48,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1647,
+    "fin": 1698,
+    "nom": "misscaled_measure",
+    "complexite": 37,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4234,
+    "fin": 4277,
+    "nom": "_with_year_column",
+    "complexite": 37,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 29,
+     "part": 0.966
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_cash.py",
+    "ligne": 131,
+    "fin": 327,
+    "nom": "compute_cash",
+    "complexite": 37,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 82,
+     "lignes_executables": 87,
+     "part": 0.943
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6208,
+    "fin": 6263,
+    "nom": "board_advice",
+    "complexite": 36,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 38,
+     "lignes_executables": 38,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/capital_gains.py",
+    "ligne": 62,
+    "fin": 177,
+    "nom": "cessions_2074",
+    "complexite": 35,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 58,
+     "lignes_executables": 59,
+     "part": 0.983
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_history.py",
+    "ligne": 310,
+    "fin": 440,
+    "nom": "build_history",
+    "complexite": 35,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 53,
+     "lignes_executables": 53,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3390,
+    "fin": 3418,
+    "nom": "_stacked_grid",
+    "complexite": 33,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4457,
+    "fin": 4491,
+    "nom": "_proven_table",
+    "complexite": 33,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 12,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5747,
+    "fin": 5773,
+    "nom": "_mended_board_grid",
+    "complexite": 33,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 321,
+    "fin": 354,
+    "nom": "_block_results",
+    "complexite": 33,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 29,
+     "part": 0.931
+    }
+   },
+   {
+    "fichier": "app/services/pink_sheet.py",
+    "ligne": 127,
+    "fin": 246,
+    "nom": "parse_workbook",
+    "complexite": 32,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 50,
+     "lignes_executables": 59,
+     "part": 0.847
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_import.py",
+    "ligne": 213,
+    "fin": 438,
+    "nom": "import_from_excel",
+    "complexite": 32,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 72,
+     "lignes_executables": 88,
+     "part": 0.818
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 650,
+    "fin": 789,
+    "nom": "shareholder_year",
+    "complexite": 32,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 51,
+     "lignes_executables": 52,
+     "part": 0.981
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 1122,
+    "fin": 1279,
+    "nom": "compute_valuation_bands",
+    "complexite": 32,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 42,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/comment_letters.py",
+    "ligne": 111,
+    "fin": 180,
+    "nom": "build_payload",
+    "complexite": 31,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/services/exclusion_sources.py",
+    "ligne": 817,
+    "fin": 898,
+    "nom": "parse_eu_fsf",
+    "complexite": 31,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 50,
+     "part": 0.84
+    }
+   },
+   {
+    "fichier": "app/services/fund_scorecard.py",
+    "ligne": 420,
+    "fin": 524,
+    "nom": "chain_linked_returns_net",
+    "complexite": 31,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 55,
+     "lignes_executables": 58,
+     "part": 0.948
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1505,
+    "fin": 1561,
+    "nom": "withhold_misscaled",
+    "complexite": 31,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 24,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 907,
+    "fin": 988,
+    "nom": "series_for_tag",
+    "complexite": 31,
+    "rang": "E",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 38,
+     "part": 0.974
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2668,
+    "fin": 2715,
+    "nom": "_unstacked_rows",
+    "complexite": 30,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 35,
+     "part": 0.943
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_benchmark.py",
+    "ligne": 283,
+    "fin": 485,
+    "nom": "compare",
+    "complexite": 30,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1406,
+    "fin": 1489,
+    "nom": "_check_issued_shares",
+    "complexite": 30,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 47,
+     "lignes_executables": 47,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/agenda.py",
+    "ligne": 130,
+    "fin": 186,
+    "nom": "_titres",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/routes/health.py",
+    "ligne": 834,
+    "fin": 1060,
+    "nom": "_withdrawn_slices",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/services/backtest_family.py",
+    "ligne": 335,
+    "fin": 412,
+    "nom": "run_family",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 29,
+     "part": 0.966
+    }
+   },
+   {
+    "fichier": "app/services/exclusion_ingest.py",
+    "ligne": 342,
+    "fin": 542,
+    "nom": "ExclusionIngestService.refresh",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 72,
+     "lignes_executables": 82,
+     "part": 0.878
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2204,
+    "fin": 2253,
+    "nom": "_join_title_rows",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5501,
+    "fin": 5533,
+    "nom": "read_director_tables.extract_director_compensation",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 503,
+    "fin": 532,
+    "nom": "_align",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 25,
+     "part": 0.92
+    }
+   },
+   {
+    "fichier": "app/services/ohlcv_intervals.py",
+    "ligne": 565,
+    "fin": 611,
+    "nom": "_aggregate_bucket",
+    "complexite": 29,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 34,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/agenda.py",
+    "ligne": 256,
+    "fin": 333,
+    "nom": "build",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 34,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar_smart_money.py",
+    "ligne": 307,
+    "fin": 366,
+    "nom": "form4_declarations",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 25,
+     "part": 0.88
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2834,
+    "fin": 2877,
+    "nom": "_raised_names",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 29,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5981,
+    "fin": 6008,
+    "nom": "read_latest_year_directors.extract_director_compensation",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 24,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6525,
+    "fin": 6581,
+    "nom": "_proposal_titles",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 44,
+     "lignes_executables": 45,
+     "part": 0.978
+    }
+   },
+   {
+    "fichier": "app/services/intraday_volatility.py",
+    "ligne": 95,
+    "fin": 246,
+    "nom": "intraday_volatility_profile",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 66,
+     "lignes_executables": 66,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/research_signals.py",
+    "ligne": 235,
+    "fin": 280,
+    "nom": "filter_entries",
+    "complexite": 28,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 19,
+     "part": 0.842
+    }
+   },
+   {
+    "fichier": "app/routes/health.py",
+    "ligne": 1346,
+    "fin": 1507,
+    "nom": "_freshness",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 60,
+     "lignes_executables": 66,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 1170,
+    "fin": 1541,
+    "nom": "screen",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 35,
+     "part": 0.743
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2282,
+    "fin": 2324,
+    "nom": "read_people_names.split_name_title",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 37,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3611,
+    "fin": 3632,
+    "nom": "_award_columns",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6291,
+    "fin": 6333,
+    "nom": "listed_advice",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 28,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/performance_bridge.py",
+    "ligne": 218,
+    "fin": 277,
+    "nom": "measure",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 1371,
+    "fin": 1491,
+    "nom": "compute_quality",
+    "complexite": 27,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 27,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/event_study.py",
+    "ligne": 228,
+    "fin": 317,
+    "nom": "build",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 33,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/exclusions.py",
+    "ligne": 189,
+    "fin": 293,
+    "nom": "derive_matches",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 44,
+     "part": 0.977
+    }
+   },
+   {
+    "fichier": "app/services/fomc.py",
+    "ligne": 184,
+    "fin": 244,
+    "nom": "build_meetings",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1255,
+    "fin": 1293,
+    "nom": "drop_borrowed_names",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3669,
+    "fin": 3691,
+    "nom": "_merged_awards.merged",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5885,
+    "fin": 5918,
+    "nom": "_latest_year_rows",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 28,
+     "part": 0.929
+    }
+   },
+   {
+    "fichier": "app/services/ohlcv_intervals.py",
+    "ligne": 771,
+    "fin": 840,
+    "nom": "correct_holiday_opens",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_quarters.py",
+    "ligne": 406,
+    "fin": 469,
+    "nom": "merge_reporting_entity",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 29,
+     "part": 0.966
+    }
+   },
+   {
+    "fichier": "app/services/yf_ttm.py",
+    "ligne": 447,
+    "fin": 623,
+    "nom": "build_ttm",
+    "complexite": 26,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 51,
+     "lignes_executables": 58,
+     "part": 0.879
+    }
+   },
+   {
+    "fichier": "app/services/active_contribution.py",
+    "ligne": 183,
+    "fin": 289,
+    "nom": "build_active_contribution",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 42,
+     "part": 0.929
+    }
+   },
+   {
+    "fichier": "app/services/dividends_by_country.py",
+    "ligne": 100,
+    "fin": 185,
+    "nom": "dividends_by_country",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 30,
+     "lignes_executables": 31,
+     "part": 0.968
+    }
+   },
+   {
+    "fichier": "app/services/earnings_documents.py",
+    "ligne": 112,
+    "fin": 183,
+    "nom": "pair_reports",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/filings_search.py",
+    "ligne": 115,
+    "fin": 179,
+    "nom": "search",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 28,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/gdpnow.py",
+    "ligne": 92,
+    "fin": 150,
+    "nom": "parse_workbook",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 39,
+     "part": 0.949
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3750,
+    "fin": 3779,
+    "nom": "_only_gains",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 20,
+     "part": 0.95
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4651,
+    "fin": 4669,
+    "nom": "_with_omitted_rows",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 12,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 157,
+    "fin": 208,
+    "nom": "select_filing",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 31,
+     "part": 0.935
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_performance.py",
+    "ligne": 306,
+    "fin": 382,
+    "nom": "settled_session",
+    "complexite": 25,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 29,
+     "part": 0.966
+    }
+   },
+   {
+    "fichier": "app/services/fund_book.py",
+    "ligne": 302,
+    "fin": 378,
+    "nom": "build_book_payload",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5025,
+    "fin": 5053,
+    "nom": "_grouped_columns",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5847,
+    "fin": 5867,
+    "nom": "read_last_directors.extract_director_compensation",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6469,
+    "fin": 6505,
+    "nom": "_titles_before_number",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/services/industry_recessions.py",
+    "ligne": 207,
+    "fin": 282,
+    "nom": "build",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 51,
+     "lignes_executables": 51,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/watchlist_filings.py",
+    "ligne": 124,
+    "fin": 173,
+    "nom": "rows_from_index",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 31,
+     "part": 0.935
+    }
+   },
+   {
+    "fichier": "app/services/wdi.py",
+    "ligne": 166,
+    "fin": 236,
+    "nom": "parse_indicator",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 39,
+     "part": 0.821
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1048,
+    "fin": 1140,
+    "nom": "_check_long_term_debt",
+    "complexite": 24,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 66,
+     "lignes_executables": 66,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 410,
+    "fin": 520,
+    "nom": "macro_series_detail",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 44,
+     "lignes_executables": 47,
+     "part": 0.936
+    }
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 349,
+    "fin": 463,
+    "nom": "build_filters",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/services/benchmark_composition.py",
+    "ligne": 506,
+    "fin": 620,
+    "nom": "build_composition",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/committee_ranking.py",
+    "ligne": 278,
+    "fin": 351,
+    "nom": "rank",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 36,
+     "lignes_executables": 36,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1338,
+    "fin": 1445,
+    "nom": "scenario_assumptions",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 33,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dividend_reconciliation.py",
+    "ligne": 187,
+    "fin": 261,
+    "nom": "reconcile_by_isin",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/eia_energy.py",
+    "ligne": 465,
+    "fin": 557,
+    "nom": "parse_gas_storage",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 30,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/exclusion_sources.py",
+    "ligne": 638,
+    "fin": 730,
+    "nom": "parse_ohchr",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 33,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/services/filing_alerts.py",
+    "ligne": 492,
+    "fin": 584,
+    "nom": "extract_alerts",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 47,
+     "part": 0.979
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4332,
+    "fin": 4353,
+    "nom": "_without_director_fees",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4924,
+    "fin": 4960,
+    "nom": "_with_completed_awards",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 25,
+     "part": 0.96
+    }
+   },
+   {
+    "fichier": "app/services/industry_recessions.py",
+    "ligne": 289,
+    "fin": 322,
+    "nom": "parse_archive",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/services/islamic_funds.py",
+    "ligne": 144,
+    "fin": 185,
+    "nom": "reduce_nport",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 24,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_value.py",
+    "ligne": 334,
+    "fin": 404,
+    "nom": "load_peer_block",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_value.py",
+    "ligne": 471,
+    "fin": 591,
+    "nom": "_sector_distributions",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 43,
+     "part": 0.977
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1897,
+    "fin": 1972,
+    "nom": "build_country_detail",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_performance.py",
+    "ligne": 173,
+    "fin": 211,
+    "nom": "pair_sectors",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/shariah_ratios.py",
+    "ligne": 305,
+    "fin": 411,
+    "nom": "shariah_ratios",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 33,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/wdi.py",
+    "ligne": 122,
+    "fin": 158,
+    "nom": "parse_countries",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 19,
+     "part": 0.789
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_ttm.py",
+    "ligne": 91,
+    "fin": 142,
+    "nom": "trailing_concept",
+    "complexite": 23,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 24,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/health.py",
+    "ligne": 1551,
+    "fin": 1644,
+    "nom": "_yahoo_lines",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 32,
+     "part": 0.906
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 2016,
+    "fin": 2172,
+    "nom": "macro_ofr_series",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 36,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 611,
+    "fin": 692,
+    "nom": "Collector.feed",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 56,
+     "lignes_executables": 62,
+     "part": 0.903
+    }
+   },
+   {
+    "fichier": "app/services/fails_to_deliver.py",
+    "ligne": 67,
+    "fin": 132,
+    "nom": "parse_file",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 36,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/filings_search.py",
+    "ligne": 55,
+    "fin": 100,
+    "nom": "parse_bounds",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2410,
+    "fin": 2444,
+    "nom": "_unshifted_row",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 22,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3349,
+    "fin": 3366,
+    "nom": "_with_lettered_years",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4882,
+    "fin": 4905,
+    "nom": "_with_whole_awards",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5187,
+    "fin": 5208,
+    "nom": "_with_filled_columns",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 17,
+     "part": 0.941
+    }
+   },
+   {
+    "fichier": "app/services/holders.py",
+    "ligne": 376,
+    "fin": 470,
+    "nom": "build_payload",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/shelf_registration.py",
+    "ligne": 104,
+    "fin": 151,
+    "nom": "build_shelf_registration",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 765,
+    "fin": 806,
+    "nom": "_scan_annual_reports",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_pit.py",
+    "ligne": 168,
+    "fin": 241,
+    "nom": "build",
+    "complexite": 22,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 29,
+     "part": 0.931
+    }
+   },
+   {
+    "fichier": "app/services/committee_claims.py",
+    "ligne": 194,
+    "fin": 293,
+    "nom": "validate_claim",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 42,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/eia.py",
+    "ligne": 215,
+    "fin": 299,
+    "nom": "EiaClient.get_seasonal_history",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 51,
+     "part": 0.627
+    }
+   },
+   {
+    "fichier": "app/services/estimates_snapshot.py",
+    "ligne": 248,
+    "fin": 385,
+    "nom": "rows_from_yfinance",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 45,
+     "lignes_executables": 48,
+     "part": 0.938
+    }
+   },
+   {
+    "fichier": "app/services/fmp.py",
+    "ligne": 153,
+    "fin": 321,
+    "nom": "FMPService._get",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 47,
+     "part": 0.979
+    }
+   },
+   {
+    "fichier": "app/services/fund_book.py",
+    "ligne": 986,
+    "fin": 1081,
+    "nom": "FundBookService._append_valuation",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/goal_simulator.py",
+    "ligne": 138,
+    "fin": 219,
+    "nom": "simulate",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 36,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3488,
+    "fin": 3506,
+    "nom": "_stacked_rows_hold",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5056,
+    "fin": 5084,
+    "nom": "_with_grouped_columns",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 24,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 345,
+    "fin": 371,
+    "nom": "_Series.__init__",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_value.py",
+    "ligne": 613,
+    "fin": 722,
+    "nom": "get_relative_valuation",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 26,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/shariah_ratios.py",
+    "ligne": 223,
+    "fin": 260,
+    "nom": "average_market_cap",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/transactions_contract.py",
+    "ligne": 302,
+    "fin": 386,
+    "nom": "check_state",
+    "complexite": 21,
+    "rang": "D",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 48,
+     "lignes_executables": 48,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 972,
+    "fin": 1113,
+    "nom": "valuation_history",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 34,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1180,
+    "fin": 1306,
+    "nom": "energy_petroleum",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 32,
+     "part": 0.969
+    }
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 1689,
+    "fin": 1859,
+    "nom": "options",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 41,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/services/cftc.py",
+    "ligne": 147,
+    "fin": 213,
+    "nom": "CftcClient.get_positioning",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 24,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/committee_verdicts.py",
+    "ligne": 96,
+    "fin": 184,
+    "nom": "verdict_row",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 30,
+     "lignes_executables": 33,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/edgar_smart_money.py",
+    "ligne": 169,
+    "fin": 230,
+    "nom": "extract_market_transactions",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 33,
+     "part": 0.727
+    }
+   },
+   {
+    "fichier": "app/services/exclusion_sources.py",
+    "ligne": 546,
+    "fin": 625,
+    "nom": "parse_klp",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 44,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/fund_book.py",
+    "ligne": 698,
+    "fin": 816,
+    "nom": "FundBookService.run_evening",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 41,
+     "lignes_executables": 45,
+     "part": 0.911
+    }
+   },
+   {
+    "fichier": "app/services/fund_limits.py",
+    "ligne": 89,
+    "fin": 268,
+    "nom": "fund_snapshot",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 42,
+     "lignes_executables": 44,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/fund_limits.py",
+    "ligne": 299,
+    "fin": 434,
+    "nom": "check_proposal",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 48,
+     "lignes_executables": 48,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1315,
+    "fin": 1375,
+    "nom": "build_pvp_years",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 26,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1583,
+    "fin": 1611,
+    "nom": "misscaled_net_income",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4003,
+    "fin": 4021,
+    "nom": "read_unsettled_awards.extract_summary_compensation",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4194,
+    "fin": 4216,
+    "nom": "_with_titled_columns",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4568,
+    "fin": 4585,
+    "nom": "_read_as_published",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4776,
+    "fin": 4802,
+    "nom": "_rows_by_rank",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/islamic_funds.py",
+    "ligne": 189,
+    "fin": 229,
+    "nom": "build_payload",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/market_detail.py",
+    "ligne": 219,
+    "fin": 285,
+    "nom": "compute",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 549,
+    "fin": 575,
+    "nom": "_second_tier",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 20,
+     "part": 0.95
+    }
+   },
+   {
+    "fichier": "app/services/order_ticket.py",
+    "ligne": 108,
+    "fin": 213,
+    "nom": "_published_schedule",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ownership.py",
+    "ligne": 479,
+    "fin": 557,
+    "nom": "compare_blocks",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 47,
+     "lignes_executables": 47,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_dca.py",
+    "ligne": 268,
+    "fin": 402,
+    "nom": "compute_dca",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 35,
+     "part": 0.971
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_stress.py",
+    "ligne": 929,
+    "fin": 1043,
+    "nom": "PortfolioStressService.compute",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 41,
+     "part": 0.902
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 433,
+    "fin": 519,
+    "nom": "capitalisation",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 29,
+     "part": 0.862
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 1833,
+    "fin": 1953,
+    "nom": "RiskService.compute_ticker_risk_metrics",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 52,
+     "lignes_executables": 53,
+     "part": 0.981
+    }
+   },
+   {
+    "fichier": "app/services/soma.py",
+    "ligne": 183,
+    "fin": 233,
+    "nom": "_maturity_profile",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 29,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/tax_sheet.py",
+    "ligne": 204,
+    "fin": 298,
+    "nom": "tax_sheet",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 27,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/tear_sheet.py",
+    "ligne": 356,
+    "fin": 409,
+    "nom": "compose",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 24,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yahoo_splits.py",
+    "ligne": 129,
+    "fin": 177,
+    "nom": "build_payload",
+    "complexite": 20,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/active_contribution.py",
+    "ligne": 91,
+    "fin": 149,
+    "nom": "daily_lines",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 36,
+     "lignes_executables": 38,
+     "part": 0.947
+    }
+   },
+   {
+    "fichier": "app/services/atm_program.py",
+    "ligne": 82,
+    "fin": 130,
+    "nom": "build_atm_program",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 21,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/services/cik_resolution.py",
+    "ligne": 246,
+    "fin": 331,
+    "nom": "merge_submissions",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 35,
+     "part": 0.971
+    }
+   },
+   {
+    "fichier": "app/services/earnings_documents.py",
+    "ligne": 327,
+    "fin": 376,
+    "nom": "document_payload",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 17,
+     "part": 0.882
+    }
+   },
+   {
+    "fichier": "app/services/edgar_smart_money.py",
+    "ligne": 422,
+    "fin": 469,
+    "nom": "split_duplicate_transactions",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 152,
+    "fin": 207,
+    "nom": "dividends_block",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 648,
+    "fin": 765,
+    "nom": "build_equity_valuation",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3174,
+    "fin": 3201,
+    "nom": "_titled_sct_table",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3429,
+    "fin": 3459,
+    "nom": "_titled_grids",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4745,
+    "fin": 4769,
+    "nom": "unread_pay_rows",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5553,
+    "fin": 5565,
+    "nom": "_corrects_directors",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 4,
+     "lignes_executables": 4,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6113,
+    "fin": 6137,
+    "nom": "read_board_sentence.extract_voting_proposals",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 17,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 7128,
+    "fin": 7180,
+    "nom": "build_circular_fields",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_etf_costs.py",
+    "ligne": 145,
+    "fin": 189,
+    "nom": "parse_instance",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 36,
+     "lignes_executables": 37,
+     "part": 0.973
+    }
+   },
+   {
+    "fichier": "app/services/normalize.py",
+    "ligne": 675,
+    "fin": 760,
+    "nom": "yfinance_estimates_to_fmp",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 30,
+     "lignes_executables": 31,
+     "part": 0.968
+    }
+   },
+   {
+    "fichier": "app/services/ohlcv_intervals.py",
+    "ligne": 873,
+    "fin": 996,
+    "nom": "partial_candles",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 38,
+     "lignes_executables": 38,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/pnl_attribution.py",
+    "ligne": 245,
+    "fin": 267,
+    "nom": "summarise",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 4,
+     "lignes_executables": 4,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 982,
+    "fin": 1070,
+    "nom": "altman",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 54,
+     "lignes_executables": 57,
+     "part": 0.947
+    }
+   },
+   {
+    "fichier": "app/services/risk_metrics.py",
+    "ligne": 616,
+    "fin": 785,
+    "nom": "ticker_risk_metrics_payload",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 39,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1759,
+    "fin": 1802,
+    "nom": "_country_root",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 4,
+     "lignes_executables": 4,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/valuation.py",
+    "ligne": 184,
+    "fin": 242,
+    "nom": "load_beta",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 16,
+     "part": 0.875
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1734,
+    "fin": 1769,
+    "nom": "_reconstruct_year",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 21,
+     "part": 0.905
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_quarters.py",
+    "ligne": 198,
+    "fin": 231,
+    "nom": "_nine_month_checks",
+    "complexite": 19,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 285,
+    "fin": 398,
+    "nom": "macro_series",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 876,
+    "fin": 994,
+    "nom": "restore_transactions",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 39,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/cik_resolution.py",
+    "ligne": 394,
+    "fin": 418,
+    "nom": "latest_fact_index",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 18,
+     "part": 0.833
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 2310,
+    "fin": 2448,
+    "nom": "_fetch_smart_money_sync",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 47,
+     "lignes_executables": 55,
+     "part": 0.855
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 172,
+    "fin": 254,
+    "nom": "select_proxy",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 34,
+     "part": 0.971
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4433,
+    "fin": 4454,
+    "nom": "_rows_under_year",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5126,
+    "fin": 5147,
+    "nom": "read_grouped_columns.extract_summary_compensation",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5328,
+    "fin": 5338,
+    "nom": "_column_titles",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 8,
+     "part": 0.875
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5610,
+    "fin": 5640,
+    "nom": "_with_whole_fees",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6697,
+    "fin": 6722,
+    "nom": "_first_column",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 676,
+    "fin": 713,
+    "nom": "parse_document",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 34,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/option_chain.py",
+    "ligne": 503,
+    "fin": 605,
+    "nom": "comparison_block",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 555,
+    "fin": 651,
+    "nom": "compute_fee_summary",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 32,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 794,
+    "fin": 884,
+    "nom": "compute_shareholder_returns",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 22,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 894,
+    "fin": 982,
+    "nom": "_multiples_for",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 45,
+     "lignes_executables": 47,
+     "part": 0.957
+    }
+   },
+   {
+    "fichier": "app/services/spread_edge.py",
+    "ligne": 176,
+    "fin": 240,
+    "nom": "estimate_spread",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/tear_sheet.py",
+    "ligne": 169,
+    "fin": 201,
+    "nom": "_ratios",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/texte_libre.py",
+    "ligne": 58,
+    "fin": 112,
+    "nom": "marquer",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 29,
+     "part": 0.966
+    }
+   },
+   {
+    "fichier": "app/services/watchlist_calendar.py",
+    "ligne": 202,
+    "fin": 262,
+    "nom": "build_item",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 28,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1508,
+    "fin": 1549,
+    "nom": "_check_stopped_shares",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yf_fundamentals.py",
+    "ligne": 264,
+    "fin": 320,
+    "nom": "_series_for",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 33,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/services/yf_fundamentals.py",
+    "ligne": 363,
+    "fin": 441,
+    "nom": "withhold_shares_end",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yf_ttm.py",
+    "ligne": 360,
+    "fin": 444,
+    "nom": "_window_for",
+    "complexite": 18,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 46,
+     "lignes_executables": 47,
+     "part": 0.979
+    }
+   },
+   {
+    "fichier": "app/routes/exclusions.py",
+    "ligne": 84,
+    "fin": 175,
+    "nom": "check_exclusions",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 33,
+     "part": 0.818
+    }
+   },
+   {
+    "fichier": "app/routes/macro_bis.py",
+    "ligne": 219,
+    "fin": 280,
+    "nom": "bis_credit",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 33,
+     "part": 0.97
+    }
+   },
+   {
+    "fichier": "app/routes/screener_global.py",
+    "ligne": 251,
+    "fin": 623,
+    "nom": "screen_global",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2130,
+    "fin": 2243,
+    "nom": "get_event_study",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 55,
+     "lignes_executables": 55,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/closing_quote.py",
+    "ligne": 120,
+    "fin": 154,
+    "nom": "_verdict",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 30,
+     "part": 0.9
+    }
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 555,
+    "fin": 638,
+    "nom": "justified_multiples_block",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 638,
+    "fin": 673,
+    "nom": "written_median",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3070,
+    "fin": 3092,
+    "nom": "_realigned_headers",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 17,
+     "part": 0.941
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3854,
+    "fin": 3871,
+    "nom": "_all_tie_at_last",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 6,
+     "lignes_executables": 6,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5449,
+    "fin": 5463,
+    "nom": "_whole_director_table",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 5,
+     "lignes_executables": 5,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6906,
+    "fin": 6934,
+    "nom": "published_in_thousands",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/option_chain.py",
+    "ligne": 614,
+    "fin": 730,
+    "nom": "build_payload",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_close_check.py",
+    "ligne": 83,
+    "fin": 133,
+    "nom": "line_report",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 767,
+    "fin": 816,
+    "nom": "compute_all_lines_result",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_performance.py",
+    "ligne": 546,
+    "fin": 605,
+    "nom": "relative_block",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 28,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_stress.py",
+    "ligne": 404,
+    "fin": 519,
+    "nom": "line_stress",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 38,
+     "lignes_executables": 42,
+     "part": 0.905
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 1617,
+    "fin": 1712,
+    "nom": "RiskService.compute_implied_volatility",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 31,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 1959,
+    "fin": 2106,
+    "nom": "RiskService._series",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 43,
+     "lignes_executables": 44,
+     "part": 0.977
+    }
+   },
+   {
+    "fichier": "app/services/risk_metrics.py",
+    "ligne": 272,
+    "fin": 337,
+    "nom": "drawdown_block",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 28,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_performance.py",
+    "ligne": 215,
+    "fin": 297,
+    "nom": "build",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 16,
+     "part": 0.938
+    }
+   },
+   {
+    "fichier": "app/services/vix_structure.py",
+    "ligne": 232,
+    "fin": 259,
+    "nom": "build_index",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1255,
+    "fin": 1278,
+    "nom": "_earlier_filings",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 1909,
+    "fin": 1986,
+    "nom": "YFinanceService._sync_fetch_market_history",
+    "complexite": 17,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 35,
+     "part": 0.886
+    }
+   },
+   {
+    "fichier": "app/routes/fails_to_deliver.py",
+    "ligne": 102,
+    "fin": 155,
+    "nom": "build_payload",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/morning.py",
+    "ligne": 235,
+    "fin": 298,
+    "nom": "_bloc_notes",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 17,
+     "part": 0.529
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 485,
+    "fin": 551,
+    "nom": "TransactionIn._coherent_with_its_type",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/revenue_segments.py",
+    "ligne": 119,
+    "fin": 164,
+    "nom": "build_payload",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/bis.py",
+    "ligne": 198,
+    "fin": 237,
+    "nom": "parse_policy_rates",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 21,
+     "part": 0.905
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 828,
+    "fin": 908,
+    "nom": "free_cash_flow_to_firm",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 19,
+     "part": 0.947
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 2209,
+    "fin": 2279,
+    "nom": "capital_structure",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 353,
+    "fin": 421,
+    "nom": "ddm_block",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 25,
+     "part": 0.96
+    }
+   },
+   {
+    "fichier": "app/services/euro_curve.py",
+    "ligne": 271,
+    "fin": 356,
+    "nom": "build_euro_curve",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/eurostat_read.py",
+    "ligne": 81,
+    "fin": 143,
+    "nom": "read_indicator",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 27,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/exclusion_sources.py",
+    "ligne": 443,
+    "fin": 491,
+    "nom": "parse_afsc",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 27,
+     "part": 0.852
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1737,
+    "fin": 1777,
+    "nom": "withhold_against_reports",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3303,
+    "fin": 3325,
+    "nom": "_with_mended_amounts",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 17,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5258,
+    "fin": 5272,
+    "nom": "_director_grid",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5300,
+    "fin": 5325,
+    "nom": "_spanned_rows",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 19,
+     "part": 0.947
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5701,
+    "fin": 5722,
+    "nom": "read_boards_under_total.extract_director_compensation",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 18,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5929,
+    "fin": 5947,
+    "nom": "_names_above_functions",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6058,
+    "fin": 6085,
+    "nom": "_board_sentences",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 7202,
+    "fin": 7284,
+    "nom": "build_payload",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 7,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/macro_extended.py",
+    "ligne": 650,
+    "fin": 728,
+    "nom": "build_curve",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 30,
+     "part": 0.9
+    }
+   },
+   {
+    "fichier": "app/services/mirr.py",
+    "ligne": 236,
+    "fin": 355,
+    "nom": "build_payload",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_stress.py",
+    "ligne": 525,
+    "fin": 585,
+    "nom": "_aggregate",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_stress.py",
+    "ligne": 589,
+    "fin": 639,
+    "nom": "_coverage",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/reg_sho_daily.py",
+    "ligne": 279,
+    "fin": 381,
+    "nom": "build_short_volume",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 213,
+    "fin": 239,
+    "nom": "filer_form",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 15,
+     "part": 0.867
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 1414,
+    "fin": 1448,
+    "nom": "peer_comparison",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/short_positions_intl.py",
+    "ligne": 388,
+    "fin": 408,
+    "nom": "filter_rows",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 12,
+     "part": 0.75
+    }
+   },
+   {
+    "fichier": "app/services/split_series.py",
+    "ligne": 51,
+    "fin": 83,
+    "nom": "refusal",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 15,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/watchlist_metrics.py",
+    "ligne": 165,
+    "fin": 256,
+    "nom": "build_quote_metrics",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 33,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1606,
+    "fin": 1626,
+    "nom": "_maturity_rows",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_pit.py",
+    "ligne": 58,
+    "fin": 79,
+    "nom": "facts_as_of",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yahoo_global_screener.py",
+    "ligne": 599,
+    "fin": 706,
+    "nom": "YahooGlobalScreener.screen",
+    "complexite": 16,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 30,
+     "part": 0.967
+    }
+   },
+   {
+    "fichier": "app/middleware.py",
+    "ligne": 249,
+    "fin": 354,
+    "nom": "SharedKeyMiddleware.dispatch",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 23,
+     "part": 0.826
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1865,
+    "fin": 1973,
+    "nom": "get_sizing",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 1877,
+    "fin": 2024,
+    "nom": "insider_cluster_buys",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 22,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/services/alfred_revisions.py",
+    "ligne": 146,
+    "fin": 199,
+    "nom": "build_revisions",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 23,
+     "part": 0.913
+    }
+   },
+   {
+    "fichier": "app/services/committee_ranking.py",
+    "ligne": 205,
+    "fin": 268,
+    "nom": "fit_bradley_terry",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 39,
+     "lignes_executables": 41,
+     "part": 0.951
+    }
+   },
+   {
+    "fichier": "app/services/committee_reading.py",
+    "ligne": 139,
+    "fin": 213,
+    "nom": "read_committee",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 41,
+     "lignes_executables": 41,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/cot_positioning.py",
+    "ligne": 137,
+    "fin": 226,
+    "nom": "build_contract_positioning",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 39,
+     "part": 0.949
+    }
+   },
+   {
+    "fichier": "app/services/dca_projection.py",
+    "ligne": 124,
+    "fin": 215,
+    "nom": "project",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 32,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ecb.py",
+    "ligne": 217,
+    "fin": 264,
+    "nom": "EcbClient._parse_latest",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 38,
+     "part": 0.684
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 2174,
+    "fin": 2280,
+    "nom": "_fetch_earnings_document_sync",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 40,
+     "lignes_executables": 42,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/services/eia_energy.py",
+    "ligne": 189,
+    "fin": 256,
+    "nom": "parse_wpsr_table",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 35,
+     "part": 0.829
+    }
+   },
+   {
+    "fichier": "app/services/fred.py",
+    "ligne": 208,
+    "fin": 277,
+    "nom": "FredClient._get",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 30,
+     "lignes_executables": 37,
+     "part": 0.811
+    }
+   },
+   {
+    "fichier": "app/services/fund_book.py",
+    "ligne": 829,
+    "fin": 917,
+    "nom": "FundBookService._resolve_entry",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 31,
+     "part": 0.806
+    }
+   },
+   {
+    "fichier": "app/services/fund_journal.py",
+    "ligne": 172,
+    "fin": 238,
+    "nom": "validate_proposal",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 262,
+    "fin": 291,
+    "nom": "_annual_circular",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 910,
+    "fin": 944,
+    "nom": "_distinct_peos",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2029,
+    "fin": 2042,
+    "nom": "read_award_synonyms.build_column_map",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2575,
+    "fin": 2598,
+    "nom": "_indented_row",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2614,
+    "fin": 2638,
+    "nom": "_name_lines",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3232,
+    "fin": 3257,
+    "nom": "read_far_table.find_section_table",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/macro_level_detail.py",
+    "ligne": 405,
+    "fin": 447,
+    "nom": "episodes_below_zero",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 16,
+     "part": 0.938
+    }
+   },
+   {
+    "fichier": "app/services/pink_sheet.py",
+    "ligne": 251,
+    "fin": 298,
+    "nom": "_parse_description",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 13,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_benchmark.py",
+    "ligne": 206,
+    "fin": 274,
+    "nom": "simulate",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 36,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 928,
+    "fin": 979,
+    "nom": "market_value_of_equity",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 21,
+     "part": 0.905
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 1020,
+    "fin": 1065,
+    "nom": "trailing_multiples",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 1100,
+    "fin": 1227,
+    "nom": "_risk_contribution_block",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 30,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1737,
+    "fin": 1756,
+    "nom": "_attached_counts",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/shariah_activities.py",
+    "ligne": 636,
+    "fin": 719,
+    "nom": "fiche_exclusion",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 32,
+     "part": 0.969
+    }
+   },
+   {
+    "fichier": "app/services/volatility_sizing.py",
+    "ligne": 206,
+    "fin": 267,
+    "nom": "whole_shares",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1077,
+    "fin": 1096,
+    "nom": "_check_long_term_debt.proof",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yahoo_splits.py",
+    "ligne": 239,
+    "fin": 275,
+    "nom": "YahooSplitsClient._read_sync",
+    "complexite": 15,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 31,
+     "part": 0.903
+    }
+   },
+   {
+    "fichier": "app/routes/health.py",
+    "ligne": 1671,
+    "fin": 1830,
+    "nom": "health",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 30,
+     "lignes_executables": 36,
+     "part": 0.833
+    }
+   },
+   {
+    "fichier": "app/routes/macro_bis.py",
+    "ligne": 169,
+    "fin": 213,
+    "nom": "bis_policy_rates",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 20,
+     "part": 0.8
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2150,
+    "fin": 2192,
+    "nom": "get_dividends_by_country",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/capital_gains.py",
+    "ligne": 184,
+    "fin": 257,
+    "nom": "capital_gains",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/close_verification.py",
+    "ligne": 283,
+    "fin": 314,
+    "nom": "summarise",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 4,
+     "lignes_executables": 4,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/committee_resolution.py",
+    "ligne": 92,
+    "fin": 176,
+    "nom": "resolve_total_return",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 32,
+     "lignes_executables": 32,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/compliance_override.py",
+    "ligne": 120,
+    "fin": 174,
+    "nom": "validate_request",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1488,
+    "fin": 1606,
+    "nom": "run_scenario",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 37,
+     "part": 0.892
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 579,
+    "fin": 602,
+    "nom": "repair_ratio",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 605,
+    "fin": 626,
+    "nom": "reread_ratio",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1446,
+    "fin": 1465,
+    "nom": "column_headers",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4625,
+    "fin": 4639,
+    "nom": "_shares_a_column",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4805,
+    "fin": 4826,
+    "nom": "_corrects_pay",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_status.py",
+    "ligne": 297,
+    "fin": 370,
+    "nom": "validate_entry",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/isin_annotation.py",
+    "ligne": 99,
+    "fin": 131,
+    "nom": "annotate",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/macro_enrichment.py",
+    "ligne": 182,
+    "fin": 227,
+    "nom": "build_momentum",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 28,
+     "part": 0.857
+    }
+   },
+   {
+    "fichier": "app/services/mirr.py",
+    "ligne": 178,
+    "fin": 233,
+    "nom": "mirr",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 18,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_benchmark.py",
+    "ligne": 556,
+    "fin": 640,
+    "nom": "build_series",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 26,
+     "part": 0.885
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1185,
+    "fin": 1309,
+    "nom": "PortfolioService.get_portfolio_benchmark",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 1192,
+    "fin": 1238,
+    "nom": "sloan",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 33,
+     "lignes_executables": 34,
+     "part": 0.971
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 1297,
+    "fin": 1331,
+    "nom": "zmijewski",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/reg_sho_daily.py",
+    "ligne": 173,
+    "fin": 236,
+    "nom": "sessions_from_rows",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/services/scheduled_refresh.py",
+    "ligne": 90,
+    "fin": 124,
+    "nom": "_parse_field",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 25,
+     "part": 0.76
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 348,
+    "fin": 419,
+    "nom": "build",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1557,
+    "fin": 1608,
+    "nom": "weighted_return",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 26,
+     "part": 0.885
+    }
+   },
+   {
+    "fichier": "app/services/tear_sheet.py",
+    "ligne": 214,
+    "fin": 254,
+    "nom": "_quality",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/services/valuation.py",
+    "ligne": 76,
+    "fin": 107,
+    "nom": "load_rates",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 22,
+     "part": 0.864
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1629,
+    "fin": 1681,
+    "nom": "debt_maturities",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1808,
+    "fin": 1875,
+    "nom": "extract_fundamentals",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_pit.py",
+    "ligne": 123,
+    "fin": 146,
+    "nom": "reason_without_report",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yahoo_discovery.py",
+    "ligne": 788,
+    "fin": 840,
+    "nom": "YahooDiscoveryService.get_all_sectors",
+    "complexite": 14,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 25,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 320,
+    "fin": 371,
+    "nom": "_fr_captures",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 28,
+     "part": 0.893
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2197,
+    "fin": 2235,
+    "nom": "get_capital_gains",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2312,
+    "fin": 2408,
+    "nom": "macro_context",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 40,
+     "lignes_executables": 42,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/services/active_contribution.py",
+    "ligne": 293,
+    "fin": 322,
+    "nom": "_by_isin",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/analysts.py",
+    "ligne": 127,
+    "fin": 177,
+    "nom": "growth_payload",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/atm_program.py",
+    "ligne": 146,
+    "fin": 173,
+    "nom": "read_atm_program",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 20,
+     "part": 0.95
+    }
+   },
+   {
+    "fichier": "app/services/audit_trail.py",
+    "ligne": 254,
+    "fin": 312,
+    "nom": "check_state",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/calendar_dates.py",
+    "ligne": 180,
+    "fin": 228,
+    "nom": "build_dates",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 18,
+     "part": 0.944
+    }
+   },
+   {
+    "fichier": "app/services/committee_draws.py",
+    "ligne": 84,
+    "fin": 135,
+    "nom": "validate_draw",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1214,
+    "fin": 1259,
+    "nom": "implied_growth",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 23,
+     "part": 0.87
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1262,
+    "fin": 1324,
+    "nom": "growth_history",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1820,
+    "fin": 2035,
+    "nom": "value_creation_spread",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 194,
+    "fin": 219,
+    "nom": "shares_candidates",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 15,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 662,
+    "fin": 712,
+    "nom": "flatten_quality",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 746,
+    "fin": 805,
+    "nom": "EDGARService.get_fundamentals_as_of",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 25,
+     "part": 0.68
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 916,
+    "fin": 984,
+    "nom": "EDGARService.reporting_cik_for_index",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 17,
+     "part": 0.882
+    }
+   },
+   {
+    "fichier": "app/services/eurostat.py",
+    "ligne": 330,
+    "fin": 375,
+    "nom": "EurostatClient.fetch",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 35,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/services/exclusions.py",
+    "ligne": 404,
+    "fin": 476,
+    "nom": "build_sources_payload",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 14,
+     "part": 0.857
+    }
+   },
+   {
+    "fichier": "app/services/financial_metrics.py",
+    "ligne": 161,
+    "fin": 234,
+    "nom": "compute_metrics",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 36,
+     "lignes_executables": 36,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/fred.py",
+    "ligne": 648,
+    "fin": 702,
+    "nom": "FredClient.get_release_dates",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 25,
+     "part": 0.76
+    }
+   },
+   {
+    "fichier": "app/services/fund_scorecard.py",
+    "ligne": 641,
+    "fin": 717,
+    "nom": "_role_block",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 36,
+     "part": 0.861
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 331,
+    "fin": 354,
+    "nom": "_doubtful_circulars",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 12,
+     "part": 0.917
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2370,
+    "fin": 2391,
+    "nom": "_block_amounts",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3944,
+    "fin": 3963,
+    "nom": "_with_unsettled_titles",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 11,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4588,
+    "fin": 4597,
+    "nom": "_printed_rows",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 7,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4600,
+    "fin": 4622,
+    "nom": "_ties_as_printed",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4714,
+    "fin": 4736,
+    "nom": "read_rows_under_year.extract_summary_compensation",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 17,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5223,
+    "fin": 5239,
+    "nom": "read_plain_titles.extract_summary_compensation",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5776,
+    "fin": 5791,
+    "nom": "_board_by_rank",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 5794,
+    "fin": 5803,
+    "nom": "_misadded_by_issuer",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 8,
+     "part": 0.875
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6408,
+    "fin": 6426,
+    "nom": "_title_elsewhere",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 15,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 7083,
+    "fin": 7099,
+    "nom": "_flag",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_etf_costs.py",
+    "ligne": 192,
+    "fin": 224,
+    "nom": "parse_labels",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 23,
+     "part": 0.913
+    }
+   },
+   {
+    "fichier": "app/services/macro_regime.py",
+    "ligne": 96,
+    "fin": 179,
+    "nom": "stress_regime",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 34,
+     "part": 0.735
+    }
+   },
+   {
+    "fichier": "app/services/morning_note.py",
+    "ligne": 139,
+    "fin": 184,
+    "nom": "build",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/multiples_capture.py",
+    "ligne": 184,
+    "fin": 231,
+    "nom": "rows_from_implied_volatility",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/off_exchange.py",
+    "ligne": 122,
+    "fin": 153,
+    "nom": "_share",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ofr.py",
+    "ligne": 212,
+    "fin": 240,
+    "nom": "parse_multifull",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 16,
+     "part": 0.875
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_performance.py",
+    "ligne": 475,
+    "fin": 535,
+    "nom": "own_block",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 520,
+    "fin": 583,
+    "nom": "dupont",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 31,
+     "lignes_executables": 33,
+     "part": 0.939
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 710,
+    "fin": 919,
+    "nom": "piotroski",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 134,
+     "lignes_executables": 146,
+     "part": 0.918
+    }
+   },
+   {
+    "fichier": "app/services/sector_distribution.py",
+    "ligne": 126,
+    "fin": 188,
+    "nom": "build_sector_view",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1260,
+    "fin": 1288,
+    "nom": "listings_for",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 17,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1665,
+    "fin": 1722,
+    "nom": "_group_row",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/short_positions_intl.py",
+    "ligne": 348,
+    "fin": 383,
+    "nom": "summarise",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 6,
+     "lignes_executables": 6,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/twelvedata.py",
+    "ligne": 106,
+    "fin": 158,
+    "nom": "TwelveDataClient._get",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 31,
+     "part": 0.903
+    }
+   },
+   {
+    "fichier": "app/services/vix_structure.py",
+    "ligne": 133,
+    "fin": 174,
+    "nom": "build_curve",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 14,
+     "part": 0.857
+    }
+   },
+   {
+    "fichier": "app/services/vix_structure.py",
+    "ligne": 195,
+    "fin": 222,
+    "nom": "parse_daily_closes",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 23,
+     "part": 0.783
+    }
+   },
+   {
+    "fichier": "app/services/watchlist.py",
+    "ligne": 259,
+    "fin": 307,
+    "nom": "parse_closes",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 21,
+     "part": 0.762
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_pit.py",
+    "ligne": 82,
+    "fin": 99,
+    "nom": "annual_reports",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 11,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_pit.py",
+    "ligne": 102,
+    "fin": 120,
+    "nom": "_accession_index",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 11,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/yahoo_discovery.py",
+    "ligne": 367,
+    "fin": 444,
+    "nom": "shape_top_companies",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 14,
+     "part": 0.929
+    }
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 2011,
+    "fin": 2069,
+    "nom": "YFinanceService._listed_contract",
+    "complexite": 13,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 27,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 398,
+    "fin": 471,
+    "nom": "sector_performance_route",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1453,
+    "fin": 1491,
+    "nom": "_read_inflation_liquidity",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 12,
+     "part": 0.833
+    }
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 229,
+    "fin": 272,
+    "nom": "_resolve_market_cap",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routing.py",
+    "ligne": 340,
+    "fin": 410,
+    "nom": "try_sources",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 37,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/auditor.py",
+    "ligne": 127,
+    "fin": 165,
+    "nom": "build_auditor",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 21,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/services/auditor.py",
+    "ligne": 169,
+    "fin": 197,
+    "nom": "read_auditor",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/b3_market_cap.py",
+    "ligne": 224,
+    "fin": 287,
+    "nom": "issuer_is_corroborated",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 14,
+     "part": 0.929
+    }
+   },
+   {
+    "fichier": "app/services/b3_market_cap.py",
+    "ligne": 365,
+    "fin": 408,
+    "nom": "usd_per_brl",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 24,
+     "part": 0.792
+    }
+   },
+   {
+    "fichier": "app/services/backtest_family.py",
+    "ligne": 202,
+    "fin": 254,
+    "nom": "_simulate",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 34,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/bis.py",
+    "ligne": 266,
+    "fin": 304,
+    "nom": "parse_credit",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 19,
+     "part": 0.895
+    }
+   },
+   {
+    "fichier": "app/services/committee_pass.py",
+    "ligne": 128,
+    "fin": 185,
+    "nom": "run_pass",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 34,
+     "lignes_executables": 37,
+     "part": 0.919
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 2039,
+    "fin": 2204,
+    "nom": "build_cost_of_capital",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 28,
+     "part": 0.964
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 344,
+    "fin": 361,
+    "nom": "latest_share_form",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 11,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/ecb.py",
+    "ligne": 328,
+    "fin": 371,
+    "nom": "EcbClient._parse_history",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 33,
+     "part": 0.758
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 264,
+    "fin": 320,
+    "nom": "EDGARService._get",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 29,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 462,
+    "fin": 514,
+    "nom": "EDGARService._resolve_reporting_cik_uncached",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 29,
+     "part": 0.793
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 1708,
+    "fin": 1767,
+    "nom": "EDGARService._governance_from_index",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 1769,
+    "fin": 1805,
+    "nom": "EDGARService._circular_kinds",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 24,
+     "part": 0.958
+    }
+   },
+   {
+    "fichier": "app/services/edgar_smart_money.py",
+    "ligne": 402,
+    "fin": 418,
+    "nom": "_same_transaction",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/estimates_snapshot.py",
+    "ligne": 411,
+    "fin": 494,
+    "nom": "rows_from_fmp",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 31,
+     "part": 0.903
+    }
+   },
+   {
+    "fichier": "app/services/euro_curve_service.py",
+    "ligne": 44,
+    "fin": 89,
+    "nom": "fetch_euro_curve",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 23,
+     "part": 0.913
+    }
+   },
+   {
+    "fichier": "app/services/fomc.py",
+    "ligne": 114,
+    "fin": 159,
+    "nom": "parse_calendar",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 26,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/fred.py",
+    "ligne": 293,
+    "fin": 366,
+    "nom": "FredClient.get_series_observations",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 22,
+     "part": 0.864
+    }
+   },
+   {
+    "fichier": "app/services/fund_scorecard.py",
+    "ligne": 368,
+    "fin": 400,
+    "nom": "book_levels",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 17,
+     "part": 0.941
+    }
+   },
+   {
+    "fichier": "app/services/fund_scorecard.py",
+    "ligne": 720,
+    "fin": 798,
+    "nom": "build_scorecard",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2189,
+    "fin": 2201,
+    "nom": "_names_after_a_gap",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 3,
+     "lignes_executables": 3,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2394,
+    "fin": 2407,
+    "nom": "_offset_reading",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2556,
+    "fin": 2568,
+    "nom": "_counted_columns",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 4,
+     "lignes_executables": 4,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4039,
+    "fin": 4062,
+    "nom": "add_unsettled_awards",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4219,
+    "fin": 4228,
+    "nom": "_with_one_incentive",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 8,
+     "part": 0.875
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4377,
+    "fin": 4398,
+    "nom": "read_untitled_tables.extract_summary_compensation",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4854,
+    "fin": 4868,
+    "nom": "read_by_rank.extract_summary_compensation",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6651,
+    "fin": 6674,
+    "nom": "_without_overflow",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 6677,
+    "fin": 6690,
+    "nom": "_continued",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 11,
+     "part": 0.909
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 7039,
+    "fin": 7067,
+    "nom": "circular_facts",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_etf_costs.py",
+    "ligne": 120,
+    "fin": 133,
+    "nom": "ncsr_filings",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 6,
+     "lignes_executables": 6,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/halal_etf_costs.py",
+    "ligne": 391,
+    "fin": 427,
+    "nom": "_read_trust",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 27,
+     "lignes_executables": 32,
+     "part": 0.844
+    }
+   },
+   {
+    "fichier": "app/services/info_amounts.py",
+    "ligne": 128,
+    "fin": 164,
+    "nom": "trailing_free_cash_flow",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/isin_annotation.py",
+    "ligne": 79,
+    "fin": 96,
+    "nom": "symboles",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/islamic_funds.py",
+    "ligne": 233,
+    "fin": 253,
+    "nom": "choose_isin",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/macro_inflation_liquidity.py",
+    "ligne": 153,
+    "fin": 187,
+    "nom": "describe_series",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/macro_level_detail.py",
+    "ligne": 493,
+    "fin": 568,
+    "nom": "build",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 18,
+     "part": 0.944
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 214,
+    "fin": 234,
+    "nom": "_kind",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 18,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 648,
+    "fin": 673,
+    "nom": "_label_before",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/off_exchange.py",
+    "ligne": 182,
+    "fin": 259,
+    "nom": "build_off_exchange",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 23,
+     "part": 0.957
+    }
+   },
+   {
+    "fichier": "app/services/offexchange_short_share.py",
+    "ligne": 186,
+    "fin": 228,
+    "nom": "compute_session",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/performance_bridge.py",
+    "ligne": 76,
+    "fin": 122,
+    "nom": "line_values",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 669,
+    "fin": 764,
+    "nom": "typed_portfolio_cash_flows",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 713,
+    "fin": 750,
+    "nom": "_concentration_by_isin",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1408,
+    "fin": 1529,
+    "nom": "PortfolioService.get_portfolio_performance",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 37,
+     "lignes_executables": 40,
+     "part": 0.925
+    }
+   },
+   {
+    "fichier": "app/services/primary_dealers.py",
+    "ligne": 131,
+    "fin": 161,
+    "nom": "_identity",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 11,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 830,
+    "fin": 864,
+    "nom": "piotroski.c_shares",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 27,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 246,
+    "fin": 279,
+    "nom": "price_basis",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_value.py",
+    "ligne": 295,
+    "fin": 328,
+    "nom": "_ttm_comparison",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 2,
+     "lignes_executables": 2,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 429,
+    "fin": 483,
+    "nom": "session_check_block",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 18,
+     "lignes_executables": 19,
+     "part": 0.947
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 805,
+    "fin": 892,
+    "nom": "covariance_block",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 21,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/services/sector_performance.py",
+    "ligne": 123,
+    "fin": 170,
+    "nom": "performance",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 23,
+     "part": 0.957
+    }
+   },
+   {
+    "fichier": "app/services/split_previous_close.py",
+    "ligne": 69,
+    "fin": 101,
+    "nom": "check",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 22,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/valuation.py",
+    "ligne": 449,
+    "fin": 488,
+    "nom": "load_estimates",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 23,
+     "part": 0.652
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_quarters.py",
+    "ligne": 140,
+    "fin": 153,
+    "nom": "_usd_rows",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 12,
+     "part": 0.75
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_quarters.py",
+    "ligne": 297,
+    "fin": 326,
+    "nom": "build_quarters",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_ttm.py",
+    "ligne": 146,
+    "fin": 164,
+    "nom": "extract_trailing",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 13,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 354,
+    "fin": 380,
+    "nom": "_trend_currencies",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 13,
+     "part": 0.769
+    }
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 910,
+    "fin": 952,
+    "nom": "YFinanceService._refuse_truncated",
+    "complexite": 12,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 26,
+     "lignes_executables": 26,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 476,
+    "fin": 547,
+    "nom": "sector_detail_route",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 25,
+     "part": 0.88
+    }
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1482,
+    "fin": 1552,
+    "nom": "esef_filings_by_ticker",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": false,
+     "lignes_executees": 0,
+     "lignes_executables": 25,
+     "part": 0.0
+    }
+   },
+   {
+    "fichier": "app/routes/exclusions.py",
+    "ligne": 214,
+    "fin": 256,
+    "nom": "list_exclusions",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 21,
+     "part": 0.714
+    }
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1866,
+    "fin": 1926,
+    "nom": "world_bank_country",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 19,
+     "part": 0.842
+    }
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1021,
+    "fin": 1069,
+    "nom": "update_transaction",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 21,
+     "part": 0.952
+    }
+   },
+   {
+    "fichier": "app/routes/tenk_sections.py",
+    "ligne": 174,
+    "fin": 209,
+    "nom": "build_payload",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 3406,
+    "fin": 3435,
+    "nom": "get_earnings_documents._fetch",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/also_viewed.py",
+    "ligne": 49,
+    "fin": 81,
+    "nom": "parse",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 23,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/bundesbank.py",
+    "ligne": 143,
+    "fin": 198,
+    "nom": "BundesbankClient._history",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 31,
+     "part": 0.71
+    }
+   },
+   {
+    "fichier": "app/services/canonical_json.py",
+    "ligne": 29,
+    "fin": 52,
+    "nom": "_number",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/canonical_json.py",
+    "ligne": 63,
+    "fin": 83,
+    "nom": "canonical",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 18,
+     "part": 0.944
+    }
+   },
+   {
+    "fichier": "app/services/cftc.py",
+    "ligne": 94,
+    "fin": 145,
+    "nom": "CftcClient._fetch_report",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 31,
+     "part": 0.806
+    }
+   },
+   {
+    "fichier": "app/services/cik_resolution.py",
+    "ligne": 366,
+    "fin": 391,
+    "nom": "candidates_from_entity_filter",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/committee_scoring.py",
+    "ligne": 75,
+    "fin": 111,
+    "nom": "hit_rates",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/compliance_override.py",
+    "ligne": 255,
+    "fin": 305,
+    "nom": "check_use",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/currency_compare.py",
+    "ligne": 75,
+    "fin": 99,
+    "nom": "compare",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 915,
+    "fin": 949,
+    "nom": "_working_capital_block",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/dcf.py",
+    "ligne": 1140,
+    "fin": 1185,
+    "nom": "wacc",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 14,
+     "part": 0.929
+    }
+   },
+   {
+    "fichier": "app/services/decision_log.py",
+    "ligne": 160,
+    "fin": 200,
+    "nom": "decision_row",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 10,
+     "part": 0.9
+    }
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 509,
+    "fin": 533,
+    "nom": "insider_symbols",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 161,
+    "fin": 194,
+    "nom": "EDGARService._load_cik_mapping",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 28,
+     "part": 0.893
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 635,
+    "fin": 744,
+    "nom": "EDGARService.get_fundamentals_long",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 21,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/edgar.py",
+    "ligne": 1807,
+    "fin": 1852,
+    "nom": "EDGARService._check_against_reports",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/esef_filings.py",
+    "ligne": 131,
+    "fin": 172,
+    "nom": "country_coverage",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/esef_filings.py",
+    "ligne": 199,
+    "fin": 254,
+    "nom": "serve",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/euro_curve_detail.py",
+    "ligne": 137,
+    "fin": 183,
+    "nom": "build",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 13,
+     "part": 0.923
+    }
+   },
+   {
+    "fichier": "app/services/exchange_sessions.py",
+    "ligne": 122,
+    "fin": 171,
+    "nom": "_place",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 26,
+     "part": 0.962
+    }
+   },
+   {
+    "fichier": "app/services/exclusions.py",
+    "ligne": 124,
+    "fin": 161,
+    "nom": "index_universe",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 20,
+     "part": 0.95
+    }
+   },
+   {
+    "fichier": "app/services/filing_alerts.py",
+    "ligne": 437,
+    "fin": 466,
+    "nom": "_columns",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 18,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/filing_alerts.py",
+    "ligne": 594,
+    "fin": 670,
+    "nom": "build_payload",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 17,
+     "part": 0.941
+    }
+   },
+   {
+    "fichier": "app/services/fred.py",
+    "ligne": 612,
+    "fin": 646,
+    "nom": "FredClient.get_curve",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/fred.py",
+    "ligne": 704,
+    "fin": 756,
+    "nom": "FredClient.get_realtime_observations",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 22,
+     "part": 0.682
+    }
+   },
+   {
+    "fichier": "app/services/fund_book.py",
+    "ligne": 261,
+    "fin": 297,
+    "nom": "build_journal_payload",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 9,
+     "part": 0.889
+    }
+   },
+   {
+    "fichier": "app/services/fund_scorecard.py",
+    "ligne": 225,
+    "fin": 260,
+    "nom": "horizon_return",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 13,
+     "part": 0.846
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 380,
+    "fin": 405,
+    "nom": "circulars_to_read",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 15,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 954,
+    "fin": 976,
+    "nom": "_join_halves",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1126,
+    "fin": 1140,
+    "nom": "_tagged_pay_rows",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 1242,
+    "fin": 1252,
+    "nom": "_pay_table_says",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 5,
+     "lignes_executables": 5,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2788,
+    "fin": 2807,
+    "nom": "read_shifted_years.split_header_data",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 2932,
+    "fin": 2960,
+    "nom": "_person_blocks",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 20,
+     "lignes_executables": 20,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 3109,
+    "fin": 3126,
+    "nom": "read_rowspan_headers.split_header_data",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 15,
+     "part": 0.867
+    }
+   },
+   {
+    "fichier": "app/services/governance.py",
+    "ligne": 4556,
+    "fin": 4565,
+    "nom": "_omits_paid_row",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 7,
+     "lignes_executables": 7,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/industry_recessions.py",
+    "ligne": 326,
+    "fin": 344,
+    "nom": "join",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 14,
+     "part": 0.714
+    }
+   },
+   {
+    "fichier": "app/services/macro_level_detail.py",
+    "ligne": 374,
+    "fin": 393,
+    "nom": "runs_below_zero",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 16,
+     "lignes_executables": 16,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/multpl.py",
+    "ligne": 261,
+    "fin": 308,
+    "nom": "describe_position",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ofr.py",
+    "ligne": 189,
+    "fin": 209,
+    "nom": "parse_fsi_csv",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 16,
+     "part": 0.938
+    }
+   },
+   {
+    "fichier": "app/services/ohlcv_intervals.py",
+    "ligne": 702,
+    "fin": 747,
+    "nom": "correct_missing_prices",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 17,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ownership.py",
+    "ligne": 256,
+    "fin": 277,
+    "nom": "exclusion_reason",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/ownership.py",
+    "ligne": 370,
+    "fin": 441,
+    "nom": "build_planned_sale_row",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 25,
+     "lignes_executables": 25,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/peer_selection.py",
+    "ligne": 169,
+    "fin": 239,
+    "nom": "select_peers",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/performance_bridge.py",
+    "ligne": 125,
+    "fin": 160,
+    "nom": "gross_flows",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 24,
+     "lignes_executables": 25,
+     "part": 0.96
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_engine.py",
+    "ligne": 133,
+    "fin": 167,
+    "nom": "split_scale_known",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1140,
+    "fin": 1181,
+    "nom": "PortfolioService._history_inputs",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 13,
+     "lignes_executables": 13,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portfolio_service.py",
+    "ligne": 1545,
+    "fin": 1591,
+    "nom": "PortfolioService._bridge_block",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 14,
+     "lignes_executables": 14,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/portwatch.py",
+    "ligne": 236,
+    "fin": 270,
+    "nom": "PortWatchClient._read_all",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 29,
+     "part": 0.793
+    }
+   },
+   {
+    "fichier": "app/services/presented_statements.py",
+    "ligne": 58,
+    "fin": 87,
+    "nom": "_primary_period",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 17,
+     "lignes_executables": 18,
+     "part": 0.944
+    }
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 635,
+    "fin": 690,
+    "nom": "solvency",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 29,
+     "lignes_executables": 29,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 1549,
+    "fin": 1578,
+    "nom": "sector_comparison",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/relative_value.py",
+    "ligne": 412,
+    "fin": 446,
+    "nom": "_ratios_by_cik",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/risk.py",
+    "ligne": 2109,
+    "fin": 2256,
+    "nom": "RiskService._assemble",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 21,
+     "lignes_executables": 22,
+     "part": 0.955
+    }
+   },
+   {
+    "fichier": "app/services/risk_metrics.py",
+    "ligne": 545,
+    "fin": 586,
+    "nom": "select_benchmark",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 19,
+     "lignes_executables": 19,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/short_interest.py",
+    "ligne": 423,
+    "fin": 488,
+    "nom": "build_short_interest",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 22,
+     "lignes_executables": 22,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/total_return.py",
+    "ligne": 303,
+    "fin": 347,
+    "nom": "rebuild_adjusted_records",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 28,
+     "lignes_executables": 30,
+     "part": 0.933
+    }
+   },
+   {
+    "fichier": "app/services/treasury.py",
+    "ligne": 230,
+    "fin": 268,
+    "nom": "TreasuryFiscalClient.fetch_rows",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 23,
+     "lignes_executables": 26,
+     "part": 0.885
+    }
+   },
+   {
+    "fichier": "app/services/valuation.py",
+    "ligne": 413,
+    "fin": 446,
+    "nom": "load_dividends",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 21,
+     "part": 0.524
+    }
+   },
+   {
+    "fichier": "app/services/var_backtest.py",
+    "ligne": 55,
+    "fin": 68,
+    "nom": "lr_independence",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 12,
+     "lignes_executables": 12,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/watchlist_calendar.py",
+    "ligne": 124,
+    "fin": 145,
+    "nom": "next_publication",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 11,
+     "lignes_executables": 13,
+     "part": 0.846
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 616,
+    "fin": 634,
+    "nom": "fiscal_year_ends",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 9,
+     "lignes_executables": 9,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 809,
+    "fin": 832,
+    "nom": "forms_present",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 10,
+     "lignes_executables": 10,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1375,
+    "fin": 1380,
+    "nom": "_share_rows",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 2,
+     "lignes_executables": 2,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/xbrl_facts.py",
+    "ligne": 1719,
+    "fin": 1731,
+    "nom": "_instants_by_filing",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 8,
+     "lignes_executables": 8,
+     "part": 1.0
+    }
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 598,
+    "fin": 635,
+    "nom": "YFinanceService._classify_error",
+    "complexite": 11,
+    "rang": "C",
+    "case": "code produit",
+    "test": {
+     "atteinte": true,
+     "lignes_executees": 15,
+     "lignes_executables": 15,
+     "part": 1.0
+    }
+   }
+  ]
+ },
+ "jscpd": {
+  "seuils": {
+   "lignes": 50,
+   "jetons": 100
+  },
+  "back": {
+   "fichiers_suivis": 1469,
+   "fichiers_lus_suivis": 1408,
+   "suivis_non_lus": [
+    "app/__init__.py",
+    "app/db/__init__.py",
+    "app/models/__init__.py",
+    "app/models/responses.py",
+    "app/routes/__init__.py",
+    "app/routes/halal_etf_costs.py",
+    "app/services/__init__.py",
+    "app/services/ticker_mapping.py",
+    "app/utils/__init__.py",
+    "scripts/__init__.py",
+    "scripts/_acces_api.py",
+    "scripts/measure_cause_societe_secteur.py",
+    "scripts/measure_d252_projection.py",
+    "scripts/measure_exclusions_fraicheur.py",
+    "scripts/measure_fiche_ev_ebitda.py",
+    "scripts/measure_fiche_pe_perte.py",
+    "scripts/measure_fiche_synthese_refus.py",
+    "scripts/measure_frais_benchmark.py",
+    "scripts/measure_fx_courant.py",
+    "scripts/measure_macro_context_cotation.py",
+    "scripts/measure_r121_1_taille.py",
+    "scripts/measure_raison_cible_vide.py",
+    "scripts/measure_rendement_zero.py",
+    "scripts/measure_seance_reference.py",
+    "scripts/measure_segments_poids.py",
+    "scripts/measure_source_actionnaires.py",
+    "scripts/measure_variation_hebdo.py",
+    "scripts/measure_ytd_base.py",
+    "tests/__init__.py",
+    "tests/test_branches_mortes.py",
+    "tests/test_division_serie.py",
+    "tests/test_earnings_dates_depth.py",
+    "tests/test_edgar_smoke.py",
+    "tests/test_fx_courant.py",
+    "tests/test_inventaire_travaux.py",
+    "tests/test_measure_attribution_brinson.py",
+    "tests/test_measure_backtest_passage.py",
+    "tests/test_measure_classes_tiret.py",
+    "tests/test_measure_courbe_derniere_seance.py",
+    "tests/test_measure_d299_jeux_trimestriels.py",
+    "tests/test_measure_ecart_capitalisation.py",
+    "tests/test_measure_equivalent_euro.py",
+    "tests/test_measure_facteurs_aqr.py",
+    "tests/test_measure_filings_xbrl.py",
+    "tests/test_measure_filtre_sectoriel.py",
+    "tests/test_measure_flux_libre.py",
+    "tests/test_measure_indicateurs_techniques.py",
+    "tests/test_measure_indice_couverture.py",
+    "tests/test_measure_info_normalisees.py",
+    "tests/test_measure_multiples_justifies.py",
+    "tests/test_measure_pairs_sic.py",
+    "tests/test_measure_profil_sec.py",
+    "tests/test_measure_rapports_20f_devise.py",
+    "tests/test_measure_recherche_fred_projection.py",
+    "tests/test_measure_risque_geopolitique.py",
+    "tests/test_measure_simulateur_objectif.py",
+    "tests/test_measure_taux_sans_risque_euro_fenetre.py",
+    "tests/test_measure_vocabulaire_screener.py",
+    "tests/test_smart_money_network.py",
+    "tests/test_ticker_classifier.py",
+    "tests/test_universe_network.py"
+   ],
+   "suivis_non_lus_50_lignes_ou_plus": [],
+   "lus_non_suivis": 0,
+   "doublons_hors_depot": 0
+  },
+  "front": {
+   "fichiers_suivis": 1282,
+   "fichiers_lus_suivis": 1005,
+   "suivis_non_lus": [
+    "scripts/fixtures/gen_exclusions_sources_2026_11_28.py",
+    "scripts/fixtures/gen_tear_sheet_2026_11_27.py",
+    "scripts/fixtures/gen_tear_sheet_2026_12_05.py",
+    "scripts/fixtures/gen_tear_sheet_inities_2026_12_05.py",
+    "scripts/fixtures/gen_tear_sheet_pe_2026_12_05.py",
+    "scripts/fixtures/gen_tear_sheet_volatilite_2026_12_05.py",
+    "src/components/calendar/foreignReportsLabels.js",
+    "src/components/charts/ChartErrorBoundary.jsx",
+    "src/components/fundamentals/EurEquivalentNote.jsx",
+    "src/components/fundamentals/absentLinesLabels.js",
+    "src/components/fundamentals/presentedStatementsLabels.js",
+    "src/components/fundamentals/revenueSegmentsLabels.js",
+    "src/components/governance/ProxyFooter.jsx",
+    "src/components/governance/proxyContestsLabels.js",
+    "src/components/layout/NotFound.jsx",
+    "src/components/layout/RouteErrorBoundary.jsx",
+    "src/components/layout/RouteFallback.jsx",
+    "src/components/macro/ActivitySection.jsx",
+    "src/components/macro/InflationSection.jsx",
+    "src/components/macro/MomentumBlock.jsx",
+    "src/components/macro/geopoliticalLabels.js",
+    "src/components/macro/momentumLabels.js",
+    "src/components/macro/shortPositionsEuropeLabels.js",
+    "src/components/markets/colors.js",
+    "src/components/markets/commodities/commodityDetailLabels.js",
+    "src/components/markets/commodities/pinkSheetLabels.js",
+    "src/components/markets/forex/ClosesBasisNote.jsx",
+    "src/components/markets/forex/StoppedRowNote.jsx",
+    "src/components/markets/forex/forexDetailLabels.js",
+    "src/components/markets/industryRecessions/industryRecessionsLabels.js",
+    "src/components/markets/movers/SymbolLink.jsx",
+    "src/components/markets/sectorPerformance/sectorDetailLabels.js",
+    "src/components/markets/sessions/sessionsLabels.js",
+    "src/components/markets/shared/ChangeBasisNote.jsx",
+    "src/components/markets/shared/DiscardedQuoteNote.jsx",
+    "src/components/markets/shared/MissingChangeNote.jsx",
+    "src/components/markets/shared/MissingPerformanceNote.jsx",
+    "src/components/markets/shared/PositionBar.jsx",
+    "src/components/markets/shared/Sparkline.jsx",
+    "src/components/markets/shared/YearRangeNote.jsx",
+    "src/components/panel/BlockGroup.stories.jsx",
+    "src/components/panel/Panel.stories.jsx",
+    "src/components/portfolio/AllLinesDetails.jsx",
+    "src/components/portfolio/EurUsdCard.jsx",
+    "src/components/portfolio/MacroContextCard.jsx",
+    "src/components/portfolio/RealizedNotes.jsx",
+    "src/components/portfolio/SessionCloseLines.jsx",
+    "src/components/portfolio/activeContributionLabels.js",
+    "src/components/portfolio/capitalGainsLabels.js",
+    "src/components/portfolio/closeCheckLabels.js",
+    "src/components/portfolio/performanceAssumptionsLabels.js",
+    "src/components/portfolio/performanceBridgeLabels.js",
+    "src/components/portfolio/riskLabels.js",
+    "src/components/portfolio/sizingLabels.js",
+    "src/components/prices/FxClosesNote.jsx",
+    "src/components/prices/YearRangeLine.jsx",
+    "src/components/prices/closingQuoteLabels.js",
+    "src/components/prices/intradayLabels.js",
+    "src/components/prices/longLabels.js",
+    "src/components/prices/technicalsLabels.js",
+    "src/components/prices/volumeProfileLabels.js",
+    "src/components/risk/intradayVolatilityLabels.js",
+    "src/components/screener/famaFrenchLabels.js",
+    "src/components/shell/MainTabs.jsx",
+    "src/components/shell/ThemeToggle.jsx",
+    "src/components/shell/ViewTabs.jsx",
+    "src/components/shell/ownerAccessLabels.js",
+    "src/components/shell/useShellLocation.js",
+    "src/components/smart-money/blockChangesLabels.js",
+    "src/components/smart-money/failsToDeliverLabels.js",
+    "src/components/smart-money/shortVolumeLabels.js",
+    "src/components/table/DataTable.stories.jsx",
+    "src/components/tools/dcaProjectionLabels.js",
+    "src/components/tools/goalLabels.js",
+    "src/components/ui/DataUnavailable.jsx",
+    "src/components/ui/EmptyState.jsx",
+    "src/components/ui/KPICard.jsx",
+    "src/components/ui/LoadingSkeleton.jsx",
+    "src/components/ui/MetricRow.jsx",
+    "src/components/ui/PriceDisplay.jsx",
+    "src/components/ui/SectionHeader.jsx",
+    "src/components/ui/TimeframeToggle.jsx",
+    "src/components/ui/TrendBadge.jsx",
+    "src/components/ui/index.js",
+    "src/components/valuation/ValuationCard.jsx",
+    "src/components/valuation/industryReferenceLabels.js",
+    "src/components/valuation/withheldRatiosLabels.js",
+    "src/components/virtual/VirtualList.stories.jsx",
+    "src/hooks/useAccountsCurrency.js",
+    "src/hooks/useAfterFirstPaint.js",
+    "src/hooks/useAgenda.js",
+    "src/hooks/useBenchmarkComposition.js",
+    "src/hooks/useCapitalGains.js",
+    "src/hooks/useCloseCheck.js",
+    "src/hooks/useDcaProjection.js",
+    "src/hooks/useDividendsByCountry.js",
+    "src/hooks/useDividendsCalendar.js",
+    "src/hooks/useEarningsFallback.js",
+    "src/hooks/useEurUsd.js",
+    "src/hooks/useExclusions.js",
+    "src/hooks/useFomc.js",
+    "src/hooks/useGlobalScreener.js",
+    "src/hooks/useGoalSimulation.js",
+    "src/hooks/useHalalEtfCosts.js",
+    "src/hooks/useIsinTicker.js",
+    "src/hooks/useMacroBis.js",
+    "src/hooks/useMacroChokepoints.js",
+    "src/hooks/useMacroEu.js",
+    "src/hooks/useMacroEuCurve.js",
+    "src/hooks/useMacroEuCurveDetail.js",
+    "src/hooks/useMacroEurostat.js",
+    "src/hooks/useMacroFedHoldings.js",
+    "src/hooks/useMacroGdpnow.js",
+    "src/hooks/useMacroGeopolitical.js",
+    "src/hooks/useMacroLiquidite.js",
+    "src/hooks/useMacroPrimaryDealers.js",
+    "src/hooks/useMacroRegime.js",
+    "src/hooks/useMacroRevisions.js",
+    "src/hooks/useMacroSeries.js",
+    "src/hooks/useMacroSeriesDetail.js",
+    "src/hooks/useMacroSeriesSearch.js",
+    "src/hooks/useMacroUs.js",
+    "src/hooks/useMarketNews.js",
+    "src/hooks/useMarketsCommodities.js",
+    "src/hooks/useMarketsCommodityDetail.js",
+    "src/hooks/useMarketsForex.js",
+    "src/hooks/useMarketsForexDetail.js",
+    "src/hooks/useMarketsIndices.js",
+    "src/hooks/useMarketsIndustryRecessions.js",
+    "src/hooks/useMarketsIpoCalendar.js",
+    "src/hooks/useMarketsMovers.js",
+    "src/hooks/useMarketsOffExchangeShortShare.js",
+    "src/hooks/useMarketsSectorDetail.js",
+    "src/hooks/useMarketsSectorPerformance.js",
+    "src/hooks/useMarketsSessions.js",
+    "src/hooks/useMarketsSplits.js",
+    "src/hooks/useMarketsVolatility.js",
+    "src/hooks/useMorningNote.js",
+    "src/hooks/useNameSearch.js",
+    "src/hooks/useOrderTicket.js",
+    "src/hooks/usePinkSheet.js",
+    "src/hooks/usePortfolioBenchmark.js",
+    "src/hooks/usePortfolioDca.js",
+    "src/hooks/usePortfolioHistoricalStress.js",
+    "src/hooks/usePortfolioHistory.js",
+    "src/hooks/usePortfolioMacroContext.js",
+    "src/hooks/usePortfolioPerformance.js",
+    "src/hooks/usePortfolioRisk.js",
+    "src/hooks/usePortfolioSizing.js",
+    "src/hooks/usePortfolioSummary.js",
+    "src/hooks/useResearchSignals.js",
+    "src/hooks/useScreener.js",
+    "src/hooks/useScreenerOptions.js",
+    "src/hooks/useShortPositionsEurope.js",
+    "src/hooks/useTaxSheet.js",
+    "src/hooks/useTickerAlsoViewed.js",
+    "src/hooks/useTickerAnalystActions.js",
+    "src/hooks/useTickerAnalystEstimates.js",
+    "src/hooks/useTickerAnalystGrades.js",
+    "src/hooks/useTickerCalendarDates.js",
+    "src/hooks/useTickerCommentLetters.js",
+    "src/hooks/useTickerDcf.js",
+    "src/hooks/useTickerDividendStats.js",
+    "src/hooks/useTickerDividends.js",
+    "src/hooks/useTickerDividendsList.js",
+    "src/hooks/useTickerEarningsCalendar.js",
+    "src/hooks/useTickerEarningsDocument.js",
+    "src/hooks/useTickerEarningsSurprises.js",
+    "src/hooks/useTickerEquityValuation.js",
+    "src/hooks/useTickerEstimateRevisions.js",
+    "src/hooks/useTickerEventStudy.js",
+    "src/hooks/useTickerFailsToDeliver.js",
+    "src/hooks/useTickerFilingAlerts.js",
+    "src/hooks/useTickerFilings.js",
+    "src/hooks/useTickerFilingsSearch.js",
+    "src/hooks/useTickerForeignReports.js",
+    "src/hooks/useTickerFundamentals.js",
+    "src/hooks/useTickerFundamentalsAsOf.js",
+    "src/hooks/useTickerFundamentalsLong.js",
+    "src/hooks/useTickerFundamentalsQuarters.js",
+    "src/hooks/useTickerFundamentalsTtm.js",
+    "src/hooks/useTickerGovernance.js",
+    "src/hooks/useTickerGrowthEstimates.js",
+    "src/hooks/useTickerHalal.js",
+    "src/hooks/useTickerHolders.js",
+    "src/hooks/useTickerImpliedVolatility.js",
+    "src/hooks/useTickerIndustryReference.js",
+    "src/hooks/useTickerInsiders.js",
+    "src/hooks/useTickerIntradayVolatility.js",
+    "src/hooks/useTickerIslamicFunds.js",
+    "src/hooks/useTickerNews.js",
+    "src/hooks/useTickerNewsFull.js",
+    "src/hooks/useTickerNextEarnings.js",
+    "src/hooks/useTickerOHLCV.js",
+    "src/hooks/useTickerOffExchange.js",
+    "src/hooks/useTickerOwnershipFilings.js",
+    "src/hooks/useTickerPeers.js",
+    "src/hooks/useTickerPresentedStatements.js",
+    "src/hooks/useTickerPriceTarget.js",
+    "src/hooks/useTickerProfile.js",
+    "src/hooks/useTickerQuality.js",
+    "src/hooks/useTickerQuote.js",
+    "src/hooks/useTickerRatios.js",
+    "src/hooks/useTickerRecommendations.js",
+    "src/hooks/useTickerRelativeValuation.js",
+    "src/hooks/useTickerRevenueSegments.js",
+    "src/hooks/useTickerRiskMetrics.js",
+    "src/hooks/useTickerShareholderReturns.js",
+    "src/hooks/useTickerShortInterest.js",
+    "src/hooks/useTickerShortVolume.js",
+    "src/hooks/useTickerSplitsList.js",
+    "src/hooks/useTickerTearSheet.js",
+    "src/hooks/useTickerTechnicals.js",
+    "src/hooks/useTickerTenkSections.js",
+    "src/hooks/useTickerValuationBands.js",
+    "src/hooks/useTickerVolatility.js",
+    "src/hooks/useTickerVolatilityCones.js",
+    "src/hooks/useUnrecordedDividends.js",
+    "src/hooks/useWatchlistCalendar.js",
+    "src/hooks/useWatchlistChart.js",
+    "src/hooks/useWatchlistFilings.js",
+    "src/hooks/useWatchlistMetrics.js",
+    "src/hooks/useWorldBank.js",
+    "src/lib/queryClient.js",
+    "src/pages/LandingPage.jsx",
+    "src/pages/TickerPage.jsx",
+    "src/pages/ToolsPage.jsx",
+    "src/pages/ticker-tabs/HalalTab.jsx",
+    "src/pages/ticker-tabs/NewsTab.jsx",
+    "src/pages/ticker-tabs/PricesTab.jsx",
+    "src/theme/alpha.js",
+    "src/utils/accountsCurrency.js",
+    "src/utils/correctedDates.js",
+    "src/utils/date.js",
+    "src/utils/dayCounts.js",
+    "src/utils/debtMaturities.js",
+    "src/utils/fxCloses.js",
+    "src/utils/insiderMarketCap.js",
+    "src/utils/isinTicker.js",
+    "src/utils/macroMomentum.js",
+    "src/utils/macroSituation.js",
+    "src/utils/marketState.js",
+    "src/utils/missingInputs.js",
+    "src/utils/moduleLoadFailure.js",
+    "src/utils/ohlcvVeille.js",
+    "src/utils/recents.js",
+    "src/utils/scaleErrors.js",
+    "src/utils/shortVolume.js",
+    "src/utils/signTone.js",
+    "src/utils/soldDividends.js",
+    "src/utils/truncatedHistory.js",
+    "src/utils/unrecordedDividends.js",
+    "tests/actionsEmises.test.jsx",
+    "tests/affichageF171Lot6.test.js",
+    "tests/agenda.test.jsx",
+    "tests/attributionsNonPrecisees.test.jsx",
+    "tests/correlationMatrixFailure.test.jsx",
+    "tests/coutDetteRefuse.test.jsx",
+    "tests/debtMaturitiesCard.test.jsx",
+    "tests/eurusdPosition.test.jsx",
+    "tests/exclusionsNonRelues.test.jsx",
+    "tests/fxRateSource.test.jsx",
+    "tests/industryReference.test.jsx",
+    "tests/institutionsAuDessusDe100.test.jsx",
+    "tests/institutionsDetentricesSansTeinte.test.jsx",
+    "tests/macroMomentum.test.jsx",
+    "tests/macroSituation.test.jsx",
+    "tests/medianeNonLue.test.jsx",
+    "tests/medianeRetiree.test.jsx",
+    "tests/noteDuMatin.test.jsx",
+    "tests/routeErrorBoundary.test.jsx",
+    "tests/secteurCauseSociete.test.jsx",
+    "tests/setup.js",
+    "tests/smoke.test.js",
+    "tests/surprisesAnciennes.test.jsx",
+    "tests/ventesADecouvertSansTeinte.test.jsx",
+    "tests/volatiliteClotures.test.jsx"
+   ],
+   "suivis_non_lus_50_lignes_ou_plus": [],
+   "lus_non_suivis": 0,
+   "doublons_hors_depot": 0
+  },
+  "doublons": 10,
+  "par_case": {
+   "cadre": 6,
+   "test": 3,
+   "code produit": 1
+  },
+  "localisation_invalide": 1,
+  "hors_fixture": 10,
+  "avec_code_produit": 1,
+  "top_avec_code_produit": [
+   {
+    "depot": "front",
+    "lignes": 121,
+    "jetons": 1409,
+    "a": {
+     "fichier": "src/components/markets/forex/ForexTable.jsx",
+     "debut": 19,
+     "fin": 139
+    },
+    "b": {
+     "fichier": "src/components/markets/indices/IndicesTable.jsx",
+     "debut": 18,
+     "fin": 129
+    },
+    "case": "code produit",
+    "localisation_valide": true,
+    "test_a": {
+     "atteinte": true,
+     "regle": "import direct (statique)",
+     "importe_par": [
+      "tests/base52Semaines.test.jsx",
+      "tests/devisesSoir.test.jsx",
+      "tests/marketsSession.test.jsx"
+     ],
+     "nombre": 3
+    },
+    "test_b": {
+     "atteinte": true,
+     "regle": "import direct (statique)",
+     "importe_par": [
+      "tests/base52Semaines.test.jsx",
+      "tests/marchesF171Lot4.test.jsx",
+      "tests/marketsSession.test.jsx"
+     ],
+     "nombre": 3
+    }
+   }
+  ],
+  "detail": [
+   {
+    "depot": "front",
+    "lignes": 121,
+    "jetons": 1409,
+    "a": {
+     "fichier": "src/components/markets/forex/ForexTable.jsx",
+     "debut": 19,
+     "fin": 139
+    },
+    "b": {
+     "fichier": "src/components/markets/indices/IndicesTable.jsx",
+     "debut": 18,
+     "fin": 129
+    },
+    "case": "code produit",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 95,
+    "jetons": 1514,
+    "a": {
+     "fichier": "scripts/measure_prenom_colle.py",
+     "debut": 60,
+     "fin": 154
+    },
+    "b": {
+     "fichier": "scripts/measure_total_au_dessus.py",
+     "debut": 62,
+     "fin": 156
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 69,
+    "jetons": 627,
+    "a": {
+     "fichier": "scripts/discovery_metrics_issuer_ddl.py",
+     "debut": 86,
+     "fin": 154
+    },
+    "b": {
+     "fichier": "scripts/fund_position_ddl.py",
+     "debut": 78,
+     "fin": 146
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 64,
+    "jetons": 1154,
+    "a": {
+     "fichier": "scripts/measure_cibles_avant_paie.py",
+     "debut": 46,
+     "fin": 109
+    },
+    "b": {
+     "fichier": "scripts/measure_total_au_dessus.py",
+     "debut": 52,
+     "fin": 107
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 64,
+    "jetons": 1007,
+    "a": {
+     "fichier": "scripts/measure_intitules_reste.py",
+     "debut": 31,
+     "fin": 94
+    },
+    "b": {
+     "fichier": "scripts/measure_intitules_suite.py",
+     "debut": 31,
+     "fin": 94
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 62,
+    "jetons": 459,
+    "a": {
+     "fichier": "tests/test_portfolio_benchmark.py",
+     "debut": 537,
+     "fin": 598
+    },
+    "b": {
+     "fichier": "tests/test_portfolio_history.py",
+     "debut": 517,
+     "fin": 341
+    },
+    "case": "test",
+    "localisation_valide": false
+   },
+   {
+    "depot": "back",
+    "lignes": 58,
+    "jetons": 478,
+    "a": {
+     "fichier": "tests/test_portfolio_fees.py",
+     "debut": 308,
+     "fin": 365
+    },
+    "b": {
+     "fichier": "tests/test_portfolio_xirr.py",
+     "debut": 570,
+     "fin": 627
+    },
+    "case": "test",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 54,
+    "jetons": 843,
+    "a": {
+     "fichier": "scripts/measure_entete_au_dessus_du_nom.py",
+     "debut": 58,
+     "fin": 111
+    },
+    "b": {
+     "fichier": "scripts/measure_tableau_sans_nom.py",
+     "debut": 54,
+     "fin": 107
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 54,
+    "jetons": 366,
+    "a": {
+     "fichier": "tests/test_portfolio_cash.py",
+     "debut": 288,
+     "fin": 341
+    },
+    "b": {
+     "fichier": "tests/test_portfolio_xirr.py",
+     "debut": 620,
+     "fin": 673
+    },
+    "case": "test",
+    "localisation_valide": true
+   },
+   {
+    "depot": "back",
+    "lignes": 51,
+    "jetons": 497,
+    "a": {
+     "fichier": "scripts/refresh_presented_statements.py",
+     "debut": 358,
+     "fin": 408
+    },
+    "b": {
+     "fichier": "scripts/refresh_revenue_segments.py",
+     "debut": 176,
+     "fin": 226
+    },
+    "case": "cadre",
+    "localisation_valide": true
+   }
+  ]
+ },
+ "couverture_mesuree": true,
+ "sans_case": 0
+}

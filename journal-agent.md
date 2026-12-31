@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~08:50 Paris — pilote local (Opus) : R141, l'analyse de sécurité, PR back #1552
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; R85 demande Railway : R141.
+- **Mesuré** (critères poussés avant, `74f068f8`) : back 52 failles sur 7 paquets (PyPI et OSV d'accord), front 45 sur 15 (npm et OSV d'accord), bandit 294, semgrep 13 ; 0 sans case.
+- **Trouvé** : un en-tête `Host` malformé fait passer la garde de la clé (401 → 200, hors réseau, clé factice). 3 atteignables au back, 0 au front. 2 critiques servies non atteintes (orjson sans correctif, Vite). `npm start` = `vite preview` : Vite sert le front en ligne.
+- **Ouvert** : ticket `arbitrage` `#1551` (option A par défaut : chemin routé, plafond d'import, `pypdf>=7.2`). Rien corrigé.
+- **Suite** : R142 (branches mortes) ; `#1551` si Daoudi répond.
+
 ## 2026-12-31 ~07:30 Paris — pilote local (Opus) : R140, le code mort, PR back #1550
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1516` sans réponse neuve (laissé ouvert). Aucune ligne `F…` `PRÊT` : R140, première ligne back sans Railway.

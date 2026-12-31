@@ -2,7 +2,7 @@
   "_provenance": {
     "script": "scripts/measure-route-coverage.mjs",
     "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-    "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
+    "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
     "front_files_parsed": 758
   },
   "back": {

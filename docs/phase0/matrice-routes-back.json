@@ -1,8 +1,8 @@
 {
   "_provenance": {
     "generator": "scripts/measure_matrice_routes.py --gel",
-    "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
-    "back_commit_date": "2026-12-31T00:22:28+01:00",
+    "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
+    "back_commit_date": "2026-12-31T20:41:31+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
   "api_route_count": 186,

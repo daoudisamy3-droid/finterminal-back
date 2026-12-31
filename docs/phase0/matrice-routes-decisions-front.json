@@ -1,6 +1,6 @@
 {
-  "source": "src/navigation/manifest.js EXCLUDED_ROUTES et PENDING_ROUTES",
-  "front_commit": "96285b9",
+  "source": "src/navigation/manifest.js",
+  "front_commit": "fc0f6b911be153901596396165a4fd18a24c6e53",
   "excluded": {
     "GET /": "Page technique du service.",
     "GET /health": "Sonde de Railway, distincte de /api/v1/health.",
@@ -9,7 +9,15 @@
     "GET /api/v1/ticker/{symbol}/cost-of-capital": "/dcf en embarque le payload complet : deux appels pourraient afficher un WACC et une valeur par action calculés sur deux cours (api.js, commentaire de COST_OF_CAPITAL).",
     "GET /api/v1/macro/portwatch/ports/{port_id}": "Aucune liste de ports n'est servie pour en choisir un (api.js, au-dessus de fetchMacroChokepoints).",
     "GET /api/v1/portfolio/transactions/{tx_id}": "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
-    "POST /api/v1/portfolio/transactions/bulk": "Restauration complète, qui peut écraser l'historique."
+    "POST /api/v1/portfolio/transactions/bulk": "Restauration complète, qui peut écraser l'historique.",
+    "GET /api/v1/markets/esef-coverage": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. La couverture ESEF dit quels émetteurs publient des rapports lisibles par machine : aucune décision d'investissement ne se prend à l'écran avec ce décompte.",
+    "GET /api/v1/markets/esef-filings/{lei}": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Cette lecture se fait par code LEI, et un LEI ne se connaît pas de tête ; la lecture par ticker (`ticker/{symbol}/esef-filings`) couvre le besoin.",
+    "GET /api/v1/ticker/{symbol}/esef-filings": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les rapports ESEF d'une société se demandent à l'outil MCP quand une question l'exige ; aucun écran de fiche n'en a besoin pour décider.",
+    "GET /api/v1/markets/french-industries/{division}": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les industries de Kenneth French sont une référence de classement pour l'analyse ; aucune décision ne s'y prend à l'écran."
   },
-  "pending": {}
+  "pending": {
+    "GET /api/v1/ticker/{symbol}/shariah-ratios": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict.",
+    "GET /api/v1/markets/indices/{symbol}": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices.",
+    "GET /api/v1/markets/universe/returns": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F193, priorité basse : attend l'opération Railway R119-3 (entrepôt de cours), biais du survivant affiché à l'écran."
+  }
 }

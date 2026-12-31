@@ -1,11 +1,11 @@
 {
   "_provenance": {
     "script": "scripts/measure_matrice_routes.py --matrice",
-    "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
+    "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
     "front_gel": {
       "script": "scripts/measure-route-coverage.mjs",
       "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-      "back_commit": "4ac36db5ff9617e426c6dbb5981bc4aa6633725b",
+      "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
       "front_files_parsed": 758
     }
   },
@@ -17,8 +17,8 @@
     "mcp_seul": 9,
     "orpheline": 2,
     "sans_ecran": 11,
-    "sans_ecran_avec_decision_ecrite": 4,
-    "sans_ecran_a_trancher": 7,
+    "sans_ecran_avec_decision_ecrite": 11,
+    "sans_ecran_a_trancher": 0,
     "outils_sans_chemin_propre": [
       "tickers_batch"
     ],
@@ -1014,7 +1014,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. La couverture ESEF dit quels émetteurs publient des rapports lisibles par machine : aucune décision d'investissement ne se prend à l'écran avec ce décompte."
     },
     {
       "method": "GET",
@@ -1027,7 +1027,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Cette lecture se fait par code LEI, et un LEI ne se connaît pas de tête ; la lecture par ticker (`ticker/{symbol}/esef-filings`) couvre le besoin."
     },
     {
       "method": "GET",
@@ -1095,7 +1095,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les industries de Kenneth French sont une référence de classement pour l'analyse ; aucune décision ne s'y prend à l'écran."
     },
     {
       "method": "GET",
@@ -1146,7 +1146,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices."
     },
     {
       "method": "GET",
@@ -1378,7 +1378,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F193, priorité basse : attend l'opération Railway R119-3 (entrepôt de cours), biais du survivant affiché à l'écran."
     },
     {
       "method": "GET",
@@ -2477,7 +2477,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les rapports ESEF d'une société se demandent à l'outil MCP quand une question l'exige ; aucun écran de fiche n'en a besoin pour décider."
     },
     {
       "method": "GET",
@@ -3146,7 +3146,7 @@
       "front_status": "absent",
       "front_pages": [],
       "front_api_functions": [],
-      "decision_ecrite_front": null
+      "decision_ecrite_front": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict."
     },
     {
       "method": "GET",

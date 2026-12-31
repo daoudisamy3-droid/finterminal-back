@@ -27,12 +27,11 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import yfinance as yf
-from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
 from app.services.ecb import EcbClient
 from app.services.markets_enrichment import weekend_quote_day
-from app.services.yfinance_service import YFinanceService
+from app.services.yfinance_service import YFinanceService, session_yahoo
 
 logger = logging.getLogger(__name__)
 
@@ -107,7 +106,9 @@ class FXService:
         self.cache = cache
         # Requis par `get_eurusd_rate_at_date` seulement.
         self.ecb = ecb
-        self.session = curl_requests.Session(impersonate="chrome124")
+        # D308 : une session ordinaire remplaçait celle du service dans le
+        # singleton de yfinance, budget et drapeau d'abandon compris.
+        self.session = session_yahoo("chrome124")
 
     async def close(self) -> None:
         """Ferme la session curl_cffi."""

@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 667 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 704 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 26 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 12:55 UTC", "valeur": 1 }
   ],
   "chantiers": [
@@ -1142,7 +1142,7 @@
     { "ref": "D307", "type": "dette", "titre": "La mention des six écarts de crédit ICE annonce une date de début fausse", "etat": "LIVRÉ", "pr": "#1530", "note": "La mention ne donne plus de date de début, qui se périmait chaque jour : elle dit que les trois ans glissent et que la plus ancienne date affichée est le vrai début. Les chiffres servis n'ont pas changé." },
     { "ref": "D309", "type": "dette", "titre": "Des milliers de tickers sortent en erreur 404 sans explication", "etat": "LIVRÉ", "pr": "#1567", "note": "Un titre sans comptes lisibles à la SEC n'est plus « introuvable » : la réponse dit pourquoi, avec ce que la société dépose vraiment (Bank OZK : aucun rapport annuel). Affichage à l'écran : F189." },
     { "ref": "D310", "type": "dette", "titre": "Aucune mesure en continu des appels aux sources qui échouent", "etat": "LIVRÉ", "pr": "#1570", "note": "Mesuré : l'état de santé ne compte aucun échec, ne nomme que 7 sources sur 24, et dit « ok » pour deux d'entre elles en lisant une copie en mémoire. Un compteur simple est remis à zéro à chaque mise à jour du serveur : découpé en trois suites." },
-    { "ref": "D310-1", "type": "dette", "titre": "Compter les appels et les échecs de chaque source", "etat": "PRÊT", "pr": null, "note": "Pour chaque source de données : combien d'appels, combien d'échecs, et depuis quand on compte." },
+    { "ref": "D310-1", "type": "dette", "titre": "Compter les appels et les échecs de chaque source", "etat": "LIVRÉ", "pr": "#1571", "note": "Pour chaque source de données : combien d'appels, combien d'échecs, et depuis quand on compte." },
     { "ref": "D310-2", "type": "dette", "titre": "Garder ces comptes heure par heure, et alerter", "etat": "PRÊT", "pr": null, "note": "Les comptes repartent de zéro à chaque mise à jour du serveur : les garder heure par heure pour que la surveillance du matin puisse alerter. Après D310-1." },
     { "ref": "D310-3", "type": "dette", "titre": "La vérification des sources dit « ok » sans les avoir appelées", "etat": "PRÊT", "pr": null, "note": "Deux sources sur sept répondent depuis une copie en mémoire : la vérification doit le dire, ou appeler vraiment." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },

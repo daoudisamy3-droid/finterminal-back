@@ -40,18 +40,39 @@ Autres paquets qui dépendent de Starlette, métadonnées lues : `mcp==1.12.4`
 (`starlette>=0.27`, `sse-starlette>=1.6.1`), `sse-starlette 3.0.3` (aucune),
 `marimo==0.26.0` du venv de recherche (`starlette>=0.37.2`). Aucun ne bouge.
 
-## 2. Vérifié sous le nouveau couple
+## 2. Ce que la montée changeait sans le dire : les octets servis
+
+Trouvé par la CI de la première version de la PR (`test_measure_dossier_rapports`,
+`mismatch`), reproduit sur le poste. Depuis FastAPI 0.130, une route au type de
+retour déclaré (`-> dict[str, Any]`, presque toutes les nôtres) avec la classe
+de réponse **par défaut** est écrite par `TypeAdapter.dump_json` (Pydantic),
+plus par `JSONResponse.render` (`json.dumps`). Rejouable par
+`python -m scripts.measure_d311_2_octets_servis` : **21 gels de `docs/phase0/`
+sur 770** changent d'octets (`1e-07` → `1e-7`, `1e+16` → `1e16`). Les valeurs
+sont égales, mais l'empreinte du journal MCP, que le lecteur recalcule depuis le
+texte reçu (lot 24), ne se retrouve plus.
+
+Corrigé : `FastAPI(default_response_class=JSONResponse)` dans `app/main.py` —
+une classe DÉCLARÉE n'est plus le défaut, FastAPI garde l'ancien chemin. Les deux
+bancs du lot 24 (`measure_dossier_rapports`, `measure_dossier_transport`) la
+déclarent aussi. `tests/test_d311_2_octets_servis.py` : aucune route de
+l'application ne garde la classe par défaut, octets `1e-07` tenus, et un témoin
+qui montre l'écart sans la déclaration. Un NaN sur une route typée sortait déjà
+`null` sous 0.115.14 : mesuré des deux côtés, inchangé.
+
+## 3. Vérifié sous le nouveau couple
 
 Banc : le couple installé à part (`pip install --no-deps --target`), placé en
 tête de `sys.path` par un lanceur ; le `.venv` du back intact.
 
-- suite entière `pytest tests -m "not network"` : voir le corps de la PR ;
+- suite entière `pytest tests -m "not network"` (avant le correctif du §2) :
+  14 302 verts, 238 sautés faute de Postgres, **1 échec**, l'empreinte du §2 ;
 - MCP : `list_tools()` = **163** sous 0.46.2 comme sous 1.3.1 ;
 - connexion (`/auth/login`, cookie, D244), relais MCP, OAuth, garde `Host`
   (D311-1), clé partagée, import : 294 verts, 64 sautés faute de Postgres
   (joués en CI).
 
-## 3. Le plafond de l'import
+## 4. Le plafond de l'import
 
 Rejouable : `.venv/Scripts/python -m scripts.measure_d311_2_poids_import`, gel
 dans `d311-2-poids-import.json`. Classeur construit avec les quinze colonnes que

@@ -57,6 +57,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 
 from app.services.canonical_json import canonical_sha256
 from scripts.measure_dossier_rapports import _has_nan, client_recompute
@@ -252,7 +253,9 @@ async def _panel_rows() -> list[dict[str, Any]]:
             row["excluded"] = "nan_refused_by_starlette"
             rows.append(row)
             continue
-        app = FastAPI()
+        # D311-2 : la classe de réponse de `app/main.py` (FastAPI >= 0.130
+        # écrirait sinon par Pydantic, `1e-7` au lieu de `1e-07`).
+        app = FastAPI(default_response_class=JSONResponse)
 
         @app.get("/gel")
         async def _gel(body: Any = body) -> Any:  # noqa: ANN401 - le corps figé, rendu tel quel

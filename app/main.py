@@ -315,6 +315,14 @@ app = FastAPI(
     version="0.1.0",
     description="API d'analyse financière multi-source (FMP, SEC EDGAR, yfinance).",
     lifespan=lifespan,
+    # D311-2 : DÉCLARÉE, et pas laissée par défaut. Depuis FastAPI 0.130, une
+    # route au type de retour déclaré (`-> dict[str, Any]`, presque toutes)
+    # avec la classe PAR DÉFAUT est écrite par Pydantic, plus par
+    # `JSONResponse.render`. Mesuré (`python -m scripts.measure_d311_2_octets_servis`) :
+    # 21 gels de `docs/phase0/` sur 770 changent d'octets (`1e-07` -> `1e-7`),
+    # ce qui casse l'empreinte du journal MCP que le lecteur recalcule (lot 24).
+    # Une classe explicite garde l'ancien chemin, octet pour octet.
+    default_response_class=JSONResponse,
 )
 
 # L'ORDRE DES DEUX APPELS COMPTE, et il est l'inverse de l'intuition :

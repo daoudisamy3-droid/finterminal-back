@@ -127,11 +127,27 @@ def test_la_vraie_application_refuse_un_classeur_de_6_mo(client):
     assert response.json()["error"] == "payload_too_large"
 
 
-def test_la_vraie_application_laisse_passer_un_petit_classeur(client):
-    """Sous le plafond, la route est atteinte : sans base, c'est `get_db` qui lève.
+class _RouteAtteinte(Exception):
+    pass
 
-    Aucune table n'est lue ni écrite : la dépendance refuse avant toute session.
+
+def test_la_vraie_application_laisse_passer_un_petit_classeur(client):
+    """Sous le plafond, la route est atteinte : sa dépendance de base est appelée.
+
+    Elle est remplacée par une sentinelle qui lève : aucune session ouverte,
+    aucune table lue ni écrite, avec ou sans Postgres (la CI en a un).
     """
-    fichier = ("petit.xlsx", b"x" * 1024, "application/octet-stream")
-    with pytest.raises(RuntimeError, match="DATABASE_URL"):
-        client.post(ROUTE, files={"file": fichier})
+    from app.db.database import get_db
+    from app.main import app
+
+    async def _sentinelle():
+        raise _RouteAtteinte
+        yield  # pragma: no cover - fait de la fonction un générateur
+
+    app.dependency_overrides[get_db] = _sentinelle
+    try:
+        fichier = ("petit.xlsx", b"x" * 1024, "application/octet-stream")
+        with pytest.raises(_RouteAtteinte):
+            client.post(ROUTE, files={"file": fichier})
+    finally:
+        app.dependency_overrides.pop(get_db, None)

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~20:15 Paris — pilote local (Opus) : réponse de Daoudi à `#1557` appliquée, F190 à F193 ouvertes, PR back #1573
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte. **Réponse neuve de Daoudi sur `#1557` (19:03 UTC)** : priorité de ce réveil.
+- **Fait** : R144 porte la décision ; F190 (décision écrite au manifeste du front, gel régénéré, 4 routes « Claude seul », 3 en attente), F191 (ratios charia MSCI/S&P sous la carte halal, sans verdict), F192 (fiche d'un indice), F193 (classement de l'univers, après R119-3, priorité basse). Ticket fermé avec un commentaire `[agent]`.
+- **Vérifié** : `format_etat_chantiers --check` d'accord (lots 667/708), 54 tests de la file verts en local, CI verte (`etat`). Non fusionnée (pilote).
+- **Au prochain réveil** : dernière livrée back → F190 dans `../depot-front`, puis F191. D310-2 attend toujours une semaine de comptes.
+
 ## 2026-12-31 ~19:00 Paris — pilote local (Opus) : D310-3, la sonde profonde de `/health` n'est plus servie par le cache, PR back #1572
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée D310-1 (back), aucune `F…` `PRÊT` ; D310-2 attend une semaine de D310-1 : D310-3.

@@ -1,0 +1,1231 @@
+{
+ "outils": {
+  "pip-audit": "2.10.1",
+  "bandit": "1.9.4",
+  "semgrep": "1.190.0",
+  "npm audit": "npm 11.17.0",
+  "osv": "api.osv.dev querybatch"
+ },
+ "back": {
+  "avis": 52,
+  "paquets": 7,
+  "bases_en_desaccord": [],
+  "par_case": {
+   "dans l'image, non atteinte": 49,
+   "dans l'image, atteignable": 3
+  },
+  "par_severite": {
+   "low": 26,
+   "medium": 14,
+   "high": 11,
+   "critical": 1
+  },
+  "detections": [
+   {
+    "paquet": "curl-cffi",
+    "version": "0.7.4",
+    "avis": "GHSA-qw2m-4pqf-rmpp",
+    "severite": "high",
+    "titre": "curl_cffi: Redirect-based SSRF leads to internal network access in curl_cffi (with TLS impersonation bypass)",
+    "corrige": [
+     "0.15.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "l'avis vise une URL fournie par un tiers ; app/ n'appelle curl_cffi que sur les adresses de ses sources, écrites dans le dépôt"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-22wc-j8c9-7gxg",
+    "severite": "medium",
+    "titre": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-386w-3w6q-9c53",
+    "severite": "low",
+    "titre": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+    "corrige": [
+     "4.2.12"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-57mc-wxv7-332q",
+    "severite": "low",
+    "titre": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-5qxg-3g64-7g62",
+    "severite": "low",
+    "titre": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-69rv-9gxw-r2jh",
+    "severite": "low",
+    "titre": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-6hxh-7x44-pwfg",
+    "severite": "low",
+    "titre": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-6w8w-m5rc-xhvp",
+    "severite": "low",
+    "titre": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-7mx6-8qvh-pvc4",
+    "severite": "low",
+    "titre": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-8f2v-28m2-26xx",
+    "severite": "low",
+    "titre": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-8gxc-gmm5-cjc4",
+    "severite": "low",
+    "titre": "filelock: Failed async release can unlock under a later holder",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-c7vg-7rqj-fjhq",
+    "severite": "medium",
+    "titre": "filelock: Untrusted lock waits can stall release of private async locks",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-cx2x-xp53-fq3w",
+    "severite": "medium",
+    "titre": "filelock: Failed async lock construction disables fork resets for other locks",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-f37p-fqrx-f498",
+    "severite": "low",
+    "titre": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-f65c-c2qh-wf3m",
+    "severite": "low",
+    "titre": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-fff3-xpx8-wvvv",
+    "severite": "low",
+    "titre": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-fmp2-7mgr-gp5h",
+    "severite": "medium",
+    "titre": "filelock: Planted Windows path prevents private soft-lock recovery",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-gqj6-5294-r46r",
+    "severite": "low",
+    "titre": "filelock: Strict soft lock can chmod unrelated directory",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-gvhc-qmqx-22pq",
+    "severite": "low",
+    "titre": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-h4mc-mqxc-5vrm",
+    "severite": "low",
+    "titre": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-hjx8-83j4-9x3q",
+    "severite": "low",
+    "titre": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-j77v-qg7h-37qr",
+    "severite": "low",
+    "titre": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-jcf5-mpj4-xfg8",
+    "severite": "medium",
+    "titre": "filelock: ReadWriteLock can remove unrelated empty directories",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-jcqr-c9r9-vgjh",
+    "severite": "low",
+    "titre": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-jw9g-h6rh-jp8v",
+    "severite": "low",
+    "titre": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-q5j8-xrw5-8mhf",
+    "severite": "low",
+    "titre": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-qg3h-xpfc-449f",
+    "severite": "low",
+    "titre": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-qhq2-c99f-cqjv",
+    "severite": "low",
+    "titre": "filelock: Read-only handles can strand strict lock claims on Windows",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-v72p-9mx4-gh3c",
+    "severite": "low",
+    "titre": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-vggp-mrgc-7g8j",
+    "severite": "low",
+    "titre": "filelock: ReadWriteLock write holds overlap after WAL header race",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "filelock",
+    "version": "4.2.10",
+    "avis": "GHSA-x3f4-g3q6-f985",
+    "severite": "low",
+    "titre": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+    "corrige": [
+     "4.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "app/ n'importe pas filelock ; chaque avis vise une classe de verrou (ReadWriteLock, SoftFileLock…) et un second compte sur la même machine"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-9h52-p55h-vw2f",
+    "severite": "high",
+    "titre": "Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default",
+    "corrige": [
+     "1.23.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "protection contre le rebinding DNS posée (mcp_server.py, TransportSecuritySettings, D254)"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-jpw9-pfvf-9f58",
+    "severite": "high",
+    "titre": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+    "corrige": [
+     "1.27.2"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "stateless_http=True : aucune session à détourner"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-vj7q-gjh5-988w",
+    "severite": "high",
+    "titre": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+    "corrige": [
+     "1.28.1"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "transport WebSocket jamais monté"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-5h93-6whr-6q8j",
+    "severite": "medium",
+    "titre": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies",
+    "corrige": [
+     "1.30.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-84m7-p3x7-pcfv",
+    "severite": "medium",
+    "titre": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+    "corrige": [
+     "2.2.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "stateless_http=True : aucune session accumulée"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-qx49-fqc8-xw99",
+    "severite": "high",
+    "titre": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+    "corrige": [
+     "1.30.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "client OAuth MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-rwrf-2pqf-9j8j",
+    "severite": "medium",
+    "titre": "Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas",
+    "corrige": [
+     "1.30.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "client MCP : app/ n'est que serveur"
+   },
+   {
+    "paquet": "mcp",
+    "version": "1.12.4",
+    "avis": "GHSA-w4fh-qvv9-3v23",
+    "severite": "medium",
+    "titre": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+    "corrige": [
+     "1.30.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "AuthSettings / token_verifier du SDK non employés : le jeton est vérifié par app/services/oauth_provider.py"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "avis": "GHSA-8w9h-qcf8-jg86",
+    "severite": "high",
+    "titre": "orjson can reuse the wrong JSON object key after a hash collision",
+    "corrige": null,
+    "case": "dans l'image, non atteinte",
+    "raison": "orjson.loads ne lit que les réponses des sources (SEC, Yahoo), jamais une requête entrante ; aucun champ d'autorisation n'y est lu"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "avis": "GHSA-gxwc-9pfr-x84p",
+    "severite": "high",
+    "titre": "orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+    "corrige": null,
+    "case": "dans l'image, non atteinte",
+    "raison": "vise orjson.dumps, jamais appelé dans l'image"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "avis": "GHSA-x24x-6cph-g679",
+    "severite": "critical",
+    "titre": "orjson: compact serializer can write past the output buffer when closing nested arrays",
+    "corrige": null,
+    "case": "dans l'image, non atteinte",
+    "raison": "vise orjson.dumps ; personne ne l'appelle dans l'image (edgartools et curl_cffi n'emploient que loads, ORJSONResponse jamais utilisée)"
+   },
+   {
+    "paquet": "orjson",
+    "version": "3.13.0",
+    "avis": "GHSA-xx49-6mph-j9xm",
+    "severite": "medium",
+    "titre": "orjson: Use-after-free in orjson.loads() when decoding a released memoryview",
+    "corrige": null,
+    "case": "dans l'image, non atteinte",
+    "raison": "exige un memoryview libéré passé à loads : aucun appel de ce type"
+   },
+   {
+    "paquet": "pypdf",
+    "version": "7.1.0",
+    "avis": "GHSA-vxwm-8m4v-3m2w",
+    "severite": "high",
+    "titre": " pypdf allows excessive memory use through crafted CMap entries",
+    "corrige": [
+     "7.2.0"
+    ],
+    "case": "dans l'image, atteignable",
+    "raison": "app/services/exclusion_sources.parse_ohchr extrait le texte du PDF de l'ONU ; un PDF piégé ferait gonfler la mémoire du cron, pas du serveur"
+   },
+   {
+    "paquet": "python-dotenv",
+    "version": "1.0.1",
+    "avis": "GHSA-mf9w-mj56-hr94",
+    "severite": "medium",
+    "titre": "python-dotenv: Symlink following in set_key allows arbitrary file overwrite via cross-device rename fallback",
+    "corrige": [
+     "1.2.2"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "set_key jamais appelé"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-2c2j-9gv5-cj73",
+    "severite": "medium",
+    "titre": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+    "corrige": [
+     "0.47.2"
+    ],
+    "case": "dans l'image, atteignable",
+    "raison": "UploadFile sur l'import de transactions (routes/portfolio.py), derrière la clé publique : un gros fichier bloque la boucle"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-7f5h-v6xp-fcq8",
+    "severite": "high",
+    "titre": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``",
+    "corrige": [
+     "0.49.1"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "FileResponse jamais employée"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-82w8-qh3p-5jfq",
+    "severite": "high",
+    "titre": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+    "corrige": [
+     "1.3.1"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "formulaire urlencodé seulement sur le flux OAuth, plafonné à 16 Ko avant la route (OAuthBodyLimitMiddleware, D245)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-86qp-5c8j-p5mr",
+    "severite": "medium",
+    "titre": "Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks",
+    "corrige": [
+     "1.0.1"
+    ],
+    "case": "dans l'image, atteignable",
+    "raison": "la garde de la clé (middleware.py) et la garde propriétaire (owner_access.py) décident sur request.url.path : mesuré hors réseau, un Host « …/health? » fait passer une route protégée (401 -> 200)"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-jp82-jpqv-5vv3",
+    "severite": "low",
+    "titre": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
+    "corrige": [
+     "1.3.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "request.url.hostname / netloc jamais lus"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-wqp7-x3pw-xc5r",
+    "severite": "high",
+    "titre": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+    "corrige": [
+     "1.1.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "StaticFiles jamais monté, et le serveur est sous Linux"
+   },
+   {
+    "paquet": "starlette",
+    "version": "0.46.2",
+    "avis": "GHSA-x746-7m8f-x49c",
+    "severite": "medium",
+    "titre": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+    "corrige": [
+     "1.1.0"
+    ],
+    "case": "dans l'image, non atteinte",
+    "raison": "HTTPEndpoint jamais employé"
+   }
+  ]
+ },
+ "front": {
+  "start": "vite preview --host 0.0.0.0 --port $PORT",
+  "avis": 45,
+  "paquets": 15,
+  "osv_sans_npm": [],
+  "npm_sans_osv": [],
+  "par_case": {
+   "dans l'image, non atteinte": 26,
+   "hors image": 19
+  },
+  "par_role": {
+   "outil de construction ou de test": 19,
+   "livré au navigateur": 17,
+   "serveur du front en production": 9
+  },
+  "detections": [
+   {
+    "paquet": "@vitest/mocker",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-82fw-gwwq-j7x9",
+    "severite": "moderate",
+    "titre": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "@vitest/mocker",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-qxg6-89mg-rqv8",
+    "severite": "moderate",
+    "titre": "Vitest: Code injection via unauthenticated manual mock registration",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-vh66-26gq-q6x8",
+    "severite": "moderate",
+    "titre": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-9fr6-4gfg-395g",
+    "severite": "moderate",
+    "titre": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-c29m-xwm3-cm6r",
+    "severite": "high",
+    "titre": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-mghh-pgcx-3jjj",
+    "severite": "high",
+    "titre": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-x97p-jq2g-jp4f",
+    "severite": "high",
+    "titre": "Axios: Prototype Pollution Gadget in axios toFormData Options",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-3pq3-5fj3-cg6v",
+    "severite": "high",
+    "titre": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-542g-h47m-68v8",
+    "severite": "high",
+    "titre": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initialization",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-j8rh-479h-cp32",
+    "severite": "moderate",
+    "titre": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-4hqw-qxg8-jxx2",
+    "severite": "moderate",
+    "titre": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-m8m8-qj5v-23w3",
+    "severite": "high",
+    "titre": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-44g4-m2mj-wpvx",
+    "severite": "moderate",
+    "titre": "Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass for internal IP ranges",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-r4gj-5m52-g5wh",
+    "severite": "high",
+    "titre": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-6746-99mh-37fc",
+    "severite": "high",
+    "titre": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "axios",
+    "role": "livré au navigateur",
+    "avis": "GHSA-26pv-57r2-4g6r",
+    "severite": "moderate",
+    "titre": "Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL",
+    "case": "dans l'image, non atteinte",
+    "raison": "au navigateur, axios passe par XMLHttpRequest : les avis visent l'adaptateur Node, HTTP/2 ou fetch (aucun `adapter` dans src/), un baseURL réduit à « / » (src/lib/api.js porte l'adresse complète) ou un prototype déjà pollué"
+   },
+   {
+    "paquet": "baseline-browser-mapping",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-w5vr-8v7q-w6rv",
+    "severite": "moderate",
+    "titre": "baseline-browser-mapping process termination on invalid input causes denial of service",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "browserslist",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-c83g-rgw3-j3cx",
+    "severite": "high",
+    "titre": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "browserslist",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-73wf-gq98-2v4g",
+    "severite": "high",
+    "titre": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "cross-spawn",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-ghv9-86vm-4v8m",
+    "severite": "critical",
+    "titre": "cross-spawn: Command injection on Windows when spawning batch files",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "cross-spawn",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-m6qr-m48x-3xhh",
+    "severite": "high",
+    "titre": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "cross-spawn",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-w3gc-668g-rf8f",
+    "severite": "high",
+    "titre": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "esbuild",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-67mh-4wv8-2f99",
+    "severite": "moderate",
+    "titre": "esbuild enables any website to send any requests to the development server and read the response",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "follow-redirects",
+    "role": "livré au navigateur",
+    "avis": "GHSA-q3jh-wrc6-jgq8",
+    "severite": "high",
+    "titre": "follow-redirects array-form headers bypass cross-origin credential stripping",
+    "case": "dans l'image, non atteinte",
+    "raison": "n'entre pas dans le paquet du navigateur : axios y remplace son adaptateur Node par un module vide (champ `browser`)"
+   },
+   {
+    "paquet": "follow-redirects",
+    "role": "livré au navigateur",
+    "avis": "GHSA-8r9p-f939-6h3c",
+    "severite": "high",
+    "titre": "follow-redirects sensitiveHeaders regex escaping can expose credential headers",
+    "case": "dans l'image, non atteinte",
+    "raison": "n'entre pas dans le paquet du navigateur : axios y remplace son adaptateur Node par un module vide (champ `browser`)"
+   },
+   {
+    "paquet": "follow-redirects",
+    "role": "livré au navigateur",
+    "avis": "GHSA-mrwp-f3q8-3g9p",
+    "severite": "high",
+    "titre": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+    "case": "dans l'image, non atteinte",
+    "raison": "n'entre pas dans le paquet du navigateur : axios y remplace son adaptateur Node par un module vide (champ `browser`)"
+   },
+   {
+    "paquet": "koa",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-hmmp-q352-cg4j",
+    "severite": "low",
+    "titre": "Koa: Host header validation bypass can poison generated URLs",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "playwright",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-7mvr-c777-76hp",
+    "severite": "high",
+    "titre": "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "postcss-selector-parser",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-w9m9-85wc-3x92",
+    "severite": "low",
+    "titre": "postcss-selector-parser allows denial of service through uncontrolled AST recursion",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "postcss-selector-parser",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-rj75-hqrm-r3gf",
+    "severite": "moderate",
+    "titre": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "postcss-selector-parser",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-67xj-gfww-g738",
+    "severite": "moderate",
+    "titre": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "semver",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-rfgr-cjwv-66j6",
+    "severite": "moderate",
+    "titre": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "source-map-js",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-68fv-2mgg-jv7q",
+    "severite": "high",
+    "titre": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "tinypool",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-5gmw-xhrv-c9v3",
+    "severite": "critical",
+    "titre": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "tinypool",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-85c8-ppgw-ccpr",
+    "severite": "critical",
+    "titre": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-4w7w-66w2-5vf9",
+    "severite": "moderate",
+    "titre": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-v6wh-96g9-6wx3",
+    "severite": "moderate",
+    "titre": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-698v-4r3x-3vcv",
+    "severite": "moderate",
+    "titre": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-r825-w8mm-5pxw",
+    "severite": "moderate",
+    "titre": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-587h-7wmj-h5pm",
+    "severite": "high",
+    "titre": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-9jrq-w75r-8gcw",
+    "severite": "low",
+    "titre": "Vite: Cross origin script execution through Vite custom middleware",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-rq7h-c2jc-7f22",
+    "severite": "moderate",
+    "titre": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-fx2h-pf6j-xcff",
+    "severite": "moderate",
+    "titre": "vite: `server.fs.deny` bypass on Windows alternate paths",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vite",
+    "role": "serveur du front en production",
+    "avis": "GHSA-p4f5-76q4-ffq7",
+    "severite": "critical",
+    "titre": "Vite: Network-exposed development server permits remote code execution",
+    "case": "dans l'image, non atteinte",
+    "raison": "vise le serveur de développement ; `vite preview` ne le lance pas"
+   },
+   {
+    "paquet": "vitest",
+    "role": "outil de construction ou de test",
+    "avis": "GHSA-82fw-gwwq-j7x9",
+    "severite": "moderate",
+    "titre": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+    "case": "hors image",
+    "raison": "jamais dans le paquet servi"
+   }
+  ]
+ },
+ "code": {
+  "bandit": {
+   "total": 294,
+   "par_severite": {
+    "LOW": 152,
+    "MEDIUM": 140,
+    "HIGH": 2
+   },
+   "par_regle": {
+    "MEDIUM B310 scripts": 67,
+    "MEDIUM B608 scripts": 39,
+    "LOW B603 scripts": 29,
+    "LOW B101 scripts": 26,
+    "LOW B404 scripts": 22,
+    "LOW B607 scripts": 19,
+    "MEDIUM B314 scripts": 16,
+    "LOW B405 scripts": 12,
+    "MEDIUM B608 app": 10,
+    "LOW B101 app": 9,
+    "LOW B110 scripts": 8,
+    "LOW B311 scripts": 8,
+    "LOW B112 scripts": 6,
+    "MEDIUM B314 app": 5,
+    "LOW B405 app": 4,
+    "LOW B110 app": 3,
+    "LOW B105 app": 2,
+    "LOW B106 app": 2,
+    "LOW B105 scripts": 2,
+    "HIGH B324 scripts": 2,
+    "MEDIUM B102 scripts": 2,
+    "MEDIUM B310 app": 1
+   }
+  },
+  "semgrep": {
+   "total": 13,
+   "erreurs_outil": 9,
+   "par_regle": {
+    "ERROR avoid-sqlalchemy-text scripts": 10,
+    "WARNING insecure-hash-algorithm-sha1 scripts": 2,
+    "ERROR avoid-sqlalchemy-text app": 1
+   }
+  },
+  "hautes_relues": [
+   {
+    "outil": "bandit",
+    "regle": "B324",
+    "fichier": "scripts/measure_resultats_guidance_coupe.py",
+    "ligne": 222,
+    "case": "fausse",
+    "raison": "SHA-1 d'empreinte de dédoublonnage, pas de sécurité"
+   },
+   {
+    "outil": "bandit",
+    "regle": "B324",
+    "fichier": "scripts/measure_sections_10k.py",
+    "ligne": 80,
+    "case": "fausse",
+    "raison": "SHA-1 d'empreinte de dédoublonnage, pas de sécurité"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "app/db/database.py",
+    "ligne": 243,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/audit_trail_verify.py",
+    "ligne": 60,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/audit_trail_verify.py",
+    "ligne": 71,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/discovery_metrics_issuer_ddl.py",
+    "ligne": 68,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/fund_position_ddl.py",
+    "ligne": 60,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/measure_screener_bresil.py",
+    "ligne": 379,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/measure_screener_bresil.py",
+    "ligne": 457,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/measure_screener_bresil.py",
+    "ligne": 458,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/measure_screener_hors_us.py",
+    "ligne": 811,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/transactions_contract_ddl.py",
+    "ligne": 52,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   },
+   {
+    "outil": "semgrep",
+    "regle": "avoid-sqlalchemy-text",
+    "fichier": "scripts/transactions_contract_ddl.py",
+    "ligne": 73,
+    "case": "fausse",
+    "raison": "SQL composé de constantes du dépôt (nom de table, regclass), aucune entrée d'appelant"
+   }
+  ]
+ },
+ "garde_host_sans_cle": {
+  "api.example": 401,
+  "api.example/health?": 200
+ },
+ "critiques_servies": [
+  {
+   "paquet": "orjson",
+   "avis": "GHSA-x24x-6cph-g679",
+   "case": "dans l'image, non atteinte"
+  },
+  {
+   "paquet": "vite",
+   "avis": "GHSA-p4f5-76q4-ffq7",
+   "case": "dans l'image, non atteinte"
+  }
+ ],
+ "sans_case": 0
+}

@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 663 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 664 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 700 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 06:51 UTC", "valeur": 1 }
@@ -842,7 +842,7 @@
     { "ref": "R140", "type": "lot", "titre": "P3-1 — le code mort : vulture, knip, deptry", "etat": "LIVRÉ", "pr": "#1550", "note": "912 détections rangées, rien supprimé : 25 vraies au back, 21 au front, 11 dépendances à déclarer (starlette, bs4, rapidfuzz)." },
     { "ref": "R141", "type": "lot", "titre": "P2-1 — l'analyse statique et les dépendances du back et du front", "etat": "LIVRÉ", "pr": "#1552", "note": "97 failles connues relues : 3 atteignables au serveur (ticket #1551, dont un en-tête Host qui passe la garde de la clé), 0 au site ; rien corrigé." },
     { "ref": "R142", "type": "lot", "titre": "P3-2 — les branches mortes, SHA conservés", "etat": "LIVRÉ", "pr": "#1553", "note": "1 230 branches du serveur et 284 de l'affichage sont déjà fusionnées sans rien en plus ; 5 fusionnées puis prolongées, 6 sans demande de fusion et 81 fermées sans fusion sont à relire. Rien supprimé." },
-    { "ref": "R143", "type": "lot", "titre": "P3-3 — la complexité et les doublons du code", "etat": "PRÊT", "pr": null, "note": "Dernière ligne de l'audit qualité : les fonctions les plus compliquées et les plus gros doublons, nommés, sans rien modifier." },
+    { "ref": "R143", "type": "lot", "titre": "P3-3 — la complexité et les doublons du code", "etat": "LIVRÉ", "pr": "#1555", "note": "527 fonctions à relire dans le code servi, les dix plus compliquées toutes couvertes par les tests, 7 jamais atteintes ; un seul gros doublon servi (tableaux Forex et Indices). Rien modifié." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },

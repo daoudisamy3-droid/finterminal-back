@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import Any, Awaitable, Callable
 
 from app.exceptions import (
+    CIKWithoutXBRLFactsError,
     DataIncompleteError,
     HistoryTruncatedError,
     RateLimitError,
@@ -365,6 +366,9 @@ async def try_sources(
         )
 
     saw_not_found = False
+    # D309 : un refus qui sait POURQUOI (le CIK de la table n'a aucun fait)
+    # survit au repli muet des sources suivantes.
+    labelled: CIKWithoutXBRLFactsError | None = None
     errors: list[str] = []
 
     for source in plan:
@@ -384,9 +388,11 @@ async def try_sources(
             # D134 : pas de repli. L'échelle des autres sources le jour d'une
             # division (cours divisé, passé qui ne l'est pas) n'est pas mesurée.
             raise
-        except TickerNotFoundError:
+        except TickerNotFoundError as e:
             logger.info("%s : ticker %s introuvable", source, symbole_journal)
             saw_not_found = True
+            if labelled is None and isinstance(e, CIKWithoutXBRLFactsError):
+                labelled = e
             errors.append(f"{source}: ticker introuvable")
             continue
         except RateLimitError as e:
@@ -404,6 +410,8 @@ async def try_sources(
             errors.append(f"{source}: données incomplètes")
             continue
 
+    if labelled is not None:
+        raise labelled
     if saw_not_found:
         raise TickerNotFoundError()
     raise SourceUnavailableError(

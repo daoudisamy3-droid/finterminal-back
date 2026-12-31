@@ -15,6 +15,7 @@ from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
 from app.exceptions import (
+    CIKWithoutXBRLFactsError,
     EntityWithoutXBRLFactsError,
     HistoryTruncatedError,
     OutOfCoverageError,
@@ -63,7 +64,7 @@ from app.routes.tenk_sections import router as tenk_sections_router
 from app.routes.ticker import SOURCES_UNAVAILABLE_DETAIL
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
-from app.services import truncated_history, yahoo_splits
+from app.services import sec_entity, truncated_history, yahoo_splits
 from app.services.atlantafed import AtlantaFedClient
 from app.services.worldbank import WorldBankClient
 from app.services.gpr import GprClient
@@ -420,7 +421,9 @@ async def ticker_not_found_handler(
     doctrine documente pour « ticker introuvable chez toutes les sources », et
     qui le distingue de `out_of_coverage` et de `entity_without_xbrl_facts`.
     Ajouter une étiquette ici ferait répondre deux routes différemment sur le
-    même ticker, ce qui est exactement le défaut qu'on corrige.
+    même ticker, ce qui est exactement le défaut qu'on corrige. (D309 : le cas
+    « ticker de la table, CIK sans aucun fait » a son étiquette, mais par une
+    sous-classe que `_route` laisse passer aussi — handler du dessus.)
 
     Global plutôt que trois `try/except` : une route future qui appellerait un
     service sans passer par `_route` serait couverte sans que personne ait à y
@@ -435,6 +438,43 @@ async def ticker_not_found_handler(
     symbol = str(raw).upper() if raw else ""
     detail = f"Ticker {symbol} introuvable" if symbol else "Ticker introuvable"
     return JSONResponse(status_code=404, content={"detail": detail})
+
+
+@app.exception_handler(CIKWithoutXBRLFactsError)
+async def cik_without_xbrl_facts_handler(
+    request: Request, exc: CIKWithoutXBRLFactsError
+) -> JSONResponse:
+    """D309 : le ticker est dans la table SEC, son CIK n'a aucun fait XBRL.
+
+    Mesuré au MCP le 2026-12-31 : `OZK` (Bank OZK) répondait `Ticker OZK
+    introuvable`, au caractère près la réponse d'un symbole qui n'existe pas,
+    pendant que `/filings` servait ses 88 dépôts. Le handler du dessous ne
+    pouvait pas mieux dire : `TickerNotFoundError` ne savait pas que le ticker
+    était dans la table. Cette sous-classe le sait, et porte le CIK.
+
+    Même statut, corps plat `{error, detail, symbol}` comme
+    `entity_without_xbrl_facts` — et c'en est la sœur : là le CIK porte des
+    faits mais aucun d'annuel, ici il n'en porte AUCUN. Le `detail` nomme les
+    formes déposées, lues dans l'index des dépôts (cache de 24 h partagé avec
+    `/filings`) : `F-6EF` dit un ADR, `N-CSR` un fonds, `13F-HR` seul une
+    banque sans holding. Lu ici et pas dans le service : les pairs de
+    `relative_value` chargent ces comptes en boucle et n'ont rien à nommer.
+
+    `_route` et `_valuation_envelope` laissent passer cette exception, donc
+    une famille routée et une famille calculée répondent la même chose ; le
+    symbole inconnu reste le 404 nu du handler suivant.
+    """
+    summary, unread = await sec_entity.read_filed_forms(
+        exc.symbol, getattr(request.app.state, "edgar", None)
+    )
+    return JSONResponse(
+        status_code=404,
+        content=ErrorResponse(
+            error="no_xbrl_facts_for_cik",
+            detail=sec_entity.no_xbrl_facts_detail(exc.symbol, exc.cik, summary, unread),
+            symbol=exc.symbol,
+        ).model_dump(),
+    )
 
 
 @app.exception_handler(SourceUnavailableError)

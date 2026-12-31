@@ -24,6 +24,7 @@ from app.db import database as db_module
 from app.db.database import get_db, release_session
 from app.db.models import DiscoveryMetrics, Universe
 from app.exceptions import (
+    CIKWithoutXBRLFactsError,
     DataIncompleteError,
     HistoryTruncatedError,
     OutOfCoverageError,
@@ -310,8 +311,8 @@ async def _route(
     }
     try:
         return await try_sources(symbol, family, fetch_funcs, plan=plan)
-    except HistoryTruncatedError:
-        raise  # D134 : nommée par son handler, dans `main`
+    except (HistoryTruncatedError, CIKWithoutXBRLFactsError):
+        raise  # D134, D309 : nommées par leur handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:
@@ -3498,6 +3499,8 @@ async def _valuation_envelope(
     symbol = symbol.upper()
     try:
         data = await build(symbol)
+    except CIKWithoutXBRLFactsError:
+        raise  # D309 : même refus nommé que `_route`, par le handler de `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:

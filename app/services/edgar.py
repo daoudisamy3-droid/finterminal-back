@@ -25,6 +25,7 @@ from app.config import (
     SEC_TICKERS_URL,
 )
 from app.exceptions import (
+    CIKWithoutXBRLFactsError,
     DataIncompleteError,
     EntityWithoutXBRLFactsError,
     OutOfCoverageError,
@@ -344,9 +345,15 @@ class EDGARService:
         """
         cik = await self.get_cik(symbol)
         url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{cik}.json"
-        return await self._get(
-            url, "companyfacts", symbol, "fundamentals", skip_cache=True
-        )
+        try:
+            return await self._get(
+                url, "companyfacts", symbol, "fundamentals", skip_cache=True
+            )
+        except TickerNotFoundError as e:
+            # D309 : le ticker EST dans la table, c'est le CIK qui n'a aucun
+            # fait. Aucun appel de plus ici : l'index des dépôts ne se lit
+            # qu'au moment de répondre (handler de `app.main`).
+            raise CIKWithoutXBRLFactsError(symbol.upper(), cik) from e
 
     async def get_company_facts_by_cik(self, cik: str) -> Any:
         """Companyfacts d'un CIK qu'AUCUN ticker ne désigne dans la table SEC.

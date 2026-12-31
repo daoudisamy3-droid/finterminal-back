@@ -1,0 +1,12 @@
+{
+ "_source": "MCP ticker_filings('OZK'), production, 2026-12-31 : cik, name et les 20 premiers depots sur 88 de filings.recent (form, filingDate, isXBRL), recopies tels que servis",
+ "cik": "0001569650",
+ "name": "Bank OZK",
+ "filings": {
+  "recent": {
+   "form": ["13F-HR", "N-PX", "13F-HR", "SCHEDULE 13G/A", "13F-HR", "SCHEDULE 13G/A", "SCHEDULE 13G/A", "13F-HR", "13F-HR", "SCHEDULE 13G/A", "N-PX", "N-PX", "SCHEDULE 13G/A", "13F-HR", "13F-HR", "13F-HR", "13F-HR", "SC 13G/A", "13F-HR", "13F-HR"],
+   "filingDate": ["2026-11-16", "2026-08-31", "2026-08-17", "2026-07-08", "2026-05-13", "2026-04-21", "2026-03-30", "2026-02-17", "2025-11-14", "2025-11-13", "2025-09-02", "2025-09-02", "2025-08-14", "2025-08-12", "2025-05-14", "2025-02-05", "2024-11-14", "2024-10-28", "2024-07-29", "2024-05-10"],
+   "isXBRL": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+ }
+}

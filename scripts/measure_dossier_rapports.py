@@ -56,6 +56,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASE0 = ROOT / "docs" / "phase0"
@@ -104,7 +105,10 @@ async def _measure_one(name: str, body: Any) -> dict[str, Any]:
 
     from app.mcp_server import PAYLOAD_LIMIT_BYTES, relay_get
 
-    app = FastAPI()
+    # D311-2 : la classe de réponse de `app/main.py`, déclarée comme elle ;
+    # (les routes de ce banc sont typées `-> Any`)
+    # laissée par défaut, FastAPI >= 0.130 écrirait par Pydantic (`1e-7`).
+    app = FastAPI(default_response_class=JSONResponse)
 
     @app.get("/gel")
     async def _gel() -> Any:  # noqa: ANN401 - le corps figé, rendu tel quel

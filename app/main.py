@@ -25,7 +25,11 @@ from app.exceptions import (
 from app.mcp_server import attach as attach_mcp
 from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
-from app.middleware import OAuthBodyLimitMiddleware, SharedKeyMiddleware
+from app.middleware import (
+    ImportBodyLimitMiddleware,
+    OAuthBodyLimitMiddleware,
+    SharedKeyMiddleware,
+)
 from app.models.responses import ErrorResponse
 from app.quote_symbol import QuoteSymbolMiddleware
 from app.routes.discovery import router as discovery_router
@@ -311,6 +315,14 @@ app = FastAPI(
     version="0.1.0",
     description="API d'analyse financière multi-source (FMP, SEC EDGAR, yfinance).",
     lifespan=lifespan,
+    # D311-2 : DÉCLARÉE, et pas laissée par défaut. Depuis FastAPI 0.130, une
+    # route au type de retour déclaré (`-> dict[str, Any]`, presque toutes)
+    # avec la classe PAR DÉFAUT est écrite par Pydantic, plus par
+    # `JSONResponse.render`. Mesuré (`python -m scripts.measure_d311_2_octets_servis`) :
+    # 21 gels de `docs/phase0/` sur 770 changent d'octets (`1e-07` -> `1e-7`),
+    # ce qui casse l'empreinte du journal MCP que le lecteur recalcule (lot 24).
+    # Une classe explicite garde l'ancien chemin, octet pour octet.
+    default_response_class=JSONResponse,
 )
 
 # L'ORDRE DES DEUX APPELS COMPTE, et il est l'inverse de l'intuition :
@@ -333,6 +345,9 @@ app.add_middleware(
 # D245 (F61) : hors de `SharedKeyMiddleware`, qui laisse passer ces chemins
 # sans les lire ; sous CORS, pour que le 413 porte ses en-têtes.
 app.add_middleware(OAuthBodyLimitMiddleware)
+# D311-2 : même place, même raison ; le refus part avant que la route ne lise
+# le fichier, et avant la clé (publique, `doctrine` règle 5) qui ne borne rien.
+app.add_middleware(ImportBodyLimitMiddleware)
 
 # CORS restreint aux origines connues.
 #

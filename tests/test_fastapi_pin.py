@@ -33,10 +33,25 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 
-# La version en deçà de laquelle starlette reste sans borne sur le multipart.
-PREMIERE_SURE = (0, 115, 3)
-# La version de starlette qui a introduit les bornes.
-STARLETTE_SURE = (0, 40, 0)
+# D245 : en deçà de 0.115.3, starlette reste sans borne sur le multipart.
+# D311-2 : en deçà de 0.133.0, FastAPI plafonne starlette<1.0, donc sous
+# l'avis GHSA-86qp (Host piégé, <=1.0.0). Le plancher retenu est le plus haut.
+PREMIERE_SURE = (0, 133, 0)
+# D245 : 0.40.0 a introduit les bornes du multipart. D311-2 : 1.3.1 est la
+# première Starlette sans avis publié (GHSA-82w8, le dernier, <1.3.1).
+STARLETTE_SURE = (1, 3, 1)
+
+
+def test_starlette_est_epinglee_avec_fastapi_au_plancher_sans_avis() -> None:
+    """D311-2 : « monte FastAPI et Starlette ensemble » — la paire se lit dans le fichier."""
+    lignes = (RACINE / "requirements.txt").read_bytes().decode("utf-8").splitlines()
+    epingles = [l for l in lignes if re.match(r"\s*starlette\s*==", l)]
+    assert len(epingles) == 1, f"une seule épingle starlette attendue, vu {epingles}"
+    version = _version(epingles[0].split("==")[1].strip())
+    assert version >= STARLETTE_SURE, (
+        f"starlette=={'.'.join(map(str, version))} porte un avis publié "
+        "(GHSA-82w8 et antérieurs). Plancher : 1.3.1 — cf. D311-2."
+    )
 
 
 def _version(texte: str) -> tuple[int, ...]:
@@ -49,19 +64,22 @@ def test_l_epingle_fastapi_ne_peut_pas_redescendre_sous_le_plancher_de_la_CVE() 
     assert len(epingles) == 1, f"une seule épingle fastapi attendue, vu {epingles}"
     version = _version(epingles[0].split("==")[1].strip())
     assert version >= PREMIERE_SURE, (
-        f"fastapi=={'.'.join(map(str, version))} admet starlette<0.40, donc un "
-        "MultiPartParser sans borne (CVE-2024-47874) sur /authorize/consent, "
-        "qui n'exige aucune clé. Plancher : 0.115.3 — cf. D245."
+        f"fastapi=={'.'.join(map(str, version))} plafonne starlette sous 1.0, "
+        "donc sous l'avis GHSA-86qp (et, sous 0.115.3, sans borne multipart, "
+        "CVE-2024-47874). Plancher : 0.133.0 — cf. D311-2 et D245."
     )
 
 
 def test_l_epingle_porte_sa_raison_a_portee_de_lecture() -> None:
     """Une contrainte sans sa raison est levée par qui ne connaît pas la mesure."""
     texte = (RACINE / "requirements.txt").read_bytes().decode("utf-8")
-    avant = texte.split("fastapi==")[0].splitlines()[-4:]
+    avant = texte.split("fastapi==")[0].splitlines()[-10:]
     justification = "\n".join(avant)
     assert "D245" in justification, "le commentaire doit nommer la dette"
     assert "CVE-2024-47874" in justification, "le commentaire doit nommer la CVE"
+    assert "D311-2" in justification and "GHSA-86qp" in justification, (
+        "le commentaire doit nommer la montée D311-2 et l'avis qui l'a imposée"
+    )
 
 
 def test_la_starlette_REELLEMENT_installee_borne_le_multipart() -> None:

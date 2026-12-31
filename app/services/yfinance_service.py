@@ -7,8 +7,10 @@ Toutes les exceptions yfinance sont traduites en exceptions custom.
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import logging
 import re
+import threading
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Callable
 from urllib.parse import quote
@@ -18,7 +20,12 @@ import yfinance as yf
 from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
-from app.config import CACHE_TTL, YAHOO_RATE_BURST, YAHOO_RATE_LIMIT_PER_SEC
+from app.config import (
+    CACHE_TTL,
+    YAHOO_CALL_CEILING_SECONDS,
+    YAHOO_RATE_BURST,
+    YAHOO_RATE_LIMIT_PER_SEC,
+)
 from app.services.rate_limiter import RateLimiter
 from app.exceptions import (
     HistoryTruncatedError,
@@ -424,6 +431,28 @@ def _eps_bases(ticker: Any) -> dict[str, dict[str, Any]]:
 YAHOO_LIMITER = RateLimiter(YAHOO_RATE_LIMIT_PER_SEC, YAHOO_RATE_BURST)
 
 
+# D304-3b — LE DRAPEAU D'ABANDON d'un appel plafonné. `asyncio.to_thread`
+# recopie le contexte dans le fil, donc la session lit le drapeau de SON appel.
+# Mesuré par D304-3 (m1) : `wait_for` expiré rend la réponse et garde le fil,
+# 4 fonctions sur 4 encore en cours ; sous le verrou global de yfinance
+# (`YfData._cookie_lock`), six appels d'1 s sortent en série jusqu'à 12,21 s
+# (m3). Avec le drapeau lu avant chaque requête, le fil sort à 1,54 s au lieu
+# de 4,07 s (m4) : un appel abandonné qui obtient le verrou lève sans émettre.
+_ABANDON: contextvars.ContextVar[threading.Event | None] = contextvars.ContextVar(
+    "yahoo_abandon", default=None
+)
+
+
+class AppelAbandonne(Exception):
+    """Levée DANS le fil d'un appel dont le plafond a expiré ; personne ne la lit."""
+
+
+def _verifier_abandon() -> None:
+    drapeau = _ABANDON.get()
+    if drapeau is not None and drapeau.is_set():
+        raise AppelAbandonne()
+
+
 class _SessionMesuree(curl_requests.Session):
     """Session `curl_cffi` dont CHAQUE requête émise consomme le budget.
 
@@ -450,21 +479,34 @@ class _SessionMesuree(curl_requests.Session):
         version — instrumenter `request` seul comptait **zéro** requête sur
         trois appels qui ont pourtant répondu. Les deux portes sont donc
         couvertes, et le compte réel est vérifié par test plutôt que déduit.
+
+        Le drapeau d'abandon (D304-3b) se lit AVANT le jeton, qui peut coûter
+        60 s (m5), et APRÈS, avant d'émettre.
         """
+        _verifier_abandon()
         self._fin_limiter.acquire_sync()
+        _verifier_abandon()
         return super().request(*args, **kwargs)
 
     def get(self, *args: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        _verifier_abandon()
         self._fin_limiter.acquire_sync()
+        _verifier_abandon()
         return super().get(*args, **kwargs)
 
     def post(self, *args: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        _verifier_abandon()
         self._fin_limiter.acquire_sync()
+        _verifier_abandon()
         return super().post(*args, **kwargs)
 
 
 class YFinanceService:
     """Wrapper async pour yfinance."""
+
+    # D304-3b : attribut de CLASSE, donc aussi porté par les instances que les
+    # tests fabriquent par `__new__` ; un test le resserre sur son instance.
+    call_ceiling_s: float = YAHOO_CALL_CEILING_SECONDS
 
     # Versions de forme des payloads analystes cachés. Elles entrent dans le
     # NAMESPACE (même convention qu'`earnings_dates_v2`) : changer la forme
@@ -634,9 +676,44 @@ class YFinanceService:
         # branche qui garantit qu'une coupure ne devient jamais un 404.
         return SourceUnavailableError("yfinance", msg)
 
+    async def _in_thread(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+        """`to_thread` plafonné à `call_ceiling_s`, qui REND le fil à l'expiration.
+
+        Les deux portes vers un fil du service y passent (`_safe_call` et
+        `get_yahoo_quote_enriched`, D304-3 : la seconde est celle des pages
+        Marchés). À l'expiration, le drapeau de CET appel se lève — la session
+        le lit avant chaque requête — et la réponse sort en
+        `SourceUnavailableError`, jamais en vide.
+
+        `asyncio.wait` et pas `wait_for` : un `TimeoutError` levé PAR la source
+        dans le fil ne doit pas se lire comme un dépassement du plafond.
+        """
+        drapeau = threading.Event()
+        jeton = _ABANDON.set(drapeau)
+        try:
+            # La tâche recopie le contexte à sa création, `to_thread` le
+            # recopie dans le fil : le drapeau y est.
+            tache = asyncio.ensure_future(asyncio.to_thread(func, *args, **kwargs))
+        finally:
+            _ABANDON.reset(jeton)
+        try:
+            fini, _ = await asyncio.wait({tache}, timeout=self.call_ceiling_s)
+        except asyncio.CancelledError:
+            drapeau.set()
+            tache.cancel()
+            raise
+        if not fini:
+            drapeau.set()
+            tache.cancel()
+            raise SourceUnavailableError(
+                "yfinance",
+                f"la source n'a pas répondu dans le délai ({self.call_ceiling_s:g} s)",
+            )
+        return tache.result()
+
     async def _safe_call(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         try:
-            return await asyncio.to_thread(func, *args, **kwargs)
+            return await self._in_thread(func, *args, **kwargs)
         # `NotAFundError` traverse comme les trois autres : c'est une
         # classification DÉJÀ faite, par `_classify_funds_error`, sur une
         # chaîne d'exceptions que `_classify_error` lirait comme une panne de
@@ -2153,7 +2230,11 @@ class YFinanceService:
         if cached is not None:
             return cached
         try:
-            raw = await asyncio.to_thread(
+            # Plafonnée comme `_safe_call` (D304-3b). Un dépassement sort en
+            # `None` comme tout échec ici : les deux appelants
+            # (`_market_snapshot`, la route des positions) rendent `None` pour
+            # toute exception, donc le lever ne changerait rien de servi.
+            raw = await self._in_thread(
                 self._sync_fetch_market_history, yahoo_ticker
             )
         except Exception as e:  # noqa: BLE001

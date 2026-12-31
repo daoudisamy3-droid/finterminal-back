@@ -319,6 +319,15 @@ TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 YAHOO_RATE_LIMIT_PER_SEC: float = 2.0
 YAHOO_RATE_BURST: int = 8
 
+# D304-3b — durée maximale d'UN appel yfinance (un fil), au-delà de laquelle
+# la réponse sort en 503 et le fil est abandonné. 90 s = les 60 s d'attente de
+# jeton que le limiteur accorde au plus (D304-3, m5) + les 30 s qu'yfinance
+# donne à une requête (m2 : `curl_cffi` borne la durée TOTALE). Un appel plus
+# long n'est donc pas une source lente : c'est une file derrière le verrou de
+# yfinance (m3, six appels d'1 s sortis en 12,21 s). `/macro-context` à froid
+# (20,84 s, D296) passe sous ce plafond.
+YAHOO_CALL_CEILING_SECONDS: float = 90.0
+
 MULTPL_BASE_URL: str = "https://www.multpl.com"
 MULTPL_RATE_LIMIT_PER_SEC: float = 0.5
 MULTPL_RATE_BURST: int = 2

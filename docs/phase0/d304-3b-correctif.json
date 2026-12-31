@@ -1,0 +1,37 @@
+{
+  "mesure": "D304-3b",
+  "date": "2026-12-31T11:58:22Z",
+  "python": "3.13.15",
+  "m6_correctif": {
+    "delai_par_requete_s": 1.0,
+    "plafond_s": 2.0,
+    "fils_simultanes": 6,
+    "requetes_tentees": 12,
+    "reponses_triees_s": [
+      2.02,
+      2.02,
+      2.02,
+      2.02,
+      2.02,
+      2.02
+    ],
+    "issues": [
+      "SourceUnavailableError"
+    ],
+    "fils_liberes_tries_s": [
+      2.14,
+      2.14,
+      2.17,
+      2.17,
+      2.17,
+      2.17
+    ],
+    "fils_non_liberes_apres_30_s": 0,
+    "critere_derniere_reponse_vers_le_plafond": true
+  },
+  "m7_session_singleton": {
+    "apres_un_ticker_du_service": "_SessionMesuree",
+    "apres_un_ticker_de_fx": "Session",
+    "ticker_du_service_cree_avant_fx_voit": "Session"
+  }
+}

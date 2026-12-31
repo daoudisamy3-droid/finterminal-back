@@ -52,6 +52,7 @@ from app.config import (
     OFR_RATE_LIMIT_PER_SEC,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -251,11 +252,11 @@ class OfrClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or OFR_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(60.0, connect=10.0),
             headers={"User-Agent": USER_AGENT},
             follow_redirects=True,
-        )
+        ), "ofr")
 
     async def close(self) -> None:
         await self.client.aclose()

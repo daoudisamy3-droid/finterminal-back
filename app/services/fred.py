@@ -45,6 +45,7 @@ from app.services.macro_enrichment import (
 )
 from app.services.rate_limiter import RateLimiter
 from app.services.defauts import journaliser_exception
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -198,9 +199,9 @@ class FredClient:
         self.limiter = limiter or FRED_LIMITER
         # Timeout 30s (lecture) / 10s (connect) : FRED depuis Railway EU peut
         # dépasser 15s sur la première requête.
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0)
-        )
+        ), "fred")
 
     async def close(self) -> None:
         await self.client.aclose()

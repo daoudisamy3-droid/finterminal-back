@@ -55,6 +55,7 @@ from app.config import (
     TREASURY_FISCAL_RATE_LIMIT_PER_SEC,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -194,11 +195,11 @@ class TreasuryFiscalClient:
     ) -> None:
         self.cache = cache
         self.limiter = limiter or TREASURY_FISCAL_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(60.0, connect=10.0),
             headers={"Accept": "application/json", "User-Agent": "FinTerminal"},
             transport=transport,
-        )
+        ), "treasury")
 
     async def close(self) -> None:
         await self.client.aclose()

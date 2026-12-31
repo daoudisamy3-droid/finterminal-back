@@ -82,6 +82,7 @@ from app.config import (
 from app.services import pink_sheet as ps
 from app.services import wdi
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -114,9 +115,9 @@ class WorldBankClient:
 
     def _http(self) -> httpx.AsyncClient:
         if self._client is None:
-            self._client = httpx.AsyncClient(
+            self._client = count_calls(httpx.AsyncClient(
                 headers={"User-Agent": _UA}, timeout=90.0, follow_redirects=True
-            )
+            ), "worldbank")
         return self._client
 
     async def close(self) -> None:

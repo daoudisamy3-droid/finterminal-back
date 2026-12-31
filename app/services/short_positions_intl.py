@@ -93,6 +93,7 @@ from app.config import (
     FINANSTILSYNET_SHORT_POSITIONS_URL,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -438,12 +439,12 @@ class ShortPositionsIntlClient:
             "uk": fca_limiter or FCA_LIMITER,
             "dk": dk_limiter or FINANSTILSYNET_LIMITER,
         }
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0),
             follow_redirects=True,
             # `User-Agent` générique : jamais de donnée personnelle vers un tiers.
             headers={"User-Agent": "FinTerminal/1.0", "Accept": "*/*"},
-        )
+        ), "short_positions_intl")
 
     async def close(self) -> None:
         await self.client.aclose()

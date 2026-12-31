@@ -70,6 +70,7 @@ from app.config import (
 )
 from app.services import eia_energy as energy
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +117,7 @@ class EiaClient:
         self.cache = cache
         self.api_key = api_key
         self.limiter = limiter or EIA_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(20.0, connect=10.0),
             # Les CSV de `ir.eia.gov` passent par un 302 vers une URL
             # CloudFront SIGNÉE (mesuré). Sans suivi de redirection, la
@@ -124,7 +125,7 @@ class EiaClient:
             # comme une panne.
             follow_redirects=True,
             headers={"Accept": "text/csv, application/json"},
-        )
+        ), "eia")
 
     @property
     def api_v2_enabled(self) -> bool:

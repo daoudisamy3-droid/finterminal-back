@@ -67,6 +67,7 @@ from app.config import (
     RESEARCH_SIGNALS_DOC_URL,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -292,12 +293,12 @@ class ResearchSignalsClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or HUGGINGFACE_LIMITER
-        self.client = httpx.AsyncClient(
+        self.client = count_calls(httpx.AsyncClient(
             timeout=httpx.Timeout(30.0, connect=10.0),
             follow_redirects=True,
             # `User-Agent` générique : jamais de donnée personnelle vers un tiers.
             headers={"User-Agent": "FinTerminal/1.0", "Accept": "*/*"},
-        )
+        ), "research_signals")
 
     async def close(self) -> None:
         await self.client.aclose()

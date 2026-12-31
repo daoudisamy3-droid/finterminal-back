@@ -34,6 +34,7 @@ from app.config import (
     GLEIF_RECORDS_URL,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -63,11 +64,11 @@ class EsefClient:
     def _http(self) -> httpx.AsyncClient:
         if self._client is None:
             # En-tête générique : ni navigateur imité, ni coordonnées.
-            self._client = httpx.AsyncClient(
+            self._client = count_calls(httpx.AsyncClient(
                 headers={"User-Agent": "FinTerminal-research/1.0"},
                 timeout=60.0,
                 follow_redirects=True,
-            )
+            ), "esef_client")
         return self._client
 
     async def close(self) -> None:

@@ -53,6 +53,7 @@ import httpx
 
 from app.config import BIS_RATE_BURST, BIS_RATE_LIMIT_PER_SEC
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -371,11 +372,11 @@ class BisClient:
 
     def __init__(self, http: httpx.AsyncClient | None = None) -> None:
         self._own = http is None
-        self._http = http or httpx.AsyncClient(
+        self._http = http or count_calls(httpx.AsyncClient(
             timeout=TIMEOUT_SECONDS,
             headers={"User-Agent": USER_AGENT},
             follow_redirects=True,
-        )
+        ), "bis")
 
     async def close(self) -> None:
         if self._own:

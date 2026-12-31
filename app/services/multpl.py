@@ -99,6 +99,7 @@ from app.config import (
     MULTPL_RATE_LIMIT_PER_SEC,
 )
 from app.services.rate_limiter import RateLimiter
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -315,7 +316,7 @@ class MultplClient:
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
         self.limiter = limiter or MULTPL_LIMITER
-        self._client = httpx.AsyncClient(
+        self._client = count_calls(httpx.AsyncClient(
             timeout=20.0,
             follow_redirects=True,
             headers={
@@ -325,7 +326,7 @@ class MultplClient:
                 "User-Agent": "FinTerminal/1.0 (+https://github.com/; contact par e-mail)",
                 "Accept": "text/html",
             },
-        )
+        ), "multpl")
 
     async def close(self) -> None:
         await self._client.aclose()

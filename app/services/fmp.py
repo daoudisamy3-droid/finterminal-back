@@ -24,6 +24,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
+from app.services.source_calls import count_calls
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +73,7 @@ class FMPService:
     def __init__(self, api_key: str | None, cache: Cache) -> None:
         self.api_key = api_key
         self.cache = cache
-        self.client = httpx.AsyncClient(timeout=15.0)
+        self.client = count_calls(httpx.AsyncClient(timeout=15.0), "fmp")
 
     async def close(self) -> None:
         """Ferme le client httpx."""

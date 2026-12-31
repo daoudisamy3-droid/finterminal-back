@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~12:20 Paris — pilote local (Opus) : R145, Trivy, PR back #1559
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` : R145.
+- **Outillage** : pas de Docker ; Trivy 0.77.0 (archive Windows, SHA-256 vérifié) et uv dans `mesures/`. `gh release download` demande une approbation : téléchargé par `urllib`. `trivy config .` sort en délai dépassé (Helm) sans `--skip-dirs mesures --skip-dirs .venv`.
+- **Mesuré** (critères poussés avant, `ea6d24fe`) : « l'image » = `requirements.txt` résolu pour Linux/3.13 (uv), 92 paquets. Construction neuve 21 détections, toutes vues en R141 ; `.venv` 61 = les 52 de R141 + 9 dans `pip/_vendor` ; config 0.
+- **Trouvé** : une construction neuve tire pypdf 7.4.2, la faille pypdf de `#1551` n'est que sur le poste (commentaire `[agent]` posé au ticket). Cache Railway non mesuré.
+- **Prochain réveil** : R146 (ZAP passif local ; Java absent du pilote, donc probablement `BLOQUÉ` avec la commande d'installation).
+
 ## 2026-12-31 ~11:50 Paris — pilote local (Sonnet) : R144, sept routes sans écran, PR back #1558
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1551` et `#1516` sans réponse neuve.

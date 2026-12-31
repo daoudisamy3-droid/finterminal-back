@@ -413,7 +413,8 @@ def build_server() -> FastMCP:
         démarrage ; `null` = aucun appel depuis.
 
         `deep=true` interroge réellement chaque source (FMP, yfinance,
-        Finnhub, FRED, TwelveData, ECB) et rend leur latence. Utile pour
+        Finnhub, FRED, TwelveData, ECB, EIA), sans lire le cache, et rend
+        leur latence. Utile pour
         savoir POURQUOI une famille dégrade : une source à `ok: false`
         explique qu'une réponse sorte avec `source: "yfinance"` là où on
         attendait `"fmp"`.

@@ -2,7 +2,7 @@
 
 Par défaut : ne ping PAS les API externes (économie de quota). Vérifie la
 présence des clés, Redis et Postgres. Mode ?deep=true : ping réel de chaque
-source (à la demande, pour debug).
+source (à la demande, pour debug), sans lire le cache (D310-3).
 
 ## Le bloc `freshness` — dire l'âge des jeux RECONSTRUITS
 
@@ -1811,27 +1811,41 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         fred = getattr(state, "fred", None)
         twelvedata = getattr(state, "twelvedata", None)
 
+        # D310-3 : chaque sonde SAUTE LA LECTURE de son cache (l'écriture
+        # reste). Mesuré par D310-0 : yfinance répondait en 2,5 ms (cache
+        # `profile` de 7 jours), l'EIA en 1 ms (Redis) — un Yahoo en panne
+        # depuis six jours sortait `ok: true`. Relu en livrant : les sept
+        # sondes lisaient un cache, les cinq autres étaient froides ce jour-là.
         checks: dict[str, Any] = {}
         if fmp is not None:
-            checks["fmp"] = await _ping("fmp", lambda: fmp.get_quote("AAPL"))
+            checks["fmp"] = await _ping(
+                "fmp", lambda: fmp.get_quote("AAPL", bypass_cache=True)
+            )
         if yfsvc is not None:
-            checks["yfinance"] = await _ping("yfinance", lambda: yfsvc.get_info("AAPL"))
+            checks["yfinance"] = await _ping(
+                "yfinance", lambda: yfsvc.get_info("AAPL", fresh=True)
+            )
         if finnhub is not None:
-            checks["finnhub"] = await _ping("finnhub", lambda: finnhub.get_quote("AAPL"))
+            checks["finnhub"] = await _ping(
+                "finnhub", lambda: finnhub.get_quote("AAPL", fresh=True)
+            )
         if fred is not None:
             checks["fred"] = await _ping(
-                "fred", lambda: fred.get_series_latest(FredClient.SERIES["FED_FUNDS_RATE"])
+                "fred",
+                lambda: fred.get_series_latest(
+                    FredClient.SERIES["FED_FUNDS_RATE"], fresh=True
+                ),
             )
         if twelvedata is not None:
             checks["twelvedata"] = await _ping(
-                "twelvedata", lambda: twelvedata.get_quote("AAPL")
+                "twelvedata", lambda: twelvedata.get_quote("AAPL", fresh=True)
             )
         ecb = getattr(state, "ecb", None)
         if ecb is not None:
             # `ECB_MAIN_RATE` = facilité de dépôt (DFR) depuis le 2026-09-16 :
             # la sonde interroge la série que le tableau de bord sert en tête.
             checks["ecb"] = await _ping(
-                "ecb", lambda: ecb.get_series_latest("ECB_MAIN_RATE")
+                "ecb", lambda: ecb.get_series_latest("ECB_MAIN_RATE", fresh=True)
             )
         eia = getattr(state, "eia", None)
         if eia is not None and eia.api_v2_enabled:
@@ -1840,7 +1854,9 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             # une panne là où il manque une configuration, déjà nommée par
             # `sources.eia.key_present`.
             crude = eia_energy.PETROLEUM_METRICS[0]
-            checks["eia"] = await _ping("eia", lambda: eia.get_seasonal_history(crude))
+            checks["eia"] = await _ping(
+                "eia", lambda: eia.get_seasonal_history(crude, fresh=True)
+            )
         payload["deep_checks"] = checks
 
     return payload

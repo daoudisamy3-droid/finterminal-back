@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~23:45 Paris — pilote local (Opus) : D311-2, FastAPI 0.133.1 + Starlette 1.3.1, import plafonné à 5 Mo, PR back #1576
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1516` sans réponse neuve. Dernière livrée F190 (front) → ligne back ; D310-2 attend une semaine de comptes → D311-2.
+- **Mesuré** : Starlette 1.0.1 (le plus bas pour les deux avis cités) en porte encore quatre publiés le 2026-06-15 → 1.3.1, première sans avis ; FastAPI 0.133.0 première sans plafond `<1.0`. Le plus lourd classeur accepté pèse 1,03 Mo, le réel 10 Ko → plafond 5 Mo, 413 `payload_too_large`.
+- **Piège trouvé par la CI** : FastAPI ≥ 0.130 écrit par Pydantic les routes typées à classe par défaut ; 21 gels sur 770 changeaient d'octets, l'empreinte du journal MCP ne se recalculait plus. `default_response_class=JSONResponse` déclarée.
+- **Vérifié** : MCP 163 outils avant/après ; 294 tests accès/connexion/OAuth/import verts ; suite locale 14 302 verts (1 échec, corrigé). CI de #1576 verte (pytest + etat). Non fusionnée (pilote).
+- **Au prochain réveil** : F191 (ratios charia sous la carte halal), puis D311-3 (`pypdf`). Après déploiement de #1576 : relire `health` et un outil au MCP.
+
 ## 2026-12-31 ~23:00 Paris — pilote local (Sonnet) : F190 clos côté back, PR back #1575
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte ; `#1516` sans réponse neuve (reste ouvert). La PR front `#364` (F190) était déjà fusionnée à 20:53 UTC : seul restait le passage en `LIVRÉ` dans la file.

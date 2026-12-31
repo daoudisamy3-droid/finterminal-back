@@ -30,6 +30,15 @@ Six mesures, critères posés avant de lancer :
 
     .venv/Scripts/python -m scripts.measure_d304_3_plafond_yahoo --out docs/phase0/d304-3-plafond-yahoo.json
 
+D304-3b, après le correctif (`--correctif`, ne rejoue que ces deux-là) :
+
+- `m6_correctif` : m3 à travers `YFinanceService._in_thread`, plafond 2 s.
+  Critère : la dernière réponse sort vers le plafond, pas vers 12 s.
+- `m7_session_singleton` : quelle session yfinance (singleton `YfData`) un
+  Ticker du service utilise après qu'un autre module a créé le sien.
+
+    .venv/Scripts/python -m scripts.measure_d304_3_plafond_yahoo --correctif --out docs/phase0/d304-3b-correctif.json
+
 Sortie 0 quand la mesure a tourné, 1 sur une erreur. Sortie standard en ASCII
 (console cp1252 du poste).
 """
@@ -255,7 +264,8 @@ def m2_curl_timeout() -> dict[str, Any]:
 # m3 — la vraie fonction des indices, Yahoo muet
 # --------------------------------------------------------------------------
 
-def m3_verrou_yfinance(n_fils: int = 6) -> dict[str, Any]:
+def _service_vers_muet() -> tuple[Any, _Serveur, dict[str, int], set[str]]:
+    """Le service du dépôt, chaque requête redirigée vers un serveur local muet."""
     import yfinance as yf
 
     from app.services import yfinance_service as yfs
@@ -306,7 +316,13 @@ def m3_verrou_yfinance(n_fils: int = 6) -> dict[str, Any]:
     svc = yfs.YFinanceService.__new__(yfs.YFinanceService)
     svc.limiter = RateLimiter(1000.0, 1000, max_wait=None)
     svc.session = _SessionPlafonnee(impersonate="chrome124", limiter=svc.limiter)
+    return svc, muet, compteur, hotes
 
+
+def m3_verrou_yfinance(n_fils: int = 6) -> dict[str, Any]:
+    from app.services import yfinance_service as yfs
+
+    svc, muet, compteur, hotes = _service_vers_muet()
     symboles = list(yfs.YFinanceService.YAHOO_INDICES.values())[:n_fils]
     durees: dict[str, Any] = {}
 
@@ -351,6 +367,90 @@ def m3_verrou_yfinance(n_fils: int = 6) -> dict[str, Any]:
             "parallele" if fins and fins[-1] < 2 * max(seul["duree_s"], CAP_SECONDS)
             else "serialise"
         ),
+    }
+
+
+# --------------------------------------------------------------------------
+# m6 — D304-3b : m3 rejoué À TRAVERS le correctif du dépôt
+# --------------------------------------------------------------------------
+
+def m6_correctif(n_fils: int = 6, plafond: float = 2.0) -> dict[str, Any]:
+    """Critère posé avant (ligne D304-3b, point 4) : six appels plafonnés à 2 s,
+    la dernière RÉPONSE sort vers le plafond et pas vers 12 s ; on relève en plus
+    l'instant où chaque FIL se libère (sans drapeau : 12,21 s pour le dernier)."""
+    from app.services import yfinance_service as yfs
+
+    svc, muet, compteur, _ = _service_vers_muet()
+    svc.call_ceiling_s = plafond
+    symboles = list(yfs.YFinanceService.YAHOO_INDICES.values())[:n_fils]
+    fils_libres: dict[str, float] = {}
+
+    async def main() -> dict[str, Any]:
+        t0 = time.monotonic()
+
+        def dans_le_fil(sym: str) -> Any:
+            try:
+                return svc._sync_fetch_market_history(sym)  # noqa: SLF001
+            finally:
+                fils_libres[sym] = round(time.monotonic() - t0, 2)
+
+        async def un(sym: str) -> dict[str, Any]:
+            try:
+                await svc._in_thread(dans_le_fil, sym)  # noqa: SLF001
+                issue = "rendu"
+            except Exception as e:  # noqa: BLE001 — la classe est la mesure
+                issue = type(e).__name__
+            return {"symbole": sym, "reponse_s": round(time.monotonic() - t0, 2), "issue": issue}
+
+        reponses = await asyncio.gather(*(un(s) for s in symboles))
+        # Laisser les fils abandonnés finir, pour relever leur sortie.
+        limite = time.monotonic() + 30
+        while len(fils_libres) < len(symboles) and time.monotonic() < limite:
+            await asyncio.sleep(0.05)
+        return {"reponses": reponses}
+
+    out = asyncio.run(main())
+    muet.shutdown()
+    reps = sorted(r["reponse_s"] for r in out["reponses"])
+    libres = sorted(fils_libres.values())
+    return {
+        "delai_par_requete_s": CAP_SECONDS,
+        "plafond_s": plafond,
+        "fils_simultanes": n_fils,
+        # Comptées par la redirection, AVANT que la session lise le drapeau :
+        # ce sont des tentatives, pas des requêtes parties (yfinance avale
+        # l'abandon et tente la suivante, qui lève aussitôt).
+        "requetes_tentees": compteur["requetes"],
+        "reponses_triees_s": reps,
+        "issues": sorted({r["issue"] for r in out["reponses"]}),
+        "fils_liberes_tries_s": libres,
+        "fils_non_liberes_apres_30_s": n_fils - len(libres),
+        "critere_derniere_reponse_vers_le_plafond": bool(reps) and reps[-1] < plafond + 0.5,
+    }
+
+
+def m7_session_singleton() -> dict[str, Any]:
+    """`YfData` est un singleton : quelle session voit un Ticker du service
+    après qu'un autre module (ici à la manière de `fx.py`) a créé le sien ?
+    Aucune requête émise : on lit seulement la session en place."""
+    import yfinance as yf
+    from curl_cffi import requests as curl_requests
+    from yfinance.data import YfData
+
+    from app.services import yfinance_service as yfs
+    from app.services.rate_limiter import RateLimiter
+
+    svc = yfs.YFinanceService.__new__(yfs.YFinanceService)
+    svc.session = yfs._SessionMesuree(  # noqa: SLF001
+        impersonate="chrome124", limiter=RateLimiter(1000.0, 1000, max_wait=None)
+    )
+    t = yf.Ticker("^GSPC", session=svc.session)
+    apres_service = type(YfData()._session).__name__  # noqa: SLF001
+    yf.Ticker("EURUSD=X", session=curl_requests.Session(impersonate="chrome124"))
+    return {
+        "apres_un_ticker_du_service": apres_service,
+        "apres_un_ticker_de_fx": type(YfData()._session).__name__,  # noqa: SLF001
+        "ticker_du_service_cree_avant_fx_voit": type(t._data._session).__name__,  # noqa: SLF001
     }
 
 
@@ -459,8 +559,24 @@ def m5_limiteur() -> dict[str, Any]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument(
+        "--correctif",
+        action="store_true",
+        help="D304-3b : ne rejouer que m6 (m3 à travers le correctif du dépôt)",
+    )
     args = ap.parse_args()
     try:
+        if args.correctif:
+            resultat = {
+                "mesure": "D304-3b",
+                "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "python": sys.version.split()[0],
+                "m6_correctif": m6_correctif(),
+                "m7_session_singleton": m7_session_singleton(),
+            }
+            args.out.write_text(json.dumps(resultat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            sys.stdout.write(f"ecrit : {args.out}\n")
+            return 0
         resultat = {
             "mesure": "D304-3",
             "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

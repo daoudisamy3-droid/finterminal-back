@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 661 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 662 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 699 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 06:51 UTC", "valeur": 1 }
@@ -840,7 +840,7 @@
     { "ref": "R138", "type": "lot", "titre": "P2-0 — chercher des clés dans l'historique git, back et front", "etat": "LIVRÉ", "pr": "#1548", "note": "Une recherche de mots de passe oubliés dans l'historique du code ; aucune valeur n'est écrite." },
     { "ref": "R139", "type": "lot", "titre": "L'alerte du matin : dire à Daoudi qu'une mise à jour automatique est en panne", "etat": "LIVRÉ", "pr": "#1547", "note": "Un petit programme lit l'état des mises à jour automatiques et rédige un message clair uniquement quand l'une est en panne. Reste au pilote de ton poste de l'appeler chaque matin et de te l'envoyer sur Telegram." },
     { "ref": "R140", "type": "lot", "titre": "P3-1 — le code mort : vulture, knip, deptry", "etat": "LIVRÉ", "pr": "#1550", "note": "912 détections rangées, rien supprimé : 25 vraies au back, 21 au front, 11 dépendances à déclarer (starlette, bs4, rapidfuzz)." },
-    { "ref": "R141", "type": "lot", "titre": "P2-1 — l'analyse statique et les dépendances du back et du front", "etat": "PRÊT", "pr": null, "note": "Chercher les failles connues dans les bibliothèques utilisées et dans le code, sans toucher à la production." },
+    { "ref": "R141", "type": "lot", "titre": "P2-1 — l'analyse statique et les dépendances du back et du front", "etat": "LIVRÉ", "pr": "#1552", "note": "97 failles connues relues : 3 atteignables au serveur (ticket #1551, dont un en-tête Host qui passe la garde de la clé), 0 au site ; rien corrigé." },
     { "ref": "R142", "type": "lot", "titre": "P3-2 — les branches mortes, SHA conservés", "etat": "PRÊT", "pr": null, "note": "Lister les branches oubliées, sans en supprimer aucune." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },

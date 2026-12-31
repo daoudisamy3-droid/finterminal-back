@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~17:30 Paris — pilote local (Sonnet) : la file est complétée, D310 passe PRÊT, PR back #1569
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551` sans réponse neuve, `#1516` sans suite depuis le « oui » du 30/12.
+- **Constat** : les seules lignes `PRÊT` (R85, R119-3) attendent une opération Railway ; R119, R121, R135 sont en session locale. Les 24 feuilles de « Reste à faire » (copie commitée) sont toutes `LIVRÉ` ou `BLOQUÉ` sur mesure.
+- **Fait** : D310 (aucun taux d'échec des sources mesuré en continu, 44 HTTP 500 sur 987 appels SEC jamais comptés) ajoutée en `PRÊT`, Phase 0 d'abord. CI verte, PR non fusionnée (pilote).
+- **Limite** : l'onglet vivant « Reste à faire » n'est pas lisible sans Artifact ; si la copie commitée est en retard sur lui, le prochain réveil de file la relira.
+- **Au prochain réveil** : prendre D310 (Phase 0 par le MCP `health`).
+
 ## 2026-12-31 ~15:45 Paris — pilote local (Opus) : D309, refus nommé pour un ticker sans aucun fait XBRL, PR back #1567
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; seule ligne faisable sans Railway : D309.

@@ -1,0 +1,7808 @@
+{
+ "outils": {
+  "vulture": "2.17",
+  "deptry": "0.25.1",
+  "knip": "5.88.1 (npx knip@5)"
+ },
+ "vulture": {
+  "comptes": {
+   "total": 514,
+   "par_case": {
+    "fausse": 473,
+    "vraie": 25,
+    "non tranchée": 16
+   },
+   "par_raison": {
+    "fausse : outil MCP": 150,
+    "fausse : cadre": 147,
+    "fausse : route": 124,
+    "fausse : test": 42,
+    "vraie : nulle part ailleurs": 25,
+    "non tranchée : même nom ailleurs": 16,
+    "fausse : réflexion": 10
+   }
+  },
+  "affirmees_100": [
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 197,
+    "type": "variable",
+    "nom": "client_info",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "scripts/measure_d251_cache_libre.py",
+    "ligne": 76,
+    "type": "variable",
+    "nom": "orient",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "scripts/measure_tests_reseau.py",
+    "ligne": 77,
+    "type": "variable",
+    "nom": "nextitem",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   }
+  ],
+  "detections": [
+   {
+    "fichier": "app/config.py",
+    "ligne": 400,
+    "type": "variable",
+    "nom": "ESEF_ABOUT_URL",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/config.py",
+    "ligne": 543,
+    "type": "variable",
+    "nom": "FMP_RATE_LIMIT_PER_SEC",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/config_portfolio.py",
+    "ligne": 178,
+    "type": "variable",
+    "nom": "BENCHMARK_SUPPORTED_CURRENCIES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 747,
+    "type": "variable",
+    "nom": "symbol_matches",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 759,
+    "type": "variable",
+    "nom": "eps_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 760,
+    "type": "variable",
+    "nom": "eps_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 761,
+    "type": "variable",
+    "nom": "eps_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 762,
+    "type": "variable",
+    "nom": "revenue_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 763,
+    "type": "variable",
+    "nom": "revenue_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 764,
+    "type": "variable",
+    "nom": "revenue_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 767,
+    "type": "variable",
+    "nom": "ebitda_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 768,
+    "type": "variable",
+    "nom": "ebitda_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 769,
+    "type": "variable",
+    "nom": "ebitda_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 770,
+    "type": "variable",
+    "nom": "ebit_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 771,
+    "type": "variable",
+    "nom": "ebit_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 772,
+    "type": "variable",
+    "nom": "ebit_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 773,
+    "type": "variable",
+    "nom": "net_income_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 774,
+    "type": "variable",
+    "nom": "net_income_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 775,
+    "type": "variable",
+    "nom": "net_income_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 776,
+    "type": "variable",
+    "nom": "sga_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 777,
+    "type": "variable",
+    "nom": "sga_avg",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 778,
+    "type": "variable",
+    "nom": "sga_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 784,
+    "type": "variable",
+    "nom": "num_analysts_eps",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 785,
+    "type": "variable",
+    "nom": "num_analysts_revenue",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 786,
+    "type": "variable",
+    "nom": "num_analysts_opinions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 788,
+    "type": "variable",
+    "nom": "year_ago_eps",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 789,
+    "type": "variable",
+    "nom": "year_ago_revenue",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 794,
+    "type": "variable",
+    "nom": "eps_current",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 795,
+    "type": "variable",
+    "nom": "eps_7d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 796,
+    "type": "variable",
+    "nom": "eps_30d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 797,
+    "type": "variable",
+    "nom": "eps_60d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 798,
+    "type": "variable",
+    "nom": "eps_90d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 799,
+    "type": "variable",
+    "nom": "eps_up_7d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 800,
+    "type": "variable",
+    "nom": "eps_up_30d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 801,
+    "type": "variable",
+    "nom": "eps_down_7d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 802,
+    "type": "variable",
+    "nom": "eps_down_30d",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 1152,
+    "type": "variable",
+    "nom": "halal_symbol",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 2177,
+    "type": "class",
+    "nom": "AuditChain",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 2835,
+    "type": "variable",
+    "nom": "about_other_company",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 2948,
+    "type": "variable",
+    "nom": "read_seconds",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3003,
+    "type": "variable",
+    "nom": "read_seconds",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3054,
+    "type": "variable",
+    "nom": "second_source",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3059,
+    "type": "variable",
+    "nom": "checked_at",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3108,
+    "type": "variable",
+    "nom": "checked_at",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3197,
+    "type": "variable",
+    "nom": "source_commit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3268,
+    "type": "variable",
+    "nom": "first_captured_on",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3302,
+    "type": "variable",
+    "nom": "published_on",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3344,
+    "type": "variable",
+    "nom": "file_url",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3347,
+    "type": "variable",
+    "nom": "checked_at",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3464,
+    "type": "variable",
+    "nom": "published_on",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3465,
+    "type": "variable",
+    "nom": "first_captured_at",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3505,
+    "type": "variable",
+    "nom": "excluded_reason",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3510,
+    "type": "variable",
+    "nom": "price_unit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3511,
+    "type": "variable",
+    "nom": "quote_time",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3549,
+    "type": "variable",
+    "nom": "line_key",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3554,
+    "type": "variable",
+    "nom": "issuer_symbol",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3555,
+    "type": "variable",
+    "nom": "filing_10b5_1_plan",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3559,
+    "type": "variable",
+    "nom": "trans_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3560,
+    "type": "variable",
+    "nom": "trans_code",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3561,
+    "type": "variable",
+    "nom": "acquired_disposed",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3564,
+    "type": "variable",
+    "nom": "direct_indirect",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/db/models.py",
+    "ligne": 3565,
+    "type": "variable",
+    "nom": "nature_of_ownership",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/main.py",
+    "ligne": 359,
+    "type": "function",
+    "nom": "out_of_coverage_handler",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/main.py",
+    "ligne": 372,
+    "type": "function",
+    "nom": "entity_without_xbrl_facts_handler",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/main.py",
+    "ligne": 398,
+    "type": "function",
+    "nom": "ticker_not_found_handler",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/main.py",
+    "ligne": 440,
+    "type": "function",
+    "nom": "source_unavailable_handler",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/main.py",
+    "ligne": 469,
+    "type": "function",
+    "nom": "history_truncated_handler",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/mcp_tools_batch.py",
+    "ligne": 239,
+    "type": "function",
+    "nom": "tickers_batch",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 172,
+    "type": "function",
+    "nom": "portfolio_transactions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 192,
+    "type": "function",
+    "nom": "portfolio_summary",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 336,
+    "type": "function",
+    "nom": "portfolio_benchmark",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 384,
+    "type": "function",
+    "nom": "portfolio_halal_etf_costs",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 414,
+    "type": "function",
+    "nom": "portfolio_performance",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 511,
+    "type": "function",
+    "nom": "portfolio_risk",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 599,
+    "type": "function",
+    "nom": "portfolio_historical_stress",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 681,
+    "type": "function",
+    "nom": "portfolio_dca",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 734,
+    "type": "function",
+    "nom": "portfolio_dca_projection",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 773,
+    "type": "function",
+    "nom": "portfolio_order_ticket",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 895,
+    "type": "function",
+    "nom": "portfolio_sizing",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 943,
+    "type": "function",
+    "nom": "portfolio_fx_eurusd",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 954,
+    "type": "function",
+    "nom": "portfolio_macro_context",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1063,
+    "type": "function",
+    "nom": "watchlist_metrics",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1154,
+    "type": "function",
+    "nom": "portfolio_dividends_calendar",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1204,
+    "type": "function",
+    "nom": "portfolio_missing_dividends",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1244,
+    "type": "function",
+    "nom": "portfolio_tax_sheet",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1286,
+    "type": "function",
+    "nom": "portfolio_dividends_by_country",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1311,
+    "type": "function",
+    "nom": "portfolio_capital_gains",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1430,
+    "type": "function",
+    "nom": "macro_us_dashboard",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1443,
+    "type": "function",
+    "nom": "macro_us_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1509,
+    "type": "function",
+    "nom": "macro_us_series_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1571,
+    "type": "function",
+    "nom": "macro_us_search",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1617,
+    "type": "function",
+    "nom": "macro_eu_dashboard",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1625,
+    "type": "function",
+    "nom": "macro_eu_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1659,
+    "type": "function",
+    "nom": "macro_us_extended",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1765,
+    "type": "function",
+    "nom": "macro_us_curve",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1785,
+    "type": "function",
+    "nom": "macro_us_gdpnow",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1821,
+    "type": "function",
+    "nom": "macro_eu_curve",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1866,
+    "type": "function",
+    "nom": "macro_eu_curve_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1899,
+    "type": "function",
+    "nom": "macro_us_net_liquidity",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1929,
+    "type": "function",
+    "nom": "macro_regime_stress",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1965,
+    "type": "function",
+    "nom": "macro_regime_inflation_liquidity",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 1999,
+    "type": "function",
+    "nom": "macro_us_revisions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2027,
+    "type": "function",
+    "nom": "macro_fomc_meetings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2054,
+    "type": "function",
+    "nom": "macro_fomc_documents",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2170,
+    "type": "function",
+    "nom": "cftc_positioning",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2202,
+    "type": "function",
+    "nom": "macro_primary_dealers",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2235,
+    "type": "function",
+    "nom": "macro_fed_holdings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2264,
+    "type": "function",
+    "nom": "macro_us_treasury_fiscal",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2303,
+    "type": "function",
+    "nom": "macro_chokepoints",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2328,
+    "type": "function",
+    "nom": "macro_port_traffic",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2352,
+    "type": "function",
+    "nom": "energy_petroleum_status",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2395,
+    "type": "function",
+    "nom": "energy_gas_storage",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2433,
+    "type": "function",
+    "nom": "markets_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2468,
+    "type": "function",
+    "nom": "markets_indices",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2498,
+    "type": "function",
+    "nom": "markets_forex",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2527,
+    "type": "function",
+    "nom": "markets_commodities",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2552,
+    "type": "function",
+    "nom": "markets_ipo_calendar",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2563,
+    "type": "function",
+    "nom": "markets_splits_calendar",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2589,
+    "type": "function",
+    "nom": "markets_sessions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2680,
+    "type": "function",
+    "nom": "screener_options",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 2962,
+    "type": "function",
+    "nom": "screener_insider_cluster_buys",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3049,
+    "type": "function",
+    "nom": "macro_eurostat",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3086,
+    "type": "function",
+    "nom": "macro_ofr_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3144,
+    "type": "function",
+    "nom": "markets_sectors",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3176,
+    "type": "function",
+    "nom": "markets_sector",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3222,
+    "type": "function",
+    "nom": "markets_sector_performance",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3288,
+    "type": "function",
+    "nom": "markets_sector_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3369,
+    "type": "function",
+    "nom": "markets_index_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3414,
+    "type": "function",
+    "nom": "markets_forex_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3453,
+    "type": "function",
+    "nom": "markets_commodity_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3496,
+    "type": "function",
+    "nom": "markets_industry_recessions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3524,
+    "type": "function",
+    "nom": "markets_offexchange_short_share",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3545,
+    "type": "function",
+    "nom": "markets_french_industries",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3588,
+    "type": "function",
+    "nom": "markets_industry",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3632,
+    "type": "function",
+    "nom": "markets_sector_fundamentals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3702,
+    "type": "function",
+    "nom": "markets_valuation_history",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3788,
+    "type": "function",
+    "nom": "symbol_search",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3857,
+    "type": "function",
+    "nom": "markets_movers",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3927,
+    "type": "function",
+    "nom": "screener_global_options",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 3953,
+    "type": "function",
+    "nom": "screener_global",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4214,
+    "type": "function",
+    "nom": "fund_proposals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4287,
+    "type": "function",
+    "nom": "fund_book",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4323,
+    "type": "function",
+    "nom": "fund_scorecard",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4379,
+    "type": "function",
+    "nom": "fund_committee",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4441,
+    "type": "function",
+    "nom": "fund_committee_scores",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4483,
+    "type": "function",
+    "nom": "fund_committee_ranking",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4530,
+    "type": "function",
+    "nom": "exclusions_check",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4577,
+    "type": "function",
+    "nom": "exclusions_sources",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4612,
+    "type": "function",
+    "nom": "exclusions_list",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4674,
+    "type": "function",
+    "nom": "macro_geopolitical_risk",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4705,
+    "type": "function",
+    "nom": "commodities_pink_sheet",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4742,
+    "type": "function",
+    "nom": "commodities_pink_sheet_definitions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4772,
+    "type": "function",
+    "nom": "commodities_pink_sheet_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4815,
+    "type": "function",
+    "nom": "macro_world_bank_country",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4855,
+    "type": "function",
+    "nom": "macro_world_bank_compare",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 4965,
+    "type": "function",
+    "nom": "research_signal",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 5053,
+    "type": "function",
+    "nom": "markets_esef_filings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 5102,
+    "type": "function",
+    "nom": "markets_esef_coverage",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 5120,
+    "type": "function",
+    "nom": "macro_bis_policy_rates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_data.py",
+    "ligne": 5157,
+    "type": "function",
+    "nom": "macro_bis_credit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 92,
+    "type": "function",
+    "nom": "ticker_profile",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 123,
+    "type": "function",
+    "nom": "ticker_quote",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 150,
+    "type": "function",
+    "nom": "ticker_tear_sheet",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 198,
+    "type": "function",
+    "nom": "ticker_technicals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 237,
+    "type": "function",
+    "nom": "ticker_ratios",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 284,
+    "type": "function",
+    "nom": "ticker_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 307,
+    "type": "function",
+    "nom": "ticker_implied_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 361,
+    "type": "function",
+    "nom": "ticker_volatility_cones",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 405,
+    "type": "function",
+    "nom": "ticker_intraday_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 430,
+    "type": "function",
+    "nom": "ticker_risk_metrics",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 468,
+    "type": "function",
+    "nom": "ticker_fundamentals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 493,
+    "type": "function",
+    "nom": "ticker_fundamentals_long",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 789,
+    "type": "function",
+    "nom": "ticker_fundamentals_as_of",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 824,
+    "type": "function",
+    "nom": "ticker_presented_statements",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 887,
+    "type": "function",
+    "nom": "ticker_revenue_segments",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 933,
+    "type": "function",
+    "nom": "ticker_tenk_sections",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 962,
+    "type": "function",
+    "nom": "ticker_quality",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1068,
+    "type": "function",
+    "nom": "ticker_dividends_splits",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1086,
+    "type": "function",
+    "nom": "ticker_calendar_dates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1137,
+    "type": "function",
+    "nom": "ticker_analyst_estimates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1174,
+    "type": "function",
+    "nom": "ticker_estimate_revisions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1216,
+    "type": "function",
+    "nom": "ticker_growth_estimates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1251,
+    "type": "function",
+    "nom": "ticker_analyst_actions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1285,
+    "type": "function",
+    "nom": "ticker_recommendations",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1300,
+    "type": "function",
+    "nom": "ticker_analyst_grades",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1316,
+    "type": "function",
+    "nom": "ticker_price_target",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1330,
+    "type": "function",
+    "nom": "ticker_earnings_surprises",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1348,
+    "type": "function",
+    "nom": "ticker_earnings_calendar",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1363,
+    "type": "function",
+    "nom": "ticker_insiders",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1438,
+    "type": "function",
+    "nom": "ticker_holders",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1507,
+    "type": "function",
+    "nom": "ticker_ownership_filings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1547,
+    "type": "function",
+    "nom": "ticker_governance",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1728,
+    "type": "function",
+    "nom": "ticker_short_interest",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1763,
+    "type": "function",
+    "nom": "ticker_fails_to_deliver",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1796,
+    "type": "function",
+    "nom": "ticker_off_exchange_volume",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1835,
+    "type": "function",
+    "nom": "ticker_short_volume",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1898,
+    "type": "function",
+    "nom": "ticker_news",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 1926,
+    "type": "function",
+    "nom": "ticker_ohlcv",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2200,
+    "type": "function",
+    "nom": "ticker_filings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2244,
+    "type": "function",
+    "nom": "ticker_filings_search",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2289,
+    "type": "function",
+    "nom": "ticker_filing_alerts",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2348,
+    "type": "function",
+    "nom": "ticker_event_study",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2386,
+    "type": "function",
+    "nom": "ticker_comment_letters",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2416,
+    "type": "function",
+    "nom": "ticker_earnings_documents",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2491,
+    "type": "function",
+    "nom": "ticker_peers",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2530,
+    "type": "function",
+    "nom": "ticker_also_viewed",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2557,
+    "type": "function",
+    "nom": "ticker_halal_status",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2605,
+    "type": "function",
+    "nom": "ticker_islamic_funds",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2639,
+    "type": "function",
+    "nom": "ticker_shariah_ratios",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2678,
+    "type": "function",
+    "nom": "ticker_shareholder_returns",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2734,
+    "type": "function",
+    "nom": "ticker_valuation_bands",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2821,
+    "type": "function",
+    "nom": "ticker_relative_valuation",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2915,
+    "type": "function",
+    "nom": "ticker_cost_of_capital",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 2983,
+    "type": "function",
+    "nom": "ticker_industry_reference",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 3014,
+    "type": "function",
+    "nom": "ticker_dcf",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 3161,
+    "type": "function",
+    "nom": "ticker_equity_valuation",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/mcp_tools_ticker.py",
+    "ligne": 3242,
+    "type": "function",
+    "nom": "ticker_esef_filings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "outil MCP"
+   },
+   {
+    "fichier": "app/middleware.py",
+    "ligne": 249,
+    "type": "method",
+    "nom": "dispatch",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/middleware.py",
+    "ligne": 295,
+    "type": "attribute",
+    "nom": "oauth_authenticated",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/middleware.py",
+    "ligne": 309,
+    "type": "attribute",
+    "nom": "oauth_authenticated",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 56,
+    "type": "variable",
+    "nom": "ZERO_REASONS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 114,
+    "type": "variable",
+    "nom": "rows_with_criterion",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 115,
+    "type": "variable",
+    "nom": "rows_without_criterion",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 170,
+    "type": "variable",
+    "nom": "price_unit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 174,
+    "type": "variable",
+    "nom": "market_cap_unit_rule",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 176,
+    "type": "variable",
+    "nom": "reporting_currency",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 178,
+    "type": "variable",
+    "nom": "pe_trailing",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 179,
+    "type": "variable",
+    "nom": "forward_pe",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 180,
+    "type": "variable",
+    "nom": "price_to_book",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 181,
+    "type": "variable",
+    "nom": "eps_trailing_12m",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 182,
+    "type": "variable",
+    "nom": "book_value_per_share",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 183,
+    "type": "variable",
+    "nom": "dividend_yield_pct",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 185,
+    "type": "variable",
+    "nom": "average_volume_3m",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 186,
+    "type": "variable",
+    "nom": "fifty_two_week_low",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 187,
+    "type": "variable",
+    "nom": "fifty_two_week_high",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 189,
+    "type": "variable",
+    "nom": "unavailable_reasons",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 200,
+    "type": "variable",
+    "nom": "page_size_max",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 205,
+    "type": "variable",
+    "nom": "filters_applied",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 206,
+    "type": "variable",
+    "nom": "criteria_coverage",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 232,
+    "type": "variable",
+    "nom": "source_kind",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 233,
+    "type": "variable",
+    "nom": "referential",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 236,
+    "type": "variable",
+    "nom": "high_low_52w_basis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 237,
+    "type": "variable",
+    "nom": "criterion_values_served",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 238,
+    "type": "variable",
+    "nom": "criterion_values_reason",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 254,
+    "type": "variable",
+    "nom": "regions_declared_but_empty",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 255,
+    "type": "variable",
+    "nom": "exchanges_declared_but_empty",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 256,
+    "type": "variable",
+    "nom": "industries_declared_but_empty",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 259,
+    "type": "variable",
+    "nom": "criteria_refused",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/global_screener.py",
+    "ligne": 261,
+    "type": "variable",
+    "nom": "page_size_max",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/responses.py",
+    "ligne": 14,
+    "type": "class",
+    "nom": "SourceInfo",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/models/responses.py",
+    "ligne": 21,
+    "type": "class",
+    "nom": "TickerResponse",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 477,
+    "type": "variable",
+    "nom": "debt_to_market_cap",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 489,
+    "type": "variable",
+    "nom": "ff48_number",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 511,
+    "type": "variable",
+    "nom": "metrics_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 512,
+    "type": "variable",
+    "nom": "metrics_source_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 520,
+    "type": "variable",
+    "nom": "cvm_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 521,
+    "type": "variable",
+    "nom": "cvm_source_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 527,
+    "type": "variable",
+    "nom": "quality_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 536,
+    "type": "variable",
+    "nom": "financial_filters",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 589,
+    "type": "variable",
+    "nom": "ff48_source",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 593,
+    "type": "variable",
+    "nom": "metrics_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 594,
+    "type": "variable",
+    "nom": "cvm_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 596,
+    "type": "variable",
+    "nom": "quality_snapshot_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 615,
+    "type": "variable",
+    "nom": "market_cap_ratio",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 623,
+    "type": "variable",
+    "nom": "candidates_within_band",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 643,
+    "type": "variable",
+    "nom": "subject_market_cap_usd",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 644,
+    "type": "variable",
+    "nom": "subject_market_cap_status",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 646,
+    "type": "variable",
+    "nom": "candidates_with_market_cap",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 647,
+    "type": "variable",
+    "nom": "candidates_without_market_cap",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 650,
+    "type": "variable",
+    "nom": "candidates_within_band",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 655,
+    "type": "variable",
+    "nom": "nearest_candidate_symbol",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 656,
+    "type": "variable",
+    "nom": "nearest_candidate_ratio",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 662,
+    "type": "variable",
+    "nom": "peer_axis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 664,
+    "type": "variable",
+    "nom": "axes_tried",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/models/universe.py",
+    "ligne": 665,
+    "type": "variable",
+    "nom": "peer_axis_reason",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/quote_symbol.py",
+    "ligne": 42,
+    "type": "variable",
+    "nom": "HELD_FORM_FAMILIES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/routes/agenda.py",
+    "ligne": 204,
+    "type": "function",
+    "nom": "agenda_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/auth.py",
+    "ligne": 31,
+    "type": "function",
+    "nom": "login",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/auth.py",
+    "ligne": 121,
+    "type": "function",
+    "nom": "logout",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 120,
+    "type": "function",
+    "nom": "list_sectors",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 475,
+    "type": "function",
+    "nom": "sector_detail_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 587,
+    "type": "function",
+    "nom": "index_detail_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 644,
+    "type": "function",
+    "nom": "fx_detail_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 693,
+    "type": "function",
+    "nom": "commodity_detail_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 757,
+    "type": "function",
+    "nom": "industry_recessions_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 801,
+    "type": "function",
+    "nom": "french_industries_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 971,
+    "type": "function",
+    "nom": "valuation_history",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1120,
+    "type": "function",
+    "nom": "search_symbols",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1305,
+    "type": "function",
+    "nom": "movers",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1373,
+    "type": "function",
+    "nom": "esef_filings_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1461,
+    "type": "function",
+    "nom": "esef_coverage_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/discovery.py",
+    "ligne": 1481,
+    "type": "function",
+    "nom": "esef_filings_by_ticker",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/estimate_revisions.py",
+    "ligne": 101,
+    "type": "function",
+    "nom": "get_estimate_revisions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/exclusions.py",
+    "ligne": 178,
+    "type": "function",
+    "nom": "exclusion_sources_state",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/exclusions.py",
+    "ligne": 213,
+    "type": "function",
+    "nom": "list_exclusions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fails_to_deliver.py",
+    "ligne": 159,
+    "type": "function",
+    "nom": "get_fails_to_deliver",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 77,
+    "type": "function",
+    "nom": "get_fund_proposals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 116,
+    "type": "function",
+    "nom": "get_fund_book",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 141,
+    "type": "function",
+    "nom": "get_fund_scorecard",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 215,
+    "type": "function",
+    "nom": "get_fund_committee",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 255,
+    "type": "function",
+    "nom": "get_fund_committee_scores",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 288,
+    "type": "function",
+    "nom": "get_fund_committee_ranking",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/fund.py",
+    "ligne": 311,
+    "type": "function",
+    "nom": "get_fund_attribution",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/goal.py",
+    "ligne": 21,
+    "type": "function",
+    "nom": "get_goal_simulation",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/halal_etf_costs.py",
+    "ligne": 24,
+    "type": "function",
+    "nom": "get_halal_etf_costs",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/health.py",
+    "ligne": 1311,
+    "type": "function",
+    "nom": "vider_cache_freshness",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/routes/islamic_funds.py",
+    "ligne": 62,
+    "type": "function",
+    "nom": "get_islamic_funds",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 189,
+    "type": "function",
+    "nom": "macro_dashboard",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 216,
+    "type": "function",
+    "nom": "macro_series_search",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 284,
+    "type": "function",
+    "nom": "macro_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 409,
+    "type": "function",
+    "nom": "macro_series_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 523,
+    "type": "function",
+    "nom": "macro_dashboard_eu",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 548,
+    "type": "function",
+    "nom": "macro_series_eu",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 664,
+    "type": "function",
+    "nom": "macro_curve",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 717,
+    "type": "function",
+    "nom": "macro_eu_curve",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 772,
+    "type": "function",
+    "nom": "macro_eu_curve_detail",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 838,
+    "type": "function",
+    "nom": "macro_net_liquidity",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 929,
+    "type": "function",
+    "nom": "macro_gdpnow",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 973,
+    "type": "function",
+    "nom": "cftc_positioning",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1011,
+    "type": "function",
+    "nom": "primary_dealers_positions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1030,
+    "type": "function",
+    "nom": "soma_holdings",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1057,
+    "type": "function",
+    "nom": "portwatch_chokepoints",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1076,
+    "type": "function",
+    "nom": "portwatch_port",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1129,
+    "type": "function",
+    "nom": "fomc_meeting_documents",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1313,
+    "type": "function",
+    "nom": "energy_gas_storage",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1413,
+    "type": "function",
+    "nom": "macro_regime_stress",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1494,
+    "type": "function",
+    "nom": "macro_regime_inflation_liquidity",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1523,
+    "type": "function",
+    "nom": "macro_us_revisions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1561,
+    "type": "function",
+    "nom": "geopolitical_risk",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1587,
+    "type": "function",
+    "nom": "pink_sheet_catalogue",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1628,
+    "type": "function",
+    "nom": "pink_sheet_definitions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1664,
+    "type": "function",
+    "nom": "pink_sheet_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1735,
+    "type": "function",
+    "nom": "macro_eurostat",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1865,
+    "type": "function",
+    "nom": "world_bank_country",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 1931,
+    "type": "function",
+    "nom": "world_bank_compare",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro.py",
+    "ligne": 2015,
+    "type": "function",
+    "nom": "macro_ofr_series",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro_bis.py",
+    "ligne": 168,
+    "type": "function",
+    "nom": "bis_policy_rates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/macro_bis.py",
+    "ligne": 218,
+    "type": "function",
+    "nom": "bis_credit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/markets.py",
+    "ligne": 263,
+    "type": "function",
+    "nom": "universe_returns_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/markets.py",
+    "ligne": 304,
+    "type": "function",
+    "nom": "market_news_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/morning.py",
+    "ligne": 327,
+    "type": "function",
+    "nom": "morning_note_route",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/oauth_consent.py",
+    "ligne": 205,
+    "type": "function",
+    "nom": "consent_form",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/oauth_consent.py",
+    "ligne": 230,
+    "type": "function",
+    "nom": "consent_submit",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/offexchange_short_share.py",
+    "ligne": 163,
+    "type": "function",
+    "nom": "get_offexchange_short_share",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 254,
+    "type": "method",
+    "nom": "_min_strictement_positif",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 264,
+    "type": "method",
+    "nom": "_max_strictement_positif",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 271,
+    "type": "method",
+    "nom": "_bornes_ordonnees",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 346,
+    "type": "method",
+    "nom": "_upper",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 356,
+    "type": "method",
+    "nom": "_known_type",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 365,
+    "type": "method",
+    "nom": "_known_currency",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 375,
+    "type": "method",
+    "nom": "_upper_ticker",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 380,
+    "type": "method",
+    "nom": "_checked_isin",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 399,
+    "type": "method",
+    "nom": "_plausible_date",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 484,
+    "type": "method",
+    "nom": "_coherent_with_its_type",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 816,
+    "type": "function",
+    "nom": "get_isin_ticker",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 844,
+    "type": "function",
+    "nom": "create_transaction",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 875,
+    "type": "function",
+    "nom": "restore_transactions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 998,
+    "type": "function",
+    "nom": "list_transactions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1009,
+    "type": "function",
+    "nom": "get_transaction",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1020,
+    "type": "function",
+    "nom": "update_transaction",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1072,
+    "type": "function",
+    "nom": "delete_transaction",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1108,
+    "type": "function",
+    "nom": "get_dca",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1134,
+    "type": "function",
+    "nom": "get_order_ticket",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1265,
+    "type": "function",
+    "nom": "put_dca_target",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1572,
+    "type": "function",
+    "nom": "import_excel",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1627,
+    "type": "function",
+    "nom": "get_fx_eurusd",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 1763,
+    "type": "function",
+    "nom": "get_dca_projection",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2056,
+    "type": "function",
+    "nom": "get_unrecorded_dividends",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2109,
+    "type": "function",
+    "nom": "get_tax_sheet",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2149,
+    "type": "function",
+    "nom": "get_dividends_by_country",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2196,
+    "type": "function",
+    "nom": "get_capital_gains",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/portfolio.py",
+    "ligne": 2311,
+    "type": "function",
+    "nom": "macro_context",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/presented_statements.py",
+    "ligne": 162,
+    "type": "function",
+    "nom": "get_presented_statements",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/research.py",
+    "ligne": 64,
+    "type": "function",
+    "nom": "list_signals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/research.py",
+    "ligne": 127,
+    "type": "function",
+    "nom": "get_signal",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/revenue_segments.py",
+    "ligne": 204,
+    "type": "function",
+    "nom": "get_revenue_segments",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 1030,
+    "type": "variable",
+    "nom": "ACTIVITY_METHODOLOGIES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/routes/screener.py",
+    "ligne": 1876,
+    "type": "function",
+    "nom": "insider_cluster_buys",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/screener_global.py",
+    "ligne": 250,
+    "type": "function",
+    "nom": "screen_global",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/screener_global.py",
+    "ligne": 627,
+    "type": "function",
+    "nom": "options_global",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/shariah_ratios.py",
+    "ligne": 33,
+    "type": "function",
+    "nom": "get_shariah_ratios",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/short_positions.py",
+    "ligne": 54,
+    "type": "function",
+    "nom": "aggregated_short_positions",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/tenk_sections.py",
+    "ligne": 253,
+    "type": "function",
+    "nom": "get_tenk_sections",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 838,
+    "type": "function",
+    "nom": "get_fundamentals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 942,
+    "type": "function",
+    "nom": "get_quality_scores",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 1345,
+    "type": "function",
+    "nom": "get_insiders",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 1620,
+    "type": "function",
+    "nom": "get_off_exchange",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 1723,
+    "type": "function",
+    "nom": "get_short_volume",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 1861,
+    "type": "function",
+    "nom": "get_implied_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 1952,
+    "type": "function",
+    "nom": "get_volatility_cones",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2013,
+    "type": "function",
+    "nom": "get_intraday_volatility",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2076,
+    "type": "function",
+    "nom": "get_risk_metrics",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2129,
+    "type": "function",
+    "nom": "get_event_study",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2246,
+    "type": "function",
+    "nom": "get_calendar_dates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2295,
+    "type": "function",
+    "nom": "get_dividends_splits",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2358,
+    "type": "function",
+    "nom": "get_analyst_grades",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2633,
+    "type": "function",
+    "nom": "get_technicals",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2687,
+    "type": "function",
+    "nom": "get_tear_sheet",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 2951,
+    "type": "function",
+    "nom": "get_also_viewed",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 3303,
+    "type": "function",
+    "nom": "get_comment_letters",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 3346,
+    "type": "function",
+    "nom": "get_earnings_documents",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 3666,
+    "type": "function",
+    "nom": "get_industry_reference",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 3692,
+    "type": "function",
+    "nom": "get_discounted_cash_flow",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/ticker.py",
+    "ligne": 4023,
+    "type": "function",
+    "nom": "get_fundamentals_quarters",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/treasury.py",
+    "ligne": 154,
+    "type": "function",
+    "nom": "treasury_fiscal",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/watchlist.py",
+    "ligne": 101,
+    "type": "method",
+    "nom": "_blank_note_is_absent",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/routes/watchlist.py",
+    "ligne": 176,
+    "type": "function",
+    "nom": "list_watchlist",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/watchlist.py",
+    "ligne": 231,
+    "type": "function",
+    "nom": "watchlist_metrics",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/watchlist.py",
+    "ligne": 451,
+    "type": "function",
+    "nom": "add_to_watchlist",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/routes/watchlist.py",
+    "ligne": 492,
+    "type": "function",
+    "nom": "remove_from_watchlist",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "app/services/benchmark_composition.py",
+    "ligne": 243,
+    "type": "variable",
+    "nom": "PROBE_REJECTED_ATTRIBUTES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/bis.py",
+    "ligne": 136,
+    "type": "variable",
+    "nom": "etag",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 448,
+    "type": "function",
+    "nom": "concept_names",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 517,
+    "type": "variable",
+    "nom": "facts_seen",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 519,
+    "type": "variable",
+    "nom": "wrong_version",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 520,
+    "type": "variable",
+    "nom": "free_form",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 521,
+    "type": "variable",
+    "nom": "unmapped_pair",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 522,
+    "type": "variable",
+    "nom": "unknown_scale",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 523,
+    "type": "variable",
+    "nom": "unreadable_amount",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 524,
+    "type": "variable",
+    "nom": "rejected_currency",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 525,
+    "type": "variable",
+    "nom": "rejected_ordem",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 526,
+    "type": "variable",
+    "nom": "above_float_exactness",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 527,
+    "type": "variable",
+    "nom": "scope_ind_skipped",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 615,
+    "type": "attribute",
+    "nom": "facts_seen",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 620,
+    "type": "attribute",
+    "nom": "wrong_version",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 630,
+    "type": "attribute",
+    "nom": "scope_ind_skipped",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 634,
+    "type": "attribute",
+    "nom": "free_form",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 637,
+    "type": "attribute",
+    "nom": "rejected_ordem",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 640,
+    "type": "attribute",
+    "nom": "rejected_currency",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 647,
+    "type": "attribute",
+    "nom": "unmapped_pair",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 654,
+    "type": "attribute",
+    "nom": "unknown_scale",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 658,
+    "type": "attribute",
+    "nom": "unreadable_amount",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 666,
+    "type": "attribute",
+    "nom": "above_float_exactness",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/cvm_facts.py",
+    "ligne": 672,
+    "type": "attribute",
+    "nom": "unreadable_amount",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/discovery_metrics.py",
+    "ligne": 62,
+    "type": "variable",
+    "nom": "DISCOVERY_SHAPE_VERSION",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/dividend_reconciliation.py",
+    "ligne": 350,
+    "type": "function",
+    "nom": "_quantity_held_on",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/earnings_documents.py",
+    "ligne": 195,
+    "type": "variable",
+    "nom": "DOCUMENTS",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/eia_energy.py",
+    "ligne": 186,
+    "type": "variable",
+    "nom": "duplicate_keys",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/eia_energy.py",
+    "ligne": 409,
+    "type": "variable",
+    "nom": "PETROLEUM_METRIC_KEYS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/equity_models.py",
+    "ligne": 85,
+    "type": "variable",
+    "nom": "REASON_NO_COE",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/esef_filings.py",
+    "ligne": 102,
+    "type": "variable",
+    "nom": "CoverageState",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/estimates_snapshot.py",
+    "ligne": 28,
+    "type": "variable",
+    "nom": "PERIOD_QUARTER",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/exclusions.py",
+    "ligne": 301,
+    "type": "function",
+    "nom": "_source_label",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/french_industries.py",
+    "ligne": 50,
+    "type": "variable",
+    "nom": "MEASURED_WHOLE_DIVISION_BYTES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/french_industries.py",
+    "ligne": 51,
+    "type": "variable",
+    "nom": "MCP_PAYLOAD_LIMIT_BYTES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/macro_level_detail.py",
+    "ligne": 77,
+    "type": "variable",
+    "nom": "CHANGE_UNIT",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/market_cap_basis.py",
+    "ligne": 104,
+    "type": "function",
+    "nom": "comparable_entre_elles",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/normalize.py",
+    "ligne": 613,
+    "type": "variable",
+    "nom": "YF_ESTIMATE_EXTRA_KEYS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/normalize.py",
+    "ligne": 779,
+    "type": "variable",
+    "nom": "ANALYST_ACTION_KEYS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 177,
+    "type": "method",
+    "nom": "get_client",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 197,
+    "type": "method",
+    "nom": "register_client",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 197,
+    "type": "variable",
+    "nom": "client_info",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 212,
+    "type": "method",
+    "nom": "authorize",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 262,
+    "type": "method",
+    "nom": "load_authorization_code",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 287,
+    "type": "method",
+    "nom": "exchange_authorization_code",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 323,
+    "type": "method",
+    "nom": "load_refresh_token",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 331,
+    "type": "method",
+    "nom": "exchange_refresh_token",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/oauth_provider.py",
+    "ligne": 534,
+    "type": "method",
+    "nom": "count_rows",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/portfolio_stress.py",
+    "ligne": 307,
+    "type": "variable",
+    "nom": "FX_WINDOW_PAD_DAYS",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 115,
+    "type": "variable",
+    "nom": "ZMIJEWSKI_DISPUTED_TERM",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 148,
+    "type": "variable",
+    "nom": "FULMER_SUSPENDED_REASON",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 187,
+    "type": "variable",
+    "nom": "FILING_DATED_SHARE_BASIS",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/quality_scores.py",
+    "ligne": 750,
+    "type": "function",
+    "nom": "positive_base",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/rate_limiter.py",
+    "ligne": 162,
+    "type": "method",
+    "nom": "reset",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/relative_valuation.py",
+    "ligne": 1289,
+    "type": "function",
+    "nom": "current_multiples",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/scheduled_refresh.py",
+    "ligne": 305,
+    "type": "variable",
+    "nom": "purpose",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/sector_detail.py",
+    "ligne": 39,
+    "type": "import",
+    "nom": "_annual_last",
+    "confiance": 90,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/sector_detail.py",
+    "ligne": 39,
+    "type": "import",
+    "nom": "_index",
+    "confiance": 90,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "app/services/sector_detail.py",
+    "ligne": 39,
+    "type": "import",
+    "nom": "_month",
+    "confiance": 90,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/sector_detail.py",
+    "ligne": 39,
+    "type": "import",
+    "nom": "_rolling",
+    "confiance": 90,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/sector_detail.py",
+    "ligne": 39,
+    "type": "import",
+    "nom": "_seasonality",
+    "confiance": 90,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "app/services/sector_markets.py",
+    "ligne": 1312,
+    "type": "function",
+    "nom": "primary_listing_candidates",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/short_positions_intl.py",
+    "ligne": 284,
+    "type": "method",
+    "nom": "handle_starttag",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/short_positions_intl.py",
+    "ligne": 292,
+    "type": "method",
+    "nom": "handle_endtag",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/short_positions_intl.py",
+    "ligne": 306,
+    "type": "method",
+    "nom": "handle_data",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "app/services/sort_comparability.py",
+    "ligne": 55,
+    "type": "variable",
+    "nom": "CURRENCY_DEPENDENT_SORTS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/twelvedata.py",
+    "ligne": 264,
+    "type": "method",
+    "nom": "get_index_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "app/services/twelvedata.py",
+    "ligne": 267,
+    "type": "method",
+    "nom": "get_forex_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "app/services/twelvedata.py",
+    "ligne": 270,
+    "type": "method",
+    "nom": "get_commodities_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "app/services/unit_labels.py",
+    "ligne": 68,
+    "type": "function",
+    "nom": "is_percent_like",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/valuation.py",
+    "ligne": 73,
+    "type": "variable",
+    "nom": "RATES_SOURCE",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/volatility_sizing.py",
+    "ligne": 77,
+    "type": "variable",
+    "nom": "REASON_NO_SECTOR",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "app/services/watchlist_calendar.py",
+    "ligne": 93,
+    "type": "variable",
+    "nom": "SINGLE_SOURCE_CAUSES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/yahoo_global_screener.py",
+    "ligne": 207,
+    "type": "variable",
+    "nom": "REFUSED_YAHOO_FIELDS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/yf_ttm.py",
+    "ligne": 219,
+    "type": "variable",
+    "nom": "WINDOW_STATUSES",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 2202,
+    "type": "method",
+    "nom": "get_indices_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "app/services/yfinance_service.py",
+    "ligne": 2206,
+    "type": "method",
+    "nom": "get_yfx_snapshot",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "scripts/measure_communiques_6k_sujet.py",
+    "ligne": 45,
+    "type": "variable",
+    "nom": "D2_SHARE",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_cvm_bresil.py",
+    "ligne": 97,
+    "type": "variable",
+    "nom": "PREVIOUS",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "scripts/measure_cvm_bresil.py",
+    "ligne": 1141,
+    "type": "function",
+    "nom": "fetch_b3_registry",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_cvm_bresil.py",
+    "ligne": 1177,
+    "type": "variable",
+    "nom": "SHARE_SUFFIX_RE",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_d251_cache_libre.py",
+    "ligne": 76,
+    "type": "variable",
+    "nom": "orient",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "scripts/measure_d251_companyfacts_brut.py",
+    "ligne": 22,
+    "type": "attribute",
+    "nom": "redis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "scripts/measure_d251_cout_du_retrait.py",
+    "ligne": 22,
+    "type": "attribute",
+    "nom": "redis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "scripts/measure_d252_trafic_yahoo.py",
+    "ligne": 18,
+    "type": "attribute",
+    "nom": "redis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "scripts/measure_d254_cache_ancres.py",
+    "ligne": 38,
+    "type": "attribute",
+    "nom": "redis",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "réflexion"
+   },
+   {
+    "fichier": "scripts/measure_d254_journal_et_cache.py",
+    "ligne": 28,
+    "type": "variable",
+    "nom": "PLAFOND_TRANSPORT_OCTETS",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_detail_devise.py",
+    "ligne": 50,
+    "type": "variable",
+    "nom": "WEEKEND_SHARE",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_detail_matiere.py",
+    "ligne": 57,
+    "type": "variable",
+    "nom": "WEEKEND_SHARE",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_detail_serie_niveau.py",
+    "ligne": 41,
+    "type": "variable",
+    "nom": "MONTHLY_SHARE",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "fichier": "scripts/measure_dossier_rapports.py",
+    "ligne": 109,
+    "type": "function",
+    "nom": "_gel",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "scripts/measure_dossier_transport.py",
+    "ligne": 257,
+    "type": "function",
+    "nom": "_gel",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "scripts/measure_info_normalisees.py",
+    "ligne": 41,
+    "type": "variable",
+    "nom": "T4_TOL",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_matrice_routes.py",
+    "ligne": 249,
+    "type": "variable",
+    "nom": "orphelines",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_mdna_relecture.py",
+    "ligne": 152,
+    "type": "attribute",
+    "nom": "HTTP_MGR",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "scripts/measure_portwatch.py",
+    "ligne": 61,
+    "type": "variable",
+    "nom": "PORT_NUM",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_screener_bresil.py",
+    "ligne": 593,
+    "type": "function",
+    "nom": "screen_before",
+    "confiance": 60,
+    "case": "fausse",
+    "raison": "route"
+   },
+   {
+    "fichier": "scripts/measure_simulateur_objectif.py",
+    "ligne": 196,
+    "type": "variable",
+    "nom": "nper_null_checked",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_simulateur_objectif.py",
+    "ligne": 233,
+    "type": "variable",
+    "nom": "nper_null_checked",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_tests_reseau.py",
+    "ligne": 76,
+    "type": "method",
+    "nom": "pytest_runtest_protocol",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/measure_tests_reseau.py",
+    "ligne": 77,
+    "type": "variable",
+    "nom": "nextitem",
+    "confiance": 100,
+    "case": "fausse",
+    "raison": "cadre"
+   },
+   {
+    "fichier": "scripts/measure_volatility_cones.py",
+    "ligne": 131,
+    "type": "variable",
+    "nom": "OVERLAP_CRITERION_PCT",
+    "confiance": 60,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "fichier": "scripts/scheduled_refresh.py",
+    "ligne": 295,
+    "type": "attribute",
+    "nom": "supported",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "fichier": "scripts/scheduled_refresh.py",
+    "ligne": 309,
+    "type": "attribute",
+    "nom": "supported",
+    "confiance": 60,
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   }
+  ]
+ },
+ "deptry": {
+  "comptes": {
+   "total": 32,
+   "par_case": {
+    "hors image": 15,
+    "à déclarer": 11,
+    "fausse": 6
+   },
+   "par_raison": {
+    "hors image : script de mesure, paquet installé à part": 15,
+    "à déclarer : importé, n'arrive que par un autre paquet": 10,
+    "fausse : dépendance épinglée, tirée par exchange-calendars": 3,
+    "fausse : dépendance lancée en ligne de commande": 1,
+    "fausse : dépendance chargée par un autre paquet à l'appel": 1,
+    "fausse : dépendance épinglée, tirée par arch, statsmodels": 1,
+    "à déclarer : importé par du code servi, déclaré en développement": 1
+   }
+  },
+  "detections": [
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/mcp_server.py",
+    "ligne": 93,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/mcp_server.py",
+    "ligne": 94,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/mcp_server.py",
+    "ligne": 95,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/middleware.py",
+    "ligne": 21,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/middleware.py",
+    "ligne": 22,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/middleware.py",
+    "ligne": 23,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/middleware.py",
+    "ligne": 26,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/oauth_wiring.py",
+    "ligne": 48,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "app/owner_access.py",
+    "ligne": 48,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "bs4",
+    "fichier": "app/services/meeting_votes.py",
+    "ligne": 678,
+    "case": "à déclarer",
+    "raison": "importé, n'arrive que par un autre paquet"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "uvicorn",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance lancée en ligne de commande"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "python-multipart",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance chargée par un autre paquet à l'appel"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "patsy",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance épinglée, tirée par arch, statsmodels"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "korean_lunar_calendar",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance épinglée, tirée par exchange-calendars"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "pyluach",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance épinglée, tirée par exchange-calendars"
+   },
+   {
+    "code": "DEP002",
+    "paquet": "toolz",
+    "fichier": "requirements.txt",
+    "ligne": null,
+    "case": "fausse",
+    "raison": "dépendance épinglée, tirée par exchange-calendars"
+   },
+   {
+    "code": "DEP001",
+    "paquet": "bt",
+    "fichier": "scripts/measure_backtest.py",
+    "ligne": 94,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "vulture",
+    "fichier": "scripts/measure_code_mort.py",
+    "ligne": 281,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "bs4",
+    "fichier": "scripts/measure_communiques_6k.py",
+    "ligne": 71,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "scripts/measure_d245_bornes_authorize.py",
+    "ligne": 33,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "scripts/measure_d245_bornes_authorize.py",
+    "ligne": 34,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "scripts/measure_d245_bornes_authorize.py",
+    "ligne": 35,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "scripts/measure_d245_bornes_authorize.py",
+    "ligne": 36,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "starlette",
+    "fichier": "scripts/measure_d245_bornes_authorize.py",
+    "ligne": 37,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP004",
+    "paquet": "rapidfuzz",
+    "fichier": "scripts/measure_equipe_fonds.py",
+    "ligne": 1329,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP001",
+    "paquet": "xlrd",
+    "fichier": "scripts/measure_references_damodaran.py",
+    "ligne": 105,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP001",
+    "paquet": "detect_secrets",
+    "fichier": "scripts/measure_secrets_historique.py",
+    "ligne": 104,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP001",
+    "paquet": "detect_secrets",
+    "fichier": "scripts/measure_secrets_historique.py",
+    "ligne": 105,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP004",
+    "paquet": "pytest",
+    "fichier": "scripts/measure_tests_reseau.py",
+    "ligne": 30,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "bs4",
+    "fichier": "scripts/measure_voix_pourcentages.py",
+    "ligne": 83,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP003",
+    "paquet": "bs4",
+    "fichier": "scripts/measure_votes_assemblee.py",
+    "ligne": 72,
+    "case": "hors image",
+    "raison": "script de mesure, paquet installé à part"
+   },
+   {
+    "code": "DEP004",
+    "paquet": "rapidfuzz",
+    "fichier": "scripts/propose_exclusion_matches.py",
+    "ligne": 81,
+    "case": "à déclarer",
+    "raison": "importé par du code servi, déclaré en développement"
+   }
+  ]
+ },
+ "knip": {
+  "comptes": {
+   "total": 366,
+   "par_case": {
+    "fausse": 242,
+    "hors dépôt": 100,
+    "vraie": 21,
+    "non tranchée": 3
+   },
+   "par_raison": {
+    "fausse : appelée dans son propre fichier (seul l'export est en trop)": 236,
+    "hors dépôt : fichier non suivi par git": 100,
+    "vraie : nulle part ailleurs": 21,
+    "fausse : test": 6,
+    "non tranchée : même nom ailleurs": 2,
+    "non tranchée : nom du fichier cité ailleurs": 1
+   }
+  },
+  "detections": [
+   {
+    "type": "fichier",
+    "fichier": "mesures-f106-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f168-2-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f168-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f171-1-reste.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f172-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f176-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f177-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f178-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f179-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f180-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f180-reste.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f181-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f182-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f183-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f188-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f188-unit.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f2a-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f2c-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f2c-checks2.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f4d-browser.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f4d-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-f99-reste.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures-run-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/attendre-ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/attendre.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/attendre_texte.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/attendre_unit.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/attente-ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/capture-f14.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/capture-f98.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/capture-seances.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/capture_f118.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/capture_f120.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/checks_paralleles.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f101_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f102_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f103_bas.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f103_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f104-attendre.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f104-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f104_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f113_rendu.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f142_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f144_checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f144_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f145_format.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f147_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f151_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f152_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f153_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f155_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f156_voir.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f164-unit.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f164-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f166-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f168-3-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f168-3-frais.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f169-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f17-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f17-mesure.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f171-5-verif.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f1d2-navigateur.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f1d2-run-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f2h-capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f3d-run.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f41-attendre.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f41-ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f41-run.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f47_checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f49-prod.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f4b-trace.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f4e-navigateur.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f50-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f53-capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f54-capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f59-attendre.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f59-capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f59-ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f89_taux.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f90-run-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/f96-run-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/lancer-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/ligne_sans_cours.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/lots_paralleles.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/MacroPage.head.jsx",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/MacroPage.tail.jsx",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/r342-capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/r382-inspect.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/r382-run-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/run-all.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/run-checks-abs.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/run-checks-f46.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/run-checks-f52.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/run-checks.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/smoke_et_capture.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/unit_moities.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/verif-tout.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/wait-ci.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "mesures/wait.mjs",
+    "nom": null,
+    "case": "hors dépôt",
+    "raison": "fichier non suivi par git"
+   },
+   {
+    "type": "fichier",
+    "fichier": "scripts/measure-route-coverage.mjs",
+    "nom": null,
+    "case": "non tranchée",
+    "raison": "nom du fichier cité ailleurs"
+   },
+   {
+    "type": "fichier",
+    "fichier": "src/pages/LandingPage.jsx",
+    "nom": null,
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/navigation/routes.jsx",
+    "ligne": 124,
+    "nom": "LegacyOrNotFound",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tickerData.js",
+    "ligne": 18,
+    "nom": "unwrapTickerData",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tickerData.js",
+    "ligne": 25,
+    "nom": "pick",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tickerData.js",
+    "ligne": 233,
+    "nom": "extractRevenueGrowthYoY",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tickerData.js",
+    "ligne": 674,
+    "nom": "computeInsiderStats",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tickerData.js",
+    "ligne": 906,
+    "nom": "SURPRISES_STALE_AFTER_MONTHS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/analysts.js",
+    "ligne": 79,
+    "nom": "dayOf",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/analysts.js",
+    "ligne": 215,
+    "nom": "actionsTruncationNotice",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/analysts.js",
+    "ligne": 223,
+    "nom": "actionsDepthNote",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/analysts.js",
+    "ligne": 299,
+    "nom": "periodKeyOf",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/analysts.js",
+    "ligne": 303,
+    "nom": "seriesKeyOf",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/format.js",
+    "ligne": 171,
+    "nom": "isInternationalTicker",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/portfolioSeries.js",
+    "ligne": 246,
+    "nom": "isMissing",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/labels.js",
+    "ligne": 128,
+    "nom": "TAXONOMY_LABELS",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/labels.js",
+    "ligne": 131,
+    "nom": "BALANCE_SHEET_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/labels.js",
+    "ligne": 186,
+    "nom": "SHARE_BASIS_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/labels.js",
+    "ligne": 196,
+    "nom": "PRICE_SERIES_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/labels.js",
+    "ligne": 205,
+    "nom": "CURRENT_DEBT_BASIS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/valuation/labels.js",
+    "ligne": 349,
+    "nom": "TAXONOMY_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/valuation/labels.js",
+    "ligne": 356,
+    "nom": "PRICE_SERIES_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/valuation/labels.js",
+    "ligne": 389,
+    "nom": "multipleLabel",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 58,
+    "nom": "COMPACT_FROM",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 194,
+    "nom": "dupontView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 273,
+    "nom": "altmanView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 341,
+    "nom": "beneishView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 364,
+    "nom": "sloanView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 377,
+    "nom": "HISTORY_ROWS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/quality.js",
+    "ligne": 419,
+    "nom": "sourceLine",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/valuation.js",
+    "ligne": 147,
+    "nom": "SHOWN_STATUSES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/valuation.js",
+    "ligne": 315,
+    "nom": "CENTRAL_CELL_TOLERANCE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tearSheet.js",
+    "ligne": 55,
+    "nom": "GARCH_NATURE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/tearSheet.js",
+    "ligne": 56,
+    "nom": "INSIDERS_NATURE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicals.js",
+    "ligne": 63,
+    "nom": "readTechnicals",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicals.js",
+    "ligne": 115,
+    "nom": "valueText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/globalScreener.js",
+    "ligne": 644,
+    "nom": "GLOBAL_SCREENER_DASH",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlist.js",
+    "ligne": 44,
+    "nom": "REASON_NO_PRICE_SERIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlist.js",
+    "ligne": 82,
+    "nom": "coverageWhy",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlist.js",
+    "ligne": 104,
+    "nom": "watchlistRow",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/intradayVolatilityLabels.js",
+    "ligne": 13,
+    "nom": "INTRADAY_SYMBOL_UNKNOWN",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/intradayVolatilityLabels.js",
+    "ligne": 30,
+    "nom": "NO_DROPPED",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filings.js",
+    "ligne": 116,
+    "nom": "sortFilings",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filings.js",
+    "ligne": 127,
+    "nom": "formOptions",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filings.js",
+    "ligne": 161,
+    "nom": "olderArchives",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filings.js",
+    "ligne": 200,
+    "nom": "searchHitRow",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filings.js",
+    "ligne": 256,
+    "nom": "FILINGS_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filingsFiltre.js",
+    "ligne": 32,
+    "nom": "SERVER_PAGE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filingsFiltre.js",
+    "ligne": 225,
+    "nom": "windowText",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/meetingVotes.js",
+    "ligne": 19,
+    "nom": "VOTE_COLUMNS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/meetingVotes.js",
+    "ligne": 20,
+    "nom": "FREQUENCY_COLUMNS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/proxyCircular.js",
+    "ligne": 19,
+    "nom": "CIRCULAR_FLAGS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/shelfLabels.js",
+    "ligne": 8,
+    "nom": "SHELF_UNREACHABLE",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/eurEquivalent.js",
+    "ligne": 27,
+    "nom": "EUR_SOURCE_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroExtended.js",
+    "ligne": 120,
+    "nom": "trillionsFromMillions",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroExtended.js",
+    "ligne": 168,
+    "nom": "changeViews",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroExtended.js",
+    "ligne": 337,
+    "nom": "latestDate",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroExtended.js",
+    "ligne": 374,
+    "nom": "CURVE_SERIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/extendedLabels.js",
+    "ligne": 206,
+    "nom": "INDICATOR_SHORT_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/extendedLabels.js",
+    "ligne": 361,
+    "nom": "GROUP_STATUS_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/extendedLabels.js",
+    "ligne": 372,
+    "nom": "COT_CATEGORY_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/extendedLabels.js",
+    "ligne": 378,
+    "nom": "COT_REPORT_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/extendedLabels.js",
+    "ligne": 383,
+    "nom": "COT_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroRevisions.js",
+    "ligne": 45,
+    "nom": "unitRule",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/geopoliticalLabels.js",
+    "ligne": 25,
+    "nom": "GPR_UNAVAILABLE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/healthFreshness.js",
+    "ligne": 56,
+    "nom": "freshnessLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/calendarDates.js",
+    "ligne": 10,
+    "nom": "HISTORY_SIZE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/calendarDates.js",
+    "ligne": 16,
+    "nom": "REASON_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/calendarDates.js",
+    "ligne": 22,
+    "nom": "reasonLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/calendarDates.js",
+    "ligne": 28,
+    "nom": "readUpcoming",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/dcaProjection.js",
+    "ligne": 32,
+    "nom": "DCA_READY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/goalSimulator.js",
+    "ligne": 26,
+    "nom": "GOAL_READY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/goalSimulator.js",
+    "ligne": 157,
+    "nom": "DURATION_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/researchSignals.js",
+    "ligne": 17,
+    "nom": "RS_PAGE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/exclusions.js",
+    "ligne": 62,
+    "nom": "sourceName",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/exclusions.js",
+    "ligne": 81,
+    "nom": "readEnvelope",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/exclusions.js",
+    "ligne": 238,
+    "nom": "entryView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/dividendCalendar.js",
+    "ligne": 36,
+    "nom": "YEAR_AGO_TOLERANCE_DAYS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/dividendCalendar.js",
+    "ligne": 119,
+    "nom": "DIVIDEND_FREQUENCIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 55,
+    "nom": "servedDay",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 87,
+    "nom": "lineView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 197,
+    "nom": "pendingNote",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 210,
+    "nom": "SCORE_METRICS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 257,
+    "nom": "feesSentence",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundBook.js",
+    "ligne": 269,
+    "nom": "BOOK_METRICS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundCommittee.js",
+    "ligne": 112,
+    "nom": "countsText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundCommittee.js",
+    "ligne": 120,
+    "nom": "committeeWritePathText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundProposals.js",
+    "ligne": 58,
+    "nom": "proposalView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundProposals.js",
+    "ligne": 91,
+    "nom": "writePathText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundProposals.js",
+    "ligne": 107,
+    "nom": "refusalRowView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundProposals.js",
+    "ligne": 120,
+    "nom": "refusalsWindowText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/impliedVolatility.js",
+    "ligne": 111,
+    "nom": "UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/impliedVolatility.js",
+    "ligne": 119,
+    "nom": "IV_REFUSED_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/volatilityCones.js",
+    "ligne": 84,
+    "nom": "CONE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/labels.js",
+    "ligne": 16,
+    "nom": "RISK_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/labels.js",
+    "ligne": 111,
+    "nom": "BENCHMARK_SELECTIONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/labels.js",
+    "ligne": 124,
+    "nom": "MARKET_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/labels.js",
+    "ligne": 146,
+    "nom": "RISK_PRICE_SERIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/risk/labels.js",
+    "ligne": 159,
+    "nom": "VAR_METHODS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 114,
+    "nom": "CAP_UNIT_RULE_SHORT",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 128,
+    "nom": "OPERATOR_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 147,
+    "nom": "CRITERION_UNIT_HINTS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 194,
+    "nom": "SOURCE_KIND_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 199,
+    "nom": "REFERENTIAL_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/globalScreenerLabels.js",
+    "ligne": 340,
+    "nom": "columnLabel",
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundamentalsAsOf.js",
+    "ligne": 27,
+    "nom": "NOTHING_KNOWN_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundamentalsAsOf.js",
+    "ligne": 38,
+    "nom": "CONCEPT_EMPTY_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 15,
+    "nom": "MARKET_STATES",
+    "case": "non tranchée",
+    "raison": "même nom ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 22,
+    "nom": "FX_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 35,
+    "nom": "FX_RATE_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 59,
+    "nom": "BASE_CURRENCIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 74,
+    "nom": "PRICE_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 100,
+    "nom": "CASH_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 119,
+    "nom": "ALL_LINES_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 165,
+    "nom": "CALENDAR_RULES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 176,
+    "nom": "STALE_PRICE_POLICIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 189,
+    "nom": "PRICE_SERIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 200,
+    "nom": "FX_RULES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 210,
+    "nom": "BENCHMARK_METHODS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 222,
+    "nom": "SERIES_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 280,
+    "nom": "WATCHLIST_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 347,
+    "nom": "SECTOR_TAXONOMIES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/labels.js",
+    "ligne": 359,
+    "nom": "SECTOR_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/discovery.js",
+    "ligne": 134,
+    "nom": "MARKET_CAP_STATUS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/discovery.js",
+    "ligne": 309,
+    "nom": "SNAPSHOT_SOURCE_NOTES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/discovery.js",
+    "ligne": 410,
+    "nom": "windowIsComplete",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 32,
+    "nom": "UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 96,
+    "nom": "UNIVERSE_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 107,
+    "nom": "SOURCE_KIND_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 135,
+    "nom": "WEIGHT_BASIS_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 140,
+    "nom": "weightBasisLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketDiscovery.js",
+    "ligne": 332,
+    "nom": "valuationSeriesView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filingAlerts.js",
+    "ligne": 45,
+    "nom": "isMissing",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/filingAlerts.js",
+    "ligne": 49,
+    "nom": "edgarAlertUrl",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/filings/alertLabels.js",
+    "ligne": 65,
+    "nom": "truncationKindLabel",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/energy.js",
+    "ligne": 425,
+    "nom": "gasRegionView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/energy.js",
+    "ligne": 485,
+    "nom": "petroleumSeriesView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/energy.js",
+    "ligne": 518,
+    "nom": "seasonalEntryView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/energyLabels.js",
+    "ligne": 29,
+    "nom": "PETROLEUM_SHORT_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/energyLabels.js",
+    "ligne": 56,
+    "nom": "PETROLEUM_BLOCK_TITLES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/energyLabels.js",
+    "ligne": 78,
+    "nom": "GAS_REGION_SHORT_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/energyLabels.js",
+    "ligne": 129,
+    "nom": "ENERGY_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/riskMetrics.js",
+    "ligne": 231,
+    "nom": "underwaterRows",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/riskMetrics.js",
+    "ligne": 287,
+    "nom": "varMeta",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/halal.js",
+    "ligne": 46,
+    "nom": "HALAL_STORE_UNREACHABLE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistCalendar.js",
+    "ligne": 110,
+    "nom": "sortCalendarRows",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistCalendar.js",
+    "ligne": 121,
+    "nom": "statusCounts",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 41,
+    "nom": "IPO_STATUSES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 48,
+    "nom": "ipoStatusLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 53,
+    "nom": "IPO_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 55,
+    "nom": "ipoSourceLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 68,
+    "nom": "ipoUnavailableSentence",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 101,
+    "nom": "ipoRow",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/ipoCalendar.js",
+    "ligne": 124,
+    "nom": "sortIpoRows",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistChart.js",
+    "ligne": 54,
+    "nom": "CHART_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketsSplits.js",
+    "ligne": 95,
+    "nom": "ratioText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/markets/palette.js",
+    "ligne": 40,
+    "nom": "HEATMAP",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 55,
+    "nom": "REASON_MIXED_CURRENCY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 57,
+    "nom": "REASON_FIT_NOT_CONVERGED",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 58,
+    "nom": "REASON_DEGENERATE_FIT",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 59,
+    "nom": "REASON_FIT_FAILED",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 69,
+    "nom": "METRIC_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 104,
+    "nom": "EN_ATTENTE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/watchlistMetrics.js",
+    "ligne": 183,
+    "nom": "pendingMetrics",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/cashCard.js",
+    "ligne": 50,
+    "nom": "CASH_UNAVAILABLE_TEXT",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fees.js",
+    "ligne": 77,
+    "nom": "toEur",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/transactionForm.js",
+    "ligne": 201,
+    "nom": "BODY_FIELDS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/lib/api.js",
+    "ligne": 1456,
+    "nom": "IMPORT_TIMEOUT_MS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/QualityBlocks.jsx",
+    "ligne": 23,
+    "nom": "ScoreValue",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/quality/QualityBlocks.jsx",
+    "ligne": 43,
+    "nom": "StatusNote",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/activityExclusionLabels.js",
+    "ligne": 15,
+    "nom": "METHODOLOGY_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/activityExclusionLabels.js",
+    "ligne": 25,
+    "nom": "ACTIVITY_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/fundAttribution.js",
+    "ligne": 82,
+    "nom": "attributionLineView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/theme/useThemeColors.js",
+    "ligne": 56,
+    "nom": "readThemeColors",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/theme/useThemeColors.js",
+    "ligne": 86,
+    "nom": "tintOf",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/CorrelationMatrix.jsx",
+    "ligne": 106,
+    "nom": "buildPieces",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/valuation/IntrinsicValueBlocks.jsx",
+    "ligne": 14,
+    "nom": "TermValue",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/valuation/IntrinsicValueBlocks.jsx",
+    "ligne": 774,
+    "nom": "SensitivityGrid",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroEurostat.js",
+    "ligne": 59,
+    "nom": "indicatorMeta",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroEurostat.js",
+    "ligne": 64,
+    "nom": "statusText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicalIndicators.js",
+    "ligne": 1,
+    "nom": "calculateSMA",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicalIndicators.js",
+    "ligne": 17,
+    "nom": "calculateBollingerBands",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicalIndicators.js",
+    "ligne": 36,
+    "nom": "calculateRSI",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicalIndicators.js",
+    "ligne": 73,
+    "nom": "calculateMACD",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/technicalIndicators.js",
+    "ligne": 94,
+    "nom": "calculateATR",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/offExchangeShortShare.js",
+    "ligne": 15,
+    "nom": "STORE_REASON_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/offExchangeShortShare.js",
+    "ligne": 21,
+    "nom": "NULL_REASON_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/offExchangeShortShare.js",
+    "ligne": 27,
+    "nom": "shareText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/OfrSection.jsx",
+    "ligne": 12,
+    "nom": "OFR_SECTION_POINTS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/liquiditeSourcesLabels.js",
+    "ligne": 9,
+    "nom": "LIQ_UNAVAILABLE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/liquiditeSourcesLabels.js",
+    "ligne": 21,
+    "nom": "LIQ_MISSING",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroLiquidite.js",
+    "ligne": 36,
+    "nom": "unitKind",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroLiquidite.js",
+    "ligne": 54,
+    "nom": "exactUsdText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroLiquidite.js",
+    "ligne": 85,
+    "nom": "yearAgoPoint",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroLiquidite.js",
+    "ligne": 103,
+    "nom": "seriesIndicator",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroLiquidite.js",
+    "ligne": 282,
+    "nom": "ofrPoints",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/worldBank.js",
+    "ligne": 29,
+    "nom": "WB_SOURCE_TEXT",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/worldBank.js",
+    "ligne": 55,
+    "nom": "yearOverYear",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroSeriesDetail.js",
+    "ligne": 94,
+    "nom": "signedPct",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroSeriesDetail.js",
+    "ligne": 147,
+    "nom": "revisionsView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroSeriesDetail.js",
+    "ligne": 179,
+    "nom": "missingValuesText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroSeriesDetail.js",
+    "ligne": 232,
+    "nom": "episodesView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/labels.js",
+    "ligne": 3,
+    "nom": "EU_INDICATORS",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/labels.js",
+    "ligne": 12,
+    "nom": "US_INDICATORS",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/macro/labels.js",
+    "ligne": 85,
+    "nom": "GDP_MEASURES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/commodityDetail.js",
+    "ligne": 62,
+    "nom": "referenceView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/commodityDetail.js",
+    "ligne": 121,
+    "nom": "nonPositiveView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/dividendStatus.js",
+    "ligne": 24,
+    "nom": "DIVIDEND_STATUS_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/dividendStatus.js",
+    "ligne": 31,
+    "nom": "dividendStatusLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/industryRecessions.js",
+    "ligne": 16,
+    "nom": "monthLabel",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/industryRecessions.js",
+    "ligne": 22,
+    "nom": "points",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/countrySectors.js",
+    "ligne": 41,
+    "nom": "countryHorizonReason",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/countrySectors.js",
+    "ligne": 54,
+    "nom": "excludedList",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/countrySectors.js",
+    "ligne": 62,
+    "nom": "fxView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/countrySectors.js",
+    "ligne": 148,
+    "nom": "attachmentView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/countrySectors.js",
+    "ligne": 304,
+    "nom": "companyView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/markets/sectorPerformance/sectorMarketLabels.js",
+    "ligne": 34,
+    "nom": "DEFAULT_SECTOR_MARKET",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketSectors.js",
+    "ligne": 24,
+    "nom": "etfView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketSectors.js",
+    "ligne": 40,
+    "nom": "absentView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/shell/railWidth.js",
+    "ligne": 6,
+    "nom": "RAIL_STEP_PX",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/hooks/useHealth.js",
+    "ligne": 6,
+    "nom": "HEALTH_REFETCH_MS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 18,
+    "nom": "BIS_UNAVAILABLE",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 24,
+    "nom": "bisUnavailableSentence",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 26,
+    "nom": "BIS_UNITS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 34,
+    "nom": "CREDIT_MEASURES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 44,
+    "nom": "NOT_PUBLISHED",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 56,
+    "nom": "pointsText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 64,
+    "nom": "measureValueText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 70,
+    "nom": "quarterText",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/macroBis.js",
+    "ligne": 84,
+    "nom": "freshnessView",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/hooks/useWatchlistCalendar.js",
+    "ligne": 9,
+    "nom": "WATCHLIST_CALENDAR_KEY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/hooks/useWatchlistChart.js",
+    "ligne": 4,
+    "nom": "WATCHLIST_CHART_KEY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/hooks/useWatchlistFilings.js",
+    "ligne": 6,
+    "nom": "WATCHLIST_FILINGS_KEY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/hooks/useWatchlistMetrics.js",
+    "ligne": 4,
+    "nom": "WATCHLIST_METRICS_KEY",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/ui/index.js",
+    "ligne": 3,
+    "nom": "PriceDisplay",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/ui/index.js",
+    "ligne": 4,
+    "nom": "DataTable",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/news/FomcSection.jsx",
+    "ligne": 219,
+    "nom": "Documents",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/ScreenerMetricFilters.jsx",
+    "ligne": 152,
+    "nom": "METRIC_FILTER_PARAMS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/ScreenerMetricFilters.jsx",
+    "ligne": 152,
+    "nom": "PARAM_TO_METRIC",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/screener/ScreenerDiscoveryFilters.jsx",
+    "ligne": 328,
+    "nom": "DISCOVERY_METRICS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 35,
+    "nom": "ACTION_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 51,
+    "nom": "TARGET_ACTION_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 66,
+    "nom": "PERIOD_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 91,
+    "nom": "INDEX_NAMES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 101,
+    "nom": "REVISIONS_UNAVAILABLE_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/analysts/labels.js",
+    "ligne": 118,
+    "nom": "CAPTURE_STATUS_LABELS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/halal/labels.js",
+    "ligne": 20,
+    "nom": "HALAL_VERDICTS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/halal/labels.js",
+    "ligne": 43,
+    "nom": "HALAL_STATES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/halal/labels.js",
+    "ligne": 57,
+    "nom": "HALAL_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/halal/labels.js",
+    "ligne": 66,
+    "nom": "HALAL_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/smart-money/labels.js",
+    "ligne": 88,
+    "nom": "ERA_LABELS",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/smart-money/labels.js",
+    "ligne": 113,
+    "nom": "SERIES_BREAK_REASON_LABELS",
+    "case": "vraie",
+    "raison": "nulle part ailleurs"
+   },
+   {
+    "type": "export",
+    "fichier": "src/utils/marketState.js",
+    "ligne": 17,
+    "nom": "MARKET_STATES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/news/morningNoteLabels.js",
+    "ligne": 5,
+    "nom": "TITLE",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/performanceAssumptionsLabels.js",
+    "ligne": 10,
+    "nom": "KNOWN_FORMULA",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 18,
+    "nom": "CALENDAR_STATUSES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 43,
+    "nom": "SINGLE_SOURCE_CAUSES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 60,
+    "nom": "CALENDAR_UNAVAILABLE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 72,
+    "nom": "CALENDAR_ROUTES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 82,
+    "nom": "CALENDAR_SOURCES",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/calendarLabels.js",
+    "ligne": 94,
+    "nom": "SKIPPED_SOURCE_REASONS",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/discovery/CompanyRows.jsx",
+    "ligne": 204,
+    "nom": "formatNumber",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/portfolio/riskLabels.js",
+    "ligne": 33,
+    "nom": "WEIGHTS_PRICED_AT",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/ui/DataTable.jsx",
+    "ligne": 7,
+    "nom": "default",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/ui/PriceDisplay.jsx",
+    "ligne": 11,
+    "nom": "default",
+    "case": "fausse",
+    "raison": "test"
+   },
+   {
+    "type": "export",
+    "fichier": "src/components/markets/forex/forexUtils.js",
+    "ligne": 14,
+    "nom": "getDirectRate",
+    "case": "fausse",
+    "raison": "appelée dans son propre fichier (seul l'export est en trop)"
+   }
+  ]
+ },
+ "sans_case": 0
+}

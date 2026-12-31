@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 657 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 695 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 659 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 696 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
   ],
@@ -836,8 +836,9 @@
     { "ref": "R134", "type": "lot", "titre": "P30-1 — Secteurs par marché, étape 1 : Monde et Europe par ETF", "etat": "LIVRÉ", "pr": "#1460", "note": "Marchés, Secteurs : boutons États-Unis, Monde et Europe ; chiffres vérifiés à la main sur la Deutsche Börse." },
     { "ref": "R135", "type": "lot", "titre": "P30-2 — Secteurs par marché, étape 2 : pays (France d'abord)", "etat": "EN COURS", "pr": "", "note": "Les six pays sont en ligne (France, Allemagne, Royaume-Uni, Japon, Australie, Arabie saoudite). Reste à recouper les chiffres à la main et à rebrancher la tâche de capture sur Railway." },
     { "ref": "R136", "type": "lot", "titre": "P3-0 — la matrice des routes : chaque route du back est servie, affichée ou orpheline", "etat": "LIVRÉ", "pr": "#1542", "note": "Sur 182 routes, 155 sont à la fois dans une page et dans l'assistant ; 7 n'ont ni page ni décision écrite. Rien n'est supprimé." },
-    { "ref": "R137", "type": "lot", "titre": "P4-0 — l'inventaire des travaux planifiés : source, cadence, dernier succès, seuil, action en cas d'échec", "etat": "PRÊT", "pr": "", "note": "La liste de ce qui se met à jour tout seul, avec son rythme et ce qui prévient quand ça s'arrête." },
+    { "ref": "R137", "type": "lot", "titre": "P4-0 — l'inventaire des travaux planifiés : source, cadence, dernier succès, seuil, action en cas d'échec", "etat": "LIVRÉ", "pr": "#1544", "note": "Les 30 jeux de données ont chacun un rythme et un surveillant. Deux pannes réelles trouvées : les listes d'exclusion ne se mettent plus à jour depuis 52 jours, et un passage du 30/12 a manqué. Rien ne te prévient hors de Railway : question posée." },
     { "ref": "R138", "type": "lot", "titre": "P2-0 — chercher des clés dans l'historique git, back et front", "etat": "PRÊT", "pr": "", "note": "Une recherche de mots de passe oubliés dans l'historique du code ; aucune valeur n'est écrite." },
+    { "ref": "R139", "type": "lot", "titre": "L'alerte du matin : dire à Daoudi qu'une mise à jour automatique est en panne", "etat": "LIVRÉ", "pr": "#1547", "note": "Un petit programme lit l'état des mises à jour automatiques et rédige un message clair uniquement quand l'une est en panne. Reste au pilote de ton poste de l'appeler chaque matin et de te l'envoyer sur Telegram." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },

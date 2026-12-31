@@ -40,3 +40,41 @@ lu par l'API, pour chaque dépôt.
 **Ce que le lot ne fait pas** : supprimer, ni juger qu'une branche « sans PR »
 est abandonnée (elle peut porter un travail que Daoudi garde) ; il la liste avec
 l'âge de sa dernière modification.
+
+## Mesure du 2026-12-31 (`python -m scripts.measure_branches_mortes`)
+
+Détail branche par branche (nom, SHA de la pointe, date, PR, commits hors
+`main`) : `docs/phase0/branches-mortes.json`. **Critère de réussite tenu** : pour
+chaque dépôt, cases + exclues = branches lues par l'API (1 325 et 286).
+
+| case | back | front |
+|---|---:|---:|
+| fusionnée, rien en plus | **1 230** | **284** |
+| fusionnée, puis prolongée | 4 | 1 |
+| PR fermée sans fusion | 81 | 0 |
+| sans PR | 6 | 0 |
+| exclues : nom protégé (`main`, `verrou-agent`, `journal-agent`) | 3 | 1 |
+| exclue : récente sans PR (la branche de ce lot) | 1 | 0 |
+| exclues : PR ouverte | 0 | 0 |
+
+**Supprimables sans rien perdre : 1 230 branches du back et 284 du front**
+(la pointe est celle de la PR fusionnée, ou un ancêtre de `main`). C'est une
+décision de Daoudi, une suppression à la fois étant refusée à l'agent ; en
+cas de regret, `git push origin <sha>:refs/heads/<nom>` recrée la branche.
+
+**À relire avant de supprimer** (des commits hors `main`) :
+
+- *fusionnées puis prolongées* — back : `feat/cout-complet-ordre` (PR 208, 3
+  commits), `journal-1830` (PR 821, 9), `parallele/file-14-12` (PR 1078, 2),
+  `parallele/file-15-12` (PR 1129, 3) ; front : `data/front-p30-secteurs-etape1`
+  (PR 336, 2).
+- *sans PR* — back : `d116-ligne-du-jour-devises` (1 commit),
+  `d134-division-du-jour` (2), `fix/d145-veille-indices` (1),
+  `gel/d145-2026-12-14` (1), `journal/reveil-1129-2057` (3),
+  `measure/filtre-sectoriel` (1, du 2026-11-01).
+- *PR fermées sans fusion* : 80 sur 81 portent des commits absents de `main`
+  (travail abandonné ou refait sous un autre numéro, non jugé ici) ; une seule
+  est un ancêtre de `main`. Dates des dernières pointes : 2026-11-08 à
+  2026-12-27.
+
+Le lot ne juge pas qu'une branche est abandonnée : il la liste avec sa date.

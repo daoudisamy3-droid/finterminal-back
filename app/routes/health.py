@@ -194,7 +194,7 @@ from app.models.universe import (
     upstream_reference_select,
     withdrawn_from_upstream_clause,
 )
-from app.services import yahoo_line_watch
+from app.services import eia_energy, yahoo_line_watch
 from app.services.exclusion_sources import SOURCE_KEYS
 from app.services.exclusions import not_reverified
 from app.services.fred import FredClient
@@ -1686,7 +1686,7 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
     Deux booléens, jamais la valeur, jamais un fragment de la valeur.
 
     `?deep=true` en revanche EXIGE une clé valide : il émet six appels
-    sortants vers nos fournisseurs, et une sonde anonyme laisse un inconnu
+    sortants vers nos fournisseurs (sept avec la clé EIA, D302), et une sonde anonyme laisse un inconnu
     consommer nos quotas. L'état est public, la sonde ne l'est pas.
     """
     # D249 : l'horloge est lue UNE fois, et elle sert aussi de borne au
@@ -1763,6 +1763,10 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             "key_present": config.TWELVEDATA_API_KEY is not None,
         },
         "ecb": {"configured": True, "key_required": False},
+        # D302 : l'EIA n'y était pas, et le rapport pétrole est resté muet huit
+        # jours sans que rien le signale. Sa clé n'ouvre que l'API v2, qui sert
+        # désormais la semaine du rapport pétrole ; le gaz n'en a pas besoin.
+        "eia": {"configured": True, "key_present": config.EIA_API_KEY is not None},
     }
 
     payload: dict[str, Any] = {
@@ -1825,6 +1829,14 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             checks["ecb"] = await _ping(
                 "ecb", lambda: ecb.get_series_latest("ECB_MAIN_RATE")
             )
+        eia = getattr(state, "eia", None)
+        if eia is not None and eia.api_v2_enabled:
+            # D302 : la série du brut commercial, celle qui date le rapport
+            # pétrole servi. Sans clé, pas de sonde : un `ok: false` y dirait
+            # une panne là où il manque une configuration, déjà nommée par
+            # `sources.eia.key_present`.
+            crude = eia_energy.PETROLEUM_METRICS[0]
+            checks["eia"] = await _ping("eia", lambda: eia.get_seasonal_history(crude))
         payload["deep_checks"] = checks
 
     return payload

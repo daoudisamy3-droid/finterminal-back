@@ -973,3 +973,198 @@ def test_the_two_energy_tools_exist_and_their_descriptions_carry_the_warnings():
     assert "jeudi\n        10:30 ET" in gas or "jeudi" in gas
     assert "Ne jamais additionner" in gas
     assert "GLISSANTE" in gas
+
+
+# --- D302 : le rapport pétrole passe par l'API v2, le CSV en repli ----------
+#
+# Mesuré le 2026-12-28 : `ir.eia.gov/wpsr/table1.csv` rend 403 avec une page de
+# blocage de 12 194 octets, quand `ngs/wngsr.csv` — le même hôte — rend 200.
+# `api.eia.gov/v2` sert la même semaine (WCESTUS1 au 2026-12-18 en
+# production). Les séries ci-dessous sont SYNTHÉTIQUES, et le disent : chacune
+# porte des valeurs distinctes pour qu'une série servie sous le nom d'une
+# autre se voie, ce que la fixture documentaire (une seule série pour toutes)
+# ne permettrait pas.
+
+D302_WEEK = date(2026, 9, 11)
+D302_SERIES: dict[str, list[tuple[str, float]]] = {
+    # milliers de barils côté API, millions côté rapport (V2_SCALE_TO_REPORT)
+    "WCESTUS1": [("2026-09-11", 423429), ("2026-09-04", 403952), ("2025-09-12", 416451)],
+    "W_EPC0_SAX_YCUOK_MBBL": [("2026-09-11", 24100), ("2026-09-04", 23500), ("2025-09-12", 22900)],
+    "WGTSTUS1": [("2026-09-11", 218000), ("2026-09-04", 220500), ("2025-09-12", 221000)],
+    # La semaine courante MANQUE : la série ne doit pas glisser d'une semaine.
+    "WDISTUS1": [("2026-09-04", 120000), ("2025-09-12", 125000)],
+    "WCRFPUS2": [("2026-09-11", 13500), ("2026-09-04", 13450), ("2025-09-12", 13300)],
+    # L'an dernier MANQUE : `year_ago` à null, jamais une autre semaine.
+    "WCRNTUS2": [("2026-09-11", 2100), ("2026-09-04", 2400)],
+    "WPULEUS3": [("2026-09-11", 96.8), ("2026-09-04", 97.8), ("2025-09-12", 93.3)],
+}
+
+
+class D302Replay(EiaReplay):
+    """API v2 par série ; les CSV du WPSR refusés en 403, comme en production."""
+
+    def __init__(self, v2_status: int = 200, csv_status: int = 403, **kw) -> None:
+        super().__init__(v2_status=v2_status, **kw)
+        self.csv_status = csv_status
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        if request.url.host == "api.eia.gov" and self.v2_status == 200:
+            self.requests.append(request)
+            series = request.url.params["facets[series][]"]
+            rows = [
+                {"period": p, "series": series, "value": str(v)}
+                for p, v in D302_SERIES.get(series, [])
+            ]
+            return httpx.Response(200, json={"response": {"data": rows}})
+        if request.url.path.startswith("/wpsr/") and self.csv_status != 200:
+            self.requests.append(request)
+            # La page de blocage mesurée fait 12 194 octets ; sa taille n'a
+            # aucune importance ici, seul le code compte.
+            return httpx.Response(self.csv_status, text="blocked")
+        return super().__call__(request)
+
+
+def _petroleum(app_client, replay, api_key="clé-de-test") -> dict:
+    return app_client(api_key=api_key, replay=replay).get(
+        "/api/v1/macro/energy/petroleum"
+    ).json()
+
+
+def test_d302_with_a_key_the_report_comes_from_v2_and_no_csv_is_requested(app_client):
+    replay = D302Replay()
+    body = _petroleum(app_client, replay)
+    assert body["source"] == "eia"
+    data = body["data"]
+    assert data["origin"] == "eia_api_v2"
+    assert data["period_end"] == "2026-09-11"
+    assert data["previous_period_end"] == "2026-09-04"
+    # 364 jours, la semaine d'il y a un an du rapport lui-même (cf. le test
+    # de la route CSV : 2026-09-11 -> 2025-09-12).
+    assert data["year_ago_period_end"] == "2025-09-12"
+    crude = data["blocks"]["stocks"]["series"]["crude_commercial"]
+    assert crude["status"] == "ok"
+    # Le facteur 1 000 : la même conversion que la moyenne 5 ans.
+    assert crude["value"] == 423.429
+    assert crude["previous"] == 403.952
+    assert crude["year_ago"] == 416.451
+    assert crude["change_1w"] == pytest.approx(19.477, abs=1e-6)
+    assert crude["eia_series_id"] == "WCESTUS1"
+    assert crude["wpsr_table"] is None
+    # Aucun fichier du rapport n'a été demandé : la v2 a suffi.
+    assert [r for r in replay.requests if r.url.host != "api.eia.gov"] == []
+    # La règle des points tient sur ce chemin aussi.
+    util = data["blocks"]["refining"]["series"]["refinery_utilization"]
+    assert util["change_1w"] == pytest.approx(-1.0)
+    assert util["change_1w_pct"] is None
+
+
+def test_d302_v2_serves_no_release_time_and_the_payload_SAYS_so(app_client):
+    """L'heure de parution venait du `Last-Modified` des CSV ; la v2 n'en sert
+    pas. On ne la reconstruit pas depuis le calendrier annoncé."""
+    data = _petroleum(app_client, D302Replay())["data"]
+    assert data["published_at"] is None
+    assert data["published_at_unavailable_reason"] == "api_v2_serves_no_release_time"
+    assert data["published_at_by_table"] == {}
+    assert data["tables_read"] == []
+    assert data["release"]["weekday"] == "wednesday"
+    assert data["data_age_days"] >= 0
+
+
+def test_d302_the_three_metrics_without_a_v2_id_are_named_never_filled(app_client):
+    """Aucune reconstitution par addition (doctrine énergie)."""
+    blocks = _petroleum(app_client, D302Replay())["data"]["blocks"]
+    for block, key in (
+        ("stocks", "crude_spr"),
+        ("stocks", "total_ex_spr"),
+        ("supply", "net_imports_total"),
+    ):
+        entry = blocks[block]["series"][key]
+        assert entry["status"] == "unavailable"
+        assert entry["unavailable_reason"] == "no_v2_series"
+        assert "value" not in entry
+
+
+def test_d302_a_series_missing_the_week_is_unavailable_not_shifted(app_client):
+    blocks = _petroleum(app_client, D302Replay())["data"]["blocks"]
+    entry = blocks["stocks"]["series"]["distillate"]
+    assert entry["status"] == "unavailable"
+    assert entry["unavailable_reason"] == "week_missing"
+    imports = blocks["supply"]["series"]["crude_net_imports"]
+    assert imports["status"] == "ok"
+    assert imports["year_ago"] is None
+    assert imports["change_1y"] is None
+    assert imports["change_1y_pct_unavailable_reason"] == "missing_term"
+
+
+def test_d302_v2_down_falls_back_to_the_csv(app_client):
+    replay = D302Replay(v2_status=403, csv_status=200)
+    data = _petroleum(app_client, replay)["data"]
+    assert data["origin"] == "wpsr_csv"
+    assert data["tables_read"] == [1, 2, 4]
+    assert data["published_at"].startswith("2026-09-16T13:36:")
+    assert data["blocks"]["stocks"]["series"]["crude_commercial"]["value"] == 423.429
+
+
+def test_d302_without_a_key_the_csv_path_is_unchanged(app_client):
+    data = _petroleum(app_client, EiaReplay(), api_key=None)["data"]
+    assert data["origin"] == "wpsr_csv"
+    assert data["tables_read"] == [1, 2, 4]
+
+
+def test_d302_a_403_on_every_csv_is_named_REFUSED_not_unreachable(app_client):
+    """Un 403 ne se lève pas en retentant ; un hôte injoignable, si. La raison
+    servie ne doit pas les confondre."""
+    body = _petroleum(app_client, D302Replay(), api_key=None)
+    assert body == {"source": "none", "data": None, "unavailable_reason": "eia_refused"}
+    # Clé posée mais v2 en panne : même refus, et la v2 est nommée.
+    body = _petroleum(app_client, D302Replay(v2_status=503))
+    assert body["unavailable_reason"] == "eia_refused"
+    assert body["api_v2"] == "no_observation"
+
+
+def test_d302_a_refusal_mixed_with_an_outage_stays_unreachable(app_client):
+    replay = EiaReplay(down={"/wpsr/table1.csv", "/wpsr/table2.csv"}, status=503)
+    replay_403 = {"/wpsr/table4.csv"}
+
+    class Mixed(EiaReplay):
+        def __call__(self, request):
+            if request.url.path in replay_403:
+                self.requests.append(request)
+                return httpx.Response(403, text="blocked")
+            return replay(request)
+
+    body = _petroleum(app_client, Mixed(), api_key=None)
+    assert body["unavailable_reason"] == "eia_unreachable"
+
+
+def test_d302_2_probe_without_a_key_exits_3_and_writes_nothing(monkeypatch, tmp_path):
+    """La sonde des trois séries restantes se lance avec la clé, sur le poste.
+    Sans clé : sortie 3, aucun fichier — jamais une conclusion « refusé »."""
+    from scripts import measure_d302_2_series_v2 as probe
+
+    monkeypatch.delenv("EIA_API_KEY", raising=False)
+    out = tmp_path / "gel.json"
+    monkeypatch.setattr(probe, "OUT", out)
+    assert probe.main() == probe.EXIT_NO_SOURCE == 3
+    assert not out.exists()
+    # Les candidats couvrent exactement les métriques sans identifiant v2.
+    assert {c[0] for c in probe.CANDIDATES} == {
+        m.key for m in energy.PETROLEUM_METRICS if m.v2_series is None
+    }
+
+
+def test_d302_health_lists_the_eia_and_never_its_key(monkeypatch):
+    import app.routes.health as health_module
+    from app import config
+    from app.routes.health import router as health_router
+
+    monkeypatch.setattr(health_module, "engine", None)
+    monkeypatch.setattr(config, "EIA_API_KEY", "valeur-secrete-de-test")
+    app = FastAPI()
+    app.include_router(health_router)
+    response = TestClient(app).get("/api/v1/health")
+    assert response.json()["sources"]["eia"] == {
+        "configured": True,
+        "key_present": True,
+    }
+    assert "valeur-secrete-de-test" not in response.text

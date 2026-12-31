@@ -10,9 +10,14 @@ DEUX CHEMINS, ET ILS NE COÛTENT PAS LA MÊME CHOSE
    Natural Gas Storage Report* en CSV (`ngs/wngsr.csv`). Mesuré le 2026-09-17 :
    HTTP 200 sans clé, 0,33 à 0,40 s, 2,3 à 8,4 Ko par tableau. C'est le chemin
    par défaut : il sert la quasi-totalité de ce que cet endpoint promet.
-2. **L'API v2, AVEC clé** (`EIA_API_KEY`). Elle n'apporte qu'une chose que les
-   CSV n'ont pas : **l'historique**, donc l'écart à la moyenne 5 ans côté
-   PÉTROLE. Absente ⇒ le bloc `seasonal` sort `unavailable`, le reste vit.
+2. **L'API v2, AVEC clé** (`EIA_API_KEY`). Elle apporte **l'historique**, donc
+   l'écart à la moyenne 5 ans côté PÉTROLE. Absente ⇒ le bloc `seasonal` sort
+   `unavailable`, le reste vit.
+
+   **D302 (2026-12-31) : pour le PÉTROLE, la v2 est devenue le chemin
+   principal.** Les CSV `wpsr/table{1,2,4}.csv` rendent 403 depuis le
+   2026-12-20 (le gaz, même hôte, passe). La semaine servie se relit dans les
+   historiques v2 (`build_petroleum_series_from_v2`), le CSV reste en repli.
 
 L'ÉCART À LA MOYENNE 5 ANS N'EST PAS SYMÉTRIQUE ENTRE LES DEUX RAPPORTS
 -----------------------------------------------------------------------
@@ -60,7 +65,7 @@ import csv
 import io
 import re
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable
 
 from app.config_portfolio import (
@@ -637,52 +642,154 @@ def build_petroleum_series(
                 "unavailable_reason": "value_unreadable",
             }
             continue
-        change_1w, change_1w_pct, week_reason = _change(value, previous)
-        change_1y, change_1y_pct, year_reason = _change(value, year_ago)
-        # D268 : une série DÉJÀ EN POURCENT n'a pas de variation EN POURCENT.
-        #
-        # `refinery_utilization` est un taux d'utilisation, donc `change_1w_pct`
-        # était un « pourcentage d'un pourcentage ». Mesuré sur le relevé réel
-        # enregistré en §7 de `docs/phase0/eia-energy.md` — 96,8 % contre 97,8 %
-        # la semaine d'avant et 93,3 % un an avant :
-        #
-        #     change_1w : −1,02 % servi pour −1,00 POINT
-        #     change_1y : +3,75 % servi pour +3,50 POINTS
-        #
-        # Le piège de la semaine est que les deux nombres se RESSEMBLENT
-        # (−1,02 contre −1,0), donc l'erreur est presque invisible ; sur l'année
-        # elle vaut 0,25 point. Et le défaut de fond est pire que l'écart : un
-        # « % d'un % » DÉPEND DU NIVEAU, pas la variation en points. La même
-        # hausse de 1,0 point sort à +1,67 % depuis 60 %, +1,25 % depuis 80 % et
-        # +1,03 % depuis 96,8 % — le même mouvement physique sous trois chiffres,
-        # donc un chiffre qui n'est pas comparable avec lui-même dans le temps.
-        #
-        # Règle du dépôt, appliquée ici sur un troisième chemin :
-        # `build_enriched_indicator(is_rate_like=True)` sert la variation
-        # ABSOLUE et met la relative à `null`. On la dérive de `metric.unit`,
-        # jamais d'une seconde liste à tenir en phase — c'est la leçon du
-        # registre de `macro_extended` et des trois dictionnaires de `fred.py`.
-        if metric.unit == UNIT_PERCENT:
-            change_1w_pct = change_1y_pct = None
-            week_reason = year_reason = "rate_like_change_is_in_points"
-        out[metric.key] = {
-            **base,
-            "status": "ok",
-            "value": value,
-            "previous": previous,
-            "change_1w": change_1w,
-            "change_1w_pct": change_1w_pct,
-            "change_1w_pct_unavailable_reason": week_reason,
-            "year_ago": year_ago,
-            # D268 : la variation annuelle ABSOLUE était calculée puis JETÉE
-            # (`_, change_1y_pct, ...`). Mettre la relative à `null` sans elle
-            # aurait laissé la ligne sans aucune variation d'un an — le vide à
-            # la place d'un chiffre faux, quand le chiffre juste était déjà là.
-            "change_1y": change_1y,
-            "change_1y_pct": change_1y_pct,
-            "change_1y_pct_unavailable_reason": year_reason,
-        }
+        out[metric.key] = _served_entry(metric, base, value, previous, year_ago)
     return out
+
+
+def _served_entry(
+    metric: PetroleumMetric,
+    base: dict[str, Any],
+    value: float,
+    previous: float | None,
+    year_ago: float | None,
+) -> dict[str, Any]:
+    """Une série servie, quelle que soit son origine (CSV du WPSR ou API v2)."""
+    change_1w, change_1w_pct, week_reason = _change(value, previous)
+    change_1y, change_1y_pct, year_reason = _change(value, year_ago)
+    # D268 : une série DÉJÀ EN POURCENT n'a pas de variation EN POURCENT.
+    #
+    # `refinery_utilization` est un taux d'utilisation, donc `change_1w_pct`
+    # était un « pourcentage d'un pourcentage ». Mesuré sur le relevé réel
+    # enregistré en §7 de `docs/phase0/eia-energy.md` — 96,8 % contre 97,8 %
+    # la semaine d'avant et 93,3 % un an avant :
+    #
+    #     change_1w : −1,02 % servi pour −1,00 POINT
+    #     change_1y : +3,75 % servi pour +3,50 POINTS
+    #
+    # Le piège de la semaine est que les deux nombres se RESSEMBLENT
+    # (−1,02 contre −1,0), donc l'erreur est presque invisible ; sur l'année
+    # elle vaut 0,25 point. Et le défaut de fond est pire que l'écart : un
+    # « % d'un % » DÉPEND DU NIVEAU, pas la variation en points. La même
+    # hausse de 1,0 point sort à +1,67 % depuis 60 %, +1,25 % depuis 80 % et
+    # +1,03 % depuis 96,8 % — le même mouvement physique sous trois chiffres,
+    # donc un chiffre qui n'est pas comparable avec lui-même dans le temps.
+    #
+    # Règle du dépôt, appliquée ici sur un troisième chemin :
+    # `build_enriched_indicator(is_rate_like=True)` sert la variation
+    # ABSOLUE et met la relative à `null`. On la dérive de `metric.unit`,
+    # jamais d'une seconde liste à tenir en phase — c'est la leçon du
+    # registre de `macro_extended` et des trois dictionnaires de `fred.py`.
+    if metric.unit == UNIT_PERCENT:
+        change_1w_pct = change_1y_pct = None
+        week_reason = year_reason = "rate_like_change_is_in_points"
+    return {
+        **base,
+        "status": "ok",
+        "value": value,
+        "previous": previous,
+        "change_1w": change_1w,
+        "change_1w_pct": change_1w_pct,
+        "change_1w_pct_unavailable_reason": week_reason,
+        "year_ago": year_ago,
+        # D268 : la variation annuelle ABSOLUE était calculée puis JETÉE
+        # (`_, change_1y_pct, ...`). Mettre la relative à `null` sans elle
+        # aurait laissé la ligne sans aucune variation d'un an — le vide à
+        # la place d'un chiffre faux, quand le chiffre juste était déjà là.
+        "change_1y": change_1y,
+        "change_1y_pct": change_1y_pct,
+        "change_1y_pct_unavailable_reason": year_reason,
+    }
+
+
+# --- D302 : la semaine servie depuis l'API v2 -------------------------------
+#
+# Mesuré le 2026-12-28 : `ir.eia.gov/wpsr/table1.csv` rend 403 (page de
+# blocage de 12 194 octets) quand `ngs/wngsr.csv`, le MÊME hôte, rend 200. Ce
+# n'est ni le réseau ni la clé : le chemin CSV du rapport pétrole est refusé, et
+# on ne déguise pas le client pour passer. La v2, à clé, sert les mêmes séries
+# (`WCESTUS1` au 2026-12-18 en production, la semaine même du rapport gaz).
+#
+# L'en-tête CSV donnait en une ligne la semaine, la précédente et celle d'il y
+# a un an. Ici on les relit dans l'historique, À DATE EXACTE : 7 jours, puis
+# 364 jours — l'écart que le rapport lui-même met entre ses colonnes (semaine
+# au 2026-09-11, « il y a un an » au 2025-09-12). Une date absente est `null`,
+# jamais la semaine voisine.
+V2_PREVIOUS_DAYS = 7
+V2_YEAR_AGO_DAYS = 364
+
+
+def build_petroleum_series_from_v2(
+    histories: dict[str, list[tuple[date, float]] | None],
+    metrics: Iterable[PetroleumMetric] = PETROLEUM_METRICS,
+) -> tuple[date | None, dict[str, dict[str, Any]]]:
+    """`(semaine servie, séries)` depuis les historiques v2 (unité du rapport).
+
+    La semaine servie est la plus récente que porte au moins une série. Une
+    série qui ne la porte pas sort `week_missing` : la servir à sa propre
+    dernière date mettrait deux semaines sous un seul `period_end`.
+    `(None, {})` si aucun historique n'a répondu.
+
+    Les trois métriques sans identifiant v2 (`crude_spr`, `total_ex_spr`,
+    `net_imports_total`) sortent `no_v2_series`. On ne les reconstitue PAS par
+    addition de composantes : la doctrine de la section l'interdit (cinq
+    régions de gaz additionnées donnent le total au Bcf près, toutes
+    additionnées 2,32 fois le stock réel).
+    """
+    metrics = tuple(metrics)
+    by_metric: dict[str, dict[date, float]] = {
+        m.key: dict(histories[m.key])
+        for m in metrics
+        if histories.get(m.key)
+    }
+    if not by_metric:
+        return None, {}
+    week = max(max(obs) for obs in by_metric.values())
+    previous_week = week - timedelta(days=V2_PREVIOUS_DAYS)
+    year_ago_week = week - timedelta(days=V2_YEAR_AGO_DAYS)
+
+    out: dict[str, dict[str, Any]] = {}
+    for metric in metrics:
+        base: dict[str, Any] = {
+            "key": metric.key,
+            "label": metric.label,
+            "unit": metric.unit,
+            # La ligne du rapport ne dit plus d'où vient le chiffre : `null`,
+            # et l'identifiant de série prend sa place.
+            "wpsr_table": None,
+            "wpsr_row": None,
+            "eia_series_id": metric.v2_series,
+        }
+        if metric.v2_series is None:
+            out[metric.key] = {
+                **base,
+                "status": "unavailable",
+                "unavailable_reason": "no_v2_series",
+            }
+            continue
+        observations = by_metric.get(metric.key)
+        if observations is None:
+            out[metric.key] = {
+                **base,
+                "status": "unavailable",
+                "unavailable_reason": "series_unreachable",
+            }
+            continue
+        value = observations.get(week)
+        if value is None:
+            out[metric.key] = {
+                **base,
+                "status": "unavailable",
+                "unavailable_reason": "week_missing",
+            }
+            continue
+        out[metric.key] = _served_entry(
+            metric,
+            base,
+            value,
+            observations.get(previous_week),
+            observations.get(year_ago_week),
+        )
+    return week, out
 
 
 # --- Moyenne 5 ans (API v2) -------------------------------------------------

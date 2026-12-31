@@ -430,3 +430,17 @@ jamais additionner » pour les composantes Salt/Nonsalt, la fenêtre 5 ans
 5. **Aucune donnée EU.** Le stockage de gaz européen (AGSI+ de GIE) serait le
    pendant naturel pour un portefeuille en euros, et il a son propre
    enregistrement. Hors périmètre.
+6. **D302 (2026-12-31) : la semaine du rapport pétrole vient de la v2, le CSV
+   en repli.** `wpsr/table{1,2,4}.csv` rendent 403 depuis le 2026-12-20 (page
+   de blocage ; le gaz passe sur le même hôte) ; aucun contournement. La
+   semaine, la précédente (7 jours) et celle d'il y a un an (364 jours, l'écart
+   que le rapport met lui-même entre ses colonnes) se relisent à date exacte
+   dans les historiques que la moyenne 5 ans charge déjà : aucun appel de plus.
+   Payload : `origin` (`eia_api_v2` | `wpsr_csv`) ; sur la v2, `published_at`
+   vaut `null` (`api_v2_serves_no_release_time`) parce que la v2 ne sert pas
+   d'heure de parution et qu'on ne la reconstruit pas, `tables_read` est vide
+   et chaque série porte `eia_series_id`. **Restent hors v2** `crude_spr`,
+   `total_ex_spr` et `net_imports_total` (`no_v2_series`) : leurs identifiants
+   sont à vérifier avec la clé (D302-2), jamais à reconstituer par addition.
+   Un rapport muet se dit `eia_refused` (401/403) ou `eia_unreachable` (tout le
+   reste), et l'EIA figure dans `sources` de `/health`.

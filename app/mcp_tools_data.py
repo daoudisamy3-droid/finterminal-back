@@ -2379,10 +2379,19 @@ def register(server: FastMCP) -> None:
         `year_ago` et `change_1y_pct`. Les variations sont CALCULÉES, pas
         recopiées d'une colonne du rapport.
 
+        ORIGINE (`origin`, D302) : `eia_api_v2` quand `EIA_API_KEY` est posée
+        — les fichiers CSV du rapport rendent 403 depuis le 2026-12-20 ; la
+        v2 ne sert pas `crude_spr`, `total_ex_spr` ni `net_imports_total`
+        (`unavailable_reason: "no_v2_series"`, jamais reconstitués par
+        addition). `wpsr_csv` en repli. Rapport injoignable :
+        `unavailable_reason` vaut `eia_refused` (403, ne se lève pas en
+        retentant) ou `eia_unreachable` (panne).
+
         FRAÎCHEUR : données arrêtées au VENDREDI (`period_end`), publiées le
         **mercredi 10:30 ET** ; `published_at` relaie le `Last-Modified` réel
-        des fichiers et `data_age_days` donne l'âge. La donnée a donc entre 5
-        et 12 jours, et ça se lit dans le payload.
+        des fichiers CSV, et vaut `null` sur l'origine v2, qui n'en sert pas
+        (`published_at_unavailable_reason`). `data_age_days` donne l'âge. La
+        donnée a donc entre 5 et 12 jours, et ça se lit dans le payload.
 
         AUCUN SIGNAL. `portfolio_links` dit quelle ligne du portefeuille est
         adossée au WTI ou au Brent (EOG), rien de plus : un niveau de stocks

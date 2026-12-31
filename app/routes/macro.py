@@ -80,7 +80,7 @@ from app.services import macro_inflation_liquidity as mil
 from app.services.cftc import CftcClient
 from app.services.euro_curve_service import fetch_euro_curve
 from app.services.ecb import EcbClient
-from app.services.eia import EiaClient
+from app.services.eia import FAILURE_REFUSED, EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
 from app.services.nyfed import NyFedClient
 from app.services import fomc as fomc_module
@@ -1194,41 +1194,89 @@ async def energy_petroleum(request: Request) -> dict[str, Any]:
             "data": None,
             "unavailable_reason": "client_missing",
         }
-    report = await client.get_petroleum_report()
-    if report is None:
-        return {
-            "source": "none",
-            "data": None,
-            "unavailable_reason": "eia_unreachable",
+    # D302 : l'API v2 D'ABORD, les CSV du rapport en REPLI. Mesuré le
+    # 2026-12-28 : `wpsr/table{1,2,4}.csv` rendent 403 depuis le 2026-12-20,
+    # quand la v2 sert la même semaine. Les historiques sont ceux que la
+    # moyenne 5 ans lit déjà : la semaine servie ne coûte aucun appel de plus.
+    histories: dict[str, list[tuple[date, float]] | None] | None = None
+    v2_week: date | None = None
+    series: dict[str, dict[str, Any]] = {}
+    if client.api_v2_enabled:
+        histories = await client.get_seasonal_histories(today)
+        v2_week, series = eia_energy.build_petroleum_series_from_v2(histories)
+        if not any(v.get("status") == "ok" for v in series.values()):
+            v2_week = None
+
+    origin_fields: dict[str, Any]
+    if v2_week is not None:
+        period_end = v2_week
+        previous_period_end = v2_week - timedelta(days=eia_energy.V2_PREVIOUS_DAYS)
+        year_ago_period_end = v2_week - timedelta(days=eia_energy.V2_YEAR_AGO_DAYS)
+        origin_fields = {
+            "origin": "eia_api_v2",
+            # Aucun tableau lu, et toutes les séries servies portent la
+            # semaine servie, par construction (`week_missing` sinon).
+            "tables_read": [],
+            "tables_aligned": True,
+            # L'heure de parution venait du `Last-Modified` des CSV ; la v2
+            # n'en sert aucun équivalent. On ne la reconstruit PAS depuis le
+            # calendrier annoncé (`release`), qui reste servi à part.
+            "published_at": None,
+            "published_at_unavailable_reason": "api_v2_serves_no_release_time",
+            "published_at_by_table": {},
         }
+    else:
+        failures: list[str] = []
+        report = await client.get_petroleum_report(failures)
+        if report is None:
+            refused = bool(failures) and all(
+                f == FAILURE_REFUSED for f in failures
+            )
+            body: dict[str, Any] = {
+                "source": "none",
+                "data": None,
+                "unavailable_reason": "eia_refused" if refused else "eia_unreachable",
+            }
+            if client.api_v2_enabled:
+                body["api_v2"] = "no_observation"
+            return body
 
-    tables: dict[int, eia_energy.WpsrTable] = {}
-    for raw_number, text in report["raw"].items():
-        number = int(raw_number)
-        parsed = eia_energy.parse_wpsr_table(
-            number, text, eia_energy.WPSR_TABLES[number]
-        )
-        if parsed is not None:
-            tables[number] = parsed
-    if not tables:
-        return {
-            "source": "none",
-            "data": None,
-            "unavailable_reason": "report_unparseable",
+        tables: dict[int, eia_energy.WpsrTable] = {}
+        for raw_number, text in report["raw"].items():
+            number = int(raw_number)
+            parsed = eia_energy.parse_wpsr_table(
+                number, text, eia_energy.WPSR_TABLES[number]
+            )
+            if parsed is not None:
+                tables[number] = parsed
+        if not tables:
+            return {
+                "source": "none",
+                "data": None,
+                "unavailable_reason": "report_unparseable",
+            }
+
+        series = eia_energy.build_petroleum_series(tables)
+        reference = tables[min(tables)].columns
+        period_end = reference.current_date
+        previous_period_end = reference.previous_date
+        year_ago_period_end = reference.year_ago_date
+        # Les tableaux du rapport portent la MÊME semaine (mesuré) ; si l'un
+        # divergeait, on le dirait plutôt que de dater tout le payload sur le
+        # premier venu.
+        period_ends = {t.columns.current_date for t in tables.values()}
+
+        published = {
+            number: eia_energy.http_date_to_iso(stamp)
+            for number, stamp in report["tables"].items()
         }
-
-    series = eia_energy.build_petroleum_series(tables)
-    reference = tables[min(tables)].columns
-    # Les tableaux du rapport portent la MÊME semaine (mesuré) ; si l'un
-    # divergeait, on le dirait plutôt que de dater tout le payload sur le
-    # premier venu.
-    period_ends = {t.columns.current_date for t in tables.values()}
-
-    published = {
-        number: eia_energy.http_date_to_iso(stamp)
-        for number, stamp in report["tables"].items()
-    }
-    latest_published = max((p for p in published.values() if p), default=None)
+        origin_fields = {
+            "origin": "wpsr_csv",
+            "tables_read": sorted(tables),
+            "tables_aligned": len(period_ends) == 1,
+            "published_at": max((p for p in published.values() if p), default=None),
+            "published_at_by_table": published,
+        }
 
     blocks: dict[str, Any] = {}
     for block in eia_energy.PETROLEUM_BLOCKS:
@@ -1263,10 +1311,9 @@ async def energy_petroleum(request: Request) -> dict[str, Any]:
             "series": {},
         }
     else:
-        histories = await client.get_seasonal_histories(today)
-        computed = eia_energy.build_seasonal_block(
-            series, histories, reference.current_date
-        )
+        if histories is None:
+            histories = await client.get_seasonal_histories(today)
+        computed = eia_energy.build_seasonal_block(series, histories, period_end)
         seasonal = {
             "status": (
                 "ok"
@@ -1289,14 +1336,11 @@ async def energy_petroleum(request: Request) -> dict[str, Any]:
         "source": "eia",
         "data": {
             "report": "weekly_petroleum_status_report",
-            "period_end": reference.current_date.isoformat(),
-            "previous_period_end": reference.previous_date.isoformat(),
-            "year_ago_period_end": reference.year_ago_date.isoformat(),
-            "tables_read": sorted(tables),
-            "tables_aligned": len(period_ends) == 1,
-            "published_at": latest_published,
-            "published_at_by_table": published,
-            "data_age_days": (today - reference.current_date).days,
+            "period_end": period_end.isoformat(),
+            "previous_period_end": previous_period_end.isoformat(),
+            "year_ago_period_end": year_ago_period_end.isoformat(),
+            **origin_fields,
+            "data_age_days": (today - period_end).days,
             "release": eia_energy.PETROLEUM_RELEASE,
             "blocks": blocks,
             "portfolio_links": eia_energy.portfolio_links(

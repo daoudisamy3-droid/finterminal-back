@@ -91,6 +91,14 @@ SEASONAL_HISTORY_DAYS = 365 * energy.SEASONAL_YEARS + 30
 # elle est signalée plutôt que supposée impossible.
 V2_ROW_LIMIT = 5000
 
+# D302 : nature d'un échec de lecture d'un rapport. `refused` = le serveur a
+# répondu et dit non (mesuré : 403 sur `wpsr/table{1,2,4}.csv` depuis le
+# 2026-12-20) ; `unreachable` = tout le reste (délai, réseau, 5xx, corps
+# illisible).
+FAILURE_REFUSED = "refused"
+FAILURE_UNREACHABLE = "unreachable"
+REFUSED_STATUSES = frozenset({401, 403})
+
 
 class EiaClient:
     """Client async de l'EIA : rapports publics (sans clé) + API v2 (avec clé).
@@ -128,19 +136,37 @@ class EiaClient:
 
     # --- Rapports publics, sans clé -----------------------------------------
 
-    async def _get_text(self, url: str, what: str) -> tuple[str, str | None] | None:
-        """GET texte décodé en cp1252. `(texte, last_modified)` ou `None`."""
+    async def _get_text(
+        self, url: str, what: str, failures: list[str] | None = None
+    ) -> tuple[str, str | None] | None:
+        """GET texte décodé en cp1252. `(texte, last_modified)` ou `None`.
+
+        `failures`, s'il est fourni, reçoit la NATURE de l'échec : `refused`
+        (401, 403) ou `unreachable` (tout le reste). D302 : un 403 ne se lève
+        pas en retentant, une panne si — les confondre a fait lire huit jours
+        de refus comme une coupure passagère.
+        """
         await self.limiter.acquire()
         try:
             resp = await self.client.get(url)
         except httpx.TimeoutException as e:
             logger.warning("eia %s timeout: %s", what, type(e).__name__)
+            if failures is not None:
+                failures.append(FAILURE_UNREACHABLE)
             return None
         except httpx.RequestError as e:
             logger.warning("eia %s erreur réseau: %s", what, type(e).__name__)
+            if failures is not None:
+                failures.append(FAILURE_UNREACHABLE)
             return None
         if resp.status_code != 200:
             logger.warning("eia %s HTTP %s", what, resp.status_code)
+            if failures is not None:
+                failures.append(
+                    FAILURE_REFUSED
+                    if resp.status_code in REFUSED_STATUSES
+                    else FAILURE_UNREACHABLE
+                )
             return None
         # `resp.text` se fierait au charset de l'en-tête — `text/plain` sans
         # charset côté EIA, donc httpx retomberait sur utf-8 et remplacerait
@@ -150,15 +176,23 @@ class EiaClient:
             text = resp.content.decode(energy.CSV_ENCODING)
         except (UnicodeDecodeError, LookupError):
             logger.warning("eia %s décodage %s impossible", what, energy.CSV_ENCODING)
+            if failures is not None:
+                failures.append(FAILURE_UNREACHABLE)
             return None
         return text, resp.headers.get("last-modified")
 
-    async def get_petroleum_report(self) -> dict[str, Any] | None:
+    async def get_petroleum_report(
+        self, failures: list[str] | None = None
+    ) -> dict[str, Any] | None:
         """Weekly Petroleum Status Report : 3 tableaux CSV, sans clé.
 
         `None` si AUCUN tableau ne répond. Un tableau manquant met ses seules
         métriques en `unavailable` — la réponse ne se referme pas pour un
-        tableau sur trois.
+        tableau sur trois. `failures` reçoit la nature de chaque échec (cf.
+        `_get_text`) ; un succès servi par le cache n'en ajoute aucune.
+
+        D302 : depuis le 2026-12-20 ce chemin rend 403 ; la route ne l'appelle
+        plus qu'en REPLI de l'API v2.
         """
         cache_key = Cache.build_key("eia", "wpsr", WPSR_CACHE_VERSION)
         cached = await self.cache.get(cache_key)
@@ -172,6 +206,7 @@ class EiaClient:
                     f"{EIA_IR_BASE_URL}/wpsr/"
                     + energy.WPSR_TABLE_URL.format(number=n),
                     f"wpsr/table{n}",
+                    failures,
                 )
                 for n in numbers
             ),
@@ -181,6 +216,8 @@ class EiaClient:
         for number, res in zip(numbers, results):
             if isinstance(res, BaseException):
                 logger.warning("eia wpsr/table%s inattendu: %s", number, type(res).__name__)
+                if failures is not None:
+                    failures.append(FAILURE_UNREACHABLE)
                 continue
             if res is None:
                 continue

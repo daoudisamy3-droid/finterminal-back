@@ -1554,9 +1554,10 @@ if TWELVEDATA_API_KEY is None:
     logger.warning("TwelveData désactivé : clé API absente")
 if EIA_API_KEY is None:
     logger.warning(
-        "EIA API v2 désactivée : EIA_API_KEY absente — les rapports "
-        "hebdomadaires pétrole et gaz restent servis (ir.eia.gov, sans clé), "
-        "seul l'écart à la moyenne 5 ans côté PÉTROLE est indisponible. Clé "
+        "EIA API v2 désactivée : EIA_API_KEY absente — le rapport gaz reste "
+        "servi (ir.eia.gov, sans clé) ; le rapport PÉTROLE ne tient plus qu'aux "
+        "CSV de ir.eia.gov, refusés en 403 depuis le 2026-12-20 (D302), et "
+        "l'écart à la moyenne 5 ans côté PÉTROLE est indisponible. Clé "
         "gratuite : https://www.eia.gov/opendata/register.php"
     )
 if API_SHARED_KEY is None:

@@ -713,7 +713,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |
-| `app.services.eurostat` | — |
+| `app.services.eurostat` | `docs/phase0/complexite-doublons.md` |
 | `app.services.eurostat_read` | — |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |

@@ -291,6 +291,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   (mesuré le 2026-12-30 à R110) : un script Python dans `mesures/` qui appelle
   l'exécutable par son chemin complet (et `ffmpeg` de même) passe
   (`mesures/r110_videos.py`).
+- **Mesurer la couverture de la suite sur le pilote** (mesuré le 2026-12-31 à
+  R143) : le traceur C par défaut de `coverage` a fait 9 % en 15 min ;
+  `COVERAGE_CORE=sysmon` (Python 3.12+, sans branches) a fait la suite entière
+  en 46 min (`mesures/r143_couverture.py`). Et **238 tests y sont sautés faute
+  de Postgres** (`TEST_DATABASE_URL`), joués en CI : une ligne « jamais
+  atteinte » sur le poste peut l'être en CI.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

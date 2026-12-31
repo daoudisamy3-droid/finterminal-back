@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~17:45 Paris — pilote local (Opus) : D310-0, Phase 0 des échecs de sources, PR back #1570
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Dernière livrée F189 (front), aucune `F…` `PRÊT` : D310.
+- **Mesuré** (hors réseau + gel MCP `health deep=true`) : `/health` ne compte aucun échec, nomme 7 sources pour 24 modules à client httpx ; 2 « ok » sur 7 sortent d'un cache (yfinance 2,5 ms, EIA 1 ms). Routeurs : 9 appels dans 4 des 31 fichiers de routes.
+- **Tranché** : compter au client httpx (un site par module, 24/24), envelopper le transport choisi (fournir `transport=` perd le proxy d'environnement). Compteur en mémoire remis à zéro par chaque fusion : fenêtre médiane 0,79 h au surveillant de 06:00 UTC, donc pas d'alerte sans persistance.
+- **Ouvert** : D310-1 (compteur servi), D310-2 (persistance, seuil, surveillant), D310-3 (sonde profonde en cache), toutes en file.
+- **Au prochain réveil** : D310-1 si aucune `F…` `PRÊT`.
+
 ## 2026-12-31 ~17:30 Paris — pilote local (Sonnet) : la file est complétée, D310 passe PRÊT, PR back #1569
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551` sans réponse neuve, `#1516` sans suite depuis le « oui » du 30/12.

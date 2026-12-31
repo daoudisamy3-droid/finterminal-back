@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-31 ~13:30 Paris — pilote local (Opus) : D304-3b, plafond Yahoo, PR back #1561
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; la dette D304-3b passe devant R146.
+- **Fait** : porte unique `_in_thread` (pour `_safe_call` et la cotation enrichie), drapeau d'abandon lu par `_SessionMesuree` avant le jeton et avant la requête. Plafond 90 s = 60 s de jeton + 30 s de requête. 11 tests, rouges avant le code.
+- **Mesuré** (m6, hors réseau) : m3 à travers le correctif, dernière réponse à 2,02 s au lieu de 12,21 s, six fils libérés à 2,20 s au plus.
+- **Trouvé** (m7) : `YfData` est un singleton ; `fx.py`, la découverte et le screener mondial y remplacent notre session par une session sans budget ni drapeau. Inscrit en D308 `PRÊT`.
+- **CI** : `#1561` verte (`pytest`, `etat`). Suite locale à 67 %, 0 échec, non attendue jusqu'au bout.
+- **Prochain réveil** : D308 (dette datée du jour), puis R146.
+
 ## 2026-12-31 ~12:45 Paris — pilote local (Opus) : D304-3 Phase 0, PR back #1560
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte ; `#1557`, `#1551`, `#1516` sans réponse neuve. Aucune `F…` `PRÊT` ; la dette D304-3 (symptôme du 28/12) passe devant R146.

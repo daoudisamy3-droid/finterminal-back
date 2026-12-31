@@ -672,7 +672,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds, SPAC) sort en 404
         avec sa propre raison, et un ticker qui tombe sur une entité muette
         SANS CIK déclarant défendable en 404 `entity_without_xbrl_facts` avec
-        le CIK nommé. Chemin yfinance :
+        le CIK nommé. Un ticker de la table SEC dont le CIK n'a AUCUN fait
+        XBRL (ADR non déclarant, fonds, fiducie, banque sans holding : `OZK`,
+        `SJT`) sort en 404 `no_xbrl_facts_for_cik`, CIK, nom et formes
+        déposées dans `detail` — ce n'est PAS un symbole inconnu, qui reste
+        un 404 « introuvable » sans `error`. Chemin yfinance :
         une cotation dont la source ne sert AUCUN état sort en 404 « ticker
         introuvable » — jamais un payload de 37 séries vides.
 

@@ -123,6 +123,121 @@ def build_sec_entity(submissions: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# --- D309 : le refus d'un CIK sans aucun fait XBRL ----------------------------
+#
+# Mesure : `docs/phase0/tickers-sans-donnee.md` §6.2. La classe d'un ticker du
+# cas A (ADR `F-6EF`, fonds `N-CSR`, Reg A `1-K`, fiducie `10-K` sans XBRL,
+# banque sans holding `13F-HR`) se lit dans ses formes déposées : on les NOMME
+# au lieu de figer une taxonomie de sept étiquettes qui se périmerait le jour
+# où une entité change d'état (54 tickers attendaient leur premier annuel).
+
+ANNUAL_REPORT_FORMS = frozenset(
+    {"10-K", "10-K/A", "10-KT", "10-K405", "10-KSB", "20-F", "20-F/A", "40-F", "40-F/A"}
+)
+FORMS_NAMED = 8
+
+
+def filed_forms(submissions: dict[str, Any]) -> dict[str, Any]:
+    """Nom, formes distinctes (la plus récente d'abord) et dernier rapport annuel. Pur.
+
+    Lu dans `filings.recent`, qui porte au plus les 1 000 derniers dépôts : le
+    nombre lu est servi, pour que « aucun rapport annuel » se lise « dans ces
+    N dépôts » et non « jamais ».
+    """
+    recent = (submissions.get("filings") or {}).get("recent") or {}
+    forms = recent.get("form") or []
+    dates = recent.get("filingDate") or []
+    xbrl = recent.get("isXBRL") or []
+    distinct: list[str] = []
+    last_annual: dict[str, Any] | None = None
+    for i, raw in enumerate(forms):
+        form = _text(raw)
+        if form is None:
+            continue
+        if form not in distinct:
+            distinct.append(form)
+        if last_annual is None and form in ANNUAL_REPORT_FORMS:
+            flag = xbrl[i] if i < len(xbrl) else None
+            last_annual = {
+                "form": form,
+                "filed": _text(dates[i]) if i < len(dates) else None,
+                "is_xbrl": bool(flag) if flag in (0, 1) else None,
+            }
+    return {
+        "entity_name": _text(submissions.get("name")),
+        "forms": distinct,
+        "filings_read": len(forms),
+        "last_annual_report": last_annual,
+    }
+
+
+def no_xbrl_facts_detail(
+    symbol: str, cik: str, summary: dict[str, Any] | None, unread_reason: str | None
+) -> str:
+    """Le `detail` du 404 `no_xbrl_facts_for_cik`. Pur, rien de deviné."""
+    name = (summary or {}).get("entity_name")
+    named = f" « {name} »" if name else ""
+    head = (
+        f"{symbol} est dans la table des tickers de la SEC (CIK {cik}{named}), "
+        "mais la SEC ne publie AUCUN fait XBRL sous ce CIK : son API "
+        "companyfacts répond 404. Ce n'est ni un symbole inconnu, ni une panne, "
+        "et aucune série ne peut être bâtie ; les dépôts restent lisibles par "
+        "/filings."
+    )
+    if summary is None:
+        return (
+            f"{head} L'index des dépôts n'a pas pu être lu ({unread_reason}) : "
+            "les formes déposées ne sont pas nommées."
+        )
+    forms = summary["forms"]
+    shown = ", ".join(forms[:FORMS_NAMED])
+    more = f" (et {len(forms) - FORMS_NAMED} autres)" if len(forms) > FORMS_NAMED else ""
+    seen = (
+        f" Formes déposées sous ce CIK, la plus récente d'abord : {shown}{more}."
+        if forms
+        else " L'index ne porte aucun dépôt."
+    )
+    annual = summary["last_annual_report"]
+    if annual is None:
+        tail = (
+            f" Et aucun rapport annuel (10-K, 20-F, 40-F) dans les "
+            f"{summary['filings_read']} dépôts de l'index."
+        )
+    else:
+        flag = {True: "avec XBRL", False: "sans XBRL", None: "XBRL non indiqué"}[
+            annual["is_xbrl"]
+        ]
+        tail = (
+            f" Dernier rapport annuel : {annual['form']} du {annual['filed']}, "
+            f"{flag}."
+        )
+    return head + seen + tail
+
+
+async def read_filed_forms(
+    symbol: str, edgar: Any
+) -> tuple[dict[str, Any] | None, str | None]:
+    """`(résumé, None)` ou `(None, raison)`. Ne lève jamais : on est déjà dans un refus.
+
+    `get_submissions` partage le cache de 24 h de `/filings` : un ticker dont
+    on vient de lire les dépôts ne coûte rien.
+    """
+    if edgar is None:
+        return None, REASON_SOURCE_UNAVAILABLE
+    try:
+        submissions = await edgar.get_submissions(symbol)
+    except TickerNotFoundError:
+        return None, REASON_NOT_IN_TABLE
+    except DataIncompleteError:
+        return None, REASON_EMPTY
+    except Exception as e:  # noqa: BLE001 — nommée dans le refus, et au journal
+        logger.warning("index des dépôts %s illisible pour le refus D309 : %s", symbol, e)
+        return None, REASON_SOURCE_UNAVAILABLE
+    if not isinstance(submissions, dict) or not submissions:
+        return None, REASON_EMPTY
+    return filed_forms(submissions), None
+
+
 async def read_sec_entity(
     symbol: str, edgar: Any
 ) -> tuple[dict[str, Any] | None, str | None]:

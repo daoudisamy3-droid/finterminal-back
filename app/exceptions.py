@@ -26,6 +26,30 @@ class TickerNotFoundError(Exception):
         super().__init__("Ticker introuvable")
 
 
+class CIKWithoutXBRLFactsError(TickerNotFoundError):
+    """Le ticker est dans la table SEC, mais la SEC ne publie AUCUN fait XBRL sous son CIK.
+
+    D309. `companyfacts` rend 404 sur un CIK que `company_tickers.json` nous a
+    donné : ce n'est ni un symbole inconnu, ni une panne. Mesuré le 2026-09-19
+    sur 1 265 tickers (`docs/phase0/tickers-sans-donnee.md`) : ADR d'émetteurs
+    non déclarants, fonds, fiducies de redevances, banques sans holding (`OZK`)
+    — et 0 sur 295 tirés au hasard récupérable en direct. Le 404 nu de
+    « introuvable » disait l'inverse de ce que `/filings` servait à côté.
+
+    **Sous-classe de `TickerNotFoundError`, exprès** : une quarantaine de
+    lecteurs l'attrapent déjà (pairs, stress, risque, gouvernance) et doivent
+    se comporter à l'identique. Seule la traduction HTTP change, dans
+    `_route`, `_valuation_envelope` et le handler de `app.main`, qui lit
+    l'index des dépôts au moment de répondre — jamais ici, où les pairs de
+    `relative_value` passent en boucle.
+    """
+
+    def __init__(self, symbol: str, cik: str, http_status: int | None = 404) -> None:
+        super().__init__(http_status)
+        self.symbol = symbol
+        self.cik = cik
+
+
 class RateLimitError(Exception):
     """Rate limit atteint sur une source de données."""
 

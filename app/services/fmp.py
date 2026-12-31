@@ -330,13 +330,14 @@ class FMPService:
             symbol,
         )
 
-    async def get_quote(self, symbol: str) -> Any:
+    async def get_quote(self, symbol: str, *, bypass_cache: bool = False) -> Any:
         return await self._get(
             "/stable/quote",
             {"symbol": symbol},
             "quote",
             "quote",
             symbol,
+            bypass_cache=bypass_cache,
         )
 
     async def get_historical_prices(self, symbol: str) -> Any:

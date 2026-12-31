@@ -785,7 +785,7 @@ class YFinanceService:
 
         return _fetch
 
-    async def get_info(self, symbol: str) -> dict[str, Any]:
+    async def get_info(self, symbol: str, *, fresh: bool = False) -> dict[str, Any]:
         """Profil : identité, devise, place, fuseau. Caché 7 jours (`profile`).
 
         **Ne pas y lire un prix.** `.info` mêle deux natures de données sous
@@ -799,7 +799,9 @@ class YFinanceService:
         20/08 — AIXA à 41,27 contre 37,30 en clôture, soit +10,6 %. Pour un
         prix, utiliser `get_quote_snapshot`.
         """
-        return await self._get_or_fetch(symbol, "info", "profile", self._info_fetcher(symbol))
+        return await self._get_or_fetch(
+            symbol, "info", "profile", self._info_fetcher(symbol), fresh=fresh
+        )
 
     async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
         """Le même `.info`, sous sa propre clé et son propre TTL (`quote`, 60 s).

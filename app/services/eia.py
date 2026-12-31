@@ -251,9 +251,15 @@ class EiaClient:
     # --- API v2, avec clé ---------------------------------------------------
 
     async def get_seasonal_history(
-        self, metric: energy.PetroleumMetric, today: date | None = None
+        self,
+        metric: energy.PetroleumMetric,
+        today: date | None = None,
+        *,
+        fresh: bool = False,
     ) -> list[tuple[date, float]] | None:
         """5 ans d'observations hebdomadaires d'une série v2. `None` sur panne.
+
+        `fresh` saute la LECTURE du cache, jamais son écriture (D310-3).
 
         Rend une liste `(date, valeur)` DANS L'UNITÉ DU RAPPORT : la valeur de
         l'API est multipliée par `metric.v2_scale`. La fiche EIA de `WCESTUS1`
@@ -271,7 +277,7 @@ class EiaClient:
             "eia", "seasonal", SEASONAL_CACHE_VERSION,
             metric.v2_series, start.isoformat(),
         )
-        cached = await self.cache.get(cache_key)
+        cached = None if fresh else await self.cache.get(cache_key)
         if cached is not None:
             return [(date.fromisoformat(d), v) for d, v in cached]
 

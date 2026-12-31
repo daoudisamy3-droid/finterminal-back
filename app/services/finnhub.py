@@ -40,12 +40,15 @@ class FinnhubClient:
         cache_namespace: str,
         cache_id: str,
         ttl_key: str,
+        *,
+        fresh: bool = False,
     ) -> Any:
+        """`fresh` saute la LECTURE du cache, jamais son écriture (D310-3)."""
         if self.api_key is None:
             raise SourceUnavailableError("finnhub", "clé absente")
 
         cache_key = Cache.build_key("finnhub", cache_namespace, cache_id)
-        cached = await self.cache.get(cache_key)
+        cached = None if fresh else await self.cache.get(cache_key)
         if cached is not None:
             return cached
 
@@ -124,9 +127,11 @@ class FinnhubClient:
             "ipo-calendar",
         )
 
-    async def get_quote(self, symbol: str) -> dict | None:
+    async def get_quote(self, symbol: str, *, fresh: bool = False) -> dict | None:
         return await self._safe(
-            lambda: self._get("/quote", {"symbol": symbol}, "quote", symbol, "quote"),
+            lambda: self._get(
+                "/quote", {"symbol": symbol}, "quote", symbol, "quote", fresh=fresh
+            ),
             f"quote {symbol}",
         )
 

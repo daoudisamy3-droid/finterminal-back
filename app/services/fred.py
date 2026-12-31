@@ -215,15 +215,18 @@ class FredClient:
         ttl_key: str,
         *,
         use_cache: bool = True,
+        fresh: bool = False,
     ) -> Any:
         """`use_cache=False` : l'appelant cache lui-même sa réponse PROJETÉE
         (`series/search`, dont le corps brut pèse jusqu'à 89 Ko pour 100
-        lignes et ne dirait pas son heure de lecture)."""
+        lignes et ne dirait pas son heure de lecture).
+
+        `fresh` saute la LECTURE seulement, et garde l'écriture (D310-3)."""
         if self.api_key is None:
             raise SourceUnavailableError("fred", "clé absente")
 
         cache_key = Cache.build_key("fred", cache_namespace, cache_id)
-        if use_cache:
+        if use_cache and not fresh:
             cached = await self.cache.get(cache_key)
             if cached is not None:
                 return cached
@@ -302,6 +305,7 @@ class FredClient:
         frequency: str | None = None,
         aggregation_method: str | None = None,
         ttl_key: str = "macro",
+        fresh: bool = False,
     ) -> dict | None:
         """Observations brutes FRED, les plus récentes d'abord (`sort_order=desc`).
 
@@ -348,6 +352,7 @@ class FredClient:
                 "observations",
                 cache_id,
                 ttl_key,
+                fresh=fresh,
             )
         except FredParameterError:
             raise
@@ -420,9 +425,11 @@ class FredClient:
         except ValueError:
             return None
 
-    async def get_series_latest(self, series_id: str) -> dict | None:
+    async def get_series_latest(
+        self, series_id: str, *, fresh: bool = False
+    ) -> dict | None:
         """Dernière observation VALIDE (skip les '.'). {value, date} ou None."""
-        data = await self.get_series_observations(series_id, limit=20)
+        data = await self.get_series_observations(series_id, limit=20, fresh=fresh)
         if not data:
             return None
         for obs in data.get("observations", []):

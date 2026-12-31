@@ -264,8 +264,12 @@ class EcbClient:
                 continue
         return None
 
-    async def get_series_latest(self, series_key: str) -> dict | None:
-        """Dernière valeur d'une série ECB. None si indisponible."""
+    async def get_series_latest(
+        self, series_key: str, *, fresh: bool = False
+    ) -> dict | None:
+        """Dernière valeur d'une série ECB. None si indisponible.
+
+        `fresh` saute la LECTURE du cache, jamais son écriture (D310-3)."""
         full = self.SERIES.get(series_key.upper())
         if full is None:
             logger.warning("ecb série inconnue : %s", series_key)
@@ -274,7 +278,7 @@ class EcbClient:
         cache_key = Cache.build_key(
             "ecb", "latest", _SERIES_CACHE_VERSION, series_key, full
         )
-        cached = await self.cache.get(cache_key)
+        cached = None if fresh else await self.cache.get(cache_key)
         if cached is not None:
             return cached
 

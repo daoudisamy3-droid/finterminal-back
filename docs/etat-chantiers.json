@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 666 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 667 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 704 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 23 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 12:55 UTC", "valeur": 1 }
@@ -1096,7 +1096,7 @@
     { "ref": "F186", "type": "lot", "titre": "Front : Macro, la courbe zone euro en détail, par maturité", "etat": "LIVRÉ", "pr": "front#357", "note": "Un clic sur un taux européen ouvre son histoire depuis 2004, ses records et ses inversions datées." },
     { "ref": "F187", "type": "lot", "titre": "Front : Marchés › Secteurs, le Japon, l'Australie et l'Arabie saoudite", "etat": "LIVRÉ", "pr": "front#361", "note": "Les secteurs de Tokyo, de Sydney et de Riyad rejoignent ceux de Paris, Francfort et Londres, avec leur devise locale." },
     { "ref": "F188", "type": "lot", "titre": "Front : Fiche ticker › Fondamentaux, les chiffres tels qu'on les connaissait à une date passée", "etat": "LIVRÉ", "pr": "front#362", "note": "Voir dans la fiche d'une action américaine les comptes tels qu'ils étaient publiés à une date passée, et ceux corrigés depuis." },
-    { "ref": "F189", "type": "lot", "titre": "Front : Fiche ticker › Financiers, dire pourquoi un titre sans comptes SEC n'a aucune série", "etat": "PRÊT", "pr": null, "note": "Afficher dans la fiche la raison servie (rien de lisible déposé à la SEC, et ce que la société dépose) au lieu de « introuvable ». Après le déploiement de D309." },
+    { "ref": "F189", "type": "lot", "titre": "Front : Fiche ticker › Financiers, dire pourquoi un titre sans comptes SEC n'a aucune série", "etat": "LIVRÉ", "pr": "front#363", "note": "Afficher dans la fiche la raison servie (rien de lisible déposé à la SEC, et ce que la société dépose) au lieu de « introuvable ». Après le déploiement de D309." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

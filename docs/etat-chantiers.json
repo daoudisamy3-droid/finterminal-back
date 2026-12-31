@@ -12,10 +12,10 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 660 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 661 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 699 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 21/12/2026 10:40 UTC", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 06:51 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -839,7 +839,7 @@
     { "ref": "R137", "type": "lot", "titre": "P4-0 — l'inventaire des travaux planifiés : source, cadence, dernier succès, seuil, action en cas d'échec", "etat": "LIVRÉ", "pr": "#1544", "note": "Les 30 jeux de données ont chacun un rythme et un surveillant. Deux pannes réelles trouvées : les listes d'exclusion ne se mettent plus à jour depuis 52 jours, et un passage du 30/12 a manqué. Rien ne te prévient hors de Railway : question posée." },
     { "ref": "R138", "type": "lot", "titre": "P2-0 — chercher des clés dans l'historique git, back et front", "etat": "LIVRÉ", "pr": "#1548", "note": "Une recherche de mots de passe oubliés dans l'historique du code ; aucune valeur n'est écrite." },
     { "ref": "R139", "type": "lot", "titre": "L'alerte du matin : dire à Daoudi qu'une mise à jour automatique est en panne", "etat": "LIVRÉ", "pr": "#1547", "note": "Un petit programme lit l'état des mises à jour automatiques et rédige un message clair uniquement quand l'une est en panne. Reste au pilote de ton poste de l'appeler chaque matin et de te l'envoyer sur Telegram." },
-    { "ref": "R140", "type": "lot", "titre": "P3-1 — le code mort : vulture, knip, deptry", "etat": "PRÊT", "pr": null, "note": "Chercher le code que plus rien n'appelle, sans rien supprimer." },
+    { "ref": "R140", "type": "lot", "titre": "P3-1 — le code mort : vulture, knip, deptry", "etat": "LIVRÉ", "pr": "#1550", "note": "912 détections rangées, rien supprimé : 25 vraies au back, 21 au front, 11 dépendances à déclarer (starlette, bs4, rapidfuzz)." },
     { "ref": "R141", "type": "lot", "titre": "P2-1 — l'analyse statique et les dépendances du back et du front", "etat": "PRÊT", "pr": null, "note": "Chercher les failles connues dans les bibliothèques utilisées et dans le code, sans toucher à la production." },
     { "ref": "R142", "type": "lot", "titre": "P3-2 — les branches mortes, SHA conservés", "etat": "PRÊT", "pr": null, "note": "Lister les branches oubliées, sans en supprimer aucune." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },

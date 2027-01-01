@@ -105,6 +105,14 @@ INDICATORS: dict[str, dict[str, str]] = {
     },
 }
 
+#: Ce que la route pays sert sans `indicators` : les trois de R131, PAS les
+#: réserves. Lu dans le front le 2027-01-01 : Macro › Pays appelle la route
+#: sans paramètre et écrit le CODE brut de tout indicateur qu'il ne connaît
+#: pas (`missing_indicators`, producteurs) — « FI.RES.XGLD.CD : pas encore
+#: chargé » jusqu'au premier passage du job. Les réserves se demandent
+#: nommément, et entreront au défaut avec leur écran.
+DEFAULT_INDICATORS: tuple[str, ...] = ("NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL")
+
 #: Écarté, et nommé pour qu'on ne le « répare » pas en l'ajoutant.
 EXCLUDED_INDICATORS: dict[str, str] = {
     "GC.DOD.TOTL.GD.ZS": (

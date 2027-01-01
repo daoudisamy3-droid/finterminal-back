@@ -60,4 +60,9 @@ R149-2 (`etats-reserves-or.md`, le FMI IL).
   et R149-2 sert déjà l'or du FMI avec son volume.
 - Pas de fonds souverains : aucune source mesurée.
 - Aucun écran : la route pays et l'outil `macro_world_bank_country` servent
-  les deux séries dès le prochain passage du job (mercredi 04:30 UTC).
+  les deux séries dès le prochain passage du job (mercredi 04:30 UTC),
+  **seulement quand on les nomme** (`indicators=reserves_ex_gold,…`). Le
+  défaut reste les trois de R131 (`wdi.DEFAULT_INDICATORS`) : lu dans le
+  front le 2027-01-01, Macro › Pays appelle la route sans paramètre et
+  écrit le code brut de tout indicateur qu'il ne connaît pas. Les réserves
+  entrent à l'écran par la ligne front F194.

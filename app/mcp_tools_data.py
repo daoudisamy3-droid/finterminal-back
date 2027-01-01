@@ -4837,7 +4837,7 @@ def register_discovery(server: FastMCP) -> None:
         `reserves_ex_gold` (réserves de change HORS or, dollars courants),
         `reserves_import_months` (réserves OR COMPRIS, en mois
         d'importations) — ou leur code WDI —, séparés par des virgules ;
-        défaut les cinq. Les réserves viennent du FMI (IFS) redistribué par
+        défaut les trois premiers, **les réserves se demandent nommément**. Les réserves viennent du FMI (IFS) redistribué par
         la Banque mondiale : **ne pas les tracer avec `macro_states_reserves`**
         (FMI IL, autre convention). Aucun agrégat pour les réserves hors or
         (`null` à la source).

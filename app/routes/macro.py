@@ -1914,7 +1914,8 @@ async def world_bank_country(
         description=(
             "Indicateurs séparés par des virgules, code WDI ou clé courte "
             "(gdp_growth, inflation, population, reserves_ex_gold, "
-            "reserves_import_months). Défaut : les cinq."
+            "reserves_import_months). Défaut : les trois premiers ; les "
+            "réserves se demandent nommément."
         ),
     ),
     from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
@@ -1931,7 +1932,7 @@ async def world_bank_country(
     wanted = (
         [_wdi_indicator_or_422(k) for k in _wdi_codes(indicators)]
         if indicators
-        else list(wdi.INDICATORS)
+        else list(wdi.DEFAULT_INDICATORS)
     )
     entity = code.strip().upper()
     rows, totals, reason = await _wdi_read(wanted, [entity], from_year)

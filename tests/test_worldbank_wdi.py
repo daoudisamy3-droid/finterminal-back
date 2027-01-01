@@ -389,13 +389,10 @@ def test_country_route_serves_each_value_with_source_date_unit_frequency(monkeyp
     assert body["source"] == "world_bank_wdi"
     data = body["data"]
     assert data["entity"] == {"code": "FRA", "name": "France", "kind": "country"}
-    assert [s["key"] for s in data["series"]] == [
-        "gdp_growth",
-        "inflation",
-        "population",
-        "reserves_ex_gold",
-        "reserves_import_months",
-    ]
+    # Sans `indicators`, les trois de R131 seulement : le front lit ce défaut
+    # et écrirait le code brut des réserves (R149-2b, `wdi.DEFAULT_INDICATORS`).
+    assert [s["key"] for s in data["series"]] == ["gdp_growth", "inflation", "population"]
+    assert data["missing_indicators"] == {}
     gdp = data["series"][0]
     assert gdp["latest"] == {
         "period": "2025",
@@ -409,6 +406,26 @@ def test_country_route_serves_each_value_with_source_date_unit_frequency(monkeyp
     }
     assert "CC BY 4.0" in data["attribution"]["citation"]
     assert "GC.DOD.TOTL.GD.ZS" in data["excluded_indicators"]
+
+
+def test_reserves_are_served_when_NAMED(monkeypatch, loaded):
+    r = _get(
+        monkeypatch,
+        loaded,
+        "/api/v1/macro/world-bank/country/SAU",
+        indicators="reserves_ex_gold,FI.RES.TOTL.MO",
+    )
+    data = r.json()["data"]
+    assert [s["key"] for s in data["series"]] == ["reserves_ex_gold", "reserves_import_months"]
+    assert data["series"][0]["latest"]["value"] == 459795912195.195
+    assert data["series"][0]["latest"]["unit"] == "usd"
+    assert data["series"][1]["latest"]["value"] == 15.5945460088131
+    assert data["attribution"]["original_producers"][RMO] == "FMI, International Financial Statistics"
+    # Un agrégat : la série existe, toutes ses cases sont vides à la source.
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/WLD", indicators="reserves_ex_gold")
+    series = r.json()["data"]["series"][0]
+    assert series["observations_with_value"] == 0
+    assert series["latest"] is None and series["latest_unavailable_reason"] == "no_value_in_window"
 
 
 def test_a_null_is_served_null_with_its_reason(monkeypatch, loaded):
@@ -478,7 +495,7 @@ def test_ten_entities_over_66_years_fit_under_the_MCP_ceiling():
 
 
 def test_one_entity_with_ALL_indicators_fits_under_the_MCP_ceiling():
-    """La route pays sert les cinq par défaut : pire cas, 76 ans chacun."""
+    """Les cinq demandés d'un coup sur un pays : pire cas, 76 ans chacun."""
     from app.mcp_server import PAYLOAD_LIMIT_BYTES
 
     class Row:

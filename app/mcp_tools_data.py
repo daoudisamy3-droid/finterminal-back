@@ -5140,6 +5140,35 @@ def register_discovery(server: FastMCP) -> None:
             return await relay_get(f"/api/v1/macro/states/coal/{entity}")
         return await relay_get("/api/v1/macro/states/coal", params={"countries_only": countries_only})
 
+    @server.tool()
+    async def macro_states_petroleum_gas(
+        country: Annotated[str | None, Field(pattern=r"^[A-Za-z]{3}$")] = None,
+    ) -> dict[str, Any]:
+        """Réserves de pétrole (barils) et de gaz (mètres cubes) des États, photo de 2021 du CIA World Factbook. Sans verdict.
+
+        LECTURE SEULE d'un fichier versionné : **le Factbook est fermé depuis
+        février 2026, aucune valeur ne sera plus jamais mise à jour**. Chaque
+        réponse porte `as_of: 2021`, `frozen_at_source: true` et la mention de
+        la fermeture. Pas de `checked_on` ni de `stale` : rien ne se vérifie.
+
+        Avec `country` (ISO3, panel de 40 pays de R149 : `SAU`, `USA`, `FRA`…) :
+        le pays, avec l'empreinte SHA-256 de sa fiche. Sans `country` : les 40
+        pays, du plus grand stock de pétrole au plus petit (pays sans valeur en
+        fin de liste). Pétrole : champ « crude oil estimated reserves »
+        (estimations de tiers reprises par la CIA) ; gaz : « proven reserves ».
+        Aucun recoupement par une seconde source.
+
+        Un champ absent de la fiche est `value: null` avec `absent_reason`
+        (Suisse, Belgique, Suède, Singapour : ni pétrole ni gaz ; Corée du Sud
+        et Irlande : pas de pétrole ; Afrique du Sud : pas de gaz) : **absent
+        n'est pas zéro**. Additionner des pays, c'est additionner des photos de
+        2021. Pays hors panel → 404. Citer `attribution`. Enveloppe
+        `{source, data}` ; `source: "cia_factbook"`.
+        """
+        if country is not None:
+            return await relay_get(f"/api/v1/macro/states/petroleum-gas/{country}")
+        return await relay_get("/api/v1/macro/states/petroleum-gas")
+
 
     @server.tool()
     async def research_signals(

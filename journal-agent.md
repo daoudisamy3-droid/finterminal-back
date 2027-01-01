@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~17:15 Paris — pilote local (Opus) : R149-4b, dette détaillée des États (QPSD, QEDS), PR back #1594
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-4a (back) → F196, mais le job `bis` n'a pas encore servi la dette publique (MCP `macro_bis_credit("JP")` : aucune `credit_government_*`, passage du 02/01 07:20 UTC). R85 : Railway. R149-4b prise.
+- **Mesuré** (critères poussés avant, `baf0c8ff`) : 29, 22, 20, 28, 37 pays sur 40 — les comptes de R149 à l'unité. Licence CC BY 4.0 lue sur la fiche du catalogue (métadonnées de série : « 160 Data not found » ; API du catalogue en 429).
+- **Trouvé** : `date=2017:2027` ignoré EN SILENCE par les sources 20/22 (tout l'historique revient) → complément en trimestres ; le QEDS met le code à trois lettres dans `country.id` → rattachement ISO2 puis trois lettres ; 10 pays × 126 trimestres = 272 Ko → comparaison trimestrielle plafonnée à 6, annuel + trimestriel refusés ensemble (422).
+- **Fait** : cinq séries dans le job `worldbank_wdi`, même table, même route, même outil ; 32 tests ; vrai client rejoué, zéro entité perdue. F197 (l'écran) ajoutée.
+- **Vu en passant** : `tests/test_governance.py` modifié dans ce clone par un autre chantier (D195-2) : laissé tel quel, hors de ma PR.
+- **Au prochain réveil** : F196 après le job du 02/01, sinon R149-5.
+
 ## 2027-01-01 ~16:30 Paris — pilote local (Opus) : R149-4a, dette des administrations publiques (BRI), PR back #1593
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-3 (back) → ligne front, mais aucune `F…` `PRÊT` (F193, F194, F195 attendent). R85 : Railway. R149-4 prise et **découpée** : la BRI (même fichier que le job `bis`) part seule en R149-4a, QPSD/QEDS en R149-4b.

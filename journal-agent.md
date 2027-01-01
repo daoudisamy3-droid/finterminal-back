@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~14:30 Paris — pilote local (Opus) : R149-1, budget et dette des États servis, PR back #1589
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85, R119-3 : Railway. R149-1 prise.
+- **Trouvé** : R149 avait écrit « le WEO ne marque pas l'estimation » — faux, `LATEST_ACTUAL_ANNUAL_DATA` est sur le GROUPE (228/228). Six pays en exercice `FY2024/25` à rattachement variable : les deux années à cheval sortent `null`. GDD sans aucun attribut. Critères poussés avant (`9f5b20d1`), C1 non rempli à la lettre (197/228), dit.
+- **Fait** : service, deux tables neuves, job hebdomadaire `imf_fiscal` (seuil 10 j), deux routes, outil `macro_states_fiscal` (164), 21 tests sur vraies réponses, compteurs, inventaire, schémas. R149-1 `LIVRÉ`, R149-2 à 5 `PRÊT`.
+- **Reste à Daoudi ou au pilote** : service Railway `cron-imf-fiscal` (`python -m scripts.scheduled_refresh --job imf_fiscal`, `30 4 * * 2`).
+- **Au prochain réveil** : ligne front s'il en est une, sinon R150 ou R149-2.
+
 ## 2027-01-01 ~12:50 Paris — pilote local (Opus) : R149, les sources de budget, dette et réserves des États, PR back #1588
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R148 (back) → ligne front, mais F193 attend R119-3 (`universe_returns` relu : 503 `entrepot_absent`). R85, R119-3 : Railway ; D296-a2, D310-2b : date. R149 prise.

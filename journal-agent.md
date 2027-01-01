@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~23:40 Paris — pilote local (Opus) : R151, l'indice El Niño de la NOAA (RONI officiel et ONI), PR back #1604
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R150 (back), donc une ligne front : aucune prenable (F196 relue au MCP à 22:12 UTC, `macro_bis_credit("JP")` range encore la dette publique dans `missing_measures` ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). Donc R151.
+- **Trouvé en repartant de la page de la NOAA** : l'indice officiel est le **RONI** depuis le 2026-02-01 (PIS 26-05, déposée dans `docs/sources/`) ; l'ONI reste publié pour la continuité. SON 2026 : RONI +2,15, ONI +2,73. Les deux servis, jamais mêlés, `roni` par défaut.
+- **Mesuré** (`python -m scripts.measure_r151_oni`, critère 100 % fixé avant) : ±0,5 sur la valeur **arrondie au dixième** reproduit les 922 cellules du tableau ONI v6 ; la valeur brute en rate 42.
+- **Fait** : seconde étape du job `bis` (aucun service Railway neuf), tables neuves sans DDL, jeu `climat_oni` dans `/health` et le planificateur, route `/api/v1/macro/climate/oni`, outil `macro_climate_oni` (171, huit compteurs), 17 tests sur les fichiers réels entiers. F201 (badge « Climat ») ajoutée à la file.
+- **CI** : premier passage rouge sur 1 test de 14 769, la garde de R108 qui devait tomber au premier branchement « pour obliger à un limiteur propre » ; `NOAA_LIMITER` ajouté, la garde le vérifie désormais par un appel réel. Sur le poste, `pytest -n` n'existe pas (pas de xdist) : suite complète en série. Second passage **vert** (`pytest`, `etat`), PR `clean`, fusion laissée au pilote. Verrou retiré.
+- **Suite** : après la fusion et le passage de `bis` (07:20 UTC), relire `macro_climate_oni()` au MCP ; puis F201, ou R152 (FAO) côté back.
+
 ## 2027-01-01 ~23:15 Paris — pilote local (Sonnet) : la file complétée, R151 à R153 (lot P22), PR back #1603
 
 - **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, arbre vide : premier push refusé, repris avec le bon parent), aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R150 (back), donc une ligne front : F196 toujours prématurée (`macro_bis_credit("JP")` sert encore `missing_measures` pour la dette publique), F194/F197 à F199 attendent le job du 2027-01-06. R85 demande `railway run`, R119-3 une opération Railway, D296-a2 et D310-2b une date : aucune ligne prenable.

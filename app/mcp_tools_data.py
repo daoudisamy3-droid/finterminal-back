@@ -4893,6 +4893,50 @@ def register_discovery(server: FastMCP) -> None:
             narrow_with="un `from_year` plus récent ou moins de `countries`",
         )
 
+    @server.tool()
+    async def macro_states_fiscal(
+        country: Annotated[str | None, Field(pattern=r"^[A-Za-z]{3}$")] = None,
+        indicator: Literal[
+            "GGR_NGDP", "GGX_NGDP", "GGXCNL_NGDP", "GGXONLB_NGDP", "GGXWDG_NGDP",
+            "GGXWDN_NGDP", "FL_S13_POGDP_PT", "FL_S1311MIXED_POGDP_PT",
+        ] = "GGXWDG_NGDP",
+        year: Annotated[int | None, Field(ge=1800, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Budget et dette des 40 premières économies, FMI (WEO et GDD), en % du PIB. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la requête.
+
+        Avec `country` (ISO3 : `FRA`, `USA`, `SAU`…) : les huit grandeurs du
+        pays, tout l'historique (~30 Ko au plus). Sans `country` : la grandeur
+        `indicator` pour les 40 pays, l'année `year` (défaut : la frontière la
+        plus fréquente, dite dans `year_rule`).
+
+        Grandeurs WEO (1980 → 2031) : `GGR_NGDP` recettes, `GGX_NGDP`
+        dépenses, `GGXCNL_NGDP` solde total, `GGXONLB_NGDP` solde primaire,
+        `GGXWDG_NGDP` dette brute, `GGXWDN_NGDP` dette nette (29 pays). GDD
+        (depuis 1950, s'arrête vers 2024) : `FL_S13_POGDP_PT` dette des
+        administrations, `FL_S1311MIXED_POGDP_PT` administration centrale.
+
+        **Chaque point porte `estimate`** : `true` = estimation ou prévision
+        du FMI, au-delà de `latest_actual` (dernière année publiée par l'État,
+        attribut du FMI). `null` avec `estimate_reason` quand la frontière ne
+        tranche pas : `fiscal_year_straddles` (exercice « FY2024/25 » : Inde,
+        Singapour, Thaïlande, Afrique du Sud, Iran, Bangladesh) ou
+        `not_marked_by_source` (GDD). Une valeur absente est `null` avec
+        `absent_reason`, jamais 0. WEO et GDD sont deux conventions : écart
+        médian 0,70 pt en 2023, 19,89 pt pour le Japon — ne pas les mélanger.
+
+        Pays hors panel → 404 qui liste le panel. Table vide →
+        `unavailable_reason: no_rows`. Citer `attribution`.
+        Enveloppe `{source, data}` ; `source: "imf"`.
+        """
+        if country is not None:
+            return await relay_get(f"/api/v1/macro/states/fiscal/{country}")
+        params: dict[str, Any] = {"indicator": indicator}
+        if year is not None:
+            params["year"] = year
+        return await relay_get("/api/v1/macro/states/fiscal", params=params)
+
 
     @server.tool()
     async def research_signals(

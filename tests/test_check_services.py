@@ -196,6 +196,7 @@ def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
         "fails_to_deliver",
         "foreign_reports",
         "fund_valuation",
+        "imf_fiscal",  # R149-1 / P25, mardi 04:30 UTC
         "insider_lines",  # D299-2a, dimanche 05:30 UTC
         "macro_regime_stress",
         "ofr",

@@ -35,7 +35,9 @@ def _sample(schema: dict):
         # caracteres) recevait « 2026-01-02 » et la CI de #1453 sortait rouge.
         # `re.search` et non `fullmatch` : JSON Schema et Pydantic valident `pattern`
         # en recherche partielle, le test doit donc juger comme la route juge.
-        for echantillon in ("port1", "2026-01-02", "US"):
+        # « FRA » : code pays ISO3 de `macro_states_fiscal` (R149-1), en dernier
+        # pour ne changer l'echantillon d'aucun motif plus ancien.
+        for echantillon in ("port1", "2026-01-02", "US", "FRA"):
             if re.search(pattern, echantillon):
                 return echantillon
         raise AssertionError(

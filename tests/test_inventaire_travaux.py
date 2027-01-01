@@ -9,9 +9,10 @@ from scripts.measure_inventaire_travaux import SECONDE_ETAPE, construire
 def test_le_critere_tient_sur_le_code_et_le_gel():
     m = construire()
     assert m["problemes"] == []
-    # 31 : `source_call_hours` (D310-2a), écrit par le service API lui-même,
+    # 32 : `imf_fiscal` (R149-1), entré après le gel comme le suivant, avant la
+    # création de son service cron. 31 : `source_call_hours` (D310-2a), écrit par le service API lui-même,
     # a sa décision écrite et n'est pas encore dans le gel de production.
-    assert m["nb_jeux"] == 31
+    assert m["nb_jeux"] == 32
 
 
 def test_un_jeu_hors_gel_est_nomme_et_sa_decision_ecrite():

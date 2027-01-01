@@ -50,6 +50,7 @@ from app.routes.auth import router as auth_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.treasury import router as treasury_router
+from app.routes.imf_fiscal import router as imf_fiscal_router
 from app.routes.markets import router as markets_router
 from app.routes.offexchange_short_share import router as offexchange_short_share_router
 from app.routes.agenda import router as agenda_router
@@ -647,6 +648,9 @@ app.include_router(macro_router)
 # Trésor américain, Fiscal Data (P25/R127) : lecture seule de la table
 # `treasury_fiscal_values`, écrite par le job quotidien `treasury_fiscal`.
 app.include_router(treasury_router)
+# FMI, budget et dette des États (R149-1, lot P25) : lecture seule des tables
+# `imf_fiscal_*`, écrites par le job hebdomadaire `imf_fiscal`.
+app.include_router(imf_fiscal_router)
 # BRI (R129) : lecture seule du jeu reconstruit chaque jour, jamais la BRI à la requête.
 app.include_router(macro_bis_router)
 app.include_router(markets_router)

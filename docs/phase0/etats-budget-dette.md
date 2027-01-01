@@ -147,6 +147,10 @@ pour la Corée, 2009 pour l'Iran.
    l'estimation ; les 40 pays ont des années jusqu'en 2031. « Dernière année
    2026 » est donc une **estimation du FMI**, pas un chiffre publié par
    l'État. C'est écrit, pas résolu : un écran devra le dire.
+   **Corrigé à R149-1 (2027-01-01)** : la frontière existe, mais sur le
+   GROUPE (pays, grandeur) et non sur la série, que seule cette sonde lisait
+   — `LATEST_ACTUAL_ANNUAL_DATA`, servi pour 228 couples sur 228
+   (`etats-frontiere-estimation.md`).
 2. **Un code pays vide dans la source 22 de la Banque mondiale** (dette
    extérieure trimestrielle) : `countryiso3code` est une chaîne vide sur
    chaque ligne, le code est dans `country.id`. Lue comme les autres sources,

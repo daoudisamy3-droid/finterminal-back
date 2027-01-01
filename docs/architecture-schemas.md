@@ -11,7 +11,7 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>186 routes, 163 outils MCP"]
+    terminal["FinTerminal back<br/>188 routes, 164 outils MCP"]
     sources["Sources tierces<br/>33 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
@@ -55,6 +55,7 @@ flowchart LR
         j_treasury_fiscal["treasury_fiscal<br/>treasury_fiscal<br/>30 10 * * * · railway"]
         j_bis["bis<br/>bis<br/>20 7 * * * · railway"]
         j_worldbank_wdi["worldbank_wdi<br/>worldbank_wdi<br/>30 4 * * 3 · railway"]
+        j_imf_fiscal["imf_fiscal<br/>imf_fiscal<br/>30 4 * * 2 · railway"]
         j_ofr["ofr<br/>ofr_observations<br/>0 16 * * 1-5 · railway"]
         j_sector_markets["sector_markets<br/>sector_constituent_snapshot<br/>15 18 * * 0-5 · railway"]
         j_insider_lines["insider_lines<br/>insider_form345_lines<br/>30 5 * * 0 · railway"]
@@ -84,6 +85,7 @@ flowchart LR
     j_treasury_fiscal --> base
     j_bis --> base
     j_worldbank_wdi --> base
+    j_imf_fiscal --> base
     j_ofr --> base
     j_sector_markets --> base
     j_insider_lines --> base
@@ -97,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>227 modules : calcul pur et un client par source"]
+    services["app/services/<br/>228 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -111,6 +113,7 @@ flowchart TB
         r_app_routes_halal["app.routes.halal<br/>1 routes"]
         r_app_routes_halal_etf_costs["app.routes.halal_etf_costs<br/>1 routes"]
         r_app_routes_health["app.routes.health<br/>1 routes"]
+        r_app_routes_imf_fiscal["app.routes.imf_fiscal<br/>2 routes"]
         r_app_routes_islamic_funds["app.routes.islamic_funds<br/>1 routes"]
         r_app_routes_macro["app.routes.macro<br/>33 routes"]
         r_app_routes_macro_bis["app.routes.macro_bis<br/>2 routes"]
@@ -134,7 +137,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>104 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>105 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -171,6 +174,8 @@ flowchart TB
         t_fund_valuation["fund_valuation"]
         t_halal_status["halal_status"]
         t_halal_status_history["halal_status_history"]
+        t_imf_fiscal_series["imf_fiscal_series"]
+        t_imf_fiscal_values["imf_fiscal_values"]
         t_insider_form345_lines["insider_form345_lines"]
         t_instrument_reference["instrument_reference"]
         t_macro_regime_stress["macro_regime_stress"]

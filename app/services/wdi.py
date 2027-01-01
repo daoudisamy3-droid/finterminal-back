@@ -86,7 +86,8 @@ INDICATORS: dict[str, dict[str, str]] = {
 EXCLUDED_INDICATORS: dict[str, str] = {
     "GC.DOD.TOTL.GD.ZS": (
         "dette de l'administration centrale : 109 pays sur 217, 13 seulement "
-        "pour 2025, ni FRA ni JPN ni SAU ; relève du FMI WEO (lot P25)"
+        "pour 2025, ni FRA ni JPN ni SAU ; servie par le FMI (WEO et GDD) : "
+        "/api/v1/macro/states/fiscal (R149-1)"
     ),
 }
 

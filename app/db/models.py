@@ -3639,3 +3639,58 @@ class SourceCallHour(Base):
     last_failure_at = Column(DateTime(timezone=True), nullable=True)
     last_failure_kind = Column(String, nullable=True)
     process_since = Column(DateTime(timezone=True), nullable=False)
+
+
+class ImfFiscalSeries(Base):
+    """Une série du FMI (WEO ou GDD) pour un pays : sa frontière et sa vérification.
+
+    Écrite par `scripts/refresh_imf_fiscal.py` (R149-1, lot P25), lue par
+    `/api/v1/macro/states/fiscal`. `checked_on` est la colonne que lit
+    `/health` : le JOUR DE LA VÉRIFICATION, jamais l'année servie — le WEO
+    paraît deux fois l'an, et un seuil sur la donnée mesurerait son calendrier.
+
+    `latest_actual` est l'attribut `LATEST_ACTUAL_ANNUAL_DATA` TEL QUE PUBLIÉ
+    (« 2025 », ou « FY2024/25 » pour six pays du panel), attaché par le FMI au
+    groupe (pays, indicateur) et non à la série : `null` quand le flux n'en
+    porte pas (le GDD n'en porte aucun, mesuré le 2027-01-01).
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "imf_fiscal_series"
+
+    dataset = Column(String, primary_key=True)  # weo, gdd
+    indicator = Column(String, primary_key=True)  # code FMI tel quel
+    country = Column(String, primary_key=True)  # ISO3 du FMI
+    latest_actual = Column(String, nullable=True)
+    reporting_year = Column(String, nullable=True)  # « April/March », cité
+    methodology_notes = Column(Text, nullable=True)
+    basis_of_projections = Column(Text, nullable=True)
+    government_composition = Column(Text, nullable=True)
+    debt_valuation = Column(String, nullable=True)
+    first_year = Column(Integer, nullable=True)
+    last_year = Column(Integer, nullable=True)
+    # `PUBLICATION_DATE` du jeu de données (l'édition du WEO lue).
+    edition = Column(DateTime(timezone=True), nullable=True)
+    checked_on = Column(Date, nullable=False, index=True)
+
+
+class ImfFiscalValue(Base):
+    """Une valeur annuelle du FMI. Ajout ou mise à jour, jamais de suppression.
+
+    Une ligne par (jeu, indicateur, pays, année). `captured_on` est le jour où
+    la valeur est arrivée ou a changé : relire une édition inchangée ne le
+    touche pas. Une observation sans valeur n'est jamais écrite. Le caractère
+    « estimation du FMI » n'est PAS stocké : il se déduit à la lecture de la
+    frontière de la série, qui change à chaque édition.
+    """
+
+    __tablename__ = "imf_fiscal_values"
+
+    dataset = Column(String, primary_key=True)
+    indicator = Column(String, primary_key=True)
+    country = Column(String, primary_key=True)
+    year = Column(Integer, primary_key=True)
+    value = Column(Float, nullable=False)
+    captured_on = Column(Date, nullable=False)
+    source = Column(String, nullable=False, default="imf")

@@ -211,6 +211,16 @@ TREASURY_FISCAL_BASE_URL: str = "https://api.fiscaldata.treasury.gov/services/ap
 TREASURY_FISCAL_RATE_LIMIT_PER_SEC: float = 2.0
 TREASURY_FISCAL_RATE_BURST: int = 5
 
+# --- FMI, API SDMX (budget et dette des États : WEO et GDD, P25/R149-1) -------
+#
+# Sans clé ni compte (R113, R149). XML SDMX 2.1 seulement : le JSON rend 500.
+# Le FMI interdit l'aspiration en masse : UNE requête par flux, les 40 pays du
+# panel dans la clé ; le job hebdomadaire coûte 2 appels. Budget PROPRE,
+# `IMF_SDMX_LIMITER`, au plus 1 req/s.
+IMF_SDMX_BASE_URL: str = "https://api.imf.org/external/sdmx/2.1"
+IMF_SDMX_RATE_LIMIT_PER_SEC: float = 1.0
+IMF_SDMX_RATE_BURST: int = 2
+
 # --- OFR (Office of Financial Research, R128) -------------------------------
 #
 # Sans clé ni inscription (mesure du 2026-12-28, `mesure-ofr.md`). Aucun quota
@@ -1525,6 +1535,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # valeur, qui a un an quand tout va bien (année N publiée en décembre N+1).
     # Même invariant : `min_interval_days` 5 < cadence 7 < 10.
     "worldbank_wdi": 10,
+    # FMI, budget et dette des États (R149-1, lot P25) : job HEBDOMADAIRE
+    # (`30 4 * * 2`) pour une source SEMESTRIELLE (WEO en avril et octobre) :
+    # un cron semestriel imposerait un seuil de plus de six mois, et un passage
+    # manqué resterait invisible un semestre. Le seuil porte sur le jour de la
+    # VÉRIFICATION (`imf_fiscal_series.checked_on`), jamais sur l'année servie.
+    # Même invariant que la Banque mondiale : `min_interval_days` 5 < 7 < 10.
+    "imf_fiscal": 10,
     # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
     # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
     # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :

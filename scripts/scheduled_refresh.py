@@ -117,6 +117,7 @@ from app.db.models import (
     YahooLineWatch,
 )
 from app.db.models import BisSeries
+from app.db.models import ImfFiscalSeries
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -170,6 +171,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # Banque mondiale, WDI (R131) : le jour de CAPTURE, réécrit sur chaque
     # ligne relue — jamais l'année de la valeur, qui a un an quand tout va bien.
     "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    "imf_fiscal": ImfFiscalSeries.checked_on,
     "ofr_observations": OfrObservation.checked_on,
     # Secteurs France (P30 étape 2) : la séance capturée.
     "sector_constituent_snapshot": SectorConstituentSnapshot.session_date,

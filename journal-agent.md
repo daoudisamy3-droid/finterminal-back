@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~10:30 Paris — pilote local (Sonnet) : la file complétée, R147 et R148 ajoutées, PR back #1583
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` sans réponse neuve depuis le 30/12. Dernière livrée D253-5 (back) → ligne front, mais F193 attend R119-3.
+- **File** : toutes les lignes `PRÊT` attendent Railway (R85, R119-3) ou une autre ligne (R119-4, R120 à R123, F193) ; R146 attend une installation de Daoudi. Les dettes restantes attendent une date (D296-a2, D299-2b, D310-2b). « Reste à faire » est vide.
+- **Fait** : deux lignes tirées de `docs/parallele/lots.md`, lecture seule, sans Railway : R147 (P16-3, l'inventaire des secrets par source, jamais une valeur) et R148 (P17-4, les schémas d'architecture générés depuis le code). `etat-chantiers.json` par le script, `--check` vert, 18 tests `chantiers` verts.
+- **PR** : `#1583`, CI encore en cours au moment de rendre la main (le pilote la contrôle). Aucun code dans `app/`.
+- **Au prochain réveil** : R147 (première ligne `PRÊT` prenable), puis R148.
+
 ## 2027-01-01 ~09:45 Paris — pilote local (Opus) : D253-5, le report de la dernière clôture écrit une seule fois, PR back #1582
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` sans réponse neuve. Dernière livrée D304-4 (back) → ligne front, mais F193 attend R119-3 (`universe_returns` relu : 503 `entrepot_absent`, `ENTREPOT_PRIX_DIR` non posée). R85, R119-3, D285-b, D262-b, D302-2 : Railway.

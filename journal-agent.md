@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~04:00 Paris — pilote local (Opus) : F192, la fiche d'un indice sur tout son historique, PR front #366
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1578 fusionnée à 01:11 UTC), `#1516` sans réponse neuve. Dernière livrée D311-3 (back) → ligne front : F192.
+- **Fait** : dans Marchés › Indices seulement (pas l'Aperçu), le nom d'un des douze indices ouvre sa fiche (`?indice=GSPC`) sur `/markets/indices/{symbol}`, blocs du détail d'un secteur ; base « cours de l'indice, dividendes non réinvestis » écrite sous la courbe ; VIX sans fiche, phrase dite. Route sortie de `PENDING_ROUTES` (affichées 172 → 173).
+- **Mesuré** : fixture de la vraie route (^GSPC depuis 1928, −86,19 % 1929-1932 ; ^FCHI ; ^N225 ; sans Yahoo simulé ; 422 réel sur ^VIX), recoupée au MCP de production : ^FCHI 9 356 séances, −65,29 %, identique.
+- **Vérifié** : build 0, smoke 0, 142/143 `check:*` à 0 ; `check:unit` 4 puis 3 rouges sous la charge, hors lot, 76/76 relancés seuls. `check:index-detail` déclaré (44). Non fusionnée (pilote).
+- **Au prochain réveil** : après fusion de front#366, PR back qui passe F192 `LIVRÉ` ; puis une ligne back (F193 attend R119-3, Railway).
+
 ## 2027-01-01 ~02:30 Paris — pilote local (Opus) : D311-3, pypdf relevé à 7.2.0, PR back #1578
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F191 (front) → ligne back ; D296-a2 attend le 03/01, D310-2 une semaine de comptes → D311-3.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~22:20 Paris — pilote local (Opus) : F200, réserves de pétrole et de gaz dans la fiche pays, PR front #371
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5d (back), donc une ligne front. F196 n'est toujours pas prenable : `macro_bis_credit("JP")`, relu à 20:05 UTC, range encore les deux mesures de dette publique dans `missing_measures`. F200 était prête.
+- **Fait** (dans `../depot-front`) : un bloc sous la fiche pays, même `?pays=`, une requête. L'année 2021 et la fermeture de la source (février 2026) sont écrites sous chaque chiffre. Le gaz est en milliards de m³. Un champ absent s'affiche « — » avec sa raison, jamais 0. Le 404 hors panel est dit comme une limite de couverture. Fixture produite par la vraie route (`TestClient`), `check:petroleum-gas` à 36/36, quatre tests de rendu.
+- **Vérifié** : build et smoke (107/107) en 0 ; 143 `check:*` sur 144 en 0. Le 144ᵉ, `check:unit`, a dépassé son délai sous la charge sur `commentLetters`, sans lien avec le lot ; relancé seul, il passe en 4/4. **CI de front#371 verte** (`verifier` en succès), fusion laissée au pilote.
+- **Pas fait** : le classement des 40 pays (route sans pays, optionnel), et la file back, qui se met à jour dans une PR back après la fusion de front#371.
+- **Au prochain réveil** : la PR back qui passe F200 à `LIVRÉ` si front#371 est fusionnée ; sinon une ligne back, R150 (IEX, Phase 0) ; F196 dès que le job `bis` sert la dette publique.
+
 ## 2027-01-01 ~21:40 Paris — pilote local (Sonnet) : R149-5d, pétrole et gaz des États servis figés, PR back #1600
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, tickets `#1516` et `#1586` sans réponse neuve. Alternance : aucune ligne `F…` prenable (F196 : `macro_bis_credit("JP")` nomme encore `credit_government_nominal` en absent, le job `bis` n'est pas passé ; F194/F197-F199 attendent le 06/01 ; F193 attend R119-3), donc la première ligne back `PRÊT` : R149-5d.

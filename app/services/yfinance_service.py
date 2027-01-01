@@ -767,11 +767,47 @@ class YFinanceService:
         cached = None if fresh else await self.cache.get(cache_key)
         if cached is not None:
             return cached
-        data = await self._safe_call(fetch_callable)
-        if ttl_key_of is not None:
-            ttl_key = ttl_key_of(data)
-        await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
-        return data
+
+        async def _fetch_and_store() -> Any:
+            data = await self._safe_call(fetch_callable)
+            key_for_ttl = ttl_key_of(data) if ttl_key_of is not None else ttl_key
+            await self.cache.set(cache_key, data, CACHE_TTL[key_for_ttl])
+            return data
+
+        # PERF — VOL COMMUN PAR CLÉ. Une fiche froide ouvre ses routes en
+        # parallèle, et plusieurs lisent la MÊME clé (`info:KO`, …) avant que
+        # la première n'ait écrit le cache : chacune payait sa propre lecture
+        # Yahoo, dans le même `YAHOO_LIMITER`. Une clé manquée n'a plus qu'une
+        # lecture en vol ; les suivantes l'attendent. `fresh` garde sa propre
+        # lecture : il existe pour NE PAS servir ce qu'un autre a lu.
+        if fresh:
+            return await _fetch_and_store()
+        inflight = self.__dict__.setdefault("_inflight_fetches", {})
+        loop = asyncio.get_running_loop()
+        entry = inflight.get(cache_key)
+        if entry is None or entry["task"].done() or entry["task"].get_loop() is not loop:
+            entry = {"task": loop.create_task(_fetch_and_store()), "waiters": 0}
+            inflight[cache_key] = entry
+
+            def _forget(t: asyncio.Task, key: str = cache_key, e: dict = entry) -> None:
+                if inflight.get(key) is e:
+                    inflight.pop(key, None)
+                if not t.cancelled():
+                    t.exception()  # marque l'exception comme lue
+
+            entry["task"].add_done_callback(_forget)
+        # Le DERNIER appelant annulé annule la lecture (et `_in_thread` lève
+        # alors le drapeau d'abandon, comme avant) ; tant qu'un autre attend,
+        # elle continue.
+        entry["waiters"] += 1
+        try:
+            return await asyncio.shield(entry["task"])
+        except asyncio.CancelledError:
+            if entry["waiters"] == 1:
+                entry["task"].cancel()
+            raise
+        finally:
+            entry["waiters"] -= 1
 
     def _info_fetcher(self, symbol: str) -> Callable[[], dict[str, Any]]:
         def _fetch() -> dict[str, Any]:
@@ -2282,29 +2318,46 @@ class YFinanceService:
         return payload
 
     async def _market_snapshot(
-        self, mapping: dict[str, str]
+        self, mapping: dict[str, str], *, sequential: bool = False
     ) -> dict[str, dict[str, Any] | None]:
+        """Une quote enrichie par symbole, en parallèle — ou EN FILE.
+
+        `sequential=True` est le mode du rafraîchissement de fond (PERF,
+        `app/routes/markets.py`) : un symbole à la fois, donc **une seule**
+        réservation en attente à tout instant dans `YAHOO_LIMITER`. En
+        parallèle, les 32 symboles des trois bandeaux réservent ~160 créneaux
+        d'un coup, soit ~80 s de file à 2 req/s, et toute page qui demande
+        Yahoo pendant ce temps passe DERRIÈRE. En file, elle passe entre deux.
+        """
         labels = list(mapping.keys())
-        results = await asyncio.gather(
-            *(self.get_yahoo_quote_enriched(mapping[k]) for k in labels),
-            return_exceptions=True,
-        )
+        if sequential:
+            results: list[Any] = []
+            for k in labels:
+                try:
+                    results.append(await self.get_yahoo_quote_enriched(mapping[k]))
+                except Exception as e:  # noqa: BLE001 — même contrat que gather
+                    results.append(e)
+        else:
+            results = await asyncio.gather(
+                *(self.get_yahoo_quote_enriched(mapping[k]) for k in labels),
+                return_exceptions=True,
+            )
         out: dict[str, dict[str, Any] | None] = {}
         for label, res in zip(labels, results):
             out[label] = None if isinstance(res, Exception) else res
         return out
 
-    async def get_indices_snapshot(self) -> dict[str, Any]:
+    async def get_indices_snapshot(self, *, sequential: bool = False) -> dict[str, Any]:
         """Snapshot des indices mondiaux via yfinance (parallélisé)."""
-        return await self._market_snapshot(self.YAHOO_INDICES)
+        return await self._market_snapshot(self.YAHOO_INDICES, sequential=sequential)
 
-    async def get_yfx_snapshot(self) -> dict[str, Any]:
+    async def get_yfx_snapshot(self, *, sequential: bool = False) -> dict[str, Any]:
         """Snapshot forex via yfinance."""
-        return await self._market_snapshot(self.YAHOO_FOREX)
+        return await self._market_snapshot(self.YAHOO_FOREX, sequential=sequential)
 
-    async def get_ycommodities_snapshot(self) -> dict[str, Any]:
+    async def get_ycommodities_snapshot(self, *, sequential: bool = False) -> dict[str, Any]:
         """Snapshot commodities via yfinance."""
-        return await self._market_snapshot(self.YAHOO_COMMODITIES)
+        return await self._market_snapshot(self.YAHOO_COMMODITIES, sequential=sequential)
 
     # --- Agrégat glissant (TTM), ajouté en fin de classe ---------------------
     #

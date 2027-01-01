@@ -39,47 +39,55 @@ def _has_data(snapshot: dict | None) -> bool:
     return bool(snapshot) and any(v is not None for v in snapshot.values())
 
 
-async def _resolve_snapshot(
-    request: Request,
+# PERF (« le terminal est de plus en plus lent », mesuré le 2027-01-01) —
+# RÉPONDRE TOUT DE SUITE AVEC LE DERNIER INSTANTANÉ, RAFRAÎCHIR DERRIÈRE.
+#
+# Le bandeau de la coquille lit ces trois routes sur CHAQUE page. À froid, en
+# production : `indices` 22,25 s, `forex` 16,34 s, `commodities` coupé par le
+# délai du front (20 s) — puis 0,07 à 0,13 s une fois le cache chaud. Le cache
+# vit 300 s : toutes les cinq minutes d'usage, quelqu'un repaie ~160 requêtes
+# Yahoo (32 symboles × ~5), et comme elles passent par le MÊME `YAHOO_LIMITER`
+# que le portefeuille et les fiches, ceux-ci attendent derrière. Mesuré sur la
+# page d'accueil : `/portfolio/summary` coupé à 20 s pendant que le bandeau
+# était froid, contre 0,27 s seul.
+#
+# Trois changements, aucun sur le budget (« on borne l'appelant ») :
+#   1. une copie « dernier instantané servi » vit 24 h sous sa propre clé ; à
+#      l'expiration de la clé fraîche, c'est elle qui répond, marquée
+#      `stale: true` — chaque ligne porte déjà son `price_time`, rien n'est
+#      présenté plus frais qu'il n'est ;
+#   2. le rafraîchissement part en tâche de fond, UN SYMBOLE À LA FOIS
+#      (`sequential=True`) : une seule réservation en file, les pages passent
+#      entre deux ;
+#   3. un seul calcul par famille à la fois (vol commun) : la relance du front
+#      après son délai rejoint le calcul en cours au lieu d'en lancer un second.
+# Seul le tout premier appel après 24 h sans visite paie encore le froid (D296).
+_LAST_SNAPSHOT_TTL = 24 * 3600
+_INFLIGHT: dict[str, asyncio.Task] = {}
+
+
+def _last_key(kind: str) -> str:
+    return Cache.build_key("markets", f"snapshot_last_{_SNAPSHOT_CACHE_VERSION}", kind)
+
+
+async def _compute_snapshot(
+    state: Any,
     kind: str,
     yf_method: str,
     td_method: str,
+    *,
+    sequential: bool = False,
 ) -> dict[str, Any]:
-    """Routing yfinance -> twelvedata avec cache et normalisation."""
-    cache = request.app.state.cache
-    yfsvc = getattr(request.app.state, "yfinance", None)
-    twelvedata = getattr(request.app.state, "twelvedata", None)
-
-    # `v2` (D59) : chaque entrée porte désormais `price_date`, `price_time` et
-    # `change_unavailable_reason` ; une entrée v1 servirait l'ancienne variation.
-    # `v3` (D103) : `discarded_quote` ; une entrée v2 servirait le cours du samedi.
-    # `v4` (D105) : `closes_basis`, et les lignes du change lues en barres
-    # d'une heure ; une entrée v3 servirait des ouvertures comme clôtures.
-    # `v5` (D112) : une entrée v4 servirait le cours du dimanche matin.
-    # `v6` (D115) : une entrée v5, le change du vendredi après 17:00 à New York.
-    # `v7` (D118) : `futures_contract` ; une entrée v6, deux échéances mêlées.
-    # `v8` (D120) : `change_basis` ; une entrée v7, une variation à 0 % à tort.
-    # `v9` (D126) : une entrée v8, un indice à 0 % à tort à son ouverture.
-    # `v10` (D133) : `high_low_52w_basis` ; une entrée v9 ne la porte pas.
-    # `v11` (D116) : `last_row` ; une entrée v10, le change du soir pris pour la
-    # clôture du jour.
-    # `v12` (D148) : une entrée v11, deux échéances mêlées sur un contrat mal nommé.
-    # `v13` (D149) : `futures_contract_refusal`.
-    # `v14` (D145) : une entrée v13, un indice comparé à la clôture d'avant-hier.
-    # `v15` (D209) : une entrée v14, des performances qui sautent une séance.
-    cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
-    cached = await cache.get(cache_key)
-    if cached is not None:
-        return {
-            "source": cached.get("source", "yfinance"),
-            "data": cached.get("data", {}),
-            "cached": True,
-        }
+    """Routing yfinance -> twelvedata, écrit la clé fraîche ET la dernière copie."""
+    cache = state.cache
+    yfsvc = getattr(state, "yfinance", None)
+    twelvedata = getattr(state, "twelvedata", None)
 
     async def _yf() -> dict | None:
         if yfsvc is None:
             return None
-        snap = await getattr(yfsvc, yf_method)()
+        method = getattr(yfsvc, yf_method)
+        snap = await (method(sequential=True) if sequential else method())
         return snap if _has_data(snap) else None
 
     async def _td() -> dict | None:
@@ -101,10 +109,11 @@ async def _resolve_snapshot(
     started = time.monotonic()
     source, data = await try_sources_chain(sources, kind)
     logger.info(
-        "markets/%s résolu par %s en %.0fms",
+        "markets/%s résolu par %s en %.0fms%s",
         kind,
         source,
         (time.monotonic() - started) * 1000,
+        " (fond, en file)" if sequential else "",
     )
 
     if data is None:
@@ -115,8 +124,67 @@ async def _resolve_snapshot(
         passing_refusal((entry or {}).get("futures_contract_refusal"))
         for entry in data.values()
     )
+    cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
     await cache.set(cache_key, payload, CACHE_TTL["markets_partial" if partial else "markets"])
+    await cache.set(_last_key(kind), payload, _LAST_SNAPSHOT_TTL)
     return {**payload, "cached": False}
+
+
+def _single_flight(kind: str, factory) -> asyncio.Task:
+    """La tâche en vol pour `kind`, ou une nouvelle. Jamais deux à la fois."""
+    task = _INFLIGHT.get(kind)
+    # Boucle comparée aussi : une tâche d'une boucle fermée (tests) ne se rejoint pas.
+    if task is None or task.done() or task.get_loop() is not asyncio.get_running_loop():
+        task = asyncio.ensure_future(factory())
+        _INFLIGHT[kind] = task
+
+        def _forget(t: asyncio.Task, kind: str = kind) -> None:
+            if _INFLIGHT.get(kind) is t:
+                _INFLIGHT.pop(kind, None)
+            if not t.cancelled() and t.exception() is not None:
+                logger.warning("markets/%s : rafraîchissement en échec : %s", kind, t.exception())
+
+        task.add_done_callback(_forget)
+    return task
+
+
+async def _resolve_snapshot(
+    request: Request,
+    kind: str,
+    yf_method: str,
+    td_method: str,
+) -> dict[str, Any]:
+    """Cache frais, sinon dernier instantané + rafraîchissement de fond, sinon calcul."""
+    state = request.app.state
+    cache = state.cache
+
+    cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return {
+            "source": cached.get("source", "yfinance"),
+            "data": cached.get("data", {}),
+            "cached": True,
+        }
+
+    last = await cache.get(_last_key(kind))
+    if last is not None:
+        _single_flight(
+            kind,
+            lambda: _compute_snapshot(state, kind, yf_method, td_method, sequential=True),
+        )
+        return {
+            "source": last.get("source", "yfinance"),
+            "data": last.get("data", {}),
+            "cached": True,
+            "stale": True,
+        }
+
+    task = _single_flight(
+        kind, lambda: _compute_snapshot(state, kind, yf_method, td_method)
+    )
+    # `shield` : un client qui raccroche n'annule pas le calcul des autres.
+    return await asyncio.shield(task)
 
 
 @router.get("/indices")

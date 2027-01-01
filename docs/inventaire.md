@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 194 |
-| Outils MCP (`list_tools()`) | 167 |
-| Modules de `app/services/` | 229 |
+| Routes HTTP | 196 |
+| Outils MCP (`list_tools()`) | 169 |
+| Modules de `app/services/` | 230 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
 | Tables (`app/db/models.py`) | 65 |
 | Modules sans fiche de décision (`docs/*.md`) | 39 |
@@ -34,6 +34,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/health` | GET | `app.routes.health` |
 | `/api/v1/macro/bis/credit` | GET | `app.routes.macro_bis` |
 | `/api/v1/macro/bis/policy-rates` | GET | `app.routes.macro_bis` |
+| `/api/v1/macro/cftc/positioning/{contract}/history` | GET | `app.routes.macro` |
 | `/api/v1/macro/cftc/positioning` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
@@ -76,6 +77,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/us/treasury/{dataset}` | GET | `app.routes.treasury` |
 | `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
 | `/api/v1/macro/world-bank/country/{code}` | GET | `app.routes.macro` |
+| `/api/v1/markets/commodities-performance` | GET | `app.routes.discovery` |
 | `/api/v1/markets/commodities/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
@@ -216,6 +218,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Outil | Module |
 |---|---|
 | `agenda` | `app.mcp_tools_data` |
+| `cftc_positioning_history` | `app.mcp_tools_data` |
 | `cftc_positioning` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_definitions` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_series` | `app.mcp_tools_data` |
@@ -267,6 +270,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_us_treasury_fiscal` | `app.mcp_tools_data` |
 | `macro_world_bank_compare` | `app.mcp_tools_data` |
 | `macro_world_bank_country` | `app.mcp_tools_data` |
+| `markets_commodities_performance` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_commodity_detail` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
@@ -422,6 +426,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.committee_scoring` |
 | `app.services.committee_verdicts` |
 | `app.services.commodity_detail` |
+| `app.services.commodity_performance` |
 | `app.services.compliance_override` |
 | `app.services.cot_positioning` |
 | `app.services.currency_compare` |

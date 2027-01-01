@@ -145,6 +145,37 @@ class CftcClient:
         await self.cache.set(cache_key, payload, CACHE_TTL["cftc_cot"])
         return payload
 
+    async def get_history(
+        self, key: str, today: date | None = None
+    ) -> dict[str, Any] | None:
+        """Les rapports d'un contrat sur ~3 ans. `None` si son rapport est en panne.
+
+        La requête est CELLE du positionnement complet (tous les codes du même
+        rapport) : même clé de cache, donc aucun appel de plus quand la section
+        Positionnement a déjà été lue dans les 6 h.
+        """
+        today = today or date.today()
+        contract = next(c for c in cot.CONTRACTS if c.key == key)
+        codes = [c.code for c in cot.CONTRACTS if c.report == contract.report]
+        try:
+            payload = await self._fetch_report(contract.report, codes, today)
+        except Exception as e:  # noqa: BLE001 — ce client ne lève jamais
+            logger.warning("cftc %s inattendu: %s", contract.report, type(e).__name__)
+            return None
+        if payload is None:
+            return None
+        rows = [
+            r for r in payload["rows"]
+            if r.get("cftc_contract_market_code") == contract.code
+        ]
+        return {
+            "as_of": today.isoformat(),
+            "dataset": cot.DATASETS[contract.report],
+            "dataset_last_modified": payload.get("dataset_last_modified"),
+            "truncated": bool(payload.get("truncated")),
+            **cot.build_contract_history(contract, rows, today),
+        }
+
     async def get_positioning(
         self, keys: list[str] | None = None, today: date | None = None
     ) -> dict[str, Any] | None:

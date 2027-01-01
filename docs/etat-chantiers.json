@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 682 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 728 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 683 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 729 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 15:43 UTC", "valeur": 1 }
   ],
@@ -859,7 +859,7 @@
     { "ref": "R149-5a", "type": "lot", "titre": "P25-5a — terres arables, rentes des ressources et eau des États", "etat": "LIVRÉ", "pr": "#1595", "note": "Terres cultivables, rentes des ressources (dont le pétrole) et eau pour les 40 plus grandes économies, chaque chiffre marqué « figé » quand la source ne le met plus à jour (rentes 2021, eau 2022). Arrive au passage du job du 6 janvier ; l'écran est F198." },
     { "ref": "R149-5b", "type": "lot", "titre": "P25-5b — réserves de charbon des États (EIA)", "etat": "LIVRÉ", "pr": "#1596", "note": "Les réserves de charbon de chaque pays, avec l'année depuis laquelle la source ne les a plus changées (2014 en médiane, 2008 pour le Canada). Arrive au passage du job du 6 janvier ; l'écran est F199." },
     { "ref": "R149-5c", "type": "lot", "titre": "P25-5c — réserves prouvées de pétrole et de gaz : trouver une source libre", "etat": "LIVRÉ", "pr": "#1598", "note": "Une source gratuite existe pour les réserves de pétrole et de gaz (34 à 35 pays sur 40), mais la CIA l'a fermée en février 2026 : tous les chiffres datent de 2021. La suite les servira comme une photo figée, datée." },
-    { "ref": "R149-5d", "type": "lot", "titre": "P25-5d — réserves de pétrole et de gaz des États : la photo de 2021, servie figée", "etat": "PRÊT", "pr": "", "note": "Servir ces chiffres de 2021 comme une photo datée, sans mise à jour automatique." },
+    { "ref": "R149-5d", "type": "lot", "titre": "P25-5d — réserves de pétrole et de gaz des États : la photo de 2021, servie figée", "etat": "LIVRÉ", "pr": "#1600", "note": "Les réserves de pétrole et de gaz de 40 pays sont servies, chacune avec son année (2021 pour toutes : la source, la CIA, a fermé en février 2026). Rien ne se rafraîchit." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
@@ -1122,6 +1122,7 @@
     { "ref": "F197", "type": "lot", "titre": "Front : Macro › Pays, la dette de l'État en détail", "etat": "PRÊT", "pr": "", "note": "Qui détient la dette d'un pays, en quelle monnaie, à quelle échéance, et ce qu'il doit à l'étranger, chaque trimestre. Après le passage du job du 6 janvier." },
     { "ref": "F198", "type": "lot", "titre": "Front : Macro › Pays, terres, rentes des ressources et eau, avec leur âge", "etat": "PRÊT", "pr": "", "note": "Terres cultivables, ce que rapportent les ressources et l'état de l'eau d'un pays, l'année de chaque chiffre écrite en clair. Après le passage du job du 6 janvier." },
     { "ref": "F199", "type": "lot", "titre": "Front : Macro › Pays, réserves de charbon, avec l'année où elles ont cessé de bouger", "etat": "PRÊT", "pr": "", "note": "Les réserves de charbon d'un pays, et depuis quand le chiffre n'a plus bougé, écrit en clair. Après le passage du job du 6 janvier." },
+    { "ref": "F200", "type": "lot", "titre": "Front : Macro › Pays, réserves de pétrole et de gaz, photo de 2021", "etat": "PRÊT", "pr": "", "note": "Les réserves de pétrole et de gaz d'un pays, avec l'année 2021 et la fermeture de la source écrites à côté du chiffre." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

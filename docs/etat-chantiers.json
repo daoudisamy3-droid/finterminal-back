@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 670 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 671 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 710 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 31/12/2026 12:55 UTC", "valeur": 1 }
@@ -846,7 +846,7 @@
     { "ref": "R144", "type": "lot", "titre": "P3-4 — les sept routes sans écran ni décision écrite", "etat": "LIVRÉ", "pr": "ticket #1557", "note": "Tu as répondu le 31/12 : un écran pour les ratios charia, la fiche d'un indice puis le classement de l'univers (F191 à F193) ; « Claude seul » pour les quatre autres (F190)." },
     { "ref": "R145", "type": "lot", "titre": "P2-2 — Trivy sur l'image du serveur", "etat": "LIVRÉ", "pr": "#1559", "note": "Un second outil de sécurité retrouve les mêmes failles connues que R141, aucune nouvelle qui compte. Bonne nouvelle : une installation neuve du serveur n'a plus la faille du lecteur de PDF signalée au ticket #1551." },
     { "ref": "R146", "type": "lot", "titre": "P2-3 — OWASP ZAP passif sur une copie locale du serveur", "etat": "BLOQUÉ", "pr": "", "note": "Ni Java ni Docker sur le poste du pilote : il faut installer l'outil de contrôle (winget install --id ZAP.ZAP), puis la ligne repasse prête." },
-    { "ref": "R147", "type": "lot", "titre": "P16-3 — l'inventaire des secrets par source", "etat": "PRÊT", "pr": "", "note": "Le dépôt liste chaque clé que le serveur lit, qui la lit et ce qui se passe si elle manque, sans jamais écrire une valeur." },
+    { "ref": "R147", "type": "lot", "titre": "P16-3 — l'inventaire des secrets par source", "etat": "LIVRÉ", "pr": "#1584", "note": "36 réglages repérés dans le code, dont 14 vrais secrets ; pour chacun, qui le lit et ce qui se passe s'il manque, sans jamais écrire une valeur. Reste à constater sur Railway où chacun est posé." },
     { "ref": "R148", "type": "lot", "titre": "P17-4 — les schémas d'architecture en trois niveaux", "etat": "PRÊT", "pr": "", "note": "Trois schémas du terminal (vue d'ensemble, services, composants), générés depuis le code et contrôlés par un test." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },

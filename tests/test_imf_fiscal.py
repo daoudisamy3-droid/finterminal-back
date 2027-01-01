@@ -1,8 +1,10 @@
-"""R149-1 et R149-2 / P25 — FMI, budget, dette, réserves et or des États.
+"""R149-1, R149-2 et R149-3 / P25 — FMI, budget, dette, réserves, or et
+dépenses par fonction des États.
 
 Hors réseau. Les réponses sont de VRAIES réponses du FMI enregistrées le
 2027-01-01, réduites par la clé de la requête (WEO : France, Inde, Bangladesh ;
-GDD : France, Japon ; IL : États-Unis, Allemagne, Israël, Iran) —
+GDD : France, Japon ; IL : États-Unis, Allemagne, Israël, Iran ; COFOG :
+France, Afrique du Sud, Inde) —
 `tests/fixtures/imf_fiscal/`. La base est un vrai
 moteur SQLite.
 """
@@ -21,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.config import FRESHNESS_MAX_AGE_DAYS
 from app.db import database as db_module
 from app.db.database import Base
-from app.db.models import ImfFiscalBreak, ImfFiscalSeries, ImfFiscalValue
+from app.db.models import ImfFiscalBreak, ImfFiscalFlag, ImfFiscalSeries, ImfFiscalValue
 from app.routes import imf_fiscal as route
 from app.services import imf_fiscal as imf
 from app.services.scheduled_refresh import JOBS, max_interval_between_runs
@@ -36,8 +38,10 @@ FIXTURES = {
     imf.DATASET_WEO: "weo_FRA_IND_BGD.xml",
     imf.DATASET_GDD: "gdd_FRA_JPN.xml",
     imf.DATASET_IL: "il_USA_DEU_ISR_IRN.xml",
+    imf.DATASET_COFOG: "cofog_FRA_ZAF_IND.xml",
 }
 IL_SERIES = 16  # 4 clés × 4 pays
+COFOG_SERIES = 22  # 11 codes × France et Afrique du Sud ; l'Inde est servie VIDE
 
 
 def _parse(name: str, dataset: str):
@@ -75,9 +79,10 @@ def _run(factory, read, today=TODAY, monkeypatch=None) -> int:
 
 @pytest.fixture(autouse=True)
 def _small_floors(monkeypatch):
-    # Les fixtures portent 3, 2 et 4 pays : les planchers de production
-    # (200, 55, 140) sont testés à part, sur leur propre refus.
-    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 10, imf.DATASET_GDD: 3, imf.DATASET_IL: 12})
+    # Les fixtures portent 3, 2, 4 et 3 pays : les planchers de production
+    # (200, 55, 140, 270) sont testés à part, sur leur propre refus.
+    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 10, imf.DATASET_GDD: 3, imf.DATASET_IL: 12,
+                                            imf.DATASET_COFOG: 20})
 
 
 # --- La frontière observé / estimation ---------------------------------------
@@ -165,7 +170,7 @@ def _count(factory, model) -> int:
 def test_the_job_writes_series_and_values_then_a_rerun_rewrites_nothing():
     factory = _factory()
     assert _run(factory, _reader()) == job.EXIT_OK
-    assert _count(factory, ImfFiscalSeries) == 20 + IL_SERIES
+    assert _count(factory, ImfFiscalSeries) == 20 + IL_SERIES + COFOG_SERIES
     first = _count(factory, ImfFiscalValue)
     assert first == sum(len(s.values) for d, n in FIXTURES.items() for s in _parse(n, d)[1])
     assert _run(factory, _reader(), today=date(2027, 1, 8)) == job.EXIT_OK
@@ -212,8 +217,9 @@ def test_a_dead_or_truncated_flow_writes_nothing_for_it_and_exits_1(monkeypatch)
 
     code = _run(factory, _reader({"weo": httpx.ConnectError("refusé")}))
     assert code == job.EXIT_FAILED
-    assert _count(factory, ImfFiscalSeries) == 4 + IL_SERIES  # le GDD et IL, pas le WEO
-    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55, imf.DATASET_IL: 140})
+    assert _count(factory, ImfFiscalSeries) == 4 + IL_SERIES + COFOG_SERIES  # tout sauf le WEO
+    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55, imf.DATASET_IL: 140,
+                                            imf.DATASET_COFOG: 270})
     factory = _factory()
     assert _run(factory, _reader()) == job.EXIT_FAILED
     assert _count(factory, ImfFiscalSeries) == 0
@@ -479,4 +485,144 @@ def test_the_reserves_mcp_tool_relays_to_one_route_or_the_other(monkeypatch):
         ("/api/v1/macro/states/reserves/CHN", None),
         ("/api/v1/macro/states/reserves", {"year": 2020}),
         ("/api/v1/macro/states/reserves", None),
+    ]
+
+
+# --- R149-3 : dépenses par fonction (flux GFS COFOG) --------------------------
+
+
+def test_cofog_is_one_request_for_ten_functions_and_their_total():
+    url = imf.flow_url(imf.DATASET_COFOG)
+    assert "IMF.STA,GFS_COFOG" in url and "+".join(imf.PANEL) in url
+    # Six dimensions : une clé de cinq rend un jeu VIDE en 200 (mesuré).
+    assert url.endswith(".S13.G2MF.GF01_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T"
+                        "+GF09_T+GF10_T+TOTOUT_T.POGDP_PT.A")
+
+
+def test_cofog_reads_values_and_the_published_marking_of_each_year():
+    edition, series = _parse("cofog_FRA_ZAF_IND.xml", imf.DATASET_COFOG)
+    assert edition.date() == date(2027, 1, 1)
+    assert len(series) == COFOG_SERIES
+    # L'Inde est servie, mais sans une seule valeur : aucune série n'est gardée.
+    assert {s.country for s in series} == {"FRA", "ZAF"}
+    by = {(s.country, s.indicator): s for s in series}
+    assert by[("FRA", "GF10_T")].values[2023] == pytest.approx(23.2468, abs=1e-4)
+    # Marquage tel que publié : « P » sur toute la France, « A » puis « P » en Afrique du Sud.
+    assert {f for s in series if s.country == "FRA" for f in s.flags.values()} == {("P", "AC")}
+    assert by[("ZAF", "TOTOUT_T")].flags[2022] == ("A", "AC")
+    assert by[("ZAF", "TOTOUT_T")].flags[2023] == ("P", "AC")
+    assert {s.latest_actual for s in series} == {None}  # aucune frontière
+
+
+def test_the_sum_of_ten_functions_is_served_only_when_all_ten_are():
+    """Afrique du Sud 2006 : la défense manque. Une somme de neuf passerait pour un total."""
+    _, series = _parse("cofog_FRA_ZAF_IND.xml", imf.DATASET_COFOG)
+    by = {(s.country, s.indicator): s for s in series}
+
+    def year(country, y):
+        return imf.spending_year({k: by[(country, k)].values.get(y) for k in imf.SPENDING_INDICATORS
+                                  if by[(country, k)].values.get(y) is not None})
+
+    zaf_2006 = year("ZAF", 2006)
+    assert zaf_2006["functions"]["GF02_T"] is None
+    assert zaf_2006["sum_of_functions"] is None and zaf_2006["gap_sum_minus_total"] is None
+    assert zaf_2006["sum_matches_total"] is None
+    assert zaf_2006["total_outlays"] == pytest.approx(30.5657, abs=1e-4)
+    # La somme recompose le total du même flux, à l'arrondi près…
+    fra = year("FRA", 2023)
+    assert fra["sum_matches_total"] is True and fra["gap_sum_minus_total"] == 0.0
+    assert str(fra["gap_sum_minus_total"]) == "0.0"  # jamais « -0.0 »
+    # … sauf quand elle ne le recompose pas : l'écart est servi, jamais corrigé.
+    zaf_1996 = year("ZAF", 1996)
+    assert zaf_1996["gap_sum_minus_total"] == pytest.approx(-2.9253, abs=1e-4)
+    assert zaf_1996["sum_matches_total"] is False
+    assert zaf_1996["total_outlays"] == pytest.approx(33.2061, abs=1e-4)
+
+
+def test_the_job_writes_the_marking_and_rewrites_it_on_each_read():
+    factory = _loaded()
+    flags = _count(factory, ImfFiscalFlag)
+    assert flags == sum(len(s.values) for s in _parse("cofog_FRA_ZAF_IND.xml", imf.DATASET_COFOG)[1]) == 628
+    assert _run(factory, _reader(), today=date(2027, 1, 8)) == job.EXIT_OK
+    assert _count(factory, ImfFiscalFlag) == flags
+
+
+def test_a_country_serves_its_spending_year_by_year(monkeypatch):
+    r = _get(monkeypatch, _loaded(), "/api/v1/macro/states/spending/zaf")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "imf"
+    data = body["data"]
+    assert data["country"] == "ZAF" and data["stale"] is False and data["unit"] == "percent_of_gdp"
+    assert data["estimate"] is None and data["estimate_reason"] == "not_marked_by_source"
+    assert data["attribution"] == imf.ATTRIBUTION_SPENDING
+    assert data["labels"]["GF07_T"] == "Santé"
+    points = {p["year"]: p for p in data["points"]}
+    assert min(points) == 1996 and max(points) == 2024
+    assert points[2022]["nature_of_data"] == "A" and points[2023]["nature_of_data"] == "P"
+    assert points[2022]["recording_basis"] == "AC"
+    assert points[2022]["sum_matches_total"] is True
+    assert points[2006]["sum_of_functions"] is None
+    assert points[1996]["sum_matches_total"] is False
+    assert len(r.content) < 60_000  # critère C5
+
+
+def test_a_country_without_a_single_value_names_each_absence(monkeypatch):
+    data = _get(monkeypatch, _loaded(), "/api/v1/macro/states/spending/IND").json()["data"]
+    assert data["points"] == []
+    assert {i["absent_reason"] for i in data["indicators"]} == {"not_published_by_source"}
+    assert len(data["indicators"]) == 11
+
+
+def test_spending_compare_defaults_to_the_most_common_last_year(monkeypatch):
+    data = _get(monkeypatch, _loaded(), "/api/v1/macro/states/spending").json()["data"]
+    # France 2023, Afrique du Sud 2024 : égalité, la plus récente l'emporte.
+    assert data["year"] == 2024 and data["year_rule"]
+    assert {c["country"]: c for c in data["countries"]}["FRA"]["last_year_published"] == 2023
+    past = _get(monkeypatch, _loaded(), "/api/v1/macro/states/spending", year=2022).json()["data"]
+    assert past["year_rule"] is None and past["countries_with_value"] == 2
+    rows = {c["country"]: c for c in past["countries"]}
+    assert len(rows) == 40
+    assert rows["FRA"]["functions"]["GF10_T"] == pytest.approx(23.8143, abs=1e-4)
+    assert rows["FRA"]["nature_of_data"] == "P"
+    assert rows["IND"]["absent_reason"] == "not_published_by_source"
+    assert rows["IND"]["total_outlays"] is None and rows["IND"]["sum_of_functions"] is None
+    assert rows["IND"]["last_year_published"] is None
+
+
+def test_spending_empty_unreachable_and_outside_the_panel(monkeypatch):
+    assert _get(monkeypatch, _factory(), "/api/v1/macro/states/spending/FRA").json()[
+        "unavailable_reason"] == "no_rows"
+    assert _get(monkeypatch, None, "/api/v1/macro/states/spending").json()[
+        "unavailable_reason"] == "store_unreachable"
+    assert _get(monkeypatch, _factory(), "/api/v1/macro/states/spending/PRT").status_code == 404
+
+
+def test_the_fiscal_routes_do_not_leak_the_spending(monkeypatch):
+    fra = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal/FRA").json()["data"]
+    assert {s["dataset"] for s in fra["series"]} == {"weo", "gdd"}
+    # L'Afrique du Sud n'a que des séries COFOG dans les fixtures.
+    assert _get(monkeypatch, _loaded(), "/api/v1/macro/states/reserves/ZAF").json()[
+        "unavailable_reason"] == "no_rows"
+
+
+def test_the_spending_mcp_tool_relays_to_one_route_or_the_other(monkeypatch):
+    from app import mcp_tools_data
+    from app.mcp_server import build_server
+
+    seen = []
+
+    async def fake_relay(path, params=None, **kwargs):
+        seen.append((path, params))
+        return {"source": "imf", "data": {}}
+
+    monkeypatch.setattr(mcp_tools_data, "relay_get", fake_relay)
+    server = build_server()
+    asyncio.run(server.call_tool("macro_states_spending", {"country": "ZAF"}))
+    asyncio.run(server.call_tool("macro_states_spending", {"year": 2022}))
+    asyncio.run(server.call_tool("macro_states_spending", {}))
+    assert seen == [
+        ("/api/v1/macro/states/spending/ZAF", None),
+        ("/api/v1/macro/states/spending", {"year": 2022}),
+        ("/api/v1/macro/states/spending", None),
     ]

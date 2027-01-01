@@ -32,6 +32,15 @@ tranchent. Le GDD ne porte AUCUN attribut : ses années ne sont pas marquées.
   lues dans `ImfSeries.breaks`. Une série IL se range sous la clé
   `<indicateur>.<unité>` : les réserves totales existent en deux unités.
 
+- **GFS COFOG** (`IMF.STA,GFS_COFOG`, R149-3) : dépenses des administrations
+  publiques par fonction (dix fonctions) et leur total (`TOTOUT_T`), en % du
+  PIB. Mesure : `docs/phase0/etats-cofog.md`. **Le flux sert son propre
+  total** (R149 l'avait cru absent) : la somme des dix fonctions l'égale à
+  0,05 pt près pour 746 couples (pays, année) sur 760. Chaque observation
+  porte `NATURE_OF_DATA` (texte libre, aucune liste de codes publiée : « A »,
+  « P »… servis tels quels) et `BASES_OF_RECORDING_CASH_NON_CASH` (« AC »,
+  « CA »), lus dans `ImfSeries.flags`. Aucune frontière d'estimation.
+
 Conditions : données du FMI, citation demandée (`SUGGESTED_CITATION` du jeu),
 d'où `ATTRIBUTION`, servie avec chaque réponse.
 """
@@ -57,6 +66,10 @@ ATTRIBUTION = (
 )
 #: `SUGGESTED_CITATION` du jeu IL, lue le 2027-01-01.
 ATTRIBUTION_RESERVES = "Source : FMI — International Liquidity (IL), data.imf.org"
+#: `SUGGESTED_CITATION` du jeu GFS_COFOG, lue le 2027-01-01.
+ATTRIBUTION_SPENDING = (
+    "Source : FMI — GFS, dépenses des administrations par fonction (COFOG), data.imf.org"
+)
 USER_AGENT = "FinTerminal/1.0 (+api.imf.org SDMX reader)"
 TIMEOUT_SECONDS = 120.0
 #: R113 : seul ce type rend 200 ; le JSON rend 500.
@@ -67,8 +80,10 @@ IMF_SDMX_LIMITER = RateLimiter(IMF_SDMX_RATE_LIMIT_PER_SEC, capacity=IMF_SDMX_RA
 DATASET_WEO = "weo"
 DATASET_GDD = "gdd"
 DATASET_IL = "il"
+DATASET_COFOG = "cofog"
 FLOWS: dict[str, str] = {
     DATASET_WEO: "IMF.RES,WEO", DATASET_GDD: "IMF.FAD,GDD", DATASET_IL: "IMF.STA,IL",
+    DATASET_COFOG: "IMF.STA,GFS_COFOG",
 }
 #: Les deux jeux du budget et de la dette, lus par `/macro/states/fiscal`.
 FISCAL_DATASETS: tuple[str, ...] = (DATASET_WEO, DATASET_GDD)
@@ -93,6 +108,28 @@ RESERVE_INDICATORS: dict[str, tuple[str, str]] = {
     "TRGMV_REVS.XDR": ("xdr", "Réserves totales or compris"),
     "TRGMV_REVS.USD": ("usd", "Réserves totales or compris"),
 }
+#: COFOG : code FMI → libellé. Les dix fonctions (divisions de la COFOG), en
+#: % du PIB, administrations publiques (`S13`).
+SPENDING_FUNCTIONS: dict[str, str] = {
+    "GF01_T": "Services généraux des administrations publiques",
+    "GF02_T": "Défense",
+    "GF03_T": "Ordre et sécurité publics",
+    "GF04_T": "Affaires économiques",
+    "GF05_T": "Protection de l'environnement",
+    "GF06_T": "Logement et équipements collectifs",
+    "GF07_T": "Santé",
+    "GF08_T": "Loisirs, culture et culte",
+    "GF09_T": "Enseignement",
+    "GF10_T": "Protection sociale",
+}
+#: Le total du même flux (« Total outlays »).
+SPENDING_TOTAL = "TOTOUT_T"
+SPENDING_INDICATORS: dict[str, str] = {
+    **SPENDING_FUNCTIONS, SPENDING_TOTAL: "Dépenses totales des administrations publiques",
+}
+#: Écart somme − total sous lequel les deux se recoupent (arrondi du FMI) :
+#: 746 couples sur 760 y tombent, mesuré le 2027-01-01.
+SPENDING_GAP_TOLERANCE = 0.05
 #: Une once fine en tonnes métriques.
 TONNES_PER_TROY_OUNCE = 31.1034768e-6
 #: Code SDMX d'une rupture de série (liste CL_OBS_STATUS).
@@ -139,6 +176,9 @@ class ImfSeries:
     values: dict[int, float] = field(default_factory=dict)
     #: Années marquées `STATUS="B"` (rupture de série) par la source.
     breaks: list[int] = field(default_factory=list)
+    #: COFOG seulement : {année: (NATURE_OF_DATA, BASES_OF_RECORDING_CASH_NON_CASH)},
+    #: tels que publiés, pour chaque année qui porte une valeur.
+    flags: dict[int, tuple[str | None, str | None]] = field(default_factory=dict)
 
 
 @dataclass
@@ -221,12 +261,18 @@ def parse(content: bytes, dataset: str) -> tuple[datetime | None, list[ImfSeries
                 key = (el.get("COUNTRY", ""), f"{el.get('INDICATOR', '')}.{el.get('UNIT', '')}")
                 if key[1] not in RESERVE_INDICATORS:
                     continue
+            elif dataset == DATASET_COFOG:
+                key = (el.get("COUNTRY", ""), el.get("INDICATOR", ""))
+                # La clé de la requête fixe l'unité ; on refuse d'en lire une autre.
+                if key[1] not in SPENDING_INDICATORS or el.get("TYPE_OF_TRANSFORMATION") != "POGDP_PT":
+                    continue
             else:
                 key = (el.get("COUNTRY", ""), el.get("INDICATOR", ""))
                 if key[1] not in INDICATORS or INDICATORS[key[1]][0] != dataset:
                     continue
             values: dict[int, float] = {}
             breaks: list[int] = []
+            flags: dict[int, tuple[str | None, str | None]] = {}
             for obs in el:
                 if _local(obs.tag) != "Obs":
                     continue
@@ -239,9 +285,14 @@ def parse(content: bytes, dataset: str) -> tuple[datetime | None, list[ImfSeries
                     raise ImfFormatError(f"{dataset} : valeur non numérique {raw!r}") from exc
                 if obs.get("STATUS") == STATUS_BREAK:
                     breaks.append(int(period[:4]))
+                if dataset == DATASET_COFOG:
+                    flags[int(period[:4])] = (
+                        obs.get("NATURE_OF_DATA") or None,
+                        obs.get("BASES_OF_RECORDING_CASH_NON_CASH") or None,
+                    )
             if values:
                 series[key] = ImfSeries(dataset=dataset, indicator=key[1], country=key[0],
-                                        values=values, breaks=sorted(breaks))
+                                        values=values, breaks=sorted(breaks), flags=flags)
     for key, s in series.items():
         g = groups.get(key, {})
         s.latest_actual = g.get("LATEST_ACTUAL_ANNUAL_DATA") or None
@@ -259,6 +310,11 @@ def flow_url(dataset: str) -> str:
         # la valeur de l'or n'existe qu'en DTS, les réserves totales en DTS et USD.
         codes = "+".join(dict.fromkeys(k.split(".")[0] for k in RESERVE_INDICATORS))
         return f"{IMF_SDMX_BASE_URL}/data/{FLOWS[dataset]}/{'+'.join(PANEL)}.{codes}..A"
+    if dataset == DATASET_COFOG:
+        # COUNTRY.SECTOR.GFS_GRP.INDICATOR.TYPE_OF_TRANSFORMATION.FREQUENCY :
+        # administrations publiques, dépenses par fonction, % du PIB.
+        codes = "+".join(SPENDING_INDICATORS)
+        return f"{IMF_SDMX_BASE_URL}/data/{FLOWS[dataset]}/{'+'.join(PANEL)}.S13.G2MF.{codes}.POGDP_PT.A"
     codes = "+".join(c for c, (d, _) in INDICATORS.items() if d == dataset)
     return f"{IMF_SDMX_BASE_URL}/data/{FLOWS[dataset]}/{'+'.join(PANEL)}.{codes}.A"
 
@@ -291,6 +347,28 @@ def reserves_year(values: dict[str, float | None]) -> dict[str, Any]:
             round(price_xdr * usd_per_xdr, 2)
             if price_xdr is not None and usd_per_xdr is not None else None
         ),
+    }
+
+
+def spending_year(values: dict[str, float]) -> dict[str, Any]:
+    """Une année de dépenses d'un pays : les dix fonctions, leur somme, le total.
+
+    La somme n'existe que si les DIX fonctions sont servies : une somme
+    partielle passerait pour un total (Afrique du Sud : la défense manque deux
+    années). L'écart somme − total est servi tel quel, jamais corrigé.
+    """
+    functions = {code: values.get(code) for code in SPENDING_FUNCTIONS}
+    parts = list(functions.values())
+    total = values.get(SPENDING_TOTAL)
+    summed = round(sum(parts), 4) if all(v is not None for v in parts) else None  # type: ignore[arg-type]
+    # `+ 0.0` : un écart arrondi à zéro par le bas s'écrirait « -0.0 ».
+    gap = round(summed - total, 4) + 0.0 if summed is not None and total is not None else None
+    return {
+        "functions": functions,
+        "total_outlays": total,
+        "sum_of_functions": summed,
+        "gap_sum_minus_total": gap,
+        "sum_matches_total": abs(gap) < SPENDING_GAP_TOLERANCE if gap is not None else None,
     }
 
 

@@ -5,11 +5,11 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 190 |
-| Outils MCP (`list_tools()`) | 165 |
+| Routes HTTP | 192 |
+| Outils MCP (`list_tools()`) | 166 |
 | Modules de `app/services/` | 228 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 62 |
+| Tables (`app/db/models.py`) | 63 |
 | Modules sans fiche de décision (`docs/*.md`) | 37 |
 
 ## Routes HTTP
@@ -57,6 +57,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/states/fiscal` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/reserves/{country}` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/reserves` | GET | `app.routes.imf_fiscal` |
+| `/api/v1/macro/states/spending/{country}` | GET | `app.routes.imf_fiscal` |
+| `/api/v1/macro/states/spending` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/us/calendar` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/curve` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/dashboard` | GET | `app.routes.macro` |
@@ -249,6 +251,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_regime_stress` | `app.mcp_tools_data` |
 | `macro_states_fiscal` | `app.mcp_tools_data` |
 | `macro_states_reserves` | `app.mcp_tools_data` |
+| `macro_states_spending` | `app.mcp_tools_data` |
 | `macro_us_curve` | `app.mcp_tools_data` |
 | `macro_us_dashboard` | `app.mcp_tools_data` |
 | `macro_us_extended` | `app.mcp_tools_data` |
@@ -682,6 +685,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |
 | `imf_fiscal_breaks` | `ImfFiscalBreak` |
+| `imf_fiscal_flags` | `ImfFiscalFlag` |
 | `imf_fiscal_series` | `ImfFiscalSeries` |
 | `imf_fiscal_values` | `ImfFiscalValue` |
 | `insider_form345_lines` | `InsiderForm345Line` |
@@ -716,7 +720,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
-| `app.routes.imf_fiscal` | `docs/phase0/etats-reserves-or.md` |
+| `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.bis` | — |
@@ -734,7 +738,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |
-| `app.services.imf_fiscal` | `docs/phase0/etats-budget-dette.md`, `docs/phase0/etats-frontiere-estimation.md`, `docs/phase0/etats-reserves-or.md` |
+| `app.services.imf_fiscal` | `docs/phase0/etats-budget-dette.md`, `docs/phase0/etats-cofog.md`, `docs/phase0/etats-frontiere-estimation.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |

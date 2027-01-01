@@ -7,7 +7,10 @@
   pays, une année ;
 - `GET /api/v1/macro/states/reserves/{country}` et `/reserves?year=…` (R149-2) :
   or en onces et en tonnes, sa valeur en DTS, réserves totales en DTS et en
-  dollars, part de l'or, change et cours implicites du FMI, ruptures de série.
+  dollars, part de l'or, change et cours implicites du FMI, ruptures de série ;
+- `GET /api/v1/macro/states/spending/{country}` et `/spending?year=…` (R149-3) :
+  dépenses par fonction (COFOG), leur total, la somme des dix et l'écart,
+  le marquage publié de chaque année.
 
 La route LIT les tables écrites par le job hebdomadaire `imf_fiscal`
 (`scripts/refresh_imf_fiscal.py`) ; elle n'appelle jamais le FMI.
@@ -34,7 +37,7 @@ from sqlalchemy import select
 
 from app.config import FRESHNESS_MAX_AGE_DAYS
 from app.db import database as db_module
-from app.db.models import ImfFiscalBreak, ImfFiscalSeries, ImfFiscalValue
+from app.db.models import ImfFiscalBreak, ImfFiscalFlag, ImfFiscalSeries, ImfFiscalValue
 from app.services import imf_fiscal as imf
 
 logger = logging.getLogger(__name__)
@@ -397,6 +400,182 @@ async def state_reserves_compare(
                 "totales parmi les 40 pays. Calculée à la lecture, jamais écrite en dur."
             ),
             **_reserves_head(series),
+            "countries_with_value": len(by_country),
+            "countries": countries,
+        },
+    }
+
+
+# --- Dépenses par fonction (R149-3, flux GFS COFOG) ---------------------------
+
+SPENDING_RULE = (
+    "Dix fonctions de la COFOG et leur total (`TOTOUT_T`), du MÊME flux du FMI, "
+    "en % du PIB, administrations publiques. `sum_of_functions` n'existe que si "
+    "les dix sont servies (jamais une somme partielle) ; `gap_sum_minus_total` "
+    "est servi tel quel, jamais corrigé : 746 couples sur 760 sous 0,05 pt "
+    "(docs/phase0/etats-cofog.md). Les dépenses du WEO (`macro_states_fiscal`, "
+    "GGX_NGDP) sont un autre total : écart médian 0,36 pt, 8,98 pt pour "
+    "l'Afrique du Sud en 2022 — jamais sur le même graphique."
+)
+FLAGS_RULE = (
+    "`nature_of_data` et `recording_basis` sont les attributs NATURE_OF_DATA et "
+    "BASES_OF_RECORDING_CASH_NON_CASH du FMI, servis TELS QUELS : le FMI décrit "
+    "le premier comme « actual, budget, forecast, provisional, revised » mais ne "
+    "publie aucune liste de codes, et « P » couvre toutes les années de certains "
+    "pays. « AC » / « CA » : comptabilité d'exercice ou de caisse, selon la "
+    "définition de l'attribut ; deux bases ne se comparent pas sans le dire."
+)
+#: COFOG ne publie aucune frontière d'estimation (mesuré le 2027-01-01).
+SPENDING_ESTIMATE = "not_marked_by_source"
+
+
+async def _spending_rows(session: Any, column: str, value: Any) -> tuple[list[Any], list[Any]]:
+    """Valeurs et marquages COFOG filtrés sur une colonne (`country` ou `year`)."""
+    values = (await session.execute(
+        select(ImfFiscalValue.country, ImfFiscalValue.indicator, ImfFiscalValue.year, ImfFiscalValue.value)
+        .where(ImfFiscalValue.dataset == imf.DATASET_COFOG, getattr(ImfFiscalValue, column) == value)
+    )).all()
+    flags = (await session.execute(
+        select(ImfFiscalFlag.country, ImfFiscalFlag.indicator, ImfFiscalFlag.year,
+               ImfFiscalFlag.nature_of_data, ImfFiscalFlag.recording_basis)
+        .where(ImfFiscalFlag.dataset == imf.DATASET_COFOG, getattr(ImfFiscalFlag, column) == value)
+    )).all()
+    return values, flags
+
+
+def _flag_summary(flags: list[tuple[str | None, str | None]]) -> dict[str, Any]:
+    """Le marquage d'une année : une valeur si toutes ses séries s'accordent, sinon la liste."""
+    natures = sorted({n for n, _ in flags if n is not None})
+    bases = sorted({b for _, b in flags if b is not None})
+    return {
+        "nature_of_data": natures[0] if len(natures) == 1 else (natures or None),
+        "recording_basis": bases[0] if len(bases) == 1 else (bases or None),
+    }
+
+
+def _spending_point(values: dict[str, float], flags: list[tuple[str | None, str | None]]) -> dict[str, Any]:
+    return {**imf.spending_year(values), **_flag_summary(flags)}
+
+
+def _spending_head(series: list[ImfFiscalSeries]) -> dict[str, Any]:
+    editions = [s.edition for s in series if s.edition]
+    return {
+        "served_from": "database",
+        "attribution": imf.ATTRIBUTION_SPENDING,
+        "unit": imf.UNIT,
+        "estimate": None,
+        "estimate_reason": SPENDING_ESTIMATE,
+        "rule": SPENDING_RULE,
+        "flags_rule": FLAGS_RULE,
+        "labels": imf.SPENDING_INDICATORS,
+        "edition": max(editions).isoformat() if editions else None,
+        **_freshness(max(s.checked_on for s in series), today_utc()),
+    }
+
+
+@router.get("/spending/{country}")
+async def state_spending_country(
+    country: Annotated[str, Path(pattern=r"^[A-Za-z]{3}$", description="Code ISO à trois lettres.")],
+) -> dict[str, Any]:
+    """Dépenses d'un État du panel par fonction (COFOG), tout l'historique servi."""
+    code = country.upper()
+    if code not in imf.PANEL:
+        raise HTTPException(
+            404,
+            f"{code} n'est pas dans le panel des 40 premières économies (R149) : "
+            + ", ".join(imf.PANEL),
+        )
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return _unavailable("store_unreachable")
+    try:
+        async with factory() as session:
+            series = list((await session.execute(
+                select(ImfFiscalSeries).where(ImfFiscalSeries.dataset == imf.DATASET_COFOG)
+            )).scalars())
+            rows, flags = await _spending_rows(session, "country", code)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/states/spending/%s indisponible : %s", code, type(exc).__name__)
+        return _unavailable("store_unreachable")
+    if not series:
+        return _unavailable("no_rows")
+    by_year: dict[int, dict[str, float]] = {}
+    for _, indicator, year, value in rows:
+        by_year.setdefault(year, {})[indicator] = value
+    flags_by_year: dict[int, list[tuple[str | None, str | None]]] = {}
+    for _, _, year, nature, basis in flags:
+        flags_by_year.setdefault(year, []).append((nature, basis))
+    own = {s.indicator: s for s in series if s.country == code}
+    indicators = []
+    for key, label in imf.SPENDING_INDICATORS.items():
+        s = own.get(key)
+        entry: dict[str, Any] = {"indicator": key, "label": label,
+                                 "first_year": s.first_year if s else None,
+                                 "last_year": s.last_year if s else None}
+        if s is None:
+            entry["absent_reason"] = ABSENT_NOT_PUBLISHED
+        indicators.append(entry)
+    return {
+        "source": imf.SOURCE,
+        "data": {
+            "country": code,
+            **_spending_head(series),
+            "indicators": indicators,
+            "points": [{"year": y, **_spending_point(by_year[y], flags_by_year.get(y, []))}
+                       for y in sorted(by_year)],
+        },
+    }
+
+
+@router.get("/spending")
+async def state_spending_compare(
+    year: Annotated[int | None, Query(ge=1950, le=2100, description="Année ; défaut : voir `year_rule`.")] = None,
+) -> dict[str, Any]:
+    """Dépenses par fonction des 40 pays du panel, une année."""
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return _unavailable("store_unreachable")
+    try:
+        async with factory() as session:
+            series = list((await session.execute(
+                select(ImfFiscalSeries).where(ImfFiscalSeries.dataset == imf.DATASET_COFOG)
+            )).scalars())
+            if not series:
+                return _unavailable("no_rows")
+            last_year = {s.country: s.last_year for s in series if s.indicator == imf.SPENDING_TOTAL}
+            counts = Counter(y for y in last_year.values() if y)
+            # À égalité, la plus récente : l'ordre de lecture de la base ne décide pas.
+            year_used = year if year is not None else max(counts, key=lambda y: (counts[y], y))
+            rows, flags = await _spending_rows(session, "year", year_used)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/states/spending indisponible : %s", type(exc).__name__)
+        return _unavailable("store_unreachable")
+    by_country: dict[str, dict[str, float]] = {}
+    for country, indicator, _, value in rows:
+        by_country.setdefault(country, {})[indicator] = value
+    flags_by_country: dict[str, list[tuple[str | None, str | None]]] = {}
+    for country, _, _, nature, basis in flags:
+        flags_by_country.setdefault(country, []).append((nature, basis))
+    countries = []
+    for code in imf.PANEL:
+        entry: dict[str, Any] = {
+            "country": code,
+            **_spending_point(by_country.get(code, {}), flags_by_country.get(code, [])),
+        }
+        if code not in by_country:
+            entry["absent_reason"] = ABSENT_NOT_PUBLISHED
+            entry["last_year_published"] = last_year.get(code)
+        countries.append(entry)
+    return {
+        "source": imf.SOURCE,
+        "data": {
+            "year": year_used,
+            "year_rule": None if year is not None else (
+                "Année par défaut : la dernière année la plus fréquente du total "
+                "(TOTOUT_T) parmi les 40 pays, la plus récente à égalité. Calculée "
+                "à la lecture, jamais écrite en dur."
+            ),
+            **_spending_head(series),
             "countries_with_value": len(by_country),
             "countries": countries,
         },

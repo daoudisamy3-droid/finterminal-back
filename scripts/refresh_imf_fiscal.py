@@ -1,4 +1,5 @@
-"""Charge budget, dette, réserves et or des États du FMI (WEO, GDD, IL) en base (R149-1, R149-2).
+"""Charge budget, dette, réserves, or et dépenses par fonction des États du FMI
+(WEO, GDD, IL, GFS COFOG) en base (R149-1, R149-2, R149-3).
 
 Planifié (`imf_fiscal` dans `app/services/scheduled_refresh.py`) et lançable à
 la main :
@@ -7,10 +8,11 @@ la main :
     python -m scripts.refresh_imf_fiscal --dry-run    # lit et compte, n'écrit rien
     python -m scripts.refresh_imf_fiscal --dataset weo
 
-Trois requêtes par passage, une par flux, les 40 pays du panel dans la clé
+Quatre requêtes par passage, une par flux, les 40 pays du panel dans la clé
 (le FMI interdit l'aspiration en masse). Chaque passage relit tout
 l'historique servi : 13 242 valeurs (9 433 WEO, 3 809 GDD), mesure du 2027-01-01,
-plus 11 048 pour IL (R149-2) et ses 62 ruptures de série.
+plus 11 048 pour IL (R149-2) et ses 62 ruptures de série, plus COFOG (R149-3)
+et le marquage publié de chaque observation (`imf_fiscal_flags`).
 
 **Ajout ou mise à jour, jamais de suppression** : une valeur absente de
 l'édition du jour reste en base telle qu'elle a été lue. Une valeur identique
@@ -44,7 +46,7 @@ from sqlalchemy import delete, insert, select, update
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import ImfFiscalBreak, ImfFiscalSeries, ImfFiscalValue
+from app.db.models import ImfFiscalBreak, ImfFiscalFlag, ImfFiscalSeries, ImfFiscalValue
 from app.log_redaction import install_secret_redaction
 from app.services import imf_fiscal as imf
 
@@ -59,9 +61,13 @@ EXIT_NO_DATABASE = 3
 #: tronquée. Mesuré le 2027-01-01 sur le panel : 228 séries WEO (6 grandeurs,
 #: 40 pays, dette nette 29, solde primaire 39), 69 GDD (au moins une valeur ;
 #: 33 et 34 pays en ont une de 2023 ou après). IL : 160 séries (4 × 40, R149-2).
-MIN_SERIES: dict[str, int] = {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55, imf.DATASET_IL: 140}
+#: COFOG : 344 séries (dix fonctions et le total) sur 34 pays qui servent au
+#: moins une valeur, 8 522 valeurs (R149-3) ; le plancher tolère ~7 pays perdus.
+MIN_SERIES: dict[str, int] = {
+    imf.DATASET_WEO: 200, imf.DATASET_GDD: 55, imf.DATASET_IL: 140, imf.DATASET_COFOG: 270,
+}
 
-DATASETS: tuple[str, ...] = (imf.DATASET_WEO, imf.DATASET_GDD, imf.DATASET_IL)
+DATASETS: tuple[str, ...] = (imf.DATASET_WEO, imf.DATASET_GDD, imf.DATASET_IL, imf.DATASET_COFOG)
 
 Reader = Callable[[str], Awaitable[imf.ImfRead]]
 
@@ -100,7 +106,7 @@ def _series_values(s: imf.ImfSeries, edition: datetime | None, today: date) -> d
 
 async def persist(session_factory: Any, read: imf.ImfRead, *, today: date) -> dict[str, int]:
     """Écrit un flux en UNE transaction. Rend les comptes insérées / révisées / inchangées."""
-    counts = {"inserted": 0, "updated": 0, "unchanged": 0, "breaks": 0}
+    counts = {"inserted": 0, "updated": 0, "unchanged": 0, "breaks": 0, "flags": 0}
     dataset = read.dataset
     async with session_factory() as session:
         known = {
@@ -173,6 +179,16 @@ async def persist(session_factory: Any, read: imf.ImfRead, *, today: date) -> di
         if breaks:
             await session.execute(insert(ImfFiscalBreak), breaks)
         counts["breaks"] = len(breaks)
+        await session.execute(delete(ImfFiscalFlag).where(ImfFiscalFlag.dataset == dataset))
+        flags = [
+            {"dataset": dataset, "indicator": s.indicator, "country": s.country, "year": year,
+             "nature_of_data": nature, "recording_basis": basis, "checked_on": today}
+            for s in read.series for year, (nature, basis) in sorted(s.flags.items())
+            if year in s.values
+        ]
+        for start in range(0, len(flags), 2_000):
+            await session.execute(insert(ImfFiscalFlag), flags[start:start + 2_000])
+        counts["flags"] = len(flags)
         await session.commit()
     return counts
 
@@ -219,7 +235,8 @@ async def run(
             return EXIT_NO_DATABASE
         _write(
             f"  {counts['inserted']} insérées, {counts['updated']} révisées, "
-            f"{counts['unchanged']} inchangées, {counts['breaks']} ruptures"
+            f"{counts['unchanged']} inchangées, {counts['breaks']} ruptures, "
+            f"{counts['flags']} marquages"
         )
     return EXIT_FAILED if failed else EXIT_OK
 

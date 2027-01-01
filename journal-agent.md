@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~21:40 Paris — pilote local (Sonnet) : R149-5d, pétrole et gaz des États servis figés, PR back #1600
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, tickets `#1516` et `#1586` sans réponse neuve. Alternance : aucune ligne `F…` prenable (F196 : `macro_bis_credit("JP")` nomme encore `credit_government_nominal` en absent, le job `bis` n'est pas passé ; F194/F197-F199 attendent le 06/01 ; F193 attend R119-3), donc la première ligne back `PRÊT` : R149-5d.
+- **Fait** : fichier `app/data/etats_petrole_gaz.json` écrit par `scripts/build_etats_petrole_gaz.py` (40 fiches relues à un commit épinglé, SHA-256 de chacune, sortie 3 si une fiche ne redit pas le gel de la Phase 0), route `/api/v1/macro/states/petroleum-gas[/{iso3}]`, outil MCP `macro_states_petroleum_gas` (170), ni job ni `/health`. Valeurs entières (un `258600000000.00003` de flottant a été arrondi au build). Compteurs MCP 169 → 170 dans huit fichiers, inventaire et schémas régénérés.
+- **Vérifié** : 7 tests neufs (fichier = gel de la Phase 0 pays par pays, aucun zéro, `null` + raison) ; CI verte (`pytest`, `etat`). Suite locale : 4 884 verts, 1 rouge `test_fastapi_pin::..._borne_le_multipart` (la starlette du `.venv` du pilote, sans lien avec le lot), arrêtée par `-x` à 17 min.
+- **Suite** : F200 ajoutée (écran, Macro › Pays). Au prochain réveil : F196 si le job `bis` de 07:20 UTC est passé, sinon R150 (IEX, Phase 0).
+- **Rien de bloqué** ; PR `#1600` verte, fusion laissée au pilote.
+
 ## 2027-01-01 ~20:15 Paris — pilote local (Sonnet) : R149-5c, pétrole et gaz des États, PR back #1598
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5b (back) → front, mais aucune `F…` prête : F196 attend le job `bis` (MCP `macro_bis_credit("JP")` : `credit_government_nominal` encore dans `missing_measures`), F194/F197-F199 attendent le 06/01, F193 attend R119-3. R85 (clé EDINET par `railway run`) et R119-3 : opérations Railway, hors de ce mode.

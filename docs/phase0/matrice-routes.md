@@ -1,11 +1,11 @@
 # La matrice des routes (R136)
 
-Lue sur le dépôt au commit `9cdd6078` ; rejouable par `scripts/measure_matrice_routes.py` (gel, mesure du front, matrice). Une route est **servie** quand un outil MCP la relaie, **affichée** quand une page du front la peut atteindre (mesure exacte F0 du front), **orpheline** quand ni l'un ni l'autre.
+Lue sur le dépôt au commit `510fa410` ; rejouable par `scripts/measure_matrice_routes.py` (gel, mesure du front, matrice). Une route est **servie** quand un outil MCP la relaie, **affichée** quand une page du front la peut atteindre (mesure exacte F0 du front), **orpheline** quand ni l'un ni l'autre.
 
 | classe | routes |
 |---|---|
-| `mcp_et_front` | 155 |
-| `mcp_seul` | 9 |
+| `mcp_et_front` | 156 |
+| `mcp_seul` | 8 |
 | `front_seul` | 16 |
 | `orpheline` | 2 |
 | **total** | **182** |
@@ -14,7 +14,7 @@ Outils MCP lus par `list_tools()` : 163. Sans chemin propre dans leur corps : 1 
 
 ## Les routes sans écran
 
-11 routes n'ont aucun écran du front ; 11 ont une décision écrite (`EXCLUDED_ROUTES`, `navigation/manifest.js` du front), **0 n'en ont pas**. Aucune ne se supprime dans ce lot : une suppression ou un nouvel écran est une décision de Daoudi.
+10 routes n'ont aucun écran du front ; 10 ont une décision écrite (`EXCLUDED_ROUTES`, `navigation/manifest.js` du front), **0 n'en ont pas**. Aucune ne se supprime dans ce lot : une suppression ou un nouvel écran est une décision de Daoudi.
 
 | méthode | chemin | outil MCP | décision écrite du front |
 |---|---|---|---|
@@ -28,7 +28,6 @@ Outils MCP lus par `list_tools()` : 163. Sans chemin propre dans leur corps : 1 
 | GET | `/api/v1/portfolio/transactions/{tx_id}` | aucun (orpheline) | Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien. |
 | GET | `/api/v1/ticker/{symbol}/cost-of-capital` | `ticker_cost_of_capital` | /dcf en embarque le payload complet : deux appels pourraient afficher un WACC et une valeur par action calculés sur deux cours (api.js, commentaire de COST_OF_CAPITAL). |
 | GET | `/api/v1/ticker/{symbol}/esef-filings` | `ticker_esef_filings` | Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les rapports ESEF d'une société se demandent à l'outil MCP quand une question l'exige ; aucun écran de fiche n'en a besoin pour décider. |
-| GET | `/api/v1/ticker/{symbol}/shariah-ratios` | `ticker_shariah_ratios` | Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict. |
 
 ## Les routes que le front lit et que le MCP ne relaie pas
 

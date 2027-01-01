@@ -2,8 +2,8 @@
   "_provenance": {
     "script": "scripts/measure-route-coverage.mjs",
     "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-    "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
-    "front_files_parsed": 758
+    "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
+    "front_files_parsed": 762
   },
   "back": {
     "api_routes": 182,
@@ -22,16 +22,16 @@
     "shell_component": "AppShell",
     "api_functions": 124,
     "api_functions_unused": [],
-    "ticker_families_declared": 56,
+    "ticker_families_declared": 57,
     "ticker_families_unused": [
       "cost-of-capital"
     ]
   },
   "counts": {
-    "reached_by_page": 171,
+    "reached_by_page": 172,
     "called_not_reached": 0,
     "declared_not_called": 0,
-    "absent": 11
+    "absent": 10
   },
   "failures": [],
   "routes": [
@@ -2654,10 +2654,16 @@
     {
       "method": "GET",
       "path": "/api/v1/ticker/{symbol}/shariah-ratios",
-      "status": "absent",
-      "api_functions": [],
-      "pages": [],
-      "call_sites": []
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerShariahRatios.js:10"
+      ]
     },
     {
       "method": "GET",
@@ -2826,7 +2832,7 @@
     {
       "path": "/ticker/:symbol/overview",
       "component": "OverviewTab",
-      "routes": 24
+      "routes": 25
     },
     {
       "path": "/ticker/:symbol/prices",

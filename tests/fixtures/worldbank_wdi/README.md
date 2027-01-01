@@ -15,6 +15,11 @@ neuf entités sont gardées — FRA, USA, DEU, JPN, SAU, MYS (pays), HIC, WLD, E
 (`page`, `pages`, `total`, `lastupdated`) est celui de la réponse complète,
 non retouché** : `total` y vaut 17 556 alors que 99 lignes sont gardées.
 
+`indicator_FI.RES.XGLD.CD.json` et `indicator_FI.RES.TOTL.MO.json` (R149-2b)
+sont capturées le **2027-01-01** par le même appel et la même réduction
+(`lastupdated` 2026-12-16). Les réserves hors or n'ont **aucun agrégat** à la
+source : `EUU`, `HIC` et `WLD` y sont `null` sur les onze années.
+
 `HIC` (« High income ») est l'un des cinq agrégats dont `countryiso3code` est
 VIDE dans les données : il ne se rattache que par `country.id` (`XD`) →
 `iso2Code` de `/v2/country`. `FP.CPI.TOTL.ZG` porte une valeur `null` réelle :

@@ -29,6 +29,8 @@ from scripts import refresh_worldbank as rw
 
 FIX = Path(__file__).parent / "fixtures" / "worldbank_wdi"
 GDP, CPI, POP = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL"
+RXG, RMO = "FI.RES.XGLD.CD", "FI.RES.TOTL.MO"
+ALL = [GDP, CPI, POP, RXG, RMO]
 
 
 def _load(name: str):
@@ -116,6 +118,33 @@ def test_a_paginated_or_foreign_response_is_refused(entities):
         "indicator_out_of_scope",
     )
     assert wdi.parse_indicator([raw[0], None], GDP, entities) == (None, "no_rows")
+
+
+def test_reserves_are_read_to_the_last_digit_with_their_own_units(entities):
+    """R149-2b, fixtures capturées le 2027-01-01 (base WDI du 2026-12-16)."""
+    xg, reason = wdi.parse_indicator(_load(f"indicator_{RXG}.json"), RXG, entities)
+    assert reason is None and len(xg["rows"]) == 99
+    fra = next(r for r in xg["rows"] if r["entity_code"] == "FRA" and r["period"] == "2025")
+    assert fra["value"] == 85982507915.7262
+    assert fra["unit"] == "usd"
+
+    mo, _ = wdi.parse_indicator(_load(f"indicator_{RMO}.json"), RMO, entities)
+    fra = next(r for r in mo["rows"] if r["entity_code"] == "FRA" and r["period"] == "2025")
+    assert fra["value"] == 3.41994528988313
+    assert fra["unit"] == "months"
+    assert wdi.resolve_indicator("reserves_ex_gold") == RXG
+    assert wdi.resolve_indicator("reserves_import_months") == RMO
+
+
+def test_reserves_ex_gold_have_NO_aggregate_at_the_source_and_stay_null(entities):
+    """Monde, UE et revenu élevé : `null` sur 2015-2025. Jamais sommés ici."""
+    xg, _ = wdi.parse_indicator(_load(f"indicator_{RXG}.json"), RXG, entities)
+    aggregates = [r for r in xg["rows"] if r["entity_kind"] == "aggregate"]
+    assert len(aggregates) == 33
+    assert all(r["value"] is None and r["unavailable_reason"] == "null_in_source" for r in aggregates)
+    # Les mois d'importations, eux, ont leurs agrégats.
+    mo, _ = wdi.parse_indicator(_load(f"indicator_{RMO}.json"), RMO, entities)
+    assert all(r["value"] is not None for r in mo["rows"] if r["entity_kind"] == "aggregate")
 
 
 def test_public_debt_is_EXCLUDED_and_named():
@@ -244,8 +273,8 @@ def test_first_run_loads_ALL_history_then_the_complement_reads_a_window(entities
         )
     )
     assert code == rw.EXIT_OK
-    assert calls == [(GDP, None), (CPI, None), (POP, None)]
-    assert asyncio.run(_count(factory)) == 297
+    assert calls == [(c, None) for c in ALL]
+    assert asyncio.run(_count(factory)) == 495
 
     calls.clear()
     code = asyncio.run(
@@ -258,9 +287,9 @@ def test_first_run_loads_ALL_history_then_the_complement_reads_a_window(entities
         )
     )
     assert code == rw.EXIT_OK
-    assert calls == [(GDP, (2016, 2026)), (CPI, (2016, 2026)), (POP, (2016, 2026))]
+    assert calls == [(c, (2016, 2026)) for c in ALL]
     # Idempotent : mêmes lignes, aucune en double, la capture avance.
-    assert asyncio.run(_count(factory)) == 297
+    assert asyncio.run(_count(factory)) == 495
 
     async def captured():
         async with factory() as s:
@@ -287,7 +316,7 @@ def test_a_revised_value_is_UPDATED_in_place_never_deleted(entities):
     asyncio.run(
         rw.run(session_factory=factory, fetch=revised_fetch, today=date(2026, 12, 29), full=True, dry_run=False)
     )
-    assert asyncio.run(_count(factory)) == 297  # rien de supprimé
+    assert asyncio.run(_count(factory)) == 495  # rien de supprimé
 
     async def fra():
         async with factory() as s:
@@ -317,7 +346,7 @@ def test_a_mute_indicator_exits_1_and_the_others_are_STILL_written(entities):
         )
     )
     assert code == rw.EXIT_FAILED
-    assert asyncio.run(_count(factory)) == 198
+    assert asyncio.run(_count(factory)) == 396
 
 
 def test_dry_run_reads_without_writing_and_a_missing_database_writes_nothing(entities):
@@ -325,7 +354,7 @@ def test_dry_run_reads_without_writing_and_a_missing_database_writes_nothing(ent
     assert asyncio.run(
         rw.run(session_factory=None, fetch=_fake_fetch(entities, calls), today=date(2026, 12, 28), full=False, dry_run=True)
     ) == rw.EXIT_OK
-    assert calls == [(GDP, None), (CPI, None), (POP, None)]
+    assert calls == [(c, None) for c in ALL]
     calls.clear()
     assert asyncio.run(
         rw.run(session_factory=None, fetch=_fake_fetch(entities, calls), today=date(2026, 12, 28), full=False, dry_run=False)
@@ -360,7 +389,10 @@ def test_country_route_serves_each_value_with_source_date_unit_frequency(monkeyp
     assert body["source"] == "world_bank_wdi"
     data = body["data"]
     assert data["entity"] == {"code": "FRA", "name": "France", "kind": "country"}
+    # Sans `indicators`, les trois de R131 seulement : le front lit ce défaut
+    # et écrirait le code brut des réserves (R149-2b, `wdi.DEFAULT_INDICATORS`).
     assert [s["key"] for s in data["series"]] == ["gdp_growth", "inflation", "population"]
+    assert data["missing_indicators"] == {}
     gdp = data["series"][0]
     assert gdp["latest"] == {
         "period": "2025",
@@ -374,6 +406,26 @@ def test_country_route_serves_each_value_with_source_date_unit_frequency(monkeyp
     }
     assert "CC BY 4.0" in data["attribution"]["citation"]
     assert "GC.DOD.TOTL.GD.ZS" in data["excluded_indicators"]
+
+
+def test_reserves_are_served_when_NAMED(monkeypatch, loaded):
+    r = _get(
+        monkeypatch,
+        loaded,
+        "/api/v1/macro/world-bank/country/SAU",
+        indicators="reserves_ex_gold,FI.RES.TOTL.MO",
+    )
+    data = r.json()["data"]
+    assert [s["key"] for s in data["series"]] == ["reserves_ex_gold", "reserves_import_months"]
+    assert data["series"][0]["latest"]["value"] == 459795912195.195
+    assert data["series"][0]["latest"]["unit"] == "usd"
+    assert data["series"][1]["latest"]["value"] == 15.5945460088131
+    assert data["attribution"]["original_producers"][RMO] == "FMI, International Financial Statistics"
+    # Un agrégat : la série existe, toutes ses cases sont vides à la source.
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/WLD", indicators="reserves_ex_gold")
+    series = r.json()["data"]["series"][0]
+    assert series["observations_with_value"] == 0
+    assert series["latest"] is None and series["latest_unavailable_reason"] == "no_value_in_window"
 
 
 def test_a_null_is_served_null_with_its_reason(monkeypatch, loaded):
@@ -438,6 +490,32 @@ def test_ten_entities_over_66_years_fit_under_the_MCP_ceiling():
         for i in range(wdi.MAX_COMPARE_ENTITIES)
     ]
     body = {"source": "world_bank_wdi", "data": {"series": series, "attribution": wdi.attribution(POP)}}
+    size = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())
+    assert size < PAYLOAD_LIMIT_BYTES, size
+
+
+def test_one_entity_with_ALL_indicators_fits_under_the_MCP_ceiling():
+    """Les cinq demandés d'un coup sur un pays : pire cas, 76 ans chacun."""
+    from app.mcp_server import PAYLOAD_LIMIT_BYTES
+
+    class Row:
+        def __init__(self, year, unit):
+            self.period = str(year)
+            self.value_date = date(year, 12, 31)
+            self.value = 3598207915.123456789 if year % 7 else None
+            self.unavailable_reason = None if year % 7 else "null_in_source"
+            self.unit = unit
+            self.frequency = "annual"
+            self.source = "world_bank_wdi"
+            self.source_last_updated = date(2026, 12, 16)
+            self.captured_on = date(2026, 12, 28)
+
+    entity = {"code": "C00", "name": "Nom de pays assez long, test", "kind": "country"}
+    series = [
+        wdi.serve_series(code, entity, [Row(y, spec["unit"]) for y in range(1960, 2036)])
+        for code, spec in wdi.INDICATORS.items()
+    ]
+    body = {"source": "world_bank_wdi", "data": {"entity": entity, "series": series}}
     size = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())
     assert size < PAYLOAD_LIMIT_BYTES, size
 

@@ -4827,18 +4827,24 @@ def register_discovery(server: FastMCP) -> None:
         indicators: Annotated[str | None, Field(max_length=120)] = None,
         from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
     ) -> dict[str, Any]:
-        """Croissance du PIB, inflation et population d'un pays, 1960 → dernière année.
+        """Croissance du PIB, inflation, population et réserves d'un pays, 1960 → dernière année.
 
         LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la
         requête. `code` : code Banque mondiale à trois lettres (`FRA`, `SAU`,
         `MYS`) ; les agrégats sont permis (`WLD` monde, `HIC` revenu élevé,
         `EUU` Union européenne) et `entity_kind` dit pays ou agrégat.
-        `indicators` : `gdp_growth`, `inflation`, `population` (ou leur code
-        WDI), séparés par des virgules ; défaut les trois.
+        `indicators` : `gdp_growth`, `inflation`, `population`,
+        `reserves_ex_gold` (réserves de change HORS or, dollars courants),
+        `reserves_import_months` (réserves OR COMPRIS, en mois
+        d'importations) — ou leur code WDI —, séparés par des virgules ;
+        défaut les trois premiers, **les réserves se demandent nommément**. Les réserves viennent du FMI (IFS) redistribué par
+        la Banque mondiale : **ne pas les tracer avec `macro_states_reserves`**
+        (FMI IL, autre convention). Aucun agrégat pour les réserves hors or
+        (`null` à la source).
 
         **ANNUEL, avec un an de délai** : l'année N paraît en décembre N+1.
         Chaque valeur porte `source`, `date` (31/12 de l'année), `unit`
-        (`percent` ou `persons`), `frequency`, `published_on` (mise à jour de
+        (`percent`, `persons`, `usd` ou `months`), `frequency`, `published_on` (mise à jour de
         la base WDI) et `captured_on`. **Une case vide de la source est
         `null` avec `unavailable_reason`, jamais 0** (ex. inflation
         américaine 2025, absente à la source au 28/12/2026).
@@ -4870,7 +4876,8 @@ def register_discovery(server: FastMCP) -> None:
         """Un indicateur Banque mondiale, plusieurs pays côte à côte (10 au plus).
 
         LECTURE SEULE, depuis notre base. `indicator` : `gdp_growth`,
-        `inflation` ou `population` (ou leur code WDI). `countries` : codes
+        `inflation`, `population`, `reserves_ex_gold` ou
+        `reserves_import_months` (ou leur code WDI). `countries` : codes
         à trois lettres séparés par des virgules (ex. `FRA,USA,DEU,JPN,SAU,MYS`),
         10 au plus, sinon 422 avant toute lecture. Un code inconnu est NOMMÉ
         dans `unknown_entities` au lieu de faire échouer l'appel.

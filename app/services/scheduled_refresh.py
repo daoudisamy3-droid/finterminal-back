@@ -1139,9 +1139,10 @@ JOBS: dict[str, Job] = {
         declared_on=date(2026, 12, 28),
         lock_key=_LOCK_BASE + 131,
         purpose=(
-            "Croissance du PIB, inflation et population de la Banque mondiale "
+            "Croissance du PIB, inflation, population, réserves hors or et "
+            "réserves en mois d'importations de la Banque mondiale "
             "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
-            "année, stockées en base (R131). Trois appels, ~1 s chacun."
+            "année, stockées en base (R131, R149-2b). Cinq appels, ~1 s chacun."
         ),
         notes=(
             (

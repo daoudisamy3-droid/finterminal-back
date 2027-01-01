@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 685 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 729 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 732 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 15:43 UTC", "valeur": 1 }
   ],
@@ -850,6 +850,9 @@
     { "ref": "R148", "type": "lot", "titre": "P17-4 — les schémas d'architecture en trois niveaux", "etat": "LIVRÉ", "pr": "#1585", "note": "Trois schémas du terminal (contexte, conteneurs, composants), générés depuis le code et contrôlés par un test." },
     { "ref": "R149", "type": "lot", "titre": "P25-0 — budgets, dette et réserves des États : quelles sources gratuites répondent", "etat": "LIVRÉ", "pr": "#1588", "note": "Budget et dette des 40 plus grandes économies : le FMI les couvre toutes, à jour ; dépenses par fonction pour 27 pays ; ressources et eau figées en 2021-2022 ; pétrole et gaz prouvés sans source gratuite. Rien à l'écran pour l'instant." },
     { "ref": "R150", "type": "lot", "titre": "P21-0 — carnet d'ordres : ce que IEX publie gratuitement", "etat": "LIVRÉ", "pr": "#1602", "note": "Carnet d'ordres d'IEX : gratuit et sans clause bloquante, mais 4 à 10 Go par fichier et par jour (tout le marché) et 5 jours d'historique seulement : trop lourd à copier sur Railway tel quel. Rien à l'écran pour l'instant." },
+    { "ref": "R151", "type": "lot", "titre": "P22-2 — l'indice El Niño de la NOAA, servi avec son âge", "etat": "PRÊT", "pr": "", "note": "Une série climatique depuis 1950 qui pèse sur le riz, le blé, le café et le cacao, lue chaque mois à la NOAA et servie avec sa date. Rien à l'écran avant le lot suivant." },
+    { "ref": "R152", "type": "lot", "titre": "P22-3 — l'indice des prix alimentaires de la FAO, servi avec son âge", "etat": "PRÊT", "pr": "", "note": "Le prix mondial de l'alimentation depuis 1990, par grande famille (céréales, huiles, laitages, viande, sucre). Après R151." },
+    { "ref": "R153", "type": "lot", "titre": "P22-4 — FAOSTAT, l'offre physique : mesurer ce qui se garde", "etat": "PRÊT", "pr": "", "note": "Les récoltes mondiales depuis 1961 pèsent 545 Mo : mesurer d'abord ce qu'on peut garder pour les huit matières suivies. Après R152." },
     { "ref": "R149-1", "type": "lot", "titre": "P25-1 — budget et dette des États servis (FMI)", "etat": "LIVRÉ", "pr": "#1589", "note": "Recettes, dépenses, soldes et dette des 40 plus grandes économies, lus chaque semaine au FMI ; chaque année dit si le chiffre est publié par l'État ou prévu par le FMI. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
     { "ref": "R149-2", "type": "lot", "titre": "P25-2 — réserves de change et or des États", "etat": "LIVRÉ", "pr": "#1590", "note": "Or en tonnes et en valeur, part de l'or dans les réserves, depuis 1950, pour les 40 plus grandes économies ; la valeur de l'or recoupe le cours du marché à 1,4 % près. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
     { "ref": "R149-2b", "type": "lot", "titre": "P25-2b — mois d'importations couverts et réserves hors or", "etat": "LIVRÉ", "pr": "#1591", "note": "Combien de mois d'importations les réserves paient, et combien un pays détient hors or, depuis 1960 pour presque tous les pays (Banque mondiale). Arrive en base au passage du mercredi 6 janvier ; rien à l'écran avant F194." },

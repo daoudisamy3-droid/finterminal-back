@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~20:15 Paris — pilote local (Sonnet) : R149-5c, pétrole et gaz des États, PR back #1598
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5b (back) → front, mais aucune `F…` prête : F196 attend le job `bis` (MCP `macro_bis_credit("JP")` : `credit_government_nominal` encore dans `missing_measures`), F194/F197-F199 attendent le 06/01, F193 attend R119-3. R85 (clé EDINET par `railway run`) et R119-3 : opérations Railway, hors de ce mode.
+- **Mesuré** (critères poussés avant, premier commit) : seule source libre joignable = CIA World Factbook, copie JSON `factbook/factbook.json` (domaine public, CC0) ; pétrole 34/40, gaz 35/40, unités lues par règle écrite d'avance, 0 texte illisible. OPEC et Energy Institute : 403.
+- **Trouvé** : **la CIA a fermé le Factbook en février 2026** (README de la copie) ; dernier passage automatique le 2026-01-22 et **toutes les valeurs sont « 2021 est. »**. Trois pays mal appariés au premier passage (Corée, Turquie, Émirats) → appariement par la forme longue, 40/40.
+- **Décidé** : photo figée servie comme jeu statique (R149-5d, PRÊT), sans job ni service Railway ; pas de ticket, la clé EIA reste une option notée.
+- **Au prochain réveil** : F196 si le job `bis` a servi la dette publique, sinon R149-5d (ou R150, Phase 0 IEX) ; relire `macro_states_coal("AUS")` après le 06/01.
+
 ## 2027-01-01 ~19:40 Paris — pilote local (Opus) : R149-5b, réserves de charbon des États (EIA), PR back #1596
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5a (back) → front, mais aucune `F…` prête : F196 (MCP `macro_bis_credit("JP")` : `credit_government_*` encore manquantes), F193 (503 `entrepot_absent`), F194/F197/F198 (job du 06/01). R85 et R119-3 : Railway. R149-5b prise.

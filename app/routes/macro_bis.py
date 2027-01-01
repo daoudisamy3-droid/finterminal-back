@@ -8,8 +8,10 @@ SDMX répondait 503 à la mesure, et le fichier se relit une fois par jour.
   zone ; avec `area`, l'historique des CHANGEMENTS (la valeur vaut d'un point
   au suivant, et jusqu'à `last_value_date`, pas au-delà).
 - `/credit` : crédit au secteur privé non financier en % du PIB (tous
-  prêteurs, banques) et ratio / tendance HP / écart crédit-PIB. Sans `area`,
-  le dernier trimestre de chaque zone ; avec `area`, l'historique.
+  prêteurs, banques), ratio / tendance HP / écart crédit-PIB, et crédit aux
+  administrations publiques en % du PIB, en valeur nominale ET de marché
+  (R149-4a : deux grandeurs, jamais l'une à la place de l'autre). Sans
+  `area`, le dernier trimestre de chaque zone ; avec `area`, l'historique.
 
 **États-Unis et zone euro : la BRI n'est PAS la référence** du dépôt — FRED et
 la BCE le sont (`reference_elsewhere`). Mesuré le 2026-12-28 : le fichier BRI
@@ -43,7 +45,9 @@ router = APIRouter(prefix="/api/v1/macro/bis", tags=["macro"])
 #: ENTIER du plus long taux directeur (Australie, depuis 1976) pèse 69 406
 #: octets ; `/credit` sans zone 51 158 ; `/credit?area=US` 32 592. Tout passe
 #: sous le plafond MCP de 204 800 octets : l'historique entier est servi par
-#: défaut, `since` ne fait que raccourcir.
+#: défaut, `since` ne fait que raccourcir. Les administrations (R149-4a)
+#: ajoutent au plus 11 344 octets à une zone (US, depuis 1947) et environ
+#: 15 Ko sans zone, estimés le 2027-01-01 : ~44 Ko et ~67 Ko.
 
 CREDIT_MEASURES = (
     "credit_private_all_lenders",
@@ -51,6 +55,8 @@ CREDIT_MEASURES = (
     "credit_to_gdp_ratio",
     "credit_to_gdp_trend_hp",
     "credit_to_gdp_gap",
+    "credit_government_nominal",
+    "credit_government_market",
 )
 
 
@@ -223,7 +229,7 @@ async def bis_credit(
     ),
     since: date | None = Query(None, description="Avec `area` : premier trimestre servi (fin de trimestre)."),
 ) -> dict[str, Any]:
-    """Crédit au secteur privé non financier en % du PIB, et écart crédit/PIB. Source : BRI."""
+    """Crédit au secteur privé et aux administrations en % du PIB, et écart crédit/PIB. Source : BRI."""
     zone = area.upper() if area else None
     datasets = (bis.DATASET_CREDIT, bis.DATASET_GAP)
     today = today_utc()

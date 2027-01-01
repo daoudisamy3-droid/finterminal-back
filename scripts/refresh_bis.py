@@ -51,10 +51,12 @@ EXIT_NO_DATABASE = 3
 
 #: Planchers de séries par jeu : au-dessous, le fichier est tenu pour tronqué.
 #: Mesuré le 2026-12-28 : 49 séries quotidiennes de taux, 104 séries de crédit
-#: retenues (96 pays + 8 d'agrégats), 132 d'écart.
+#: retenues (96 pays + 8 d'agrégats), 132 d'écart. Le 2027-01-01 (R149-4a) :
+#: 183 séries de crédit avec les administrations (47 nominales, 32 de marché) ;
+#: le plancher suit, au même rapport qu'avant (80 / 104).
 MIN_SERIES: dict[str, int] = {
     bis.DATASET_POLICY: 40,
-    bis.DATASET_CREDIT: 80,
+    bis.DATASET_CREDIT: 140,
     bis.DATASET_GAP: 100,
 }
 

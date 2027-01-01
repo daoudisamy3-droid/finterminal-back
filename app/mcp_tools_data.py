@@ -5300,14 +5300,19 @@ def register_discovery(server: FastMCP) -> None:
     async def macro_bis_credit(
         area: str | None = None, since: str | None = None
     ) -> dict[str, Any]:
-        """Crédit au secteur privé non financier en % du PIB et écart
-        crédit/PIB (indicateur d'alerte de Bâle III), selon la BRI. Source : BRI.
+        """Crédit au secteur privé non financier et aux administrations
+        publiques en % du PIB, et écart crédit/PIB (indicateur d'alerte de
+        Bâle III), selon la BRI. Source : BRI.
 
-        LECTURE SEULE d'un jeu rechargé chaque jour. Cinq mesures par zone :
+        LECTURE SEULE d'un jeu rechargé chaque jour. Sept mesures par zone :
         `credit_private_all_lenders` et `credit_private_banks` (% du PIB),
-        `credit_to_gdp_ratio`, `credit_to_gdp_trend_hp` (% du PIB) et
-        `credit_to_gdp_gap` (points de % du PIB), calculés PAR LA BRI, rien
-        n'est recalculé ici. Trimestriel, ~6 mois de retard publié.
+        `credit_to_gdp_ratio`, `credit_to_gdp_trend_hp` (% du PIB),
+        `credit_to_gdp_gap` (points de % du PIB), et la dette des
+        administrations publiques en % du PIB, `credit_government_nominal`
+        (valeur nominale, 47 zones) et `credit_government_market` (valeur de
+        marché, 32 zones) : deux grandeurs distinctes (19,5 points d'écart au
+        Japon), à ne pas mettre sur un même graphique. Calculés PAR LA BRI,
+        rien n'est recalculé ici. Trimestriel, ~6 mois de retard publié.
 
         Sans `area` : le dernier trimestre de chaque zone. Avec `area` (FR,
         US, XM, CN…) : l'historique `[période, valeur]` depuis 1940 ;

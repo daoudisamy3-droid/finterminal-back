@@ -3717,3 +3717,29 @@ class ImfFiscalBreak(Base):
     country = Column(String, primary_key=True)
     year = Column(Integer, primary_key=True)
     checked_on = Column(Date, nullable=False)
+
+
+class ImfFiscalFlag(Base):
+    """Le marquage publié d'une observation COFOG du FMI (R149-3), tel quel.
+
+    `nature_of_data` est l'attribut `NATURE_OF_DATA` (« A », « P »…) : le FMI
+    le décrit comme « actual, budget, forecast, provisional, revised » mais ne
+    publie AUCUNE liste de codes (mesuré le 2027-01-01 : texte libre dans la
+    structure, 204 sur les listes cherchées) — on ne le traduit donc pas. Il
+    ne suit pas l'âge de l'année : toutes les années 1995-2024 de l'Autriche
+    sont « P ». `recording_basis` est `BASES_OF_RECORDING_CASH_NON_CASH`
+    (« AC », « CA ») ; il change au sein d'un même pays (Singapour).
+    Réécrit entier à chaque lecture réussie du flux, comme les ruptures.
+
+    Table NEUVE, même raison que `imf_fiscal_breaks` : aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "imf_fiscal_flags"
+
+    dataset = Column(String, primary_key=True)
+    indicator = Column(String, primary_key=True)
+    country = Column(String, primary_key=True)
+    year = Column(Integer, primary_key=True)
+    nature_of_data = Column(String, nullable=True)
+    recording_basis = Column(String, nullable=True)
+    checked_on = Column(Date, nullable=False)

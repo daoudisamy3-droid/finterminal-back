@@ -1179,15 +1179,17 @@ JOBS: dict[str, Job] = {
             "1980 → prévisions) et deux du GDD (dette des administrations et "
             "de l'administration centrale, depuis 1950) ; réserves et or du "
             "flux IL (R149-2 : onces, valeur en DTS, réserves totales en DTS et "
-            "en dollars, ruptures de série). Trois appels SDMX, le panel dans "
-            "la clé ; ~24 300 valeurs."
+            "en dollars, ruptures de série) ; dépenses par fonction du flux GFS "
+            "COFOG (R149-3 : dix fonctions et leur total, % du PIB, marquage de "
+            "chaque observation). Quatre appels SDMX, le panel dans la clé ; "
+            "~32 800 valeurs."
         ),
         notes=(
             (
                 "**Hebdomadaire pour une source semestrielle** (WEO en avril et "
                 "octobre, GDD annuel) : un cron semestriel imposerait un seuil "
                 "d'âge de plus de six mois, et un passage manqué resterait "
-                "invisible un semestre. Trois appels par semaine, loin de toute "
+                "invisible un semestre. Quatre appels par semaine, loin de toute "
                 "aspiration en masse."
             ),
             (

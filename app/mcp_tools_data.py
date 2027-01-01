@@ -4984,6 +4984,48 @@ def register_discovery(server: FastMCP) -> None:
             params["year"] = year
         return await relay_get("/api/v1/macro/states/reserves", params=params or None)
 
+    @server.tool()
+    async def macro_states_spending(
+        country: Annotated[str | None, Field(pattern=r"^[A-Za-z]{3}$")] = None,
+        year: Annotated[int | None, Field(ge=1950, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Dépenses des 40 premières économies par fonction (COFOG), FMI (GFS), en % du PIB. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (job hebdomadaire `imf_fiscal`),
+        jamais à la requête.
+
+        Avec `country` (ISO3 : `FRA`, `USA`, `ZAF`…) : tout l'historique du
+        pays (depuis 1972, ~25 Ko au plus, États-Unis). Sans `country` : les 40 pays pour
+        l'année `year` (défaut : la dernière année la plus fréquente du total,
+        dite dans `year_rule`).
+
+        Par année : `functions` (dix codes : `GF01_T` services généraux,
+        `GF02_T` défense, `GF03_T` ordre public, `GF04_T` affaires
+        économiques, `GF05_T` environnement, `GF06_T` logement, `GF07_T`
+        santé, `GF08_T` loisirs et culture, `GF09_T` enseignement, `GF10_T`
+        protection sociale ; libellés dans `labels`), `total_outlays` (le
+        total du même flux), `sum_of_functions` (seulement si les dix sont
+        servies, jamais partielle), `gap_sum_minus_total` et
+        `sum_matches_total` (écart sous 0,05 pt : 746 couples sur 760).
+        `nature_of_data` et `recording_basis` (« AC » / « CA ») sont les
+        marquages du FMI TELS QUELS, sans liste de codes publiée (`flags_rule`).
+
+        Ce total n'est PAS celui du WEO (`macro_states_fiscal`, `GGX_NGDP`) :
+        8,98 pt d'écart pour l'Afrique du Sud en 2022. Absents récents :
+        Inde, Russie, Corée (jusqu'en 2010), Mexique, Arabie saoudite,
+        Argentine, Vietnam, Philippines, Malaisie, Colombie, Bangladesh, Iran.
+        Aucune frontière d'estimation (`estimate: null`). Valeur absente →
+        `null`, jamais 0. Pays hors panel → 404. Table vide →
+        `unavailable_reason: no_rows`. Citer `attribution`.
+        Enveloppe `{source, data}` ; `source: "imf"`.
+        """
+        if country is not None:
+            return await relay_get(f"/api/v1/macro/states/spending/{country}")
+        params: dict[str, Any] = {}
+        if year is not None:
+            params["year"] = year
+        return await relay_get("/api/v1/macro/states/spending", params=params or None)
+
 
     @server.tool()
     async def research_signals(

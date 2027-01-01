@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 681 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 727 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 682 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 728 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 15:43 UTC", "valeur": 1 }
   ],
@@ -858,7 +858,8 @@
     { "ref": "R149-4b", "type": "lot", "titre": "P25-4b — la dette détaillée des États (Banque mondiale)", "etat": "LIVRÉ", "pr": "#1594", "note": "Qui détient la dette publique, en quelle monnaie, à quelle échéance, et ce que l'État doit à l'étranger, chaque trimestre depuis 1995, pour 20 à 37 des 40 plus grandes économies. Arrive au passage du job du 6 janvier ; l'écran est F197." },
     { "ref": "R149-5a", "type": "lot", "titre": "P25-5a — terres arables, rentes des ressources et eau des États", "etat": "LIVRÉ", "pr": "#1595", "note": "Terres cultivables, rentes des ressources (dont le pétrole) et eau pour les 40 plus grandes économies, chaque chiffre marqué « figé » quand la source ne le met plus à jour (rentes 2021, eau 2022). Arrive au passage du job du 6 janvier ; l'écran est F198." },
     { "ref": "R149-5b", "type": "lot", "titre": "P25-5b — réserves de charbon des États (EIA)", "etat": "LIVRÉ", "pr": "#1596", "note": "Les réserves de charbon de chaque pays, avec l'année depuis laquelle la source ne les a plus changées (2014 en médiane, 2008 pour le Canada). Arrive au passage du job du 6 janvier ; l'écran est F199." },
-    { "ref": "R149-5c", "type": "lot", "titre": "P25-5c — réserves prouvées de pétrole et de gaz : trouver une source libre", "etat": "PRÊT", "pr": "", "note": "Chercher une publication gratuite des réserves de pétrole et de gaz par pays ; sinon, te demander la clé gratuite de l'agence américaine de l'énergie." },
+    { "ref": "R149-5c", "type": "lot", "titre": "P25-5c — réserves prouvées de pétrole et de gaz : trouver une source libre", "etat": "LIVRÉ", "pr": "#1598", "note": "Une source gratuite existe pour les réserves de pétrole et de gaz (34 à 35 pays sur 40), mais la CIA l'a fermée en février 2026 : tous les chiffres datent de 2021. La suite les servira comme une photo figée, datée." },
+    { "ref": "R149-5d", "type": "lot", "titre": "P25-5d — réserves de pétrole et de gaz des États : la photo de 2021, servie figée", "etat": "PRÊT", "pr": "", "note": "Servir ces chiffres de 2021 comme une photo datée, sans mise à jour automatique." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },

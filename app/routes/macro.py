@@ -1913,12 +1913,14 @@ async def world_bank_country(
         None,
         description=(
             "Indicateurs séparés par des virgules, code WDI ou clé courte "
-            "(gdp_growth, inflation, population). Défaut : les trois."
+            "(gdp_growth, inflation, population, reserves_ex_gold, "
+            "reserves_import_months). Défaut : les cinq."
         ),
     ),
     from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
 ) -> dict[str, Any]:
-    """Une entité (pays ou agrégat) : croissance du PIB, inflation, population, 1960 →.
+    """Une entité (pays ou agrégat) : croissance du PIB, inflation, population,
+    réserves hors or et réserves en mois d'importations, 1960 →.
 
     Code à trois lettres de la Banque mondiale (`FRA`, `HIC` pour « High
     income », `WLD` pour le monde). `entity_kind` dit pays ou agrégat. Chaque
@@ -1975,7 +1977,11 @@ async def world_bank_country(
 @router.get("/world-bank/compare")
 async def world_bank_compare(
     indicator: str = Query(
-        ..., description="Un indicateur : gdp_growth, inflation ou population (ou son code WDI)."
+        ...,
+        description=(
+            "Un indicateur : gdp_growth, inflation, population, reserves_ex_gold "
+            "ou reserves_import_months (ou son code WDI)."
+        ),
     ),
     countries: str = Query(
         ...,

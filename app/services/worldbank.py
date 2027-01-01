@@ -109,8 +109,8 @@ class WorldBankClient:
         self.limiter = limiter or WORLDBANK_LIMITER
         self._client: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
-        # Liste des entités WDI gardée en mémoire : le job lit trois indicateurs
-        # d'affilée, sans Redis, et ne doit pas relire `/v2/country` trois fois.
+        # Liste des entités WDI gardée en mémoire : le job lit cinq indicateurs
+        # d'affilée, sans Redis, et ne doit pas relire `/v2/country` cinq fois.
         self._wdi_entities: dict[str, dict[str, Any]] | None = None
 
     def _http(self) -> httpx.AsyncClient:
@@ -216,7 +216,7 @@ class WorldBankClient:
     # Même limiteur, même contrat : ne lève jamais, `(None, raison)` nommée.
     # Logique pure dans `app/services/wdi.py`. Mesure :
     # `docs/parallele/vague1/mesure-banque-mondiale.md`. Aucun quota publié,
-    # 20 appels d'affilée mesurés sans 429 : le job en fait quatre.
+    # 20 appels d'affilée mesurés sans 429 : le job en fait six.
 
     async def _get_wdi_json(
         self, url: str, params: dict[str, Any]

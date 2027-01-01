@@ -5,7 +5,11 @@ Lot **P24 · Atlas des pays**, ligne de file R131. Mesure :
 dans `app/services/worldbank.py`, à côté de la Pink Sheet ; l'ingestion dans
 `scripts/refresh_worldbank.py` ; la lecture dans `app/routes/macro.py`.
 
-Périmètre : **trois indicateurs, tous pays, 1960 → dernière année publiée**.
+Périmètre : **cinq indicateurs, tous pays, 1960 → dernière année publiée** —
+les trois de R131, plus les réserves hors or et les mois d'importations
+(R149-2b). Les réserves hors or n'ont **aucun agrégat** à la source (monde,
+UE, revenu élevé : `null` sur 2015-2025, mesuré) : servis `null` avec leur
+raison, jamais sommés ici.
 La dette publique `GC.DOD.TOTL.GD.ZS` est ÉCARTÉE, et c'est mesuré : 109 pays
 sur 217 ont au moins une valeur, **13 seulement pour 2025**, ni la France, ni
 le Japon, ni l'Arabie saoudite. C'est en outre la dette de l'administration
@@ -36,7 +40,7 @@ from typing import Any
 #: Le nom de la source, porté par chaque ligne stockée et chaque valeur servie.
 SOURCE = "world_bank_wdi"
 
-#: La seule fréquence de ces trois séries (`Periodicity: Annual`, métadonnées).
+#: La seule fréquence de ces cinq séries (`Periodicity: Annual`, métadonnées).
 FREQUENCY = "annual"
 
 #: Base de l'API, sans clé ni compte.
@@ -51,9 +55,9 @@ CITATION = "Source : Banque mondiale, World Development Indicators (WDI), CC BY 
 LICENSE = "CC BY 4.0"
 LICENSE_URL = "https://datacatalog.worldbank.org/public-licenses#cc-by"
 
-#: Les trois indicateurs retenus. `unit` est NOTRE libellé : le champ `unit`
-#: de l'API est vide sur les trois (mesuré), l'unité vient des métadonnées
-#: (`Unitofmeasure` : `%`, `%`, `Unit`). `original_producer` est le champ
+#: Les indicateurs retenus. `unit` est NOTRE libellé : le champ `unit`
+#: de l'API est vide partout (mesuré), l'unité vient des métadonnées
+#: (`Unitofmeasure` : `%`, `%`, `Unit`, `current US$`, `months`). `original_producer` est le champ
 #: `Source` des métadonnées, résumé : la Banque mondiale redistribue.
 INDICATORS: dict[str, dict[str, str]] = {
     "NY.GDP.MKTP.KD.ZG": {
@@ -79,6 +83,25 @@ INDICATORS: dict[str, dict[str, str]] = {
         "label_source": "Population, total",
         "unit": "persons",
         "original_producer": "Nations unies, World Population Prospects",
+    },
+    # R149-2b : les deux séries de réserves que le FMI IL de R149-2 ne sert
+    # pas. Mesure : `docs/phase0/etats-reserves-bm.md` (CC BY-4.0 lue dans les
+    # métadonnées de chacune, 39 pays sur 40 en 2023 ou après, l'Iran absent).
+    # Elles ne se tracent pas avec les réserves du FMI : autre producteur,
+    # autre convention (S23, une convention par graphique).
+    "FI.RES.XGLD.CD": {
+        "key": "reserves_ex_gold",
+        "label": "Réserves de change hors or (dollars courants)",
+        "label_source": "Total reserves minus gold (current US$)",
+        "unit": "usd",
+        "original_producer": "FMI, International Financial Statistics",
+    },
+    "FI.RES.TOTL.MO": {
+        "key": "reserves_import_months",
+        "label": "Réserves totales, or compris, en mois d'importations",
+        "label_source": "Total reserves in months of imports",
+        "unit": "months",
+        "original_producer": "FMI, International Financial Statistics",
     },
 }
 

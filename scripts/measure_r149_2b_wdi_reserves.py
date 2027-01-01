@@ -142,13 +142,17 @@ def main() -> int:
     total = valeurs[TOTAL]
     hors = valeurs["FI.RES.XGLD.CD"]
     communs = [k for k in hors if k in total]
-    au_dessus = [k for k in communs if hors[k] > total[k] * (1 + 1e-9)]
+    # Tolérance en valeur absolue : `total * (1 + 1e-9)` RÉTRÉCIT un total
+    # négatif, et le Tchad 1968-69 (les deux séries égales, négatives) sortait
+    # « hors or au-dessus du total » sur un écart d'arrondi (mesuré).
+    au_dessus = [k for k in communs if hors[k] > total[k] + abs(total[k]) * 1e-9]
     negatifs = [k for k in hors if hors[k] < 0]
     out["C3"] = {
         "paires": len(communs),
         "hors_or_superieur_au_total": len(au_dessus),
         "exemples_au_dessus": [f"{e} {p}" for (e, p) in au_dessus[:10]],
         "negatifs": len(negatifs),
+        "exemples_negatifs": [f"{e} {p} {hors[(e, p)]:.0f}" for (e, p) in sorted(negatifs)],
         "tenu": not au_dessus and not negatifs,
     }
     # Exemple lisible : la France, dernière année commune.

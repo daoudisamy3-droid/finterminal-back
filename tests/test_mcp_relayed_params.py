@@ -36,8 +36,11 @@ def _sample(schema: dict):
         # `re.search` et non `fullmatch` : JSON Schema et Pydantic valident `pattern`
         # en recherche partielle, le test doit donc juger comme la route juge.
         # « FRA » : code pays ISO3 de `macro_states_fiscal` (R149-1), en dernier
-        # pour ne changer l'echantillon d'aucun motif plus ancien.
-        for echantillon in ("port1", "2026-01-02", "US", "FRA"):
+        # pour ne changer l'echantillon d'aucun motif plus ancien. « 2026-01 » :
+        # le mois `AAAA-MM` de `commodities_fao_food_prices.since` (R152), que
+        # « 2026-01-02 » ne passe pas (motif ancre par `$`), en dernier pour la
+        # meme raison.
+        for echantillon in ("port1", "2026-01-02", "US", "FRA", "2026-01"):
             if re.search(pattern, echantillon):
                 return echantillon
         raise AssertionError(

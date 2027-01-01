@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~15:40 Paris — pilote local (Opus) : R149-2b, réserves hors or et mois d'importations (Banque mondiale), PR back #1591
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-2 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85 : Railway. R149-2b prise.
+- **Mesuré** (critères poussés avant, premier commit de la branche) : CC BY-4.0 sur les deux séries, 39/40 (Iran absent), 1960 → 2025 ; C3 non rempli à la lettre : Tchad 1968-69 négatifs, servis tels quels. Une tolérance relative comptait ces points « au-dessus du total » : corrigée avant le gel.
+- **Trouvé** : aucun agrégat pour les réserves hors or (`null` à la source). Et le front de Macro › Pays appelle la route pays sans paramètre et écrit le code brut des indicateurs inconnus : le défaut reste les trois de R131, les réserves se demandent nommément.
+- **Fait** : deux codes dans `wdi.INDICATORS` (même table, job, route, outils ; aucun service Railway), fixtures réelles, 4 tests neufs, inventaire. R149-2b `LIVRÉ`, F194 (l'écran) ajoutée `PRÊT après le job du 06/01`.
+- **À relire au MCP après le 06/01 04:30 UTC** : `macro_world_bank_country("SAU", indicators="reserves_import_months")` → 15,59 mois en 2025.
+- **Au prochain réveil** : R149-3 (aucune `F…` prenable avant le 06/01).
+
 ## 2027-01-01 ~15:10 Paris — pilote local (Opus) : R149-2, réserves et or des États servis, PR back #1590
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-1 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85 : Railway. R149-2 prise.

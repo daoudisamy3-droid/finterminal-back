@@ -1,0 +1,671 @@
+{
+ "requetes": {
+  "panel": {
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/<panel>.S13.G2MF.GF01_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T.POGDP_PT.A",
+   "http": 200,
+   "octets": 3484089
+  },
+  "france": {
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/FRA.S13....A",
+   "http": 200,
+   "octets": 2216357
+  },
+  "total": {
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/<panel>.S13.G2MF.TOTOUT_T.POGDP_PT.A",
+   "http": 200,
+   "octets": 351373
+  },
+  "weo": {
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/<panel>.GGX_NGDP.A",
+   "http": 200,
+   "octets": 141312
+  },
+  "lu_le": "2027-01-01T14:34:06+00:00"
+ },
+ "series_panel": 400,
+ "c1_couverture": [
+  {
+   "fonction": "GF01_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF02_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF03_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF04_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF05_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF06_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF07_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF08_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF09_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  },
+  {
+   "fonction": "GF10_T",
+   "pays_servis": 40,
+   "pays_recents": 28,
+   "absents_recents": [
+    "IND",
+    "RUS",
+    "KOR",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD",
+    "IRN"
+   ],
+   "plus_ancien": 1972,
+   "derniere_mediane": 2024
+  }
+ ],
+ "c1_moyenne_pays_recents": 28,
+ "c2_codes_france": {
+  "nombre_series": 240,
+  "nombre_indicateurs": 82,
+  "transformations": [
+   "POGDP_PT",
+   "POTO_PT",
+   "XDC"
+  ],
+  "candidats_total": [
+   "TOA_T",
+   "TOTOUT_T"
+  ]
+ },
+ "c3_somme_contre_weo": {
+  "contre_totout": {
+   "couples": 760,
+   "annees_incompletes_sans_somme": 12,
+   "ecart_absolu_median": 0.0,
+   "sous_0_05_pt": 746,
+   "ecart_absolu_max": {
+    "pays": "ZAF",
+    "annee": 1996,
+    "somme": 30.281,
+    "total": 33.20606608112806,
+    "ecart": -2.925
+   },
+   "ecart_absolu_median_2022": 0.0,
+   "ecarts_2022_les_plus_grands": [
+    {
+     "pays": "USA",
+     "annee": 2022,
+     "somme": 38.418,
+     "total": 38.41845426527369,
+     "ecart": -0.0
+    },
+    {
+     "pays": "CHN",
+     "annee": 2022,
+     "somme": 30.676,
+     "total": 30.67569344991393,
+     "ecart": 0.0
+    },
+    {
+     "pays": "DEU",
+     "annee": 2022,
+     "somme": 48.572,
+     "total": 48.57241332634814,
+     "ecart": 0.0
+    },
+    {
+     "pays": "JPN",
+     "annee": 2022,
+     "somme": 42.658,
+     "total": 42.65784099339484,
+     "ecart": 0.0
+    },
+    {
+     "pays": "GBR",
+     "annee": 2022,
+     "somme": 45.547,
+     "total": 45.54747110462082,
+     "ecart": 0.0
+    },
+    {
+     "pays": "FRA",
+     "annee": 2022,
+     "somme": 58.405,
+     "total": 58.40476081924735,
+     "ecart": 0.0
+    }
+   ]
+  },
+  "contre_weo": {
+   "couples": 725,
+   "annees_incompletes_sans_somme": 12,
+   "ecart_absolu_median": 0.359,
+   "sous_0_05_pt": 245,
+   "ecart_absolu_max": {
+    "pays": "IRN",
+    "annee": 2009,
+    "somme": 30.64,
+    "total": 15.664111,
+    "ecart": 14.976
+   },
+   "ecart_absolu_median_2022": 0.346,
+   "ecarts_2022_les_plus_grands": [
+    {
+     "pays": "ZAF",
+     "annee": 2022,
+     "somme": 40.864,
+     "total": 31.888963,
+     "ecart": 8.975
+    },
+    {
+     "pays": "SGP",
+     "annee": 2022,
+     "somme": 19.534,
+     "total": 14.875877,
+     "ecart": 4.658
+    },
+    {
+     "pays": "TUR",
+     "annee": 2022,
+     "somme": 31.586,
+     "total": 27.109474,
+     "ecart": 4.477
+    },
+    {
+     "pays": "CAN",
+     "annee": 2022,
+     "somme": 37.08,
+     "total": 40.413399,
+     "ecart": -3.333
+    },
+    {
+     "pays": "ROU",
+     "annee": 2022,
+     "somme": 40.354,
+     "total": 37.495979,
+     "ecart": 2.858
+    },
+    {
+     "pays": "GBR",
+     "annee": 2022,
+     "somme": 45.547,
+     "total": 43.083971,
+     "ecart": 2.464
+    }
+   ]
+  },
+  "totout_pays_recents": 29
+ },
+ "c4_marquage": {
+  "dimensions_series": [
+   "COUNTRY",
+   "FREQUENCY",
+   "GFS_GRP",
+   "INDICATOR",
+   "SCALE",
+   "SECTOR",
+   "TYPE_OF_TRANSFORMATION"
+  ],
+  "attributs_groupes": [
+   "ACCOUNTS",
+   "COFOG",
+   "FLOW_STOCK_ENTRY",
+   "GFS_GRP",
+   "INDICATOR",
+   "SERIES_NAME",
+   "TOPIC",
+   "TRANSFORMATION",
+   "TYPE_OF_TRANSFORMATION",
+   "UNIT",
+   "{http://www.w3.org/2001/XMLSchema-instance}type"
+  ],
+  "groupes": 21,
+  "exemple_groupe": {
+   "{http://www.w3.org/2001/XMLSchema-instance}type": "ns1:GROUP_TYPE_OF_TRANSFORMATION",
+   "TYPE_OF_TRANSFORMATION": "POGDP_PT",
+   "TRANSFORMATION": "POGDP",
+   "UNIT": "PT"
+  },
+  "attributs_jeu": {
+   "{http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific}dataScope": "DataStructure",
+   "{http://www.w3.org/2001/XMLSchema-instance}type": "ns1:DataSetType",
+   "{http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific}structureRef": "IMF.STA_GFS_COFOG_11_0_0",
+   "action": "Replace",
+   "LANGUAGE": "EN",
+   "PUBLISHER": "IMF",
+   "UPDATE_DATE": "2027-01-01T07:46:31.960483600Z",
+   "CONTACT_POINT": "datahelp@imf.org",
+   "PUBLICATION_DATE": "2027-01-01T07:46:31.922148900Z",
+   "ACCESS_SHARING_LEVEL": "PUBLIC_OPEN",
+   "DEPARTMENT": "STA",
+   "SECURITY_CLASSIFICATION": "PUB",
+   "TOPIC_DATASET": "H00",
+   "SHORT_SOURCE_CITATION": "Country authorities, IMF Staff calculations",
+   "SUGGESTED_CITATION": "International Monetary Fund.  GFS Government Expenditures by Function Sheet,  https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG. Accessed on [current date].",
+   "KEYWORDS_DATASET": "GFS,Fiscal Balances,Fiscal Deficit,Government Revenue,Government Expenses,Government Net Worth,Government Deficit",
+   "LICENSE": "© International Monetary Fund Copyright. All Rights Reserved. https://www.imf.org/external/terms.htm"
+  },
+  "attributs_observations": {
+   "STATUS": {
+    "NA": 12630
+   },
+   "BASES_OF_RECORDING_CASH_NON_CASH": {
+    "AC": 20450,
+    "CA": 910
+   },
+   "VALUATION": {
+    "_Z": 21360
+   },
+   "DERIVATION_TYPE": {
+    "O": 21360
+   },
+   "BASES_OF_RECORDING_GROSS_NET": {
+    "NP": 21360
+   },
+   "NATURE_OF_DATA": {
+    "A": 4530,
+    "P": 4790,
+    "NA": 2240
+   }
+  },
+  "nature_of_data_par_pays": {
+   "USA": {
+    "None": 280,
+    "A": 250
+   },
+   "CHN": {
+    "A": 200
+   },
+   "DEU": {
+    "A": 40,
+    "P": 300
+   },
+   "JPN": {
+    "A": 200
+   },
+   "GBR": {
+    "P": 300
+   },
+   "IND": {},
+   "FRA": {
+    "P": 290
+   },
+   "RUS": {
+    "None": 30,
+    "A": 160,
+    "P": 10
+   },
+   "ITA": {
+    "P": 300
+   },
+   "CAN": {
+    "A": 170
+   },
+   "BRA": {
+    "P": 150
+   },
+   "ESP": {
+    "A": 290,
+    "P": 10
+   },
+   "KOR": {
+    "A": 20
+   },
+   "MEX": {},
+   "AUS": {
+    "NA": 10,
+    "A": 230
+   },
+   "TUR": {
+    "A": 180
+   },
+   "IDN": {
+    "A": 160
+   },
+   "NLD": {
+    "P": 290
+   },
+   "SAU": {},
+   "CHE": {
+    "A": 250,
+    "P": 110
+   },
+   "POL": {
+    "P": 290
+   },
+   "BEL": {
+    "P": 300
+   },
+   "ARG": {},
+   "IRL": {
+    "P": 290
+   },
+   "SWE": {
+    "P": 300
+   },
+   "ISR": {
+    "A": 250
+   },
+   "ARE": {
+    "P": 10
+   },
+   "SGP": {
+    "None": 100,
+    "A": 240
+   },
+   "AUT": {
+    "P": 310
+   },
+   "THA": {
+    "A": 70,
+    "P": 50
+   },
+   "NOR": {
+    "P": 300
+   },
+   "VNM": {},
+   "PHL": {},
+   "MYS": {},
+   "DNK": {
+    "P": 300
+   },
+   "COL": {},
+   "BGD": {},
+   "ZAF": {
+    "A": 160,
+    "P": 120
+   },
+   "IRN": {
+    "None": 70,
+    "P": 20
+   },
+   "ROU": {
+    "P": 290
+   }
+  },
+  "base_enregistrement_par_pays": {
+   "USA": {
+    "AC": 530
+   },
+   "CHN": {
+    "CA": 20,
+    "AC": 180
+   },
+   "DEU": {
+    "AC": 340
+   },
+   "JPN": {
+    "AC": 200
+   },
+   "GBR": {
+    "AC": 300
+   },
+   "IND": {},
+   "FRA": {
+    "AC": 290
+   },
+   "RUS": {
+    "AC": 200
+   },
+   "ITA": {
+    "AC": 300
+   },
+   "CAN": {
+    "AC": 170
+   },
+   "BRA": {
+    "AC": 150
+   },
+   "ESP": {
+    "AC": 300
+   },
+   "KOR": {
+    "CA": 20
+   },
+   "MEX": {},
+   "AUS": {
+    "AC": 240
+   },
+   "TUR": {
+    "AC": 180
+   },
+   "IDN": {
+    "CA": 160
+   },
+   "NLD": {
+    "AC": 290
+   },
+   "SAU": {},
+   "CHE": {
+    "AC": 360
+   },
+   "POL": {
+    "AC": 290
+   },
+   "BEL": {
+    "AC": 300
+   },
+   "ARG": {},
+   "IRL": {
+    "AC": 290
+   },
+   "SWE": {
+    "AC": 300
+   },
+   "ISR": {
+    "AC": 250
+   },
+   "ARE": {
+    "AC": 10
+   },
+   "SGP": {
+    "AC": 100,
+    "CA": 240
+   },
+   "AUT": {
+    "AC": 310
+   },
+   "THA": {
+    "AC": 120
+   },
+   "NOR": {
+    "AC": 300
+   },
+   "VNM": {},
+   "PHL": {},
+   "MYS": {},
+   "DNK": {
+    "AC": 300
+   },
+   "COL": {},
+   "BGD": {},
+   "ZAF": {
+    "AC": 270,
+    "CA": 10
+   },
+   "IRN": {
+    "AC": 80,
+    "CA": 10
+   },
+   "ROU": {
+    "AC": 290
+   }
+  }
+ },
+ "c5_poids": {
+  "octets_max": 20847,
+  "pays_max": "USA"
+ }
+}

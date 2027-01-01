@@ -2179,9 +2179,10 @@ def register(server: FastMCP) -> None:
         financiers : `leveraged_funds` (TFF). Futures seuls.
 
         Même requête, même cache (6 h) que `cftc_positioning` : aucun appel de
-        plus s'il vient d'être lu. ~160 rapports, ~25 Ko. FRAÎCHEUR : données
-        du MARDI, publiées le vendredi ; `data_age_days` et
-        `dataset_last_modified` le disent. Une mesure, pas un signal.
+        plus s'il vient d'être lu. ~166 rapports, ~31 Ko (mesuré le
+        2027-01-01). FRAÎCHEUR : données du MARDI, publiées le vendredi ;
+        `data_age_days` et `dataset_last_modified` le disent. Une mesure, pas
+        un signal.
 
         Enveloppe `{source, data}` ; `source: "cftc"` ou `"none"`.
         """

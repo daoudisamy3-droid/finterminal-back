@@ -11,8 +11,8 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>198 routes, 170 outils MCP"]
-    sources["Sources tierces<br/>33 hôtes cités dans le code"]
+    terminal["FinTerminal back<br/>199 routes, 171 outils MCP"]
+    sources["Sources tierces<br/>35 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
     navigateur -->|HTTP + clé partagée| terminal
@@ -99,11 +99,12 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>231 modules : calcul pur et un client par source"]
+    services["app/services/<br/>232 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
         r_app_routes_auth["app.routes.auth<br/>2 routes"]
+        r_app_routes_climat_oni["app.routes.climat_oni<br/>1 routes"]
         r_app_routes_discovery["app.routes.discovery<br/>18 routes"]
         r_app_routes_eia_coal["app.routes.eia_coal<br/>2 routes"]
         r_app_routes_estimate_revisions["app.routes.estimate_revisions<br/>1 routes"]
@@ -139,7 +140,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>111 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>112 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -148,6 +149,8 @@ flowchart TB
         t_audit_chain["audit_chain"]
         t_bis_observations["bis_observations"]
         t_bis_series["bis_series"]
+        t_climat_oni["climat_oni"]
+        t_climat_oni_series["climat_oni_series"]
         t_committee_claim["committee_claim"]
         t_committee_claim_draw["committee_claim_draw"]
         t_committee_claim_risk["committee_claim_risk"]
@@ -244,6 +247,7 @@ documents ou des pages de méthodologie.
 - `scsanctions.un.org`
 - `sistemaswebb3-listados.b3.com.br`
 - `webgate.ec.europa.eu`
+- `www.cpc.ncep.noaa.gov`
 - `www.eia.gov`
 - `www.fca.org.uk`
 - `www.finanstilsynet.dk`
@@ -252,3 +256,4 @@ documents ou des pages de méthodologie.
 - `www.ohchr.org`
 - `www.sec.gov`
 - `www.w3.org`
+- `www.weather.gov`

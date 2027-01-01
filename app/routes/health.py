@@ -190,6 +190,7 @@ from app.db.models import EurostatObservation
 from app.db.models import BisSeries
 from app.db.models import ImfFiscalSeries
 from app.db.models import EiaCoalSeries
+from app.db.models import ClimatOniSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -347,6 +348,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # le jour de la VÉRIFICATION, jamais l'année servie (valeurs reconduites).
     # Entré EN MÊME TEMPS que ses tables et son étape.
     "eia_coal": EiaCoalSeries.checked_on,
+    # NOAA, indices El Niño (R151) : seconde étape de `bis`, le jour de la
+    # VÉRIFICATION, jamais la dernière saison. Entré EN MÊME TEMPS que ses
+    # tables et son étape.
+    "climat_oni": ClimatOniSeries.checked_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

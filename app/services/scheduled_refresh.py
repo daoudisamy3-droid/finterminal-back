@@ -1104,7 +1104,13 @@ JOBS: dict[str, Job] = {
     "bis": Job(
         name="bis",
         dataset="bis",
-        steps=(("scripts.refresh_bis",),),
+        # DEUX étapes depuis R151, et la seconde ne coûte aucun service
+        # Railway neuf : les indices El Niño de la NOAA (deux fichiers texte,
+        # < 40 Ko) suivent la BRI le même matin. Après elle et jamais avant :
+        # `run_steps` s'arrête au premier échec, donc un refus de la NOAA ne
+        # peut pas priver le dépôt de la BRI ; l'inverse prive l'indice d'un
+        # passage quotidien, et son âge le dit.
+        steps=(("scripts.refresh_bis",), ("scripts.refresh_climat_oni",)),
         min_interval_days=1,
         where="railway",
         cron="20 7 * * *",
@@ -1114,7 +1120,9 @@ JOBS: dict[str, Job] = {
             "Les fichiers complets de la BRI (R129, lots P24 et P25) : taux "
             "directeurs de 49 zones (en changements), crédit au secteur privé "
             "non financier en % du PIB et écart crédit/PIB. Trois archives "
-            "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503."
+            "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503. Puis les "
+            "deux indices El Niño de la NOAA, RONI (officiel) et ONI (R151, "
+            "deux fichiers texte)."
         ),
         notes=(
             "**Quotidien** : la cadence de publication du fichier n'est pas "
@@ -1126,6 +1134,11 @@ JOBS: dict[str, Job] = {
             "**Un jeu illisible n'efface rien** : ses séries gardent leur "
             "`checked_on` d'avant, son âge monte et le job sort en 1. Aucune "
             "clé, aucune variable requise.",
+            "**Seconde étape, les indices El Niño de la NOAA** (R151, "
+            "`scripts.refresh_climat_oni`) : jeu `climat_oni` à part dans "
+            "`/health`, daté par le jour de la vérification. Sans clé. Une "
+            "saison paraît par mois ; la lecture quotidienne coûte deux "
+            "fichiers de moins de 25 Ko.",
         ),
     ),
     # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------

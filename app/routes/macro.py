@@ -1914,7 +1914,8 @@ async def world_bank_country(
         description=(
             "Indicateurs séparés par des virgules, code WDI ou clé courte "
             "(gdp_growth, inflation, population, reserves_ex_gold, "
-            "reserves_import_months ; trimestriels : gov_debt_gross_qpsd, "
+            "reserves_import_months, arable_land, resource_rents, oil_rents, "
+            "freshwater_per_capita, water_stress ; trimestriels : gov_debt_gross_qpsd, "
             "gov_debt_nonresident_qpsd, gov_debt_foreign_currency_qpsd, "
             "gov_debt_short_term_qpsd, gov_external_debt_usd_qeds). Défaut : "
             "les trois premiers ; les autres se demandent nommément, jamais "
@@ -1924,7 +1925,9 @@ async def world_bank_country(
     from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
 ) -> dict[str, Any]:
     """Une entité (pays ou agrégat) : croissance du PIB, inflation, population,
-    réserves hors or et réserves en mois d'importations, 1960 → ; ou la dette
+    réserves hors or et réserves en mois d'importations, terres arables,
+    rentes des ressources et eau (figées à la source, `frozen_at_source`),
+    1960 → ; ou la dette
     détaillée des administrations, trimestrielle (QPSD depuis 1995, QEDS
     depuis 1998).
 
@@ -1941,7 +1944,8 @@ async def world_bank_country(
     )
     # Mesuré (R149-4b, C8) : les dix séries d'un pays, tout l'historique,
     # font 202 Ko en JSON, au ras du plafond MCP de 204 800 octets ; les cinq
-    # trimestrielles seules 135 Ko, les cinq annuelles 62 Ko. Et une
+    # trimestrielles seules 135 Ko, les cinq annuelles 62 Ko (dix depuis
+    # R149-5a, même forme : épinglées sous le plafond par un test). Et une
     # fréquence par graphique (S23).
     frequencies = {wdi.frequency(k) for k in wanted}
     if len(frequencies) > 1:
@@ -2004,7 +2008,8 @@ async def world_bank_compare(
         ...,
         description=(
             "Un indicateur : gdp_growth, inflation, population, reserves_ex_gold, "
-            "reserves_import_months, ou l'une des cinq dettes trimestrielles "
+            "reserves_import_months, arable_land, resource_rents, oil_rents, "
+            "freshwater_per_capita, water_stress, ou l'une des cinq dettes trimestrielles "
             "(gov_debt_gross_qpsd, gov_debt_nonresident_qpsd, "
             "gov_debt_foreign_currency_qpsd, gov_debt_short_term_qpsd, "
             "gov_external_debt_usd_qeds) — ou son code."

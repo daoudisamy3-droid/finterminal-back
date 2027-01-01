@@ -134,7 +134,7 @@ async def has_rows(session_factory: Any, indicator: str) -> bool:
 
 
 async def _run_with_worldbank(*, today: date, full: bool, dry_run: bool) -> int:
-    """UN client pour les dix indicateurs : la liste des entités n'est lue
+    """UN client pour les quinze indicateurs : la liste des entités n'est lue
     qu'une fois (son cache en mémoire du client tient sans Redis). Le cache
     Redis n'est pas connecté : le job doit lire ce qui est publié aujourd'hui."""
     from app.cache import Cache

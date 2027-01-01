@@ -20,6 +20,13 @@ sont capturées le **2027-01-01** par le même appel et la même réduction
 (`lastupdated` 2026-12-16). Les réserves hors or n'ont **aucun agrégat** à la
 source : `EUU`, `HIC` et `WLD` y sont `null` sur les onze années.
 
+**R149-5a — terres, rentes et eau** (capturées le **2027-01-01**, même appel,
+même réduction, `lastupdated` 2026-12-16) : `indicator_AG.LND.ARBL.ZS.json`,
+`…NY.GDP.TOTL.RT.ZS…`, `…NY.GDP.PETR.RT.ZS…`, `…ER.H2O.INTR.PC…`,
+`…ER.H2O.FWST.ZS…`. Les rentes s'arrêtent en 2021 et l'eau en 2022 : les
+années suivantes sont des `null` de la source. Le stress hydrique n'a aucun
+agrégat et dépasse 100 % (Arabie saoudite 974 % en 2022).
+
 `HIC` (« High income ») est l'un des cinq agrégats dont `countryiso3code` est
 VIDE dans les données : il ne se rattache que par `country.id` (`XD`) →
 `iso2Code` de `/v2/country`. `FP.CPI.TOTL.ZG` porte une valeur `null` réelle :

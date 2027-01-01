@@ -1,0 +1,1596 @@
+[
+ {
+  "page": 1,
+  "pages": 1,
+  "per_page": 20000,
+  "total": 17556,
+  "sourceid": "2",
+  "lastupdated": "2026-12-16"
+ },
+ [
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2022",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2021",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2020",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2019",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2018",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2017",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2016",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "EU",
+    "value": "European Union"
+   },
+   "countryiso3code": "EUU",
+   "date": "2015",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2022",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2021",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2020",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2019",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2018",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2017",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2016",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "XD",
+    "value": "High income"
+   },
+   "countryiso3code": "",
+   "date": "2015",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2022",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2021",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2020",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2019",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2018",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2017",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2016",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "1W",
+    "value": "World"
+   },
+   "countryiso3code": "WLD",
+   "date": "2015",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2022",
+   "value": 21.38462716,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2021",
+   "value": 21.38462716,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2020",
+   "value": 21.59813707,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2019",
+   "value": 22.94676191,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2018",
+   "value": 23.56904868,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2017",
+   "value": 23.58924976,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2016",
+   "value": 23.14278211,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2015",
+   "value": 24.61349908,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2022",
+   "value": 35.35165707,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2021",
+   "value": 35.35165707,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2020",
+   "value": 35.35165707,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2019",
+   "value": 35.35165707,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2018",
+   "value": 36.8984841,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2017",
+   "value": 38.03235197,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2016",
+   "value": 33.50191886,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2015",
+   "value": 40.89008361,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2022",
+   "value": 36.64367816,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2021",
+   "value": 36.64367816,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2020",
+   "value": 36.64367816,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2019",
+   "value": 36.04597701,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2018",
+   "value": 36.36781609,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2017",
+   "value": 36.45977011,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2016",
+   "value": 36.64367816,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2015",
+   "value": 36.74364532,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2022",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2021",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2020",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2019",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2018",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2017",
+   "value": 3.43948718,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2016",
+   "value": 3.36,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2015",
+   "value": 3.192820513,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2022",
+   "value": 974.1666667,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2021",
+   "value": 974.1666667,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2020",
+   "value": 974.1666667,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2019",
+   "value": 974.1666667,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2018",
+   "value": 974.1666667,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2017",
+   "value": 955.9583333,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2016",
+   "value": 929.5833333,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2015",
+   "value": 948.875,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2025",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2024",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2023",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2022",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2021",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2020",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2019",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2018",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2017",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2016",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  },
+  {
+   "indicator": {
+    "id": "ER.H2O.FWST.ZS",
+    "value": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2015",
+   "value": 28.15525982,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 2
+  }
+ ]
+]

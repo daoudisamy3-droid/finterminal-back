@@ -1176,15 +1176,17 @@ JOBS: dict[str, Job] = {
             "Budget et dette des 40 premières économies, FMI : six grandeurs du "
             "WEO (recettes, dépenses, soldes, dette brute et nette, % du PIB, "
             "1980 → prévisions) et deux du GDD (dette des administrations et "
-            "de l'administration centrale, depuis 1950). Deux appels SDMX, "
-            "le panel dans la clé ; ~13 200 valeurs."
+            "de l'administration centrale, depuis 1950) ; réserves et or du "
+            "flux IL (R149-2 : onces, valeur en DTS, réserves totales en DTS et "
+            "en dollars, ruptures de série). Trois appels SDMX, le panel dans "
+            "la clé ; ~24 300 valeurs."
         ),
         notes=(
             (
                 "**Hebdomadaire pour une source semestrielle** (WEO en avril et "
                 "octobre, GDD annuel) : un cron semestriel imposerait un seuil "
                 "d'âge de plus de six mois, et un passage manqué resterait "
-                "invisible un semestre. Deux appels par semaine, loin de toute "
+                "invisible un semestre. Trois appels par semaine, loin de toute "
                 "aspiration en masse."
             ),
             (

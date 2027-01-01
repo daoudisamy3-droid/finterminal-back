@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 674 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 717 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 675 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 718 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 11:31 UTC", "valeur": 1 }
   ],
@@ -851,7 +851,8 @@
     { "ref": "R149", "type": "lot", "titre": "P25-0 — budgets, dette et réserves des États : quelles sources gratuites répondent", "etat": "LIVRÉ", "pr": "#1588", "note": "Budget et dette des 40 plus grandes économies : le FMI les couvre toutes, à jour ; dépenses par fonction pour 27 pays ; ressources et eau figées en 2021-2022 ; pétrole et gaz prouvés sans source gratuite. Rien à l'écran pour l'instant." },
     { "ref": "R150", "type": "lot", "titre": "P21-0 — carnet d'ordres : ce que IEX publie gratuitement", "etat": "PRÊT", "pr": "", "note": "Première mesure du lot « carnet d'ordres » : ce que la bourse IEX publie gratuitement, sa taille et ses conditions d'usage. Rien à l'écran pour l'instant." },
     { "ref": "R149-1", "type": "lot", "titre": "P25-1 — budget et dette des États servis (FMI)", "etat": "LIVRÉ", "pr": "#1589", "note": "Recettes, dépenses, soldes et dette des 40 plus grandes économies, lus chaque semaine au FMI ; chaque année dit si le chiffre est publié par l'État ou prévu par le FMI. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
-    { "ref": "R149-2", "type": "lot", "titre": "P25-2 — réserves de change et or des États", "etat": "PRÊT", "pr": "", "note": "Or en tonnes et en valeur, part de l'or dans les réserves, mois d'importations couverts. Après R149-1." },
+    { "ref": "R149-2", "type": "lot", "titre": "P25-2 — réserves de change et or des États", "etat": "LIVRÉ", "pr": "#1590", "note": "Or en tonnes et en valeur, part de l'or dans les réserves, depuis 1950, pour les 40 plus grandes économies ; la valeur de l'or recoupe le cours du marché à 1,4 % près. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
+    { "ref": "R149-2b", "type": "lot", "titre": "P25-2b — mois d'importations couverts et réserves hors or", "etat": "PRÊT", "pr": "", "note": "Combien de mois d'importations les réserves paient, selon la Banque mondiale. Après R149-2." },
     { "ref": "R149-3", "type": "lot", "titre": "P25-3 — dépenses des États par fonction", "etat": "PRÊT", "pr": "", "note": "Santé, éducation, défense, protection sociale… en part du PIB, pour 27 pays sur 40. Après R149-1." },
     { "ref": "R149-4", "type": "lot", "titre": "P25-4 — la dette détaillée des États", "etat": "PRÊT", "pr": "", "note": "Qui détient la dette, en quelle monnaie, à quelle échéance, et la dette due à l'étranger. Après R149-1." },
     { "ref": "R149-5", "type": "lot", "titre": "P25-5 — ressources des États", "etat": "PRÊT", "pr": "", "note": "Terres, rentes des ressources, eau et charbon avec leur âge ; pétrole et gaz encore sans source gratuite. Après R149-1." },

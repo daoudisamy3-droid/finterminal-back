@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~23:15 Paris — pilote local (Sonnet) : la file complétée, R151 à R153 (lot P22), PR back #1603
+
+- **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, arbre vide : premier push refusé, repris avec le bon parent), aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R150 (back), donc une ligne front : F196 toujours prématurée (`macro_bis_credit("JP")` sert encore `missing_measures` pour la dette publique), F194/F197 à F199 attendent le job du 2027-01-06. R85 demande `railway run`, R119-3 une opération Railway, D296-a2 et D310-2b une date : aucune ligne prenable.
+- **Fait** : « Reste à faire » (copie commitée) ne porte plus que des feuilles livrées, en file ou bloquées sur mesure ; le lot P22 avait ses quatre sources retenues par R108 sans aucune ligne. Ajout de R151 (NOAA ONI, PRÊT), R152 (FAO, après R151), R153 (FAOSTAT, Phase 0 du stockage, après R152). Aucun code.
+- **Vérifié** : `format_etat_chantiers --check` d'accord (lots 729 → 732), 38 tests de file verts. CI de la PR pas encore lue (pas de check-run à la création). Non fusionnée : le pilote s'en charge. Verrou retiré.
+- **Suite** : R151 au prochain réveil back (sauf si F194/F196 à F199 sont prenables, après le 2027-01-06). R151 peut demander un go de Daoudi si le planificateur n'a pas de place pour un travail de plus.
+
 ## 2027-01-01 ~23:00 Paris — pilote local (Sonnet) : R150, carnet d'ordres IEX, Phase 0, PR back #1602
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée F200 (front), donc une ligne back. R85 demande `railway run` (interdit ici), R119-3 est une opération Railway : R150, seule ligne `PRÊT` prenable.

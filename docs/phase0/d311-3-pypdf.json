@@ -1,0 +1,309 @@
+{
+  "mesure_le": "2027-01-01",
+  "ohchr_present": false,
+  "ohchr_liste_identique": null,
+  "docs_sources_textes_changes": [
+    "cme-nymex-220.pdf",
+    "impots-brochure-ir-2026-etranger.pdf",
+    "impots-brochure-ir-2026-nouveautes.pdf",
+    "impots-brochure-ir-2026-rcm.pdf",
+    "impots-formulaire-2047-2026.pdf",
+    "impots-formulaire-2074-2026.pdf",
+    "impots-notice-2047-2026.pdf",
+    "impots-notice-2074-2026.pdf",
+    "sec-form-8-k.pdf"
+  ],
+  "versions": [
+    {
+      "pypdf": "7.1.0",
+      "pypdf_charge_depuis": "pypdf-7.1.0",
+      "ohchr": null,
+      "docs_sources": {
+        "cme-comex-112.pdf": {
+          "pages": 2,
+          "caracteres": 8011,
+          "texte_sha256": "c459749863f82e2a0c345a1c82b021816125bad83c879d216cf13e0324fb41ba"
+        },
+        "cme-comex-113.pdf": {
+          "pages": 2,
+          "caracteres": 6318,
+          "texte_sha256": "91c66a3ed9c55e6e0ed4a29c1e12a63ca71dbb6eddf096d3dd1e155e6fc240a1"
+        },
+        "cme-nymex-105.pdf": {
+          "pages": 4,
+          "caracteres": 12917,
+          "texte_sha256": "2434f09997c5ff099058ca02599c6fb534b161b065520148d76dd0ce673d5c10"
+        },
+        "cme-nymex-200.pdf": {
+          "pages": 6,
+          "caracteres": 21284,
+          "texte_sha256": "346b1bac3e19f9eeb65a705043c31c65d359bb3ab15657cbc8aba7f3d07b0f3f"
+        },
+        "cme-nymex-220.pdf": {
+          "pages": 4,
+          "caracteres": 15589,
+          "texte_sha256": "2439fda6b116c36db2e316bf582f13f3ef1885595f5b58c15da4cb67cac541ea"
+        },
+        "deutsche-boerse-final-trading-session-2026.pdf": {
+          "pages": 1,
+          "caracteres": 2112,
+          "texte_sha256": "64bfc759ccb7ec0b7ffd460988071f94807fb5cc966d1d6165a555f857a748c7"
+        },
+        "impots-brochure-ir-2026-etranger.pdf": {
+          "pages": 4,
+          "caracteres": 20834,
+          "texte_sha256": "35e874dab2520eca6ecafe5062f97b7bb46a2a46cc6e56cf7855e8497506f744"
+        },
+        "impots-brochure-ir-2026-nouveautes.pdf": {
+          "pages": 7,
+          "caracteres": 28897,
+          "texte_sha256": "616f6c84ec03a1dd4d631e636e4e8999c42d5257ea060b55880784786e0ec7e0"
+        },
+        "impots-brochure-ir-2026-rcm.pdf": {
+          "pages": 16,
+          "caracteres": 194869,
+          "texte_sha256": "110b0d5f24701167f142654927a8eb61fbe848a480e70f6a1ca70b3b7b890a12"
+        },
+        "impots-formulaire-2047-2026.pdf": {
+          "pages": 4,
+          "caracteres": 12724,
+          "texte_sha256": "e3b4e1b53988f9a03dd541cfb2756f01ca4a5a1f18447d44b14b3eacc9c1a513"
+        },
+        "impots-formulaire-2074-2026.pdf": {
+          "pages": 14,
+          "caracteres": 33244,
+          "texte_sha256": "a30e09ed7b9a8fa6b149c7e2883bd62c8212ad013a6fd1e7ef971d2c83d9f3d4"
+        },
+        "impots-notice-2047-2026.pdf": {
+          "pages": 6,
+          "caracteres": 53061,
+          "texte_sha256": "b0e9dd852c159cbfdaa28d54ab7c0af6d6cf2a67b1a4d5d77059aa26a28f93d1"
+        },
+        "impots-notice-2074-2026.pdf": {
+          "pages": 27,
+          "caracteres": 178452,
+          "texte_sha256": "a982174660cc2fcf10923a28d0cded331517ccca42e026742374d6bd34680a8c"
+        },
+        "msci-islamic-index-series-methodology-2016-05.pdf": {
+          "pages": 15,
+          "caracteres": 29002,
+          "texte_sha256": "c638d48eb1083971050c03aa788111192923d0f16fa46fbe9120448893e1fbe1"
+        },
+        "msci-islamic-index-series-methodology-2025-12.pdf": {
+          "pages": 26,
+          "caracteres": 51267,
+          "texte_sha256": "1f238a040398eb296a92dad0d7df47bdace84c3a85fcea7f41240ba91805cae2"
+        },
+        "sec-form-8-k.pdf": {
+          "pages": 40,
+          "caracteres": 108113,
+          "texte_sha256": "4cb0287bd96eed425d2c4c6b5f213c34069a264c13dd609578f3143b6cb5262a"
+        },
+        "sp-shariah-indices-methodology-2026-12.pdf": {
+          "pages": 41,
+          "caracteres": 105477,
+          "texte_sha256": "fcf85b135c38092c3f338cff8e49b4d277e44362638109290b8da9d0a39187ee"
+        },
+        "xtb-table-frais-commissions-2026-05-29.pdf": {
+          "pages": 12,
+          "caracteres": 26310,
+          "texte_sha256": "6a7a5a9812eac33b8078ee5087ea60ad3d80b017bce5d3e486356d4b2b4d71db"
+        }
+      }
+    },
+    {
+      "pypdf": "7.2.0",
+      "pypdf_charge_depuis": "pypdf-7.2.0",
+      "ohchr": null,
+      "docs_sources": {
+        "cme-comex-112.pdf": {
+          "pages": 2,
+          "caracteres": 8011,
+          "texte_sha256": "c459749863f82e2a0c345a1c82b021816125bad83c879d216cf13e0324fb41ba"
+        },
+        "cme-comex-113.pdf": {
+          "pages": 2,
+          "caracteres": 6318,
+          "texte_sha256": "91c66a3ed9c55e6e0ed4a29c1e12a63ca71dbb6eddf096d3dd1e155e6fc240a1"
+        },
+        "cme-nymex-105.pdf": {
+          "pages": 4,
+          "caracteres": 12917,
+          "texte_sha256": "2434f09997c5ff099058ca02599c6fb534b161b065520148d76dd0ce673d5c10"
+        },
+        "cme-nymex-200.pdf": {
+          "pages": 6,
+          "caracteres": 21284,
+          "texte_sha256": "346b1bac3e19f9eeb65a705043c31c65d359bb3ab15657cbc8aba7f3d07b0f3f"
+        },
+        "cme-nymex-220.pdf": {
+          "pages": 4,
+          "caracteres": 15538,
+          "texte_sha256": "f75c3eb166af47fd4f4aa74ea2857076cbf0f02113ddd897c8f489509c7f4d24"
+        },
+        "deutsche-boerse-final-trading-session-2026.pdf": {
+          "pages": 1,
+          "caracteres": 2112,
+          "texte_sha256": "64bfc759ccb7ec0b7ffd460988071f94807fb5cc966d1d6165a555f857a748c7"
+        },
+        "impots-brochure-ir-2026-etranger.pdf": {
+          "pages": 4,
+          "caracteres": 20825,
+          "texte_sha256": "58cadbbe8704607a6525a3f6d09789bc93ac99bcb719a5bb6ce3443870e1d238"
+        },
+        "impots-brochure-ir-2026-nouveautes.pdf": {
+          "pages": 7,
+          "caracteres": 28859,
+          "texte_sha256": "58392b10e9809d162f92566b281f0fffe15868a711cf58552425321fff689827"
+        },
+        "impots-brochure-ir-2026-rcm.pdf": {
+          "pages": 16,
+          "caracteres": 194802,
+          "texte_sha256": "6bf61bc4d2f88ceb5ea8d72f00f1f6a0145510233d63f93a9afbde896d6ab5f2"
+        },
+        "impots-formulaire-2047-2026.pdf": {
+          "pages": 4,
+          "caracteres": 12700,
+          "texte_sha256": "8beefa213cf18995a5beb48a0beda898b41e26dcdcc45028c9047918b1a36249"
+        },
+        "impots-formulaire-2074-2026.pdf": {
+          "pages": 14,
+          "caracteres": 33243,
+          "texte_sha256": "778f511e977850eb0ac3e1ed604f7fb336ca464f09ca974928493370db6d478d"
+        },
+        "impots-notice-2047-2026.pdf": {
+          "pages": 6,
+          "caracteres": 52962,
+          "texte_sha256": "181059c9fe11f84d2e6f399b8a9b431b40de1a145e448e6f8115d9c94458eed6"
+        },
+        "impots-notice-2074-2026.pdf": {
+          "pages": 27,
+          "caracteres": 178451,
+          "texte_sha256": "276dbf557502987a233cc0d0ed367418e63dd26beb408461cc423af82d1fee43"
+        },
+        "msci-islamic-index-series-methodology-2016-05.pdf": {
+          "pages": 15,
+          "caracteres": 29002,
+          "texte_sha256": "c638d48eb1083971050c03aa788111192923d0f16fa46fbe9120448893e1fbe1"
+        },
+        "msci-islamic-index-series-methodology-2025-12.pdf": {
+          "pages": 26,
+          "caracteres": 51267,
+          "texte_sha256": "1f238a040398eb296a92dad0d7df47bdace84c3a85fcea7f41240ba91805cae2"
+        },
+        "sec-form-8-k.pdf": {
+          "pages": 40,
+          "caracteres": 108103,
+          "texte_sha256": "64635c78e57341521a5bbf7e3abaac18f2437360bddae26716c49c3171e26c7d"
+        },
+        "sp-shariah-indices-methodology-2026-12.pdf": {
+          "pages": 41,
+          "caracteres": 105477,
+          "texte_sha256": "fcf85b135c38092c3f338cff8e49b4d277e44362638109290b8da9d0a39187ee"
+        },
+        "xtb-table-frais-commissions-2026-05-29.pdf": {
+          "pages": 12,
+          "caracteres": 26310,
+          "texte_sha256": "6a7a5a9812eac33b8078ee5087ea60ad3d80b017bce5d3e486356d4b2b4d71db"
+        }
+      }
+    },
+    {
+      "pypdf": "7.4.2",
+      "pypdf_charge_depuis": "pypdf-7.4.2",
+      "ohchr": null,
+      "docs_sources": {
+        "cme-comex-112.pdf": {
+          "pages": 2,
+          "caracteres": 8011,
+          "texte_sha256": "c459749863f82e2a0c345a1c82b021816125bad83c879d216cf13e0324fb41ba"
+        },
+        "cme-comex-113.pdf": {
+          "pages": 2,
+          "caracteres": 6318,
+          "texte_sha256": "91c66a3ed9c55e6e0ed4a29c1e12a63ca71dbb6eddf096d3dd1e155e6fc240a1"
+        },
+        "cme-nymex-105.pdf": {
+          "pages": 4,
+          "caracteres": 12917,
+          "texte_sha256": "2434f09997c5ff099058ca02599c6fb534b161b065520148d76dd0ce673d5c10"
+        },
+        "cme-nymex-200.pdf": {
+          "pages": 6,
+          "caracteres": 21284,
+          "texte_sha256": "346b1bac3e19f9eeb65a705043c31c65d359bb3ab15657cbc8aba7f3d07b0f3f"
+        },
+        "cme-nymex-220.pdf": {
+          "pages": 4,
+          "caracteres": 15538,
+          "texte_sha256": "f75c3eb166af47fd4f4aa74ea2857076cbf0f02113ddd897c8f489509c7f4d24"
+        },
+        "deutsche-boerse-final-trading-session-2026.pdf": {
+          "pages": 1,
+          "caracteres": 2112,
+          "texte_sha256": "64bfc759ccb7ec0b7ffd460988071f94807fb5cc966d1d6165a555f857a748c7"
+        },
+        "impots-brochure-ir-2026-etranger.pdf": {
+          "pages": 4,
+          "caracteres": 20825,
+          "texte_sha256": "58cadbbe8704607a6525a3f6d09789bc93ac99bcb719a5bb6ce3443870e1d238"
+        },
+        "impots-brochure-ir-2026-nouveautes.pdf": {
+          "pages": 7,
+          "caracteres": 28859,
+          "texte_sha256": "58392b10e9809d162f92566b281f0fffe15868a711cf58552425321fff689827"
+        },
+        "impots-brochure-ir-2026-rcm.pdf": {
+          "pages": 16,
+          "caracteres": 194802,
+          "texte_sha256": "6bf61bc4d2f88ceb5ea8d72f00f1f6a0145510233d63f93a9afbde896d6ab5f2"
+        },
+        "impots-formulaire-2047-2026.pdf": {
+          "pages": 4,
+          "caracteres": 12700,
+          "texte_sha256": "8beefa213cf18995a5beb48a0beda898b41e26dcdcc45028c9047918b1a36249"
+        },
+        "impots-formulaire-2074-2026.pdf": {
+          "pages": 14,
+          "caracteres": 33243,
+          "texte_sha256": "778f511e977850eb0ac3e1ed604f7fb336ca464f09ca974928493370db6d478d"
+        },
+        "impots-notice-2047-2026.pdf": {
+          "pages": 6,
+          "caracteres": 52962,
+          "texte_sha256": "181059c9fe11f84d2e6f399b8a9b431b40de1a145e448e6f8115d9c94458eed6"
+        },
+        "impots-notice-2074-2026.pdf": {
+          "pages": 27,
+          "caracteres": 178451,
+          "texte_sha256": "276dbf557502987a233cc0d0ed367418e63dd26beb408461cc423af82d1fee43"
+        },
+        "msci-islamic-index-series-methodology-2016-05.pdf": {
+          "pages": 15,
+          "caracteres": 29002,
+          "texte_sha256": "c638d48eb1083971050c03aa788111192923d0f16fa46fbe9120448893e1fbe1"
+        },
+        "msci-islamic-index-series-methodology-2025-12.pdf": {
+          "pages": 26,
+          "caracteres": 51267,
+          "texte_sha256": "1f238a040398eb296a92dad0d7df47bdace84c3a85fcea7f41240ba91805cae2"
+        },
+        "sec-form-8-k.pdf": {
+          "pages": 40,
+          "caracteres": 108103,
+          "texte_sha256": "64635c78e57341521a5bbf7e3abaac18f2437360bddae26716c49c3171e26c7d"
+        },
+        "sp-shariah-indices-methodology-2026-12.pdf": {
+          "pages": 41,
+          "caracteres": 105477,
+          "texte_sha256": "fcf85b135c38092c3f338cff8e49b4d277e44362638109290b8da9d0a39187ee"
+        },
+        "xtb-table-frais-commissions-2026-05-29.pdf": {
+          "pages": 12,
+          "caracteres": 26310,
+          "texte_sha256": "6a7a5a9812eac33b8078ee5087ea60ad3d80b017bce5d3e486356d4b2b4d71db"
+        }
+      }
+    }
+  ]
+}

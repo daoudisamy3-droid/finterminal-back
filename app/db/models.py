@@ -3743,3 +3743,48 @@ class ImfFiscalFlag(Base):
     nature_of_data = Column(String, nullable=True)
     recording_basis = Column(String, nullable=True)
     checked_on = Column(Date, nullable=False)
+
+
+class EiaCoalSeries(Base):
+    """Les réserves de charbon d'une entité de l'EIA (R149-5b, lot P25).
+
+    Écrite par `scripts/refresh_eia_coal.py`, seconde étape du job
+    `worldbank_wdi`, lue par `/api/v1/macro/states/coal`. `checked_on` est la
+    colonne que lit `/health` : le JOUR DE LA VÉRIFICATION, jamais l'année
+    servie — l'EIA reconduit la même valeur des années durant.
+
+    `unchanged_since` est la première année de la dernière suite de valeurs
+    identiques, réécrite à chaque lecture : médiane 2014 sur le panel de 40
+    (2008 pour le Canada et le Brésil), mesuré le 2027-01-01. `source_updated`
+    est le `last_updated` que l'EIA donne à la série (2026-11-19 pour les 230).
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "eia_coal_series"
+
+    entity = Column(String, primary_key=True)  # code EIA : ISO3, ou WORL…
+    name = Column(String, nullable=True)
+    units = Column(String, nullable=False)
+    is_country = Column(Boolean, nullable=False)
+    first_year = Column(Integer, nullable=True)
+    last_year = Column(Integer, nullable=True)
+    unchanged_since = Column(Integer, nullable=True)
+    source_updated = Column(DateTime(timezone=True), nullable=True)
+    checked_on = Column(Date, nullable=False)
+
+
+class EiaCoalValue(Base):
+    """Une réserve annuelle de charbon, en millions de tonnes courtes.
+
+    Ajout ou mise à jour, jamais de suppression. `captured_on` est le jour où
+    la valeur est arrivée ou a changé. Un marqueur de l'EIA (`--`, `NA`, `ie`)
+    n'est jamais écrit ; un `0` l'est (« aucune réserve publiée »).
+    """
+
+    __tablename__ = "eia_coal_values"
+
+    entity = Column(String, primary_key=True)
+    year = Column(Integer, primary_key=True)
+    value = Column(Float, nullable=False)
+    captured_on = Column(Date, nullable=False)

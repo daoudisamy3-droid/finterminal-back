@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~23:00 Paris — pilote local (Sonnet) : R150, carnet d'ordres IEX, Phase 0, PR back #1602
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée F200 (front), donc une ligne back. R85 demande `railway run` (interdit ici), R119-3 est une opération Railway : R150, seule ligne `PRÊT` prenable.
+- **Mesuré** (`python -m scripts.measure_p21_iex`, critères commités avant) : 5 séances glissantes (23 au 30/12), 4 flux, 4,4 à 9,6 Go compressés par fichier et par séance, tout le marché ; `HEAD` = listing à l'octet ; conditions d'usage : dix clauses, aucune bloquante, citer IEX. Lecteurs : `iextrading4j-hist` vivant, `iex_parser` et `go-iex` dormants, `iex-cppparser` introuvable.
+- **Verdict** : « trop lourde pour Railway ». Reste à arbitrer : lecture en flux avec filtre sur les titres suivis, ou Databento (payant). Aucun ticket ouvert : rien ne presse.
+- **CI** verte (pytest, état). PR non fusionnée (le pilote s'en charge, fenêtre D8). Verrou retiré.
+- **Suite** : le front F194/F197/F198/F199 attend le job `worldbank_wdi` du 2027-01-06 ; F196 attend `bis`. Côté back, rien de `PRÊT` prenable : au prochain réveil, compléter la file depuis « Reste à faire ».
+
 ## 2027-01-01 ~22:20 Paris — pilote local (Opus) : F200, réserves de pétrole et de gaz dans la fiche pays, PR front #371
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5d (back), donc une ligne front. F196 n'est toujours pas prenable : `macro_bis_credit("JP")`, relu à 20:05 UTC, range encore les deux mesures de dette publique dans `missing_measures`. F200 était prête.

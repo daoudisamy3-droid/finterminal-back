@@ -1,0 +1,1580 @@
+[
+ {
+  "page": 1,
+  "pages": 1,
+  "per_page": 20000,
+  "total": 14820,
+  "sourceid": "22",
+  "lastupdated": "2026-10-30"
+ },
+ [
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 3968970031718.96,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 3795876843005.01,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 3758214284576.77,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 3764000534135.5,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 3639265037567.56,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 3214410261950.49,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 3073864604178.79,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 3297171906578.02,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 3001910874753.04,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 2957413074291.22,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 2908896609663.1,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 2666877745885.95,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 2702758805080.97,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "EMU",
+    "value": "Euro area"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 2618269443647.12,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 2150813959905.6,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 2056599836499,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 2001437682325,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 2010267553437.8,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 1980315455260,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 1757188722555,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 1676275074611.7,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 1829334545776.8,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 1671128568353.5,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 1671388132023.7,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 1671879961700,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 1513802612121.8,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 1549595734311,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "FRA",
+    "value": "France"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 1527802991475,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 1681541332200,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 1642388117600,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 1588174650000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 1566446648800,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 1507141604000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 1353373959000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 1293866838000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 1373954086800,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 1254540360000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 1260246918800,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 1274477165000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 1174720987000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 1166141293200,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "DEU",
+    "value": "Germany"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 1130071275000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 1167854079893.54,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 1232347377864.57,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 1225546955906.2,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 1247295114122.6,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 1303840563537.83,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 1198651849272.04,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 1140745336621.6,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 1249304780073.85,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 1170343972766.19,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 1322601908547.92,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 1358401922271.66,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 1297618614111.22,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 1444748293604.93,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "JPN",
+    "value": "Japan"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 1525249158966.15,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 72793331311.9285,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 74382788835.966,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 73025327933.7406,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 68304026832.0316,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 70604659202.2195,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 63987745439.7787,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 63254477242.3359,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 71648711358.8773,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 59605345580.4891,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 58238206297.7215,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 61307994008.3909,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 60053101762.6936,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 60161543406.1296,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "MYS",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 61499819552.914,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 153450283842.668,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 153251821404.885,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 139988445404.885,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 129128577919.362,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 122682894586.029,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 126399009433.826,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 112918683434.559,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 111268203949.022,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 111361523949.022,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 106123655130.152,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 94266975130.152,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 83759925311.282,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 84258917311.282,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "SAU",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 79847155159.0767,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2026Q2",
+   "value": 10566139000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2026Q1",
+   "value": 10584074000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2025Q4",
+   "value": 10372074000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2025Q3",
+   "value": 10281372000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2025Q2",
+   "value": 10147198000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2025Q1",
+   "value": 10154510000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2024Q4",
+   "value": 9672867000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2024Q3",
+   "value": 9653835000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2024Q2",
+   "value": 9412551000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2024Q1",
+   "value": 9240843000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2023Q4",
+   "value": 8978058000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2023Q3",
+   "value": 8799734000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2023Q2",
+   "value": 8733949000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DT.DOD.DECT.CD.GG.AR.US",
+    "value": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD"
+   },
+   "country": {
+    "id": "USA",
+    "value": "United States"
+   },
+   "countryiso3code": "",
+   "date": "2023Q1",
+   "value": 8449138000000,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  }
+ ]
+]

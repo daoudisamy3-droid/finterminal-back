@@ -1914,14 +1914,19 @@ async def world_bank_country(
         description=(
             "Indicateurs séparés par des virgules, code WDI ou clé courte "
             "(gdp_growth, inflation, population, reserves_ex_gold, "
-            "reserves_import_months). Défaut : les trois premiers ; les "
-            "réserves se demandent nommément."
+            "reserves_import_months ; trimestriels : gov_debt_gross_qpsd, "
+            "gov_debt_nonresident_qpsd, gov_debt_foreign_currency_qpsd, "
+            "gov_debt_short_term_qpsd, gov_external_debt_usd_qeds). Défaut : "
+            "les trois premiers ; les autres se demandent nommément, jamais "
+            "annuels et trimestriels dans le même appel."
         ),
     ),
     from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
 ) -> dict[str, Any]:
     """Une entité (pays ou agrégat) : croissance du PIB, inflation, population,
-    réserves hors or et réserves en mois d'importations, 1960 →.
+    réserves hors or et réserves en mois d'importations, 1960 → ; ou la dette
+    détaillée des administrations, trimestrielle (QPSD depuis 1995, QEDS
+    depuis 1998).
 
     Code à trois lettres de la Banque mondiale (`FRA`, `HIC` pour « High
     income », `WLD` pour le monde). `entity_kind` dit pays ou agrégat. Chaque
@@ -1934,6 +1939,17 @@ async def world_bank_country(
         if indicators
         else list(wdi.DEFAULT_INDICATORS)
     )
+    # Mesuré (R149-4b, C8) : les dix séries d'un pays, tout l'historique,
+    # font 202 Ko en JSON, au ras du plafond MCP de 204 800 octets ; les cinq
+    # trimestrielles seules 135 Ko, les cinq annuelles 62 Ko. Et une
+    # fréquence par graphique (S23).
+    frequencies = {wdi.frequency(k) for k in wanted}
+    if len(frequencies) > 1:
+        raise HTTPException(
+            422,
+            "indicateurs annuels et trimestriels dans le même appel : les demander "
+            "séparément (une fréquence par appel, plafond de transport MCP).",
+        )
     entity = code.strip().upper()
     rows, totals, reason = await _wdi_read(wanted, [entity], from_year)
     if rows is None:
@@ -1955,14 +1971,21 @@ async def world_bank_country(
             missing[indicator] = "not_loaded" if indicator not in totals else "no_rows_for_entity"
             continue
         series.append(wdi.serve_series(indicator, _wdi_entity(lines[0]), lines))
+    # Les jeux qui ont réellement répondu : WDI, QPSD, QEDS ne se confondent
+    # pas (R149-4b), chacun sa citation.
+    answered = sorted({s["source"] for s in series}) or [wdi.SOURCE]
     return {
-        "source": wdi.SOURCE,
+        "source": "+".join(answered),
         "data": {
             "entity": _wdi_entity(rows[0]),
             "series": series,
             "missing_indicators": missing,
             "attribution": {
                 "citation": wdi.CITATION,
+                "citations": {
+                    s["indicator"]: wdi.SOURCES[wdi.source_id(s["indicator"])]["citation"]
+                    for s in series
+                },
                 "license": wdi.LICENSE,
                 "license_url": wdi.LICENSE_URL,
                 "original_producers": {
@@ -1980,15 +2003,19 @@ async def world_bank_compare(
     indicator: str = Query(
         ...,
         description=(
-            "Un indicateur : gdp_growth, inflation, population, reserves_ex_gold "
-            "ou reserves_import_months (ou son code WDI)."
+            "Un indicateur : gdp_growth, inflation, population, reserves_ex_gold, "
+            "reserves_import_months, ou l'une des cinq dettes trimestrielles "
+            "(gov_debt_gross_qpsd, gov_debt_nonresident_qpsd, "
+            "gov_debt_foreign_currency_qpsd, gov_debt_short_term_qpsd, "
+            "gov_external_debt_usd_qeds) — ou son code."
         ),
     ),
     countries: str = Query(
         ...,
         description=(
             f"Codes Banque mondiale séparés par des virgules, {wdi.MAX_COMPARE_ENTITIES} "
-            "au plus (ex. FRA,USA,DEU,JPN,SAU,MYS). Agrégats permis (WLD, HIC, EUU)."
+            f"au plus ({wdi.MAX_COMPARE_ENTITIES_QUARTERLY} pour un indicateur "
+            "trimestriel) (ex. FRA,USA,DEU,JPN,SAU,MYS). Agrégats permis (WLD, HIC, EUU)."
         ),
     ),
     from_year: int | None = Query(None, ge=1960, le=2100, description="Première année servie."),
@@ -2003,10 +2030,12 @@ async def world_bank_compare(
     entities = _wdi_codes(countries)
     if not entities:
         raise HTTPException(422, "countries attendu : au moins un code.")
-    if len(entities) > wdi.MAX_COMPARE_ENTITIES:
+    cap = wdi.max_compare_entities(code)
+    if len(entities) > cap:
         raise HTTPException(
             422,
-            f"{len(entities)} entités demandées, {wdi.MAX_COMPARE_ENTITIES} au plus par appel "
+            f"{len(entities)} entités demandées, {cap} au plus par appel pour un "
+            f"indicateur {'trimestriel' if cap < wdi.MAX_COMPARE_ENTITIES else 'annuel'} "
             "(plafond de transport MCP).",
         )
     rows, totals, reason = await _wdi_read([code], entities, from_year)
@@ -2025,13 +2054,13 @@ async def world_bank_compare(
         series.append(wdi.serve_series(code, _wdi_entity(lines[0]), lines))
     spec = wdi.INDICATORS[code]
     out: dict[str, Any] = {
-        "source": wdi.SOURCE if series else "none",
+        "source": wdi.SOURCES[wdi.source_id(code)]["name"] if series else "none",
         "data": {
             "indicator": code,
             "key": spec["key"],
             "label": spec["label"],
             "unit": spec["unit"],
-            "frequency": wdi.FREQUENCY,
+            "frequency": wdi.frequency(code),
             "series": series,
             "unknown_entities": unknown,
             "attribution": wdi.attribution(code),

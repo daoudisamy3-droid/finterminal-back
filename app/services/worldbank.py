@@ -109,8 +109,8 @@ class WorldBankClient:
         self.limiter = limiter or WORLDBANK_LIMITER
         self._client: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
-        # Liste des entités WDI gardée en mémoire : le job lit cinq indicateurs
-        # d'affilée, sans Redis, et ne doit pas relire `/v2/country` cinq fois.
+        # Liste des entités WDI gardée en mémoire : le job lit dix indicateurs
+        # d'affilée, sans Redis, et ne doit pas relire `/v2/country` dix fois.
         self._wdi_entities: dict[str, dict[str, Any]] | None = None
 
     def _http(self) -> httpx.AsyncClient:
@@ -216,7 +216,7 @@ class WorldBankClient:
     # Même limiteur, même contrat : ne lève jamais, `(None, raison)` nommée.
     # Logique pure dans `app/services/wdi.py`. Mesure :
     # `docs/parallele/vague1/mesure-banque-mondiale.md`. Aucun quota publié,
-    # 20 appels d'affilée mesurés sans 429 : le job en fait six.
+    # 20 appels d'affilée mesurés sans 429 : le job en fait onze.
 
     async def _get_wdi_json(
         self, url: str, params: dict[str, Any]
@@ -274,8 +274,10 @@ class WorldBankClient:
         if entities is None:
             return None, f"countries_unavailable:{reason}"
         params: dict[str, Any] = {"format": "json", "per_page": wdi.PER_PAGE}
+        if wdi.source_id(indicator) != wdi.DEFAULT_SOURCE_ID:
+            params["source"] = wdi.source_id(indicator)
         if years is not None:
-            params["date"] = f"{years[0]}:{years[1]}"
+            params["date"] = wdi.window_param(indicator, years)
         payload, reason = await self._get_wdi_json(
             f"{wdi.API_BASE}/country/all/indicator/{indicator}", params
         )

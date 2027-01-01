@@ -4824,10 +4824,11 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def macro_world_bank_country(
         code: Annotated[str, Field(pattern=r"^[A-Za-z0-9]{2,3}$")],
-        indicators: Annotated[str | None, Field(max_length=120)] = None,
+        # 200 : les cinq clés trimestrielles séparées par des virgules en font 128.
+        indicators: Annotated[str | None, Field(max_length=200)] = None,
         from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
     ) -> dict[str, Any]:
-        """Croissance du PIB, inflation, population et réserves d'un pays, 1960 → dernière année.
+        """Croissance du PIB, inflation, population, réserves et dette détaillée d'un pays (Banque mondiale).
 
         LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la
         requête. `code` : code Banque mondiale à trois lettres (`FRA`, `SAU`,
@@ -4842,6 +4843,19 @@ def register_discovery(server: FastMCP) -> None:
         (FMI IL, autre convention). Aucun agrégat pour les réserves hors or
         (`null` à la source).
 
+        **Dette détaillée des administrations publiques, TRIMESTRIELLE**
+        (R149-4b), à demander nommément et JAMAIS avec un indicateur annuel
+        dans le même appel (422) : `gov_debt_gross_qpsd` (dette brute, % du
+        PIB), `gov_debt_nonresident_qpsd` (dont détenue par des non-résidents),
+        `gov_debt_foreign_currency_qpsd` (dont en devises étrangères),
+        `gov_debt_short_term_qpsd` (dont à court terme) — QPSD, depuis 1995 —
+        et `gov_external_debt_usd_qeds` (dette extérieure, dollars courants,
+        QEDS, depuis 1998). Période `2026Q2`, `date` au dernier jour du
+        trimestre. Le QPSD n'est PAS la dette du WEO (`macro_states_fiscal`) :
+        autre couverture d'instruments, 7,4 points d'écart médian ; ne jamais
+        les tracer ensemble. Couverture très inégale : la France n'a ni la part
+        des non-résidents ni celle en devises (absentes à la source).
+
         **ANNUEL, avec un an de délai** : l'année N paraît en décembre N+1.
         Chaque valeur porte `source`, `date` (31/12 de l'année), `unit`
         (`percent`, `persons`, `usd` ou `months`), `frequency`, `published_on` (mise à jour de
@@ -4851,10 +4865,11 @@ def register_discovery(server: FastMCP) -> None:
 
         La dette publique (`GC.DOD.TOTL.GD.ZS`) est ÉCARTÉE : 13 pays
         seulement pour 2025, ni la France ni le Japon. Table vide →
-        `unavailable_reason: no_rows`. Citer : « Source : Banque mondiale
-        (WDI), CC BY 4.0 », dans `attribution`.
+        `unavailable_reason: no_rows`. Citer la phrase de
+        `attribution.citations` pour chaque série (WDI, QPSD ou QEDS, CC BY 4.0).
 
-        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        Enveloppe `{source, data}` ; `source` nomme les jeux qui ont répondu
+        (`world_bank_wdi`, `world_bank_qpsd`, `world_bank_qeds`, joints par `+`).
         """
         params: dict[str, Any] = {}
         if indicators is not None:
@@ -4876,10 +4891,14 @@ def register_discovery(server: FastMCP) -> None:
         """Un indicateur Banque mondiale, plusieurs pays côte à côte (10 au plus).
 
         LECTURE SEULE, depuis notre base. `indicator` : `gdp_growth`,
-        `inflation`, `population`, `reserves_ex_gold` ou
-        `reserves_import_months` (ou leur code WDI). `countries` : codes
+        `inflation`, `population`, `reserves_ex_gold`,
+        `reserves_import_months`, ou l'une des cinq dettes TRIMESTRIELLES
+        (`gov_debt_gross_qpsd`, `gov_debt_nonresident_qpsd`,
+        `gov_debt_foreign_currency_qpsd`, `gov_debt_short_term_qpsd`,
+        `gov_external_debt_usd_qeds`) — ou leur code. `countries` : codes
         à trois lettres séparés par des virgules (ex. `FRA,USA,DEU,JPN,SAU,MYS`),
-        10 au plus, sinon 422 avant toute lecture. Un code inconnu est NOMMÉ
+        10 au plus (**6 pour une dette trimestrielle** : 126 trimestres par
+        pays), sinon 422 avant toute lecture. Un code inconnu est NOMMÉ
         dans `unknown_entities` au lieu de faire échouer l'appel.
 
         **Pays et agrégats ne s'additionnent pas** (`entity_kind` par série).
@@ -4888,8 +4907,9 @@ def register_discovery(server: FastMCP) -> None:
         série donne la dernière année REMPLIE, qui diffère d'un pays à
         l'autre (France 2025, inflation américaine 2024).
 
-        Citer : « Source : Banque mondiale (WDI), CC BY 4.0 ».
-        Enveloppe `{source, data}` ; `source: "world_bank_wdi"`.
+        Citer `attribution.citation` (WDI, QPSD ou QEDS, CC BY 4.0).
+        Enveloppe `{source, data}` ; `source` : `world_bank_wdi`,
+        `world_bank_qpsd` ou `world_bank_qeds` selon l'indicateur.
         """
         params: dict[str, Any] = {"indicator": indicator, "countries": countries}
         if from_year is not None:

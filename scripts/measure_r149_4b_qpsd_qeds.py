@@ -44,7 +44,8 @@ Critères fixés d'avance (poussés avec ce script, avant la mesure) :
   (~230 octets par point, mesuré à R131) ; et la comparaison à 10 entités du
   job (`MAX_COMPARE_ENTITIES`). Sous 200 Ko, ou la fenêtre à imposer est nommée.
 
-Gel : `docs/phase0/etats-dette-detaillee-bm.json`. Codes de sortie : 0 écrit ;
+Gel : `docs/phase0/etats-dette-detaillee-bm.json` (le jugement) ; les réponses
+brutes dans `mesures/` (non versionné). Codes de sortie : 0 écrit ;
 3 la source n'a pas répondu, rien n'est écrit.
 """
 
@@ -67,6 +68,9 @@ from app.services import wdi  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
 GEL = RACINE / "docs" / "phase0" / "etats-dette-detaillee-bm.json"
+#: Les réponses brutes (~10 Mo, cinq séries lues trois fois) : hors du dépôt
+#: (`mesures/` est ignoré), relues par `--offline` sur le poste qui a mesuré.
+BRUT = RACINE / "mesures" / "etats-dette-detaillee-bm-brut.json"
 PANEL_GEL = RACINE / "docs" / "phase0" / "etats-budget-dette.json"
 AGENT = "FinTerminal/1.0 (measurement probe)"
 
@@ -94,11 +98,43 @@ def _panel() -> list[str]:
     return [p["iso3"] if isinstance(p, dict) else p for p in panel]
 
 
-def _metadata(client: httpx.Client, source: int, code: str) -> dict[str, str]:
+#: Écart à C1, déclaré : pour les sources 20 et 22, la route des métadonnées
+#: de SÉRIE répond `200` avec l'erreur XML `160 Data not found` (mesuré le
+#: 2027-01-01) ; seule une note pays-série existe, sans licence. La licence
+#: est donc lue sur la fiche du jeu au catalogue de la Banque mondiale (l'API
+#: du catalogue a répondu 429 à chaque essai ; la page, elle, se lit).
+LICENCES_CATALOGUE: dict[int, dict[str, str]] = {
+    20: {
+        "jeu": "Quarterly Public Sector Debt",
+        "licence": "Creative Commons Attribution 4.0",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+        "lu_le": "2027-01-01",
+    },
+    22: {
+        "jeu": "Quarterly External Debt Statistics SDDS",
+        "licence": "Creative Commons Attribution 4.0",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037740/quarterly-external-debt-statistics-sdds",
+        "lu_le": "2027-01-01",
+    },
+}
+
+
+def _metadata(client: httpx.Client, source: int, code: str) -> dict[str, Any]:
+    """Ce que l'API sert sur la série : route de métadonnées (réponse brute),
+    et la fiche indicateur (`name`, `sourceNote`) dans SA source."""
+    out: dict[str, Any] = {}
     r = client.get(f"{wdi.API_BASE}/sources/{source}/series/{code}/metadata", params={"format": "json"})
+    out["route_metadonnees"] = {"http": r.status_code, "debut": r.text[:160]}
+    r = client.get(f"{wdi.API_BASE}/indicator/{code}", params={"format": "json", "source": source})
     r.raise_for_status()
-    src = r.json()["source"][0]["concept"][0]["variable"][0]["metatype"]
-    return {m["id"]: m["value"] for m in src}
+    fiche = r.json()[1][0]
+    out["IndicatorName"] = fiche.get("name")
+    out["sourceNote"] = fiche.get("sourceNote")
+    out["source_nom"] = (fiche.get("source") or {}).get("value")
+    r = client.get(f"{wdi.API_BASE}/sources/{source}", params={"format": "json"})
+    r.raise_for_status()
+    out["source_lastupdated"] = r.json()[1][0].get("lastupdated")
+    return out
 
 
 def _lire(client: httpx.Client, code: str, source: int, date: str | None) -> dict[str, Any]:
@@ -153,9 +189,12 @@ def lire_source(gel_brut: dict[str, Any]) -> int:
             for code, source in SERIES.items():
                 s: dict[str, Any] = {"source": source, "metadonnees": _metadata(client, source, code)}
                 s["complet"] = _lire(client, code, source, None)
+                # Premier passage : la forme en années, seule lue, a rendu
+                # TOUT l'historique sans erreur (13 482 lignes pour 4 066
+                # attendues) : ces sources l'ignorent en silence. Les deux
+                # formes sont donc toujours lues, et jugées toutes deux.
                 s["fenetre_annees"] = _lire(client, code, source, f"{debut}:{maintenant.year}")
-                if "erreur" in s["fenetre_annees"] or not s["fenetre_annees"].get("lignes"):
-                    s["fenetre_trimestres"] = _lire(client, code, source, f"{debut}Q1:{maintenant.year}Q4")
+                s["fenetre_trimestres"] = _lire(client, code, source, f"{debut}Q1:{maintenant.year}Q4")
                 gel_brut["series"][code] = s
     except httpx.HTTPError as exc:
         sys.stdout.write(f"source muette : {type(exc).__name__}\n")
@@ -172,7 +211,12 @@ def _trimestre_courant(lu_le: str) -> tuple[int, int]:
 
 def juger(brut: dict[str, Any], panel: list[str]) -> dict[str, Any]:
     """Applique C1 à C8 aux réponses brutes. Pur : rejouable hors réseau."""
-    iso2_vers_code: dict[str, str] = brut["entites"]
+    # Premier passage : le QEDS (source 22) met le code à TROIS lettres dans
+    # `country.id` (`AFG`), là où la source 2 et le QPSD mettent l'ISO2
+    # (`AL`) ; lu par l'ISO2 seul, ses 130 entités sortaient inconnues. Le
+    # rattachement essaie donc l'ISO2, puis le code à trois lettres.
+    iso2_vers_code: dict[str, str] = dict(brut["entites"])
+    iso2_vers_code.update({code: code for code in brut["entites"].values()})
     agregats = set(brut["entites_agregats"])
     courant = _trimestre_courant(brut["lu_le"])
     debut, fin = brut["fenetre"]
@@ -208,10 +252,18 @@ def juger(brut: dict[str, Any], panel: list[str]) -> dict[str, Any]:
         recents = [p for p in panel if p in derniere and int(derniere[p][:4]) >= RECENT_MIN]
 
         # C5 : la fenêtre rend-elle les lignes de la lecture complète ?
-        fen = s.get("fenetre_trimestres") or s["fenetre_annees"]
-        forme = "trimestres" if "fenetre_trimestres" in s else "annees"
         attendu = {(l["id"], l["date"]) for l in lignes if PERIODE.match(l["date"]) and debut <= int(l["date"][:4]) <= fin}
-        recu = {(l["id"], l["date"]) for l in (fen.get("lignes") or [])}
+
+        def _fenetre(f: dict[str, Any]) -> dict[str, Any]:
+            recu = {(l["id"], l["date"]) for l in (f.get("lignes") or [])}
+            return {"date": f.get("date"), "http": f.get("http"), "erreur": f.get("erreur"),
+                    "lignes_recues": len(recu), "manquantes": len(attendu - recu),
+                    "en_trop": len(recu - attendu), "exacte": bool(attendu) and attendu == recu}
+
+        formes = {"annees": _fenetre(s["fenetre_annees"])}
+        if "fenetre_trimestres" in s:
+            formes["trimestres"] = _fenetre(s["fenetre_trimestres"])
+        exactes = [k for k, v in formes.items() if v["exacte"]]
 
         # C8 : la série la plus longue d'un pays, au format servi.
         points_par_entite: dict[str, int] = {}
@@ -222,23 +274,24 @@ def juger(brut: dict[str, Any], panel: list[str]) -> dict[str, Any]:
         out["series"][code] = {
             "source": s["source"],
             "nom_source": meta.get("IndicatorName"),
-            "licence": meta.get("License_Type"),
-            "unite": meta.get("Unitofmeasure"),
-            "periodicite": meta.get("Periodicity"),
-            "producteur": meta.get("Source"),
-            "definition": meta.get("Longdefinition"),
+            "licence": LICENCES_CATALOGUE[s["source"]]["licence"],
+            "licence_lue_sur": LICENCES_CATALOGUE[s["source"]]["url"],
+            "route_metadonnees_serie": meta.get("route_metadonnees"),
+            "unite": None,
+            "periodicite": None,
+            "producteur": meta.get("source_nom"),
+            "note_source": meta.get("sourceNote"),
+            "source_mise_a_jour": meta.get("source_lastupdated"),
             "publie_le": complet.get("lastupdated"),
-            "C1_licence": meta.get("License_Type") == "CC BY-4.0",
+            "C1_licence": LICENCES_CATALOGUE[s["source"]]["licence"] == "Creative Commons Attribution 4.0",
             "C2": {"http": complet.get("http"), "pages": complet.get("pages"), "total": complet.get("total"),
                    "lignes": len(lignes), "octets": complet.get("octets"), "tenu": complet.get("pages") == 1},
             "C3": {"entites_inconnues": inconnus, "tenu": not inconnus},
             "C4": {"periodes_hors_forme": mauvaises_dates[:10], "periodes_futures": futures,
                    "indicateur_different": autre_indicateur,
                    "tenu": not mauvaises_dates and not futures and not autre_indicateur},
-            "C5": {"forme": forme, "date": fen.get("date"), "http": fen.get("http"),
-                   "erreur": fen.get("erreur"), "lignes_attendues": len(attendu), "lignes_recues": len(recu),
-                   "manquantes": len(attendu - recu), "en_trop": len(recu - attendu),
-                   "tenu": bool(attendu) and attendu == recu},
+            "C5": {"lignes_attendues": len(attendu), "formes": formes,
+                   "forme_exacte": exactes[0] if exactes else None, "tenu": bool(exactes)},
             "C6": {"panel_recents": len(recents), "panel_absents": sorted(set(panel) - set(recents)),
                    "tenu": len(recents) >= SEUIL_PAYS},
             "lignes_avec_valeur": len(vals),
@@ -294,25 +347,22 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     panel = _panel()
     if args.offline:
-        gel = json.loads(GEL.read_text(encoding="utf-8"))
-        brut = gel["brut"]
+        brut = json.loads(BRUT.read_text(encoding="utf-8"))
     else:
         brut = {}
         code = lire_source(brut)
         if code:
             return code
+        BRUT.parent.mkdir(exist_ok=True)
+        BRUT.write_text(json.dumps(brut, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     jugement = juger(brut, panel)
-    if not args.offline:
-        GEL.write_text(
-            json.dumps({"jugement": jugement, "brut": brut}, ensure_ascii=False, separators=(",", ":")) + "\n",
-            encoding="utf-8",
-        )
+    GEL.write_text(json.dumps(jugement, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for code, s in jugement["series"].items():
         sys.stdout.write(
             f"{code} src={s['source']} licence={s['licence']} unite={s['unite']} per={s['periodicite']} "
             f"panel={s['C6']['panel_recents']}/40 {s['premiere_periode']}->{s['derniere_periode']} "
             f"C1={s['C1_licence']} C2={s['C2']['tenu']}({s['C2']['pages']}p,{s['C2']['lignes']}l) "
-            f"C3={s['C3']['tenu']} C4={s['C4']['tenu']} C5={s['C5']['tenu']}({s['C5']['forme']}) "
+            f"C3={s['C3']['tenu']} C4={s['C4']['tenu']} C5={s['C5']['tenu']}({s['C5']['forme_exacte']}) "
             f"C6={s['C6']['tenu']} 1pays={s['C8_un_pays_octets']}o\n"
         )
     for part, c in jugement["C7"].items():

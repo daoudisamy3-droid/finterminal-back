@@ -1142,7 +1142,9 @@ JOBS: dict[str, Job] = {
             "Croissance du PIB, inflation, population, réserves hors or et "
             "réserves en mois d'importations de la Banque mondiale "
             "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
-            "année, stockées en base (R131, R149-2b). Cinq appels, ~1 s chacun."
+            "année ; dette détaillée des administrations, trimestrielle (QPSD "
+            "et QEDS, R149-4b) ; stockées en base (R131, R149-2b). Dix appels, "
+            "de ~1 s (annuels) à ~4 s (historique trimestriel, 3,7 Mo)."
         ),
         notes=(
             (

@@ -132,7 +132,8 @@ Trois informations tranchent, et aucune ne coûte un appel sortant :
   qui attend son tour. `true` / `false` / `null`, et le `null` est celui d'une
   journalisation commencée après l'heure attendue — dire `false` là serait un
   faux positif garanti à chaque mise en service ;
-- `mode` — `scheduled`, `manual` (le job existe mais un humain le lance) ou
+- `mode` — `scheduled`, `manual` (le job existe mais un humain le lance),
+  `in_process` (écrit par le service API lui-même, sans cron : D310-2a) ou
   `unmanaged` (aucun job ne couvre ce jeu).
 
 **Mode `manual` est une information, pas un aveu.** `financial_metrics` est
@@ -172,6 +173,7 @@ from app.db.models import (
     OfrObservation,
     PresentedStatements,
     SectorConstituentSnapshot,
+    SourceCallHour,
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
@@ -354,6 +356,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # Eurostat par pays (P24, R130) : le jour de la LECTURE. L'âge de la
     # dernière période publiée est servi par `/macro/eurostat/{indicator}`.
     "eurostat_observations": EurostatObservation.captured_on,
+    # Compteurs des sources (D310-2a) : le jour de FIN de la dernière fenêtre
+    # écrite. Aucun job ne les écrit : le service API lui-même, à chaque heure
+    # pleine (`app/services/source_call_hours.py`), d'où le mode `in_process`.
+    "source_call_hours": SourceCallHour.recorded_on,
 }
 
 _ENTRY_DATASET = "transactions_entry"

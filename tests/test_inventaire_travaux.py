@@ -9,7 +9,17 @@ from scripts.measure_inventaire_travaux import SECONDE_ETAPE, construire
 def test_le_critere_tient_sur_le_code_et_le_gel():
     m = construire()
     assert m["problemes"] == []
-    assert m["nb_jeux"] == 30
+    # 31 : `source_call_hours` (D310-2a), écrit par le service API lui-même,
+    # a sa décision écrite et n'est pas encore dans le gel de production.
+    assert m["nb_jeux"] == 31
+
+
+def test_un_jeu_hors_gel_est_nomme_et_sa_decision_ecrite():
+    m = construire()
+    ligne = next(l for l in m["lignes"] if l["jeu"] == "source_call_hours")
+    assert ligne["decision_ecrite"].startswith("ecrit par le service API")
+    assert ligne["trous"] == []
+    assert any("`source_call_hours` : absent du gel" in c for c in m["constats"])
 
 
 def test_chaque_travail_a_cron_a_un_ecart_et_un_seuil_plus_long():

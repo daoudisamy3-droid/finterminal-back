@@ -3601,3 +3601,41 @@ class OffExchangeShortShare(Base):
     short_dollar_volume = Column(Float, nullable=True)
     total_dollar_volume = Column(Float, nullable=True)
     computed_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class SourceCallHour(Base):
+    """Ce que le compteur des sources a vu pendant une fenêtre, module par module (D310-2a).
+
+    Le compteur de D310-1 (`app/services/source_calls.py`) vit en mémoire et
+    repart de zéro à chaque fusion : à 06:00 UTC il ne couvre en médiane que
+    **0,79 h** (C4 de `docs/phase0/d310-echecs-sources.md`). Le service API
+    écrit donc lui-même, à chaque heure pleine, la DIFFÉRENCE depuis
+    l'écriture précédente (`app/services/source_call_hours.py`), et une
+    dernière fois à l'arrêt.
+
+    **Une ligne pour CHACUN des 24 modules comptés, appelé ou non** : `calls`
+    à 0 est une mesure (le compteur tournait et n'a rien vu), pas une absence.
+    Une fenêtre sans aucune ligne, elle, dit que le service n'écrivait pas.
+    `window_start` / `window_end` sont servis tels quels : une écriture
+    refusée allonge la fenêtre suivante au lieu de perdre ses appels, donc une
+    ligne peut couvrir plus d'une heure, et elle le dit. `process_since`
+    distingue deux processus qui se chevauchent sur la même heure.
+
+    ~210 000 lignes par an (24 × 24 × 365), aucune purge dans ce lot.
+    `recorded_on` est ce que `/health` vieillit.
+    """
+
+    __tablename__ = "source_call_hours"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    module = Column(String, nullable=False, index=True)
+    window_start = Column(DateTime(timezone=True), nullable=False)
+    window_end = Column(DateTime(timezone=True), nullable=False, index=True)
+    # Jour UTC de `window_end` : la colonne que lit le bloc `freshness`.
+    recorded_on = Column(Date, nullable=False, index=True)
+    calls = Column(Integer, nullable=False)
+    failures = Column(Integer, nullable=False)
+    rate_limited = Column(Integer, nullable=False)
+    last_failure_at = Column(DateTime(timezone=True), nullable=True)
+    last_failure_kind = Column(String, nullable=True)
+    process_since = Column(DateTime(timezone=True), nullable=False)

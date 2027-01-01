@@ -54,6 +54,13 @@ SECONDE_ETAPE: dict[str, tuple[str, str]] = {
 }
 # Saisie à la main par Daoudi, par construction : aucun cron n'a de sens.
 SAISIE_HUMAINE = {"transactions_entry"}
+# Écrits par le service API LUI-MÊME, à chaque heure pleine (D310-2a) : leur
+# compteur vit dans la mémoire de ce processus, aucun cron ne peut le lire.
+ECRIT_PAR_LE_SERVICE = {"source_call_hours": "app/services/source_call_hours.py"}
+# Jeux entrés dans le code APRÈS le gel de `health` : le gel est un relevé de
+# production, on n'y invente pas une ligne que la production ne sert pas
+# encore. Nommés en constat ; le gel relu après déploiement, on les retire ici.
+HORS_GEL = {"source_call_hours": "D310-2a, entre apres le gel"}
 
 
 def _jours(ecart) -> int | None:
@@ -76,11 +83,16 @@ def construire() -> dict:
     par_jeu = {j.dataset: j for j in JOBS.values()}
     problemes: list[str] = []
 
-    if set(sante) != set(_FRESHNESS_SOURCES):
+    ecarts = (set(sante) ^ set(_FRESHNESS_SOURCES)) - (
+        set(HORS_GEL) - set(sante)
+    )
+    if ecarts:
         problemes.append(
             "le gel de `health` et `_FRESHNESS_SOURCES` ne portent pas les memes jeux : "
-            f"{sorted(set(sante) ^ set(_FRESHNESS_SOURCES))}"
+            f"{sorted(ecarts)}"
         )
+    for jeu in sorted(set(HORS_GEL) & set(sante)):
+        problemes.append(f"{jeu} : present dans le gel, le retirer de HORS_GEL")
 
     lignes = []
     for jeu in sorted(set(seuils) | set(par_jeu)):
@@ -99,6 +111,11 @@ def construire() -> dict:
                     problemes.append(f"{jeu} : l'etape `{etape}` n'est plus dans `{parent}`")
             elif jeu in SAISIE_HUMAINE:
                 decision = "saisie humaine : aucun cron n'a de sens"
+            elif jeu in ECRIT_PAR_LE_SERVICE:
+                decision = (
+                    "ecrit par le service API a chaque heure pleine "
+                    f"(`{ECRIT_PAR_LE_SERVICE[jeu]}`)"
+                )
         elif job.cron is None:
             decision = (
                 f"manuel, sur le {job.where}, au moins tous les {job.min_interval_days} j"
@@ -147,7 +164,11 @@ def construire() -> dict:
             }
         )
 
-    constats = []
+    constats = [
+        f"`{jeu}` : absent du gel de `health` ({raison}), a relire au MCP apres deploiement"
+        for jeu, raison in sorted(HORS_GEL.items())
+        if jeu not in sante
+    ]
     for l in lignes:
         d = l["dernier_passage"]
         if d and d["outcome"] == "failed":

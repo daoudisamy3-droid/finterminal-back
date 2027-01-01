@@ -1538,6 +1538,14 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # (week-end) ; le plus long attendu est Pâques, jeudi -> mardi = 5 jours,
     # d'où 5 (vieux si > 5). Invariant : `min_interval_days` 1 < 3 < 5.
     "sector_constituent_snapshot": 5,
+    # Compteurs des sources (D310-2a) : écrits par le service API LUI-MÊME à
+    # chaque heure pleine, 24 lignes par fenêtre, appelés ou non — aucun cron.
+    # Le seuil porte sur le jour UTC de fin de fenêtre
+    # (`source_call_hours.recorded_on`). 1 : vieux si ni hier ni aujourd'hui
+    # n'ont de ligne, donc un service qui n'écrit plus se voit au passage de
+    # 06:00 UTC du surlendemain au plus tard. Un seuil en heures demanderait
+    # un second mécanisme d'âge à côté de celui-ci.
+    "source_call_hours": 1,
 }
 
 if FMP_API_KEY is None:

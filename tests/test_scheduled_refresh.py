@@ -1003,9 +1003,11 @@ def test_a_table_added_to_the_grid_must_declare_a_snapshot_column():
 
     # `transactions_entry` (lot 26-1) est saisi à la main : aucun job ne le
     # reconstruit, donc le point d'entrée n'a pas à savoir le dater — et ne
-    # doit rien connaître de `transactions`.
+    # doit rien connaître de `transactions`. `source_call_hours` (D310-2a)
+    # non plus : le service API l'écrit lui-même, aucun job ne le date.
     assert set(sr._SNAPSHOT_COLUMNS) == set(_FRESHNESS_SOURCES) - {
-        "transactions_entry"
+        "transactions_entry",
+        "source_call_hours",
     }
 # ---------------------------------------------------------------------------
 # Le surveillant : `python -m scripts.check_schedules`

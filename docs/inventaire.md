@@ -7,9 +7,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 186 |
 | Outils MCP (`list_tools()`) | 163 |
-| Modules de `app/services/` | 225 |
+| Modules de `app/services/` | 226 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
-| Tables (`app/db/models.py`) | 58 |
+| Tables (`app/db/models.py`) | 59 |
 | Modules sans fiche de décision (`docs/*.md`) | 35 |
 
 ## Routes HTTP
@@ -559,6 +559,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.short_positions_intl` |
 | `app.services.soma` |
 | `app.services.sort_comparability` |
+| `app.services.source_call_hours` |
 | `app.services.source_calls` |
 | `app.services.split_previous_close` |
 | `app.services.split_series` |
@@ -686,6 +687,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `revenue_segments` | `RevenueSegments` |
 | `scheduler_runs` | `SchedulerRun` |
 | `sector_constituent_snapshot` | `SectorConstituentSnapshot` |
+| `source_call_hours` | `SourceCallHour` |
 | `tenk_section_checks` | `TenKSectionCheck` |
 | `tenk_sections` | `TenKSection` |
 | `thirteenf_breadth` | `ThirteenFBreadth` |

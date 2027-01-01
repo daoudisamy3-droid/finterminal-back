@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~12:50 Paris — pilote local (Opus) : R149, les sources de budget, dette et réserves des États, PR back #1588
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R148 (back) → ligne front, mais F193 attend R119-3 (`universe_returns` relu : 503 `entrepot_absent`). R85, R119-3 : Railway ; D296-a2, D310-2b : date. R149 prise.
+- **Mesuré** (critères poussés avant) : 40 plus gros PIB 2025 ; WEO budget et dette 39-40/40, GDD 33-34, BRI 33, QEDS 37, réserves et or 37-39 ; COFOG 27, QPSD 20-29 ; dette historique FMI arrêtée en 2015, rentes 2021, eau 2022 ; pétrole et gaz prouvés sans source gratuite sans compte.
+- **Trouvé en vérifiant** : source 22 BM à code pays vide (0 → 37), or FMI en onces malgré `SCALE=6`, charbon EIA reconduit (médiane 2014), prix de l'or identique pour 34 pays.
+- **Fait** : sonde `scripts/measure_p25_sources_etats.py`, gel, 10 tests hors réseau, R149 `LIVRÉ`, R149-1 à R149-5 ajoutées (R149-1 `PRÊT`, les autres après elle).
+- **Au prochain réveil** : ligne front si une devient prenable, sinon R149-1 (rangée avant R150 ; son service cron demandera Railway), puis R150.
+
 ## 2027-01-01 ~12:15 Paris — pilote local (Sonnet) : la file complétée, R149 et R150 ajoutées, PR back #1587
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` (déjà traité le 30/12) et `#1586` sans réponse neuve. Aucune ligne `PRÊT` prenable : R85 et R119-3 attendent Railway, les autres attendent une ligne.

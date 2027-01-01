@@ -131,6 +131,21 @@ explicitement où la comparaison vaut** — là où `_carry` ne refuse pas ; au-
 c'est `stress` qui sert une clôture que les deux autres taisent, et c'est un fait,
 pas un désaccord.
 
+**Lot 5 (2027-01-01) : l'écriture est unique.** `app/services/report_cloture.py`
+porte `derniere_cloture` et `dates_triees` ; les trois noms restent et délèguent,
+chacun passant SA borne (`MAX_CARRY_FORWARD_DAYS`, `max_days`, aucune) et gardant
+SA forme de retour. **Les trois contrats de borne ne sont donc pas tranchés, ils
+sont conservés** : unifier les bornes changerait des valeurs servies, c'est une
+autre question. Un module à part, parce que `risk_metrics` importe
+`portfolio_history` : l'écriture ne pouvait vivre dans aucun des deux sans import
+circulaire. Mesure rejouée sur le poste, code d'avant et d'après, même séance :
+`build_history` à 8 000 séances **0,151 s → 0,159 s** (bruit : le même banc sort
+0,032 s puis 0,016 s à 2 000 séances), `benchmark_eur_levels` à 4 000 séances
+0,0041 s → 0,0047 s. Gardes dans `tests/test_d253_trois_reports.py` : la
+confrontation reste ; aucun des trois ne recopie le report (arbre syntaxique,
+**éprouvée** en remettant un `sorted` dans `stress` : rouge) ; chacun garde sa
+borne sur un trou de onze jours.
+
 ### F50 — la mémoire, mesurée, et le levier qui n'est PAS la période
 
 `/portfolio/stress/historical` garde **2 902 Ko par position** sur une série de

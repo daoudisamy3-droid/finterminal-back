@@ -117,6 +117,7 @@ from datetime import date, datetime
 from typing import Any, Mapping, Sequence
 
 from app.services.portfolio_engine import SplitMap, _as_date, _num, split_factor
+from app.services.report_cloture import dates_triees, derniere_cloture  # noqa: F401 — `dates_triees` réexporté
 
 logger = logging.getLogger(__name__)
 
@@ -267,15 +268,6 @@ def _held_on(points: Sequence[tuple[date, float]], when: date) -> float:
     return points[index - 1][1]
 
 
-def dates_triees(series: Mapping[date, float]) -> list[date]:
-    """Les dates d'une série, triées une fois pour toutes.
-
-    D253 : à préparer PAR SÉRIE et non par jour. C'est le prix d'entrée de la
-    dichotomie de `_carry`, et il se paie une fois.
-    """
-    return sorted(series)
-
-
 def _carry(
     series: Mapping[date, float],
     when: date,
@@ -283,28 +275,12 @@ def _carry(
 ) -> tuple[float | None, date | None]:
     """Clôture au `when`, ou la dernière connue dans la fenêtre de report.
 
-    D253 (F34, F138) : `keys` sont les dates DÉJÀ TRIÉES de `series`. Sans
-    elles, la fonction retombe sur un tri à l'appel — même réponse, mais le
-    coût revient. Les appelants de ce module les préparent une fois par série ;
-    le paramètre reste optionnel pour qu'un appelant futur ne soit pas cassé,
-    jamais pour qu'il s'en dispense.
-
-    Le balayage linéaire d'avant cherchait `max(day for day in series if day <
-    when)` en parcourant TOUTE la série, à chaque jour du calendrier et pour
-    chaque ligne. La dichotomie rend exactement le même jour : les dates sont
-    distinctes (ce sont les clés d'un dict), donc le prédécesseur strict est
-    unique et ne dépend d'aucun ordre de sommation.
+    Le contrat de ce module : au plus `MAX_CARRY_FORWARD_DAYS` jours de report.
+    L'écriture est `report_cloture.derniere_cloture` (D253, lot 5), commune aux
+    trois reports du dépôt ; `keys` sont les dates déjà triées de `series`,
+    préparées une fois par série par les appelants de ce module.
     """
-    if when in series:
-        return series[when], when
-    jours = keys if keys is not None else sorted(series)
-    index = bisect_right(jours, when)
-    if index == 0:
-        return None, None
-    best = jours[index - 1]
-    if (when - best).days > MAX_CARRY_FORWARD_DAYS:
-        return None, None
-    return series[best], best
+    return derniere_cloture(series, when, max_days=MAX_CARRY_FORWARD_DAYS, keys=keys)
 
 
 def build_history(

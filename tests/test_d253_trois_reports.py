@@ -21,12 +21,20 @@ test ne casse ». Ces trois-là existaient déjà avant D253. Les unifier demand
 déplacer une fonction partagée par cinq modules et de trancher trois contrats de
 borne : c'est un lot à soi seul. En attendant, **ce test est ce qui empêche la
 divergence** : il les confronte sur le même corps d'entrées, bornes neutralisées.
+
+**Lot 5 : l'écriture est unique** (`app/services/report_cloture.py`). Les
+trois noms restent, chacun avec SA borne et SA forme de retour — les contrats
+ne sont pas tranchés, seulement conservés — et délèguent. La confrontation
+reste, et deux gardes s'ajoutent : aucun des trois ne recopie le report
+(arbre syntaxique), et chacun garde sa borne (un trou de onze jours).
 """
 
 from __future__ import annotations
 
+import ast
 import random
 from datetime import date, timedelta
+from pathlib import Path
 
 from app.services.portfolio_history import MAX_CARRY_FORWARD_DAYS, _carry
 from app.services.portfolio_history import dates_triees as dates_triees_history
@@ -38,6 +46,8 @@ from app.services.portfolio_stress import close_on_or_before as stress_close
 from app.services.portfolio_stress import dates_triees as dates_triees_stress
 from app.services.risk_metrics import close_on_or_before as metrics_close
 from app.services.risk_metrics import dates_triees as dates_triees_metrics
+
+RACINE = Path(__file__).resolve().parent.parent
 
 
 # --- Les versions NAÏVES, recopiées de ce qui était en service --------------
@@ -192,14 +202,66 @@ def test_les_trois_ecritures_du_report_disent_la_MEME_chose():
     )
 
 
-def test_les_trois_ecritures_sont_bien_TROIS_et_ce_compte_est_la_dette():
-    """Le jour où l'une disparaît, ce test tombe, et c'est le signal attendu.
+_TROIS_APPELANTS = (
+    ("app/services/portfolio_history.py", "_carry"),
+    ("app/services/risk_metrics.py", "close_on_or_before"),
+    ("app/services/portfolio_stress.py", "close_on_or_before"),
+)
 
-    Il ne compte pas des lignes : il vérifie que les trois symboles existent
-    encore là où la dette les situe. Un compte écrit dans un commentaire se
-    périme en silence — celui-ci rougit.
+
+def _fonction(chemin: str, nom: str) -> ast.FunctionDef:
+    arbre = ast.parse((RACINE / chemin).read_text(encoding="utf-8"))
+    for noeud in arbre.body:
+        if isinstance(noeud, ast.FunctionDef) and noeud.name == nom:
+            return noeud
+    raise AssertionError(f"{nom} introuvable dans {chemin}")
+
+
+def _appels(noeud: ast.AST) -> set[str]:
+    noms = set()
+    for sous in ast.walk(noeud):
+        if isinstance(sous, ast.Call):
+            f = sous.func
+            noms.add(f.id if isinstance(f, ast.Name) else getattr(f, "attr", ""))
+    return noms
+
+
+def test_les_trois_reports_n_ont_plus_qu_UNE_ecriture():
+    """D253, lot 5 : la dette que le lot 3 nommait est fermée, et gardée.
+
+    Ce test a d'abord vérifié que les trois écritures EXISTAIENT (le compte
+    était la dette). Elles sont maintenant trois APPELANTS d'une seule
+    écriture, `report_cloture.derniere_cloture`. Il rougit si l'un d'eux
+    recopie le report — une dichotomie (`bisect_right`) ou un balayage
+    (`max`, `sorted` sans délégation) dans son propre corps.
     """
-    assert callable(_carry)
-    assert callable(stress_close)
-    assert callable(metrics_close)
-    assert stress_close is not metrics_close
+    for chemin, nom in _TROIS_APPELANTS:
+        appels = _appels(_fonction(chemin, nom))
+        assert "derniere_cloture" in appels, f"{chemin}:{nom} ne délègue plus"
+        recopies = appels & {"bisect_right", "bisect_left", "max", "sorted"}
+        assert not recopies, f"{chemin}:{nom} réécrit le report : {recopies}"
+
+
+def test_chaque_appelant_garde_SA_borne():
+    """Unifier l'écriture ne tranche pas les trois contrats de borne.
+
+    Un trou de onze jours calendaires : `_carry` (dix jours en dur) refuse,
+    `risk_metrics` refuse à `max_days=10` et sert sans borne, `stress` (sans
+    borne) sert la clôture d'il y a onze jours, datée.
+    """
+    serie = {date(2026, 1, 2): 100.0}
+    quand = date(2026, 1, 13)
+    assert MAX_CARRY_FORWARD_DAYS == 10
+    assert _carry(serie, quand) == (None, None)
+    assert metrics_close(serie, quand, max_days=10) == (None, None)
+    assert metrics_close(serie, quand) == (100.0, date(2026, 1, 2))
+    assert stress_close(serie, quand) == (date(2026, 1, 2), 100.0)
+    # Avant la première séance : aucune des trois ne fabrique une clôture.
+    avant = date(2026, 1, 1)
+    assert _carry(serie, avant) == (None, None)
+    assert metrics_close(serie, avant) == (None, None)
+    assert stress_close(serie, avant) is None
+
+
+def test_les_dates_triees_sont_la_meme_fonction_partout():
+    assert dates_triees_history is dates_triees_stress is dates_triees_metrics

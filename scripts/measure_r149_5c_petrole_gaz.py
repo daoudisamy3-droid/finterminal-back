@@ -73,8 +73,8 @@ FRAICHEUR_JOURS = 60
 # qui diffèrent sont écrits ; l'appariement se vérifie sur le nom publié.
 ALIAS = {
     "Russian Federation": "Russia",
-    "Korea, Rep.": "Korea, South",
-    "Turkiye": "Turkey (Turkiye)",
+    "Korea, Rep.": "South Korea",
+    "Turkiye": "Turkey",
     "Viet Nam": "Vietnam",
     "Iran, Islamic Rep.": "Iran",
     "United States": "United States",
@@ -120,11 +120,17 @@ def lire_texte(texte: str | None, unites: tuple[str, ...]) -> dict[str, Any]:
     }
 
 
-def nom_fiche(d: dict[str, Any]) -> str | None:
-    try:
-        return d["Government"]["Country name"]["conventional short form"]["text"]
-    except (KeyError, TypeError):
-        return None
+def noms_fiche(d: dict[str, Any]) -> list[str]:
+    """Les noms que la fiche se donne (forme courte, puis forme longue)."""
+    noms = []
+    for cle in ("conventional short form", "conventional long form"):
+        try:
+            t = d["Government"]["Country name"][cle]["text"]
+        except (KeyError, TypeError):
+            continue
+        if t and t.lower() != "none":
+            noms.append(t)
+    return noms
 
 
 def main() -> int:
@@ -154,10 +160,16 @@ def main() -> int:
         sys.stdout.write(f"source muette : {type(exc).__name__}\n")
         return 3
 
-    par_nom = {nom_fiche(d): chemin for chemin, d in fiches.items() if nom_fiche(d)}
+    par_nom: dict[str, str] = {}
+    for chemin, d in fiches.items():
+        for n in noms_fiche(d):
+            par_nom.setdefault(n, chemin)
     phrases = []
     if readme.status_code == 200:
         phrases = [ligne.strip() for ligne in readme.text.splitlines() if "public domain" in ligne.lower()][:3]
+    fermeture = [
+        ligne.strip() for ligne in readme.text.splitlines() if "wiped out completely the World Factbook" in ligne
+    ] if readme.status_code == 200 else []
     cc0 = licence.status_code == 200 and "CC0 1.0 Universal" in licence.text
     dernier_commit = None
     if dernier.status_code == 200 and dernier.json():
@@ -221,7 +233,7 @@ def main() -> int:
         "criteres": criteres,
         "requetes": {
             "fiches_lues": len(fiches),
-            "readme": {"url": README, "http": readme.status_code, "phrases": phrases},
+            "readme": {"url": README, "http": readme.status_code, "phrases": phrases, "fermeture": fermeture},
             "licence": {"url": LICENSE, "http": licence.status_code, "cc0": cc0},
             "dernier_commit": dernier_commit,
         },

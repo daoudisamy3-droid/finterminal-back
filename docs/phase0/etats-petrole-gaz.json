@@ -1,0 +1,674 @@
+{
+ "lu_le": "2027-01-01T18:46:49+00:00",
+ "criteres": {
+  "C1_licence": "rempli",
+  "C2_couverture": {
+   "petrole": "34/40 : rempli",
+   "gaz": "35/40 : rempli"
+  },
+  "C4_age": {
+   "petrole": "34/40 avec annee : rempli",
+   "gaz": "35/40 avec annee : rempli"
+  },
+  "C6_fraicheur_copie": "dernier commit 2026-01-22T22:32:10Z, 343 jours : signale",
+  "C7_reseau": "260 fiches en 200 : rempli",
+  "verdict": "utilisable"
+ },
+ "requetes": {
+  "fiches_lues": 260,
+  "readme": {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/README.md",
+   "http": 200,
+   "phrases": [
+    "offers free country profiles in the public domain (that is, no copyright(s), no rights reserved, no license).",
+    "##  License / Public Domain Dedication",
+    "The datasets and scripts are dedicated to the public domain. Use as you please with no restrictions whatsoever."
+   ],
+   "fermeture": [
+    "The End!  Believe it or not - on the order of the new US administration the CIA nuked / wiped out completely the World Factbook in Feb 2026,"
+   ]
+  },
+  "licence": {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/LICENSE.md",
+   "http": 200,
+   "cc0": true
+  },
+  "dernier_commit": "2026-01-22T22:32:10Z"
+ },
+ "bilan": {
+  "petrole": {
+   "etats": {
+    "valeur": 34,
+    "champ_absent": 6
+   },
+   "numeriques": 34,
+   "avec_annee": 34,
+   "annees": {
+    "2021": 34
+   },
+   "annee_mediane": 2021.0
+  },
+  "gaz": {
+   "etats": {
+    "valeur": 35,
+    "champ_absent": 5
+   },
+   "numeriques": 35,
+   "avec_annee": 35,
+   "annees": {
+    "2021": 35
+   },
+   "annee_mediane": 2021
+  }
+ },
+ "non_apparies": [],
+ "panel": {
+  "USA": {
+   "fiche": "north-america/us.json",
+   "nom_fiche": "United States",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 38212000000.0,
+    "annee": 2021,
+    "texte": "38.212 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 13402000000000.0,
+    "annee": 2021,
+    "texte": "13.402 trillion cubic meters (2021 est.)"
+   }
+  },
+  "CHN": {
+   "fiche": "east-n-southeast-asia/ch.json",
+   "nom_fiche": "China",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 26023000000.0,
+    "annee": 2021,
+    "texte": "26.023 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 6654000000000.0,
+    "annee": 2021,
+    "texte": "6.654 trillion cubic meters (2021 est.)"
+   }
+  },
+  "DEU": {
+   "fiche": "europe/gm.json",
+   "nom_fiche": "Germany",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 115200000.0,
+    "annee": 2021,
+    "texte": "115.2 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 23390000000.0,
+    "annee": 2021,
+    "texte": "23.39 billion cubic meters (2021 est.)"
+   }
+  },
+  "JPN": {
+   "fiche": "east-n-southeast-asia/ja.json",
+   "nom_fiche": "Japan",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 44115000.0,
+    "annee": 2021,
+    "texte": "44.115 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 20898000000.0,
+    "annee": 2021,
+    "texte": "20.898 billion cubic meters (2021 est.)"
+   }
+  },
+  "GBR": {
+   "fiche": "europe/uk.json",
+   "nom_fiche": "United Kingdom",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 2500000000.0,
+    "annee": 2021,
+    "texte": "2.5 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 180661000000.0,
+    "annee": 2021,
+    "texte": "180.661 billion cubic meters (2021 est.)"
+   }
+  },
+  "IND": {
+   "fiche": "south-asia/in.json",
+   "nom_fiche": "India",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 4605000000.0,
+    "annee": 2021,
+    "texte": "4.605 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 1381000000000.0,
+    "annee": 2021,
+    "texte": "1.381 trillion cubic meters (2021 est.)"
+   }
+  },
+  "FRA": {
+   "fiche": "europe/fr.json",
+   "nom_fiche": "France",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 61719000.0,
+    "annee": 2021,
+    "texte": "61.719 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 7787000000.0,
+    "annee": 2021,
+    "texte": "7.787 billion cubic meters (2021 est.)"
+   }
+  },
+  "RUS": {
+   "fiche": "central-asia/rs.json",
+   "nom_fiche": "Russia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 80000000000.0,
+    "annee": 2021,
+    "texte": "80 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 47805000000000.0,
+    "annee": 2021,
+    "texte": "47.805 trillion cubic meters (2021 est.)"
+   }
+  },
+  "ITA": {
+   "fiche": "europe/it.json",
+   "nom_fiche": "Italy",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 497934000.0,
+    "annee": 2021,
+    "texte": "497.934 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 45760000000.0,
+    "annee": 2021,
+    "texte": "45.76 billion cubic meters (2021 est.)"
+   }
+  },
+  "CAN": {
+   "fiche": "north-america/ca.json",
+   "nom_fiche": "Canada",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 170300000000.0,
+    "annee": 2021,
+    "texte": "170.3 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 2067000000000.0002,
+    "annee": 2021,
+    "texte": "2.067 trillion cubic meters (2021 est.)"
+   }
+  },
+  "BRA": {
+   "fiche": "south-america/br.json",
+   "nom_fiche": "Brazil",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 12715000000.0,
+    "annee": 2021,
+    "texte": "12.715 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 363985000000.0,
+    "annee": 2021,
+    "texte": "363.985 billion cubic meters (2021 est.)"
+   }
+  },
+  "ESP": {
+   "fiche": "europe/sp.json",
+   "nom_fiche": "Spain",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 150000000.0,
+    "annee": 2021,
+    "texte": "150 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 2549000000.0,
+    "annee": 2021,
+    "texte": "2.549 billion cubic meters (2021 est.)"
+   }
+  },
+  "KOR": {
+   "fiche": "east-n-southeast-asia/ks.json",
+   "nom_fiche": "South Korea",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 7079000000.0,
+    "annee": 2021,
+    "texte": "7.079 billion cubic meters (2021 est.)"
+   }
+  },
+  "MEX": {
+   "fiche": "north-america/mx.json",
+   "nom_fiche": "Mexico",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 5786000000.0,
+    "annee": 2021,
+    "texte": "5.786 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 180322000000.0,
+    "annee": 2021,
+    "texte": "180.322 billion cubic meters (2021 est.)"
+   }
+  },
+  "AUS": {
+   "fiche": "australia-oceania/as.json",
+   "nom_fiche": "Australia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 2446000000.0,
+    "annee": 2021,
+    "texte": "2.446 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 3228000000000.0,
+    "annee": 2021,
+    "texte": "3.228 trillion cubic meters (2021 est.)"
+   }
+  },
+  "TUR": {
+   "fiche": "middle-east/tu.json",
+   "nom_fiche": "Turkey",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 366000000.0,
+    "annee": 2021,
+    "texte": "366 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 3794000000.0,
+    "annee": 2021,
+    "texte": "3.794 billion cubic meters (2021 est.)"
+   }
+  },
+  "IDN": {
+   "fiche": "east-n-southeast-asia/id.json",
+   "nom_fiche": "Indonesia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 2480000000.0,
+    "annee": 2021,
+    "texte": "2.48 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 1408000000000.0,
+    "annee": 2021,
+    "texte": "1.408 trillion cubic meters (2021 est.)"
+   }
+  },
+  "NLD": {
+   "fiche": "europe/nl.json",
+   "nom_fiche": "Netherlands",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 137747000.0,
+    "annee": 2021,
+    "texte": "137.747 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 132608000000.0,
+    "annee": 2021,
+    "texte": "132.608 billion cubic meters (2021 est.)"
+   }
+  },
+  "SAU": {
+   "fiche": "middle-east/sa.json",
+   "nom_fiche": "Saudi Arabia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 258600000000.00003,
+    "annee": 2021,
+    "texte": "258.6 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 9423000000000.0,
+    "annee": 2021,
+    "texte": "9.423 trillion cubic meters (2021 est.)"
+   }
+  },
+  "CHE": {
+   "fiche": "europe/sz.json",
+   "nom_fiche": "Switzerland",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "champ_absent"
+   }
+  },
+  "POL": {
+   "fiche": "europe/pl.json",
+   "nom_fiche": "Poland",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 113000000.0,
+    "annee": 2021,
+    "texte": "113 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 91492000000.0,
+    "annee": 2021,
+    "texte": "91.492 billion cubic meters (2021 est.)"
+   }
+  },
+  "BEL": {
+   "fiche": "europe/be.json",
+   "nom_fiche": "Belgium",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "champ_absent"
+   }
+  },
+  "ARG": {
+   "fiche": "south-america/ar.json",
+   "nom_fiche": "Argentina",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 2483000000.0,
+    "annee": 2021,
+    "texte": "2.483 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 396464000000.0,
+    "annee": 2021,
+    "texte": "396.464 billion cubic meters (2021 est.)"
+   }
+  },
+  "IRL": {
+   "fiche": "europe/ei.json",
+   "nom_fiche": "Ireland",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 9911000000.0,
+    "annee": 2021,
+    "texte": "9.911 billion cubic meters (2021 est.)"
+   }
+  },
+  "SWE": {
+   "fiche": "europe/sw.json",
+   "nom_fiche": "Sweden",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "champ_absent"
+   }
+  },
+  "ISR": {
+   "fiche": "middle-east/is.json",
+   "nom_fiche": "Israel",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 12730000.0,
+    "annee": 2021,
+    "texte": "12.73 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 176018000000.0,
+    "annee": 2021,
+    "texte": "176.018 billion cubic meters (2021 est.)"
+   }
+  },
+  "ARE": {
+   "fiche": "middle-east/ae.json",
+   "nom_fiche": "United Arab Emirates",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 97800000000.0,
+    "annee": 2021,
+    "texte": "97.8 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 6091000000000.0,
+    "annee": 2021,
+    "texte": "6.091 trillion cubic meters (2021 est.)"
+   }
+  },
+  "SGP": {
+   "fiche": "east-n-southeast-asia/sn.json",
+   "nom_fiche": "Singapore",
+   "petrole": {
+    "etat": "champ_absent"
+   },
+   "gaz": {
+    "etat": "champ_absent"
+   }
+  },
+  "AUT": {
+   "fiche": "europe/au.json",
+   "nom_fiche": "Austria",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 35200000.0,
+    "annee": 2021,
+    "texte": "35.2 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 5040000000.0,
+    "annee": 2021,
+    "texte": "5.04 billion cubic meters (2021 est.)"
+   }
+  },
+  "THA": {
+   "fiche": "east-n-southeast-asia/th.json",
+   "nom_fiche": "Thailand",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 252750000.0,
+    "annee": 2021,
+    "texte": "252.75 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 138243000000.0,
+    "annee": 2021,
+    "texte": "138.243 billion cubic meters (2021 est.)"
+   }
+  },
+  "NOR": {
+   "fiche": "europe/no.json",
+   "nom_fiche": "Norway",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 8122000000.0,
+    "annee": 2021,
+    "texte": "8.122 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 1544000000000.0,
+    "annee": 2021,
+    "texte": "1.544 trillion cubic meters (2021 est.)"
+   }
+  },
+  "VNM": {
+   "fiche": "east-n-southeast-asia/vm.json",
+   "nom_fiche": "Vietnam",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 4400000000.0,
+    "annee": 2021,
+    "texte": "4.4 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 699426000000.0,
+    "annee": 2021,
+    "texte": "699.426 billion cubic meters (2021 est.)"
+   }
+  },
+  "PHL": {
+   "fiche": "east-n-southeast-asia/rp.json",
+   "nom_fiche": "Philippines",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 138500000.0,
+    "annee": 2021,
+    "texte": "138.5 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 98543000000.0,
+    "annee": 2021,
+    "texte": "98.543 billion cubic meters (2021 est.)"
+   }
+  },
+  "MYS": {
+   "fiche": "east-n-southeast-asia/my.json",
+   "nom_fiche": "Malaysia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 3600000000.0,
+    "annee": 2021,
+    "texte": "3.6 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 1189000000000.0,
+    "annee": 2021,
+    "texte": "1.189 trillion cubic meters (2021 est.)"
+   }
+  },
+  "DNK": {
+   "fiche": "europe/da.json",
+   "nom_fiche": "Denmark",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 441000000.0,
+    "annee": 2021,
+    "texte": "441 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 29534000000.0,
+    "annee": 2021,
+    "texte": "29.534 billion cubic meters (2021 est.)"
+   }
+  },
+  "COL": {
+   "fiche": "south-america/co.json",
+   "nom_fiche": "Colombia",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 2036000000.0,
+    "annee": 2021,
+    "texte": "2.036 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 87782000000.0,
+    "annee": 2021,
+    "texte": "87.782 billion cubic meters (2021 est.)"
+   }
+  },
+  "BGD": {
+   "fiche": "south-asia/bg.json",
+   "nom_fiche": "Bangladesh",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 28000000.0,
+    "annee": 2021,
+    "texte": "28 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 126293000000.0,
+    "annee": 2021,
+    "texte": "126.293 billion cubic meters (2021 est.)"
+   }
+  },
+  "ZAF": {
+   "fiche": "africa/sf.json",
+   "nom_fiche": "South Africa",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 15000000.0,
+    "annee": 2021,
+    "texte": "15 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "champ_absent"
+   }
+  },
+  "IRN": {
+   "fiche": "middle-east/ir.json",
+   "nom_fiche": "Iran",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 208600000000.0,
+    "annee": 2021,
+    "texte": "208.6 billion barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 33987000000000.0,
+    "annee": 2021,
+    "texte": "33.987 trillion cubic meters (2021 est.)"
+   }
+  },
+  "ROU": {
+   "fiche": "europe/ro.json",
+   "nom_fiche": "Romania",
+   "petrole": {
+    "etat": "valeur",
+    "valeur": 600000000.0,
+    "annee": 2021,
+    "texte": "600 million barrels (2021 est.)"
+   },
+   "gaz": {
+    "etat": "valeur",
+    "valeur": 105480000000.0,
+    "annee": 2021,
+    "texte": "105.48 billion cubic meters (2021 est.)"
+   }
+  }
+ }
+}

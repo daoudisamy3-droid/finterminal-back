@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~16:20 Paris — pilote local (Opus) : R149-3, dépenses des États par fonction (FMI COFOG), PR back #1592
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-2b (back) → ligne front, mais F193 attend R119-3 (MCP : `entrepot_absent`) et F194 le job du 06/01 (MCP : 422, pas encore servi). R85 : Railway. R149-3 prise.
+- **Trouvé** : R149 avait écrit « le flux COFOG ne sert pas de total » sans lister ses codes — faux, `TOTOUT_T` existe ; la somme des dix fonctions l'égale 746 fois sur 760 (14 écarts, tous ≤ 2012, Afrique du Sud 1996-99 jusqu'à −2,93 pt). Les 8,98 pt sud-africains de 2022 sont l'écart entre deux totaux (COFOG / WEO). `NATURE_OF_DATA` sans liste de codes, « P » sur toutes les années de l'Autriche : servi tel quel. Une clé à cinq dimensions rendait un jeu vide en 200 : écart déclaré.
+- **Fait** : quatrième flux du job `imf_fiscal`, table neuve `imf_fiscal_flags`, deux routes, outil `macro_states_spending` (166), 10 tests neufs, compteurs, inventaire, schémas. R149-3 `LIVRÉ`, F195 (l'écran) ajoutée `BLOQUÉ` sur le service Railway.
+- **Reste à Daoudi ou au pilote** : service Railway `cron-imf-fiscal` (R149-1) — sans lui, budget, réserves et dépenses répondent `no_rows` (vérifié au MCP ce jour).
+- **Au prochain réveil** : R149-4 (aucune `F…` prenable avant le 06/01).
+
 ## 2027-01-01 ~15:40 Paris — pilote local (Opus) : R149-2b, réserves hors or et mois d'importations (Banque mondiale), PR back #1591
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-2 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85 : Railway. R149-2b prise.

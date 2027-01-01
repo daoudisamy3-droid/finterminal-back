@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~01:00 Paris — pilote local (Opus) : R152, l'indice FAO des prix alimentaires, PR back #1605
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R151 (back), donc une ligne front : aucune prenable à 23:10 UTC (F196 et F201 attendent le `bis` de 07:20 — `macro_bis_credit("JP")` sert encore `checked_on` 2027-01-01 sans dette publique ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). Donc R152.
+- **Mesuré** (`python -m scripts.measure_r152_fao`, trois critères fixés avant, sortie 0) : lien du CSV relevé sur la page de la FAO, 48 318 octets, six séries de 443 mois (1990-01 → 2026-11), réponse complète 46 985 octets compacts. **Trouvé** : les colonnes « vides » de R108 portent 298 valeurs sans en-tête ; jamais lues (2 658 = 2 658).
+- **Fait** : troisième étape du job `bis` (aucun service Railway neuf), tables neuves sans DDL avec **millésimes** (une révision de la FAO garde l'ancienne valeur, `as_of`), jeu `fao_food_prices` dans `/health`, limiteur propre, route et outil `commodities_fao_food_prices` (172), 17 tests sur le fichier réel. F202 (badge « Alimentation ») ajoutée à la file.
+- **CI** : premier passage rouge sur 2 tests (inventaire généré avant la feuille de mesure ; aucun échantillon `AAAA-MM` dans le test des paramètres relayés), corrigés ; second passage **vert**, PR `clean`, fusion laissée au pilote. Doctrine : la starlette du `.venv` du poste rougit `test_fastapi_pin` en local. Verrou retiré.
+- **Suite** : après la fusion et le passage de `bis` (07:20 UTC), relire `commodities_fao_food_prices(series="food")` au MCP ; puis une ligne front (F196, F201 ou F202, selon ce que `bis` aura servi).
+
 ## 2027-01-01 ~23:40 Paris — pilote local (Opus) : R151, l'indice El Niño de la NOAA (RONI officiel et ONI), PR back #1604
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R150 (back), donc une ligne front : aucune prenable (F196 relue au MCP à 22:12 UTC, `macro_bis_credit("JP")` range encore la dette publique dans `missing_measures` ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). Donc R151.

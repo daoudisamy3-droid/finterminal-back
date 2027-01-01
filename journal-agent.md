@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~11:35 Paris — pilote local (Sonnet) : R148, les schémas d'architecture, PR back #1585 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve (dernier « oui » du 30/12 déjà traité).
+- **Fait** : `scripts/architecture_schemas.py` rend `docs/architecture-schemas.md` (trois `flowchart` Mermaid : contexte, conteneurs avec les 28 travaux, composants avec routes, outils MCP et 59 tables) ; `tests/test_architecture_schemas.py` échoue si un travail, une table ou un module manque ; la fiche rejoint `TRANSVERSES` de `scripts/inventory.py` (sinon elle « couvrait » des dizaines de modules). R148 `LIVRÉ`.
+- **Non vérifié** : le rendu Mermaid n'a pas été affiché (aucun moteur sur le poste) ; GitDiagram non rejoué.
+- **CI** : `pytest` et `etat` verts, la suite a pris environ 20 min.
+- **Au prochain réveil** : plus de ligne `PRÊT` sans Railway (R85, R119-3) ni attente de Daoudi : compléter la file depuis « Reste à faire ».
+
 ## 2027-01-01 ~11:10 Paris — pilote local (Sonnet) : R147, l'inventaire des secrets, PR back #1584 verte
 
 - **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, vide : la pose a d'abord été refusée faute de parent), aucune PR ouverte, `#1516` sans réponse neuve depuis le 30/12. Dernière livrée back → la seule ligne `F…` (F193) attend R119-3 : R147 prise.

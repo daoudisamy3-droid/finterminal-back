@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~18:20 Paris — pilote local (Opus) : R149-5a, terres, rentes des ressources et eau des États, PR back #1595
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-4b (back) → front, mais aucune `F…` prête : F196 attend le job `bis` (MCP `macro_bis_credit("JP")` : `credit_government_*` encore dans `missing_measures`), F193 l'entrepôt (503 `entrepot_absent`), F194/F197 le job du 06/01. R85 : Railway. R149-5 prise et **découpée** : 5a (Banque mondiale), 5b (charbon EIA), 5c (pétrole et gaz, source à trouver).
+- **Mesuré** (critères poussés avant, `8766f673`) : CC BY-4.0 et 40/40 sur les cinq séries. Règle d'âge calibrée : retard 1-2 ans sur les séries déjà servies (seul l'Iran au-delà : réserves arrêtées en 1982), 4 ans eau, 5 ans rentes → figée à 3 ans ou plus.
+- **Trouvé** : stress hydrique au-dessus de 100 % (Arabie saoudite 974 %), sans agrégat à la source ; servi tel quel.
+- **Fait** : cinq codes dans le job `worldbank_wdi`, `latest_lag_years` et `frozen_at_source` sur chaque série ; 10 tests neufs. F198 (l'écran) ajoutée.
+- **Vu en passant** : le reste de D195-2 dans `tests/test_governance.py` (tests déjà sur `main`, le dernier tronqué) mis de côté dans un stash nommé `reste-d195-2-tests-doublons-2027-01-01`, pas effacé.
+- **Au prochain réveil** : F196 après le job du 02/01, sinon R149-5b.
+
 ## 2027-01-01 ~17:15 Paris — pilote local (Opus) : R149-4b, dette détaillée des États (QPSD, QEDS), PR back #1594
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-4a (back) → F196, mais le job `bis` n'a pas encore servi la dette publique (MCP `macro_bis_credit("JP")` : aucune `credit_government_*`, passage du 02/01 07:20 UTC). R85 : Railway. R149-4b prise.

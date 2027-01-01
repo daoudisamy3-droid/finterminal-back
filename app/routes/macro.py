@@ -1001,6 +1001,33 @@ async def cftc_positioning(
     return {"source": "cftc", "data": data}
 
 
+@router.get("/cftc/positioning/{contract}/history")
+async def cftc_positioning_history(contract: str, request: Request) -> dict[str, Any]:
+    """Les rapports COT hebdomadaires d'un contrat, ~3 ans, du plus récent au plus ancien.
+
+    Même population que `/cftc/positioning` (`managed_money` ou
+    `leveraged_funds`, nommée dans `category`), mêmes champs par rapport ;
+    aucun percentile par ligne. Contrat hors liste -> 422 avant tout appel.
+    """
+    key = contract.strip().upper()
+    if key not in cot.CONTRACT_KEYS:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_contract",
+                "detail": f"Contrat inconnu : {contract}",
+                "valid_contracts": list(cot.CONTRACT_KEYS),
+            },
+        )
+    client = _cftc(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data = await client.get_history(key)
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "cftc_unreachable"}
+    return {"source": "cftc", "data": data}
+
+
 # --- Primary dealers (NY Fed) ----------------------------------------------
 
 

@@ -60,6 +60,7 @@ from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoun
 from app.config import CACHE_TTL
 from app.services import (
     commodity_detail,
+    commodity_performance,
     esef_filings,
     french_industries,
     fx_detail,
@@ -685,6 +686,37 @@ async def fx_detail_route(pair: str, request: Request) -> dict[str, Any]:
     if data is None:
         return _unavailable("empty_series", symbol=normalised)
     return {"source": fx_detail.SOURCE, "data": data}
+
+
+# --- Les neuf matieres premieres par categorie ---------------------------------
+
+
+@router.get("/markets/commodities-performance")
+async def commodities_performance_route(request: Request) -> dict[str, Any]:
+    """Les neuf matieres premieres par categorie : seance, semaine, mois, un an.
+
+    Meme calcul que `/markets/sector-performance` (horizons calendaires, serie
+    lue en `2y`, bougie en cours ecartee et dite, `null` nomme), sur la serie
+    du detail `/markets/commodities/{symbol}` : le contrat le plus proche de
+    Yahoo, changements d'echeance sans raccord — PAS le contrat cote des
+    cartes de `/markets/commodities`. Chaque ligne porte sa base. Aucun
+    chiffre de categorie : une moyenne serait un indice invente.
+
+    Toujours 200 : une serie muette est une ligne `served: false` avec sa
+    raison ; aucune servie -> `source: "none"`.
+    """
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return _unavailable("yfinance_not_configured")
+    symbols = list(commodity_performance.KEYS)
+    now = _utcnow()
+    series_list = await asyncio.gather(
+        *(_etf_series(yfsvc, s, commodity_performance.HISTORY_PERIOD, now=now) for s in symbols)
+    )
+    data = commodity_performance.build(dict(zip(symbols, series_list)))
+    if data["served"] == 0:
+        return _unavailable("no_commodity_series_served", data=data)
+    return {"source": "yfinance", "data": data}
 
 
 # --- Une matiere premiere en detail (R89-3b) -----------------------------------

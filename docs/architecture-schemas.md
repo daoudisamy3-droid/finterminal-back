@@ -11,7 +11,7 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>192 routes, 166 outils MCP"]
+    terminal["FinTerminal back<br/>194 routes, 168 outils MCP"]
     sources["Sources tierces<br/>33 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
@@ -99,12 +99,12 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>228 modules : calcul pur et un client par source"]
+    services["app/services/<br/>229 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
         r_app_routes_auth["app.routes.auth<br/>2 routes"]
-        r_app_routes_discovery["app.routes.discovery<br/>17 routes"]
+        r_app_routes_discovery["app.routes.discovery<br/>18 routes"]
         r_app_routes_estimate_revisions["app.routes.estimate_revisions<br/>1 routes"]
         r_app_routes_exclusions["app.routes.exclusions<br/>3 routes"]
         r_app_routes_fails_to_deliver["app.routes.fails_to_deliver<br/>1 routes"]
@@ -115,7 +115,7 @@ flowchart TB
         r_app_routes_health["app.routes.health<br/>1 routes"]
         r_app_routes_imf_fiscal["app.routes.imf_fiscal<br/>6 routes"]
         r_app_routes_islamic_funds["app.routes.islamic_funds<br/>1 routes"]
-        r_app_routes_macro["app.routes.macro<br/>33 routes"]
+        r_app_routes_macro["app.routes.macro<br/>34 routes"]
         r_app_routes_macro_bis["app.routes.macro_bis<br/>2 routes"]
         r_app_routes_markets["app.routes.markets<br/>9 routes"]
         r_app_routes_morning["app.routes.morning<br/>1 routes"]
@@ -137,7 +137,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>107 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>109 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]

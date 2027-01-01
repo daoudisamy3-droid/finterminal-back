@@ -231,3 +231,73 @@ def select_fields(report: str) -> str:
     f = REPORT_FIELDS[report]
     extra = [v for k, v in f.items() if k not in ("category", "secondary_category")]
     return ",".join((*BASE_FIELDS, *extra))
+
+
+def build_contract_history(
+    contract: Contract,
+    rows: Iterable[dict[str, Any]],
+    today: date,
+) -> dict[str, Any]:
+    """Les rapports hebdomadaires d'un contrat, du plus récent au plus ancien.
+
+    Mêmes champs que le positionnement, rapport par rapport : `long`, `short`,
+    `net`, `net_change_1w` (`null` nommé quand le rapport précédent manque,
+    même règle d'écart de 5 à 9 jours), `open_interest` et
+    `net_pct_open_interest`. Aucun percentile par ligne : un rang n'a de sens
+    que sur une fenêtre pleine, et celle des lignes anciennes ne l'est pas.
+    """
+    fields = REPORT_FIELDS[contract.report]
+    parsed: list[dict[str, Any]] = []
+    for row in rows:
+        d = _date(row.get("report_date_as_yyyy_mm_dd"))
+        long_ = _int(row.get(fields["long"]))
+        short = _int(row.get(fields["short"]))
+        if d is None or long_ is None or short is None:
+            continue
+        parsed.append({"date": d, "long": long_, "short": short,
+                       "oi": _int(row.get("open_interest_all")), "row": row})
+    parsed.sort(key=lambda x: x["date"])
+    base: dict[str, Any] = {
+        "key": contract.key,
+        "label": contract.label,
+        "cftc_contract_market_code": contract.code,
+        "yahoo_symbol": contract.yahoo_symbol,
+        "report": contract.report,
+        "category": fields["category"],
+    }
+    if not parsed:
+        return {**base, "status": "unavailable", "unavailable_reason": "no_report_rows"}
+
+    reports: list[dict[str, Any]] = []
+    for i, p in enumerate(parsed):
+        net = p["long"] - p["short"]
+        change: int | None = None
+        reason: str | None = "previous_report_missing"
+        if i > 0:
+            prev = parsed[i - 1]
+            gap = (p["date"] - prev["date"]).days
+            if CONSECUTIVE_MIN_DAYS <= gap <= CONSECUTIVE_MAX_DAYS:
+                change, reason = net - (prev["long"] - prev["short"]), None
+        reports.append({
+            "report_date": p["date"].isoformat(),
+            "long": p["long"],
+            "short": p["short"],
+            "net": net,
+            "net_change_1w": change,
+            "net_change_unavailable_reason": reason,
+            "open_interest": p["oi"],
+            "net_pct_open_interest": round(100.0 * net / p["oi"], 2) if p["oi"] else None,
+        })
+    reports.reverse()
+    last = parsed[-1]
+    return {
+        **base,
+        "status": "ok",
+        "cftc_market_name": last["row"].get("market_and_exchange_names"),
+        "contract_units": last["row"].get("contract_units"),
+        "last_report_date": last["date"].isoformat(),
+        "data_age_days": (today - last["date"]).days,
+        "first_report_date": parsed[0]["date"].isoformat(),
+        "count": len(reports),
+        "reports": reports,
+    }

@@ -2168,6 +2168,26 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/us/calendar", params)
 
     @server.tool()
+    async def cftc_positioning_history(contract: CotContract) -> dict[str, Any]:
+        """Rapports COT hebdomadaires d'UN contrat, ~3 ans, du plus récent au plus ancien.
+
+        Même population et mêmes champs que `cftc_positioning`, rapport par
+        rapport : `report_date`, `long`, `short`, `net`, `net_change_1w`
+        (`null` + `net_change_unavailable_reason` si le rapport précédent
+        manque), `open_interest`, `net_pct_open_interest`. Aucun percentile par
+        ligne. Matières premières : `managed_money` (Disaggregated) ;
+        financiers : `leveraged_funds` (TFF). Futures seuls.
+
+        Même requête, même cache (6 h) que `cftc_positioning` : aucun appel de
+        plus s'il vient d'être lu. ~160 rapports, ~25 Ko. FRAÎCHEUR : données
+        du MARDI, publiées le vendredi ; `data_age_days` et
+        `dataset_last_modified` le disent. Une mesure, pas un signal.
+
+        Enveloppe `{source, data}` ; `source: "cftc"` ou `"none"`.
+        """
+        return await relay_get(f"/api/v1/macro/cftc/positioning/{contract}/history")
+
+    @server.tool()
     async def cftc_positioning(
         contracts: list[CotContract] | None = None,
     ) -> dict[str, Any]:
@@ -3458,6 +3478,29 @@ def register_discovery(server: FastMCP) -> None:
         AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
         """
         return await relay_get(f"/api/v1/markets/forex/{pair}")
+
+    @server.tool()
+    async def markets_commodities_performance() -> dict[str, Any]:
+        """Les neuf matières premières par catégorie : séance, semaine, mois, un an.
+
+        Catégories (`precious`, `energy`, `industrial`, `agriculture`) = un
+        regroupement d'affichage SANS chiffre propre : aucune pondération
+        publiée n'en fait un indice. Par ligne : `horizons.{day,week,month,year}`
+        = `{value, ref_date, unavailable_reason}`, valeurs en RATIO
+        (`0.0185` = +1,85 %), horizons calendaires (R = dernière séance au plus
+        tard à D − 7 j, D − 1 mois, D − 1 an), série lue en `2y`, bougie en
+        cours écartée (`excluded_partial`).
+
+        LA SÉRIE EST CELLE DE `markets_commodity_detail` : le contrat le plus
+        proche de Yahoo (`GC=F`…), changements d'échéance sans raccord — PAS le
+        contrat coté de `markets_commodities` (`listed_contract`). Chaque ligne
+        porte sa `basis` ; sur le gaz, 20 des 35 sauts au-delà de 15 % sont des
+        changements de contrat. Ne pas comparer chiffre à chiffre avec les
+        cartes. Aucun classement, aucun verdict. ~6 Ko.
+
+        Enveloppe `{source, data}` ; `source: "yfinance"` ou `"none"`.
+        """
+        return await relay_get("/api/v1/markets/commodities-performance")
 
     @server.tool()
     async def markets_commodity_detail(

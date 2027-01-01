@@ -39,11 +39,20 @@ QGROSS, QNONRES, QFX, QSHORT = (
 )
 QEXT = "DT.DOD.DECT.CD.GG.AR.US"
 QUARTERLY = [QGROSS, QNONRES, QFX, QSHORT, QEXT]
-ALL = [GDP, CPI, POP, RXG, RMO, *QUARTERLY]
+# R149-5a : terres, rentes et eau, annuelles, source 2.
+ARABLE, RENTS, OIL, WATER, STRESS = (
+    "AG.LND.ARBL.ZS",
+    "NY.GDP.TOTL.RT.ZS",
+    "NY.GDP.PETR.RT.ZS",
+    "ER.H2O.INTR.PC",
+    "ER.H2O.FWST.ZS",
+)
+RESOURCES = [ARABLE, RENTS, OIL, WATER, STRESS]
+ALL = [GDP, CPI, POP, RXG, RMO, *QUARTERLY, *RESOURCES]
 #: 99 lignes par indicateur annuel ; 84 par série QPSD (6 pays × 14
 #: trimestres) ; 84 pour le QEDS (98 servies, dont 14 de `EMU`, absent de la
 #: liste réduite des entités, donc ignorées et nommées).
-LOADED_ROWS = 5 * 99 + 4 * 84 + 84
+LOADED_ROWS = 10 * 99 + 4 * 84 + 84
 
 
 def _load(name: str):
@@ -217,6 +226,74 @@ def test_the_complement_window_of_a_quarterly_series_is_written_in_QUARTERS():
     assert wdi.window_param(GDP, (2017, 2027)) == "2017:2027"
     assert wdi.source_id(QGROSS) == "20" and wdi.source_id(QEXT) == "22"
     assert wdi.source_id(GDP) == "2"
+
+
+def test_resources_are_read_to_the_last_digit_and_the_source_stops_where_it_stops(entities):
+    """R149-5a, fixtures capturées le 2027-01-01 (base WDI du 2026-12-16)."""
+    expected = {
+        ARABLE: ("2024", 2.00028841367825, "percent_of_land_area"),
+        RENTS: ("2021", 25.5652418188141, "percent_of_gdp"),
+        OIL: ("2021", 23.6862940574499, "percent_of_gdp"),
+        WATER: ("2022", 74.5915552911147, "cubic_meters_per_person"),
+        # Au-dessus de 100 % : publié tel quel, jamais borné ici.
+        STRESS: ("2022", 974.1666667, "percent"),
+    }
+    for code, (period, value, unit) in expected.items():
+        parsed, reason = wdi.parse_indicator(_load(f"indicator_{code}.json"), code, entities)
+        assert reason is None and len(parsed["rows"]) == 99
+        sau = sorted(
+            (r for r in parsed["rows"] if r["entity_code"] == "SAU" and r["value"] is not None),
+            key=lambda r: r["period"],
+        )
+        assert (sau[-1]["period"], sau[-1]["value"], sau[-1]["unit"]) == (period, value, unit)
+        # Les années après l'arrêt de la source sont des cases vides, gardées.
+        after = [r for r in parsed["rows"] if r["entity_code"] == "SAU" and r["period"] > period]
+        assert all(r["value"] is None and r["unavailable_reason"] == "null_in_source" for r in after)
+    assert wdi.resolve_indicator("oil_rents") == OIL
+    assert wdi.resolve_indicator("water_stress") == STRESS
+
+
+def test_water_stress_has_NO_aggregate_at_the_source(entities):
+    parsed, _ = wdi.parse_indicator(_load(f"indicator_{STRESS}.json"), STRESS, entities)
+    aggregates = [r for r in parsed["rows"] if r["entity_kind"] == "aggregate"]
+    assert aggregates and all(r["value"] is None for r in aggregates)
+
+
+class _AgeRow:
+    def __init__(self, year, value=1.0, published=date(2026, 12, 16)):
+        self.period = str(year)
+        self.value_date = date(year, 12, 31)
+        self.value = value
+        self.unavailable_reason = None if value is not None else "null_in_source"
+        self.unit = "percent_of_gdp"
+        self.frequency = "annual"
+        self.source = "world_bank_wdi"
+        self.source_last_updated = published
+        self.captured_on = date(2027, 1, 6)
+
+
+@pytest.mark.parametrize(
+    "last_year, lag, frozen",
+    [(2025, 1, False), (2024, 2, False), (2023, 3, True), (2021, 5, True)],
+)
+def test_the_age_of_the_last_value_is_SERVED_and_frozen_from_three_years(last_year, lag, frozen):
+    """Seuil mesuré (`etats-ressources-bm.md`, C4) : 1 à 2 ans sur les séries
+    à jour, 4 (eau) et 5 (rentes) sur les figées, pour les 40 pays."""
+    entity = {"code": "SAU", "name": "Saudi Arabia", "kind": "country"}
+    rows = [_AgeRow(y) for y in range(2015, last_year + 1)]
+    rows += [_AgeRow(y, None) for y in range(last_year + 1, 2026)]
+    series = wdi.serve_series(RENTS, entity, rows)
+    assert series["latest"]["period"] == str(last_year)
+    assert series["latest_lag_years"] == lag
+    assert series["frozen_at_source"] is frozen
+
+
+def test_no_last_value_or_no_publication_date_is_an_UNKNOWN_age_never_fresh():
+    entity = {"code": "WLD", "name": "World", "kind": "aggregate"}
+    empty = wdi.serve_series(STRESS, entity, [_AgeRow(2022, None)])
+    assert empty["latest_lag_years"] is None and empty["frozen_at_source"] is None
+    undated = wdi.serve_series(STRESS, entity, [_AgeRow(2022, 5.0, published=None)])
+    assert undated["latest_lag_years"] is None and undated["frozen_at_source"] is None
 
 
 def test_public_debt_is_EXCLUDED_and_named():
@@ -509,6 +586,32 @@ def test_reserves_are_served_when_NAMED(monkeypatch, loaded):
     assert series["latest"] is None and series["latest_unavailable_reason"] == "no_value_in_window"
 
 
+def test_resources_are_served_when_NAMED_with_their_age(monkeypatch, loaded):
+    r = _get(
+        monkeypatch,
+        loaded,
+        "/api/v1/macro/world-bank/country/SAU",
+        indicators="arable_land,resource_rents,oil_rents,freshwater_per_capita,water_stress",
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "world_bank_wdi"
+    by_key = {s["key"]: s for s in body["data"]["series"]}
+    assert list(by_key) == ["arable_land", "resource_rents", "oil_rents", "freshwater_per_capita", "water_stress"]
+    # Les terres arables sont à jour (2024, publiée fin 2026) ; les rentes et
+    # l'eau sont figées à la source et le DISENT.
+    assert (by_key["arable_land"]["latest_lag_years"], by_key["arable_land"]["frozen_at_source"]) == (2, False)
+    assert (by_key["resource_rents"]["latest"]["period"], by_key["resource_rents"]["latest_lag_years"]) == ("2021", 5)
+    assert by_key["resource_rents"]["frozen_at_source"] is True
+    assert by_key["oil_rents"]["frozen_at_source"] is True
+    assert (by_key["water_stress"]["latest"]["value"], by_key["water_stress"]["frozen_at_source"]) == (974.1666667, True)
+    assert body["data"]["attribution"]["original_producers"][STRESS] == "FAO, AQUASTAT"
+    # Le défaut de la route ne bouge pas : le front écrirait le code brut.
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/SAU")
+    assert [s["key"] for s in r.json()["data"]["series"]] == ["gdp_growth", "inflation", "population"]
+    assert all(s["frozen_at_source"] is False for s in r.json()["data"]["series"])
+
+
 def test_quarterly_debt_is_served_when_NAMED_with_its_own_citation(monkeypatch, loaded):
     r = _get(
         monkeypatch,
@@ -672,7 +775,7 @@ def test_one_entity_with_ALL_quarterly_series_fits_under_the_MCP_ceiling():
 
 
 def test_one_entity_with_ALL_indicators_fits_under_the_MCP_ceiling():
-    """Les cinq ANNUELS demandés d'un coup sur un pays : pire cas, 76 ans
+    """Les dix ANNUELS demandés d'un coup sur un pays : pire cas, 76 ans
     chacun. Les trimestriels ne se demandent pas avec eux (422)."""
     from app.mcp_server import PAYLOAD_LIMIT_BYTES
 

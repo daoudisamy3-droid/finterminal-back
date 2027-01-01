@@ -4828,7 +4828,7 @@ def register_discovery(server: FastMCP) -> None:
         indicators: Annotated[str | None, Field(max_length=200)] = None,
         from_year: Annotated[int | None, Field(ge=1960, le=2100)] = None,
     ) -> dict[str, Any]:
-        """Croissance du PIB, inflation, population, réserves et dette détaillée d'un pays (Banque mondiale).
+        """Croissance, inflation, population, réserves, ressources, eau et dette détaillée d'un pays (Banque mondiale).
 
         LECTURE SEULE, depuis notre base (job hebdomadaire), jamais à la
         requête. `code` : code Banque mondiale à trois lettres (`FRA`, `SAU`,
@@ -4842,6 +4842,17 @@ def register_discovery(server: FastMCP) -> None:
         la Banque mondiale : **ne pas les tracer avec `macro_states_reserves`**
         (FMI IL, autre convention). Aucun agrégat pour les réserves hors or
         (`null` à la source).
+
+        **Ressources** (R149-5a), annuelles, à demander nommément :
+        `arable_land` (% de la surface, FAO, → 2024), `resource_rents` et
+        `oil_rents` (% du PIB, Banque mondiale, **arrêtées en 2021**),
+        `freshwater_per_capita` (m³ par habitant) et `water_stress`
+        (prélèvements en % de la ressource, peut dépasser 100 % : Arabie
+        saoudite 974 %) — FAO AQUASTAT, **arrêtées en 2022**. Chaque série
+        porte `latest_lag_years` (publication de la base − dernière année
+        remplie) et `frozen_at_source` (vrai à 3 ans ou plus : mesuré 1 à 2 ans
+        sur les séries à jour) : **une série figée ne se présente jamais
+        comme récente**. Pas de réserves prouvées de pétrole, gaz ou charbon ici.
 
         **Dette détaillée des administrations publiques, TRIMESTRIELLE**
         (R149-4b), à demander nommément et JAMAIS avec un indicateur annuel
@@ -4858,7 +4869,8 @@ def register_discovery(server: FastMCP) -> None:
 
         **ANNUEL, avec un an de délai** : l'année N paraît en décembre N+1.
         Chaque valeur porte `source`, `date` (31/12 de l'année), `unit`
-        (`percent`, `persons`, `usd` ou `months`), `frequency`, `published_on` (mise à jour de
+        (`percent`, `persons`, `usd`, `months`, `percent_of_gdp`,
+        `percent_of_land_area`, `cubic_meters_per_person`), `frequency`, `published_on` (mise à jour de
         la base WDI) et `captured_on`. **Une case vide de la source est
         `null` avec `unavailable_reason`, jamais 0** (ex. inflation
         américaine 2025, absente à la source au 28/12/2026).
@@ -4892,7 +4904,10 @@ def register_discovery(server: FastMCP) -> None:
 
         LECTURE SEULE, depuis notre base. `indicator` : `gdp_growth`,
         `inflation`, `population`, `reserves_ex_gold`,
-        `reserves_import_months`, ou l'une des cinq dettes TRIMESTRIELLES
+        `reserves_import_months`, `arable_land`, `resource_rents`,
+        `oil_rents`, `freshwater_per_capita`, `water_stress` (ces quatre
+        derniers figés à la source : lire `frozen_at_source` par série), ou
+        l'une des cinq dettes TRIMESTRIELLES
         (`gov_debt_gross_qpsd`, `gov_debt_nonresident_qpsd`,
         `gov_debt_foreign_currency_qpsd`, `gov_debt_short_term_qpsd`,
         `gov_external_debt_usd_qeds`) — ou leur code. `countries` : codes

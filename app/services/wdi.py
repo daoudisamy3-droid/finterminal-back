@@ -5,8 +5,9 @@ Lot **P24 · Atlas des pays**, ligne de file R131. Mesure :
 dans `app/services/worldbank.py`, à côté de la Pink Sheet ; l'ingestion dans
 `scripts/refresh_worldbank.py` ; la lecture dans `app/routes/macro.py`.
 
-Périmètre : **dix indicateurs, tous pays** — les trois de R131, les réserves
-hors or et les mois d'importations (R149-2b), annuels depuis 1960 ; et la
+Périmètre : **quinze indicateurs, tous pays** — les trois de R131, les réserves
+hors or et les mois d'importations (R149-2b), les terres arables, les rentes
+des ressources et l'eau (R149-5a), annuels depuis 1960 ; et la
 dette détaillée des administrations (R149-4b), TRIMESTRIELLE, lue dans deux
 autres sources de la même API (`source=20` QPSD depuis 1995, `source=22` QEDS
 depuis 1998), chacune avec sa propre citation (`SOURCES`). Les réserves hors or n'ont **aucun agrégat** à la source (monde,
@@ -156,7 +157,58 @@ INDICATORS: dict[str, dict[str, str]] = {
         "frequency": "quarterly",
         "original_producer": "Banque mondiale et FMI, Quarterly External Debt Statistics (QEDS, SDDS)",
     },
+    # R149-5a : terres, rentes et eau, annuelles, source 2. Mesure :
+    # `docs/phase0/etats-ressources-bm.md` (CC BY-4.0 lue sur chacune, 40 pays
+    # sur 40). Les rentes s'arrêtent en 2021 et l'eau en 2022 pour TOUS les
+    # pays : servies avec `latest_lag_years` et `frozen_at_source`, jamais
+    # comme récentes.
+    "AG.LND.ARBL.ZS": {
+        "key": "arable_land",
+        "label": "Terres arables (% de la surface des terres)",
+        "label_source": "Arable land (% of land area)",
+        "unit": "percent_of_land_area",
+        "original_producer": "FAO (Organisation des Nations unies pour l'alimentation et l'agriculture)",
+    },
+    "NY.GDP.TOTL.RT.ZS": {
+        "key": "resource_rents",
+        "label": "Rentes des ressources naturelles (% du PIB)",
+        "label_source": "Total natural resources rents (% of GDP)",
+        "unit": "percent_of_gdp",
+        "original_producer": "Banque mondiale, The Changing Wealth of Nations",
+    },
+    "NY.GDP.PETR.RT.ZS": {
+        "key": "oil_rents",
+        "label": "Rentes pétrolières (% du PIB)",
+        "label_source": "Oil rents (% of GDP)",
+        "unit": "percent_of_gdp",
+        "original_producer": "Banque mondiale, The Changing Wealth of Nations",
+    },
+    "ER.H2O.INTR.PC": {
+        "key": "freshwater_per_capita",
+        "label": "Eau douce renouvelable intérieure par habitant (m³)",
+        "label_source": "Renewable internal freshwater resources per capita (cubic meters)",
+        "unit": "cubic_meters_per_person",
+        "original_producer": "FAO, AQUASTAT",
+    },
+    # Peut dépasser 100 % (prélèvements au-delà de la ressource renouvelable :
+    # Émirats 1 867 % en 2005, Arabie saoudite 974 % en 2022, mesuré), et
+    # n'a AUCUN agrégat à la source (monde, UE : `null`).
+    "ER.H2O.FWST.ZS": {
+        "key": "water_stress",
+        "label": "Stress hydrique : prélèvements d'eau douce en % de la ressource disponible",
+        "label_source": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
+        "unit": "percent",
+        "original_producer": "FAO, AQUASTAT",
+    },
 }
+
+#: Le retard, en années, à partir duquel une série est dite figée à la
+#: source : année de publication de la base moins dernière année avec une
+#: valeur. Mesuré le 2027-01-01 (`etats-ressources-bm.md`, C4) sur les 40 pays
+#: du panel : 1 ou 2 ans pour les cinq séries déjà servies (un seul pays à 3
+#: ou plus : l'Iran, réserves arrêtées en 1982) ; 4 ans pour l'eau, 5 pour les
+#: rentes, sur les 40 pays.
+FROZEN_LAG_YEARS = 3
 
 #: La source de l'API qui porte un indicateur (`2` : WDI), son nom stocké
 #: sur chaque ligne, et la citation affichée. Une ligne du QPSD ne se dit pas
@@ -425,6 +477,11 @@ def serve_series(indicator: str, entity: dict[str, Any], rows: list[Any]) -> dic
     points = [serve_point(r) for r in sorted(rows, key=lambda r: r.period)]
     filled = [p for p in points if p["value"] is not None]
     latest = filled[-1] if filled else None
+    lag = (
+        int(latest["published_on"][:4]) - int(latest["period"][:4])
+        if latest and latest["published_on"]
+        else None
+    )
     return {
         "indicator": indicator,
         "key": spec["key"],
@@ -439,5 +496,9 @@ def serve_series(indicator: str, entity: dict[str, Any], rows: list[Any]) -> dic
         "observations_with_value": len(filled),
         "latest": latest,
         "latest_unavailable_reason": None if latest else "no_value_in_window",
+        # L'âge de la dernière valeur, en années de retard sur la publication
+        # de la base : `null` sans dernière valeur ou sans date de publication.
+        "latest_lag_years": lag,
+        "frozen_at_source": None if lag is None else lag >= FROZEN_LAG_YEARS,
         "points": points,
     }

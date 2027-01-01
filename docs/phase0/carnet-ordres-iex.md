@@ -45,4 +45,37 @@ conclut jamais sur une panne.
 
 ## Résultats
 
-(remplis par la mesure — voir ci-dessous)
+Mesuré le 2027-01-01 (gel `carnet-ordres-iex.json`) : **C1, C2 et C3 passent,
+le verdict est « trop lourde pour Railway ».**
+
+- **C1.** 5 séances listées (2026-12-23 au 2026-12-30, week-end et jour férié
+  exclus), les 4 flux pour chacune : fenêtre glissante de 5 jours, rien avant.
+  Aucun historique : pour en avoir, il faut copier chaque jour soi-même.
+- **C2.** Un fichier par séance et par flux (`.pcap.gz`), de **4,4 à 9,6 Go
+  compressés** : TOPS 4,5 à 8,1 Go, DEEP 4,4 à 8,1, DPLC 5,2 à 9,6, DPLS 4,5 à
+  8,1. Une séance entière d'un flux pèse donc jusqu'à 9,6 Go, cinq séances
+  d'un flux de 33 à 39 Go. `HEAD` égal au listing à l'octet près, en-tête gzip
+  lu (64 Kio lus par fichier, le plafond), `Accept-Ranges: bytes` : un
+  fichier se lit en morceaux, sans tout télécharger. Les fichiers couvrent
+  **tout le marché** IEX, pas nos titres : en extraire une vingtaine de lignes
+  oblige à lire les 4 à 10 Go du jour.
+- **C3.** Dix clauses lues, aucune n'interdit la copie, le stockage ou l'usage
+  non commercial. Obligations : citer « Data provided for free by IEX » avec le
+  lien vers les conditions si la donnée est distribuée ; les données restent
+  la propriété d'IEX ; fournies « en l'état », « point de repère seulement,
+  pas une base de décision de trading » (clauses 8 et 10) ; indemnisation
+  d'IEX en cas de manquement (clause 7). Les conditions d'usage ne bloquent
+  donc pas ; la clause 8 cadre l'usage comme compréhension du marché.
+- **C4.** `iextrading4j-hist` (Apache-2.0, dernier commit 2027-01-01, non
+  archivé) est le seul lecteur vivant ; `iex_parser` (Apache-2.0, dernier
+  commit 2022-01-22) et `go-iex` (LGPL-3.0, 2019-01-19) sont dormants ;
+  `iex-cppparser` n'a pas de dépôt de ce nom exact sur GitHub.
+
+**Ce que le verdict ne dit pas.** « Trop lourde » vaut pour copier les
+fichiers bruts sur un volume Railway. Il reste une voie que cette phase ne
+mesure pas : lire chaque fichier en flux, ne garder que les titres suivis
+(une vingtaine) et jeter le reste — le coût devient du temps de calcul (4 à
+10 Go à lire par flux et par jour) et non du stockage. L'autre voie est payante
+(Databento, carte exigée) : à arbitrer par Daoudi, jamais installée seule.
+Ajout honnête : le format des lignes d'un carnet (TOPS 1.6, DEEP 1.0) n'a pas
+été lu ici, seulement l'enveloppe.

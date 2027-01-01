@@ -4937,6 +4937,46 @@ def register_discovery(server: FastMCP) -> None:
             params["year"] = year
         return await relay_get("/api/v1/macro/states/fiscal", params=params)
 
+    @server.tool()
+    async def macro_states_reserves(
+        country: Annotated[str | None, Field(pattern=r"^[A-Za-z]{3}$")] = None,
+        year: Annotated[int | None, Field(ge=1950, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Réserves de change et or des 40 premières économies, FMI (International Liquidity). Sans verdict.
+
+        LECTURE SEULE, depuis notre base (job hebdomadaire `imf_fiscal`),
+        jamais à la requête.
+
+        Avec `country` (ISO3 : `FRA`, `USA`, `CHN`…) : tout l'historique du
+        pays depuis 1950 (~12 Ko au plus). Sans `country` : les 40 pays pour
+        l'année `year` (défaut : la dernière année la plus fréquente, dite
+        dans `year_rule`).
+
+        Par année : `gold_troy_ounces` et `gold_tonnes` (le FMI sert l'or EN
+        ONCES malgré `SCALE=6`), `gold_value_xdr` (valeur de marché, en DTS
+        seulement), `total_reserves_xdr` et `total_reserves_usd` (or compris),
+        `gold_share_of_reserves` (valeur de l'or / réserves totales, en DTS),
+        `usd_per_xdr` (le change du FMI, réserves USD / DTS) et le cours
+        implicite de l'or (`implied_gold_price_*_per_ounce`). Fin 2025 :
+        4 367,80 $ l'once, +1,36 % de la moyenne de décembre de la Pink Sheet.
+        `series_break` nomme une rupture de série publiée par le FMI (Allemagne,
+        Italie en 1999…) : ne pas lire une variation à travers elle.
+
+        Aucune frontière d'estimation n'est publiée (`estimate: null`,
+        `not_marked_by_source`). Absents récents : Iran (or jusqu'en 1995,
+        réserves jusqu'en 1982), Israël (or jusqu'en 2018) et Vietnam (or
+        jusqu'en 2019). Valeur absente ou dénominateur nul → `null`,
+        jamais 0. Pays hors panel → 404. Table vide →
+        `unavailable_reason: no_rows`. Citer `attribution`.
+        Enveloppe `{source, data}` ; `source: "imf"`.
+        """
+        if country is not None:
+            return await relay_get(f"/api/v1/macro/states/reserves/{country}")
+        params: dict[str, Any] = {}
+        if year is not None:
+            params["year"] = year
+        return await relay_get("/api/v1/macro/states/reserves", params=params or None)
+
 
     @server.tool()
     async def research_signals(

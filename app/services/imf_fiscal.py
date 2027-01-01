@@ -1,4 +1,4 @@
-"""FMI — budget et dette des États, WEO et GDD, par l'API SDMX (R149-1, lot P25).
+"""FMI — budget, dette, réserves et or des États, par l'API SDMX (R149-1, R149-2, lot P25).
 
 Lu par le job hebdomadaire `imf_fiscal` (`scripts/refresh_imf_fiscal.py`) et
 jamais à la requête. Mesures : `docs/phase0/etats-budget-dette.md` (R149) et
@@ -23,6 +23,15 @@ rattachement à l'année civile change d'un pays à l'autre (texte libre). D'où
 `estimate_status`, qui ne tranche que ce que les deux bornes de l'exercice
 tranchent. Le GDD ne porte AUCUN attribut : ses années ne sont pas marquées.
 
+- **IL** (`IMF.STA,IL`, R149-2) : or des réserves en onces fines, sa valeur
+  de marché en DTS, réserves totales or compris en DTS et en dollars, depuis
+  1950. Mesure : `docs/phase0/etats-reserves-or.md`. **L'or est servi EN ONCES
+  malgré `SCALE=6`** ; sa valeur n'existe qu'en DTS. Aucune frontière
+  d'estimation (ni groupe, ni attribut : `DERIVATION_TYPE="O"` partout), mais
+  des **ruptures de série** (`STATUS="B"`, 62 observations sur le panel),
+  lues dans `ImfSeries.breaks`. Une série IL se range sous la clé
+  `<indicateur>.<unité>` : les réserves totales existent en deux unités.
+
 Conditions : données du FMI, citation demandée (`SUGGESTED_CITATION` du jeu),
 d'où `ATTRIBUTION`, servie avec chaque réponse.
 """
@@ -32,6 +41,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
 from xml.etree import ElementTree
 
 import httpx
@@ -45,6 +55,8 @@ ATTRIBUTION = (
     "Source : FMI — World Economic Outlook (WEO) et Global Debt Database (GDD), "
     "data.imf.org"
 )
+#: `SUGGESTED_CITATION` du jeu IL, lue le 2027-01-01.
+ATTRIBUTION_RESERVES = "Source : FMI — International Liquidity (IL), data.imf.org"
 USER_AGENT = "FinTerminal/1.0 (+api.imf.org SDMX reader)"
 TIMEOUT_SECONDS = 120.0
 #: R113 : seul ce type rend 200 ; le JSON rend 500.
@@ -54,7 +66,12 @@ IMF_SDMX_LIMITER = RateLimiter(IMF_SDMX_RATE_LIMIT_PER_SEC, capacity=IMF_SDMX_RA
 
 DATASET_WEO = "weo"
 DATASET_GDD = "gdd"
-FLOWS: dict[str, str] = {DATASET_WEO: "IMF.RES,WEO", DATASET_GDD: "IMF.FAD,GDD"}
+DATASET_IL = "il"
+FLOWS: dict[str, str] = {
+    DATASET_WEO: "IMF.RES,WEO", DATASET_GDD: "IMF.FAD,GDD", DATASET_IL: "IMF.STA,IL",
+}
+#: Les deux jeux du budget et de la dette, lus par `/macro/states/fiscal`.
+FISCAL_DATASETS: tuple[str, ...] = (DATASET_WEO, DATASET_GDD)
 
 #: Code FMI → (jeu, libellé). Tous en % du PIB.
 INDICATORS: dict[str, tuple[str, str]] = {
@@ -68,6 +85,18 @@ INDICATORS: dict[str, tuple[str, str]] = {
     "FL_S1311MIXED_POGDP_PT": (DATASET_GDD, "Dette de l'administration centrale (GDD)"),
 }
 UNIT = "percent_of_gdp"
+
+#: IL : clé stockée `<code FMI>.<UNIT>` → (unité servie, libellé).
+RESERVE_INDICATORS: dict[str, tuple[str, str]] = {
+    "RGV_REVS.FTO": ("troy_ounces", "Or des réserves, volume"),
+    "RGOLDMV_REVS.XDR": ("xdr", "Or des réserves, valeur de marché"),
+    "TRGMV_REVS.XDR": ("xdr", "Réserves totales or compris"),
+    "TRGMV_REVS.USD": ("usd", "Réserves totales or compris"),
+}
+#: Une once fine en tonnes métriques.
+TONNES_PER_TROY_OUNCE = 31.1034768e-6
+#: Code SDMX d'une rupture de série (liste CL_OBS_STATUS).
+STATUS_BREAK = "B"
 FREQUENCY = "annual"
 
 #: Les 40 premières économies par PIB 2025 (Banque mondiale), fixées par la
@@ -108,6 +137,8 @@ class ImfSeries:
     debt_valuation: str | None = None
     #: {année: valeur}. Jamais de `None` : une observation vide n'est pas écrite.
     values: dict[int, float] = field(default_factory=dict)
+    #: Années marquées `STATUS="B"` (rupture de série) par la source.
+    breaks: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -186,10 +217,16 @@ def parse(content: bytes, dataset: str) -> tuple[datetime | None, list[ImfSeries
             if "COUNTRY" in a and "INDICATOR" in a:
                 groups[(a["COUNTRY"], a["INDICATOR"])] = dict(a)
         elif name == "Series":
-            key = (el.get("COUNTRY", ""), el.get("INDICATOR", ""))
-            if key[1] not in INDICATORS or INDICATORS[key[1]][0] != dataset:
-                continue
+            if dataset == DATASET_IL:
+                key = (el.get("COUNTRY", ""), f"{el.get('INDICATOR', '')}.{el.get('UNIT', '')}")
+                if key[1] not in RESERVE_INDICATORS:
+                    continue
+            else:
+                key = (el.get("COUNTRY", ""), el.get("INDICATOR", ""))
+                if key[1] not in INDICATORS or INDICATORS[key[1]][0] != dataset:
+                    continue
             values: dict[int, float] = {}
+            breaks: list[int] = []
             for obs in el:
                 if _local(obs.tag) != "Obs":
                     continue
@@ -200,8 +237,11 @@ def parse(content: bytes, dataset: str) -> tuple[datetime | None, list[ImfSeries
                     values[int(period[:4])] = float(raw)
                 except ValueError as exc:
                     raise ImfFormatError(f"{dataset} : valeur non numérique {raw!r}") from exc
+                if obs.get("STATUS") == STATUS_BREAK:
+                    breaks.append(int(period[:4]))
             if values:
-                series[key] = ImfSeries(dataset=dataset, indicator=key[1], country=key[0], values=values)
+                series[key] = ImfSeries(dataset=dataset, indicator=key[1], country=key[0],
+                                        values=values, breaks=sorted(breaks))
     for key, s in series.items():
         g = groups.get(key, {})
         s.latest_actual = g.get("LATEST_ACTUAL_ANNUAL_DATA") or None
@@ -214,8 +254,44 @@ def parse(content: bytes, dataset: str) -> tuple[datetime | None, list[ImfSeries
 
 
 def flow_url(dataset: str) -> str:
+    if dataset == DATASET_IL:
+        # Toutes les unités (dimension vide), triées à la lecture : mesuré,
+        # la valeur de l'or n'existe qu'en DTS, les réserves totales en DTS et USD.
+        codes = "+".join(dict.fromkeys(k.split(".")[0] for k in RESERVE_INDICATORS))
+        return f"{IMF_SDMX_BASE_URL}/data/{FLOWS[dataset]}/{'+'.join(PANEL)}.{codes}..A"
     codes = "+".join(c for c, (d, _) in INDICATORS.items() if d == dataset)
     return f"{IMF_SDMX_BASE_URL}/data/{FLOWS[dataset]}/{'+'.join(PANEL)}.{codes}.A"
+
+
+def reserves_year(values: dict[str, float | None]) -> dict[str, Any]:
+    """Une année de réserves d'un pays, depuis les quatre séries IL de cette année.
+
+    Calculs : tonnes = onces × 31,1034768e-6 ; part de l'or = valeur de l'or /
+    réserves totales, DEUX grandeurs en DTS, la même année (0 couple hors de
+    [0, 1] sur 2 711, mesuré) ; change du FMI = réserves USD / réserves DTS ;
+    cours implicite = valeur / volume, en DTS puis en dollars à ce change.
+    Un dénominateur nul ou absent rend `null`, jamais 0 (Israël 1952 : 0 / 0).
+    """
+    oz = values.get("RGV_REVS.FTO")
+    gold = values.get("RGOLDMV_REVS.XDR")
+    tot_xdr = values.get("TRGMV_REVS.XDR")
+    tot_usd = values.get("TRGMV_REVS.USD")
+    usd_per_xdr = tot_usd / tot_xdr if tot_usd is not None and tot_xdr else None
+    price_xdr = gold / oz if gold is not None and oz else None
+    return {
+        "gold_troy_ounces": oz,
+        "gold_tonnes": round(oz * TONNES_PER_TROY_OUNCE, 3) if oz is not None else None,
+        "gold_value_xdr": gold,
+        "total_reserves_xdr": tot_xdr,
+        "total_reserves_usd": tot_usd,
+        "gold_share_of_reserves": round(gold / tot_xdr, 6) if gold is not None and tot_xdr else None,
+        "usd_per_xdr": round(usd_per_xdr, 6) if usd_per_xdr is not None else None,
+        "implied_gold_price_xdr_per_ounce": round(price_xdr, 2) if price_xdr is not None else None,
+        "implied_gold_price_usd_per_ounce": (
+            round(price_xdr * usd_per_xdr, 2)
+            if price_xdr is not None and usd_per_xdr is not None else None
+        ),
+    }
 
 
 class ImfFiscalClient:

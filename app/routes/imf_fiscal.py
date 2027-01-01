@@ -4,7 +4,10 @@
   grandeurs (six du WEO, deux du GDD), tout l'historique servi (29,7 Ko au
   plus, Canada, mesuré le 2027-01-01) ;
 - `GET /api/v1/macro/states/fiscal?indicator=…&year=…` : une grandeur, les 40
-  pays, une année.
+  pays, une année ;
+- `GET /api/v1/macro/states/reserves/{country}` et `/reserves?year=…` (R149-2) :
+  or en onces et en tonnes, sa valeur en DTS, réserves totales en DTS et en
+  dollars, part de l'or, change et cours implicites du FMI, ruptures de série.
 
 La route LIT les tables écrites par le job hebdomadaire `imf_fiscal`
 (`scripts/refresh_imf_fiscal.py`) ; elle n'appelle jamais le FMI.
@@ -31,7 +34,7 @@ from sqlalchemy import select
 
 from app.config import FRESHNESS_MAX_AGE_DAYS
 from app.db import database as db_module
-from app.db.models import ImfFiscalSeries, ImfFiscalValue
+from app.db.models import ImfFiscalBreak, ImfFiscalSeries, ImfFiscalValue
 from app.services import imf_fiscal as imf
 
 logger = logging.getLogger(__name__)
@@ -123,11 +126,17 @@ async def state_fiscal_country(
     try:
         async with factory() as session:
             series = list((await session.execute(
-                select(ImfFiscalSeries).where(ImfFiscalSeries.country == code)
+                select(ImfFiscalSeries).where(
+                    ImfFiscalSeries.country == code,
+                    ImfFiscalSeries.dataset.in_(imf.FISCAL_DATASETS),
+                )
             )).scalars())
             rows = (await session.execute(
                 select(ImfFiscalValue.indicator, ImfFiscalValue.year, ImfFiscalValue.value)
-                .where(ImfFiscalValue.country == code)
+                .where(
+                    ImfFiscalValue.country == code,
+                    ImfFiscalValue.dataset.in_(imf.FISCAL_DATASETS),
+                )
                 .order_by(ImfFiscalValue.indicator, ImfFiscalValue.year)
             )).all()
     except Exception as exc:  # noqa: BLE001
@@ -234,3 +243,161 @@ def _default_year(series: list[ImfFiscalSeries]) -> int:
     if frontiers:
         return Counter(frontiers).most_common(1)[0][0]
     return Counter(s.last_year for s in series if s.last_year).most_common(1)[0][0]
+
+
+# --- Réserves et or (R149-2, flux IL) -----------------------------------------
+
+RESERVES_RULE = (
+    "Or en onces fines (le FMI le sert en onces malgré SCALE=6) et en tonnes "
+    "(× 31,1034768e-6) ; valeur de l'or en DTS seulement ; part de l'or = valeur "
+    "de l'or / réserves totales, deux grandeurs en DTS de la même année ; "
+    "`usd_per_xdr` = réserves en dollars / réserves en DTS, le change du FMI ; "
+    "cours implicite = valeur / volume. Mesuré fin 2025 : 3 189,33 DTS, soit "
+    "4 367,80 $ l'once, à +1,36 % de la moyenne de décembre de la Pink Sheet "
+    "(docs/phase0/etats-reserves-or.md). Un dénominateur nul ou absent rend null."
+)
+#: IL ne publie aucune frontière d'estimation (mesuré le 2027-01-01).
+RESERVES_ESTIMATE = "not_marked_by_source"
+#: La série qui fixe l'année par défaut et la dernière année publiée.
+_RESERVES_ANCHOR = "TRGMV_REVS.XDR"
+
+
+def _reserves_point(year: int, values: dict[str, float], breaks: list[str]) -> dict[str, Any]:
+    out: dict[str, Any] = {"year": year, **imf.reserves_year(values)}
+    if breaks:
+        out["series_break"] = sorted(breaks)
+    return out
+
+
+async def _reserves_rows(session: Any, column: str, value: Any) -> tuple[list[Any], list[Any]]:
+    """Valeurs et ruptures IL filtrées sur une colonne (`country` ou `year`)."""
+    values = (await session.execute(
+        select(ImfFiscalValue.country, ImfFiscalValue.indicator, ImfFiscalValue.year, ImfFiscalValue.value)
+        .where(ImfFiscalValue.dataset == imf.DATASET_IL, getattr(ImfFiscalValue, column) == value)
+    )).all()
+    breaks = (await session.execute(
+        select(ImfFiscalBreak.country, ImfFiscalBreak.indicator, ImfFiscalBreak.year)
+        .where(ImfFiscalBreak.dataset == imf.DATASET_IL, getattr(ImfFiscalBreak, column) == value)
+    )).all()
+    return values, breaks
+
+
+def _reserves_head(series: list[ImfFiscalSeries]) -> dict[str, Any]:
+    editions = [s.edition for s in series if s.edition]
+    return {
+        "served_from": "database",
+        "attribution": imf.ATTRIBUTION_RESERVES,
+        "estimate": None,
+        "estimate_reason": RESERVES_ESTIMATE,
+        "rule": RESERVES_RULE,
+        "edition": max(editions).isoformat() if editions else None,
+        **_freshness(max(s.checked_on for s in series), today_utc()),
+    }
+
+
+@router.get("/reserves/{country}")
+async def state_reserves_country(
+    country: Annotated[str, Path(pattern=r"^[A-Za-z]{3}$", description="Code ISO à trois lettres.")],
+) -> dict[str, Any]:
+    """Réserves et or d'un État du panel, tout l'historique servi (depuis 1950)."""
+    code = country.upper()
+    if code not in imf.PANEL:
+        raise HTTPException(
+            404,
+            f"{code} n'est pas dans le panel des 40 premières économies (R149) : "
+            + ", ".join(imf.PANEL),
+        )
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return _unavailable("store_unreachable")
+    try:
+        async with factory() as session:
+            series = list((await session.execute(
+                select(ImfFiscalSeries).where(
+                    ImfFiscalSeries.dataset == imf.DATASET_IL, ImfFiscalSeries.country == code)
+            )).scalars())
+            rows, breaks = await _reserves_rows(session, "country", code)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/states/reserves/%s indisponible : %s", code, type(exc).__name__)
+        return _unavailable("store_unreachable")
+    if not series:
+        return _unavailable("no_rows")
+    by_year: dict[int, dict[str, float]] = {}
+    for _, indicator, year, value in rows:
+        by_year.setdefault(year, {})[indicator] = value
+    breaks_by_year: dict[int, list[str]] = {}
+    for _, indicator, year in breaks:
+        breaks_by_year.setdefault(year, []).append(indicator)
+    present = {s.indicator: s for s in series}
+    indicators = []
+    for key, (unit, label) in imf.RESERVE_INDICATORS.items():
+        s = present.get(key)
+        entry: dict[str, Any] = {"indicator": key, "unit": unit, "label": label,
+                                 "first_year": s.first_year if s else None,
+                                 "last_year": s.last_year if s else None}
+        if s is None:
+            entry["absent_reason"] = ABSENT_NOT_PUBLISHED
+        indicators.append(entry)
+    return {
+        "source": imf.SOURCE,
+        "data": {
+            "country": code,
+            **_reserves_head(series),
+            "indicators": indicators,
+            "points": [_reserves_point(y, by_year[y], breaks_by_year.get(y, []))
+                       for y in sorted(by_year)],
+        },
+    }
+
+
+@router.get("/reserves")
+async def state_reserves_compare(
+    year: Annotated[int | None, Query(ge=1950, le=2100, description="Année ; défaut : voir `year_rule`.")] = None,
+) -> dict[str, Any]:
+    """Réserves et or des 40 pays du panel, une année."""
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return _unavailable("store_unreachable")
+    try:
+        async with factory() as session:
+            series = list((await session.execute(
+                select(ImfFiscalSeries).where(ImfFiscalSeries.dataset == imf.DATASET_IL)
+            )).scalars())
+            if not series:
+                return _unavailable("no_rows")
+            last_year = {s.country: s.last_year for s in series if s.indicator == _RESERVES_ANCHOR}
+            year_used = year if year is not None else Counter(
+                y for y in last_year.values() if y
+            ).most_common(1)[0][0]
+            rows, breaks = await _reserves_rows(session, "year", year_used)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/states/reserves indisponible : %s", type(exc).__name__)
+        return _unavailable("store_unreachable")
+    by_country: dict[str, dict[str, float]] = {}
+    for country, indicator, _, value in rows:
+        by_country.setdefault(country, {})[indicator] = value
+    breaks_by_country: dict[str, list[str]] = {}
+    for country, indicator, _ in breaks:
+        breaks_by_country.setdefault(country, []).append(indicator)
+    countries = []
+    for code in imf.PANEL:
+        point = _reserves_point(year_used, by_country.get(code, {}), breaks_by_country.get(code, []))
+        point.pop("year")
+        entry: dict[str, Any] = {"country": code, **point}
+        if code not in by_country:
+            entry["absent_reason"] = ABSENT_NOT_PUBLISHED
+            entry["last_year_published"] = last_year.get(code)
+        countries.append(entry)
+    return {
+        "source": imf.SOURCE,
+        "data": {
+            "year": year_used,
+            "year_rule": None if year is not None else (
+                "Année par défaut : la dernière année la plus fréquente des réserves "
+                "totales parmi les 40 pays. Calculée à la lecture, jamais écrite en dur."
+            ),
+            **_reserves_head(series),
+            "countries_with_value": len(by_country),
+            "countries": countries,
+        },
+    }

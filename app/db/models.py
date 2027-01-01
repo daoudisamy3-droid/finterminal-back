@@ -3694,3 +3694,26 @@ class ImfFiscalValue(Base):
     value = Column(Float, nullable=False)
     captured_on = Column(Date, nullable=False)
     source = Column(String, nullable=False, default="imf")
+
+
+class ImfFiscalBreak(Base):
+    """Une rupture de série publiée par le FMI (`STATUS="B"`) sur une année.
+
+    Écrite par `scripts/refresh_imf_fiscal.py` (R149-2) : le flux IL en porte
+    62 sur le panel, toutes sur les réserves totales (Allemagne, Belgique,
+    Italie, Royaume-Uni en 1999…), mesuré le 2027-01-01. Comme la frontière
+    d'une série, c'est un ATTRIBUT de la source et non une valeur : les ruptures
+    d'une série sont réécrites à chaque lecture réussie de son flux.
+
+    Table NEUVE, et non une colonne de `imf_fiscal_values` : celle-ci existe
+    déjà en production (R149-1), une colonne y exigerait un `ALTER TABLE` à la
+    main ; une table naît au `create_all`.
+    """
+
+    __tablename__ = "imf_fiscal_breaks"
+
+    dataset = Column(String, primary_key=True)
+    indicator = Column(String, primary_key=True)
+    country = Column(String, primary_key=True)
+    year = Column(Integer, primary_key=True)
+    checked_on = Column(Date, nullable=False)

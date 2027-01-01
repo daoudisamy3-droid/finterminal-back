@@ -1,4 +1,4 @@
-"""Charge le budget et la dette des États du FMI (WEO, GDD) en base (R149-1, lot P25).
+"""Charge budget, dette, réserves et or des États du FMI (WEO, GDD, IL) en base (R149-1, R149-2).
 
 Planifié (`imf_fiscal` dans `app/services/scheduled_refresh.py`) et lançable à
 la main :
@@ -7,15 +7,18 @@ la main :
     python -m scripts.refresh_imf_fiscal --dry-run    # lit et compte, n'écrit rien
     python -m scripts.refresh_imf_fiscal --dataset weo
 
-Deux requêtes par passage, une par flux, les 40 pays du panel dans la clé
+Trois requêtes par passage, une par flux, les 40 pays du panel dans la clé
 (le FMI interdit l'aspiration en masse). Chaque passage relit tout
-l'historique servi : 13 242 valeurs (9 433 WEO, 3 809 GDD), mesure du 2027-01-01.
+l'historique servi : 13 242 valeurs (9 433 WEO, 3 809 GDD), mesure du 2027-01-01,
+plus 11 048 pour IL (R149-2) et ses 62 ruptures de série.
 
 **Ajout ou mise à jour, jamais de suppression** : une valeur absente de
 l'édition du jour reste en base telle qu'elle a été lue. Une valeur identique
 ne réécrit rien ; une valeur révisée (nouvelle édition du WEO) est mise à jour
 et `captured_on` avance. La série (frontière, notes) est réécrite à chaque
-passage, et son `checked_on` date le jeu dans `/health`.
+passage, et son `checked_on` date le jeu dans `/health`. Les ruptures de série
+(`imf_fiscal_breaks`) sont un attribut, comme la frontière : celles d'un flux
+lu sont réécrites entières.
 
 **Un flux se traite entier ou pas du tout** : injoignable, illisible, ou sous
 son plancher de séries (réponse tronquée) → rien n'est écrit pour ce flux,
@@ -36,12 +39,12 @@ from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
-from sqlalchemy import insert, select, update
+from sqlalchemy import delete, insert, select, update
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import ImfFiscalSeries, ImfFiscalValue
+from app.db.models import ImfFiscalBreak, ImfFiscalSeries, ImfFiscalValue
 from app.log_redaction import install_secret_redaction
 from app.services import imf_fiscal as imf
 
@@ -55,10 +58,10 @@ EXIT_NO_DATABASE = 3
 #: Planchers de séries par flux : au-dessous, la réponse est tenue pour
 #: tronquée. Mesuré le 2027-01-01 sur le panel : 228 séries WEO (6 grandeurs,
 #: 40 pays, dette nette 29, solde primaire 39), 69 GDD (au moins une valeur ;
-#: 33 et 34 pays en ont une de 2023 ou après).
-MIN_SERIES: dict[str, int] = {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55}
+#: 33 et 34 pays en ont une de 2023 ou après). IL : 160 séries (4 × 40, R149-2).
+MIN_SERIES: dict[str, int] = {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55, imf.DATASET_IL: 140}
 
-DATASETS: tuple[str, ...] = (imf.DATASET_WEO, imf.DATASET_GDD)
+DATASETS: tuple[str, ...] = (imf.DATASET_WEO, imf.DATASET_GDD, imf.DATASET_IL)
 
 Reader = Callable[[str], Awaitable[imf.ImfRead]]
 
@@ -97,7 +100,7 @@ def _series_values(s: imf.ImfSeries, edition: datetime | None, today: date) -> d
 
 async def persist(session_factory: Any, read: imf.ImfRead, *, today: date) -> dict[str, int]:
     """Écrit un flux en UNE transaction. Rend les comptes insérées / révisées / inchangées."""
-    counts = {"inserted": 0, "updated": 0, "unchanged": 0}
+    counts = {"inserted": 0, "updated": 0, "unchanged": 0, "breaks": 0}
     dataset = read.dataset
     async with session_factory() as session:
         known = {
@@ -161,6 +164,15 @@ async def persist(session_factory: Any, read: imf.ImfRead, *, today: date) -> di
         for start in range(0, len(fresh), 2_000):
             await session.execute(insert(ImfFiscalValue), fresh[start:start + 2_000])
         counts["inserted"] = len(fresh)
+        await session.execute(delete(ImfFiscalBreak).where(ImfFiscalBreak.dataset == dataset))
+        breaks = [
+            {"dataset": dataset, "indicator": s.indicator, "country": s.country,
+             "year": year, "checked_on": today}
+            for s in read.series for year in s.breaks
+        ]
+        if breaks:
+            await session.execute(insert(ImfFiscalBreak), breaks)
+        counts["breaks"] = len(breaks)
         await session.commit()
     return counts
 
@@ -207,7 +219,7 @@ async def run(
             return EXIT_NO_DATABASE
         _write(
             f"  {counts['inserted']} insérées, {counts['updated']} révisées, "
-            f"{counts['unchanged']} inchangées"
+            f"{counts['unchanged']} inchangées, {counts['breaks']} ruptures"
         )
     return EXIT_FAILED if failed else EXIT_OK
 

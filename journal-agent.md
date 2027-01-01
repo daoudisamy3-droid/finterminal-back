@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~09:45 Paris — pilote local (Opus) : D253-5, le report de la dernière clôture écrit une seule fois, PR back #1582
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` sans réponse neuve. Dernière livrée D304-4 (back) → ligne front, mais F193 attend R119-3 (`universe_returns` relu : 503 `entrepot_absent`, `ENTREPOT_PRIX_DIR` non posée). R85, R119-3, D285-b, D262-b, D302-2 : Railway.
+- **« Reste à faire »** : rien à ajouter (feuilles 174/174 selon l'état ; les restes de la copie sont livrés, écartés sur mesure ou abandonnés).
+- **Pris** : le lot que D253 (lot 3) disait « inscrit comme tel » sans qu'aucune ligne n'existe : unifier les trois écritures du report de clôture. Ligne D253-5 créée.
+- **Fait** : `app/services/report_cloture.py` ; `_carry`, `risk_metrics.close_on_or_before`, `portfolio_stress.close_on_or_before` délèguent, chacun avec sa borne (10 j / paramètre / aucune) et son retour. Aucun contrat tranché, aucune valeur servie changée.
+- **Mesuré** : banc D253 avant/après sur le poste, `build_history` 8 000 séances 0,151 → 0,159 s (bruit). Garde AST éprouvée (un `sorted` remis dans `stress` : rouge). 237 tests des modules touchés verts.
+- **PR** : `#1582` (code + file, D253-5 `LIVRÉ`). Non fusionnée (pilote).
+- **Au prochain réveil** : D296-a2 après le 03/01, D299-2b après le passage du 03/01 05:30 UTC, D310-2b après le 09/01. Ouvert hors lot : unifier les BORNES du report (changerait des valeurs servies, à ne pas faire sans décision).
+
 ## 2027-01-01 ~09:30 Paris — pilote local (Opus) : D304 fermée, le stress historique rend sa connexion, PR back #1581
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` déjà traité. Dernière livrée back (D310-2a) → ligne front, mais F193 attend R119-3 (`universe_returns` relu au MCP : 503 `entrepot_absent`). R85, R119-3, D285-b, D262-b, D302-2 : Railway, hors de ce mode.

@@ -60,7 +60,10 @@ ECRIT_PAR_LE_SERVICE = {"source_call_hours": "app/services/source_call_hours.py"
 # Jeux entrés dans le code APRÈS le gel de `health` : le gel est un relevé de
 # production, on n'y invente pas une ligne que la production ne sert pas
 # encore. Nommés en constat ; le gel relu après déploiement, on les retire ici.
-HORS_GEL = {"source_call_hours": "D310-2a, entre apres le gel"}
+HORS_GEL = {
+    "source_call_hours": "D310-2a, entre apres le gel",
+    "imf_fiscal": "R149-1, entre apres le gel ; son service cron reste a creer",
+}
 
 
 def _jours(ecart) -> int | None:

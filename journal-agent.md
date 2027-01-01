@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~12:15 Paris — pilote local (Sonnet) : la file complétée, R149 et R150 ajoutées, PR back #1587
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` (déjà traité le 30/12) et `#1586` sans réponse neuve. Aucune ligne `PRÊT` prenable : R85 et R119-3 attendent Railway, les autres attendent une ligne.
+- **« Reste à faire »** : toutes les feuilles de la copie commitée relues contre la file, livrées, `BLOQUÉ` ou refusées. `file_vide` non rendu : `docs/parallele/lots.md` porte encore des lots sans ligne.
+- **Fait** : R149 (P25-0, budgets, dette et réserves des États, phase 0) et R150 (P21-0, carnet d'ordres IEX, phase 0), `etat-chantiers.json` par le script, `--check` et 16 tests verts. P20 et P1 non ajoutés (demandent un « go »).
+- **Au prochain réveil** : R149, puis R150 (phases 0, critères à pousser avant la mesure) une fois `#1587` fusionnée.
+
 ## 2027-01-01 ~11:35 Paris — pilote local (Sonnet) : R148, les schémas d'architecture, PR back #1585 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve (dernier « oui » du 30/12 déjà traité).

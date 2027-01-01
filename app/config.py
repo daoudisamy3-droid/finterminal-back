@@ -1542,6 +1542,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # VÉRIFICATION (`imf_fiscal_series.checked_on`), jamais sur l'année servie.
     # Même invariant que la Banque mondiale : `min_interval_days` 5 < 7 < 10.
     "imf_fiscal": 10,
+    # EIA, réserves de charbon des États (R149-5b) : SECONDE étape de
+    # `worldbank_wdi`, datée par le jour de la VÉRIFICATION
+    # (`eia_coal_series.checked_on`), jamais par l'année servie — l'EIA
+    # reconduit la même valeur des années durant (médiane 2014 sur le panel).
+    # Même seuil que sa première étape : une étape morte pendant que la
+    # Banque mondiale tourne se voit dès que son âge diverge.
+    "eia_coal": 10,
     # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
     # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
     # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :

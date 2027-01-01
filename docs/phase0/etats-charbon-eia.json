@@ -1,0 +1,481 @@
+{
+ "lu_le": "2027-01-01T17:30:09+00:00",
+ "criteres": {
+  "C1_licence": "rempli",
+  "C2_couverture": "40/40 : rempli",
+  "C3_forme": "1 unite(s), 0 serie(s) sans last_updated : rempli",
+  "C4_reproductibilite": "40/40 identiques a R149 : rempli",
+  "C5_zero_absence": "7 pays du panel a 0 en derniere valeur ; marqueurs {'NA': 23, 'ie': 20, '--': 126}",
+  "C6_reseau": "HTTP 200, 16709498 octets en 3.9 s : rempli"
+ },
+ "requetes": {
+  "fichier": {
+   "url": "https://www.eia.gov/opendata/bulk/INTL.zip",
+   "http": 200,
+   "octets": 16709498,
+   "duree_s": 3.9,
+   "serveur": "Microsoft-IIS/10.0",
+   "last_modified": "Fri, 18 Dec 2026 19:46:46 GMT",
+   "decompresse": "INTL.txt"
+  },
+  "manifeste": {
+   "url": "https://www.eia.gov/opendata/bulk/manifest.txt",
+   "http": 200,
+   "intl": {
+    "last_updated": "2026-12-15T19:34:59-05:00",
+    "category_id": "2134384",
+    "name": "International Energy Data",
+    "data_set": "INTL",
+    "identifier": "INTL",
+    "title": "International Energy Data",
+    "description": "The International Energy System (IES) from EIA.gov has production, reserves, consumption, capacity, storage, imports, exports, and emissions time series by country for electricity, petroleum, natural gas, coal, nuclear, and renewable energy.",
+    "keyword": "International Energy System IES Energy Information Administration EIA production reserves consumption capacity storage imports exports emissions country OPEC OEDC electricity petroleum natural gas coal nuclear renewable renewables",
+    "publisher": "U.S. Energy Information Administration",
+    "person": "Mark Elbert",
+    "mbox": "data@eia.gov",
+    "accessLevel": "public",
+    "accessLevelComment": "series copyright field contains further information",
+    "accessURL": "https://www.eia.gov/opendata/bulk/INTL.zip",
+    "webService": "http://api.eia.gov/v2",
+    "format": "XML and JSON data API, JSON download file",
+    "temporal": "annual",
+    "modified": "2026-12-15T19:34:59-05:00"
+   }
+  },
+  "licence": {
+   "url": "https://www.eia.gov/about/copyrights_reuse.php",
+   "http": 200,
+   "phrases": [
+    "Energy Information Administration - EIA - Independent Statistics and Analysis Menu Statistics Analysis Tools Education News Enter Search Term(s): Search // About EIA Copyrights and Reuse Public domain and use of EIA content U.S.",
+    "government publications are in the public domain and are not subject to copyright protection."
+   ]
+  }
+ },
+ "forme": {
+  "champs": [
+   "copyright",
+   "data",
+   "end",
+   "f",
+   "geography",
+   "geoset_id",
+   "last_updated",
+   "name",
+   "series_id",
+   "source",
+   "start",
+   "units"
+  ],
+  "unites": [
+   [
+    "MST",
+    "million short tons"
+   ]
+  ],
+  "series": 230,
+  "entites_iso3": 225,
+  "entites_autres": [
+   "DEUW",
+   "HITZ",
+   "NLDA",
+   "USIQ",
+   "WORL"
+  ],
+  "series_sans_last_updated": [],
+  "marqueurs_non_numeriques": {
+   "NA": 23,
+   "ie": 20,
+   "--": 126
+  },
+  "copyright": [
+   "None"
+  ],
+  "source": [
+   "EIA, U.S. Energy Information Administration"
+  ],
+  "agregats": {
+   "DEUW": "DEUW",
+   "HITZ": "HITZ",
+   "NLDA": "NLDA",
+   "USIQ": "USIQ",
+   "WORL": "WLD"
+  }
+ },
+ "zeros_derniere_valeur": {
+  "panel": [
+   "ARE",
+   "AUT",
+   "CHE",
+   "DNK",
+   "ISR",
+   "SAU",
+   "SGP"
+  ],
+  "toutes_entites": 132
+ },
+ "unchanged_since_median_panel": 2014.0,
+ "unchanged_since_median_panel_hors_zeros": 2018,
+ "ecarts_a_r149": {},
+ "panel": {
+  "USA": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 273243.90973,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "CHN": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 173107.86471,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "DEU": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 39021.774,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "JPN": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 385.8085,
+   "unchanged_since": 2009,
+   "repeated_years": 16,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "GBR": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 28.66006,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "IND": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 140794.74937,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "FRA": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 176.3696,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "RUS": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 178757.20346,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ITA": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 672.4091,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "CAN": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 7255.40442,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "BRA": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 7270.83676,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ESP": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 1308.44197,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "KOR": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 359.35306,
+   "unchanged_since": 2010,
+   "repeated_years": 15,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "MEX": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 1278.6796,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "AUS": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 164764.48032,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "TUR": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 12097.85225,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "IDN": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 38641.47705,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "NLD": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 3579.20057,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "SAU": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "CHE": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "POL": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 30597.92098,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "BEL": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 4519.471,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ARG": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 881.848,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "IRL": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 44.0924,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "SWE": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 5.51155,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ISR": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ARE": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "SGP": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "AUT": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "THA": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 1171.75553,
+   "unchanged_since": 2009,
+   "repeated_years": 16,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "NOR": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 2.20462,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "VNM": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 3434.79796,
+   "unchanged_since": 2022,
+   "repeated_years": 3,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "PHL": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 397.93391,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "MYS": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 249.12206,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "DNK": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 0.0,
+   "unchanged_since": 2008,
+   "repeated_years": 17,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "COL": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 5019.91974,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "BGD": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 3593.5306,
+   "unchanged_since": 2014,
+   "repeated_years": 11,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ZAF": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 10905.15283,
+   "unchanged_since": 2018,
+   "repeated_years": 7,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "IRN": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 1326.07893,
+   "unchanged_since": 2009,
+   "repeated_years": 16,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  },
+  "ROU": {
+   "premiere_annee": 2008,
+   "derniere_annee": 2025,
+   "derniere_valeur": 320.77221,
+   "unchanged_since": 2009,
+   "repeated_years": 16,
+   "last_updated": "2026-11-19T14:18:37-05:00",
+   "marqueurs": {}
+  }
+ }
+}

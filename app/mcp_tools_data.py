@@ -5105,6 +5105,41 @@ def register_discovery(server: FastMCP) -> None:
             params["year"] = year
         return await relay_get("/api/v1/macro/states/spending", params=params or None)
 
+    @server.tool()
+    async def macro_states_coal(
+        entity: Annotated[str | None, Field(pattern=r"^[A-Za-z0-9]{3,4}$")] = None,
+        countries_only: bool = True,
+    ) -> dict[str, Any]:
+        """Réserves de charbon des États, EIA (International Energy Data), en millions de tonnes courtes. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (seconde étape du job hebdomadaire
+        `worldbank_wdi`), jamais à la requête.
+
+        Avec `entity` (ISO3 : `USA`, `CHN`, `AUS`… ; `WORL` pour le monde) :
+        tout l'historique servi, 2008 → dernière année. Sans `entity` : la
+        dernière réserve de chaque entité, de la plus grande à la plus petite
+        (`countries_only=false` ajoute le monde et quatre entités historiques,
+        `DEUW`, `NLDA`, `USIQ`, `HITZ`).
+
+        **L'EIA reconduit la même valeur des années durant** : chaque série
+        porte `unchanged_since` (première année de la dernière suite de
+        valeurs identiques) et `repeated_years`. Au 2027-01-01, médiane 2014
+        sur les 40 premières économies, 2008 pour le Canada et le Brésil,
+        2022 pour les États-Unis, la Chine et l'Australie : **une réserve
+        « 2025 » n'est jamais une mesure de 2025**. `0` est une valeur publiée
+        (Arabie saoudite, Suisse, Singapour…) ; une année marquée `--`, `NA`
+        ou `ie` par l'EIA n'est pas servie. Ni pétrole ni gaz : le fichier
+        libre de l'EIA ne porte que le charbon.
+
+        Entité inconnue → 404. Table vide → `unavailable_reason: no_rows`.
+        Âge du jeu : `checked_on` (jour de la vérification). Citer
+        `attribution` (domaine public). Enveloppe `{source, data}` ;
+        `source: "eia"`.
+        """
+        if entity is not None:
+            return await relay_get(f"/api/v1/macro/states/coal/{entity}")
+        return await relay_get("/api/v1/macro/states/coal", params={"countries_only": countries_only})
+
 
     @server.tool()
     async def research_signals(

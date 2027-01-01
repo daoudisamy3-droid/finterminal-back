@@ -1037,6 +1037,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # que ses tables et son job, daté par le jour de la VÉRIFICATION
         # (`imf_fiscal_series.checked_on`), colonne qu'aucun autre jeu ne partage.
         "imf_fiscal",
+        # EIA, réserves de charbon (R149-5b) : SECONDE étape de
+        # `worldbank_wdi`, entrée EN MÊME TEMPS que ses tables et son étape,
+        # datée par `eia_coal_series.checked_on`, colonne qu'aucun autre jeu
+        # ne partage.
+        "eia_coal",
         # Noyau OFR (R128) : entré EN MÊME TEMPS que sa table et son job, daté
         # par le jour de la LECTURE (`ofr_observations.checked_on`).
         "ofr_observations",

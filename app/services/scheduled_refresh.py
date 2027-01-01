@@ -1132,7 +1132,13 @@ JOBS: dict[str, Job] = {
     "worldbank_wdi": Job(
         name="worldbank_wdi",
         dataset="worldbank_wdi",
-        steps=(("scripts.refresh_worldbank",),),
+        # DEUX étapes depuis R149-5b, et la seconde ne coûte aucun service
+        # Railway neuf : les réserves de charbon de l'EIA (un fichier de
+        # 16,7 Mo, ~4 s mesurées) suivent la Banque mondiale le même matin.
+        # Après elle et jamais avant : `run_steps` s'arrête au premier échec,
+        # donc un refus de l'EIA ne peut pas priver le dépôt de la Banque
+        # mondiale ; l'inverse prive le charbon d'un passage, et son âge le dit.
+        steps=(("scripts.refresh_worldbank",), ("scripts.refresh_eia_coal",)),
         min_interval_days=5,
         where="railway",
         cron="30 4 * * 3",
@@ -1145,7 +1151,9 @@ JOBS: dict[str, Job] = {
             "(API Indicators v2, WDI), toutes les entités, 1960 → dernière "
             "année ; dette détaillée des administrations, trimestrielle (QPSD "
             "et QEDS, R149-4b) ; stockées en base (R131, R149-2b, R149-5a). Quinze appels, "
-            "de ~1 s (annuels) à ~4 s (historique trimestriel, 3,7 Mo)."
+            "de ~1 s (annuels) à ~4 s (historique trimestriel, 3,7 Mo). Puis les "
+            "réserves de charbon des États de l'EIA (R149-5b, fichier complet "
+            "`INTL`, 230 séries, un téléchargement)."
         ),
         notes=(
             (
@@ -1162,6 +1170,12 @@ JOBS: dict[str, Job] = {
             (
                 "Aucune clé, aucun compte. Un indicateur muet n'écrit rien et le "
                 "job sort en 1 ; les deux autres sont écrits quand même."
+            ),
+            (
+                "**Seconde étape, les réserves de charbon de l'EIA** (R149-5b, "
+                "`scripts.refresh_eia_coal`) : jeu `eia_coal` à part dans "
+                "`/health`, daté par le jour de la vérification. Sans clé : "
+                "l'API v2 en exige une, le fichier complet non."
             ),
         ),
     ),

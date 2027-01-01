@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~02:30 Paris — pilote local (Opus) : D311-3, pypdf relevé à 7.2.0, PR back #1578
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F191 (front) → ligne back ; D296-a2 attend le 03/01, D310-2 une semaine de comptes → D311-3.
+- **Fait** : `pypdf>=6.0` → `>=7.2.0` (GHSA-vxwm « < 7.2.0 », plus haut « corrigé en » des vingt avis pypdf) ; venv du poste 7.1.0 → 7.4.2. `tests/test_pypdf_pin.py` (plancher, raison, version installée) et test hors réseau de la sonde.
+- **Mesuré** : 18 PDF de `docs/sources/` : 7.2.0 = 7.4.2 au caractère près ; 7.1.0 diffère sur 9 (espaces parasites en moins, lignes recollées). 182 tests PDF/exclusions verts sous 7.4.2. Rapport ONU non relu : OHCHR en 403 au poste aussi → `null`, à comparer à 212 à sa prochaine lecture.
+- **Vérifié** : CI de #1578 verte (pytest, état). Suite locale arrêtée à 42 % : un seul rouge, `test_fastapi_pin` (Starlette 0.46.2 sur le poste, D311-2 jamais installée dans le `.venv` local), hors lot.
+- **Au prochain réveil** : F192 (front, fiche d'un indice) selon l'alternance.
+
 ## 2027-01-01 ~01:50 Paris — pilote local (Sonnet) : F191 passe LIVRÉ, PR back #1577
 
 - **Entrée** : ni `PAUSE` ni verrou ; front#365 (F191) fusionnée à 00:02 UTC ; `#1516` sans réponse neuve sur l'horizon, le nombre de lignes et les neuf cases.

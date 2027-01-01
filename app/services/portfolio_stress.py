@@ -99,8 +99,6 @@ et 7,73 sur EOG.
 
 from __future__ import annotations
 
-from bisect import bisect_right
-
 import asyncio
 import logging
 from datetime import date, datetime, timezone
@@ -119,6 +117,7 @@ from app.services.risk import (
     positions_fingerprint,
     session_check_block,
 )
+from app.services.report_cloture import dates_triees, derniere_cloture  # noqa: F401 — `dates_triees` réexporté
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.total_return import (
     TOTAL_RETURN_RULE,
@@ -361,11 +360,6 @@ def derive_episode(
     }
 
 
-def dates_triees(levels: Mapping[date, float]) -> list[date]:
-    """Les dates d'une série, triées une fois pour toutes (D253)."""
-    return sorted(levels)
-
-
 def close_on_or_before(
     levels: Mapping[date, float],
     day: date,
@@ -379,23 +373,15 @@ def close_on_or_before(
     elle coïncide avec la date de référence. Une place fermée le jour du pic
     du S&P ne fabrique pas un prix — elle en sert un plus ancien, daté.
 
-    **D253, et ce balayage-ci n'est nommé par AUCUN des neuf constats de
-    l'audit** : la version d'avant construisait `[d for d in levels if d <= day]`
-    puis en prenait le `max`, donc parcourait TOUTE la série à chaque appel.
-    `benchmark_eur_levels` l'appelle deux fois PAR SÉANCE du calendrier et
-    `risk_free_by_period` une fois par JOUR CALENDAIRE — mesuré, doubler la
-    profondeur multipliait leur temps par 3,4 à 4,4.
-
-    `keys` sont les dates déjà triées. Sans elles, la fonction retombe sur un
-    tri à l'appel : même réponse, coût revenu. Le paramètre reste optionnel pour
-    ne casser aucun appelant, jamais pour qu'il s'en dispense.
+    Le contrat de ce module : AUCUNE borne de report, et le retour
+    `(séance, clôture)`. L'écriture est `report_cloture.derniere_cloture`
+    (D253, lot 5), commune aux trois reports du dépôt ; `keys` sont les dates
+    déjà triées.
     """
-    jours = keys if keys is not None else sorted(levels)
-    index = bisect_right(jours, day)
-    if index == 0:
+    close, best = derniere_cloture(levels, day, max_days=None, keys=keys)
+    if best is None:
         return None
-    best = jours[index - 1]
-    return best, levels[best]
+    return best, close
 
 
 # --- Une ligne, un épisode ---------------------------------------------------

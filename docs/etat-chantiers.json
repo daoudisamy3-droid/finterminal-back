@@ -12,10 +12,10 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 678 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 722 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 679 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 723 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 24 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 11:31 UTC", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 01/01/2027 15:43 UTC", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -855,7 +855,7 @@
     { "ref": "R149-2b", "type": "lot", "titre": "P25-2b — mois d'importations couverts et réserves hors or", "etat": "LIVRÉ", "pr": "#1591", "note": "Combien de mois d'importations les réserves paient, et combien un pays détient hors or, depuis 1960 pour presque tous les pays (Banque mondiale). Arrive en base au passage du mercredi 6 janvier ; rien à l'écran avant F194." },
     { "ref": "R149-3", "type": "lot", "titre": "P25-3 — dépenses des États par fonction", "etat": "LIVRÉ", "pr": "#1592", "note": "Santé, école, défense, protection sociale… en part de la richesse nationale, pour 28 des 40 plus grandes économies ; les dix postes retombent sur le total publié 746 fois sur 760. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
     { "ref": "R149-4a", "type": "lot", "titre": "P25-4a — la dette des États selon la BRI, nominale et de marché", "etat": "LIVRÉ", "pr": "#1593", "note": "La dette publique de 33 des 40 plus grandes économies, à la valeur d'émission et au prix du marché (19,5 points d'écart au Japon). Arrive au passage du job du 2 janvier." },
-    { "ref": "R149-4b", "type": "lot", "titre": "P25-4b — la dette détaillée des États (Banque mondiale)", "etat": "PRÊT", "pr": "", "note": "Qui détient la dette, en quelle monnaie, à quelle échéance, et la dette due à l'étranger." },
+    { "ref": "R149-4b", "type": "lot", "titre": "P25-4b — la dette détaillée des États (Banque mondiale)", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "Qui détient la dette publique, en quelle monnaie, à quelle échéance, et ce que l'État doit à l'étranger, chaque trimestre depuis 1995, pour 20 à 37 des 40 plus grandes économies. Arrive au passage du job du 6 janvier ; l'écran est F197." },
     { "ref": "R149-5", "type": "lot", "titre": "P25-5 — ressources des États", "etat": "PRÊT", "pr": "", "note": "Terres, rentes des ressources, eau et charbon avec leur âge ; pétrole et gaz encore sans source gratuite. Après R149-1." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
@@ -1116,6 +1116,7 @@
     { "ref": "F194", "type": "lot", "titre": "Front : Macro › Pays, les réserves de change", "etat": "PRÊT", "pr": "", "note": "Deux tuiles de plus dans la fiche pays : réserves hors or et mois d'importations couverts. Après le passage du job du 6 janvier." },
     { "ref": "F195", "type": "lot", "titre": "Front : Macro › Pays, les dépenses de l'État par fonction", "etat": "BLOQUÉ", "pr": "", "note": "Les dix postes de dépense publique d'un pays et leur total. Attend la tâche FMI à créer sur Railway." },
     { "ref": "F196", "type": "lot", "titre": "Front : Macro › Taux, la dette publique selon la BRI", "etat": "PRÊT", "pr": "", "note": "Deux tuiles, valeur nominale et de marché, et plus aucun code brut dans la liste « non publié ». Après le passage du job BRI qui suit #1593." },
+    { "ref": "F197", "type": "lot", "titre": "Front : Macro › Pays, la dette de l'État en détail", "etat": "PRÊT", "pr": "", "note": "Qui détient la dette d'un pays, en quelle monnaie, à quelle échéance, et ce qu'il doit à l'étranger, chaque trimestre. Après le passage du job du 6 janvier." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },

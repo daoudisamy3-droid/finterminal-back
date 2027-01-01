@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~19:40 Paris — pilote local (Opus) : R149-5b, réserves de charbon des États (EIA), PR back #1596
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-5a (back) → front, mais aucune `F…` prête : F196 (MCP `macro_bis_credit("JP")` : `credit_government_*` encore manquantes), F193 (503 `entrepot_absent`), F194/F197/F198 (job du 06/01). R85 et R119-3 : Railway. R149-5b prise.
+- **Mesuré** (critères poussés avant, premier commit) : domaine public, 40/40, une unité (millions de tonnes courtes), 40/40 identiques à R149 ; 7 pays du panel à 0 ; 169 marqueurs (`--`, `NA`, `ie`) jamais écrits. httpx reçoit un 200 (16,7 Mo, 4 s).
+- **Décidé** : seconde étape du job `worldbank_wdi` (précédent R72-2a) plutôt qu'un job neuf → aucun service Railway à créer ; jeu `eia_coal` dans `/health`.
+- **Trouvé** : la Martinique publie 0 jusqu'en 2016 puis des marqueurs → `last_year` sur chaque ligne de `/coal`.
+- **CI** : premier passage rouge sur `test_inventory` (inventaire produit avant le compte rendu de mesure), régénéré. F199 (l'écran) ajoutée.
+- **Au prochain réveil** : F196 si le job `bis` a servi la dette publique, sinon R149-5c ; relire `macro_states_coal("AUS")` après le 06/01.
+
 ## 2027-01-01 ~18:20 Paris — pilote local (Opus) : R149-5a, terres, rentes des ressources et eau des États, PR back #1595
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-4b (back) → front, mais aucune `F…` prête : F196 attend le job `bis` (MCP `macro_bis_credit("JP")` : `credit_government_*` encore dans `missing_measures`), F193 l'entrepôt (503 `entrepot_absent`), F194/F197 le job du 06/01. R85 : Railway. R149-5 prise et **découpée** : 5a (Banque mondiale), 5b (charbon EIA), 5c (pétrole et gaz, source à trouver).

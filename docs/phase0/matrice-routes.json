@@ -1,23 +1,23 @@
 {
   "_provenance": {
     "script": "scripts/measure_matrice_routes.py --matrice",
-    "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
+    "back_commit": "3c0b62bfc191b619082387ee7a277478d76879d2",
     "front_gel": {
       "script": "scripts/measure-route-coverage.mjs",
       "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-      "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
-      "front_files_parsed": 762
+      "back_commit": "3c0b62bfc191b619082387ee7a277478d76879d2",
+      "front_files_parsed": 766
     }
   },
   "comptes": {
     "routes_api": 182,
     "outils_mcp": 163,
     "front_seul": 16,
-    "mcp_et_front": 156,
-    "mcp_seul": 8,
+    "mcp_et_front": 157,
+    "mcp_seul": 7,
     "orpheline": 2,
-    "sans_ecran": 10,
-    "sans_ecran_avec_decision_ecrite": 10,
+    "sans_ecran": 9,
+    "sans_ecran_avec_decision_ecrite": 9,
     "sans_ecran_a_trancher": 0,
     "outils_sans_chemin_propre": [
       "tickers_batch"
@@ -1139,14 +1139,18 @@
       "method": "GET",
       "path": "/api/v1/markets/indices/{symbol}",
       "module": "app.routes.discovery",
-      "classe": "mcp_seul",
+      "classe": "mcp_et_front",
       "outils_mcp": [
         "markets_index_detail"
       ],
-      "front_status": "absent",
-      "front_pages": [],
-      "front_api_functions": [],
-      "decision_ecrite_front": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices."
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/markets"
+      ],
+      "front_api_functions": [
+        "fetchMarketsIndexDetail"
+      ],
+      "decision_ecrite_front": null
     },
     {
       "method": "GET",

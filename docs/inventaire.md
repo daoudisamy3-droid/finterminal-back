@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 192 |
-| Outils MCP (`list_tools()`) | 166 |
-| Modules de `app/services/` | 228 |
+| Routes HTTP | 194 |
+| Outils MCP (`list_tools()`) | 167 |
+| Modules de `app/services/` | 229 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 63 |
-| Modules sans fiche de décision (`docs/*.md`) | 37 |
+| Tables (`app/db/models.py`) | 65 |
+| Modules sans fiche de décision (`docs/*.md`) | 39 |
 
 ## Routes HTTP
 
@@ -53,6 +53,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/portwatch/ports/{port_id}` | GET | `app.routes.macro` |
 | `/api/v1/macro/primary-dealers/positions` | GET | `app.routes.macro` |
 | `/api/v1/macro/soma/holdings` | GET | `app.routes.macro` |
+| `/api/v1/macro/states/coal/{entity}` | GET | `app.routes.eia_coal` |
+| `/api/v1/macro/states/coal` | GET | `app.routes.eia_coal` |
 | `/api/v1/macro/states/fiscal/{country}` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/fiscal` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/reserves/{country}` | GET | `app.routes.imf_fiscal` |
@@ -249,6 +251,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_primary_dealers` | `app.mcp_tools_data` |
 | `macro_regime_inflation_liquidity` | `app.mcp_tools_data` |
 | `macro_regime_stress` | `app.mcp_tools_data` |
+| `macro_states_coal` | `app.mcp_tools_data` |
 | `macro_states_fiscal` | `app.mcp_tools_data` |
 | `macro_states_reserves` | `app.mcp_tools_data` |
 | `macro_states_spending` | `app.mcp_tools_data` |
@@ -437,6 +440,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.edgar` |
 | `app.services.edgar_smart_money` |
 | `app.services.eia` |
+| `app.services.eia_coal` |
 | `app.services.eia_energy` |
 | `app.services.entrepot_prix` |
 | `app.services.equity_models` |
@@ -668,6 +672,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `cvm_financial_metrics` | `CvmFinancialMetrics` |
 | `decision_log` | `DecisionLog` |
 | `discovery_metrics` | `DiscoveryMetrics` |
+| `eia_coal_series` | `EiaCoalSeries` |
+| `eia_coal_values` | `EiaCoalValue` |
 | `eurostat_observations` | `EurostatObservation` |
 | `exclusion_entry` | `ExclusionEntry` |
 | `exclusion_match` | `ExclusionMatch` |
@@ -720,6 +726,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
+| `app.routes.eia_coal` | — |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
@@ -729,6 +736,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.decision_log` | `docs/phase0/r121-2-decision-log.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
+| `app.services.eia_coal` | — |
 | `app.services.entrepot_prix` | `docs/phase0/inventaire-secrets.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |

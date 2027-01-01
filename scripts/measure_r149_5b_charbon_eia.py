@@ -124,6 +124,8 @@ def lire(texte: io.TextIOBase) -> dict[str, Any]:
             "units": d.get("units"),
             "last_updated": d.get("last_updated"),
             "geography": d.get("geography"),
+            "copyright": d.get("copyright"),
+            "source": d.get("source"),
             "valeurs": valeurs,
             "marqueurs": marqueurs,
         }
@@ -230,7 +232,12 @@ def main() -> int:
         },
         "forme": {"champs": lu["champs"], "unites": unites, "series": len(series),
                   "entites_iso3": len(pays), "entites_autres": autres, "series_sans_last_updated": sans_maj,
-                  "marqueurs_non_numeriques": marqueurs},
+                  "marqueurs_non_numeriques": marqueurs,
+                  # Le manifeste renvoie la licence au champ `copyright` de
+                  # chaque série : ses valeurs, et celles de `source`, telles quelles.
+                  "copyright": sorted({str(s["copyright"]) for s in series.values()}),
+                  "source": sorted({str(s["source"]) for s in series.values()}),
+                  "agregats": {c: series[c]["geography"] for c in autres}},
         "zeros_derniere_valeur": {"panel": zeros, "toutes_entites": len(zeros_tous)},
         "unchanged_since_median_panel": statistics.median(depuis) if depuis else None,
         "unchanged_since_median_panel_hors_zeros": statistics.median(depuis_non_nuls) if depuis_non_nuls else None,

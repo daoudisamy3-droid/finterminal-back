@@ -51,6 +51,7 @@ SECONDE_ETAPE: dict[str, tuple[str, str]] = {
         "scripts.refresh_offexchange_short_share",
     ),
     "fund_close_check": ("fund_valuation", "scripts.check_fund_closes"),
+    "eia_coal": ("worldbank_wdi", "scripts.refresh_eia_coal"),
 }
 # Saisie à la main par Daoudi, par construction : aucun cron n'a de sens.
 SAISIE_HUMAINE = {"transactions_entry"}
@@ -63,6 +64,7 @@ ECRIT_PAR_LE_SERVICE = {"source_call_hours": "app/services/source_call_hours.py"
 HORS_GEL = {
     "source_call_hours": "D310-2a, entre apres le gel",
     "imf_fiscal": "R149-1, entre apres le gel ; son service cron reste a creer",
+    "eia_coal": "R149-5b, entre apres le gel ; seconde etape de worldbank_wdi",
 }
 
 

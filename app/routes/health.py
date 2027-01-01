@@ -189,6 +189,7 @@ from app.db.models import (
 from app.db.models import EurostatObservation
 from app.db.models import BisSeries
 from app.db.models import ImfFiscalSeries
+from app.db.models import EiaCoalSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -342,6 +343,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # VÉRIFICATION des séries, jamais l'année servie (le WEO paraît deux fois
     # l'an). Entré EN MÊME TEMPS que les tables et le job.
     "imf_fiscal": ImfFiscalSeries.checked_on,
+    # EIA, réserves de charbon (R149-5b) : seconde étape de `worldbank_wdi`,
+    # le jour de la VÉRIFICATION, jamais l'année servie (valeurs reconduites).
+    # Entré EN MÊME TEMPS que ses tables et son étape.
+    "eia_coal": EiaCoalSeries.checked_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

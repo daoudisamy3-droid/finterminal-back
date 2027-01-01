@@ -11,7 +11,7 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>192 routes, 166 outils MCP"]
+    terminal["FinTerminal back<br/>194 routes, 167 outils MCP"]
     sources["Sources tierces<br/>33 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
@@ -99,12 +99,13 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>228 modules : calcul pur et un client par source"]
+    services["app/services/<br/>229 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
         r_app_routes_auth["app.routes.auth<br/>2 routes"]
         r_app_routes_discovery["app.routes.discovery<br/>17 routes"]
+        r_app_routes_eia_coal["app.routes.eia_coal<br/>2 routes"]
         r_app_routes_estimate_revisions["app.routes.estimate_revisions<br/>1 routes"]
         r_app_routes_exclusions["app.routes.exclusions<br/>3 routes"]
         r_app_routes_fails_to_deliver["app.routes.fails_to_deliver<br/>1 routes"]
@@ -137,7 +138,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>107 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>108 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -158,6 +159,8 @@ flowchart TB
         t_cvm_financial_metrics["cvm_financial_metrics"]
         t_decision_log["decision_log"]
         t_discovery_metrics["discovery_metrics"]
+        t_eia_coal_series["eia_coal_series"]
+        t_eia_coal_values["eia_coal_values"]
         t_eurostat_observations["eurostat_observations"]
         t_exclusion_entry["exclusion_entry"]
         t_exclusion_match["exclusion_match"]

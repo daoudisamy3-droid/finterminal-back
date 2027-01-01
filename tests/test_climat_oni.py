@@ -205,7 +205,8 @@ def test_no_database_is_exit_3():
 
 def test_it_is_the_second_step_of_the_daily_bis_job():
     j = JOBS["bis"]
-    assert j.steps[-1] == ("scripts.refresh_climat_oni",) and j.steps[0] == ("scripts.refresh_bis",)
+    # R152 a ajouté la FAO APRÈS elle : la NOAA reste la seconde étape.
+    assert j.steps[1] == ("scripts.refresh_climat_oni",) and j.steps[0] == ("scripts.refresh_bis",)
     widest = max_interval_between_runs(j.cron).days
     assert j.min_interval_days <= widest < FRESHNESS_MAX_AGE_DAYS["climat_oni"]
 

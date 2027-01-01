@@ -297,6 +297,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   version (`mesures/r145_telecharge.py`), puis se lance par un lanceur Python.
   Et `trivy config .` sort en délai dépassé (analyseur Helm) tant que
   `mesures/` et `.venv` ne sont pas exclus (`--skip-dirs`).
+- **Le `.venv` du pilote porte starlette 0.46.2** (mesuré le 2027-01-02 à
+  R152) : `tests/test_fastapi_pin.py::test_la_starlette_REELLEMENT_installee_borne_le_multipart`
+  y est rouge, vert en CI qui installe `requirements.txt`. Avec `-x`, la suite
+  locale s'arrête là (4 924 tests) : lancer sans `-x`, et conclure sur la CI.
+  Ne pas réinstaller le `.venv` depuis un réveil.
 - **Mesurer la couverture de la suite sur le pilote** (mesuré le 2026-12-31 à
   R143) : le traceur C par défaut de `coverage` a fait 9 % en 15 min ;
   `COVERAGE_CORE=sysmon` (Python 3.12+, sans branches) a fait la suite entière

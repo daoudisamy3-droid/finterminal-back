@@ -1,7 +1,7 @@
 {
   "lu_le": "2026-12-30T23:58:38Z",
-  "nb_jeux": 30,
-  "nb_travaux_planifies": 25,
+  "nb_jeux": 35,
+  "nb_travaux_planifies": 26,
   "lignes": [
     {
       "jeu": "analyst_estimates_capture",
@@ -45,6 +45,24 @@
         "exit_code": 0
       },
       "declare_le": "2026-12-28",
+      "trous": []
+    },
+    {
+      "jeu": "climat_oni",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 3,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "seconde etape de `bis` (`scripts.refresh_climat_oni`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
       "trous": []
     },
     {
@@ -136,6 +154,24 @@
       "trous": []
     },
     {
+      "jeu": "eia_coal",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 10,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "seconde etape de `worldbank_wdi` (`scripts.refresh_eia_coal`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
+      "trous": []
+    },
+    {
       "jeu": "eurostat_observations",
       "travail": "eurostat",
       "cron": "30 10 * * *",
@@ -199,6 +235,24 @@
         "exit_code": 0
       },
       "declare_le": "2026-11-23",
+      "trous": []
+    },
+    {
+      "jeu": "fao_food_prices",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 3,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "seconde etape de `bis` (`scripts.refresh_fao_food_prices`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
       "trous": []
     },
     {
@@ -279,6 +333,24 @@
         "exit_code": 0
       },
       "declare_le": "2026-10-31",
+      "trous": []
+    },
+    {
+      "jeu": "imf_fiscal",
+      "travail": "imf_fiscal",
+      "cron": "30 4 * * 2",
+      "ou": "railway",
+      "min_interval_days": 5,
+      "ecart_max_jours": 7,
+      "seuil_jours": 10,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": null,
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": "2027-01-01",
       "trous": []
     },
     {
@@ -447,6 +519,24 @@
         "exit_code": 0
       },
       "declare_le": "2026-12-28",
+      "trous": []
+    },
+    {
+      "jeu": "source_call_hours",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 1,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "ecrit par le service API a chaque heure pleine (`app/services/source_call_hours.py`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
       "trous": []
     },
     {
@@ -664,6 +754,11 @@
     }
   ],
   "constats": [
+    "`climat_oni` : absent du gel de `health` (R151, entre apres le gel ; seconde etape de bis), a relire au MCP apres deploiement",
+    "`eia_coal` : absent du gel de `health` (R149-5b, entre apres le gel ; seconde etape de worldbank_wdi), a relire au MCP apres deploiement",
+    "`fao_food_prices` : absent du gel de `health` (R152, entre apres le gel ; troisieme etape de bis), a relire au MCP apres deploiement",
+    "`imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement",
+    "`source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement",
     "`discovery_metrics_market_bvmf` : le passage attendu n'est PAS constate (dernier : 2026-12-29T21:33:53Z)",
     "`exclusions` : dernier passage en ECHEC (code 1, 2026-12-26T04:02:34Z), age 52 j pour un seuil de 10 j",
     "`exclusions` : perime (52 j > 10 j)",

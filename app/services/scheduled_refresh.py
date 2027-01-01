@@ -1109,8 +1109,14 @@ JOBS: dict[str, Job] = {
         # < 40 Ko) suivent la BRI le même matin. Après elle et jamais avant :
         # `run_steps` s'arrête au premier échec, donc un refus de la NOAA ne
         # peut pas priver le dépôt de la BRI ; l'inverse prive l'indice d'un
-        # passage quotidien, et son âge le dit.
-        steps=(("scripts.refresh_bis",), ("scripts.refresh_climat_oni",)),
+        # passage quotidien, et son âge le dit. TROIS depuis R152 : l'indice
+        # des prix alimentaires de la FAO (une page et un CSV, < 120 Ko)
+        # ferme la marche, au même prix et avec la même règle.
+        steps=(
+            ("scripts.refresh_bis",),
+            ("scripts.refresh_climat_oni",),
+            ("scripts.refresh_fao_food_prices",),
+        ),
         min_interval_days=1,
         where="railway",
         cron="20 7 * * *",
@@ -1122,7 +1128,8 @@ JOBS: dict[str, Job] = {
             "non financier en % du PIB et écart crédit/PIB. Trois archives "
             "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503. Puis les "
             "deux indices El Niño de la NOAA, RONI (officiel) et ONI (R151, "
-            "deux fichiers texte)."
+            "deux fichiers texte), et l'indice FAO des prix alimentaires "
+            "(R152, un CSV)."
         ),
         notes=(
             "**Quotidien** : la cadence de publication du fichier n'est pas "
@@ -1139,6 +1146,11 @@ JOBS: dict[str, Job] = {
             "`/health`, daté par le jour de la vérification. Sans clé. Une "
             "saison paraît par mois ; la lecture quotidienne coûte deux "
             "fichiers de moins de 25 Ko.",
+            "**Troisième étape, l'indice FAO des prix alimentaires** (R152, "
+            "`scripts.refresh_fao_food_prices`) : jeu `fao_food_prices` à "
+            "part dans `/health`, daté par le jour de la vérification. Sans "
+            "clé. L'adresse du CSV se relève sur la page de l'indice ; une "
+            "valeur révisée entre comme un millésime daté, l'ancienne reste.",
         ),
     ),
     # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------

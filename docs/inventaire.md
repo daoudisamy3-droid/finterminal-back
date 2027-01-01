@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 199 |
-| Outils MCP (`list_tools()`) | 171 |
-| Modules de `app/services/` | 232 |
+| Routes HTTP | 200 |
+| Outils MCP (`list_tools()`) | 172 |
+| Modules de `app/services/` | 233 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 67 |
-| Modules sans fiche de décision (`docs/*.md`) | 43 |
+| Tables (`app/db/models.py`) | 69 |
+| Modules sans fiche de décision (`docs/*.md`) | 45 |
 
 ## Routes HTTP
 
@@ -37,6 +37,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/cftc/positioning/{contract}/history` | GET | `app.routes.macro` |
 | `/api/v1/macro/cftc/positioning` | GET | `app.routes.macro` |
 | `/api/v1/macro/climate/oni` | GET | `app.routes.climat_oni` |
+| `/api/v1/macro/commodities/fao-food-prices` | GET | `app.routes.fao_food_prices` |
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet` | GET | `app.routes.macro` |
@@ -223,6 +224,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `agenda` | `app.mcp_tools_data` |
 | `cftc_positioning_history` | `app.mcp_tools_data` |
 | `cftc_positioning` | `app.mcp_tools_data` |
+| `commodities_fao_food_prices` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_definitions` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_series` | `app.mcp_tools_data` |
 | `commodities_pink_sheet` | `app.mcp_tools_data` |
@@ -473,6 +475,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.exclusions` |
 | `app.services.fails_to_deliver` |
 | `app.services.fama_french` |
+| `app.services.fao_food_prices` |
 | `app.services.fee_schedule` |
 | `app.services.filing_alerts` |
 | `app.services.filings_search` |
@@ -694,6 +697,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `exclusion_source_state` | `ExclusionSourceState` |
 | `fails_to_deliver_files` | `FailsToDeliverFile` |
 | `fails_to_deliver` | `FailsToDeliver` |
+| `fao_food_price_series` | `FaoFoodPriceSeries` |
+| `fao_food_price` | `FaoFoodPrice` |
 | `financial_metrics` | `FinancialMetrics` |
 | `foreign_report_checks` | `ForeignReportCheck` |
 | `foreign_reports` | `ForeignReport` |
@@ -743,6 +748,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.climat_oni` | — |
 | `app.routes.eia_coal` | — |
 | `app.routes.etats_petrole_gaz` | — |
+| `app.routes.fao_food_prices` | — |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
@@ -761,6 +767,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |
 | `app.services.eurostat` | `docs/phase0/complexite-doublons.md` |
 | `app.services.eurostat_read` | — |
+| `app.services.fao_food_prices` | `docs/phase0/fao-food-prices.md`, `docs/phase0/r108-offre-demande-physique.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |

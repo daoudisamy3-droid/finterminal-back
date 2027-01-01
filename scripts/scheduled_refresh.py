@@ -120,6 +120,7 @@ from app.db.models import BisSeries
 from app.db.models import ImfFiscalSeries
 from app.db.models import EiaCoalSeries
 from app.db.models import ClimatOniSeries
+from app.db.models import FaoFoodPriceSeries
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -178,6 +179,8 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "eia_coal": EiaCoalSeries.checked_on,
     # R151 : seconde étape de `bis`, le jour de la vérification.
     "climat_oni": ClimatOniSeries.checked_on,
+    # R152 : troisième étape de `bis`, le jour de la vérification.
+    "fao_food_prices": FaoFoodPriceSeries.checked_on,
     "ofr_observations": OfrObservation.checked_on,
     # Secteurs France (P30 étape 2) : la séance capturée.
     "sector_constituent_snapshot": SectorConstituentSnapshot.session_date,

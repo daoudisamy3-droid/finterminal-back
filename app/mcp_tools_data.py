@@ -4863,6 +4863,47 @@ def register_discovery(server: FastMCP) -> None:
             params={"keys": keys, "months": months},
         )
 
+    # --- Indice FAO des prix alimentaires (R152, lot P22) --------------------
+
+    @server.tool()
+    async def commodities_fao_food_prices(
+        series: Annotated[str | None, Field(max_length=60)] = None,
+        since: Annotated[str | None, Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")] = None,
+        as_of: Annotated[str | None, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] = None,
+    ) -> dict[str, Any]:
+        """Indice FAO des prix alimentaires et ses cinq groupes, mois par mois depuis 1990, avec son âge. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (troisième étape du job quotidien
+        `bis`), jamais à la requête. Prix NOMINAUX, base 100 en 2014-2016.
+
+        `series` : clés séparées par des virgules parmi `food` (indice
+        général), `meat`, `dairy`, `cereals`, `oils`, `sugar` ; défaut :
+        toutes (six séries de 443 mois au 2026-11). `since` (`AAAA-MM`)
+        raccourcit les `points` `[mois, valeur]`, jamais le compte ni le
+        dernier mois. Par série : `first_month`, `last_month`,
+        `observations`, `latest` (mois, valeur, écart en mois au jour de la
+        réponse).
+
+        **Millésimes** : la FAO révise ses mois récents ; chaque valeur
+        changée est gardée, datée du jour de son chargement. `as_of`
+        (`AAAA-MM-JJ`) rend la série telle que connue ce jour-là ;
+        `revised_months` compte les mois changés depuis le premier chargement.
+        Avant le premier chargement : `unavailable_reason: no_rows_as_of`.
+
+        Un mois absent du fichier est absent, jamais un zéro. Ni alerte, ni
+        verdict de cherté. Table vide → `unavailable_reason: no_rows`. Âge du
+        jeu : `checked_on`. Citer `attribution`. Enveloppe `{source, data}` ;
+        `source: "fao"`.
+        """
+        params: dict[str, Any] = {}
+        if series is not None:
+            params["series"] = series
+        if since is not None:
+            params["since"] = since
+        if as_of is not None:
+            params["as_of"] = as_of
+        return await relay_get("/api/v1/macro/commodities/fao-food-prices", params=params)
+
     # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
 
     @server.tool()

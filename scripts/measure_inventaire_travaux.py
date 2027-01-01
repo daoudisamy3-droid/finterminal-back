@@ -53,6 +53,9 @@ SECONDE_ETAPE: dict[str, tuple[str, str]] = {
     "fund_close_check": ("fund_valuation", "scripts.check_fund_closes"),
     "eia_coal": ("worldbank_wdi", "scripts.refresh_eia_coal"),
     "climat_oni": ("bis", "scripts.refresh_climat_oni"),
+    # R152 : TROISIÈME étape de `bis` ; le contrôle est le même (l'étape
+    # figure dans le parent), le nom du dictionnaire date d'avant.
+    "fao_food_prices": ("bis", "scripts.refresh_fao_food_prices"),
 }
 # Saisie à la main par Daoudi, par construction : aucun cron n'a de sens.
 SAISIE_HUMAINE = {"transactions_entry"}
@@ -67,6 +70,7 @@ HORS_GEL = {
     "imf_fiscal": "R149-1, entre apres le gel ; son service cron reste a creer",
     "eia_coal": "R149-5b, entre apres le gel ; seconde etape de worldbank_wdi",
     "climat_oni": "R151, entre apres le gel ; seconde etape de bis",
+    "fao_food_prices": "R152, entre apres le gel ; troisieme etape de bis",
 }
 
 

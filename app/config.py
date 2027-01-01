@@ -1381,6 +1381,11 @@ BIS_RATE_BURST: int = 3
 # un appel par seconde ; limiteur PROPRE, exigé par la garde de R108.
 NOAA_RATE_LIMIT_PER_SEC: float = 1.0
 NOAA_RATE_BURST: int = 2
+# FAO (R152) : la page de l'indice puis le CSV qu'elle lie, deux requêtes par
+# jour (< 70 Ko chacune), troisième étape du job `bis`. Aucun quota publié :
+# même prudence que la NOAA ; limiteur PROPRE, exigé par la garde de R108.
+FAO_RATE_LIMIT_PER_SEC: float = 1.0
+FAO_RATE_BURST: int = 2
 
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
@@ -1559,6 +1564,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # jamais par la dernière saison (une par mois, « by the 5th »). Même seuil
     # que sa première étape : invariant `min_interval_days` 1 <= cadence 1 < 3.
     "climat_oni": 3,
+    # FAO, indice des prix alimentaires (R152) : TROISIÈME étape du job
+    # QUOTIDIEN `bis`, datée par le jour de la VÉRIFICATION
+    # (`fao_food_price_series.checked_on`), jamais par le dernier mois (un par
+    # mois, publié le premier vendredi environ). Invariant 1 <= 1 < 3.
+    "fao_food_prices": 3,
     # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
     # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
     # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :

@@ -3830,3 +3830,41 @@ class ClimatOni(Base):
     anomaly = Column(Float, nullable=False)
     total = Column(Float, nullable=True)
     captured_on = Column(Date, nullable=False)
+
+
+class FaoFoodPriceSeries(Base):
+    """Une série de l'indice FAO des prix alimentaires : `food` ou un groupe (R152).
+
+    Écrite par `scripts/refresh_fao_food_prices.py`, troisième étape du job
+    `bis`, lue par `/api/v1/macro/commodities/fao-food-prices`. `checked_on`
+    est la colonne que lit `/health` : le JOUR DE LA VÉRIFICATION, jamais le
+    dernier mois — la FAO publie un mois par mois.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "fao_food_price_series"
+
+    series = Column(String, primary_key=True)  # `food` | `meat` | … | `sugar`
+    url = Column(String, nullable=False)
+    months = Column(Integer, nullable=False)
+    first_month = Column(String, nullable=True)  # `AAAA-MM`
+    last_month = Column(String, nullable=True)
+    checked_on = Column(Date, nullable=False)
+
+
+class FaoFoodPrice(Base):
+    """Un millésime d'un mois d'une série : la valeur telle que connue depuis `captured_on`.
+
+    Ajout seulement, jamais de mise à jour ni de suppression : la FAO révise
+    ses mois récents, une valeur changée ENTRE comme une ligne neuve datée du
+    jour du chargement, l'ancienne reste. La série se relit ainsi « telle que
+    connue à la date X » (le millésime le plus récent dont `captured_on` <= X).
+    """
+
+    __tablename__ = "fao_food_price"
+
+    series = Column(String, primary_key=True)
+    month = Column(String, primary_key=True)  # `AAAA-MM`
+    captured_on = Column(Date, primary_key=True)
+    value = Column(Float, nullable=False)

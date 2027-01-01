@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 196 |
-| Outils MCP (`list_tools()`) | 169 |
-| Modules de `app/services/` | 230 |
+| Routes HTTP | 198 |
+| Outils MCP (`list_tools()`) | 170 |
+| Modules de `app/services/` | 231 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
 | Tables (`app/db/models.py`) | 65 |
-| Modules sans fiche de décision (`docs/*.md`) | 39 |
+| Modules sans fiche de décision (`docs/*.md`) | 41 |
 
 ## Routes HTTP
 
@@ -58,6 +58,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/states/coal` | GET | `app.routes.eia_coal` |
 | `/api/v1/macro/states/fiscal/{country}` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/fiscal` | GET | `app.routes.imf_fiscal` |
+| `/api/v1/macro/states/petroleum-gas/{country}` | GET | `app.routes.etats_petrole_gaz` |
+| `/api/v1/macro/states/petroleum-gas` | GET | `app.routes.etats_petrole_gaz` |
 | `/api/v1/macro/states/reserves/{country}` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/reserves` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/states/spending/{country}` | GET | `app.routes.imf_fiscal` |
@@ -256,6 +258,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_regime_stress` | `app.mcp_tools_data` |
 | `macro_states_coal` | `app.mcp_tools_data` |
 | `macro_states_fiscal` | `app.mcp_tools_data` |
+| `macro_states_petroleum_gas` | `app.mcp_tools_data` |
 | `macro_states_reserves` | `app.mcp_tools_data` |
 | `macro_states_spending` | `app.mcp_tools_data` |
 | `macro_us_curve` | `app.mcp_tools_data` |
@@ -453,6 +456,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.esef_filings` |
 | `app.services.estimate_revisions` |
 | `app.services.estimates_snapshot` |
+| `app.services.etats_petrole_gaz` |
 | `app.services.eur_equivalent` |
 | `app.services.euro_curve` |
 | `app.services.euro_curve_detail` |
@@ -732,6 +736,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.auth` | — |
 | `app.routes.eia_coal` | — |
+| `app.routes.etats_petrole_gaz` | — |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
@@ -745,6 +750,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.entrepot_prix` | `docs/phase0/inventaire-secrets.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
+| `app.services.etats_petrole_gaz` | `docs/phase0/etats-petrole-gaz.md` |
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |
 | `app.services.eurostat` | `docs/phase0/complexite-doublons.md` |
 | `app.services.eurostat_read` | — |

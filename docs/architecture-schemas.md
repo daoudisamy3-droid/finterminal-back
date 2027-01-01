@@ -11,7 +11,7 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>196 routes, 169 outils MCP"]
+    terminal["FinTerminal back<br/>198 routes, 170 outils MCP"]
     sources["Sources tierces<br/>33 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
@@ -99,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>230 modules : calcul pur et un client par source"]
+    services["app/services/<br/>231 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -107,6 +107,7 @@ flowchart TB
         r_app_routes_discovery["app.routes.discovery<br/>18 routes"]
         r_app_routes_eia_coal["app.routes.eia_coal<br/>2 routes"]
         r_app_routes_estimate_revisions["app.routes.estimate_revisions<br/>1 routes"]
+        r_app_routes_etats_petrole_gaz["app.routes.etats_petrole_gaz<br/>2 routes"]
         r_app_routes_exclusions["app.routes.exclusions<br/>3 routes"]
         r_app_routes_fails_to_deliver["app.routes.fails_to_deliver<br/>1 routes"]
         r_app_routes_fund["app.routes.fund<br/>7 routes"]
@@ -138,7 +139,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>110 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>111 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]

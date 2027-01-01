@@ -52,6 +52,7 @@ from app.routes.macro import router as macro_router
 from app.routes.treasury import router as treasury_router
 from app.routes.imf_fiscal import router as imf_fiscal_router
 from app.routes.eia_coal import router as eia_coal_router
+from app.routes.etats_petrole_gaz import router as etats_petrole_gaz_router
 from app.routes.markets import router as markets_router
 from app.routes.offexchange_short_share import router as offexchange_short_share_router
 from app.routes.agenda import router as agenda_router
@@ -655,6 +656,9 @@ app.include_router(imf_fiscal_router)
 # EIA, réserves de charbon des États (R149-5b, lot P25) : lecture seule des
 # tables `eia_coal_*`, écrites par la seconde étape du job `worldbank_wdi`.
 app.include_router(eia_coal_router)
+# Factbook de la CIA, réserves de pétrole et de gaz (R149-5d, lot P25) : un fichier
+# versionné, photo de 2021 ; ni table, ni job, ni entrée dans /health.
+app.include_router(etats_petrole_gaz_router)
 # BRI (R129) : lecture seule du jeu reconstruit chaque jour, jamais la BRI à la requête.
 app.include_router(macro_bis_router)
 app.include_router(markets_router)

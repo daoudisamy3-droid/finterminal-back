@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~11:10 Paris — pilote local (Sonnet) : R147, l'inventaire des secrets, PR back #1584 verte
+
+- **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, vide : la pose a d'abord été refusée faute de parent), aucune PR ouverte, `#1516` sans réponse neuve depuis le 30/12. Dernière livrée back → la seule ligne `F…` (F193) attend R119-3 : R147 prise.
+- **Mesuré** : `python -m scripts.measure_inventaire_secrets` (critère C1/C2/C3 poussé avant la mesure) : 36 variables d'environnement dans le code, 26 lues par `app/`, 10 par des scripts seulement, 14 secrets, 3 non secrets. C1 et C2 tenus ; 3 scripts chargent un fichier d'environnement à noms dynamiques. Aucun ticket : aucune clé sans lecteur.
+- **Fait** : script, `docs/phase0/inventaire-secrets.{md,json}`, `tests/test_inventaire_secrets.py`, `docs/inventaire.md` régénéré, ligne R147 `LIVRÉ`. Première CI rouge (`etat` : ma ligne n'avait que 3 colonnes, corrigé) puis verte.
+- **Non fait, hors de portée d'un réveil** : où chaque variable est posée (Railway) et l'écart avec `.env.example` (lecture refusée à l'agent ; `--avec-env-example` à lancer par Daoudi ou le pilote).
+- **Au prochain réveil** : R148 (schémas d'architecture), si `#1584` est fusionnée.
+
 ## 2027-01-01 ~10:30 Paris — pilote local (Sonnet) : la file complétée, R147 et R148 ajoutées, PR back #1583
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` sans réponse neuve depuis le 30/12. Dernière livrée D253-5 (back) → ligne front, mais F193 attend R119-3.

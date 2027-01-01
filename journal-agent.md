@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~16:30 Paris — pilote local (Opus) : R149-4a, dette des administrations publiques (BRI), PR back #1593
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-3 (back) → ligne front, mais aucune `F…` `PRÊT` (F193, F194, F195 attendent). R85 : Railway. R149-4 prise et **découpée** : la BRI (même fichier que le job `bis`) part seule en R149-4a, QPSD/QEDS en R149-4b.
+- **Mesuré** (critères poussés avant, `38f41850`) : nominal 33/40, marché 21/40, depuis 1947 ; France nominale fin 2025 115,5 contre 115,53 au WEO ; marché − nominal médiane 2,1 pt, Japon 19,5 pt. Job 104 → 183 séries, plancher 80 → 140.
+- **Trouvé** : le front écrit le code brut d'une mesure absente inconnue (`macroBis.js`) → F196 ajoutée. Et la sonde récrivait l'heure de lecture au rejeu : corrigé avant le commit.
+- **Fait** : deux mesures dans `parse_credit` et la route, description MCP, 1 test neuf + 2 mis à jour sur lignes réelles. Aucun outil, aucune table, aucun service Railway.
+- **À relire au MCP après le job du 02/01 07:20 UTC** : `macro_bis_credit(area="JP")` → nominal 191,7, marché 172,2 (2026-Q2).
+- **Au prochain réveil** : F196 (alternance), après le passage du job.
+
 ## 2027-01-01 ~16:20 Paris — pilote local (Opus) : R149-3, dépenses des États par fonction (FMI COFOG), PR back #1592
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-2b (back) → ligne front, mais F193 attend R119-3 (MCP : `entrepot_absent`) et F194 le job du 06/01 (MCP : 422, pas encore servi). R85 : Railway. R149-3 prise.

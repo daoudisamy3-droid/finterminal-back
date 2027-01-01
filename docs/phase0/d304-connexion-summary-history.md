@@ -58,6 +58,27 @@ Les appels qui partaient tenus sur `/summary` :
 `fx.get_eurusd_snapshot`, `yfinance.get_dividends`, `yfinance.get_quote_snapshot`,
 `yfinance.get_split_events`, `yfinance.get_splits`.
 
+### Le trou nommé, comblé le 2027-01-01 (D304-4)
+
+La doublure qui manquait existe depuis D90-2 : `_StressYf`, `_StressEcb` et
+`_RecordingCache` de `tests/test_risk_session_check.py`, reprises telles quelles
+par le banc (aucune doublure neuve). `get_historical_stress` entre dans `ROUTES`,
+donc dans le test paramétré de `tests/test_d291_connexion_pendant_reseau.py`.
+
+| route | avant | après | lectures |
+|---|---:|---:|---|
+| **`get_historical_stress`** | **20 / 20** | **0 / 20** | 1 → 1 |
+
+Les appels qui partaient tenus : `yfinance.get_splits` (plan de splits de
+`load_positions`), puis `yfinance.get_history`, `yfinance.get_info` et
+`ecb.get_eurusd_reference_rates` (service de stress). Remède : `release_session(db)`
+juste après l'unique lecture de `transactions`. Empreinte du payload identique
+avant et après sur les **neuf** routes. Test paramétré rouge sans le correctif
+(1 échec sur 9), vert avec. Relevés :
+`d304-4-stress-connexion-avant.json` et `…-apres.json`. Les doublures ne servent
+que EOG et AIXA.DE : RIO et TMDX sortent du banc en refus nommé
+(`historique indisponible`), ce qui ne change rien au compte des appels tenus.
+
 ## C2 — la correction change-t-elle ce qui est SERVI ?
 
 **Non, sur les huit routes, au bit près.** Le banc calcule l'empreinte SHA-256 du

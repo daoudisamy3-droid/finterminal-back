@@ -35,8 +35,10 @@ import app.routes.portfolio as portfolio_routes
 import app.routes.ticker as ticker_routes
 from app.services import relative_value, sec_frames
 from app.services.portfolio_service import PortfolioService
+from app.services.portfolio_stress import PortfolioStressService
 from tests.test_portfolio_benchmark import TRANSACTIONS, _FakeFX, _FakeYFinance
 from tests.test_portfolio_sizing_route import RISK, SECTORS
+from tests.test_risk_session_check import _RecordingCache, _StressEcb, _StressYf
 
 
 class _Ligne:
@@ -208,8 +210,16 @@ async def _une_route(nom: str) -> dict[str, Any]:
                 _requete(sonde, twelvedata=None), db=sonde, service=_service(sonde)
             )
         elif nom == "get_historical_stress":
+            # D304, dernier point. La doublure du service de stress manquait aux
+            # tests quand D304 a etendu le banc (2026-12-28) ; D90-2 l'a posee
+            # depuis dans `tests/test_risk_session_check.py`, reprise telle quelle.
+            stress = PortfolioStressService(
+                cache=_RecordingCache(),
+                yfinance=Reseau(_StressYf(), sonde, "yfinance"),
+                ecb=Reseau(_StressEcb(), sonde, "ecb"),
+            )
             payload = await portfolio_routes.get_historical_stress(
-                _requete(sonde, risk=Reseau(_Risque(), sonde, "risk"),
+                _requete(sonde, portfolio_stress=stress,
                          yfinance=Reseau(_FakeYFinance(), sonde, "yfinance")),
                 db=sonde,
             )
@@ -268,7 +278,8 @@ def _sans_horodatage(valeur: Any) -> Any:
 
 ROUTES = ("get_summary", "get_history", "get_close_check",
           "get_benchmark", "get_performance", "get_sizing",
-          "get_relative_valuation", "sector_fundamentals")
+          "get_relative_valuation", "sector_fundamentals",
+          "get_historical_stress")
 
 
 def main() -> int:

@@ -2041,6 +2041,10 @@ async def get_historical_stress(
 
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # D304, dernier point : mesuré au banc de D291 le 2027-01-01, 20 appels
+    # réseau sur 20 partaient ici avec la connexion tenue (plan de splits, puis
+    # historiques et fixing BCE du service). Seule lecture de la route.
+    await release_session(db)
     # Même raison qu'au `/risk` : sans le plan de splits, `quantity` (base du
     # jour de l'ordre) multiplié par une clôture rétro-ajustée donne une valeur
     # de marché divisée par le ratio, donc des POIDS faux.

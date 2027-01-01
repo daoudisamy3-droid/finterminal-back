@@ -60,7 +60,14 @@ python-multipart>=0.0.9
 # ne sont PLUS impliquées, et balayer le document entier les exclurait à tort.
 # Il était dans `requirements-dev.txt` jusqu'au lot 2, avec un commentaire qui
 # prévoyait exactement cette descente.
-pypdf>=6.0
+#
+# D311-3 (décision de Daoudi, ticket #1551) : plancher relevé à 7.2.0, première
+# version hors de l'avis GHSA-vxwm-8m4v-3m2w (CMap piégée, mémoire qui gonfle ;
+# CVE-2026-150312, « < 7.2.0 »). C'est aussi le plus haut plancher de tous les
+# avis pypdf publiés au 2027-01-01. Mesuré (docs/phase0/d311-3-pypdf.md) : 7.2.0
+# et 7.4.2 extraient le même texte ; 7.1.0 en diffère sur 9 PDF de
+# docs/sources/ sur 18 (espaces parasites en moins, rien de perdu).
+pypdf>=7.2.0
 
 # DuckDB — le moteur de l'entrepôt de prix (S24, `app/services/entrepot_prix.py`).
 # Contenant décidé par Daoudi le 2026-12-20 (DuckDB sur Parquet) ; version

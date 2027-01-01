@@ -24,3 +24,13 @@ source : `EUU`, `HIC` et `WLD` y sont `null` sur les onze années.
 VIDE dans les données : il ne se rattache que par `country.id` (`XD`) →
 `iso2Code` de `/v2/country`. `FP.CPI.TOTL.ZG` porte une valeur `null` réelle :
 États-Unis, 2025.
+
+**R149-4b — la dette détaillée, trimestrielle** (capturées le **2027-01-01**) :
+`indicator_DP.DOD.DECT.CR.GG.Z1.json`, `…DECX…`, `…DECF…`, `…DSTC…` (QPSD, appel
+ci-dessus **plus `&source=20`**, `lastupdated` 2026-11-13) et
+`indicator_DT.DOD.DECT.CD.GG.AR.US.json` (QEDS, **`&source=22`**, 2026-10-30).
+Même réduction (neuf entités, méta intacte), trimestres **2023Q1 à 2026Q2**.
+Au QEDS, `country.id` porte le code à **trois lettres** (`FRA`) et
+`countryiso3code` est vide ; `EMU` (zone euro) est gardée exprès : absente de
+`country.json`, elle doit sortir nommée dans `unknown_entities`. La France n'a
+ni la part des non-résidents ni celle en devises : `null` à la source.

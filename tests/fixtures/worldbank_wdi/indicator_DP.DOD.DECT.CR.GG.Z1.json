@@ -1,0 +1,1356 @@
+[
+ {
+  "page": 1,
+  "pages": 1,
+  "per_page": 20000,
+  "total": 13482,
+  "sourceid": "20",
+  "lastupdated": "2026-11-13"
+ },
+ [
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2026Q2",
+   "value": 127.549079266486,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2026Q1",
+   "value": 125.706676979977,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025Q4",
+   "value": 124.159869234135,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025Q3",
+   "value": 125.12709989637,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025Q2",
+   "value": 123.710727757197,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2025Q1",
+   "value": 121.35782451037,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2024Q4",
+   "value": 120.858205239435,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2024Q3",
+   "value": 121.646896768945,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2024Q2",
+   "value": 120.39425794652,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2024Q1",
+   "value": 119.058148498962,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2023Q4",
+   "value": 119.608446374838,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2023Q3",
+   "value": 121.071184485519,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2023Q2",
+   "value": 121.215813472408,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "FR",
+    "value": "France"
+   },
+   "countryiso3code": "FRA",
+   "date": "2023Q1",
+   "value": 122.714533140653,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2026Q2",
+   "value": 63.4291612047767,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2026Q1",
+   "value": 63.5236578345382,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2025Q4",
+   "value": 62.8289699726393,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2025Q3",
+   "value": 62.2141675205136,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2025Q2",
+   "value": 61.4346302218092,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2025Q1",
+   "value": 61.1576763359614,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2024Q4",
+   "value": 61.4168303893696,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2024Q3",
+   "value": 61.2900880916368,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2024Q2",
+   "value": 60.9172767271776,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2024Q1",
+   "value": 61.5410395915405,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2023Q4",
+   "value": 61.8286236165624,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2023Q3",
+   "value": 62.7968014271297,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2023Q2",
+   "value": 62.6292456332661,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "DE",
+    "value": "Germany"
+   },
+   "countryiso3code": "DEU",
+   "date": "2023Q1",
+   "value": 63.5686019114546,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2026Q2",
+   "value": 202.352944471065,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2026Q1",
+   "value": 204.35704244699,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2025Q4",
+   "value": 205.599447092675,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2025Q3",
+   "value": 206.644628309541,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2025Q2",
+   "value": 209.351816885952,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2025Q1",
+   "value": 211.528821394714,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2024Q4",
+   "value": 214.621206625787,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2024Q3",
+   "value": 216.009315260472,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2024Q2",
+   "value": 218.859379314485,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2024Q1",
+   "value": 220.318563132064,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2023Q4",
+   "value": 221.16426363796,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2023Q3",
+   "value": 222.137572685482,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2023Q2",
+   "value": 225.419451088904,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "JP",
+    "value": "Japan"
+   },
+   "countryiso3code": "JPN",
+   "date": "2023Q1",
+   "value": 227.371369911478,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2026Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2026Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2025Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2025Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2025Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2025Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2024Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2024Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2024Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2024Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2023Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2023Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2023Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "MY",
+    "value": "Malaysia"
+   },
+   "countryiso3code": "MYS",
+   "date": "2023Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2026Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2026Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2025Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2025Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2025Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2025Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2024Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2024Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2024Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2024Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2023Q4",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2023Q3",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2023Q2",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "SA",
+    "value": "Saudi Arabia"
+   },
+   "countryiso3code": "SAU",
+   "date": "2023Q1",
+   "value": null,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2026Q2",
+   "value": 135.500852714932,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2026Q1",
+   "value": 138.113283348853,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2025Q4",
+   "value": 136.337654944189,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2025Q3",
+   "value": 136.343815185378,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2025Q2",
+   "value": 135.152752254672,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2025Q1",
+   "value": 137.236945071935,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2024Q4",
+   "value": 137.028468932186,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2024Q3",
+   "value": 136.042637328731,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2024Q2",
+   "value": 135.852489368487,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2024Q1",
+   "value": 137.060086635968,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2023Q4",
+   "value": 137.130924981012,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2023Q3",
+   "value": 137.672717375332,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2023Q2",
+   "value": 135.679905559421,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  },
+  {
+   "indicator": {
+    "id": "DP.DOD.DECT.CR.GG.Z1",
+    "value": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP"
+   },
+   "country": {
+    "id": "US",
+    "value": "United States"
+   },
+   "countryiso3code": "USA",
+   "date": "2023Q1",
+   "value": 136.068863042815,
+   "unit": "",
+   "obs_status": "",
+   "decimal": 0
+  }
+ ]
+]

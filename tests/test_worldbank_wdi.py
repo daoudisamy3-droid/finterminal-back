@@ -30,7 +30,20 @@ from scripts import refresh_worldbank as rw
 FIX = Path(__file__).parent / "fixtures" / "worldbank_wdi"
 GDP, CPI, POP = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL"
 RXG, RMO = "FI.RES.XGLD.CD", "FI.RES.TOTL.MO"
-ALL = [GDP, CPI, POP, RXG, RMO]
+# R149-4b : la dette détaillée, trimestrielle, sources 20 (QPSD) et 22 (QEDS).
+QGROSS, QNONRES, QFX, QSHORT = (
+    "DP.DOD.DECT.CR.GG.Z1",
+    "DP.DOD.DECX.CR.GG.Z1",
+    "DP.DOD.DECF.CR.GG.Z1",
+    "DP.DOD.DSTC.CR.GG.Z1",
+)
+QEXT = "DT.DOD.DECT.CD.GG.AR.US"
+QUARTERLY = [QGROSS, QNONRES, QFX, QSHORT, QEXT]
+ALL = [GDP, CPI, POP, RXG, RMO, *QUARTERLY]
+#: 99 lignes par indicateur annuel ; 84 par série QPSD (6 pays × 14
+#: trimestres) ; 84 pour le QEDS (98 servies, dont 14 de `EMU`, absent de la
+#: liste réduite des entités, donc ignorées et nommées).
+LOADED_ROWS = 5 * 99 + 4 * 84 + 84
 
 
 def _load(name: str):
@@ -147,6 +160,65 @@ def test_reserves_ex_gold_have_NO_aggregate_at_the_source_and_stay_null(entities
     assert all(r["value"] is not None for r in mo["rows"] if r["entity_kind"] == "aggregate")
 
 
+def test_quarterly_debt_is_read_to_the_last_digit_with_its_OWN_source(entities):
+    """R149-4b, fixtures capturées le 2027-01-01 (QPSD du 2026-11-13)."""
+    gross, reason = wdi.parse_indicator(_load(f"indicator_{QGROSS}.json"), QGROSS, entities)
+    assert reason is None and len(gross["rows"]) == 84
+    assert gross["last_updated"] == date(2026, 11, 13)
+    fra = next(r for r in gross["rows"] if r["entity_code"] == "FRA" and r["period"] == "2026Q2")
+    assert fra["value"] == 127.549079266486
+    assert fra["value_date"] == date(2026, 6, 30)
+    assert fra["frequency"] == "quarterly" and fra["unit"] == "percent_of_gdp"
+    # Un autre jeu que le WDI : il ne se dit pas « WDI ».
+    assert fra["source"] == "world_bank_qpsd"
+    q1 = next(r for r in gross["rows"] if r["entity_code"] == "FRA" and r["period"] == "2026Q1")
+    assert q1["value_date"] == date(2026, 3, 31)
+
+    short, _ = wdi.parse_indicator(_load(f"indicator_{QSHORT}.json"), QSHORT, entities)
+    jpn = next(r for r in short["rows"] if r["entity_code"] == "JPN" and r["period"] == "2026Q2")
+    assert jpn["value"] == 25.9031711343689
+    # La France ne publie pas la part des non-résidents : `null`, jamais 0.
+    nonres, _ = wdi.parse_indicator(_load(f"indicator_{QNONRES}.json"), QNONRES, entities)
+    fra = next(r for r in nonres["rows"] if r["entity_code"] == "FRA" and r["period"] == "2026Q2")
+    assert fra["value"] is None and fra["unavailable_reason"] == "null_in_source"
+    assert wdi.resolve_indicator("gov_debt_foreign_currency_qpsd") == QFX
+
+
+def test_the_QEDS_carries_a_THREE_letter_code_and_is_still_attached(entities):
+    """Mesuré le 2027-01-01 : `countryiso3code` VIDE, et `country.id` porte le
+    code à trois lettres (`FRA`), pas l'ISO2 (`FR`) comme ailleurs."""
+    raw = _load(f"indicator_{QEXT}.json")
+    assert {r["countryiso3code"] for r in raw[1]} == {""}
+    assert any(r["country"]["id"] == "FRA" for r in raw[1])
+    ext, reason = wdi.parse_indicator(raw, QEXT, entities)
+    assert reason is None
+    fra = next(r for r in ext["rows"] if r["entity_code"] == "FRA" and r["period"] == "2026Q2")
+    assert fra["value"] == 2150813959905.6
+    assert fra["unit"] == "usd" and fra["source"] == "world_bank_qeds"
+    # La zone euro (`EMU`) n'est pas dans la liste réduite : nommée, pas tue.
+    assert ext["unknown_entities"] == ["EMU"]
+    assert len(ext["rows"]) == 84
+
+
+def test_a_quarterly_period_of_the_wrong_form_is_refused(entities):
+    raw = _load(f"indicator_{QGROSS}.json")
+    bad = [raw[0], [{**raw[1][0], "date": "2026"}]]
+    assert wdi.parse_indicator(bad, QGROSS, entities) == (None, "unexpected_period")
+    gdp = _load(f"indicator_{GDP}.json")
+    bad = [gdp[0], [{**gdp[1][0], "date": "2025Q1"}]]
+    assert wdi.parse_indicator(bad, GDP, entities) == (None, "unexpected_period")
+
+
+def test_the_complement_window_of_a_quarterly_series_is_written_in_QUARTERS():
+    """Mesuré : les sources 20 et 22 ignorent `date=2017:2027` EN SILENCE
+    (13 482 lignes au lieu de 4 066) ; `2017Q1:2027Q4` rend la fenêtre."""
+    assert wdi.window_param(QGROSS, (2017, 2027)) == "2017Q1:2027Q4"
+    assert wdi.window_param(QEXT, (2017, 2027)) == "2017Q1:2027Q4"
+    assert wdi.window_param(GDP, (2017, 2027)) == "2017:2027"
+    assert wdi.source_id(QGROSS) == "20" and wdi.source_id(QEXT) == "22"
+    assert wdi.source_id(GDP) == "2"
+
+
 def test_public_debt_is_EXCLUDED_and_named():
     assert "GC.DOD.TOTL.GD.ZS" not in wdi.INDICATORS
     assert "13" in wdi.EXCLUDED_INDICATORS["GC.DOD.TOTL.GD.ZS"]
@@ -209,6 +281,15 @@ def test_the_client_reads_one_indicator_for_ALL_entities_in_one_call():
     asyncio.run(client.get_wdi_indicator(POP))
     assert [c.path for c in calls].count("/v2/country") == 1
     assert "date" not in calls[2].params
+    # Le WDI ne porte pas `source` ; le QPSD et le QEDS, oui, avec une
+    # fenêtre écrite en trimestres.
+    assert "source" not in calls[1].params
+    parsed, reason = asyncio.run(client.get_wdi_indicator(QGROSS, years=(2016, 2026)))
+    assert reason is None and len(parsed["rows"]) == 84
+    assert calls[3].params["source"] == "20"
+    assert calls[3].params["date"] == "2016Q1:2026Q4"
+    asyncio.run(client.get_wdi_indicator(QEXT))
+    assert calls[4].params["source"] == "22" and "date" not in calls[4].params
 
 
 def test_the_client_never_raises_and_names_the_cause():
@@ -274,7 +355,7 @@ def test_first_run_loads_ALL_history_then_the_complement_reads_a_window(entities
     )
     assert code == rw.EXIT_OK
     assert calls == [(c, None) for c in ALL]
-    assert asyncio.run(_count(factory)) == 495
+    assert asyncio.run(_count(factory)) == LOADED_ROWS
 
     calls.clear()
     code = asyncio.run(
@@ -289,7 +370,7 @@ def test_first_run_loads_ALL_history_then_the_complement_reads_a_window(entities
     assert code == rw.EXIT_OK
     assert calls == [(c, (2016, 2026)) for c in ALL]
     # Idempotent : mêmes lignes, aucune en double, la capture avance.
-    assert asyncio.run(_count(factory)) == 495
+    assert asyncio.run(_count(factory)) == LOADED_ROWS
 
     async def captured():
         async with factory() as s:
@@ -316,7 +397,7 @@ def test_a_revised_value_is_UPDATED_in_place_never_deleted(entities):
     asyncio.run(
         rw.run(session_factory=factory, fetch=revised_fetch, today=date(2026, 12, 29), full=True, dry_run=False)
     )
-    assert asyncio.run(_count(factory)) == 495  # rien de supprimé
+    assert asyncio.run(_count(factory)) == LOADED_ROWS  # rien de supprimé
 
     async def fra():
         async with factory() as s:
@@ -346,7 +427,7 @@ def test_a_mute_indicator_exits_1_and_the_others_are_STILL_written(entities):
         )
     )
     assert code == rw.EXIT_FAILED
-    assert asyncio.run(_count(factory)) == 396
+    assert asyncio.run(_count(factory)) == LOADED_ROWS - 99
 
 
 def test_dry_run_reads_without_writing_and_a_missing_database_writes_nothing(entities):
@@ -428,6 +509,58 @@ def test_reserves_are_served_when_NAMED(monkeypatch, loaded):
     assert series["latest"] is None and series["latest_unavailable_reason"] == "no_value_in_window"
 
 
+def test_quarterly_debt_is_served_when_NAMED_with_its_own_citation(monkeypatch, loaded):
+    r = _get(
+        monkeypatch,
+        loaded,
+        "/api/v1/macro/world-bank/country/FRA",
+        indicators="gov_debt_gross_qpsd,gov_debt_nonresident_qpsd,gov_external_debt_usd_qeds",
+    )
+    assert r.status_code == 200
+    body = r.json()
+    # Deux jeux ont répondu ; aucun n'est le WDI.
+    assert body["source"] == "world_bank_qeds+world_bank_qpsd"
+    data = body["data"]
+    gross = data["series"][0]
+    assert gross["frequency"] == "quarterly" and gross["source"] == "world_bank_qpsd"
+    assert gross["latest"]["period"] == "2026Q2"
+    assert gross["latest"]["date"] == "2026-06-30"
+    assert gross["latest"]["value"] == 127.549079266486
+    # Les trimestres dans l'ordre : l'ordre des chaînes est le bon.
+    periods = [p["period"] for p in gross["points"]]
+    assert periods == sorted(periods) and periods[0] == "2023Q1"
+    # La part des non-résidents : la série existe, aucune valeur pour la France.
+    nonres = data["series"][1]
+    assert nonres["observations_with_value"] == 0 and nonres["latest"] is None
+    assert data["series"][2]["latest"]["value"] == 2150813959905.6
+    citations = data["attribution"]["citations"]
+    assert "QPSD" in citations[QGROSS] and "QEDS" in citations[QEXT]
+    assert all("CC BY 4.0" in c for c in citations.values())
+    # `from_year` filtre aussi les trimestres.
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/FRA", indicators="gov_debt_gross_qpsd", from_year=2026)
+    assert [p["period"] for p in r.json()["data"]["series"][0]["points"]] == ["2026Q1", "2026Q2"]
+
+
+def test_annual_and_quarterly_are_NEVER_asked_in_the_same_call(monkeypatch, loaded):
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/FRA", indicators="inflation,gov_debt_gross_qpsd")
+    assert r.status_code == 422 and "trimestriels" in r.json()["detail"]
+
+
+def test_compare_of_a_quarterly_series_is_capped_at_SIX(monkeypatch, loaded):
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/compare", indicator="gov_debt_short_term_qpsd", countries="FRA,USA,JPN,DEU")
+    body = r.json()
+    assert body["source"] == "world_bank_qpsd"
+    assert body["data"]["frequency"] == "quarterly"
+    assert [s["latest"]["value"] for s in body["data"]["series"]][:3] == [
+        20.2068842528912,
+        21.3433120700698,
+        25.9031711343689,
+    ]
+    assert "QPSD" in body["data"]["attribution"]["citation"]
+    r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/compare", indicator=QGROSS, countries="FRA,USA,JPN,DEU,SAU,MYS,WLD")
+    assert r.status_code == 422 and "6 au plus" in r.json()["detail"]
+
+
 def test_a_null_is_served_null_with_its_reason(monkeypatch, loaded):
     r = _get(monkeypatch, loaded, "/api/v1/macro/world-bank/country/USA", indicators="inflation")
     series = r.json()["data"]["series"][0]
@@ -494,8 +627,53 @@ def test_ten_entities_over_66_years_fit_under_the_MCP_ceiling():
     assert size < PAYLOAD_LIMIT_BYTES, size
 
 
+def _quarter_rows(unit: str, source: str, quarters: int):
+    class Row:
+        def __init__(self, i):
+            year, q = 1995 + i // 4, i % 4 + 1
+            self.period = f"{year}Q{q}"
+            self.value_date = wdi.period_date(self.period)
+            self.value = 2150813959905.612345 if i % 7 else None
+            self.unavailable_reason = None if i % 7 else "null_in_source"
+            self.unit = unit
+            self.frequency = "quarterly"
+            self.source = source
+            self.source_last_updated = date(2026, 11, 13)
+            self.captured_on = date(2027, 1, 6)
+
+    return [Row(i) for i in range(quarters)]
+
+
+def test_SIX_entities_of_a_quarterly_series_fit_under_the_MCP_ceiling():
+    """126 trimestres mesurés (1995Q1 → 2026Q2), plus quatre ans de marge."""
+    from app.mcp_server import PAYLOAD_LIMIT_BYTES
+
+    rows = _quarter_rows("percent_of_gdp", "world_bank_qpsd", 126 + 16)
+    series = [
+        wdi.serve_series(QGROSS, {"code": f"C{i:02d}", "name": "Nom de pays assez long, test", "kind": "country"}, rows)
+        for i in range(wdi.max_compare_entities(QGROSS))
+    ]
+    body = {"source": "world_bank_qpsd", "data": {"series": series, "attribution": wdi.attribution(QGROSS)}}
+    size = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())
+    assert size < PAYLOAD_LIMIT_BYTES, size
+
+
+def test_one_entity_with_ALL_quarterly_series_fits_under_the_MCP_ceiling():
+    from app.mcp_server import PAYLOAD_LIMIT_BYTES
+
+    entity = {"code": "C00", "name": "Nom de pays assez long, test", "kind": "country"}
+    series = [
+        wdi.serve_series(code, entity, _quarter_rows(wdi.INDICATORS[code]["unit"], "world_bank_qpsd", 126 + 16))
+        for code in QUARTERLY
+    ]
+    body = {"source": "world_bank_qeds+world_bank_qpsd", "data": {"entity": entity, "series": series}}
+    size = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())
+    assert size < PAYLOAD_LIMIT_BYTES, size
+
+
 def test_one_entity_with_ALL_indicators_fits_under_the_MCP_ceiling():
-    """Les cinq demandés d'un coup sur un pays : pire cas, 76 ans chacun."""
+    """Les cinq ANNUELS demandés d'un coup sur un pays : pire cas, 76 ans
+    chacun. Les trimestriels ne se demandent pas avec eux (422)."""
     from app.mcp_server import PAYLOAD_LIMIT_BYTES
 
     class Row:
@@ -514,6 +692,7 @@ def test_one_entity_with_ALL_indicators_fits_under_the_MCP_ceiling():
     series = [
         wdi.serve_series(code, entity, [Row(y, spec["unit"]) for y in range(1960, 2036)])
         for code, spec in wdi.INDICATORS.items()
+        if wdi.frequency(code) == "annual"
     ]
     body = {"source": "world_bank_wdi", "data": {"entity": entity, "series": series}}
     size = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())

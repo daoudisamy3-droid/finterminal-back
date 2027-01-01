@@ -5,9 +5,11 @@ Lot **P24 · Atlas des pays**, ligne de file R131. Mesure :
 dans `app/services/worldbank.py`, à côté de la Pink Sheet ; l'ingestion dans
 `scripts/refresh_worldbank.py` ; la lecture dans `app/routes/macro.py`.
 
-Périmètre : **cinq indicateurs, tous pays, 1960 → dernière année publiée** —
-les trois de R131, plus les réserves hors or et les mois d'importations
-(R149-2b). Les réserves hors or n'ont **aucun agrégat** à la source (monde,
+Périmètre : **dix indicateurs, tous pays** — les trois de R131, les réserves
+hors or et les mois d'importations (R149-2b), annuels depuis 1960 ; et la
+dette détaillée des administrations (R149-4b), TRIMESTRIELLE, lue dans deux
+autres sources de la même API (`source=20` QPSD depuis 1995, `source=22` QEDS
+depuis 1998), chacune avec sa propre citation (`SOURCES`). Les réserves hors or n'ont **aucun agrégat** à la source (monde,
 UE, revenu élevé : `null` sur 2015-2025, mesuré) : servis `null` avec leur
 raison, jamais sommés ici.
 La dette publique `GC.DOD.TOTL.GD.ZS` est ÉCARTÉE, et c'est mesuré : 109 pays
@@ -103,7 +105,104 @@ INDICATORS: dict[str, dict[str, str]] = {
         "unit": "months",
         "original_producer": "FMI, International Financial Statistics",
     },
+    # R149-4b : la dette détaillée des administrations publiques. Mesure :
+    # `docs/phase0/etats-dette-detaillee-bm.md`. Deux AUTRES sources de la
+    # même API (`source=20` QPSD, `source=22` QEDS), TRIMESTRIELLES. Licence
+    # CC BY 4.0 lue sur la fiche de chaque jeu au catalogue : la route des
+    # métadonnées de série y répond « 160 Data not found ». Le QPSD s'écarte
+    # du WEO de 7,37 pt en médiane (R149) : jamais sur le même graphique.
+    "DP.DOD.DECT.CR.GG.Z1": {
+        "key": "gov_debt_gross_qpsd",
+        "label": "Dette brute des administrations publiques, valeur nominale (% du PIB)",
+        "label_source": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP",
+        "unit": "percent_of_gdp",
+        "source_id": "20",
+        "frequency": "quarterly",
+        "original_producer": "Banque mondiale et FMI, Quarterly Public Sector Debt (QPSD)",
+    },
+    "DP.DOD.DECX.CR.GG.Z1": {
+        "key": "gov_debt_nonresident_qpsd",
+        "label": "Dette des administrations détenue par des non-résidents (% du PIB)",
+        "label_source": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, % of GDP",
+        "unit": "percent_of_gdp",
+        "source_id": "20",
+        "frequency": "quarterly",
+        "original_producer": "Banque mondiale et FMI, Quarterly Public Sector Debt (QPSD)",
+    },
+    "DP.DOD.DECF.CR.GG.Z1": {
+        "key": "gov_debt_foreign_currency_qpsd",
+        "label": "Dette des administrations en devises étrangères (% du PIB)",
+        "label_source": "Gross PSD, General Gov., All maturities, All instruments, Foreign currency, Nominal Value, % of GDP",
+        "unit": "percent_of_gdp",
+        "source_id": "20",
+        "frequency": "quarterly",
+        "original_producer": "Banque mondiale et FMI, Quarterly Public Sector Debt (QPSD)",
+    },
+    "DP.DOD.DSTC.CR.GG.Z1": {
+        "key": "gov_debt_short_term_qpsd",
+        "label": "Dette des administrations à court terme (% du PIB)",
+        "label_source": "Gross PSD, General Gov., Short-term, All instruments, Nominal Value, % of GDP",
+        "unit": "percent_of_gdp",
+        "source_id": "20",
+        "frequency": "quarterly",
+        "original_producer": "Banque mondiale et FMI, Quarterly Public Sector Debt (QPSD)",
+    },
+    "DT.DOD.DECT.CD.GG.AR.US": {
+        "key": "gov_external_debt_usd_qeds",
+        "label": "Dette extérieure des administrations publiques (dollars courants)",
+        "label_source": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD",
+        "unit": "usd",
+        "source_id": "22",
+        "frequency": "quarterly",
+        "original_producer": "Banque mondiale et FMI, Quarterly External Debt Statistics (QEDS, SDDS)",
+    },
 }
+
+#: La source de l'API qui porte un indicateur (`2` : WDI), son nom stocké
+#: sur chaque ligne, et la citation affichée. Une ligne du QPSD ne se dit pas
+#: « WDI » : c'est un autre jeu, avec sa propre fiche au catalogue.
+DEFAULT_SOURCE_ID = "2"
+SOURCES: dict[str, dict[str, str]] = {
+    "2": {"name": SOURCE, "citation": CITATION, "catalog_url": LICENSE_URL},
+    "20": {
+        "name": "world_bank_qpsd",
+        "citation": "Source : Banque mondiale et FMI, Quarterly Public Sector Debt (QPSD), CC BY 4.0",
+        "catalog_url": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+    },
+    "22": {
+        "name": "world_bank_qeds",
+        "citation": "Source : Banque mondiale et FMI, Quarterly External Debt Statistics SDDS (QEDS), CC BY 4.0",
+        "catalog_url": "https://datacatalog.worldbank.org/search/dataset/0037740/quarterly-external-debt-statistics-sdds",
+    },
+}
+
+
+def source_id(indicator: str) -> str:
+    return INDICATORS[indicator].get("source_id", DEFAULT_SOURCE_ID)
+
+
+def frequency(indicator: str) -> str:
+    return INDICATORS[indicator].get("frequency", FREQUENCY)
+
+
+def window_param(indicator: str, years: tuple[int, int]) -> str:
+    """Le paramètre `date` du complément. Mesuré le 2027-01-01 : les sources
+    20 et 22 IGNORENT en silence `date=2017:2027` (tout l'historique revient,
+    13 482 lignes au lieu de 4 066, sans erreur) ; `2017Q1:2027Q4` rend
+    exactement la fenêtre."""
+    if frequency(indicator) == "quarterly":
+        return f"{years[0]}Q1:{years[1]}Q4"
+    return f"{years[0]}:{years[1]}"
+
+
+#: La comparaison plafonnée par fréquence. Annuel : 10 entités × 66 années.
+#: Trimestriel : 126 trimestres (1995Q1 → 2026Q2) × 10 entités ≈ 290 Ko, au-
+#: dessus du plafond MCP (mesuré, C8) ; 6 entités en tiennent ~175 Ko.
+MAX_COMPARE_ENTITIES_QUARTERLY = 6
+
+
+def max_compare_entities(indicator: str) -> int:
+    return MAX_COMPARE_ENTITIES_QUARTERLY if frequency(indicator) == "quarterly" else MAX_COMPARE_ENTITIES
 
 #: Ce que la route pays sert sans `indicators` : les trois de R131, PAS les
 #: réserves. Lu dans le front le 2027-01-01 : Macro › Pays appelle la route
@@ -190,9 +289,22 @@ def parse_countries(payload: Any) -> tuple[dict[str, dict[str, Any]] | None, str
     return out, None
 
 
+_QUARTER_END = {1: (3, 31), 2: (6, 30), 3: (9, 30), 4: (12, 31)}
+
+
 def period_date(period: str) -> date:
-    """La date d'une valeur annuelle : le DERNIER jour de l'année qu'elle couvre."""
+    """La date d'une valeur : le DERNIER jour de l'année (`2025`) ou du
+    trimestre (`2025Q2` → 30/06/2025) qu'elle couvre."""
+    if len(period) == 6 and period[4] == "Q":
+        month, day = _QUARTER_END[int(period[5])]
+        return date(int(period[:4]), month, day)
     return date(int(period), 12, 31)
+
+
+def _valid_period(period: str, freq: str) -> bool:
+    if freq == "quarterly":
+        return len(period) == 6 and period[:4].isdigit() and period[4] == "Q" and period[5] in "1234"
+    return len(period) == 4 and period.isdigit()
 
 
 def parse_indicator(
@@ -230,18 +342,24 @@ def parse_indicator(
             last_updated = None
 
     spec = INDICATORS[indicator]
+    freq = frequency(indicator)
+    source_name = SOURCES[source_id(indicator)]["name"]
+    # Le QEDS (source 22) met le code à TROIS lettres dans `country.id`
+    # (`AFG`), là où la source 2 et le QPSD mettent l'ISO2 (`AL`) : mesuré le
+    # 2027-01-01, lues par l'ISO2 seul ses 130 entités sortaient inconnues.
+    by_code = {e["code"]: e for e in entities.values()}
     rows: list[dict[str, Any]] = []
     unknown: set[str] = set()
     for item in data:
         if (item.get("indicator") or {}).get("id") != indicator:
             return None, "indicator_mismatch"
-        iso2 = ((item.get("country") or {}).get("id") or "").strip()
-        entity = entities.get(iso2)
+        raw_id = ((item.get("country") or {}).get("id") or "").strip()
+        entity = entities.get(raw_id) or by_code.get(raw_id)
         if entity is None:
-            unknown.add(iso2 or "<vide>")
+            unknown.add(raw_id or "<vide>")
             continue
         period = str(item.get("date") or "").strip()
-        if not period.isdigit() or len(period) != 4:
+        if not _valid_period(period, freq):
             return None, "unexpected_period"
         raw_value = item.get("value")
         value = float(raw_value) if raw_value is not None else None
@@ -256,8 +374,8 @@ def parse_indicator(
                 "value": value,
                 "unavailable_reason": None if value is not None else "null_in_source",
                 "unit": spec["unit"],
-                "frequency": FREQUENCY,
-                "source": SOURCE,
+                "frequency": freq,
+                "source": source_name,
                 "source_last_updated": last_updated,
             }
         )
@@ -270,10 +388,12 @@ def parse_indicator(
 
 def attribution(indicator: str) -> dict[str, Any]:
     spec = INDICATORS[indicator]
+    src = SOURCES[source_id(indicator)]
     return {
-        "citation": CITATION,
+        "citation": src["citation"],
         "license": LICENSE,
         "license_url": LICENSE_URL,
+        "catalog_url": src["catalog_url"],
         "original_producer": spec["original_producer"],
         "transformation": "aucune : valeurs servies telles que publiées",
     }
@@ -299,7 +419,8 @@ def serve_point(row: Any) -> dict[str, Any]:
 
 
 def serve_series(indicator: str, entity: dict[str, Any], rows: list[Any]) -> dict[str, Any]:
-    """Une série (un indicateur, une entité), points triés par année croissante."""
+    """Une série (un indicateur, une entité), points triés par période
+    croissante (`2025Q1` < `2025Q2` : l'ordre des chaînes est le bon)."""
     spec = INDICATORS[indicator]
     points = [serve_point(r) for r in sorted(rows, key=lambda r: r.period)]
     filled = [p for p in points if p["value"] is not None]
@@ -312,7 +433,8 @@ def serve_series(indicator: str, entity: dict[str, Any], rows: list[Any]) -> dic
         "entity_name": entity["name"],
         "entity_kind": entity["kind"],
         "unit": spec["unit"],
-        "frequency": FREQUENCY,
+        "frequency": frequency(indicator),
+        "source": SOURCES[source_id(indicator)]["name"],
         "observations": len(points),
         "observations_with_value": len(filled),
         "latest": latest,

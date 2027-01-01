@@ -1,0 +1,641 @@
+{
+ "lu_le": "2027-01-01T15:36:55+00:00",
+ "fenetre": [
+  2017,
+  2027
+ ],
+ "series": {
+  "DP.DOD.DECT.CR.GG.Z1": {
+   "source": 20,
+   "nom_source": "Gross PSD, General Gov., All maturities, All instruments, Nominal Value, % of GDP",
+   "licence": "Creative Commons Attribution 4.0",
+   "licence_lue_sur": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+   "route_metadonnees_serie": {
+    "http": 200,
+    "debut": "<?xml version=\"1.0\" encoding=\"utf-8\"?><wb:error xmlns:wb=\"http://www.worldbank.org\"><wb:message id=\"160\" key=\"Data not found.\">The provided parameter value is n"
+   },
+   "unite": null,
+   "periodicite": null,
+   "producteur": "Quarterly Public Sector Debt",
+   "note_source": "The source of non-seasonally adjusted Gross Domestic Product (GDP) data in national currency, at current prices, is the International Finance Statistics quarterly database of the IMF, annualized by the World Bank, unless otherwise specified.",
+   "source_mise_a_jour": "2026-11-13",
+   "publie_le": "2026-11-13",
+   "C1_licence": true,
+   "C2": {
+    "http": 200,
+    "pages": 1,
+    "total": 13482,
+    "lignes": 13482,
+    "octets": 3684843,
+    "tenu": true
+   },
+   "C3": {
+    "entites_inconnues": [],
+    "tenu": true
+   },
+   "C4": {
+    "periodes_hors_forme": [],
+    "periodes_futures": [],
+    "indicateur_different": [],
+    "tenu": true
+   },
+   "C5": {
+    "lignes_attendues": 4066,
+    "formes": {
+     "annees": {
+      "date": "2017:2027",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 13482,
+      "manquantes": 0,
+      "en_trop": 9416,
+      "exacte": false
+     },
+     "trimestres": {
+      "date": "2017Q1:2027Q4",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 4066,
+      "manquantes": 0,
+      "en_trop": 0,
+      "exacte": true
+     }
+    },
+    "forme_exacte": "trimestres",
+    "tenu": true
+   },
+   "C6": {
+    "panel_recents": 29,
+    "panel_absents": [
+     "ARE",
+     "ARG",
+     "CHN",
+     "IND",
+     "IRN",
+     "ISR",
+     "MYS",
+     "RUS",
+     "SAU",
+     "SGP",
+     "VNM"
+    ],
+    "tenu": true
+   },
+   "lignes_avec_valeur": 5598,
+   "pays_servis": 68,
+   "agregats_servis": [],
+   "premiere_periode": "1995Q1",
+   "derniere_periode": "2026Q2",
+   "derniere_periode_panel": {
+    "USA": "2026Q2",
+    "DEU": "2026Q2",
+    "JPN": "2026Q2",
+    "GBR": "2026Q2",
+    "FRA": "2026Q2",
+    "RUS": "2008Q4",
+    "ITA": "2026Q2",
+    "CAN": "2026Q2",
+    "BRA": "2026Q2",
+    "ESP": "2026Q2",
+    "KOR": "2024Q4",
+    "MEX": "2026Q2",
+    "AUS": "2026Q2",
+    "TUR": "2026Q2",
+    "IDN": "2026Q2",
+    "NLD": "2026Q2",
+    "CHE": "2026Q2",
+    "POL": "2026Q2",
+    "BEL": "2026Q2",
+    "IRL": "2026Q2",
+    "SWE": "2026Q2",
+    "ISR": "2015Q4",
+    "AUT": "2026Q2",
+    "THA": "2026Q2",
+    "NOR": "2026Q2",
+    "PHL": "2025Q3",
+    "DNK": "2026Q2",
+    "COL": "2026Q2",
+    "BGD": "2026Q1",
+    "ZAF": "2026Q1",
+    "ROU": "2026Q2"
+   },
+   "points_max_une_entite": 126,
+   "C8_un_pays_octets": 28980
+  },
+  "DP.DOD.DECX.CR.GG.Z1": {
+   "source": 20,
+   "nom_source": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, % of GDP",
+   "licence": "Creative Commons Attribution 4.0",
+   "licence_lue_sur": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+   "route_metadonnees_serie": {
+    "http": 200,
+    "debut": "<?xml version=\"1.0\" encoding=\"utf-8\"?><wb:error xmlns:wb=\"http://www.worldbank.org\"><wb:message id=\"160\" key=\"Data not found.\">The provided parameter value is n"
+   },
+   "unite": null,
+   "periodicite": null,
+   "producteur": "Quarterly Public Sector Debt",
+   "note_source": "The source of non-seasonally adjusted Gross Domestic Product (GDP) data in national currency, at current prices, is the International Finance Statistics quarterly database of the IMF, annualized by the World Bank, unless otherwise specified.",
+   "source_mise_a_jour": "2026-11-13",
+   "publie_le": "2026-11-13",
+   "C1_licence": true,
+   "C2": {
+    "http": 200,
+    "pages": 1,
+    "total": 13482,
+    "lignes": 13482,
+    "octets": 3933699,
+    "tenu": true
+   },
+   "C3": {
+    "entites_inconnues": [],
+    "tenu": true
+   },
+   "C4": {
+    "periodes_hors_forme": [],
+    "periodes_futures": [],
+    "indicateur_different": [],
+    "tenu": true
+   },
+   "C5": {
+    "lignes_attendues": 4066,
+    "formes": {
+     "annees": {
+      "date": "2017:2027",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 13482,
+      "manquantes": 0,
+      "en_trop": 9416,
+      "exacte": false
+     },
+     "trimestres": {
+      "date": "2017Q1:2027Q4",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 4066,
+      "manquantes": 0,
+      "en_trop": 0,
+      "exacte": true
+     }
+    },
+    "forme_exacte": "trimestres",
+    "tenu": true
+   },
+   "C6": {
+    "panel_recents": 22,
+    "panel_absents": [
+     "ARE",
+     "ARG",
+     "BEL",
+     "CHN",
+     "COL",
+     "DEU",
+     "DNK",
+     "FRA",
+     "IND",
+     "IRN",
+     "ISR",
+     "MYS",
+     "NOR",
+     "POL",
+     "RUS",
+     "SAU",
+     "SGP",
+     "VNM"
+    ],
+    "tenu": true
+   },
+   "lignes_avec_valeur": 3734,
+   "pays_servis": 53,
+   "agregats_servis": [],
+   "premiere_periode": "1995Q1",
+   "derniere_periode": "2026Q2",
+   "derniere_periode_panel": {
+    "USA": "2026Q2",
+    "JPN": "2026Q2",
+    "GBR": "2026Q2",
+    "ITA": "2026Q2",
+    "CAN": "2026Q2",
+    "BRA": "2026Q2",
+    "ESP": "2026Q2",
+    "KOR": "2024Q4",
+    "MEX": "2026Q2",
+    "AUS": "2026Q2",
+    "TUR": "2026Q2",
+    "IDN": "2026Q2",
+    "NLD": "2026Q2",
+    "CHE": "2026Q2",
+    "IRL": "2026Q2",
+    "SWE": "2026Q2",
+    "AUT": "2025Q4",
+    "THA": "2026Q2",
+    "PHL": "2025Q3",
+    "BGD": "2026Q1",
+    "ZAF": "2026Q1",
+    "ROU": "2026Q2"
+   },
+   "points_max_une_entite": 126,
+   "C8_un_pays_octets": 28980
+  },
+  "DP.DOD.DECF.CR.GG.Z1": {
+   "source": 20,
+   "nom_source": "Gross PSD, General Gov., All maturities, All instruments, Foreign currency, Nominal Value, % of GDP",
+   "licence": "Creative Commons Attribution 4.0",
+   "licence_lue_sur": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+   "route_metadonnees_serie": {
+    "http": 200,
+    "debut": "<?xml version=\"1.0\" encoding=\"utf-8\"?><wb:error xmlns:wb=\"http://www.worldbank.org\"><wb:message id=\"160\" key=\"Data not found.\">The provided parameter value is n"
+   },
+   "unite": null,
+   "periodicite": null,
+   "producteur": "Quarterly Public Sector Debt",
+   "note_source": "The source of non-seasonally adjusted Gross Domestic Product (GDP) data in national currency, at current prices, is the International Finance Statistics quarterly database of the IMF, annualized by the World Bank, unless otherwise specified.",
+   "source_mise_a_jour": "2026-11-13",
+   "publie_le": "2026-11-13",
+   "C1_licence": true,
+   "C2": {
+    "http": 200,
+    "pages": 1,
+    "total": 13482,
+    "lignes": 13482,
+    "octets": 3897264,
+    "tenu": true
+   },
+   "C3": {
+    "entites_inconnues": [],
+    "tenu": true
+   },
+   "C4": {
+    "periodes_hors_forme": [],
+    "periodes_futures": [],
+    "indicateur_different": [],
+    "tenu": true
+   },
+   "C5": {
+    "lignes_attendues": 4066,
+    "formes": {
+     "annees": {
+      "date": "2017:2027",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 13482,
+      "manquantes": 0,
+      "en_trop": 9416,
+      "exacte": false
+     },
+     "trimestres": {
+      "date": "2017Q1:2027Q4",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 4066,
+      "manquantes": 0,
+      "en_trop": 0,
+      "exacte": true
+     }
+    },
+    "forme_exacte": "trimestres",
+    "tenu": true
+   },
+   "C6": {
+    "panel_recents": 20,
+    "panel_absents": [
+     "ARE",
+     "ARG",
+     "AUS",
+     "BEL",
+     "CAN",
+     "CHN",
+     "DEU",
+     "DNK",
+     "FRA",
+     "IND",
+     "IRN",
+     "ISR",
+     "JPN",
+     "MYS",
+     "NOR",
+     "POL",
+     "RUS",
+     "SAU",
+     "SGP",
+     "VNM"
+    ],
+    "tenu": true
+   },
+   "lignes_avec_valeur": 3161,
+   "pays_servis": 49,
+   "agregats_servis": [],
+   "premiere_periode": "1995Q1",
+   "derniere_periode": "2026Q2",
+   "derniere_periode_panel": {
+    "USA": "2026Q2",
+    "GBR": "2026Q2",
+    "ITA": "2026Q2",
+    "BRA": "2026Q2",
+    "ESP": "2026Q2",
+    "KOR": "2024Q4",
+    "MEX": "2026Q2",
+    "TUR": "2026Q2",
+    "IDN": "2026Q2",
+    "NLD": "2026Q2",
+    "CHE": "2026Q2",
+    "IRL": "2026Q2",
+    "SWE": "2026Q2",
+    "AUT": "2025Q4",
+    "THA": "2026Q2",
+    "PHL": "2025Q3",
+    "COL": "2026Q2",
+    "BGD": "2026Q1",
+    "ZAF": "2026Q1",
+    "ROU": "2026Q2"
+   },
+   "points_max_une_entite": 126,
+   "C8_un_pays_octets": 28980
+  },
+  "DP.DOD.DSTC.CR.GG.Z1": {
+   "source": 20,
+   "nom_source": "Gross PSD, General Gov., Short-term, All instruments, Nominal Value, % of GDP",
+   "licence": "Creative Commons Attribution 4.0",
+   "licence_lue_sur": "https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt",
+   "route_metadonnees_serie": {
+    "http": 200,
+    "debut": "<?xml version=\"1.0\" encoding=\"utf-8\"?><wb:error xmlns:wb=\"http://www.worldbank.org\"><wb:message id=\"160\" key=\"Data not found.\">The provided parameter value is n"
+   },
+   "unite": null,
+   "periodicite": null,
+   "producteur": "Quarterly Public Sector Debt",
+   "note_source": "The source of non-seasonally adjusted Gross Domestic Product (GDP) data in national currency, at current prices, is the International Finance Statistics quarterly database of the IMF, annualized by the World Bank, unless otherwise specified.",
+   "source_mise_a_jour": "2026-11-13",
+   "publie_le": "2026-11-13",
+   "C1_licence": true,
+   "C2": {
+    "http": 200,
+    "pages": 1,
+    "total": 13482,
+    "lignes": 13482,
+    "octets": 3625974,
+    "tenu": true
+   },
+   "C3": {
+    "entites_inconnues": [],
+    "tenu": true
+   },
+   "C4": {
+    "periodes_hors_forme": [],
+    "periodes_futures": [],
+    "indicateur_different": [],
+    "tenu": true
+   },
+   "C5": {
+    "lignes_attendues": 4066,
+    "formes": {
+     "annees": {
+      "date": "2017:2027",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 13482,
+      "manquantes": 0,
+      "en_trop": 9416,
+      "exacte": false
+     },
+     "trimestres": {
+      "date": "2017Q1:2027Q4",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 4066,
+      "manquantes": 0,
+      "en_trop": 0,
+      "exacte": true
+     }
+    },
+    "forme_exacte": "trimestres",
+    "tenu": true
+   },
+   "C6": {
+    "panel_recents": 28,
+    "panel_absents": [
+     "ARE",
+     "ARG",
+     "CAN",
+     "CHN",
+     "IND",
+     "IRN",
+     "ISR",
+     "MYS",
+     "RUS",
+     "SAU",
+     "SGP",
+     "VNM"
+    ],
+    "tenu": true
+   },
+   "lignes_avec_valeur": 5147,
+   "pays_servis": 65,
+   "agregats_servis": [],
+   "premiere_periode": "1995Q1",
+   "derniere_periode": "2026Q2",
+   "derniere_periode_panel": {
+    "USA": "2026Q2",
+    "DEU": "2026Q2",
+    "JPN": "2026Q2",
+    "GBR": "2026Q2",
+    "FRA": "2026Q2",
+    "ITA": "2026Q2",
+    "BRA": "2023Q2",
+    "ESP": "2026Q2",
+    "KOR": "2024Q4",
+    "MEX": "2026Q2",
+    "AUS": "2026Q2",
+    "TUR": "2026Q2",
+    "IDN": "2026Q2",
+    "NLD": "2026Q2",
+    "CHE": "2026Q2",
+    "POL": "2026Q2",
+    "BEL": "2026Q2",
+    "IRL": "2026Q2",
+    "SWE": "2026Q2",
+    "ISR": "2015Q4",
+    "AUT": "2026Q2",
+    "THA": "2026Q2",
+    "NOR": "2026Q2",
+    "PHL": "2025Q3",
+    "DNK": "2026Q2",
+    "COL": "2026Q2",
+    "BGD": "2026Q1",
+    "ZAF": "2026Q1",
+    "ROU": "2026Q2"
+   },
+   "points_max_une_entite": 126,
+   "C8_un_pays_octets": 28980
+  },
+  "DT.DOD.DECT.CD.GG.AR.US": {
+   "source": 22,
+   "nom_source": "Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD",
+   "licence": "Creative Commons Attribution 4.0",
+   "licence_lue_sur": "https://datacatalog.worldbank.org/search/dataset/0037740/quarterly-external-debt-statistics-sdds",
+   "route_metadonnees_serie": {
+    "http": 200,
+    "debut": "<?xml version=\"1.0\" encoding=\"utf-8\"?><wb:error xmlns:wb=\"http://www.worldbank.org\"><wb:message id=\"160\" key=\"Data not found.\">The provided parameter value is n"
+   },
+   "unite": null,
+   "periodicite": null,
+   "producteur": "Quarterly External Debt Statistics SDDS",
+   "note_source": "",
+   "source_mise_a_jour": "2026-10-30",
+   "publie_le": "2026-10-30",
+   "C1_licence": true,
+   "C2": {
+    "http": 200,
+    "pages": 1,
+    "total": 14820,
+    "lignes": 14820,
+    "octets": 4041356,
+    "tenu": true
+   },
+   "C3": {
+    "entites_inconnues": [],
+    "tenu": true
+   },
+   "C4": {
+    "periodes_hors_forme": [],
+    "periodes_futures": [],
+    "indicateur_different": [],
+    "tenu": true
+   },
+   "C5": {
+    "lignes_attendues": 4940,
+    "formes": {
+     "annees": {
+      "date": "2017:2027",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 14820,
+      "manquantes": 0,
+      "en_trop": 9880,
+      "exacte": false
+     },
+     "trimestres": {
+      "date": "2017Q1:2027Q4",
+      "http": 200,
+      "erreur": null,
+      "lignes_recues": 4940,
+      "manquantes": 0,
+      "en_trop": 0,
+      "exacte": true
+     }
+    },
+    "forme_exacte": "trimestres",
+    "tenu": true
+   },
+   "C6": {
+    "panel_recents": 37,
+    "panel_absents": [
+     "ARE",
+     "IRN",
+     "VNM"
+    ],
+    "tenu": true
+   },
+   "lignes_avec_valeur": 9395,
+   "pays_servis": 128,
+   "agregats_servis": [
+    "EMU"
+   ],
+   "premiere_periode": "1998Q1",
+   "derniere_periode": "2026Q2",
+   "derniere_periode_panel": {
+    "USA": "2026Q2",
+    "CHN": "2025Q4",
+    "DEU": "2026Q2",
+    "JPN": "2026Q2",
+    "GBR": "2026Q2",
+    "IND": "2026Q2",
+    "FRA": "2026Q2",
+    "RUS": "2026Q2",
+    "ITA": "2026Q2",
+    "CAN": "2026Q2",
+    "BRA": "2026Q2",
+    "ESP": "2026Q2",
+    "KOR": "2026Q2",
+    "MEX": "2026Q2",
+    "AUS": "2026Q2",
+    "TUR": "2026Q2",
+    "IDN": "2026Q2",
+    "NLD": "2026Q2",
+    "SAU": "2026Q2",
+    "CHE": "2026Q2",
+    "POL": "2026Q2",
+    "BEL": "2026Q2",
+    "ARG": "2026Q2",
+    "IRL": "2026Q2",
+    "SWE": "2026Q2",
+    "ISR": "2026Q2",
+    "SGP": "2026Q2",
+    "AUT": "2026Q2",
+    "THA": "2026Q2",
+    "NOR": "2026Q2",
+    "PHL": "2026Q2",
+    "MYS": "2026Q2",
+    "DNK": "2026Q2",
+    "COL": "2025Q4",
+    "BGD": "2026Q2",
+    "ZAF": "2026Q2",
+    "ROU": "2026Q2"
+   },
+   "points_max_une_entite": 114,
+   "C8_un_pays_octets": 26220
+  }
+ },
+ "C7": {
+  "DP.DOD.DECX.CR.GG.Z1": {
+   "paires": 3723,
+   "au_dessus_de_la_brute": 0,
+   "exemples_au_dessus": [],
+   "negatifs": 0,
+   "exemples_negatifs": [],
+   "part_mediane_de_la_brute": 0.398,
+   "tenu": true
+  },
+  "DP.DOD.DECF.CR.GG.Z1": {
+   "paires": 3150,
+   "au_dessus_de_la_brute": 0,
+   "exemples_au_dessus": [],
+   "negatifs": 0,
+   "exemples_negatifs": [],
+   "part_mediane_de_la_brute": 0.19,
+   "tenu": true
+  },
+  "DP.DOD.DSTC.CR.GG.Z1": {
+   "paires": 5133,
+   "au_dessus_de_la_brute": 0,
+   "exemples_au_dessus": [],
+   "negatifs": 0,
+   "exemples_negatifs": [],
+   "part_mediane_de_la_brute": 0.155,
+   "tenu": true
+  }
+ },
+ "C8": {
+  "un_pays_cinq_series_octets": 142140,
+  "comparaison_dix_entites_octets": 289800,
+  "plafond_octets": 204800,
+  "tenu_un_pays": true,
+  "tenu_comparaison": false
+ },
+ "exemple_FRA": {
+  "DP.DOD.DECT.CR.GG.Z1": [
+   "2026Q2",
+   127.549079266486
+  ],
+  "DP.DOD.DECX.CR.GG.Z1": null,
+  "DP.DOD.DECF.CR.GG.Z1": null,
+  "DP.DOD.DSTC.CR.GG.Z1": [
+   "2026Q2",
+   20.2068842528912
+  ],
+  "DT.DOD.DECT.CD.GG.AR.US": [
+   "2026Q2",
+   2150813959905.6
+  ]
+ }
+}

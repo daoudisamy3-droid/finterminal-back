@@ -753,7 +753,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.source_calls` | `docs/phase0/d310-echecs-sources.md` |
 | `app.services.texte_libre` | — |
-| `app.services.wdi` | `docs/phase0/etats-reserves-bm.md` |
+| `app.services.wdi` | `docs/phase0/etats-dette-detaillee-bm.md`, `docs/phase0/etats-reserves-bm.md` |
 | `app.services.xbrl_pit` | `docs/phase0/r121-pit-companyfacts.md` |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |
 

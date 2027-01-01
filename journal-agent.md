@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~01:50 Paris — pilote local (Sonnet) : F191 passe LIVRÉ, PR back #1577
+
+- **Entrée** : ni `PAUSE` ni verrou ; front#365 (F191) fusionnée à 00:02 UTC ; `#1516` sans réponse neuve sur l'horizon, le nombre de lignes et les neuf cases.
+- **Fait** : ligne F191 `LIVRÉ` (`front#365`) dans la file et `etat-chantiers.json` (669/708 lots) ; matrice des routes rejouée (gel, couverture du front sur `3382bcf`, décisions) : 10 routes sans écran, 0 à trancher, `mcp_et_front` 155 → 156.
+- **Vérifié** : `test_matrice_routes` + `test_etat_chantiers` 20/20 ; CI de #1577 verte (pytest, état). Fusion laissée au pilote.
+- **Au prochain réveil** : F192 (front, fiche d'un indice) ou D311-3 (`pypdf`) selon l'alternance : la dernière livrée est une ligne front, donc D311-3 (back).
+
 ## 2027-01-01 ~01:10 Paris — pilote local (Opus) : F191, ratios des filtres charia MSCI et S&P sous la carte halal, PR front #365
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1576 fusionnée à 23:01 UTC), `#1516` sans réponse neuve. Dernière livrée D311-2 (back) → ligne front : F191.

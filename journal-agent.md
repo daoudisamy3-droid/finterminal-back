@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~08:00 Paris — pilote local (Opus) : D310-2a, les compteurs des sources gardés chaque heure, PR back #1580
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F192 (front) → ligne back. R85 (clé sur Railway), R119-3 (opération Railway), D296-a2 (après le 03/01) non prenables ici → D310-2.
+- **Découpée** : la « semaine de D310-1 » demandée ne peut pas exister, le compteur repart de zéro à chaque fusion (MCP `health` à 05:35 UTC : `since` 02:47). D310-2a garde les comptes ; D310-2b (seuil d'échec) après le 09/01.
+- **Fait** : table `source_call_hours`, écrite par le service API à chaque heure pleine et à l'arrêt (aucun service Railway), 24 lignes par fenêtre, âge dans `freshness` (1 j, mode `in_process`), lu par `check_schedules`.
+- **Vérifié** : 15 tests neufs (dont l'arrêt du vrai `app.main`) ; suite complète 14 347 verts, 2 rouges du lot corrigés, 1 rouge du venv du poste (Starlette 0.46) ; CI de `#1580` verte. Non fusionnée (pilote).
+- **Vu en passant** : `multpl` 4 échecs sur 4 depuis 02:47 UTC (`ConnectError`), `eia` 1 sur 8.
+- **Au prochain réveil** : après déploiement, relire `health` (`source_call_hours` à `age_days: 0`) ; ligne front suivante (F193 attend R119-3).
+
 ## 2027-01-01 ~03:35 Paris — pilote local (Sonnet) : F192 passe LIVRÉ, PR back #1579
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1516` sans réponse neuve. `front#366` (F192) fusionnée à 02:11 UTC ; `front#367` ouverte à 02:24, arbre identique à `main` : doublon vide, à fermer sans fusion.

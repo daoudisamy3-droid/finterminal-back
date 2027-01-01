@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~09:30 Paris — pilote local (Opus) : D304 fermée, le stress historique rend sa connexion, PR back #1581
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1516` déjà traité. Dernière livrée back (D310-2a) → ligne front, mais F193 attend R119-3 (`universe_returns` relu au MCP : 503 `entrepot_absent`). R85, R119-3, D285-b, D262-b, D302-2 : Railway, hors de ce mode.
+- **« Reste à faire »** : les 20 feuilles P1-P3 de la copie commitée relues contre la file, toutes livrées ou déjà en ligne `BLOQUÉ` : rien à ajouter sans inventer.
+- **Pris** : D304, dernier point resté « non mesuré faute de doublure ». La doublure existe depuis D90-2 (`test_risk_session_check.py`).
+- **Mesuré** : `/portfolio/stress/historical` 20 appels réseau sur 20 avec la connexion tenue → 0 sur 20 après `release_session`, empreinte identique sur les 9 routes du banc, garde rouge sans le correctif.
+- **PR** : `#1581` (correctif + file, D304 `LIVRÉ`, dettes ouvertes 25 → 24). Non fusionnée (pilote).
+- **Au prochain réveil** : D296-a2 après le 03/01, D299-2b après le passage du 03/01 05:30 UTC, D310-2b après le 09/01 ; sinon une dette ouverte mesurable au MCP (D301 attend une décision, ne pas la finir seule).
+
 ## 2027-01-01 ~08:00 Paris — pilote local (Opus) : D310-2a, les compteurs des sources gardés chaque heure, PR back #1580
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` sans réponse neuve. Dernière livrée F192 (front) → ligne back. R85 (clé sur Railway), R119-3 (opération Railway), D296-a2 (après le 03/01) non prenables ici → D310-2.

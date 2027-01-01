@@ -1,0 +1,304 @@
+{
+  "mesure_le": "2027-01-01T21:34:57+00:00",
+  "listing": "https://marketdata.iex.io/equities/pcaps/index.html?embed=1",
+  "seances": {
+    "nombre": 5,
+    "premiere": "2026-12-23",
+    "derniere": "2026-12-30",
+    "liste": [
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ]
+  },
+  "par_flux": {
+    "TOPS": {
+      "fichiers": 5,
+      "octets_min": 4509394223,
+      "octets_max": 8065445839,
+      "octets_total": 33204920380
+    },
+    "DEEP": {
+      "fichiers": 5,
+      "octets_min": 4448791174,
+      "octets_max": 8088691910,
+      "octets_total": 32947724922
+    },
+    "DPLC": {
+      "fichiers": 5,
+      "octets_min": 5228779765,
+      "octets_max": 9568627371,
+      "octets_total": 38757637450
+    },
+    "DPLS": {
+      "fichiers": 5,
+      "octets_min": 4538400332,
+      "octets_max": 8149352128,
+      "octets_total": 33531020057
+    }
+  },
+  "fichiers": [
+    {
+      "date": "2026-12-30",
+      "fichier": "20261230_IEXTP1_DEEP1.0.pcap.gz",
+      "chemin": "2026/12/20261230_IEXTP1_DEEP1.0.pcap.gz",
+      "flux": "DEEP",
+      "octets_listing": 8088691910,
+      "controle": {
+        "octets_head": 8088691910,
+        "statut_head": 200,
+        "statut_get_partiel": 200,
+        "accept_ranges": "bytes",
+        "octets_lus": 65536,
+        "gzip": true,
+        "ecart_listing_head": 0.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "fichier": "20261230_IEXTP1_DPLC1.0.pcap.gz",
+      "chemin": "2026/12/20261230_IEXTP1_DPLC1.0.pcap.gz",
+      "flux": "DPLC",
+      "octets_listing": 9568627371,
+      "controle": {
+        "octets_head": 9568627371,
+        "statut_head": 200,
+        "statut_get_partiel": 200,
+        "accept_ranges": "bytes",
+        "octets_lus": 65536,
+        "gzip": true,
+        "ecart_listing_head": 0.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "fichier": "20261230_IEXTP1_DPLS1.0.pcap.gz",
+      "chemin": "2026/12/20261230_IEXTP1_DPLS1.0.pcap.gz",
+      "flux": "DPLS",
+      "octets_listing": 8149352128,
+      "controle": {
+        "octets_head": 8149352128,
+        "statut_head": 200,
+        "statut_get_partiel": 200,
+        "accept_ranges": "bytes",
+        "octets_lus": 65536,
+        "gzip": true,
+        "ecart_listing_head": 0.0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "fichier": "20261230_IEXTP1_TOPS1.6.pcap.gz",
+      "chemin": "2026/12/20261230_IEXTP1_TOPS1.6.pcap.gz",
+      "flux": "TOPS",
+      "octets_listing": 8065445839,
+      "controle": {
+        "octets_head": 8065445839,
+        "statut_head": 200,
+        "statut_get_partiel": 200,
+        "accept_ranges": "bytes",
+        "octets_lus": 65536,
+        "gzip": true,
+        "ecart_listing_head": 0.0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "fichier": "20261229_IEXTP1_DEEP1.0.pcap.gz",
+      "chemin": "2026/12/20261229_IEXTP1_DEEP1.0.pcap.gz",
+      "flux": "DEEP",
+      "octets_listing": 6818177232,
+      "controle": null
+    },
+    {
+      "date": "2026-12-29",
+      "fichier": "20261229_IEXTP1_DPLC1.0.pcap.gz",
+      "chemin": "2026/12/20261229_IEXTP1_DPLC1.0.pcap.gz",
+      "flux": "DPLC",
+      "octets_listing": 7998694993,
+      "controle": null
+    },
+    {
+      "date": "2026-12-29",
+      "fichier": "20261229_IEXTP1_DPLS1.0.pcap.gz",
+      "chemin": "2026/12/20261229_IEXTP1_DPLS1.0.pcap.gz",
+      "flux": "DPLS",
+      "octets_listing": 7003574857,
+      "controle": null
+    },
+    {
+      "date": "2026-12-29",
+      "fichier": "20261229_IEXTP1_TOPS1.6.pcap.gz",
+      "chemin": "2026/12/20261229_IEXTP1_TOPS1.6.pcap.gz",
+      "flux": "TOPS",
+      "octets_listing": 6872480924,
+      "controle": null
+    },
+    {
+      "date": "2026-12-28",
+      "fichier": "20261228_IEXTP1_DEEP1.0.pcap.gz",
+      "chemin": "2026/12/20261228_IEXTP1_DEEP1.0.pcap.gz",
+      "flux": "DEEP",
+      "octets_listing": 6202853720,
+      "controle": null
+    },
+    {
+      "date": "2026-12-28",
+      "fichier": "20261228_IEXTP1_DPLC1.0.pcap.gz",
+      "chemin": "2026/12/20261228_IEXTP1_DPLC1.0.pcap.gz",
+      "flux": "DPLC",
+      "octets_listing": 7274585573,
+      "controle": null
+    },
+    {
+      "date": "2026-12-28",
+      "fichier": "20261228_IEXTP1_DPLS1.0.pcap.gz",
+      "chemin": "2026/12/20261228_IEXTP1_DPLS1.0.pcap.gz",
+      "flux": "DPLS",
+      "octets_listing": 6357238878,
+      "controle": null
+    },
+    {
+      "date": "2026-12-28",
+      "fichier": "20261228_IEXTP1_TOPS1.6.pcap.gz",
+      "chemin": "2026/12/20261228_IEXTP1_TOPS1.6.pcap.gz",
+      "flux": "TOPS",
+      "octets_listing": 6277116962,
+      "controle": null
+    },
+    {
+      "date": "2026-12-24",
+      "fichier": "20261224_IEXTP1_DEEP1.0.pcap.gz",
+      "chemin": "2026/12/20261224_IEXTP1_DEEP1.0.pcap.gz",
+      "flux": "DEEP",
+      "octets_listing": 4448791174,
+      "controle": null
+    },
+    {
+      "date": "2026-12-24",
+      "fichier": "20261224_IEXTP1_DPLC1.0.pcap.gz",
+      "chemin": "2026/12/20261224_IEXTP1_DPLC1.0.pcap.gz",
+      "flux": "DPLC",
+      "octets_listing": 5228779765,
+      "controle": null
+    },
+    {
+      "date": "2026-12-24",
+      "fichier": "20261224_IEXTP1_DPLS1.0.pcap.gz",
+      "chemin": "2026/12/20261224_IEXTP1_DPLS1.0.pcap.gz",
+      "flux": "DPLS",
+      "octets_listing": 4538400332,
+      "controle": null
+    },
+    {
+      "date": "2026-12-24",
+      "fichier": "20261224_IEXTP1_TOPS1.6.pcap.gz",
+      "chemin": "2026/12/20261224_IEXTP1_TOPS1.6.pcap.gz",
+      "flux": "TOPS",
+      "octets_listing": 4509394223,
+      "controle": null
+    },
+    {
+      "date": "2026-12-23",
+      "fichier": "20261223_IEXTP1_DEEP1.0.pcap.gz",
+      "chemin": "2026/12/20261223_IEXTP1_DEEP1.0.pcap.gz",
+      "flux": "DEEP",
+      "octets_listing": 7389210886,
+      "controle": null
+    },
+    {
+      "date": "2026-12-23",
+      "fichier": "20261223_IEXTP1_DPLC1.0.pcap.gz",
+      "chemin": "2026/12/20261223_IEXTP1_DPLC1.0.pcap.gz",
+      "flux": "DPLC",
+      "octets_listing": 8686949748,
+      "controle": null
+    },
+    {
+      "date": "2026-12-23",
+      "fichier": "20261223_IEXTP1_DPLS1.0.pcap.gz",
+      "chemin": "2026/12/20261223_IEXTP1_DPLS1.0.pcap.gz",
+      "flux": "DPLS",
+      "octets_listing": 7482453862,
+      "controle": null
+    },
+    {
+      "date": "2026-12-23",
+      "fichier": "20261223_IEXTP1_TOPS1.6.pcap.gz",
+      "chemin": "2026/12/20261223_IEXTP1_TOPS1.6.pcap.gz",
+      "flux": "TOPS",
+      "octets_listing": 7480482432,
+      "controle": null
+    }
+  ],
+  "conditions": {
+    "url": "https://www.iex.io/legal/hist-data-terms",
+    "clauses": 10,
+    "clauses_texte": [
+      "01 If you distribute, sell, lease, furnish, or otherwise permit or provide access to Investors’ Exchange LLC (“IEX”) historical data, you must cite IEX as the source with the following text and link: “Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the IEX Historical Data Terms of Use.”",
+      "02 You will not engage in the operation of any illegal business use or permit anyone else to use IEX historical data, or any part thereof, for any illegal purpose or violation of any IEX or SEC rule or regulation.",
+      "03 As between IEX and you, IEX has the exclusive proprietary rights in and to the IEX historical data. The IEX historical data, including without limitation any and all intellectual property rights inherent therein or appurtenant thereto, shall, as between IEX and you, be and remain the sole and exclusive property of IEX.",
+      "04 IEX, its officers, directors, shareholders, employees, agents, and consultants shall not be liable to you or to any other person for any inaccurate or incomplete IEX historical data, any delays, interruptions, errors, or omissions in the furnishing thereof, or any direct, indirect, or consequential damages arising from or occasioned by said inaccuracies, delays, interruptions, errors, or omissions. You understand and agree that the terms of this provision reflect a reasonable allocation of risk and limitation of liability.",
+      "05 You acknowledge that the IEX historical data and all materials related to the IEX historical data, are being provided “as is.” You expressly acknowledge that IEX does not make any representations or warranties with respect to the IEX historical data, express or implied, including, without limitation, any implied warranties or any warranties of merchantability, quality, or fitness for a particular purpose.",
+      "06 Neither IEX nor its affiliates shall have any liability for any damages, whether direct or indirect, whether lost profits, indirect, special, or consequential damages of you or any other person seeking relief through you relating to the accuracy of or delays or omissions in any IEX historical data, even if they have been advised of the possibility of such damages. In no event will the liability of IEX or its affiliates to you or any other person seeking relief through you pursuant to any cause of action, whether in contract, tort, or otherwise, exceed the fee paid by you or any other person seeking relief through you, as applicable.",
+      "07 You agree to indemnify and hold harmless IEX, its owners, subsidiaries, affiliates, officers, directors, employees, agents, and any related persons from any and all claims or losses imposed on, incurred by, or asserted as a result of or relating to: (a) any noncompliance by you with the terms and conditions hereof; and (b) any third-party actions related to your receipt and use of IEX historical data.",
+      "08 IEX reserves all rights to the securities information contained in the IEX historical data. You understand and acknowledge that such securities information does not reflect trading activity on markets other than IEX, and is intended to provide you with a reference point only, rather than as a basis for making trading decisions. IEX does not guarantee such information nor shall be liable for any loss due either to its negligence or to any cause, absent its fraud or willful misconduct.",
+      "09 IEX does not make any guarantees, representations, or warranties as to, and shall have no liability for, the timeliness, truthfulness, sequence, quality, completeness, accuracy, validity, or freedom from interruption of any information or data on the IEX Website. Certain aggregate volume data may not reflect data from all Members. The content on the IEX Website is not to be construed as investment advice or a recommendation or offer to buy or sell or the solicitation of a security.",
+      "10 By viewing or using this data or information in any manner, you understand and acknowledge that such information does not reflect trading activity on markets other than IEX, as applicable, and is intended to provide you with a reference point only, rather than as a basis for making trading decisions."
+    ],
+    "clauses_interdisant_copie_ou_usage": [],
+    "citation_obligatoire": "01 If you distribute, sell, lease, furnish, or otherwise permit or provide access to Investors’ Exchange LLC (“IEX”) historical data, you must cite IEX as the source with the following text and link: “Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the IEX Historical Data Terms of Use.”"
+  },
+  "lecteurs": [
+    {
+      "nom": "iex_parser",
+      "depot": "rob-blackbourn/iex_parser",
+      "etoiles": 31,
+      "licence": "Apache-2.0",
+      "archive": false,
+      "branche": "master",
+      "dernier_commit": "2022-01-22T09:01:03Z",
+      "homonymes": [
+        "mafuba8/iex_parser"
+      ]
+    },
+    {
+      "nom": "iex-cppparser",
+      "depot": null,
+      "note": "aucun dépôt de ce nom exact trouvé par la recherche GitHub"
+    },
+    {
+      "nom": "go-iex",
+      "depot": "timpalpant/go-iex",
+      "etoiles": 93,
+      "licence": "LGPL-3.0",
+      "archive": false,
+      "branche": "master",
+      "dernier_commit": "2019-01-19T16:55:55Z",
+      "homonymes": [
+        "jonwho/go-iex",
+        "crystalmanner/go-iex",
+        "andocmdo/go-iex"
+      ]
+    },
+    {
+      "nom": "iextrading4j-hist",
+      "depot": "WojciechZankowski/iextrading4j-hist",
+      "etoiles": 24,
+      "licence": "Apache-2.0",
+      "archive": false,
+      "branche": "master",
+      "dernier_commit": "2027-01-01T15:16:52Z",
+      "homonymes": []
+    }
+  ],
+  "criteres": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+  },
+  "verdict": "trop lourde pour Railway",
+  "raison": "20261230_IEXTP1_DPLC1.0.pcap.gz pèse 9568627371 octets compressés, plafond fixé d'avance 1073741824"
+}

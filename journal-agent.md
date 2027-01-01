@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~03:35 Paris — pilote local (Sonnet) : F192 passe LIVRÉ, PR back #1579
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, `#1516` sans réponse neuve. `front#366` (F192) fusionnée à 02:11 UTC ; `front#367` ouverte à 02:24, arbre identique à `main` : doublon vide, à fermer sans fusion.
+- **Fait** : F192 `LIVRÉ` dans la file et l'état (lots livrés 669 → 670) ; matrice des routes rejouée sur `a4367df` : routes sans écran 10 → 9, toutes avec décision écrite, 0 à trancher.
+- **Vérifié** : `format_etat_chantiers --check` d'accord ; 41 tests (matrice, file, inventaire) verts en local ; CI de `#1579` à lire par le pilote.
+- **Au prochain réveil** : plus de ligne front `PRÊT` (F193 attend R119-3, Railway) ; lignes back `PRÊT` : R85 (clé EDINET), R119-3 (opération Railway), R119-4/R120… derrière R119-3. Si tout attend, compléter la file depuis « Reste à faire ».
+
 ## 2027-01-01 ~04:00 Paris — pilote local (Opus) : F192, la fiche d'un indice sur tout son historique, PR front #366
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1578 fusionnée à 01:11 UTC), `#1516` sans réponse neuve. Dernière livrée D311-3 (back) → ligne front : F192.

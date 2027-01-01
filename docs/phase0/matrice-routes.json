@@ -1,23 +1,23 @@
 {
   "_provenance": {
     "script": "scripts/measure_matrice_routes.py --matrice",
-    "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
+    "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
     "front_gel": {
       "script": "scripts/measure-route-coverage.mjs",
       "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-      "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
-      "front_files_parsed": 758
+      "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
+      "front_files_parsed": 762
     }
   },
   "comptes": {
     "routes_api": 182,
     "outils_mcp": 163,
     "front_seul": 16,
-    "mcp_et_front": 155,
-    "mcp_seul": 9,
+    "mcp_et_front": 156,
+    "mcp_seul": 8,
     "orpheline": 2,
-    "sans_ecran": 11,
-    "sans_ecran_avec_decision_ecrite": 11,
+    "sans_ecran": 10,
+    "sans_ecran_avec_decision_ecrite": 10,
     "sans_ecran_a_trancher": 0,
     "outils_sans_chemin_propre": [
       "tickers_batch"
@@ -3139,14 +3139,18 @@
       "method": "GET",
       "path": "/api/v1/ticker/{symbol}/shariah-ratios",
       "module": "app.routes.shariah_ratios",
-      "classe": "mcp_seul",
+      "classe": "mcp_et_front",
       "outils_mcp": [
         "ticker_shariah_ratios"
       ],
-      "front_status": "absent",
-      "front_pages": [],
-      "front_api_functions": [],
-      "decision_ecrite_front": "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict."
+      "front_status": "reached_by_page",
+      "front_pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "front_api_functions": [
+        "fetchTickerData"
+      ],
+      "decision_ecrite_front": null
     },
     {
       "method": "GET",

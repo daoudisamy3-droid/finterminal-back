@@ -538,7 +538,8 @@ def test_snapshot_missing_a_contract_by_failure_is_kept_a_minute(refusal, ttl):
         app=SimpleNamespace(state=SimpleNamespace(cache=cache, yfinance=_Yahoo()))
     )
     _run(_resolve_snapshot(request, "commodities", "snap", "none"))
-    assert cache.ttls == [ttl]
+    # La clé fraîche d'abord (le TTL testé ici), puis la dernière copie (24 h).
+    assert cache.ttls == [ttl, 24 * 3600]
 
 
 def test_non_future_carries_no_contract(monkeypatch):

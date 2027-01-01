@@ -1,0 +1,2165 @@
+{
+ "read_at": "2027-01-01T11:28:02+00:00",
+ "regles": {
+  "une_requete_par_flux_panel_dans_la_cle": true,
+  "aucune_cle_aucun_compte": true,
+  "recent": "2023 a 2026",
+  "classement": "utilisable >= 30/40, partielle 15-29, insuffisante < 15"
+ },
+ "requetes": [
+  {
+   "quoi": "liste des pays BM",
+   "http": 200,
+   "pays_reels": 217
+  },
+  {
+   "quoi": "PIB de tous les pays",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 3691263,
+   "lastupdated": "2026-12-16",
+   "lignes": 17556,
+   "lignes_value_nulle": 2770
+  },
+  {
+   "quoi": "FMI WEO, six grandeurs",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/<panel>.GGR_NGDP+GGX_NGDP+GGXCNL_NGDP+GGXONLB_NGDP+GGXWDG_NGDP+GGXWDN_NGDP.A",
+   "http": 200,
+   "octets": 774935,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "series": 228,
+   "observations": 9433
+  },
+  {
+   "quoi": "FMI GFS COFOG, dix fonctions",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/<panel>.S13.G2MF.GF01_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T.POGDP_PT.A",
+   "http": 200,
+   "octets": 3484089,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "series": 400,
+   "observations": 7700
+  },
+  {
+   "quoi": "FMI dette historique (HPD)",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/<panel>.G63G_S13_POFYGDP.A",
+   "http": 200,
+   "octets": 274246,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "series": 40,
+   "observations": 3670
+  },
+  {
+   "quoi": "FMI Global Debt Database",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,GDD/<panel>.FL_S13_POGDP_PT+FL_S1311MIXED_POGDP_PT.A",
+   "http": 200,
+   "octets": 544486,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "series": 80,
+   "observations": 3809
+  },
+  {
+   "quoi": "FMI liquidité internationale",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/<panel>.RGV_REVS+RGOLDMV_REVS+TRGMV_REVS..A",
+   "http": 200,
+   "octets": 825568,
+   "type": "application/vnd.sdmx.structurespecificdata+xml;version=2.1",
+   "series": 160,
+   "observations": 11048
+  },
+  {
+   "quoi": "BM GC.DOD.TOTL.GD.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 597550,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 2079
+  },
+  {
+   "quoi": "BM GC.XPN.INTP.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/GC.XPN.INTP.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 576831,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 1164
+  },
+  {
+   "quoi": "BM DT.DOD.DECT.CD",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DT.DOD.DECT.CD?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 603014,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 1883
+  },
+  {
+   "quoi": "BM DP.DOD.DECT.CR.GG.Z1",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DP.DOD.DECT.CR.GG.Z1?format=json&per_page=20000&date=1800:2030&source=20",
+   "http": 200,
+   "octets": 1214494,
+   "lastupdated": "2026-11-13",
+   "lignes": 4410,
+   "lignes_value_nulle": 1668
+  },
+  {
+   "quoi": "BM DP.DOD.DECX.CR.GG.Z1",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DP.DOD.DECX.CR.GG.Z1?format=json&per_page=20000&date=1800:2030&source=20",
+   "http": 200,
+   "octets": 1292575,
+   "lastupdated": "2026-11-13",
+   "lignes": 4410,
+   "lignes_value_nulle": 2643
+  },
+  {
+   "quoi": "BM DP.DOD.DECF.CR.GG.Z1",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DP.DOD.DECF.CR.GG.Z1?format=json&per_page=20000&date=1800:2030&source=20",
+   "http": 200,
+   "octets": 1278410,
+   "lastupdated": "2026-11-13",
+   "lignes": 4410,
+   "lignes_value_nulle": 3013
+  },
+  {
+   "quoi": "BM DP.DOD.DSTC.CR.GG.Z1",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DP.DOD.DSTC.CR.GG.Z1?format=json&per_page=20000&date=1800:2030&source=20",
+   "http": 200,
+   "octets": 1194051,
+   "lastupdated": "2026-11-13",
+   "lignes": 4410,
+   "lignes_value_nulle": 1921
+  },
+  {
+   "quoi": "BM DT.DOD.DECT.CD.GG.AR.US",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/DT.DOD.DECT.CD.GG.AR.US?format=json&per_page=20000&date=1800:2030&source=22",
+   "http": 200,
+   "octets": 1153773,
+   "lastupdated": "2026-10-30",
+   "lignes": 4218,
+   "lignes_value_nulle": 843
+  },
+  {
+   "quoi": "BM FI.RES.TOTL.CD",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/FI.RES.TOTL.CD?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 615260,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 189
+  },
+  {
+   "quoi": "BM FI.RES.XGLD.CD",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/FI.RES.XGLD.CD?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 604277,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 189
+  },
+  {
+   "quoi": "BM FI.RES.TOTL.MO",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/FI.RES.TOTL.MO?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 589162,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 794
+  },
+  {
+   "quoi": "BM NY.GDP.TOTL.RT.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/NY.GDP.TOTL.RT.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 612962,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 672
+  },
+  {
+   "quoi": "BM NY.GDP.PETR.RT.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/NY.GDP.PETR.RT.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 557882,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 684
+  },
+  {
+   "quoi": "BM ER.H2O.INTR.PC",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/ER.H2O.INTR.PC?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 675405,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 192
+  },
+  {
+   "quoi": "BM ER.H2O.FWST.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/ER.H2O.FWST.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 733906,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 1046
+  },
+  {
+   "quoi": "BM AG.LND.ARBL.ZS",
+   "url": "https://api.worldbank.org/v2/country/<panel>/indicator/AG.LND.ARBL.ZS?format=json&per_page=20000&date=1800:2030",
+   "http": 200,
+   "octets": 577676,
+   "lastupdated": "2026-12-16",
+   "lignes": 2640,
+   "lignes_value_nulle": 150
+  },
+  {
+   "quoi": "BRI WS_TC (fichier complet)",
+   "url": "https://data.bis.org/static/bulk/WS_TC_csv_col.zip",
+   "plafond_octets": 52428800,
+   "http": 200,
+   "type": "application/zip",
+   "taille_annoncee": 682694,
+   "octets_lus": 682694
+  },
+  {
+   "quoi": "EIA INTL (fichier complet)",
+   "url": "https://www.eia.gov/opendata/bulk/INTL.zip",
+   "plafond_octets": 52428800,
+   "http": 200,
+   "type": "application/x-zip-compressed",
+   "taille_annoncee": 16709498,
+   "octets_lus": 16709498
+  }
+ ],
+ "panel": {
+  "annee_pib": 2025,
+  "pays": [
+   {
+    "iso3": "USA",
+    "nom": "United States",
+    "pib_usd": 30769700000000
+   },
+   {
+    "iso3": "CHN",
+    "nom": "China",
+    "pib_usd": 19498039388042.6
+   },
+   {
+    "iso3": "DEU",
+    "nom": "Germany",
+    "pib_usd": 5118495916654.89
+   },
+   {
+    "iso3": "JPN",
+    "nom": "Japan",
+    "pib_usd": 4435162999976.94
+   },
+   {
+    "iso3": "GBR",
+    "nom": "United Kingdom",
+    "pib_usd": 4008819486936.78
+   },
+   {
+    "iso3": "IND",
+    "nom": "India",
+    "pib_usd": 3908963178796.46
+   },
+   {
+    "iso3": "FRA",
+    "nom": "France",
+    "pib_usd": 3379842729586.78
+   },
+   {
+    "iso3": "RUS",
+    "nom": "Russian Federation",
+    "pib_usd": 2561310169359.34
+   },
+   {
+    "iso3": "ITA",
+    "nom": "Italy",
+    "pib_usd": 2559414630840.19
+   },
+   {
+    "iso3": "CAN",
+    "nom": "Canada",
+    "pib_usd": 2321181506741.59
+   },
+   {
+    "iso3": "BRA",
+    "nom": "Brazil",
+    "pib_usd": 2279920092492.13
+   },
+   {
+    "iso3": "ESP",
+    "nom": "Spain",
+    "pib_usd": 1909685061758.43
+   },
+   {
+    "iso3": "KOR",
+    "nom": "Korea, Rep.",
+    "pib_usd": 1881747723984.24
+   },
+   {
+    "iso3": "MEX",
+    "nom": "Mexico",
+    "pib_usd": 1835039399229.88
+   },
+   {
+    "iso3": "AUS",
+    "nom": "Australia",
+    "pib_usd": 1804898443663.63
+   },
+   {
+    "iso3": "TUR",
+    "nom": "Turkiye",
+    "pib_usd": 1602859554620.12
+   },
+   {
+    "iso3": "IDN",
+    "nom": "Indonesia",
+    "pib_usd": 1445642584144.51
+   },
+   {
+    "iso3": "NLD",
+    "nom": "Netherlands",
+    "pib_usd": 1322734530824.7
+   },
+   {
+    "iso3": "SAU",
+    "nom": "Saudi Arabia",
+    "pib_usd": 1273554666666.67
+   },
+   {
+    "iso3": "CHE",
+    "nom": "Switzerland",
+    "pib_usd": 1043529899250.92
+   },
+   {
+    "iso3": "POL",
+    "nom": "Poland",
+    "pib_usd": 1041178199053.41
+   },
+   {
+    "iso3": "BEL",
+    "nom": "Belgium",
+    "pib_usd": 725466462859.646
+   },
+   {
+    "iso3": "ARG",
+    "nom": "Argentina",
+    "pib_usd": 685206867644.208
+   },
+   {
+    "iso3": "IRL",
+    "nom": "Ireland",
+    "pib_usd": 680748080792.328
+   },
+   {
+    "iso3": "SWE",
+    "nom": "Sweden",
+    "pib_usd": 676540484618.291
+   },
+   {
+    "iso3": "ISR",
+    "nom": "Israel",
+    "pib_usd": 616594871568.678
+   },
+   {
+    "iso3": "ARE",
+    "nom": "United Arab Emirates",
+    "pib_usd": 614398363861.427
+   },
+   {
+    "iso3": "SGP",
+    "nom": "Singapore",
+    "pib_usd": 603869516998.738
+   },
+   {
+    "iso3": "AUT",
+    "nom": "Austria",
+    "pib_usd": 585552838971.49
+   },
+   {
+    "iso3": "THA",
+    "nom": "Thailand",
+    "pib_usd": 576949980155.284
+   },
+   {
+    "iso3": "NOR",
+    "nom": "Norway",
+    "pib_usd": 530755719438.879
+   },
+   {
+    "iso3": "VNM",
+    "nom": "Viet Nam",
+    "pib_usd": 514697215171.937
+   },
+   {
+    "iso3": "PHL",
+    "nom": "Philippines",
+    "pib_usd": 487086127339.286
+   },
+   {
+    "iso3": "MYS",
+    "nom": "Malaysia",
+    "pib_usd": 472730756806.516
+   },
+   {
+    "iso3": "DNK",
+    "nom": "Denmark",
+    "pib_usd": 470948359667.358
+   },
+   {
+    "iso3": "COL",
+    "nom": "Colombia",
+    "pib_usd": 457095462916.268
+   },
+   {
+    "iso3": "BGD",
+    "nom": "Bangladesh",
+    "pib_usd": 456319229255.578
+   },
+   {
+    "iso3": "ZAF",
+    "nom": "South Africa",
+    "pib_usd": 449658292723.544
+   },
+   {
+    "iso3": "IRN",
+    "nom": "Iran, Islamic Rep.",
+    "pib_usd": 443227989277.014
+   },
+   {
+    "iso3": "ROU",
+    "nom": "Romania",
+    "pib_usd": 431700170005.307
+   }
+  ]
+ },
+ "controles": {
+  "bm_pib_france_1960": {
+   "attendu": 61959085885.34,
+   "lu": 61959085885.3427
+  },
+  "fmi_weo_dette_france_1980": {
+   "attendu": 21.300088,
+   "lu": 21.300088
+  }
+ },
+ "weo_attributs_serie": [
+  "COUNTRY",
+  "COUNTRY_UPDATE_DATE",
+  "DECIMALS_DISPLAYED",
+  "FREQUENCY",
+  "INDICATOR",
+  "OVERLAP",
+  "SCALE"
+ ],
+ "cofog_somme_contre_weo": {
+  "annee": 2022,
+  "pays_communs": 27,
+  "ecart_absolu_median_pts": 0.35,
+  "ecart_absolu_max_pts": 8.97,
+  "pays_ecart_max": "ZAF",
+  "ecarts_pts": {
+   "AUS": -0.09,
+   "AUT": -0.01,
+   "BEL": -0.04,
+   "BRA": -0.0,
+   "CAN": -3.33,
+   "CHE": 0.06,
+   "CHN": -1.95,
+   "DEU": 0.24,
+   "DNK": 0.0,
+   "ESP": -0.72,
+   "FRA": -0.02,
+   "GBR": 2.46,
+   "IDN": 0.11,
+   "IRL": 0.15,
+   "ISR": -0.35,
+   "ITA": -0.0,
+   "JPN": 2.44,
+   "NLD": -0.03,
+   "NOR": 1.9,
+   "POL": 0.0,
+   "ROU": 2.86,
+   "SGP": 4.66,
+   "SWE": 1.02,
+   "THA": -0.35,
+   "TUR": 4.48,
+   "USA": 1.6,
+   "ZAF": 8.97
+  }
+ },
+ "or": {
+  "echelle_note": "valeurs servies en unites (onces, DTS) malgre SCALE=6",
+  "prix_implicite_dts_par_once_2025": {
+   "USA": 3189.33,
+   "CHN": 3189.33,
+   "DEU": 3189.33,
+   "JPN": 3189.33,
+   "GBR": 3189.33,
+   "IND": 3189.33,
+   "FRA": 3189.33,
+   "ITA": 3189.33,
+   "BRA": 3189.33,
+   "ESP": 3189.33,
+   "KOR": 3189.33,
+   "MEX": 3189.33,
+   "AUS": 3189.33,
+   "TUR": 3189.33,
+   "IDN": 3189.33,
+   "NLD": 3189.33,
+   "SAU": 3189.33,
+   "CHE": 3189.33,
+   "POL": 3189.33,
+   "BEL": 3189.33,
+   "ARG": 3189.33,
+   "IRL": 3189.33,
+   "SWE": 3189.33,
+   "ARE": 3189.33,
+   "SGP": 3189.33,
+   "AUT": 3189.33,
+   "THA": 3189.33,
+   "PHL": 3189.33,
+   "MYS": 3189.33,
+   "DNK": 3189.33,
+   "COL": 3189.33,
+   "BGD": 3189.33,
+   "ZAF": 3189.33,
+   "ROU": 3189.33
+  },
+  "prix_median": 3189.33,
+  "prix_min_max": [
+   3189.33,
+   3189.33
+  ],
+  "tonnes_derniere_annee": {
+   "ARE": {
+    "annee": 2025,
+    "tonnes": 74.5
+   },
+   "ARG": {
+    "annee": 2025,
+    "tonnes": 61.7
+   },
+   "AUS": {
+    "annee": 2025,
+    "tonnes": 74.9
+   },
+   "AUT": {
+    "annee": 2025,
+    "tonnes": 280.0
+   },
+   "BEL": {
+    "annee": 2025,
+    "tonnes": 227.4
+   },
+   "BGD": {
+    "annee": 2025,
+    "tonnes": 14.3
+   },
+   "BRA": {
+    "annee": 2025,
+    "tonnes": 172.4
+   },
+   "CAN": {
+    "annee": 2025,
+    "tonnes": 0.0
+   },
+   "CHE": {
+    "annee": 2025,
+    "tonnes": 1039.9
+   },
+   "CHN": {
+    "annee": 2025,
+    "tonnes": 2306.3
+   },
+   "COL": {
+    "annee": 2025,
+    "tonnes": 4.7
+   },
+   "DEU": {
+    "annee": 2025,
+    "tonnes": 3350.3
+   },
+   "DNK": {
+    "annee": 2025,
+    "tonnes": 66.5
+   },
+   "ESP": {
+    "annee": 2025,
+    "tonnes": 281.6
+   },
+   "FRA": {
+    "annee": 2025,
+    "tonnes": 2437.0
+   },
+   "GBR": {
+    "annee": 2025,
+    "tonnes": 310.3
+   },
+   "IDN": {
+    "annee": 2025,
+    "tonnes": 85.5
+   },
+   "IND": {
+    "annee": 2025,
+    "tonnes": 880.3
+   },
+   "IRL": {
+    "annee": 2025,
+    "tonnes": 12.0
+   },
+   "IRN": {
+    "annee": 1995,
+    "tonnes": 150.6
+   },
+   "ISR": {
+    "annee": 2018,
+    "tonnes": 0.0
+   },
+   "ITA": {
+    "annee": 2025,
+    "tonnes": 2451.9
+   },
+   "JPN": {
+    "annee": 2025,
+    "tonnes": 846.0
+   },
+   "KOR": {
+    "annee": 2025,
+    "tonnes": 104.4
+   },
+   "MEX": {
+    "annee": 2025,
+    "tonnes": 120.1
+   },
+   "MYS": {
+    "annee": 2025,
+    "tonnes": 38.9
+   },
+   "NLD": {
+    "annee": 2025,
+    "tonnes": 612.5
+   },
+   "NOR": {
+    "annee": 2025,
+    "tonnes": 0.0
+   },
+   "PHL": {
+    "annee": 2025,
+    "tonnes": 133.0
+   },
+   "POL": {
+    "annee": 2025,
+    "tonnes": 550.2
+   },
+   "ROU": {
+    "annee": 2025,
+    "tonnes": 103.6
+   },
+   "RUS": {
+    "annee": 2024,
+    "tonnes": 2332.8
+   },
+   "SAU": {
+    "annee": 2025,
+    "tonnes": 323.1
+   },
+   "SGP": {
+    "annee": 2025,
+    "tonnes": 193.6
+   },
+   "SWE": {
+    "annee": 2025,
+    "tonnes": 125.7
+   },
+   "THA": {
+    "annee": 2025,
+    "tonnes": 234.5
+   },
+   "TUR": {
+    "annee": 2025,
+    "tonnes": 811.4
+   },
+   "USA": {
+    "annee": 2025,
+    "tonnes": 8133.5
+   },
+   "VNM": {
+    "annee": 2019,
+    "tonnes": 0.0
+   },
+   "ZAF": {
+    "annee": 2025,
+    "tonnes": 125.5
+   }
+  }
+ },
+ "bri_valorisations_vues": [
+  "M",
+  "N"
+ ],
+ "ecarts_dette_brute": {
+  "weo_contre_gdd": {
+   "annee": 2023,
+   "pays_communs": 33,
+   "ecart_absolu_median_pts": 0.7,
+   "ecart_absolu_max_pts": 19.89,
+   "pays_ecart_max": "JPN",
+   "ecarts_pts": {
+    "ARE": -0.53,
+    "AUS": 0.44,
+    "AUT": -0.63,
+    "BEL": -0.58,
+    "BRA": 0.0,
+    "CAN": -2.64,
+    "CHE": 1.47,
+    "CHN": 2.07,
+    "COL": -0.09,
+    "DEU": -1.05,
+    "DNK": -0.55,
+    "ESP": 0.14,
+    "FRA": -0.27,
+    "GBR": -2.03,
+    "IDN": 0.0,
+    "IND": 3.52,
+    "IRL": -1.18,
+    "ISR": 0.45,
+    "ITA": -0.7,
+    "JPN": -19.89,
+    "KOR": -0.13,
+    "MYS": -0.09,
+    "NLD": 0.75,
+    "NOR": -1.77,
+    "PHL": 0.0,
+    "POL": -0.2,
+    "ROU": 3.72,
+    "RUS": -4.3,
+    "SWE": 0.78,
+    "THA": 7.61,
+    "TUR": -1.01,
+    "USA": 1.05,
+    "VNM": -0.14
+   }
+  },
+  "weo_contre_qpsd": {
+   "annee": 2023,
+   "pays_communs": 28,
+   "ecart_absolu_median_pts": 7.37,
+   "ecart_absolu_max_pts": 51.78,
+   "pays_ecart_max": "GBR",
+   "ecarts_pts": {
+    "AUS": -22.89,
+    "AUT": -8.12,
+    "BEL": -6.73,
+    "BRA": 12.7,
+    "CAN": -10.66,
+    "CHE": 0.73,
+    "COL": -1.06,
+    "DEU": -0.01,
+    "DNK": -7.95,
+    "ESP": -8.94,
+    "FRA": -10.1,
+    "GBR": -51.78,
+    "IDN": 0.97,
+    "IRL": -5.48,
+    "ITA": -0.01,
+    "JPN": -1.09,
+    "KOR": -0.0,
+    "MEX": 10.85,
+    "NLD": -6.18,
+    "NOR": -6.14,
+    "PHL": 40.26,
+    "POL": -14.19,
+    "ROU": -7.82,
+    "SWE": -21.39,
+    "THA": 5.63,
+    "TUR": -5.39,
+    "USA": -17.08,
+    "ZAF": -6.91
+   }
+  },
+  "weo_contre_bri": {
+   "annee": 2023,
+   "pays_communs": 33,
+   "ecart_absolu_median_pts": 0.25,
+   "ecart_absolu_max_pts": 15.85,
+   "pays_ecart_max": "CHE",
+   "ecarts_pts": {
+    "ARG": -6.83,
+    "AUS": -0.68,
+    "AUT": 0.07,
+    "BEL": -0.06,
+    "BRA": 0.0,
+    "CAN": 12.17,
+    "CHE": 15.85,
+    "CHN": -0.02,
+    "COL": -3.74,
+    "DEU": 0.02,
+    "DNK": 0.04,
+    "ESP": -0.12,
+    "FRA": 0.11,
+    "GBR": 0.03,
+    "IDN": 0.0,
+    "IND": -0.55,
+    "IRL": 0.1,
+    "ISR": 0.62,
+    "ITA": 0.04,
+    "JPN": 10.08,
+    "MEX": 12.95,
+    "MYS": 5.36,
+    "NLD": -0.05,
+    "NOR": -0.26,
+    "POL": -0.08,
+    "RUS": -1.51,
+    "SAU": -0.02,
+    "SGP": 2.71,
+    "SWE": -0.06,
+    "THA": 8.14,
+    "TUR": -0.25,
+    "USA": 7.85,
+    "ZAF": -0.98
+   }
+  }
+ },
+ "reserves_prouvees": {
+  "eia_api": "cle obligatoire (403 API_KEY_MISSING sans cle, app/config.py) : compte par e-mail, non cree",
+  "fichier_decompresse": {
+   "nom": "INTL.txt",
+   "octets": 99563011
+  },
+  "series_de_reserves_par_produit": {
+   "Coal reserves": 230
+  },
+  "charbon_valeurs_repetees_3_ans": [
+   "ARE",
+   "ARG",
+   "AUS",
+   "AUT",
+   "BEL",
+   "BGD",
+   "BRA",
+   "CAN",
+   "CHE",
+   "CHN",
+   "COL",
+   "DEU",
+   "DNK",
+   "ESP",
+   "FRA",
+   "GBR",
+   "IDN",
+   "IND",
+   "IRL",
+   "IRN",
+   "ISR",
+   "ITA",
+   "JPN",
+   "KOR",
+   "MEX",
+   "MYS",
+   "NLD",
+   "NOR",
+   "PHL",
+   "POL",
+   "ROU",
+   "RUS",
+   "SAU",
+   "SGP",
+   "SWE",
+   "THA",
+   "TUR",
+   "USA",
+   "VNM",
+   "ZAF"
+  ],
+  "charbon_constant_depuis": {
+   "ITA": 2014,
+   "JPN": 2009,
+   "KOR": 2010,
+   "MEX": 2022,
+   "MYS": 2018,
+   "IDN": 2022,
+   "IND": 2022,
+   "IRL": 2014,
+   "IRN": 2009,
+   "ISR": 2008,
+   "DNK": 2008,
+   "ESP": 2008,
+   "FRA": 2014,
+   "GBR": 2018,
+   "CHE": 2008,
+   "CHN": 2022,
+   "COL": 2018,
+   "AUT": 2008,
+   "BEL": 2014,
+   "BGD": 2014,
+   "DEU": 2022,
+   "ARE": 2008,
+   "ARG": 2014,
+   "AUS": 2022,
+   "BRA": 2008,
+   "CAN": 2008,
+   "NLD": 2014,
+   "NOR": 2018,
+   "PHL": 2018,
+   "POL": 2022,
+   "ROU": 2009,
+   "RUS": 2018,
+   "SWE": 2014,
+   "USA": 2022,
+   "VNM": 2022,
+   "ZAF": 2018,
+   "SAU": 2008,
+   "SGP": 2008,
+   "THA": 2009,
+   "TUR": 2022
+  },
+  "charbon_constant_depuis_median": 2014
+ },
+ "valeurs_repetees_3_ans": {
+  "NY.GDP.TOTL.RT.ZS": [],
+  "ER.H2O.INTR.PC": [],
+  "AG.LND.ARBL.ZS": [
+   "BRA",
+   "IRN",
+   "PHL",
+   "RUS",
+   "ZAF"
+  ]
+ },
+ "grandeurs": [
+  {
+   "famille": "F1",
+   "code": "GGR_NGDP",
+   "libelle": "recettes des administrations, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1989,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 40
+  },
+  {
+   "famille": "F1",
+   "code": "GGX_NGDP",
+   "libelle": "dépenses des administrations, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1990,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 40
+  },
+  {
+   "famille": "F1",
+   "code": "GGXCNL_NGDP",
+   "libelle": "solde total, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1990,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 40
+  },
+  {
+   "famille": "F1",
+   "code": "GGXONLB_NGDP",
+   "libelle": "solde primaire, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 39,
+   "pays_avec_valeur": 39,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1990,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "SGP"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 39
+  },
+  {
+   "famille": "F1",
+   "code": "GGXWDG_NGDP",
+   "libelle": "dette brute, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1993,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 40
+  },
+  {
+   "famille": "F1",
+   "code": "GGXWDN_NGDP",
+   "libelle": "dette nette, % du PIB (WEO)",
+   "source": "FMI WEO",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 29,
+   "pays_avec_valeur": 29,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1980,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "CHN",
+    "IND",
+    "RUS",
+    "ARG",
+    "ARE",
+    "SGP",
+    "THA",
+    "VNM",
+    "PHL",
+    "MYS",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 29
+  },
+  {
+   "famille": "F2",
+   "code": "GF01_T",
+   "libelle": "dépenses : services généraux, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF02_T",
+   "libelle": "dépenses : défense, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF03_T",
+   "libelle": "dépenses : ordre public, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF04_T",
+   "libelle": "dépenses : affaires économiques, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF05_T",
+   "libelle": "dépenses : environnement, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF06_T",
+   "libelle": "dépenses : logement, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF07_T",
+   "libelle": "dépenses : santé, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF08_T",
+   "libelle": "dépenses : loisirs, culture, culte, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF09_T",
+   "libelle": "dépenses : éducation, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F2",
+   "code": "GF10_T",
+   "libelle": "dépenses : protection sociale, % du PIB (GFS COFOG)",
+   "source": "FMI GFS",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 27,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1995,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "IND",
+    "MEX",
+    "SAU",
+    "ARG",
+    "VNM",
+    "PHL",
+    "MYS",
+    "COL",
+    "BGD"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "KOR": 2010,
+    "AUS": 2022,
+    "IRN": 2009
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F3",
+   "code": "G63G_S13_POFYGDP",
+   "libelle": "dette brute, % du PIB (HPD)",
+   "source": "FMI HPD",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 0,
+   "pays_avec_valeur": 40,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1800,
+   "annee_debut_mediane": 1914,
+   "derniere_annee_max": 2015,
+   "derniere_annee_mediane": 2015,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "USA": 2015,
+    "CHN": 2015,
+    "DEU": 2015,
+    "JPN": 2015,
+    "GBR": 2015,
+    "IND": 2015,
+    "FRA": 2015,
+    "RUS": 2015,
+    "ITA": 2015,
+    "CAN": 2015,
+    "BRA": 2015,
+    "ESP": 2015,
+    "KOR": 2015,
+    "MEX": 2015,
+    "AUS": 2015,
+    "TUR": 2015,
+    "IDN": 2015,
+    "NLD": 2015,
+    "SAU": 2015,
+    "CHE": 2015,
+    "POL": 2015,
+    "BEL": 2015,
+    "ARG": 2015,
+    "IRL": 2015,
+    "SWE": 2015,
+    "ISR": 2015,
+    "ARE": 2015,
+    "SGP": 2015,
+    "AUT": 2015,
+    "THA": 2015,
+    "NOR": 2015,
+    "VNM": 2015,
+    "PHL": 2015,
+    "MYS": 2015,
+    "DNK": 2015,
+    "COL": 2015,
+    "BGD": 2015,
+    "ZAF": 2015,
+    "IRN": 2015,
+    "ROU": 2015
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F3",
+   "code": "FL_S13_POGDP_PT",
+   "libelle": "dette des administrations publiques, % du PIB (GDD)",
+   "source": "FMI GDD",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 33,
+   "pays_avec_valeur": 33,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1950,
+   "annee_debut_mediane": 1980,
+   "derniere_annee_max": 2024,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "MEX",
+    "SAU",
+    "ARG",
+    "SGP",
+    "BGD",
+    "ZAF",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F3",
+   "code": "FL_S1311MIXED_POGDP_PT",
+   "libelle": "dette de l'administration centrale, % du PIB (GDD)",
+   "source": "FMI GDD",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 34,
+   "pays_avec_valeur": 36,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1950,
+   "annee_debut_mediane": 1950,
+   "derniere_annee_max": 2024,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "CHN",
+    "NLD",
+    "ARE",
+    "PHL"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2020,
+    "VNM": 2021
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "RGV_REVS",
+   "libelle": "or des réserves, volume en millions d'onces fines (IL)",
+   "source": "FMI IL",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 37,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1950,
+   "annee_debut_mediane": 1950,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "ISR": 2018,
+    "VNM": 2019,
+    "IRN": 1995
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "RGOLDMV_REVS",
+   "libelle": "or des réserves, valeur de marché en DTS (IL)",
+   "source": "FMI IL",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 37,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1950,
+   "annee_debut_mediane": 1950,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "ISR": 2018,
+    "VNM": 2019,
+    "IRN": 1995
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "TRGMV_REVS",
+   "libelle": "réserves totales or compris, valeur de marché (IL)",
+   "source": "FMI IL",
+   "format": "XML SDMX 2.1",
+   "pays_recents": 39,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1950,
+   "annee_debut_mediane": 1950,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "IRN": 1982
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "GC.DOD.TOTL.GD.ZS",
+   "libelle": "dette de l'administration centrale, % du PIB (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 15,
+   "pays_avec_valeur": 28,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1970,
+   "annee_debut_mediane": 1990,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [
+    "CHN",
+    "JPN",
+    "FRA",
+    "SAU",
+    "BEL",
+    "ARG",
+    "IRL",
+    "SWE",
+    "AUT",
+    "VNM",
+    "IRN",
+    "ROU"
+   ],
+   "pays_valeur_ancienne": {
+    "DEU": 1990,
+    "IND": 2018,
+    "ITA": 1992,
+    "AUS": 2022,
+    "IDN": 2009,
+    "NLD": 1994,
+    "POL": 1994,
+    "ISR": 1999,
+    "ARE": 2013,
+    "NOR": 1994,
+    "PHL": 2014,
+    "DNK": 1994,
+    "BGD": 2003
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "GC.XPN.INTP.ZS",
+   "libelle": "charge d'intérêts, % des dépenses (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 25,
+   "pays_avec_valeur": 37,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1972,
+   "annee_debut_mediane": 1972,
+   "derniere_annee_max": 2023,
+   "derniere_annee_mediane": 2023,
+   "pays_sans_valeur": [
+    "CHN",
+    "JPN",
+    "VNM"
+   ],
+   "pays_valeur_ancienne": {
+    "DEU": 2022,
+    "IND": 2022,
+    "RUS": 2020,
+    "AUS": 2022,
+    "IDN": 2009,
+    "BEL": 2022,
+    "IRL": 2022,
+    "SWE": 2022,
+    "BGD": 2021,
+    "ZAF": 2022,
+    "IRN": 2009,
+    "ROU": 2022
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DT.DOD.DECT.CD",
+   "libelle": "dette extérieure, pays à revenu faible et moyen (IDS)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 14,
+   "pays_avec_valeur": 15,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1970,
+   "annee_debut_mediane": 1970,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [
+    "USA",
+    "DEU",
+    "JPN",
+    "GBR",
+    "FRA",
+    "ITA",
+    "CAN",
+    "ESP",
+    "KOR",
+    "AUS",
+    "NLD",
+    "SAU",
+    "CHE",
+    "POL",
+    "BEL",
+    "IRL",
+    "SWE",
+    "ISR",
+    "ARE",
+    "SGP",
+    "AUT",
+    "NOR",
+    "MYS",
+    "DNK",
+    "ROU"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2022
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DP.DOD.DECT.CR.GG.Z1",
+   "libelle": "dette brute des administrations, % du PIB (QPSD)",
+   "source": "Banque mondiale (source 20)",
+   "format": "JSON",
+   "pays_recents": 29,
+   "pays_avec_valeur": 31,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1995,
+   "annee_debut_mediane": 2000,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "CHN",
+    "IND",
+    "SAU",
+    "ARG",
+    "ARE",
+    "SGP",
+    "VNM",
+    "MYS",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {
+    "RUS": 2008,
+    "ISR": 2015
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DP.DOD.DECX.CR.GG.Z1",
+   "libelle": "dette détenue par des non-résidents, % du PIB (QPSD)",
+   "source": "Banque mondiale (source 20)",
+   "format": "JSON",
+   "pays_recents": 22,
+   "pays_avec_valeur": 22,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1995,
+   "annee_debut_mediane": 2002,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "CHN",
+    "DEU",
+    "IND",
+    "FRA",
+    "RUS",
+    "SAU",
+    "POL",
+    "BEL",
+    "ARG",
+    "ISR",
+    "ARE",
+    "SGP",
+    "NOR",
+    "VNM",
+    "MYS",
+    "DNK",
+    "COL",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DP.DOD.DECF.CR.GG.Z1",
+   "libelle": "dette en devises étrangères, % du PIB (QPSD)",
+   "source": "Banque mondiale (source 20)",
+   "format": "JSON",
+   "pays_recents": 20,
+   "pays_avec_valeur": 20,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1995,
+   "annee_debut_mediane": 2009,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "CHN",
+    "DEU",
+    "JPN",
+    "IND",
+    "FRA",
+    "RUS",
+    "CAN",
+    "AUS",
+    "SAU",
+    "POL",
+    "BEL",
+    "ARG",
+    "ISR",
+    "ARE",
+    "SGP",
+    "NOR",
+    "VNM",
+    "MYS",
+    "DNK",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DP.DOD.DSTC.CR.GG.Z1",
+   "libelle": "dette à court terme, % du PIB (QPSD)",
+   "source": "Banque mondiale (source 20)",
+   "format": "JSON",
+   "pays_recents": 28,
+   "pays_avec_valeur": 29,
+   "classement": "partielle",
+   "plus_ancienne_annee": 1995,
+   "annee_debut_mediane": 2000,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "CHN",
+    "IND",
+    "RUS",
+    "CAN",
+    "SAU",
+    "ARG",
+    "ARE",
+    "SGP",
+    "VNM",
+    "MYS",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {
+    "ISR": 2015
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "DT.DOD.DECT.CD.GG.AR.US",
+   "libelle": "dette extérieure des administrations, USD (QEDS)",
+   "source": "Banque mondiale (source 22)",
+   "format": "JSON",
+   "pays_recents": 37,
+   "pays_avec_valeur": 37,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1998,
+   "annee_debut_mediane": 2003,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "ARE",
+    "VNM",
+    "IRN"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "FI.RES.TOTL.CD",
+   "libelle": "réserves totales or compris, USD (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 39,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1960,
+   "annee_debut_mediane": 1960,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "IRN": 1982
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "FI.RES.XGLD.CD",
+   "libelle": "réserves hors or, USD (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 39,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1960,
+   "annee_debut_mediane": 1960,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "IRN": 1982
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F5",
+   "code": "FI.RES.TOTL.MO",
+   "libelle": "réserves en mois d'importations (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 39,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1960,
+   "annee_debut_mediane": 1975,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "IRN": 1982
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "NY.GDP.TOTL.RT.ZS",
+   "libelle": "rentes des ressources naturelles, % du PIB (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 0,
+   "pays_avec_valeur": 40,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1970,
+   "annee_debut_mediane": 1970,
+   "derniere_annee_max": 2021,
+   "derniere_annee_mediane": 2021,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "USA": 2021,
+    "CHN": 2021,
+    "DEU": 2021,
+    "JPN": 2021,
+    "GBR": 2021,
+    "IND": 2021,
+    "FRA": 2021,
+    "RUS": 2021,
+    "ITA": 2021,
+    "CAN": 2021,
+    "BRA": 2021,
+    "ESP": 2021,
+    "KOR": 2021,
+    "MEX": 2021,
+    "AUS": 2021,
+    "TUR": 2021,
+    "IDN": 2021,
+    "NLD": 2021,
+    "SAU": 2021,
+    "CHE": 2021,
+    "POL": 2021,
+    "BEL": 2021,
+    "ARG": 2021,
+    "IRL": 2021,
+    "SWE": 2021,
+    "ISR": 2021,
+    "ARE": 2021,
+    "SGP": 2021,
+    "AUT": 2021,
+    "THA": 2021,
+    "NOR": 2021,
+    "VNM": 2021,
+    "PHL": 2021,
+    "MYS": 2021,
+    "DNK": 2021,
+    "COL": 2021,
+    "BGD": 2021,
+    "ZAF": 2021,
+    "IRN": 2021,
+    "ROU": 2021
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "NY.GDP.PETR.RT.ZS",
+   "libelle": "rentes pétrolières, % du PIB (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 0,
+   "pays_avec_valeur": 40,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1970,
+   "annee_debut_mediane": 1970,
+   "derniere_annee_max": 2021,
+   "derniere_annee_mediane": 2021,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "USA": 2021,
+    "CHN": 2021,
+    "DEU": 2021,
+    "JPN": 2021,
+    "GBR": 2021,
+    "IND": 2021,
+    "FRA": 2021,
+    "RUS": 2021,
+    "ITA": 2021,
+    "CAN": 2021,
+    "BRA": 2021,
+    "ESP": 2021,
+    "KOR": 2021,
+    "MEX": 2021,
+    "AUS": 2021,
+    "TUR": 2021,
+    "IDN": 2021,
+    "NLD": 2021,
+    "SAU": 2021,
+    "CHE": 2021,
+    "POL": 2021,
+    "BEL": 2021,
+    "ARG": 2021,
+    "IRL": 2021,
+    "SWE": 2021,
+    "ISR": 2021,
+    "ARE": 2021,
+    "SGP": 2021,
+    "AUT": 2021,
+    "THA": 2021,
+    "NOR": 2021,
+    "VNM": 2021,
+    "PHL": 2021,
+    "MYS": 2021,
+    "DNK": 2021,
+    "COL": 2021,
+    "BGD": 2021,
+    "ZAF": 2021,
+    "IRN": 2021,
+    "ROU": 2021
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "ER.H2O.INTR.PC",
+   "libelle": "eau douce renouvelable par habitant, m³ (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 0,
+   "pays_avec_valeur": 40,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1961,
+   "annee_debut_mediane": 1961,
+   "derniere_annee_max": 2022,
+   "derniere_annee_mediane": 2022,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "USA": 2022,
+    "CHN": 2022,
+    "DEU": 2022,
+    "JPN": 2022,
+    "GBR": 2022,
+    "IND": 2022,
+    "FRA": 2022,
+    "RUS": 2022,
+    "ITA": 2022,
+    "CAN": 2022,
+    "BRA": 2022,
+    "ESP": 2022,
+    "KOR": 2022,
+    "MEX": 2022,
+    "AUS": 2022,
+    "TUR": 2022,
+    "IDN": 2022,
+    "NLD": 2022,
+    "SAU": 2022,
+    "CHE": 2022,
+    "POL": 2022,
+    "BEL": 2022,
+    "ARG": 2022,
+    "IRL": 2022,
+    "SWE": 2022,
+    "ISR": 2021,
+    "ARE": 2022,
+    "SGP": 2022,
+    "AUT": 2022,
+    "THA": 2022,
+    "NOR": 2022,
+    "VNM": 2022,
+    "PHL": 2022,
+    "MYS": 2022,
+    "DNK": 2022,
+    "COL": 2022,
+    "BGD": 2022,
+    "ZAF": 2022,
+    "IRN": 2022,
+    "ROU": 2022
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "ER.H2O.FWST.ZS",
+   "libelle": "stress hydrique, % des ressources (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 0,
+   "pays_avec_valeur": 40,
+   "classement": "insuffisante",
+   "plus_ancienne_annee": 1970,
+   "annee_debut_mediane": 1980,
+   "derniere_annee_max": 2022,
+   "derniere_annee_mediane": 2022,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {
+    "USA": 2022,
+    "CHN": 2022,
+    "DEU": 2022,
+    "JPN": 2022,
+    "GBR": 2022,
+    "IND": 2022,
+    "FRA": 2022,
+    "RUS": 2022,
+    "ITA": 2022,
+    "CAN": 2022,
+    "BRA": 2022,
+    "ESP": 2022,
+    "KOR": 2022,
+    "MEX": 2022,
+    "AUS": 2022,
+    "TUR": 2022,
+    "IDN": 2022,
+    "NLD": 2022,
+    "SAU": 2022,
+    "CHE": 2022,
+    "POL": 2022,
+    "BEL": 2022,
+    "ARG": 2022,
+    "IRL": 2022,
+    "SWE": 2022,
+    "ISR": 2021,
+    "ARE": 2022,
+    "SGP": 2022,
+    "AUT": 2022,
+    "THA": 2022,
+    "NOR": 2022,
+    "VNM": 2022,
+    "PHL": 2022,
+    "MYS": 2022,
+    "DNK": 2022,
+    "COL": 2022,
+    "BGD": 2022,
+    "ZAF": 2022,
+    "IRN": 2022,
+    "ROU": 2022
+   },
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "AG.LND.ARBL.ZS",
+   "libelle": "terres arables, % de la surface (WDI)",
+   "source": "Banque mondiale",
+   "format": "JSON",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1961,
+   "annee_debut_mediane": 1961,
+   "derniere_annee_max": 2024,
+   "derniere_annee_mediane": 2024,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F4",
+   "code": "WS_TC:G:A:770:N",
+   "libelle": "crédit aux administrations publiques, valeur nominale, % du PIB (BRI)",
+   "source": "BRI",
+   "format": "CSV en zip (fichier complet)",
+   "pays_recents": 33,
+   "pays_avec_valeur": 33,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 1947,
+   "annee_debut_mediane": 1996,
+   "derniere_annee_max": 2026,
+   "derniere_annee_mediane": 2026,
+   "pays_sans_valeur": [
+    "KOR",
+    "ARE",
+    "VNM",
+    "PHL",
+    "BGD",
+    "IRN",
+    "ROU"
+   ],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  },
+  {
+   "famille": "F6",
+   "code": "INTL.7-6-MST",
+   "libelle": "réserves de charbon, millions de tonnes courtes (EIA)",
+   "source": "EIA",
+   "format": "JSON par ligne en zip (fichier complet)",
+   "pays_recents": 40,
+   "pays_avec_valeur": 40,
+   "classement": "utilisable",
+   "plus_ancienne_annee": 2008,
+   "annee_debut_mediane": 2008,
+   "derniere_annee_max": 2025,
+   "derniere_annee_mediane": 2025,
+   "pays_sans_valeur": [],
+   "pays_valeur_ancienne": {},
+   "pays_avec_annees_au_dela_de_2026": 0
+  }
+ ]
+}

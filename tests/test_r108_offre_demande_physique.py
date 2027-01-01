@@ -143,8 +143,9 @@ def test_AUCUNE_des_huit_sources_n_est_encore_appelee_par_le_code() -> None:
     Le jour ou l'une sera branchee, ce test tombera -- et c'est voulu : il
     obligera a verifier qu'un limiteur propre l'accompagne.
     """
+    # `cpc.ncep.noaa.gov` en est sorti avec R151, qui l'a branche AVEC son
+    # limiteur propre : c'est le test suivant qui le tient desormais.
     hotes = [
-        "cpc.ncep.noaa.gov",
         "bulks-faostat.fao.org",
         "apps.fas.usda.gov",
         "api.fas.usda.gov",
@@ -158,6 +159,49 @@ def test_AUCUNE_des_huit_sources_n_est_encore_appelee_par_le_code() -> None:
             if hote in contenu:
                 trouves.append((chemin.name, hote))
     assert not trouves, f"une source mesuree est deja cablee sans limiteur : {trouves}"
+
+
+def test_la_NOAA_branchee_par_R151_l_est_avec_SON_limiteur() -> None:
+    """La promesse de R108 tenue : un limiteur par fournisseur, jamais celui d'un autre.
+
+    Le seul module qui nomme l'hote est `climat_oni.py` ; il construit
+    `NOAA_LIMITER` et l'attend avant chaque telechargement. Mesure par un
+    appel reel du client sur un transport simule, pas par une lecture du texte.
+    """
+    import asyncio
+
+    import httpx
+
+    from app.services import climat_oni
+
+    modules = sorted(
+        c.name for c in (RACINE / "app").rglob("*.py")
+        if "cpc.ncep.noaa.gov" in c.read_text(encoding="utf-8", errors="replace")
+    )
+    assert modules == ["climat_oni.py"]
+
+    class Compteur:
+        attentes = 0
+
+        async def acquire(self) -> None:
+            Compteur.attentes += 1
+
+    async def lire() -> None:
+        client = climat_oni.ClimatOniClient(
+            httpx.AsyncClient(transport=httpx.MockTransport(
+                lambda r: httpx.Response(200, text=" SEAS  YR   ANOM\n  DJF 1950 -1.19\n"))),
+            limiter=Compteur(),
+        )
+        for cle in climat_oni.INDICES:
+            await client.read(cle)
+
+    asyncio.run(lire())
+    assert Compteur.attentes == len(climat_oni.INDICES) == 2
+    # Par defaut, le limiteur PROPRE a la NOAA — pas celui de la BRI qui la precede.
+    from app.services.bis import BIS_LIMITER
+
+    defaut = climat_oni.ClimatOniClient(httpx.AsyncClient()).limiter
+    assert defaut is climat_oni.NOAA_LIMITER and defaut is not BIS_LIMITER
 
 
 def test_le_nom_de_client_est_GENERIQUE_et_ne_porte_aucune_adresse() -> None:

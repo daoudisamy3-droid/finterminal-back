@@ -31,6 +31,8 @@ from decimal import ROUND_FLOOR, Decimal
 
 import httpx
 
+from app.config import NOAA_RATE_BURST, NOAA_RATE_LIMIT_PER_SEC
+from app.services.rate_limiter import RateLimiter
 from app.services.source_calls import count_calls
 
 SOURCE = "noaa_cpc"
@@ -40,6 +42,9 @@ TIMEOUT_SECONDS = 60.0
 #: Plafond d'un fichier : 23 075 octets mesurés pour le plus gros, le
 #: 2027-01-01. Au-delà, le fichier n'est pas celui qu'on a mesuré.
 MAX_BYTES = 1024 * 1024
+
+#: Limiteur PROPRE à la NOAA, jamais celui de la BRI qui la précède dans le job.
+NOAA_LIMITER = RateLimiter(NOAA_RATE_LIMIT_PER_SEC, capacity=NOAA_RATE_BURST)
 
 SEASONS: tuple[str, ...] = (
     "DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ",
@@ -225,13 +230,15 @@ def last_month(row: Season) -> tuple[int, int]:
 class ClimatOniClient:
     """Un téléchargement par fichier et par passage. Aucune clé."""
 
-    def __init__(self, http: httpx.AsyncClient | None = None) -> None:
+    def __init__(self, http: httpx.AsyncClient | None = None, limiter: RateLimiter | None = None) -> None:
         self._own = http is None
         self._http = http or count_calls(httpx.AsyncClient(
             timeout=TIMEOUT_SECONDS,
             headers={"User-Agent": USER_AGENT},
             follow_redirects=True,
         ), "climat_oni")
+        # Injectable pour les tests ; en production tout le monde partage `NOAA_LIMITER`.
+        self.limiter = limiter or NOAA_LIMITER
 
     async def close(self) -> None:
         if self._own:
@@ -239,6 +246,7 @@ class ClimatOniClient:
 
     async def read(self, key: str) -> list[Season]:
         """Lève `httpx.HTTPError` (refus compris) ou `ClimatOniFormatError`."""
+        await self.limiter.acquire()
         response = await self._http.get(INDICES[key].url)
         response.raise_for_status()
         if len(response.content) > MAX_BYTES:

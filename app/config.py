@@ -1376,6 +1376,11 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 # même prudence que `BUNDESBANK_LIMITER`, un appel par seconde.
 BIS_RATE_LIMIT_PER_SEC: float = 1.0
 BIS_RATE_BURST: int = 3
+# NOAA, CPC (R151) : deux fichiers texte par jour (< 25 Ko chacun), seconde
+# étape du job `bis`. Aucun quota publié ni mesuré : même prudence que la BRI,
+# un appel par seconde ; limiteur PROPRE, exigé par la garde de R108.
+NOAA_RATE_LIMIT_PER_SEC: float = 1.0
+NOAA_RATE_BURST: int = 2
 
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.

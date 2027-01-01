@@ -5,7 +5,8 @@ requête (`docs/parallele/vague1/mesure-bis.md`) :
 
 - `WS_CBPOL` : taux directeurs de 49 zones, quotidiens depuis 1945 ;
 - `WS_TC` : crédit total — ici SEULEMENT le secteur privé non financier en %
-  du PIB, deux prêteurs (tous secteurs, banques) ;
+  du PIB, deux prêteurs (tous secteurs, banques), et les administrations
+  publiques en % du PIB, valeur nominale et valeur de marché (R149-4a) ;
 - `WS_CREDIT_GAP` : ratio crédit/PIB, sa tendance HP et l'écart, 44 zones.
 
 **Par les fichiers complets, pas par l'API SDMX.** Mesuré le 2026-12-28 :
@@ -262,25 +263,48 @@ def _quarter_points(row: list[str], cols: list[tuple[int, str, date]]) -> list[t
 #: % du PIB aux parités de pouvoir d'achat, publié en plus pour les 4 agrégats.
 _CREDIT_UNITS = {"770": "percent_of_gdp", "799": "percent_of_gdp_ppp"}
 _CREDIT_LENDERS = {"A": "credit_private_all_lenders", "B": "credit_private_banks"}
+#: Administrations publiques (G), tous prêteurs, % du PIB (770) : la BRI les
+#: publie en valeur NOMINALE (47 zones) et de MARCHÉ (32), deux grandeurs
+#: servies côte à côte. Mesuré le 2027-01-01 (R149-4a) : 19,5 pt d'écart au
+#: Japon ; le nominal recoupe la dette brute du WEO (France fin 2025 : 115,5
+#: contre 115,53). Dollars, monnaie locale et PPA des administrations : écartés.
+_GOVERNMENT_VALUATIONS = {"N": "credit_government_nominal", "M": "credit_government_market"}
+
+
+def _credit_measure(row: list[str], idx: dict[str, int]) -> tuple[str, str] | None:
+    """(mesure, unité) d'une ligne retenue, ou `None`."""
+    borrower = row[idx["TC_BORROWERS"]]
+    if borrower == "P":
+        unit = _CREDIT_UNITS.get(row[idx["UNIT_TYPE"]])
+        measure = _CREDIT_LENDERS.get(row[idx["TC_LENDERS"]])
+        if unit is None or measure is None:
+            return None
+        # Les agrégats publient les DEUX unités : la PPA garde sa mesure.
+        return measure + ("_ppp" if unit == "percent_of_gdp_ppp" else ""), unit
+    if borrower == "G" and row[idx["TC_LENDERS"]] == "A" and row[idx["UNIT_TYPE"]] == "770":
+        measure = _GOVERNMENT_VALUATIONS.get(row[idx["VALUATION"]])
+        return (measure, "percent_of_gdp") if measure else None
+    return None
 
 
 def parse_credit(content: bytes) -> list[Series]:
-    """`WS_TC` : crédit au secteur privé non financier en % du PIB, deux prêteurs."""
+    """`WS_TC` : crédit au secteur privé non financier (deux prêteurs) et aux
+    administrations publiques (deux valorisations), en % du PIB."""
     rows = _rows(content)
     header = list(next(rows))
     need = ("FREQ", "BORROWERS_CTY", "Borrowers' country", "TC_BORROWERS", "TC_LENDERS",
-            "UNIT_TYPE", "TC_ADJUST", "Series")
+            "VALUATION", "UNIT_TYPE", "TC_ADJUST", "Series")
     _require(header, need, DATASET_CREDIT)
     idx = {name: i for i, name in enumerate(header)}
     cols = _quarter_cols(header)
     out: list[Series] = []
     for row in rows:
-        if not row or row[idx["TC_BORROWERS"]] != "P":
+        if not row:
             continue
-        unit = _CREDIT_UNITS.get(row[idx["UNIT_TYPE"]])
-        measure = _CREDIT_LENDERS.get(row[idx["TC_LENDERS"]])
-        if unit is None or measure is None:
+        kept = _credit_measure(row, idx)
+        if kept is None:
             continue
+        measure, unit = kept
         points = _quarter_points(row, cols)
         if not points:
             continue
@@ -290,8 +314,7 @@ def parse_credit(content: bytes) -> list[Series]:
                 series_key=row[idx["Series"]],
                 ref_area=row[idx["BORROWERS_CTY"]],
                 ref_area_name=row[idx["Borrowers' country"]],
-                # Les agrégats publient les DEUX unités : la PPA garde sa mesure.
-                measure=measure + ("_ppp" if unit == "percent_of_gdp_ppp" else ""),
+                measure=measure,
                 frequency="quarterly",
                 unit=unit,
                 title=(row[idx["TITLE_TS"]].strip() or None) if "TITLE_TS" in idx else None,

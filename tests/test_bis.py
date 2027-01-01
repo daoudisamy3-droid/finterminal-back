@@ -102,6 +102,26 @@ def test_credit_keeps_private_sector_in_percent_of_GDP_only():
     assert agg["credit_private_all_lenders_ppp"] == "percent_of_gdp_ppp"
 
 
+def test_credit_keeps_GOVERNMENT_at_nominal_AND_market_value_side_by_side():
+    """R149-4a : les lignes `G` ajoutées à l'extrait sont celles de l'archive
+    du 2026-12-22, relue le 2027-01-01. La France nominale fin 2025 (115,5)
+    recoupe la dette brute du WEO (115,53) : `etats-credit-administrations.md`."""
+    series = _by_key(bis.parse_credit(_bulk("WS_TC").content))
+    fr_n, fr_m = series["Q:FR:G:A:N:770:A"], series["Q:FR:G:A:M:770:A"]
+    assert (fr_n.measure, fr_m.measure) == ("credit_government_nominal", "credit_government_market")
+    assert fr_n.unit == fr_m.unit == "percent_of_gdp"
+    assert ("2025-Q4", date(2025, 12, 31), 115.5) in fr_n.points
+    assert fr_n.points[-1][2] == 118.9 and fr_m.points[-1][2] == 111.0
+    # Le Japon : 19,5 points entre les deux valorisations, le plus grand écart mesuré.
+    assert round(series["Q:JP:G:A:N:770:A"].points[-1][2] - series["Q:JP:G:A:M:770:A"].points[-1][2], 1) == 19.5
+    # La Chine n'est publiée qu'en nominal : rien n'est fabriqué pour le marché.
+    assert "Q:CN:G:A:N:770:A" in series and "Q:CN:G:A:M:770:A" not in series
+    # Dollars et PPA des administrations : écartés (C1).
+    assert "Q:FR:G:A:N:USD:A" not in series and "Q:5R:G:A:N:799:A" not in series
+    # Le privé ne change ni de clé ni de mesure.
+    assert series["Q:FR:P:A:M:770:A"].measure == "credit_private_all_lenders"
+
+
 def test_credit_gap_serves_ratio_trend_and_gap_as_published():
     series = bis.parse_credit_gap(_bulk("WS_CREDIT_GAP").content)
     gaps = {s.ref_area: s for s in series if s.measure == "credit_to_gdp_gap"}
@@ -161,7 +181,8 @@ def test_a_second_run_on_the_same_file_writes_NOTHING_new(monkeypatch):
     factory = _factory()
     assert _run(factory, _fetch(), monkeypatch) == job.EXIT_OK
     observations, series = _count(factory, BisObservation), _count(factory, BisSeries)
-    assert series == 6 + 10 + 9 and observations > 0
+    # 10 séries privées + 5 des administrations (FR et JP en deux valorisations, CN en nominal).
+    assert series == 6 + 15 + 9 and observations > 0
     assert _run(factory, _fetch(), monkeypatch) == job.EXIT_OK
     assert (_count(factory, BisObservation), _count(factory, BisSeries)) == (observations, series)
 
@@ -264,11 +285,17 @@ def test_an_unknown_area_and_an_empty_table_are_NAMED(monkeypatch):
         assert client.get("/api/v1/macro/bis/credit").json()["unavailable_reason"] == "store_unreachable"
 
 
-def test_credit_for_one_area_serves_five_measures_and_names_what_is_missing(monkeypatch):
+def test_credit_for_one_area_serves_seven_measures_and_names_what_is_missing(monkeypatch):
     factory = _loaded(monkeypatch)
     data = _get(monkeypatch, factory, "/api/v1/macro/bis/credit", area="FR").json()["data"]
     assert set(data["measures"]) == {"credit_private_all_lenders", "credit_private_banks", "credit_to_gdp_ratio",
-         "credit_to_gdp_trend_hp", "credit_to_gdp_gap"}
+         "credit_to_gdp_trend_hp", "credit_to_gdp_gap", "credit_government_nominal",
+         "credit_government_market"}
+    assert data["measures"]["credit_government_nominal"]["points"][-1] == ["2026-Q2", 118.9]
+    # La Chine n'a que le nominal : la valeur de marché absente est nommée.
+    cn = _get(monkeypatch, factory, "/api/v1/macro/bis/credit", area="CN").json()["data"]
+    assert "credit_government_nominal" in cn["measures"]
+    assert cn["missing_measures"]["credit_government_market"] == "not_published_by_bis_for_this_area"
     assert data["measures"]["credit_to_gdp_gap"]["points"][-1] == ["2026-Q2", -12.6648]
     # XM n'a que l'écart dans l'extrait : le crédit absent est nommé, pas mis à 0.
     xm = _get(monkeypatch, factory, "/api/v1/macro/bis/credit", area="XM").json()["data"]

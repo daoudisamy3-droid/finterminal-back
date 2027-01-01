@@ -1,0 +1,515 @@
+{
+ "requete": {
+  "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/<panel>.RGV_REVS+RGOLDMV_REVS+TRGMV_REVS..A",
+  "http": 200,
+  "octets": 825568,
+  "lu_le": "2027-01-01T13:11:12+00:00"
+ },
+ "cours_reference": {
+  "source": "Banque mondiale, Pink Sheet (commodities_pink_sheet_series)",
+  "periode": "2025M12",
+  "usd_par_once": 4309.0
+ },
+ "series": 160,
+ "dimensions_series": [
+  "ACCESS_SHARING_LEVEL",
+  "COUNTRY",
+  "FREQUENCY",
+  "IFS_FLAG",
+  "INDICATOR",
+  "METHODOLOGY",
+  "SCALE",
+  "SECURITY_CLASSIFICATION",
+  "UNIT"
+ ],
+ "unites": {
+  "RGV_REVS": [
+   "FTO"
+  ],
+  "RGOLDMV_REVS": [
+   "XDR"
+  ],
+  "TRGMV_REVS": [
+   "USD",
+   "XDR"
+  ]
+ },
+ "couverture": [
+  {
+   "indicateur": "RGOLDMV_REVS",
+   "unite": "XDR",
+   "pays_servis": 40,
+   "pays_recents": 37,
+   "absents_recents": [
+    "ISR",
+    "VNM",
+    "IRN"
+   ],
+   "plus_ancien": 1950,
+   "derniere_mediane": 2025.0
+  },
+  {
+   "indicateur": "RGV_REVS",
+   "unite": "FTO",
+   "pays_servis": 40,
+   "pays_recents": 37,
+   "absents_recents": [
+    "ISR",
+    "VNM",
+    "IRN"
+   ],
+   "plus_ancien": 1950,
+   "derniere_mediane": 2025.0
+  },
+  {
+   "indicateur": "TRGMV_REVS",
+   "unite": "USD",
+   "pays_servis": 40,
+   "pays_recents": 39,
+   "absents_recents": [
+    "IRN"
+   ],
+   "plus_ancien": 1950,
+   "derniere_mediane": 2025.0
+  },
+  {
+   "indicateur": "TRGMV_REVS",
+   "unite": "XDR",
+   "pays_servis": 40,
+   "pays_recents": 39,
+   "absents_recents": [
+    "IRN"
+   ],
+   "plus_ancien": 1950,
+   "derniere_mediane": 2025.0
+  }
+ ],
+ "c3_cours": {
+  "XDR": {
+   "pays": 34,
+   "cours_implicite_median_2025": 3189.33,
+   "min_max": [
+    3189.33,
+    3189.33
+   ]
+  },
+  "via_change_du_fmi": {
+   "usd_par_dts_median_2025": 1.369503,
+   "usd_par_dts_min_max": [
+    1.369503,
+    1.369503
+   ],
+   "pays": 38,
+   "cours_implicite_usd_2025": 4367.8,
+   "ecart_au_cours_reference": 0.0136,
+   "concorde": true
+  }
+ },
+ "c4_part_or": {
+  "XDR": {
+   "couples": 2711,
+   "hors_intervalle": 0,
+   "hors_exemples": [],
+   "indefinis": [
+    [
+     "ISR",
+     1952,
+     0.0,
+     0.0
+    ]
+   ],
+   "part_2025": {
+    "USA": 0.8244,
+    "CHN": 0.0864,
+    "DEU": 0.8222,
+    "JPN": 0.0866,
+    "GBR": 0.2033,
+    "IND": 0.1766,
+    "FRA": 0.7992,
+    "ITA": 0.7933,
+    "CAN": 0.0,
+    "BRA": 0.0675,
+    "ESP": 0.3075,
+    "KOR": 0.0336,
+    "MEX": 0.0658,
+    "AUS": 0.1448,
+    "TUR": 0.614,
+    "IDN": 0.0767,
+    "NLD": 0.7285,
+    "SAU": 0.0898,
+    "CHE": 0.1358,
+    "POL": 0.2843,
+    "BEL": 0.5663,
+    "ARG": 0.2115,
+    "IRL": 0.1237,
+    "SWE": 0.2379,
+    "ARE": 0.0358,
+    "SGP": 0.0629,
+    "AUT": 0.7359,
+    "THA": 0.1167,
+    "NOR": 0.0,
+    "PHL": 0.1683,
+    "MYS": 0.0435,
+    "DNK": 0.0731,
+    "COL": 0.01,
+    "BGD": 0.0702,
+    "ZAF": 0.2318,
+    "ROU": 0.1605
+   }
+  }
+ },
+ "c5_marquage": {
+  "attributs_series": [
+   "ACCESS_SHARING_LEVEL",
+   "COUNTRY",
+   "FREQUENCY",
+   "IFS_FLAG",
+   "INDICATOR",
+   "METHODOLOGY",
+   "SCALE",
+   "SECURITY_CLASSIFICATION",
+   "UNIT"
+  ],
+  "attributs_groupes": [],
+  "groupes": 0,
+  "attributs_jeu": {
+   "{http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific}dataScope": "DataStructure",
+   "{http://www.w3.org/2001/XMLSchema-instance}type": "ns1:DataSetType",
+   "{http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific}structureRef": "IMF.STA_IL_13_0_1",
+   "action": "Replace",
+   "LANGUAGE": "EN",
+   "PUBLISHER": "IMF",
+   "UPDATE_DATE": "2026-12-31T10:05:48.461326200Z",
+   "CONTACT_POINT": "datahelp@imf.org",
+   "PUBLICATION_DATE": "2026-12-31T10:05:48.366872900Z",
+   "DEPARTMENT": "STA",
+   "TOPIC_DATASET": "F00,IFS,E52_IR",
+   "SUGGESTED_CITATION": "International Monetary Fund. International Liquidity (IL), https://data.imf.org/en/datasets//IMF.STA:IL.  Accessed on [current date].",
+   "KEYWORDS_DATASET": "reserves,gold",
+   "FULL_DESCRIPTION": "International liquidity consists of all the resources that are available to the monetary authorities of countries for the purpose of meeting balance of payments financing needs. Such liquidity ranges from assets readily available to resources that become available only after extensive negotiation. It may take many forms: reserves of gold and foreign exchange; other assets that can be mobilized in case of need; facilities to draw on the International Monetary Fund or to borrow from other international institutions; various arrangements with foreign central banks or governments to borrow. It also includes, conceptually, such elements, not readily subject to statistical measurement, as a country’s capacity to borrow in the money markets of other countries and, for a reserve center, the willingness of other countries to accumulate further holdings of its currency.",
+   "LICENSE": "© International Monetary Fund Copyright. All Rights Reserved. https://www.imf.org/external/terms.htm"
+  },
+  "periodes_exemple": [
+   "2024",
+   "2025"
+  ],
+  "derivation_type_des_observations": {
+   "O": 11048
+  },
+  "status_des_observations": {
+   "B": 40
+  },
+  "ruptures_par_serie": {
+   "ARG TRGMV_REVS USD": [
+    "1959",
+    "1985"
+   ],
+   "ARG TRGMV_REVS XDR": [
+    "1959",
+    "1985"
+   ],
+   "BEL TRGMV_REVS USD": [
+    "1959",
+    "1999"
+   ],
+   "BEL TRGMV_REVS XDR": [
+    "1959",
+    "1999"
+   ],
+   "BRA TRGMV_REVS USD": [
+    "1961",
+    "1962",
+    "1986"
+   ],
+   "BRA TRGMV_REVS XDR": [
+    "1961",
+    "1962",
+    "1986"
+   ],
+   "CHE TRGMV_REVS USD": [
+    "1962"
+   ],
+   "CHE TRGMV_REVS XDR": [
+    "1962"
+   ],
+   "CHN TRGMV_REVS USD": [
+    "1984",
+    "1992"
+   ],
+   "CHN TRGMV_REVS XDR": [
+    "1984",
+    "1992"
+   ],
+   "COL TRGMV_REVS USD": [
+    "1960"
+   ],
+   "COL TRGMV_REVS XDR": [
+    "1960"
+   ],
+   "DEU TRGMV_REVS USD": [
+    "1959",
+    "1999"
+   ],
+   "DEU TRGMV_REVS XDR": [
+    "1959",
+    "1999"
+   ],
+   "DNK TRGMV_REVS USD": [
+    "2005"
+   ],
+   "DNK TRGMV_REVS XDR": [
+    "2005"
+   ],
+   "ESP TRGMV_REVS USD": [
+    "1959",
+    "1968"
+   ],
+   "ESP TRGMV_REVS XDR": [
+    "1959",
+    "1968"
+   ],
+   "GBR TRGMV_REVS USD": [
+    "1999"
+   ],
+   "GBR TRGMV_REVS XDR": [
+    "1999"
+   ],
+   "IDN TRGMV_REVS USD": [
+    "1972"
+   ],
+   "IDN TRGMV_REVS XDR": [
+    "1972"
+   ],
+   "ISR TRGMV_REVS USD": [
+    "1997"
+   ],
+   "ISR TRGMV_REVS XDR": [
+    "1997"
+   ],
+   "ITA TRGMV_REVS USD": [
+    "1959",
+    "1999"
+   ],
+   "ITA TRGMV_REVS XDR": [
+    "1959",
+    "1999"
+   ],
+   "JPN TRGMV_REVS USD": [
+    "1959"
+   ],
+   "JPN TRGMV_REVS XDR": [
+    "1959"
+   ],
+   "NLD TRGMV_REVS USD": [
+    "1959"
+   ],
+   "NLD TRGMV_REVS XDR": [
+    "1959"
+   ],
+   "SAU TRGMV_REVS USD": [
+    "1978",
+    "1996",
+    "2005"
+   ],
+   "SAU TRGMV_REVS XDR": [
+    "1978",
+    "1996",
+    "2005"
+   ],
+   "SGP TRGMV_REVS USD": [
+    "1969",
+    "2000"
+   ],
+   "SGP TRGMV_REVS XDR": [
+    "1969",
+    "2000"
+   ],
+   "SWE TRGMV_REVS USD": [
+    "1962"
+   ],
+   "SWE TRGMV_REVS XDR": [
+    "1962"
+   ],
+   "THA TRGMV_REVS USD": [
+    "1959"
+   ],
+   "THA TRGMV_REVS XDR": [
+    "1959"
+   ],
+   "TUR TRGMV_REVS USD": [
+    "1960"
+   ],
+   "TUR TRGMV_REVS XDR": [
+    "1960"
+   ]
+  }
+ },
+ "tonnes_derniere_annee": {
+  "ARE": {
+   "annee": 2025,
+   "tonnes": 74.5
+  },
+  "ARG": {
+   "annee": 2025,
+   "tonnes": 61.7
+  },
+  "AUS": {
+   "annee": 2025,
+   "tonnes": 74.9
+  },
+  "AUT": {
+   "annee": 2025,
+   "tonnes": 280.0
+  },
+  "BEL": {
+   "annee": 2025,
+   "tonnes": 227.4
+  },
+  "BGD": {
+   "annee": 2025,
+   "tonnes": 14.3
+  },
+  "BRA": {
+   "annee": 2025,
+   "tonnes": 172.4
+  },
+  "CAN": {
+   "annee": 2025,
+   "tonnes": 0.0
+  },
+  "CHE": {
+   "annee": 2025,
+   "tonnes": 1039.9
+  },
+  "CHN": {
+   "annee": 2025,
+   "tonnes": 2306.3
+  },
+  "COL": {
+   "annee": 2025,
+   "tonnes": 4.7
+  },
+  "DEU": {
+   "annee": 2025,
+   "tonnes": 3350.3
+  },
+  "DNK": {
+   "annee": 2025,
+   "tonnes": 66.5
+  },
+  "ESP": {
+   "annee": 2025,
+   "tonnes": 281.6
+  },
+  "FRA": {
+   "annee": 2025,
+   "tonnes": 2437.0
+  },
+  "GBR": {
+   "annee": 2025,
+   "tonnes": 310.3
+  },
+  "IDN": {
+   "annee": 2025,
+   "tonnes": 85.5
+  },
+  "IND": {
+   "annee": 2025,
+   "tonnes": 880.3
+  },
+  "IRL": {
+   "annee": 2025,
+   "tonnes": 12.0
+  },
+  "IRN": {
+   "annee": 1995,
+   "tonnes": 150.6
+  },
+  "ISR": {
+   "annee": 2018,
+   "tonnes": 0.0
+  },
+  "ITA": {
+   "annee": 2025,
+   "tonnes": 2451.9
+  },
+  "JPN": {
+   "annee": 2025,
+   "tonnes": 846.0
+  },
+  "KOR": {
+   "annee": 2025,
+   "tonnes": 104.4
+  },
+  "MEX": {
+   "annee": 2025,
+   "tonnes": 120.1
+  },
+  "MYS": {
+   "annee": 2025,
+   "tonnes": 38.9
+  },
+  "NLD": {
+   "annee": 2025,
+   "tonnes": 612.5
+  },
+  "NOR": {
+   "annee": 2025,
+   "tonnes": 0.0
+  },
+  "PHL": {
+   "annee": 2025,
+   "tonnes": 133.0
+  },
+  "POL": {
+   "annee": 2025,
+   "tonnes": 550.2
+  },
+  "ROU": {
+   "annee": 2025,
+   "tonnes": 103.6
+  },
+  "RUS": {
+   "annee": 2024,
+   "tonnes": 2332.8
+  },
+  "SAU": {
+   "annee": 2025,
+   "tonnes": 323.1
+  },
+  "SGP": {
+   "annee": 2025,
+   "tonnes": 193.6
+  },
+  "SWE": {
+   "annee": 2025,
+   "tonnes": 125.7
+  },
+  "THA": {
+   "annee": 2025,
+   "tonnes": 234.5
+  },
+  "TUR": {
+   "annee": 2025,
+   "tonnes": 811.4
+  },
+  "USA": {
+   "annee": 2025,
+   "tonnes": 8133.5
+  },
+  "VNM": {
+   "annee": 2019,
+   "tonnes": 0.0
+  },
+  "ZAF": {
+   "annee": 2025,
+   "tonnes": 125.5
+  }
+ },
+ "c6_octets_par_pays": {
+  "USA": 11727,
+  "DEU": 11573,
+  "CHN": 7597,
+  "SAU": 10375
+ }
+}

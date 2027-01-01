@@ -58,3 +58,73 @@ période : l'écart attendu est de quelques pour cent, d'où la tolérance.
   (WDI) est un autre flux et un autre travail, R149-2b.
 - Aucun verdict de solvabilité, aucune note de pays.
 - Aucune clé, aucune aspiration en masse : une requête au FMI.
+
+## Résultat
+
+**Lu le 2027-01-01 à 13:09 UTC, depuis le pilote local**, une requête au FMI
+(200, 825 568 octets, 160 séries, édition du 2026-12-31). Gel :
+`etats-reserves-or.json`, rejouable par
+`python -m scripts.measure_r149_2_reserves_or` (ou `--replay` sur la réponse
+gardée hors du dépôt).
+
+| grandeur | unité servie | pays avec une valeur 2023-2025 | absents | plus ancien |
+|---|---|---:|---|---|
+| or, volume `RGV_REVS` | onces fines (`FTO`) | 37 | Israël, Vietnam, Iran | 1950 |
+| or, valeur de marché `RGOLDMV_REVS` | DTS seulement | 37 | Israël, Vietnam, Iran | 1950 |
+| réserves totales or compris `TRGMV_REVS` | DTS **et** dollars | 39 | Iran | 1950 |
+
+Dernière année servie : 2025 pour 37 pays, 2024 pour la Russie ; l'or
+d'Israël s'arrête en 2018 (0 t), du Vietnam en 2019 (0 t), de l'Iran en 1995.
+
+- **C1 rempli** : les trois grandeurs sont utilisables (37 à 39 sur 40).
+- **C2** : la valeur de l'or n'est servie **qu'en DTS**. Les réserves totales
+  le sont en DTS et en dollars : leur rapport est le change du FMI lui-même,
+  **1,369503 $ par DTS, identique pour les 38 pays** qui servent les deux en
+  2025 (un seul cours de fin de période, comme pour l'or).
+- **C3 rempli — l'or concorde avec un cours servi.** Cours implicite :
+  3 189,33 DTS l'once (le même pour 34 pays), soit **4 367,80 $ l'once** au
+  change du FMI, contre **4 309 $** de moyenne de décembre 2025 à la
+  Banque mondiale : **écart +1,36 %**, sous les 5 % fixés. La valeur de l'or
+  est donc servie comme valeur de marché, avec ce cours et cet écart.
+- **C4 rempli** : 2 711 couples (pays, année) valeur de l'or / réserves
+  totales en DTS, **0 hors de [0, 1]**. Un couple est indéfini, Israël 1952
+  (0 / 0) : part servie `null`, pas zéro. Exemples 2025 : États-Unis 82,4 %,
+  Allemagne 82,2 %, France 79,9 %, Italie 79,3 %, Turquie 61,4 %, Inde 17,7 %,
+  Chine 8,6 %, Japon 8,7 %, Arabie saoudite 9,0 %, Canada et Norvège 0 %.
+- **C5 — aucune frontière d'estimation** : ni groupe ni attribut de série ne
+  la porte ; chaque observation porte `DERIVATION_TYPE="O"` (11 048 sur
+  11 048). Les années sont donc servies « non marquées par la source »
+  (`not_marked_by_source`), comme le GDD. **Ce que la mesure a trouvé et que
+  R149 ne lisait pas : `STATUS="B"`**, une rupture de série, sur 62
+  observations de 40 séries, toutes des réserves totales (Allemagne,
+  Belgique, Italie et Royaume-Uni en 1999, Arabie saoudite en 1978, 1996 et
+  2005, Chine en 1984 et 1992…). Une rupture se sert sur son année : un
+  graphique qui la traverse compare deux définitions.
+- **C6 rempli** : un pays, tout l'historique, quatre séries : 7,6 à 11,7 Ko.
+
+**Licence** : l'attribut `LICENSE` du jeu est « © International Monetary
+Fund Copyright. All Rights Reserved », renvoyant aux conditions du FMI —
+la même que le WEO servi depuis R149-1. Citation demandée
+(`SUGGESTED_CITATION`) : « International Monetary Fund. International
+Liquidity (IL) », servie avec chaque réponse.
+
+### Ce qui se livre, et ce qui reste
+
+- **R149-2 (ce lot)** : le flux IL entre dans le travail hebdomadaire
+  `imf_fiscal` (un troisième appel), l'or en onces et en tonnes, sa valeur
+  en DTS, les réserves totales en DTS et en dollars, la part de l'or, les
+  ruptures, et le cours implicite confronté à la Pink Sheet.
+- **R149-2b** : mois d'importations couverts et réserves hors or de la
+  Banque mondiale (WDI, 39 pays chacune à R149) : un autre flux et un autre
+  travail (`worldbank_wdi`). Les fonds souverains n'ont pas de source
+  mesurée.
+
+### Les écarts à ce qui était annoncé
+
+1. La première lecture comptait Israël 1952 (0 / 0) « hors intervalle »,
+   ce qui aurait refusé la part de l'or pour tous : c'est une part
+   indéfinie, la sonde les sépare désormais.
+2. Le critère C2 prévoyait le recours au change servi par le FMI : il a
+   servi, la valeur de l'or n'existant pas en dollars.
+3. La réponse brute (825 Ko) n'est pas versionnée : les tests lisent une
+   réponse réduite à quatre pays.

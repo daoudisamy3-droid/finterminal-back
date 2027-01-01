@@ -853,7 +853,11 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     assert t["valuation_multiples_capture"] == 5
     # Trésor américain (R127, P25) : 7 jours, daté par l'arrivée d'une valeur neuve — valeur NEUVE.
     assert t["treasury_fiscal"] == 7
-    assert len(set(t.values())) == 11
+    # Compteurs des sources (D310-2a) : 1 jour, écrits chaque heure par le
+    # service API lui-même — le seuil le plus court, valeur NEUVE.
+    assert t["source_call_hours"] == 1
+    assert t["source_call_hours"] == min(t.values())
+    assert len(set(t.values())) == 12
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -1035,6 +1039,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # Secteurs France (P30 étape 2) : entré EN MÊME TEMPS que sa table et
         # son job, daté par la SÉANCE capturée (`session_date`).
         "sector_constituent_snapshot",
+        # Compteurs des sources (D310-2a) : le second jeu qu'aucun job n'écrit,
+        # après la saisie — le service API l'écrit lui-même à chaque heure
+        # pleine. Daté par `source_call_hours.recorded_on`, colonne qu'aucun
+        # autre jeu ne partage.
+        "source_call_hours",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

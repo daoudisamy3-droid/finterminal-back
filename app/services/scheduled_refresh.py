@@ -1460,6 +1460,11 @@ def decide(
 # planification oubliée.
 _HAND_ENTERED_DATASETS = frozenset({"transactions_entry"})
 
+# Les lignes que le service API écrit LUI-MÊME, sans cron (D310-2a) : les
+# compteurs des sources vivent dans sa mémoire, aucun autre processus ne peut
+# les lire. Ni `manual` (personne ne les lance), ni `unmanaged`.
+_IN_PROCESS_DATASETS = frozenset({"source_call_hours"})
+
 
 def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
     """Le bloc `schedule` d'une ligne de `freshness`.
@@ -1475,8 +1480,14 @@ def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
     """
     job = job_for_dataset(dataset)
     if job is None:
+        if dataset in _HAND_ENTERED_DATASETS:
+            mode = "manual"
+        elif dataset in _IN_PROCESS_DATASETS:
+            mode = "in_process"
+        else:
+            mode = "unmanaged"
         return {
-            "mode": "manual" if dataset in _HAND_ENTERED_DATASETS else "unmanaged",
+            "mode": mode,
             "job": None,
             "cron": None,
             "timezone": "UTC",

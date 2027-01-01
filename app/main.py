@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 
 from app import config
 from app.cache import Cache
+from app.db import database as db_module
 from app.db.database import close_db, init_db
 from app.exceptions import (
     CIKWithoutXBRLFactsError,
@@ -87,6 +88,8 @@ from app.services.fmp import FMPService
 from app.services.fred import FredClient
 from app.services.fx import FXService
 from app.services.macro_prewarm import prewarm_loop, should_prewarm
+from app.services import source_call_hours
+from app.services.source_calls import REGISTRY as SOURCE_CALLS
 from app.services.multpl import MultplClient
 from app.services.nyfed import NyFedClient
 from app.services.fomc import FomcClient
@@ -262,6 +265,21 @@ async def lifespan(app: FastAPI):
             name="macro-prewarm",
         )
 
+    # D310-2a : les compteurs des sources, gardés à chaque heure pleine. Même
+    # forme que le préchauffage — créée, jamais attendue. Sans base, elle ne
+    # part pas : elle n'aurait nulle part où écrire.
+    source_hours_task: asyncio.Task[None] | None = None
+    source_hours = source_call_hours.HourlyPersister(
+        SOURCE_CALLS, started_at=datetime.now(timezone.utc)
+    )
+    if db_module.AsyncSessionLocal is not None:
+        source_hours_task = asyncio.create_task(
+            source_call_hours.persist_loop(
+                source_hours, lambda: db_module.AsyncSessionLocal
+            ),
+            name="source-call-hours",
+        )
+
     # Un serveur MCP NEUF par cycle de vie, jamais un singleton de module :
     # son gestionnaire de session refuse d'être relancé deux fois sur la même
     # instance. Cf. `app/mcp_server.py`.
@@ -278,6 +296,18 @@ async def lifespan(app: FastAPI):
             await prewarm_task
         except asyncio.CancelledError:
             pass
+
+    # La dernière fenêtre AVANT `close_db` : une fusion redémarre le service,
+    # et sans elle l'heure entamée serait perdue à chaque déploiement.
+    if source_hours_task is not None:
+        source_hours_task.cancel()
+        try:
+            await source_hours_task
+        except asyncio.CancelledError:
+            pass
+        await source_call_hours.shutdown_flush(
+            source_hours, db_module.AsyncSessionLocal
+        )
 
     await app.state.fmp.close()
     await app.state.edgar.close()

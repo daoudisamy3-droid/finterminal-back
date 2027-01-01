@@ -5141,6 +5141,41 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/states/coal", params={"countries_only": countries_only})
 
     @server.tool()
+    async def macro_climate_oni(
+        index: Literal["roni", "oni"] = "roni",
+        since: Annotated[int | None, Field(ge=1950, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Indice El Niño de la NOAA (CPC), saison par saison depuis 1950, avec son âge. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (seconde étape du job quotidien
+        `bis`), jamais à la requête.
+
+        `index="roni"` (défaut) : le Relative Oceanic Niño Index, **indice
+        officiel de la NOAA depuis le 2026-02-01** (NWS PIS 26-05) ;
+        `index="oni"` : l'indice historique, publié pour la continuité (il
+        porte aussi la température absolue). Jamais l'un pour l'autre :
+        SON 2026, RONI +2,15 contre ONI +2,73.
+
+        Une saison = moyenne glissante de trois mois (`DJF`… `NDJ`), datée par
+        l'année de son mois central. `points` : `[année, saison, anomalie °C]`
+        (+ total pour l'ONI), `since` (année) les raccourcit. `episodes` : les
+        épisodes El Niño / La Niña de la règle publiée (±0,5 °C sur la valeur
+        arrondie au dixième, au moins cinq saisons de suite), calculés sur tout
+        l'historique ; `ongoing` = l'épisode atteint la dernière saison.
+        `latest` : dernière saison, dernier mois couvert et son écart en mois
+        au jour de la réponse. Une saison non publiée est absente.
+
+        Aucune lecture causale (pas de « El Niño donc blé plus cher ») et
+        aucune prévision. Table vide → `unavailable_reason: no_rows`. Âge du
+        jeu : `checked_on`. Citer `attribution` (domaine public). Enveloppe
+        `{source, data}` ; `source: "noaa_cpc"`.
+        """
+        params: dict[str, Any] = {"index": index}
+        if since is not None:
+            params["since"] = since
+        return await relay_get("/api/v1/macro/climate/oni", params=params)
+
+    @server.tool()
     async def macro_states_petroleum_gas(
         country: Annotated[str | None, Field(pattern=r"^[A-Za-z]{3}$")] = None,
     ) -> dict[str, Any]:

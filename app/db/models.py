@@ -3788,3 +3788,45 @@ class EiaCoalValue(Base):
     year = Column(Integer, primary_key=True)
     value = Column(Float, nullable=False)
     captured_on = Column(Date, nullable=False)
+
+
+class ClimatOniSeries(Base):
+    """Un indice El Niño de la NOAA, `roni` (officiel) ou `oni` (R151, lot P22).
+
+    Écrite par `scripts/refresh_climat_oni.py`, seconde étape du job `bis`, lue
+    par `/api/v1/macro/climate/oni`. `checked_on` est la colonne que lit
+    `/health` : le JOUR DE LA VÉRIFICATION, jamais la dernière saison — la NOAA
+    publie une saison par mois, « by the 5th of each month ».
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "climat_oni_series"
+
+    index_name = Column(String, primary_key=True)  # `roni` | `oni`
+    url = Column(String, nullable=False)
+    seasons = Column(Integer, nullable=False)
+    first_year = Column(Integer, nullable=True)
+    first_season = Column(String, nullable=True)
+    last_year = Column(Integer, nullable=True)
+    last_season = Column(String, nullable=True)
+    checked_on = Column(Date, nullable=False)
+
+
+class ClimatOni(Base):
+    """Une saison d'un indice El Niño : anomalie en °C, moyenne de trois mois.
+
+    Ajout ou mise à jour, jamais de suppression. `captured_on` est le jour où
+    la valeur est arrivée ou a changé : la NOAA révise les saisons récentes
+    (ERSST), et la série se relit ainsi « telle que connue ». `total` (°C
+    absolus) n'est publié que par le fichier ONI.
+    """
+
+    __tablename__ = "climat_oni"
+
+    index_name = Column(String, primary_key=True)
+    year = Column(Integer, primary_key=True)
+    season = Column(String, primary_key=True)  # `DJF` … `NDJ`
+    anomaly = Column(Float, nullable=False)
+    total = Column(Float, nullable=True)
+    captured_on = Column(Date, nullable=False)

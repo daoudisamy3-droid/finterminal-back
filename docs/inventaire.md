@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 198 |
-| Outils MCP (`list_tools()`) | 170 |
-| Modules de `app/services/` | 231 |
+| Routes HTTP | 199 |
+| Outils MCP (`list_tools()`) | 171 |
+| Modules de `app/services/` | 232 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 65 |
-| Modules sans fiche de décision (`docs/*.md`) | 41 |
+| Tables (`app/db/models.py`) | 67 |
+| Modules sans fiche de décision (`docs/*.md`) | 43 |
 
 ## Routes HTTP
 
@@ -36,6 +36,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/bis/policy-rates` | GET | `app.routes.macro_bis` |
 | `/api/v1/macro/cftc/positioning/{contract}/history` | GET | `app.routes.macro` |
 | `/api/v1/macro/cftc/positioning` | GET | `app.routes.macro` |
+| `/api/v1/macro/climate/oni` | GET | `app.routes.climat_oni` |
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet` | GET | `app.routes.macro` |
@@ -242,6 +243,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_bis_policy_rates` | `app.mcp_tools_data` |
 | `macro_calendar` | `app.mcp_tools_data` |
 | `macro_chokepoints` | `app.mcp_tools_data` |
+| `macro_climate_oni` | `app.mcp_tools_data` |
 | `macro_eu_curve_detail` | `app.mcp_tools_data` |
 | `macro_eu_curve` | `app.mcp_tools_data` |
 | `macro_eu_dashboard` | `app.mcp_tools_data` |
@@ -416,6 +418,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cboe` |
 | `app.services.cftc` |
 | `app.services.cik_resolution` |
+| `app.services.climat_oni` |
 | `app.services.close_verification` |
 | `app.services.closing_quote` |
 | `app.services.comment_letters` |
@@ -669,6 +672,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `audit_chain` | `AuditChain` |
 | `bis_observations` | `BisObservation` |
 | `bis_series` | `BisSeries` |
+| `climat_oni_series` | `ClimatOniSeries` |
+| `climat_oni` | `ClimatOni` |
 | `committee_claim_draw` | `CommitteeClaimDraw` |
 | `committee_claim_risk` | `CommitteeClaimRisk` |
 | `committee_claim` | `CommitteeClaim` |
@@ -735,12 +740,14 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
+| `app.routes.climat_oni` | — |
 | `app.routes.eia_coal` | — |
 | `app.routes.etats_petrole_gaz` | — |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.bis` | — |
+| `app.services.climat_oni` | `docs/phase0/climat-oni.md`, `docs/phase0/r108-offre-demande-physique.md` |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
 | `app.services.commodity_detail` | `docs/phase0/detail-matiere.md`, `docs/phase0/echeances-seances-sans-echange.md` |
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |

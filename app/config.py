@@ -1376,6 +1376,11 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 # même prudence que `BUNDESBANK_LIMITER`, un appel par seconde.
 BIS_RATE_LIMIT_PER_SEC: float = 1.0
 BIS_RATE_BURST: int = 3
+# NOAA, CPC (R151) : deux fichiers texte par jour (< 25 Ko chacun), seconde
+# étape du job `bis`. Aucun quota publié ni mesuré : même prudence que la BRI,
+# un appel par seconde ; limiteur PROPRE, exigé par la garde de R108.
+NOAA_RATE_LIMIT_PER_SEC: float = 1.0
+NOAA_RATE_BURST: int = 2
 
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
@@ -1549,6 +1554,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # Même seuil que sa première étape : une étape morte pendant que la
     # Banque mondiale tourne se voit dès que son âge diverge.
     "eia_coal": 10,
+    # NOAA, indices El Niño RONI et ONI (R151) : SECONDE étape du job QUOTIDIEN
+    # `bis`, datée par le jour de la VÉRIFICATION (`climat_oni_series.checked_on`),
+    # jamais par la dernière saison (une par mois, « by the 5th »). Même seuil
+    # que sa première étape : invariant `min_interval_days` 1 <= cadence 1 < 3.
+    "climat_oni": 3,
     # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
     # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
     # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :

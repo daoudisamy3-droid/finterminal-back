@@ -2,8 +2,8 @@
   "_provenance": {
     "script": "scripts/measure-route-coverage.mjs",
     "back_routes_file": "../depot/docs/phase0/matrice-routes-back.json",
-    "back_commit": "510fa410c48d3bf8d46751a93b827b05ad77b29b",
-    "front_files_parsed": 762
+    "back_commit": "3c0b62bfc191b619082387ee7a277478d76879d2",
+    "front_files_parsed": 766
   },
   "back": {
     "api_routes": 182,
@@ -20,7 +20,7 @@
     "route_elements": 22,
     "pages_with_component": 22,
     "shell_component": "AppShell",
-    "api_functions": 124,
+    "api_functions": 125,
     "api_functions_unused": [],
     "ticker_families_declared": 57,
     "ticker_families_unused": [
@@ -28,10 +28,10 @@
     ]
   },
   "counts": {
-    "reached_by_page": 172,
+    "reached_by_page": 173,
     "called_not_reached": 0,
     "declared_not_called": 0,
-    "absent": 10
+    "absent": 9
   },
   "failures": [],
   "routes": [
@@ -966,10 +966,16 @@
     {
       "method": "GET",
       "path": "/api/v1/markets/indices/{symbol}",
-      "status": "absent",
-      "api_functions": [],
-      "pages": [],
-      "call_sites": []
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsIndexDetail"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsIndexDetail.js:14"
+      ]
     },
     {
       "method": "GET",
@@ -2792,7 +2798,7 @@
     {
       "path": "/markets",
       "component": "MarketsPage",
-      "routes": 29
+      "routes": 30
     },
     {
       "path": "/screener",

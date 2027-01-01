@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-01 ~15:10 Paris — pilote local (Opus) : R149-2, réserves et or des États servis, PR back #1590
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149-1 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85 : Railway. R149-2 prise.
+- **Mesuré** (critères poussés avant, `476f1459`) : la valeur de l'or IL n'existe qu'en DTS ; réserves totales en DTS et USD, change du FMI 1,369503 (38 pays). **Test S23 rempli** : 3 189,33 DTS × 1,369503 = 4 367,80 $ l'once contre 4 309 $ (Pink Sheet, MCP), +1,36 % sous 5 %. Part de l'or 0 hors de [0, 1] sur 2 711.
+- **Trouvé** : 62 ruptures de série `STATUS="B"` qu'aucune sonde ne lisait (DEU, ITA, BEL, GBR en 1999…) ; Israël 1952 en 0 / 0, d'abord compté « hors intervalle » (aurait refusé toute la part de l'or), corrigé en `null`. Et la route budgétaire de R149-1 aurait servi les réserves d'un pays sans budget : filtrée.
+- **Fait** : flux IL dans le job `imf_fiscal`, table neuve `imf_fiscal_breaks`, deux routes, outil `macro_states_reserves` (165), 12 tests neufs, compteurs, inventaire, schémas. R149-2 `LIVRÉ`, R149-2b (mois d'importations, Banque mondiale) `PRÊT`.
+- **Reste à Daoudi ou au pilote** : service Railway `cron-imf-fiscal` (inchangé depuis R149-1).
+- **Au prochain réveil** : ligne front s'il en est une, sinon R149-2b ou R149-3.
+
 ## 2027-01-01 ~14:30 Paris — pilote local (Opus) : R149-1, budget et dette des États servis, PR back #1589
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R149 (back) → ligne front, mais aucune `F…` prenable (F193 attend R119-3). R85, R119-3 : Railway. R149-1 prise.

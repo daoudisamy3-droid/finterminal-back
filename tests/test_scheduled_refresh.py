@@ -871,6 +871,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour UTC du commit qui ajoute le `Job` (R131, lot P24). Premier
     # passage attendu le mercredi 2026-12-30 à 04:30 UTC.
     "worldbank_wdi": date(2026, 12, 28),
+    # Le jour UTC du commit qui ajoute le `Job` (R149-1, lot P25). Premier
+    # passage attendu le mardi qui suit sa fusion, à 04:30 UTC.
+    "imf_fiscal": date(2027, 1, 1),
     # Le jour du commit qui ajoute le `Job` (R128, noyau OFR). Premier passage
     # attendu le lundi 2026-12-28 à 16:00 UTC, jugé à partir du lendemain.
     "ofr": date(2026, 12, 28),

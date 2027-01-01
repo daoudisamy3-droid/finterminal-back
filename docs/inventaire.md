@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 186 |
-| Outils MCP (`list_tools()`) | 163 |
-| Modules de `app/services/` | 227 |
-| Travaux planifiés (`app/services/scheduled_refresh.py`) | 28 |
-| Tables (`app/db/models.py`) | 59 |
-| Modules sans fiche de décision (`docs/*.md`) | 35 |
+| Routes HTTP | 188 |
+| Outils MCP (`list_tools()`) | 164 |
+| Modules de `app/services/` | 228 |
+| Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
+| Tables (`app/db/models.py`) | 61 |
+| Modules sans fiche de décision (`docs/*.md`) | 37 |
 
 ## Routes HTTP
 
@@ -53,6 +53,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/portwatch/ports/{port_id}` | GET | `app.routes.macro` |
 | `/api/v1/macro/primary-dealers/positions` | GET | `app.routes.macro` |
 | `/api/v1/macro/soma/holdings` | GET | `app.routes.macro` |
+| `/api/v1/macro/states/fiscal/{country}` | GET | `app.routes.imf_fiscal` |
+| `/api/v1/macro/states/fiscal` | GET | `app.routes.imf_fiscal` |
 | `/api/v1/macro/us/calendar` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/curve` | GET | `app.routes.macro` |
 | `/api/v1/macro/us/dashboard` | GET | `app.routes.macro` |
@@ -243,6 +245,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_primary_dealers` | `app.mcp_tools_data` |
 | `macro_regime_inflation_liquidity` | `app.mcp_tools_data` |
 | `macro_regime_stress` | `app.mcp_tools_data` |
+| `macro_states_fiscal` | `app.mcp_tools_data` |
 | `macro_us_curve` | `app.mcp_tools_data` |
 | `macro_us_dashboard` | `app.mcp_tools_data` |
 | `macro_us_extended` | `app.mcp_tools_data` |
@@ -476,6 +479,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.halal_etf_costs` |
 | `app.services.halal_status` |
 | `app.services.holders` |
+| `app.services.imf_fiscal` |
 | `app.services.index_detail` |
 | `app.services.industry_recessions` |
 | `app.services.industry_reference` |
@@ -630,6 +634,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `treasury_fiscal` | `treasury_fiscal` | `30 10 * * *` | railway |
 | `bis` | `bis` | `20 7 * * *` | railway |
 | `worldbank_wdi` | `worldbank_wdi` | `30 4 * * 3` | railway |
+| `imf_fiscal` | `imf_fiscal` | `30 4 * * 2` | railway |
 | `ofr` | `ofr_observations` | `0 16 * * 1-5` | railway |
 | `sector_markets` | `sector_constituent_snapshot` | `15 18 * * 0-5` | railway |
 | `insider_lines` | `insider_form345_lines` | `30 5 * * 0` | railway |
@@ -673,6 +678,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_valuation` | `FundValuation` |
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |
+| `imf_fiscal_series` | `ImfFiscalSeries` |
+| `imf_fiscal_values` | `ImfFiscalValue` |
 | `insider_form345_lines` | `InsiderForm345Line` |
 | `instrument_reference` | `InstrumentReference` |
 | `macro_regime_stress` | `MacroRegimeStress` |
@@ -705,6 +712,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.auth` | — |
+| `app.routes.imf_fiscal` | — |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.bis` | — |
@@ -722,6 +730,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |
+| `app.services.imf_fiscal` | `docs/phase0/etats-budget-dette.md`, `docs/phase0/etats-frontiere-estimation.md` |
 | `app.services.index_detail` | `docs/phase0/detail-indice.md`, `docs/phase0/r89-1b-decoupage-detail-indice.md` |
 | `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |

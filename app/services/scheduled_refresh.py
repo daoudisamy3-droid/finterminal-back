@@ -1161,6 +1161,44 @@ JOBS: dict[str, Job] = {
             ),
         ),
     ),
+    # --- Hebdomadaire, FMI : budget et dette des États (R149-1, lot P25) ----
+    "imf_fiscal": Job(
+        name="imf_fiscal",
+        dataset="imf_fiscal",
+        steps=(("scripts.refresh_imf_fiscal",),),
+        min_interval_days=5,
+        where="railway",
+        cron="30 4 * * 2",
+        declared_on=date(2027, 1, 1),
+        # Clé tirée du numéro de ligne de la file (R149), comme R127 à R131.
+        lock_key=_LOCK_BASE + 149,
+        purpose=(
+            "Budget et dette des 40 premières économies, FMI : six grandeurs du "
+            "WEO (recettes, dépenses, soldes, dette brute et nette, % du PIB, "
+            "1980 → prévisions) et deux du GDD (dette des administrations et "
+            "de l'administration centrale, depuis 1950). Deux appels SDMX, "
+            "le panel dans la clé ; ~13 200 valeurs."
+        ),
+        notes=(
+            (
+                "**Hebdomadaire pour une source semestrielle** (WEO en avril et "
+                "octobre, GDD annuel) : un cron semestriel imposerait un seuil "
+                "d'âge de plus de six mois, et un passage manqué resterait "
+                "invisible un semestre. Deux appels par semaine, loin de toute "
+                "aspiration en masse."
+            ),
+            (
+                "Mardi 04:30 UTC : aucune autre minute de la grille à cette heure, "
+                "avant `foreign_reports` (05:00) ; le passage dure quelques secondes, "
+                "et `cron-watchdog` (06:00) passe après."
+            ),
+            (
+                "**Un flux illisible ou tronqué n'écrit rien** : ses séries "
+                "gardent leur `checked_on` d'avant, l'âge monte et le job sort "
+                "en 1. Aucune clé, aucune variable à poser."
+            ),
+        ),
+    ),
     # --- Quotidien (jours ouvrés), le noyau OFR -----------------------------
     "ofr": Job(
         name="ofr",

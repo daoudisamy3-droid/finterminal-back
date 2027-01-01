@@ -1033,6 +1033,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # (`worldbank_indicator_values.captured_on`), pas par l'année de la
         # valeur. Colonne qu'aucun autre jeu ne partage.
         "worldbank_wdi",
+        # FMI, budget et dette des États (R149-1, lot P25) : entré EN MÊME TEMPS
+        # que ses tables et son job, daté par le jour de la VÉRIFICATION
+        # (`imf_fiscal_series.checked_on`), colonne qu'aucun autre jeu ne partage.
+        "imf_fiscal",
         # Noyau OFR (R128) : entré EN MÊME TEMPS que sa table et son job, daté
         # par le jour de la LECTURE (`ofr_observations.checked_on`).
         "ofr_observations",

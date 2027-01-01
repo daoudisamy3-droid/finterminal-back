@@ -188,6 +188,7 @@ from app.db.models import (
 )
 from app.db.models import EurostatObservation
 from app.db.models import BisSeries
+from app.db.models import ImfFiscalSeries
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -337,6 +338,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # Entré EN MÊME TEMPS que la table et son job. Colonne qu'aucun autre jeu
     # ne partage.
     "worldbank_wdi": WorldBankIndicatorValue.captured_on,
+    # FMI, budget et dette des États (R149-1, lot P25) : le jour de la
+    # VÉRIFICATION des séries, jamais l'année servie (le WEO paraît deux fois
+    # l'an). Entré EN MÊME TEMPS que les tables et le job.
+    "imf_fiscal": ImfFiscalSeries.checked_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

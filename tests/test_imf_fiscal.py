@@ -1,0 +1,332 @@
+"""R149-1 / P25-1 — FMI, budget et dette des États : lecteur, job, route, outil MCP.
+
+Hors réseau. Les réponses sont de VRAIES réponses du FMI enregistrées le
+2027-01-01, réduites par la clé de la requête (WEO : France, Inde, Bangladesh ;
+GDD : France, Japon) — `tests/fixtures/imf_fiscal/`. La base est un vrai
+moteur SQLite.
+"""
+
+import asyncio
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.config import FRESHNESS_MAX_AGE_DAYS
+from app.db import database as db_module
+from app.db.database import Base
+from app.db.models import ImfFiscalSeries, ImfFiscalValue
+from app.routes import imf_fiscal as route
+from app.services import imf_fiscal as imf
+from app.services.scheduled_refresh import JOBS, max_interval_between_runs
+from scripts import refresh_imf_fiscal as job
+
+ROOT = Path(__file__).resolve().parents[1]
+FIX = Path(__file__).parent / "fixtures" / "imf_fiscal"
+TODAY = date(2027, 1, 1)
+
+
+def _parse(name: str, dataset: str):
+    return imf.parse((FIX / name).read_bytes(), dataset)
+
+
+def _factory():
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+
+    async def init() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+
+    asyncio.run(init())
+    return async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+
+
+def _reader(overrides: dict | None = None):
+    async def read(dataset: str) -> imf.ImfRead:
+        if overrides and dataset in overrides:
+            value = overrides[dataset]
+            if isinstance(value, Exception):
+                raise value
+            return value
+        name = "weo_FRA_IND_BGD.xml" if dataset == imf.DATASET_WEO else "gdd_FRA_JPN.xml"
+        edition, series = _parse(name, dataset)
+        return imf.ImfRead(dataset=dataset, url=imf.flow_url(dataset), edition=edition, series=series)
+
+    return read
+
+
+def _run(factory, read, today=TODAY, monkeypatch=None) -> int:
+    return asyncio.run(job.run(session_factory=factory, read=read, today=today, dry_run=False))
+
+
+@pytest.fixture(autouse=True)
+def _small_floors(monkeypatch):
+    # Les fixtures portent 3 et 2 pays : les planchers de production (200, 55)
+    # sont testés à part, sur leur propre refus.
+    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 10, imf.DATASET_GDD: 3})
+
+
+# --- La frontière observé / estimation ---------------------------------------
+
+
+def test_a_calendar_year_frontier_splits_published_from_estimate():
+    assert imf.estimate_status(2025, "2025") == (False, None)
+    assert imf.estimate_status(2026, "2025") == (True, None)
+    assert imf.estimate_status(1980, "2025") == (False, None)
+
+
+def test_a_fiscal_year_frontier_decides_only_outside_its_two_years():
+    """Bangladesh FY(t-1/t) = CY(t), Iran FY(t/t+1) = CY(t) : seules les bornes
+    hors de l'exercice sont vraies pour les deux conventions."""
+    assert imf.estimate_status(2023, "FY2024/25") == (False, None)
+    assert imf.estimate_status(2024, "FY2024/25") == (None, imf.REASON_FY_STRADDLES)
+    assert imf.estimate_status(2025, "FY2024/25") == (None, imf.REASON_FY_STRADDLES)
+    assert imf.estimate_status(2026, "FY2024/25") == (True, None)
+    assert imf.estimate_status(2000, "FY1999/00") == (None, imf.REASON_FY_STRADDLES)
+    assert imf.estimate_status(2001, "FY1999/00") == (True, None)
+
+
+def test_no_frontier_is_never_read_as_published():
+    assert imf.estimate_status(2024, None) == (None, imf.REASON_NOT_MARKED)
+    assert imf.estimate_status(2024, "vers 2025") == (None, imf.REASON_UNREADABLE)
+
+
+# --- Le lecteur, sur les réponses réelles ------------------------------------
+
+
+def test_the_frontier_is_read_from_the_GROUP_not_the_series():
+    """R149 ne lisait que les séries et l'a crue absente : elle est dans `Group`."""
+    edition, series = _parse("weo_FRA_IND_BGD.xml", imf.DATASET_WEO)
+    assert edition.date() == date(2026, 10, 13)
+    by = {(s.country, s.indicator): s for s in series}
+    assert len(series) == 16  # 6 grandeurs × 3 pays, sans dette nette en Inde ni au Bangladesh
+    assert by[("FRA", "GGXWDG_NGDP")].latest_actual == "2025"
+    assert by[("IND", "GGXWDG_NGDP")].latest_actual == "FY2024/25"
+    assert by[("BGD", "GGXWDG_NGDP")].latest_actual == "FY2025/26"
+    assert by[("IND", "GGX_NGDP")].reporting_year == "April/March"
+    # Valeur connue (R113, R149) : dette brute de la France en 1980.
+    assert by[("FRA", "GGXWDG_NGDP")].values[1980] == 21.300088
+    assert by[("FRA", "GGXWDG_NGDP")].values[2025] == 115.534073
+    assert max(by[("FRA", "GGXWDG_NGDP")].values) == 2031
+
+
+def test_the_gdd_carries_no_frontier_and_stops_at_the_last_year_received():
+    edition, series = _parse("gdd_FRA_JPN.xml", imf.DATASET_GDD)
+    assert edition.date() == date(2025, 9, 17)
+    assert {s.latest_actual for s in series} == {None}
+    by = {(s.country, s.indicator): s for s in series}
+    assert min(by[("FRA", "FL_S1311MIXED_POGDP_PT")].values) == 1950
+    assert by[("JPN", "FL_S13_POGDP_PT")].values[2024] == 236.659529
+    assert max(by[("JPN", "FL_S13_POGDP_PT")].values) == 2024
+
+
+def test_a_broken_answer_is_refused_not_guessed():
+    with pytest.raises(imf.ImfFormatError):
+        imf.parse(b"<pas du xml", imf.DATASET_WEO)
+
+
+def test_the_panel_is_the_one_fixed_by_the_rule_of_r149():
+    gel = json.loads((ROOT / "docs" / "phase0" / "etats-budget-dette.json").read_text(encoding="utf-8"))
+    assert imf.PANEL == tuple(p["iso3"] for p in gel["panel"]["pays"])
+
+
+def test_one_request_per_flow_with_the_whole_panel_in_the_key():
+    url = imf.flow_url(imf.DATASET_WEO)
+    assert url.count("api.imf.org") == 1
+    assert "+".join(imf.PANEL) in url
+    assert url.endswith(".GGR_NGDP+GGX_NGDP+GGXCNL_NGDP+GGXONLB_NGDP+GGXWDG_NGDP+GGXWDN_NGDP.A")
+
+
+# --- Le job -------------------------------------------------------------------
+
+
+def _count(factory, model) -> int:
+    async def read():
+        async with factory() as session:
+            return len(list((await session.execute(select(model))).scalars()))
+
+    return asyncio.run(read())
+
+
+def test_the_job_writes_series_and_values_then_a_rerun_rewrites_nothing():
+    factory = _factory()
+    assert _run(factory, _reader()) == job.EXIT_OK
+    assert _count(factory, ImfFiscalSeries) == 20
+    first = _count(factory, ImfFiscalValue)
+    assert first == sum(len(s.values) for s in _parse("weo_FRA_IND_BGD.xml", "weo")[1]) + sum(
+        len(s.values) for s in _parse("gdd_FRA_JPN.xml", "gdd")[1]
+    )
+    assert _run(factory, _reader(), today=date(2027, 1, 8)) == job.EXIT_OK
+    assert _count(factory, ImfFiscalValue) == first
+
+    async def read():
+        async with factory() as session:
+            s = (await session.execute(select(ImfFiscalSeries).where(
+                ImfFiscalSeries.country == "FRA", ImfFiscalSeries.indicator == "GGXWDG_NGDP"))).scalar_one()
+            v = (await session.execute(select(ImfFiscalValue).where(
+                ImfFiscalValue.country == "FRA", ImfFiscalValue.indicator == "GGXWDG_NGDP",
+                ImfFiscalValue.year == 2025))).scalar_one()
+            return s, v
+
+    s, v = asyncio.run(read())
+    assert s.checked_on == date(2027, 1, 8)  # la vérification avance
+    assert v.captured_on == TODAY  # la valeur inchangée, non
+
+
+def test_a_revised_value_is_updated_and_dated_never_deleted():
+    factory = _factory()
+    assert _run(factory, _reader()) == job.EXIT_OK
+    edition, series = _parse("weo_FRA_IND_BGD.xml", imf.DATASET_WEO)
+    fra = next(s for s in series if (s.country, s.indicator) == ("FRA", "GGXWDG_NGDP"))
+    fra.values[2025] = 116.0
+    del fra.values[1980]  # absente de l'édition suivante : reste en base
+    revised = imf.ImfRead("weo", imf.flow_url("weo"), edition, series)
+    assert _run(factory, _reader({"weo": revised}), today=date(2027, 4, 20)) == job.EXIT_OK
+
+    async def read(year):
+        async with factory() as session:
+            return (await session.execute(select(ImfFiscalValue).where(
+                ImfFiscalValue.country == "FRA", ImfFiscalValue.indicator == "GGXWDG_NGDP",
+                ImfFiscalValue.year == year))).scalar_one()
+
+    v2025 = asyncio.run(read(2025))
+    assert (v2025.value, v2025.captured_on) == (116.0, date(2027, 4, 20))
+    assert asyncio.run(read(1980)).value == 21.300088
+
+
+def test_a_dead_or_truncated_flow_writes_nothing_for_it_and_exits_1(monkeypatch):
+    factory = _factory()
+    import httpx
+
+    code = _run(factory, _reader({"weo": httpx.ConnectError("refusé")}))
+    assert code == job.EXIT_FAILED
+    assert _count(factory, ImfFiscalSeries) == 4  # seul le GDD est écrit
+    monkeypatch.setattr(job, "MIN_SERIES", {imf.DATASET_WEO: 200, imf.DATASET_GDD: 55})
+    factory = _factory()
+    assert _run(factory, _reader()) == job.EXIT_FAILED
+    assert _count(factory, ImfFiscalSeries) == 0
+
+
+def test_no_database_is_exit_3():
+    assert asyncio.run(job.run(session_factory=None, read=_reader(), today=TODAY, dry_run=False)) == 3
+
+
+def test_the_job_is_weekly_between_its_two_thresholds():
+    j = JOBS["imf_fiscal"]
+    assert j.steps == (("scripts.refresh_imf_fiscal",),)
+    widest = max_interval_between_runs(j.cron).days
+    assert j.min_interval_days < widest < FRESHNESS_MAX_AGE_DAYS["imf_fiscal"]
+
+
+# --- La route -----------------------------------------------------------------
+
+
+def _loaded():
+    factory = _factory()
+    assert _run(factory, _reader()) == job.EXIT_OK
+    return factory
+
+
+def _get(monkeypatch, factory, path, **params):
+    monkeypatch.setattr(db_module, "AsyncSessionLocal", factory)
+    monkeypatch.setattr(route, "today_utc", lambda: TODAY)
+    app = FastAPI()
+    app.include_router(route.router)
+    with TestClient(app) as client:
+        return client.get(path, params=params)
+
+
+def test_a_country_says_which_years_are_imf_estimates(monkeypatch):
+    r = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal/fra")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "imf"
+    data = body["data"]
+    assert data["country"] == "FRA" and data["stale"] is False and data["checked_on"] == "2027-01-01"
+    series = {s["indicator"]: s for s in data["series"]}
+    debt = series["GGXWDG_NGDP"]
+    assert (debt["unit"], debt["latest_actual"], debt["edition"][:10]) == ("percent_of_gdp", "2025", "2026-10-13")
+    points = {p["year"]: p for p in debt["points"]}
+    assert points[2025] == {"year": 2025, "value": 115.534073, "estimate": False}
+    assert points[2026] == {"year": 2026, "value": 118.458123, "estimate": True}
+    gdd = {p["year"]: p for p in series["FL_S13_POGDP_PT"]["points"]}
+    assert gdd[2024] == {"year": 2024, "value": 113.107982, "estimate": None,
+                         "estimate_reason": "not_marked_by_source"}
+    assert data["missing_indicators"] == []
+    assert len(r.content) < 204_800
+
+
+def test_a_fiscal_year_country_keeps_its_two_straddled_years_undecided(monkeypatch):
+    data = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal/IND").json()["data"]
+    series = {s["indicator"]: s for s in data["series"]}
+    points = {p["year"]: p for p in series["GGXWDG_NGDP"]["points"]}
+    assert points[2023]["estimate"] is False
+    assert points[2024]["estimate"] is None and points[2024]["estimate_reason"] == "fiscal_year_straddles"
+    assert points[2026]["estimate"] is True
+    missing = {m["indicator"] for m in data["missing_indicators"]}
+    # L'Inde n'a ni dette nette au WEO, ni série GDD dans la fixture.
+    assert missing == {"GGXWDN_NGDP", "FL_S13_POGDP_PT", "FL_S1311MIXED_POGDP_PT"}
+
+
+def test_compare_defaults_to_the_most_common_frontier_and_names_absences(monkeypatch):
+    data = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal",
+                indicator="GGXWDG_NGDP").json()["data"]
+    assert data["year"] == 2025 and data["year_rule"]
+    rows = {c["country"]: c for c in data["countries"]}
+    assert len(rows) == 40 and data["countries_with_value"] == 3
+    assert rows["FRA"]["value"] == 115.534073 and rows["FRA"]["estimate"] is False
+    assert rows["IND"]["estimate"] is None  # 2025 est à cheval sur FY2024/25
+    assert rows["BGD"]["estimate"] is None  # et sur FY2025/26
+    assert rows["USA"] == {"country": "USA", "latest_actual": None, "year": 2025, "value": None,
+                           "estimate": None, "absent_reason": "not_published_by_source"}
+
+
+def test_compare_on_the_gdd_defaults_to_its_last_year(monkeypatch):
+    data = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal",
+                indicator="FL_S13_POGDP_PT").json()["data"]
+    assert data["year"] == 2024 and data["countries_with_value"] == 2
+
+
+def test_a_country_outside_the_panel_is_404_and_names_the_panel(monkeypatch):
+    r = _get(monkeypatch, _loaded(), "/api/v1/macro/states/fiscal/PRT")
+    assert r.status_code == 404 and "FRA" in r.json()["detail"]
+
+
+def test_empty_and_unreachable_stores_are_named(monkeypatch):
+    assert _get(monkeypatch, _factory(), "/api/v1/macro/states/fiscal/FRA").json()[
+        "unavailable_reason"] == "no_rows"
+    assert _get(monkeypatch, None, "/api/v1/macro/states/fiscal",
+                indicator="GGR_NGDP").json()["unavailable_reason"] == "store_unreachable"
+
+
+def test_an_unknown_indicator_is_422(monkeypatch):
+    r = _get(monkeypatch, _factory(), "/api/v1/macro/states/fiscal", indicator="NGDP")
+    assert r.status_code == 422
+
+
+# --- L'outil MCP --------------------------------------------------------------
+
+
+def test_the_mcp_tool_relays_to_one_route_or_the_other(monkeypatch):
+    from app import mcp_tools_data
+    from app.mcp_server import build_server
+
+    seen = []
+
+    async def fake_relay(path, params=None, **kwargs):
+        seen.append((path, params))
+        return {"source": "imf", "data": {}}
+
+    monkeypatch.setattr(mcp_tools_data, "relay_get", fake_relay)
+    server = build_server()
+    asyncio.run(server.call_tool("macro_states_fiscal", {"country": "FRA"}))
+    asyncio.run(server.call_tool("macro_states_fiscal", {"indicator": "GGR_NGDP", "year": 2024}))
+    assert seen == [
+        ("/api/v1/macro/states/fiscal/FRA", None),
+        ("/api/v1/macro/states/fiscal", {"indicator": "GGR_NGDP", "year": 2024}),
+    ]

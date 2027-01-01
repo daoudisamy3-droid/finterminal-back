@@ -713,7 +713,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.currency_compare` | `docs/phase0/d271-devise-position.md`, `docs/phase0/d273-devises-dividendes.md` |
 | `app.services.decision_log` | `docs/phase0/r121-2-decision-log.md` |
 | `app.services.defauts` | `docs/phase0/d288-defaut-de-code-en-panne.md` |
-| `app.services.entrepot_prix` | — |
+| `app.services.entrepot_prix` | `docs/phase0/inventaire-secrets.md` |
 | `app.services.esef_client` | — |
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |

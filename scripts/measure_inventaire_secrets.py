@@ -120,7 +120,7 @@ CATALOGUE: dict[str, dict[str, str]] = {
     "DATABASE_URL": {
         "source": "PostgreSQL (Railway)",
         "nature": "secret",
-        "absence": "portefeuille et jeux reconstruits désactivés (avertissement) ; les scripts de mesure qui la lisent sortent sans rien écrire",
+        "absence": "portefeuille et jeux reconstruits désactivés au démarrage (avertissement)",
     },
     "DATABASE_PUBLIC_URL": {
         "source": "PostgreSQL (Railway), adresse publique",
@@ -130,7 +130,7 @@ CATALOGUE: dict[str, dict[str, str]] = {
     "FINTERMINAL_API_KEY": {
         "source": "Clé partagée d'accès à l'API",
         "nature": "public",
-        "absence": "contrôle d'accès désactivé, l'API répond à tout appelant (avertissement) ; les scripts clients n'envoient pas l'en-tête. N'est PAS un secret : elle part dans le bundle du front (doctrine n° 5)",
+        "absence": "contrôle d'accès désactivé, l'API répond à tout appelant (avertissement). N'est PAS un secret : elle part dans le bundle du front (doctrine n° 5)",
     },
     "FINTERMINAL_OWNER_PASSWORD": {
         "source": "Connexion du propriétaire (cookie de session)",
@@ -200,17 +200,17 @@ CATALOGUE: dict[str, dict[str, str]] = {
     "FINTERMINAL_API_BASE": {
         "source": "Scripts clients de l'API",
         "nature": "reglage",
-        "absence": "le script refuse de partir",
+        "absence": "le script saute sa mesure en le disant, ou sort en erreur (`SystemExit`), selon le script",
     },
     "FINTERMINAL_API_URL": {
         "source": "Scripts clients de l'API",
         "nature": "reglage",
-        "absence": "la production par défaut",
+        "absence": "adresse de production écrite dans le script (`DEFAULT_API`)",
     },
     "FINTERMINAL_BASE_URL": {
         "source": "Scripts clients de l'API",
         "nature": "reglage",
-        "absence": "le script sort sans rien mesurer",
+        "absence": "le mode qui interroge la production s'arrête en le disant, sans inventer de compte",
     },
     "HTTPS_PROXY": {
         "source": "Proxy sortant (posé par le système, lu par les bibliothèques HTTP)",
@@ -220,7 +220,7 @@ CATALOGUE: dict[str, dict[str, str]] = {
     "OHLCV_MEASURE_CACHE": {
         "source": "Scripts de mesure des bougies",
         "nature": "reglage",
-        "absence": "dossier par défaut du script",
+        "absence": "dossier temporaire du système (`finterminal-ohlcv-measures`)",
     },
     "PHASE0_DL_DIR": {
         "source": "Scripts de mesure (dossier de téléchargement)",

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~12:10 Paris — pilote local (Sonnet) : R165, les indices de la Banque mondiale, PR back #1622
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Aucune ligne F prenable, R85 demande Railway, R119-3 une opération Railway ; prise : R165 (alternance : R164 était back, mais aucune F prête).
+- **Mesuré** (critères C1 à C7 poussés avant l'ouverture du classeur) : la feuille `Monthly Indices` porte 16 indices, 803 mois (1960M01 → 2026M11), aucune cellule absente, base 2010 = 100 en dollars courants. Aucun doublon avec P14 (7 valeurs communes au plus sur 803, du hasard ; seul `natural_gas_index` est servi). 27 Ko par série, 438 Ko pour les seize, soit 219 % du plafond MCP.
+- **Trouvé** : le critère C5 (« au moins une valeur commune ») était trop large ; le doc le dit et sert le taux à côté. Hiérarchie des indices sur quatre lignes d'en-tête, `Precious Metals` sans parent dans la grille, une décimale sur tout l'historique.
+- **Livré** : `docs/phase0/p22-pink-indices.md` + `.json`, `python -m scripts.measure_p22_pink_indices`, ligne R168 (code) en `PRÊT`. CI verte, PR `#1622` prête, non fusionnée (le pilote fusionne).
+- **Au réveil suivant** : R168 (le code), ou R166 / R167 (Phase 0) ; les lignes F attendent le job du 06/01.
+
 ## 2027-01-02 ~10:20 Paris — pilote local (Opus) : R164, le détail des matières premières à 22 contrats, PR back #1621
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Aucune ligne F prenable (toutes attendent le 06/01 ou R119-3), R85 demande Railway ; prise : R164.

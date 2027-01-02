@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~08:00 Paris — pilote local (Sonnet) : R160, la courbe des échéances, Phase 0, PR back #1615
+
+- **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, arbre vide : le commit du verrou doit citer son parent), aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Dernière livrée R159 (back), donc front d'abord : `macro_climate_oni` rend encore `no_rows`, F201 à F203 attendent le job `bis` de 07:20 UTC. Prise : R160.
+- **Mesuré** (651 sondes Yahoo depuis le pilote, critères écrits avant la lecture) : les 21 matières servent au moins 3 échéances cotées et à jour. 9 en courbe longue (WTI et gaz naturel 24/24 jusqu'en 2029-01), 10 en courbe, TTF (4) et riz (5) en courbe courte. Cacao et coton : 9 échéances chacun.
+- **Limite** : Yahoo ne garde pas les contrats échus (seul `CLZ26.NYM` rend encore 2 264 lignes). La courbe du passé se constitue, elle ne se reconstruit pas. Pour les matières qui ne cotent que certains mois, « disparu » peut être « jamais coté » : dit dans la page.
+- **Livré** : `scripts/measure_p22_courbe.py`, `docs/phase0/p22-courbe-echeances.{md,json}`, aucune ligne dans `app/`. CI verte (`pytest`, `etat`), à fusionner par le pilote.
+- **Suite** : R161 (CFTC élargi, code) ou R162 (USGS) ; F201 à F203 dès que le job `bis` a passé. Le jeu quotidien de courbes demande un service cron de plus : go de Daoudi.
+
 ## 2027-01-02 ~06:10 Paris — pilote local (Sonnet) : R159, les prix quotidiens Yahoo, Phase 0, PR back #1614
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (la #1613 de R158 était fusionnée), `#1586` sans réponse, `#1516` déjà traité. Dernière livrée R158 (back), donc front d'abord : F193 à F199 et F201 à F203 attendent tous le job `bis` de 07:20 UTC ou le `worldbank_wdi` du 2027-01-06, rien de prenable. Prise : R159.

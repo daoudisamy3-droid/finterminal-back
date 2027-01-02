@@ -329,6 +329,22 @@ Les deux rapports portent sur la semaine close le **vendredi** : la donnée a
 **5 à 6 jours à sa parution, jusqu'à 12 ou 13 juste avant la suivante**.
 `period_end`, `published_at` et `data_age_days` sont tous trois servis.
 
+**La prochaine date du pétrole (R169, 2027-01-02).** Le WPSR n'en écrit aucune :
+`next_release` la **déduit**, et le dit (`origin: "rule"`). Mercredi 10:30 ET,
+sauf les semaines que la page « Weekly Petroleum Status Report Schedule » de
+l'EIA liste en exception (jeudi 12:00 ET, semaines à férié), liste transcrite
+dans `docs/sources/eia-wpsr-calendrier-2026-12-19.md`. On sert la **liste** et
+pas une règle de fériés, alors que celle-ci la retrouve 12 fois sur 12 (R166,
+`docs/phase0/p22-eia-agenda.md`) : au gaz, la même sorte de règle rate 3
+exceptions sur 12, toutes décidées hors du calendrier légal (deuil national,
+veille de Noël fermée). La règle reste dans un test, comme garde de
+transcription. Deux limites servies dans `schedule` : la page vivante rend 403
+depuis le poste, la liste vient de la **copie d'archive du 2026-12-19** ; et
+au-delà de sa dernière exception (`covers_until`, 2028-01-20), `date` sort
+`null` (`schedule_not_transcribed`) au lieu d'être prolongée. À relire chaque
+automne. L'instant se lit à New York (`now_utc` de la route, figeable) : une
+sortie à l'heure pile est passée.
+
 ---
 
 ## 8. TTL et cache

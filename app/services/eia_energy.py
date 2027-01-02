@@ -67,6 +67,7 @@ import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable
+from zoneinfo import ZoneInfo
 
 from app.config_portfolio import (
     PORTFOLIO_COMMODITY_MAPPING,
@@ -961,6 +962,101 @@ GAS_RELEASE = {
     "frequency": "weekly",
     "source": "ir.eia.gov/ngs/ngs.html",
 }
+
+
+# --- Le PROCHAIN rapport pétrole (R169) -------------------------------------
+#
+# Le gaz LIT sa prochaine date (`next_release_date`, écrite par l'EIA). Le
+# pétrole n'en écrit aucune : elle se DÉDUIT, donc `origin: "rule"`, jamais
+# présentée comme publiée. Mercredi 10:30 ET, sauf les semaines que la page
+# « Weekly Petroleum Status Report Schedule » de l'EIA liste en exception.
+# Mesuré à R166 (`docs/phase0/p22-eia-agenda.md`) : la règle « un férié fédéral
+# du lundi au mercredi → jeudi 12:00 » retrouve ces 12 exceptions sans une de
+# trop ; au gaz, la même sorte de règle en rate 3 sur 12 (deuil national,
+# veille de Noël fermée par décret). On sert donc la LISTE publiée, pas la
+# règle des fériés : une fermeture décrétée n'est dans aucun calendrier légal.
+# Clé : le vendredi qui clôt la semaine ; valeur : date, heure ET, motif.
+# Transcrit de `docs/sources/eia-wpsr-calendrier-2026-12-19.md`.
+PETROLEUM_SCHEDULE_EXCEPTIONS: dict[date, tuple[date, str, str]] = {
+    date(2026, 1, 16): (date(2026, 1, 22), "12:00", "Martin Luther King Jr. Day"),
+    date(2026, 2, 13): (date(2026, 2, 19), "12:00", "President's Day"),
+    date(2026, 5, 22): (date(2026, 5, 28), "12:00", "Memorial Day"),
+    date(2026, 9, 4): (date(2026, 9, 10), "12:00", "Labor Day"),
+    date(2026, 10, 9): (date(2026, 10, 15), "12:00", "Columbus Day"),
+    date(2026, 11, 6): (date(2026, 11, 12), "12:00", "Veterans Day"),
+    date(2027, 1, 15): (date(2027, 1, 21), "12:00", "Martin Luther King Jr. Day"),
+    date(2027, 2, 12): (date(2027, 2, 18), "12:00", "President's Day"),
+    date(2027, 5, 28): (date(2027, 6, 3), "12:00", "Memorial Day"),
+    date(2027, 7, 2): (date(2027, 7, 8), "12:00", "Independence Day"),
+    date(2027, 9, 3): (date(2027, 9, 9), "12:00", "Labor Day"),
+    date(2027, 10, 8): (date(2027, 10, 14), "12:00", "Columbus Day"),
+    date(2028, 1, 14): (date(2028, 1, 20), "12:00", "Martin Luther King Jr. Day"),
+}
+# La page vivante rend 403 depuis le poste (Akamai, relu le 2027-01-02) : la
+# liste vient de la copie de la Wayback Machine du 2026-12-19, et le dit.
+# Au-delà de la dernière exception listée, la page ne dit plus rien : on ne
+# prolonge pas la liste, la date sort `null` (à relire chaque automne).
+PETROLEUM_SCHEDULE_SOURCE = {
+    "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+    "read_from": "web.archive.org, copie du 2026-12-19",
+    "read_on": "2027-01-02",
+    "sha256": "a24acb74780b88384340e529622b8453c27da7eb120c2db59b23ca63c4921ac1",
+    "covers_until": "2028-01-20",
+}
+_PETROLEUM_STANDARD_TIME_ET = "10:30"
+_NEW_YORK = ZoneInfo("America/New_York")
+
+
+def _petroleum_release_of(week_ending: date) -> tuple[date, str, str | None]:
+    listed = PETROLEUM_SCHEDULE_EXCEPTIONS.get(week_ending)
+    if listed is not None:
+        return listed
+    return week_ending + timedelta(days=5), _PETROLEUM_STANDARD_TIME_ET, None
+
+
+def next_petroleum_release(now: datetime) -> dict[str, Any]:
+    """Date et heure ET du prochain WPSR après `now` (aware), déduites.
+
+    Une sortie à l'heure pile est comptée comme passée.
+    """
+    now_et = now.astimezone(_NEW_YORK)
+    today = now_et.date()
+    # Le vendredi d'il y a une semaine au moins : son rapport peut encore
+    # être à venir (jeudi 12:00 d'une semaine à férié).
+    week_ending = today - timedelta(days=(today.weekday() - 4) % 7 + 7)
+    while True:
+        release, time_et, holiday = _petroleum_release_of(week_ending)
+        hour, minute = (int(part) for part in time_et.split(":"))
+        moment = datetime(
+            release.year, release.month, release.day, hour, minute, tzinfo=_NEW_YORK
+        )
+        if moment > now_et:
+            break
+        week_ending += timedelta(days=7)
+    base = {
+        "origin": "rule",
+        "rule": (
+            "mercredi 10:30 ET, sauf les semaines que le calendrier publié "
+            "par l'EIA liste en exception (jour férié : jeudi 12:00 ET)"
+        ),
+        "schedule": PETROLEUM_SCHEDULE_SOURCE,
+    }
+    if release > date.fromisoformat(PETROLEUM_SCHEDULE_SOURCE["covers_until"]):
+        return {
+            "date": None,
+            "time_et": None,
+            "week_ending": None,
+            "holiday": None,
+            "unavailable_reason": "schedule_not_transcribed",
+            **base,
+        }
+    return {
+        "date": release.isoformat(),
+        "time_et": time_et,
+        "week_ending": week_ending.isoformat(),
+        "holiday": holiday,
+        **base,
+    }
 
 
 def http_date_to_iso(raw: str | None) -> str | None:

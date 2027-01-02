@@ -1,5 +1,5 @@
 {
- "lu_le": "2027-01-02T04:00Z/04:15Z",
+ "lu_le": "2027-01-02T03:50Z/04:00Z",
  "outils": "screener_options ; screener(industry=..., country='all', mic='all', limit=1) ; screener(ff48=..., country='all', mic='all', limit=200, Util en deux pages de 100)",
  "options": {
   "industry": [

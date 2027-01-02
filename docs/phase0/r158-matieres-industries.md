@@ -10,7 +10,7 @@ branche) ; la décision D1, prise **après**, y est écrite comme telle. Sources
 | `sic-fama-french-gel.json` | libellés des plages SIC de `Siccodes48` | déjà commité (FF48, arbitrage `#385`) |
 | `r158-gics-gel.json` | les 16 définitions de sous-industries GICS citées | classeur MSCI « GICS structure and definitions, effective close of 17 March 2023 », SHA-256 `344cc4d3…4e6e59`, lu le 2027-01-02 |
 | `r158-financedatabase-categories.json` | la liste publiée des industries de FinanceDatabase | `scripts/categories.json` du dépôt `JerBouma/FinanceDatabase` (MIT, dernier commit 2027-01-01), lu le 2027-01-02 |
-| `r158-screener-mcp.json` | options du screener, totaux par industrie, lignes par code SIC | MCP FinTerminal, 2027-01-02 entre 04:00 et 04:15 UTC |
+| `r158-screener-mcp.json` | options du screener, totaux par industrie, lignes par code SIC | MCP FinTerminal, 2027-01-02 entre 03:50 et 04:00 UTC |
 
 Les lignes par code SIC viennent de `screener(ff48=…, country="all", mic="all")` pour les
 neuf industries FF48 touchées (Oil, Util, Coal, Gold, Mines, Agric, Food, Chems, Txtls) :

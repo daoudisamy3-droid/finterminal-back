@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~20:55 Paris — pilote local (Opus) : F208, les seize indices de prix de la Banque mondiale, front#374 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R172 (back) → F208.
+- **Fait** (`../depot-front`, branche `agent/f208-indices-pink-sheet`) : partie « Indices de prix » dans le bloc mensuel Banque mondiale — hiérarchie servie (aucun parent déduit), base 2010 = 100 en dollars courants écrite en clair, un axe d'indice commun, une décimale, pondérations du 2 mai 2023 à l'ouverture. Aucune route neuve.
+- **Mesuré** : fixture des vraies routes (vrai classeur, réseau réel) ; production recoupée au MCP (total 126,2, énergie 127,7, hors énergie 123,1 en novembre 2026). Borne 3 300 points : 4 indices complets = 3 212 passent, 5 = 4 015 refusés AVANT l'appel ; le 422 réel du back confirme.
+- **Vérifié** : `check:pink-sheet-indices` 45/45, vitest 8/8 ; local : build 0, 144/145 `check:*` à 0, smoke 107/107 ; `check:unit` 1 sur délais de 5 s dépassés sous charge (fichiers différents à chaque passage, `matiereDetail`/`indiceDetail` 25/25 seuls avec et sans le changement). CI de front#374 : `verifier` success. Non fusionnée (pilote).
+- **Au réveil suivant** : après fusion de la PR front par le pilote, PR back qui passe F208 à `LIVRÉ` (`front#N`) ; puis alternance → première ligne back `PRÊT` (R173).
+
 ## 2027-01-02 ~19:40 Paris — pilote local (Opus) : R172, Phase 0 des sociétés par métal, PR back #1633
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée F207 (front) → R172 (R85 et R119-3 demandent Railway).

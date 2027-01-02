@@ -194,6 +194,7 @@ from app.db.models import ClimatOniSeries
 from app.db.models import FaoFoodPriceSeries
 from app.db.models import FaostatProductionFile
 from app.db.models import UsgsMcsEdition
+from app.db.models import FuturesCurveClose
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -367,6 +368,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # jour de la VÉRIFICATION de l'édition, jamais l'édition (annuelle).
     # Entré EN MÊME TEMPS que ses tables et son étape.
     "usgs_minerals": UsgsMcsEdition.checked_on,
+    # Courbe des échéances (R171) : seconde étape de `valuation_multiples`, le
+    # jour de la LECTURE, jamais la séance (un férié n'en écrit aucune).
+    # Entré EN MÊME TEMPS que sa table et son étape.
+    "futures_curve": FuturesCurveClose.captured_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

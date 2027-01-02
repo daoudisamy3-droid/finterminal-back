@@ -1569,6 +1569,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # (`usgs_mcs_editions.checked_on`), jamais par l'édition — annuelle, la
     # dernière publiée le 2026-02-06. Même seuil que les deux étapes d'avant.
     "usgs_minerals": 10,
+    # La courbe des échéances (R171) : SECONDE étape de `valuation_multiples`
+    # (22:40 UTC du lundi au vendredi), datée par le jour de la LECTURE
+    # (`futures_curve_closes.captured_on`). Même seuil que sa première étape :
+    # le plus long écart entre deux passages est de trois jours (vendredi → lundi).
+    "futures_curve": 5,
     # NOAA, indices El Niño RONI et ONI (R151) : SECONDE étape du job QUOTIDIEN
     # `bis`, datée par le jour de la VÉRIFICATION (`climat_oni_series.checked_on`),
     # jamais par la dernière saison (une par mois, « by the 5th »). Même seuil

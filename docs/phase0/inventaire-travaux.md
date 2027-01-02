@@ -2,7 +2,7 @@
 
 Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAYS`, croisé avec le bloc `freshness` du MCP `health` lu le 2026-12-30T23:58:38Z (`docs/phase0/inventaire-travaux-health.json`). Rejouable : `.venv/Scripts/python -m scripts.measure_inventaire_travaux`. Lecture seule.
 
-**37 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
+**38 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
 
 ## Un jeu par ligne
 
@@ -25,6 +25,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 | `foreign_reports` | foreign_reports | 0 5 * * 2 | 7 j | 10 j | 1 | ok 2026-12-29T05:02 | True | — |
 | `fund_close_check` | — | — | — | 4 j | no_rows | — | — | seconde etape de `fund_valuation` (`scripts.check_fund_closes`) |
 | `fund_valuation` | fund_valuation | 30 23 * * 1-5 | 3 j | 4 j | no_rows | ok 2026-12-30T23:32 | True | — |
+| `futures_curve` | — | — | — | 5 j | — | — | — | seconde etape de `valuation_multiples` (`scripts.refresh_futures_curve`) |
 | `imf_fiscal` | imf_fiscal | 30 4 * * 2 | 7 j | 10 j | — | — | — | — |
 | `insider_form345_lines` | insider_lines | 30 5 * * 0 | 7 j | 10 j | no_rows | — | — | — |
 | `macro_regime_stress` | macro_regime_stress | 0 5 * * 5 | 7 j | 10 j | 5 | ok 2026-12-25T05:01 | True | — |
@@ -59,6 +60,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 * `eia_coal` : absent du gel de `health` (R149-5b, entre apres le gel ; seconde etape de worldbank_wdi), a relire au MCP apres deploiement
 * `fao_food_prices` : absent du gel de `health` (R152, entre apres le gel ; troisieme etape de bis), a relire au MCP apres deploiement
 * `faostat_production` : absent du gel de `health` (R154, entre apres le gel ; quatrieme etape de bis), a relire au MCP apres deploiement
+* `futures_curve` : absent du gel de `health` (R171, entre apres le gel ; seconde etape de valuation_multiples), a relire au MCP apres deploiement
 * `imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement
 * `source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement
 * `usgs_minerals` : absent du gel de `health` (R162, entre apres le gel ; troisieme etape de worldbank_wdi), a relire au MCP apres deploiement

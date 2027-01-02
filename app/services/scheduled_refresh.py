@@ -1017,7 +1017,17 @@ JOBS: dict[str, Job] = {
     "valuation_multiples": Job(
         name="valuation_multiples",
         dataset="valuation_multiples_capture",
-        steps=(("scripts.refresh_capture_multiples",),),
+        # DEUX étapes depuis R171, et la seconde ne coûte aucun service
+        # Railway neuf : la courbe des échéances des 21 matières se lit chez le
+        # MÊME fournisseur, le même soir, après le règlement de tous les
+        # contrats (CME, ICE US, ICE Endex) et avant la réouverture de Globex
+        # (23:00 UTC). Après les multiples et jamais avant : `run_steps`
+        # s'arrête au premier échec, donc une panne de la courbe ne peut pas
+        # priver le dépôt de ses multiples.
+        steps=(
+            ("scripts.refresh_capture_multiples",),
+            ("scripts.refresh_futures_curve",),
+        ),
         min_interval_days=1,
         where="railway",
         cron="40 22 * * 1-5",
@@ -1037,6 +1047,12 @@ JOBS: dict[str, Job] = {
             "fixe la durée.",
             "Aucune clé, aucun service payant. Un titre sans AUCUNE valeur lue "
             "fait sortir le job en 1, ses lignes à `null` écrites quand même.",
+            "**Seconde étape, la courbe des échéances** (R171, "
+            "`scripts.refresh_futures_curve`) : la clôture de chaque contrat "
+            "daté des 21 matières, relue sur un mois (un soir manqué se "
+            "rattrape), que Yahoo efface à l'échéance (R160). Jeu "
+            "`futures_curve` à part dans `/health`, daté par le jour de la "
+            "lecture, 5 jours comme la première étape.",
         ),
     ),
     # --- Quotidien, Eurostat par pays (P24, R130) ---------------------------

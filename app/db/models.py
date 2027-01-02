@@ -3968,3 +3968,29 @@ class UsgsMcsValue(Base):
     notes = Column(Text, nullable=True)
     is_aggregate = Column(Boolean, nullable=False)
     captured_on = Column(Date, nullable=False)
+
+
+class FuturesCurveClose(Base):
+    """La clôture d'un contrat à terme DATÉ à une séance (R171, lot P22).
+
+    Écrite par `scripts/refresh_futures_curve.py`, seconde étape du job
+    `valuation_multiples`, lue par `/api/v1/markets/commodities/{symbol}/curve`.
+    Yahoo ne garde pas les contrats échus (R160) : cette table est la seule
+    mémoire de la courbe passée, et ne se reconstruit pas.
+
+    Clé (séance, contrat) : un passage relit les cinq dernières séances et les
+    remplace à l'identique, jamais de suppression. Une séance sans clôture n'a
+    pas de ligne — aucune valeur reprise de la veille, aucune interpolée.
+    `captured_on` est le jour de la dernière LECTURE : la colonne de `/health`.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "futures_curve_closes"
+
+    session_date = Column(Date, primary_key=True)
+    contract = Column(String, primary_key=True)  # `CLF27.NYM`
+    commodity = Column(String, nullable=False, index=True)  # `CL=F`
+    delivery_month = Column(String, nullable=False)  # `2027-01`
+    close = Column(Float, nullable=False)
+    captured_on = Column(Date, nullable=False)

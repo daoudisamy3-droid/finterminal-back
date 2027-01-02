@@ -11,7 +11,7 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>202 routes, 174 outils MCP"]
+    terminal["FinTerminal back<br/>203 routes, 175 outils MCP"]
     sources["Sources tierces<br/>39 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
@@ -99,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>236 modules : calcul pur et un client par source"]
+    services["app/services/<br/>237 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -114,6 +114,7 @@ flowchart TB
         r_app_routes_fao_food_prices["app.routes.fao_food_prices<br/>1 routes"]
         r_app_routes_faostat_production["app.routes.faostat_production<br/>1 routes"]
         r_app_routes_fund["app.routes.fund<br/>7 routes"]
+        r_app_routes_futures_curve["app.routes.futures_curve<br/>1 routes"]
         r_app_routes_goal["app.routes.goal<br/>1 routes"]
         r_app_routes_halal["app.routes.halal<br/>1 routes"]
         r_app_routes_halal_etf_costs["app.routes.halal_etf_costs<br/>1 routes"]
@@ -143,7 +144,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>115 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>116 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -186,6 +187,7 @@ flowchart TB
         t_fund_proposal["fund_proposal"]
         t_fund_refusal["fund_refusal"]
         t_fund_valuation["fund_valuation"]
+        t_futures_curve_closes["futures_curve_closes"]
         t_halal_status["halal_status"]
         t_halal_status_history["halal_status_history"]
         t_imf_fiscal_breaks["imf_fiscal_breaks"]

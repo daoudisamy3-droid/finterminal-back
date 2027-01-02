@@ -1,6 +1,6 @@
 {
   "lu_le": "2026-12-30T23:58:38Z",
-  "nb_jeux": 37,
+  "nb_jeux": 38,
   "nb_travaux_planifies": 26,
   "lignes": [
     {
@@ -351,6 +351,24 @@
         "exit_code": 0
       },
       "declare_le": "2026-10-31",
+      "trous": []
+    },
+    {
+      "jeu": "futures_curve",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 5,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "seconde etape de `valuation_multiples` (`scripts.refresh_futures_curve`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
       "trous": []
     },
     {
@@ -794,6 +812,7 @@
     "`eia_coal` : absent du gel de `health` (R149-5b, entre apres le gel ; seconde etape de worldbank_wdi), a relire au MCP apres deploiement",
     "`fao_food_prices` : absent du gel de `health` (R152, entre apres le gel ; troisieme etape de bis), a relire au MCP apres deploiement",
     "`faostat_production` : absent du gel de `health` (R154, entre apres le gel ; quatrieme etape de bis), a relire au MCP apres deploiement",
+    "`futures_curve` : absent du gel de `health` (R171, entre apres le gel ; seconde etape de valuation_multiples), a relire au MCP apres deploiement",
     "`imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement",
     "`source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement",
     "`usgs_minerals` : absent du gel de `health` (R162, entre apres le gel ; troisieme etape de worldbank_wdi), a relire au MCP apres deploiement",

@@ -5064,6 +5064,46 @@ def register_discovery(server: FastMCP) -> None:
             params["commodity"] = commodity
         return await relay_get("/api/v1/macro/commodities/usgs-minerals", params=params)
 
+    # --- La courbe des échéances, gardée chaque soir (R171, lot P22) ----------
+
+    @server.tool()
+    async def markets_commodity_curve(
+        symbol: Annotated[
+            Literal[
+                "CL=F", "BZ=F", "NG=F", "HG=F", "GC=F", "SI=F", "ZW=F", "ZC=F", "PL=F",
+                "TTF=F", "PA=F", "ALI=F", "ZS=F", "ZR=F", "SB=F", "KC=F", "CC=F", "CT=F",
+                "ZL=F", "LE=F", "HE=F",
+            ],
+            Field(description="Une des 21 matières (symbole continu de `markets_commodity_detail`, sans les bovins d'engraissement)."),
+        ],
+        date: Annotated[str | None, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] = None,
+    ) -> dict[str, Any]:
+        """La courbe des échéances d'une matière : la clôture de chaque contrat daté à une séance. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (seconde étape du job
+        `valuation_multiples`, 22:40 UTC les jours de semaine), jamais à la
+        requête. **Yahoo efface les contrats échus** (mesuré, R160) : la
+        courbe passée n'existe que depuis que FinTerminal la garde, et
+        `kept_since` dit depuis quand ; une `date` antérieure sort
+        `unavailable_reason: before_first_capture`. `date` : la dernière
+        séance gardée au plus tard ce jour-là (défaut : la dernière).
+
+        `points` : `{contract, delivery_month, close}` du plus proche au plus
+        lointain (`CLF27.NYM`, `2027-01`), unité de cotation du contrat (celle
+        de `markets_commodity_detail`). Une échéance sans clôture ce jour-là
+        est absente, jamais interpolée ni reprise de la veille. Sondé : du mois
+        passé à 24 mois, sur les codes de mois qui cotaient le 2027-01-02.
+        Âge : `captured_on` (jour de la lecture) et `stale`. Aucune lecture de
+        déport ou de report. Table vide → `unavailable_reason: no_rows`.
+        Enveloppe `{source, data}` ; `source: "yfinance"`.
+        """
+        params: dict[str, Any] = {}
+        if date is not None:
+            params["date"] = date
+        return await relay_get(
+            f"/api/v1/markets/commodities/{symbol.removesuffix('=F')}/curve", params=params
+        )
+
     # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
 
     @server.tool()

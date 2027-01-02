@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~11:30 Paris — pilote local (Sonnet) : R166, l'agenda EIA (Phase 0), PR back #1624
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Lignes F toutes en attente (06/01 ou R119-3) ; R85 demande Railway ; prise : R166.
+- **Mesuré** : le gaz sert déjà la date du dernier rapport (2026-12-31) et du prochain (2027-01-07), écrites par l'EIA ; le pétrole n'en sert aucune ; `macro_calendar` (FRED) n'a aucune ligne EIA. Une règle de fériés retrouve 12/12 des exceptions pétrole, 9/12 au gaz (les 3 ratés = les lignes `Updated`).
+- **Obstacle** : la page pétrole de l'EIA sort en 403 depuis le pilote (Akamai) ; lue par la copie Wayback du 2026-12-19, gzip, décompressée par Python.
+- **Livré** : script `measure_p22_eia_agenda`, gel, rapport `p22-eia-agenda.md`, ligne R169 (le code, option a) ajoutée. Rien dans `app/`.
+- **Au réveil suivant** : PR #1624 à fusionner si la CI (pytest en cours à 11:20) est verte ; puis R167 (Phase 0 gaz européen), R169.
+
 ## 2027-01-02 ~11:00 Paris — pilote local (Opus) : R168, les 16 indices de la Banque mondiale servis, PR back #1623
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Lignes F : toutes attendent le 06/01 ou D312 (`macro_climate_oni` toujours `no_rows` au MCP). R85 demande Railway ; prise : R168, première `PRÊT` prenable (avant R166).

@@ -1,0 +1,191 @@
+{
+  "lu_le": "2027-01-02",
+  "note": "Observations faites au MCP FinTerminal le 2027-01-02 entre 03:00 et 03:10 UTC, recopiees champ par champ (le connecteur reecrit le JSON : on compare des valeurs, jamais des octets). Les dates quotidiennes des neuf contrats viennent du gel commite de la Phase 0 du detail (docs/phase0/detail-matiere-gel.json, lu au meme outil le 2026-12-29).",
+  "sources": {
+    "pink_sheet": {
+      "outil": "commodities_pink_sheet",
+      "lu_a": "2027-01-02T03:05Z",
+      "etat": "ok",
+      "kind": "prix",
+      "frequence": "mensuelle",
+      "millesime": "December 02, 2026",
+      "badges": {
+        "petrole_wti": {"cle": "crude_oil_wti", "debut": "1982-01", "fin": "2026-11"},
+        "brent": {"cle": "crude_oil_brent", "debut": "1960-01", "fin": "2026-11"},
+        "gaz_us": {"cle": "natural_gas_us", "debut": "1960-01", "fin": "2026-11"},
+        "gaz_europe": {"cle": "natural_gas_europe", "debut": "1960-01", "fin": "2026-11"},
+        "charbon": {"cle": "coal_australian", "debut": "1970-01", "fin": "2026-11"},
+        "or": {"cle": "gold", "debut": "1960-01", "fin": "2026-11"},
+        "argent": {"cle": "silver", "debut": "1960-01", "fin": "2026-11"},
+        "platine": {"cle": "platinum", "debut": "1960-01", "fin": "2026-11"},
+        "cuivre": {"cle": "copper", "debut": "1960-01", "fin": "2026-11"},
+        "aluminium": {"cle": "aluminum", "debut": "1960-01", "fin": "2026-11"},
+        "nickel": {"cle": "nickel", "debut": "1960-01", "fin": "2026-11"},
+        "zinc": {"cle": "zinc", "debut": "1960-01", "fin": "2026-11"},
+        "minerai_de_fer": {"cle": "iron_ore_cfr_spot", "debut": "1960-01", "fin": "2026-11"},
+        "ble": {"cle": "wheat_us_hrw", "debut": "1960-01", "fin": "2026-11"},
+        "mais": {"cle": "maize", "debut": "1960-01", "fin": "2026-11"},
+        "riz": {"cle": "rice_thai_5_pct", "debut": "1960-01", "fin": "2026-11"},
+        "soja": {"cle": "soybeans", "debut": "1960-01", "fin": "2026-11"},
+        "orge": {"cle": "barley", "debut": "1960-01", "fin": "2020-08"},
+        "cafe": {"cle": "coffee_arabica", "debut": "1960-01", "fin": "2026-11"},
+        "cacao": {"cle": "cocoa", "debut": "1960-01", "fin": "2026-11"},
+        "sucre": {"cle": "sugar_world", "debut": "1960-01", "fin": "2026-11"},
+        "coton": {"cle": "cotton_a_index", "debut": "1960-01", "fin": "2026-11"},
+        "huile_de_palme": {"cle": "palm_oil", "debut": "1960-01", "fin": "2026-11"},
+        "huile_de_soja": {"cle": "soybean_oil", "debut": "1960-01", "fin": "2026-11"},
+        "huile_de_colza": {"cle": "rapeseed_oil", "debut": "2002-02", "fin": "2026-11"},
+        "boeuf": {"cle": "beef", "debut": "1960-01", "fin": "2026-11"},
+        "volaille": {"cle": "chicken", "debut": "1960-01", "fin": "2026-11"},
+        "uree": {"cle": "urea", "debut": "1960-01", "fin": "2026-11"},
+        "phosphates": {"cle": "phosphate_rock", "debut": "1960-01", "fin": "2026-11"},
+        "potasse": {"cle": "potassium_chloride", "debut": "1960-01", "fin": "2026-11"}
+      },
+      "absents": {
+        "palladium": "aucune des 71 series du catalogue",
+        "lithium": "aucune des 71 series du catalogue",
+        "porc": "aucune des 71 series du catalogue (boeuf, poulet, agneau seulement)",
+        "indices_banque_mondiale": "le catalogue sert 71 PRIX ; le seul indice est natural_gas_index (2010=100), la feuille des indices du classeur n'est pas lue"
+      }
+    },
+    "quotidien": {
+      "outil": "markets_commodity_detail",
+      "lu_a": "2026-12-29T19:14Z (gel docs/phase0/detail-matiere-gel.json) ; contrats cotes relus par markets_commodities le 2027-01-02, seance du 2026-12-31",
+      "etat": "ok",
+      "kind": "prix",
+      "frequence": "quotidienne",
+      "badges": {
+        "or": {"cle": "GC=F", "debut": "2000-08-30", "fin": "2026-12-31"},
+        "argent": {"cle": "SI=F", "debut": "2000-08-30", "fin": "2026-12-31"},
+        "petrole_wti": {"cle": "CL=F", "debut": "2000-08-23", "fin": "2026-12-31"},
+        "brent": {"cle": "BZ=F", "debut": "2007-07-30", "fin": "2026-12-31"},
+        "gaz_us": {"cle": "NG=F", "debut": "2000-08-30", "fin": "2026-12-31"},
+        "cuivre": {"cle": "HG=F", "debut": "2000-08-30", "fin": "2026-12-31"},
+        "ble": {"cle": "ZW=F", "debut": "2000-07-17", "fin": "2026-12-31"},
+        "mais": {"cle": "ZC=F", "debut": "2000-07-17", "fin": "2026-12-31"},
+        "platine": {"cle": "PL=F", "debut": "1997-10-29", "fin": "2026-12-31"}
+      },
+      "echeances": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)"
+    },
+    "chokepoints": {
+      "outil": "macro_chokepoints",
+      "lu_a": "2027-01-02T03:08Z",
+      "etat": "ok",
+      "kind": "prix",
+      "frequence": "hebdomadaire",
+      "badges": {
+        "trafic_maritime": {"cle": "28 detroits, weekly_passages", "debut": "2026-01-04", "fin": "2026-12-27"}
+      }
+    },
+    "oni": {
+      "outil": "macro_climate_oni",
+      "lu_a": "2027-01-02T03:01Z",
+      "etat": "no_rows",
+      "kind": "prix",
+      "frequence": "mensuelle",
+      "attendu": {"debut": "1950-01", "source_attendu": "R151, docs/phase0/climat-oni.md"},
+      "badges": {"el_nino": {"cle": "roni", "debut": null, "fin": null}}
+    },
+    "fao": {
+      "outil": "commodities_fao_food_prices",
+      "lu_a": "2027-01-02T03:01Z",
+      "etat": "no_rows",
+      "kind": "prix",
+      "frequence": "mensuelle",
+      "attendu": {"debut": "1990-01", "source_attendu": "R152, docs/phase0/fao-food-prices.md"},
+      "badges": {"indice_fao": {"cle": "food", "debut": null, "fin": null}}
+    },
+    "faostat": {
+      "outil": "commodities_faostat_production",
+      "lu_a": "2027-01-02T03:01Z",
+      "etat": "no_rows",
+      "kind": "production_pays",
+      "frequence": "annuelle",
+      "attendu": {"debut": "1961", "source_attendu": "R153/R154, docs/phase0/p22-faostat.md"},
+      "badges": {
+        "ble": {}, "mais": {}, "riz": {}, "soja": {}, "cafe": {}, "cacao": {},
+        "sucre": {}, "huile_de_palme": {}
+      }
+    },
+    "cftc": {
+      "outil": "cftc_positioning",
+      "lu_a": "2027-01-02T03:06Z",
+      "etat": "ok",
+      "kind": "cftc",
+      "frequence": "hebdomadaire",
+      "rapport": "2026-12-28, fenetre de trois ans depuis 2023-12-29 (158 rapports)",
+      "badges": {
+        "petrole_wti": {"cle": "CL"}, "gaz_us": {"cle": "NG"}, "or": {"cle": "GC"},
+        "argent": {"cle": "SI"}, "cuivre": {"cle": "HG"}
+      }
+    },
+    "stocks_petrole": {
+      "outil": "energy_petroleum_status",
+      "lu_a": "2027-01-02T03:07Z",
+      "etat": "ok",
+      "kind": "stocks",
+      "frequence": "hebdomadaire",
+      "rapport": "semaine du 2026-12-25 ; brut commercial 428,269 Mb, Cushing 25,413 Mb ; aucune consommation servie",
+      "badges": {"petrole_wti": {"cle": "crude_commercial"}, "brent": {"cle": "portfolio_links BZ=F"}}
+    },
+    "stocks_gaz": {
+      "outil": "energy_gas_storage",
+      "lu_a": "2027-01-02T03:07Z",
+      "etat": "ok",
+      "kind": "stocks",
+      "frequence": "hebdomadaire",
+      "rapport": "semaine du 2026-12-25 ; 3 576 Bcf, +7,8 % sur la moyenne 5 ans ; prochain rapport 2027-01-07 (next_release_date)",
+      "badges": {"gaz_us": {"cle": "lower_48"}}
+    },
+    "agenda": {
+      "outil": "agenda",
+      "lu_a": "2027-01-02T03:04Z",
+      "etat": "ok",
+      "kind": "publications",
+      "evenements": [
+        "Inscriptions hebdomadaires au chomage",
+        "Confiance des consommateurs (Universite du Michigan)",
+        "Reunion de la Reserve federale (dernier jour)",
+        "Detachement du dividende",
+        "Paiement du dividende"
+      ]
+    },
+    "screener": {
+      "outil": "screener_options",
+      "lu_a": "2027-01-02T03:05Z",
+      "etat": "ok",
+      "kind": "entreprises",
+      "industries": [
+        "Chemicals", "Construction Materials", "Energy Equipment & Services",
+        "Food Products", "Gas Utilities", "Metals & Mining", "Mining & Metals",
+        "Oil, Gas & Consumable Fuels", "Oil, Gas & Fuels",
+        "Oilfield Services & Equipment", "Paper & Wood Products",
+        "Agric Agriculture", "Food Food Products", "Chems Chemicals",
+        "Steel Steel Works Etc", "Gold Precious Metals",
+        "Mines Non-Metallic and Industrial Metal Mining", "Coal Coal",
+        "Oil Petroleum and Natural Gas"
+      ],
+      "note": "extrait : les seules industries (liste `industry`, 91 libelles) et industries Fama-French 48 (`ff48_industries`, code puis libelle) qui touchent une matiere premiere ; la liste entiere est dans la reponse de l'outil"
+    }
+  },
+  "phase0": {
+    "usgs": {
+      "fichier": "docs/phase0/p22-usgs.md",
+      "kind": "production_pays",
+      "forme": "instantane : 2 annees de production, 1 de reserves, CC0",
+      "badges": ["cuivre", "aluminium", "nickel", "zinc", "minerai_de_fer", "lithium", "or", "argent"]
+    },
+    "boe": {
+      "fichier": "docs/phase0/p22-boe.md",
+      "kind": "prix",
+      "forme": "petrole 1861-2016, fichier fige, usage interne",
+      "badges": ["petrole_wti"]
+    },
+    "ecartees": {
+      "usda": {"fichier": "docs/phase0/r108-offre-demande-physique.md", "raison": "cle exigee (API_KEY_MISSING), hote des fichiers muet"},
+      "amis": {"fichier": "docs/phase0/r108-offre-demande-physique.md", "raison": "injoignable sur 80 et 443"},
+      "jacks": {"fichier": "docs/phase0/r108-offre-demande-physique.md", "raison": "403 d'openICPSR, acces automatise refuse"},
+      "grilli_yang": {"fichier": "docs/phase0/r108-offre-demande-physique.md", "raison": "le site de diffusion ne resout plus en DNS"}
+    }
+  }
+}

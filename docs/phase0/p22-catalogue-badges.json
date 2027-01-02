@@ -1,0 +1,2955 @@
+{
+ "badges": 39,
+ "graphiques": 12,
+ "cases": 468,
+ "comptes": {
+  "servi": 91,
+  "partiel": 46,
+  "branche_vide": 27,
+  "mesure_pas_branche": 9,
+  "ecartee": 38,
+  "non_mesure": 199,
+  "sans_objet": 58
+ },
+ "ordre_des_lots": [
+  {
+   "lot": "screener_correspondance",
+   "cases": 30,
+   "libelle": "Table de correspondance matiere -> industrie du screener (Metals & Mining, FF48 Agric, Oil...), decision ecrite, pas une source"
+  },
+  {
+   "lot": "quotidien_elargi",
+   "cases": 26,
+   "libelle": "Prix quotidien des contrats Yahoo absents des neuf (hypotheses : gaz_europe TTF=F, palladium PA=F, aluminium ALI=F, soja ZS=F, riz ZR=F, sucre SB=F, cafe KC=F, cacao CC=F, coton CT=F, huile_de_soja ZL=F, boeuf LE=F, porc HE=F)"
+  },
+  {
+   "lot": "courbe_echeances",
+   "cases": 21,
+   "libelle": "Courbe des echeances : plusieurs contrats cotes par matiere, pour les neuf"
+  },
+  {
+   "lot": "cftc_elargi",
+   "cases": 13,
+   "libelle": "CFTC : les contrats agricoles, le platine et le palladium (meme jeu 72hh-3qpy)"
+  },
+  {
+   "lot": "usgs",
+   "cases": 11,
+   "libelle": "USGS : production et reserves par pays (instantane), metaux mesures par R156, engrais du meme fichier"
+  },
+  {
+   "lot": "faostat_elargi",
+   "cases": 7,
+   "libelle": "FAOSTAT : orge, coton, huiles de soja et de colza, elevage (production)"
+  },
+  {
+   "lot": "pink_indices",
+   "cases": 4,
+   "libelle": "Pink Sheet : la feuille des indices de la Banque mondiale"
+  },
+  {
+   "lot": "agenda_eia",
+   "cases": 3,
+   "libelle": "Agenda : les rapports hebdomadaires de l'EIA (petrole mercredi, gaz jeudi)"
+  },
+  {
+   "lot": "boe",
+   "cases": 1,
+   "libelle": "Banque d'Angleterre : petrole 1861-2016 (fichier fige, R155)"
+  },
+  {
+   "lot": "stocks_gaz_europe",
+   "cases": 1,
+   "libelle": "Stocks de gaz europeens (source a chercher)"
+  }
+ ],
+ "table": {
+  "petrole_wti": {
+   "tres_long_terme": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-boe.md",
+    "lot": "boe"
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-08-23",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "partiel",
+    "debut": null,
+    "par": "energy_petroleum_status (stock sans consommation)",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "servi",
+    "debut": "2023-12-29",
+    "par": "cftc_positioning",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1982-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "petrole_wti / uree",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-08-23",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "agenda_eia"
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "brent": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2007-07-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "partiel",
+    "debut": null,
+    "par": "energy_petroleum_status (stock sans consommation)",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "brent / uree",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2007-07-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "agenda_eia"
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "gaz_us": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "partiel",
+    "debut": null,
+    "par": "energy_gas_storage (stock sans consommation)",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "servi",
+    "debut": "2023-12-29",
+    "par": "cftc_positioning",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "agenda_eia"
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "gaz_europe": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "stocks_gaz_europe"
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "charbon": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1970-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1970-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1970-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1970-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "servi",
+    "debut": null,
+    "par": "screener_options (Coal Coal)",
+    "lot": null
+   }
+  },
+  "or": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "servi",
+    "debut": "2023-12-29",
+    "par": "cftc_positioning",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "or / argent ; jambes non lues : taux_reel_us, dollar",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "servi",
+    "debut": null,
+    "par": "screener_options (Gold Precious Metals)",
+    "lot": null
+   }
+  },
+  "argent": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "servi",
+    "debut": "2023-12-29",
+    "par": "cftc_positioning",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "argent / or",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "platine": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "1997-10-29",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "1997-10-29",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "palladium": {
+   "tres_long_terme": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "jacks",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "cuivre": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "servi",
+    "debut": "2023-12-29",
+    "par": "cftc_positioning",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-08-30",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "aluminium": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "nickel": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "zinc": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "minerai_de_fer": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "servi",
+    "debut": null,
+    "par": "screener_options (Steel Steel Works Etc)",
+    "lot": null
+   }
+  },
+  "lithium": {
+   "tres_long_terme": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "jacks",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "mesure_pas_branche",
+    "debut": null,
+    "par": "docs/phase0/p22-usgs.md (instantane)",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "ble": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-07-17",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-07-17",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "mais": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "servi",
+    "debut": "2000-07-17",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "markets_commodities ne sert qu'UN contrat cote par matiere (futures_contract.symbol) : aucune courbe de plusieurs echeances ; le 2027-01-02 le platine sort meme sans contrat (futures_contract_refusal: other_contract_quoted)",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "servi",
+    "debut": "2000-07-17",
+    "par": "markets_commodity_detail",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "riz": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "soja": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "orge": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "cafe": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "cacao": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "sucre": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "coton": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "huile_de_palme": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_faostat_production",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "huile_de_soja": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "huile_de_colza": {
+   "tres_long_terme": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "jacks (le plus long servi : 25 ans)",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "2002-02",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "2002-02",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "2002-02",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "boeuf": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "porc": {
+   "tres_long_terme": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "jacks",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "courbe_echeances"
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "cftc_elargi"
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "quotidien_elargi"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "volaille": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "faostat_elargi"
+   },
+   "echanges": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "usda, amis",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "uree": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "uree / brent",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "phosphates": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "phosphates / brent",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "potasse": {
+   "tres_long_terme": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "usgs"
+   },
+   "echanges": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "servi",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet",
+    "lot": null
+   },
+   "liens": {
+    "statut": "servi",
+    "debut": null,
+    "par": "potasse / brent",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "partiel",
+    "debut": "1960-01",
+    "par": "commodities_pink_sheet (mensuelle)",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "screener_correspondance"
+   }
+  },
+  "indice_fao": {
+   "tres_long_terme": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_fao_food_prices",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_fao_food_prices",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "commodities_fao_food_prices",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  },
+  "indices_banque_mondiale": {
+   "tres_long_terme": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "pink_indices"
+   },
+   "prix_recent": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "pink_indices"
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "pink_indices"
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": "pink_indices"
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  },
+  "grilli_yang": {
+   "tres_long_terme": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "grilli_yang",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "grilli_yang",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "grilli_yang",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "ecartee",
+    "debut": null,
+    "par": "grilli_yang",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  },
+  "el_nino": {
+   "tres_long_terme": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "macro_climate_oni",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "macro_climate_oni",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "macro_climate_oni",
+    "lot": null
+   },
+   "liens": {
+    "statut": "branche_vide",
+    "debut": null,
+    "par": "une jambe attend son job",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  },
+  "secheresse": {
+   "tres_long_terme": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  },
+  "trafic_maritime": {
+   "tres_long_terme": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "prix_recent": {
+    "statut": "partiel",
+    "debut": "2026-01-04",
+    "par": "macro_chokepoints (hebdomadaire)",
+    "lot": null
+   },
+   "echeances": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "stocks": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "production_pays": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "echanges": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "cftc": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "saisonnalite": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "liens": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "volatilite": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "publications": {
+    "statut": "non_mesure",
+    "debut": null,
+    "par": "",
+    "lot": null
+   },
+   "entreprises": {
+    "statut": "sans_objet",
+    "debut": null,
+    "par": "",
+    "lot": null
+   }
+  }
+ },
+ "outils_mcp": 173
+}

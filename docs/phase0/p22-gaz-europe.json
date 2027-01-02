@@ -1,0 +1,485 @@
+{
+ "eurostat": {
+  "updated": "2026-12-21T23:00:00+0100",
+  "derniere_periode_ue": "2026-11",
+  "pays": {
+   "AL": {
+    "nom": "Albania",
+    "mois_numeriques": 94,
+    "premier": "2018-01",
+    "dernier": "2026-09",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "AT": {
+    "nom": "Austria",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 5458.754
+   },
+   "BE": {
+    "nom": "Belgium",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 614.1
+   },
+   "BG": {
+    "nom": "Bulgaria",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 426.298
+   },
+   "CY": {
+    "nom": "Cyprus",
+    "mois_numeriques": 143,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "CZ": {
+    "nom": "Czechia",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 2053.269
+   },
+   "DE": {
+    "nom": "Germany",
+    "mois_numeriques": 154,
+    "premier": "2014-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 13636.0
+   },
+   "DK": {
+    "nom": "Denmark",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 551.43
+   },
+   "EA21": {
+    "nom": "Euro area – 21 countries (from 2026)",
+    "mois_numeriques": 22,
+    "premier": "2025-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 66411.706
+   },
+   "EE": {
+    "nom": "Estonia",
+    "mois_numeriques": 144,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "EL": {
+    "nom": "Greece",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 86.056
+   },
+   "ES": {
+    "nom": "Spain",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 3356.345
+   },
+   "EU27_2020": {
+    "nom": "European Union - 27 countries (from 2020)",
+    "mois_numeriques": 128,
+    "premier": "2014-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 81004.879
+   },
+   "FI": {
+    "nom": "Finland",
+    "mois_numeriques": 152,
+    "premier": "2014-02",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 95.0
+   },
+   "FR": {
+    "nom": "France",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 7368.445
+   },
+   "GE": {
+    "nom": "Georgia",
+    "mois_numeriques": 82,
+    "premier": "2019-01",
+    "dernier": "2026-10",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "HR": {
+    "nom": "Croatia",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 305.8
+   },
+   "HU": {
+    "nom": "Hungary",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 4395.9
+   },
+   "IE": {
+    "nom": "Ireland",
+    "mois_numeriques": 141,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 0.0
+   },
+   "IT": {
+    "nom": "Italy",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 15949.472
+   },
+   "LT": {
+    "nom": "Lithuania",
+    "mois_numeriques": 154,
+    "premier": "2014-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 90.8
+   },
+   "LU": {
+    "nom": "Luxembourg",
+    "mois_numeriques": 143,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "LV": {
+    "nom": "Latvia",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 998.584
+   },
+   "MD": {
+    "nom": "Moldova",
+    "mois_numeriques": 82,
+    "premier": "2020-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 22.548
+   },
+   "ME": {
+    "nom": "Montenegro",
+    "mois_numeriques": 59,
+    "premier": "2022-01",
+    "dernier": "2026-11",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "MK": {
+    "nom": "North Macedonia",
+    "mois_numeriques": 152,
+    "premier": "2014-01",
+    "dernier": "2026-09",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 1.032
+   },
+   "MT": {
+    "nom": "Malta",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 14.29
+   },
+   "NL": {
+    "nom": "Netherlands",
+    "mois_numeriques": 154,
+    "premier": "2014-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 10583.493
+   },
+   "NO": {
+    "nom": "Norway",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 65.268
+   },
+   "PL": {
+    "nom": "Poland",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 3404.249
+   },
+   "PT": {
+    "nom": "Portugal",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 440.382
+   },
+   "RO": {
+    "nom": "Romania",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 2513.0
+   },
+   "RS": {
+    "nom": "Serbia",
+    "mois_numeriques": 118,
+    "premier": "2017-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 632.0
+   },
+   "SE": {
+    "nom": "Sweden",
+    "mois_numeriques": 142,
+    "premier": "2014-01",
+    "dernier": "2026-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 46.606
+   },
+   "SI": {
+    "nom": "Slovenia",
+    "mois_numeriques": 96,
+    "premier": "2014-01",
+    "dernier": "2022-12",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   },
+   "SK": {
+    "nom": "Slovakia",
+    "mois_numeriques": 155,
+    "premier": "2014-01",
+    "dernier": "2026-11",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 1969.301
+   },
+   "TR": {
+    "nom": "Türkiye",
+    "mois_numeriques": 152,
+    "premier": "2014-01",
+    "dernier": "2026-08",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 5760.109
+   },
+   "UA": {
+    "nom": "Ukraine",
+    "mois_numeriques": 25,
+    "premier": "2020-01",
+    "dernier": "2022-01",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 10922.0
+   },
+   "UK": {
+    "nom": "United Kingdom",
+    "mois_numeriques": 82,
+    "premier": "2014-01",
+    "dernier": "2020-10",
+    "avec_stockage": true,
+    "derniere_valeur_mm3": 3286.885
+   },
+   "XK": {
+    "nom": "Kosovo*",
+    "mois_numeriques": 29,
+    "premier": "2022-01",
+    "dernier": "2026-09",
+    "avec_stockage": false,
+    "derniere_valeur_mm3": 0.0
+   }
+  },
+  "ue27_avec_stockage": [
+   "AT",
+   "BE",
+   "BG",
+   "CZ",
+   "DE",
+   "DK",
+   "EL",
+   "ES",
+   "FI",
+   "FR",
+   "HR",
+   "HU",
+   "IE",
+   "IT",
+   "LT",
+   "LV",
+   "MT",
+   "NL",
+   "PL",
+   "PT",
+   "RO",
+   "SE",
+   "SK"
+  ],
+  "ue27_sans_stockage_publie": [
+   "CY",
+   "EE",
+   "LU",
+   "SI"
+  ],
+  "ue27_series_10_ans": [
+   "AT",
+   "BE",
+   "BG",
+   "CZ",
+   "DE",
+   "DK",
+   "EL",
+   "ES",
+   "FI",
+   "FR",
+   "HR",
+   "HU",
+   "IE",
+   "IT",
+   "LT",
+   "LV",
+   "MT",
+   "NL",
+   "PL",
+   "PT",
+   "RO",
+   "SE",
+   "SK"
+  ],
+  "taille_octets_compact": 59976,
+  "sous_plafond_mcp": true
+ },
+ "agsi": {
+  "status": 200,
+  "body": "{\"last_page\":0,\"total\":0,\"dataset\":\"storage ERROR\",\"error\":\"access denied\",\"message\":\"Invalid or missing API key\",\"data\":[]}"
+ },
+ "licence_eurostat": {
+  "eurostat": {
+   "url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "status": 200,
+   "phrases": []
+  },
+  "commission": {
+   "url": "https://commission.europa.eu/legal-notice_en",
+   "status": 200,
+   "phrases": [
+    "the Commission Decision of 12 December 2011 on the reuse of Commission documents . Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence . This means that reuse is allowed, provided appropriate credit is given and changes are indicated. You may be required to clear additional rights if a specific content depicts identifiable "
+   ]
+  }
+ },
+ "recoupement_entsog": {
+  "FR": {
+   "variation_eurostat_mm3": -2294.5,
+   "flux_net_entsog_mm3": -2417.5,
+   "rapport": 1.05,
+   "verdict": "concorde"
+  },
+  "IT": {
+   "variation_eurostat_mm3": -1760.8,
+   "flux_net_entsog_mm3": -1692.4,
+   "rapport": 0.96,
+   "verdict": "concorde"
+  },
+  "AT": {
+   "verdict": "non mesurable",
+   "flux": {
+    "points": 0
+   }
+  },
+  "HU": {
+   "variation_eurostat_mm3": -411.3,
+   "flux_net_entsog_mm3": -407.2,
+   "rapport": 0.99,
+   "verdict": "concorde"
+  },
+  "PL": {
+   "variation_eurostat_mm3": -346.5,
+   "flux_net_entsog_mm3": -290.7,
+   "rapport": 0.84,
+   "verdict": "concorde"
+  },
+  "CZ": {
+   "variation_eurostat_mm3": -493.9,
+   "flux_net_entsog_mm3": -547.8,
+   "rapport": 1.11,
+   "verdict": "concorde"
+  },
+  "ES": {
+   "variation_eurostat_mm3": 227.1,
+   "flux_net_entsog_mm3": -87.8,
+   "rapport": -0.39,
+   "verdict": "ne concorde pas"
+  },
+  "NL": {
+   "verdict": "non mesurable",
+   "flux": {
+    "points": 34,
+    "valeurs": 900,
+    "net_kwh_30j": -20489603895.0
+   }
+  },
+  "DE": {
+   "verdict": "non mesurable",
+   "flux": {
+    "points": 128,
+    "valeurs": 2970,
+    "net_kwh_30j": -25782973910.782993
+   }
+  },
+  "SK": {
+   "variation_eurostat_mm3": -329.8,
+   "flux_net_entsog_mm3": -120.9,
+   "rapport": 0.37,
+   "verdict": "ne concorde pas"
+  },
+  "RO": {
+   "variation_eurostat_mm3": -290.0,
+   "flux_net_entsog_mm3": -278.2,
+   "rapport": 0.96,
+   "verdict": "concorde"
+  },
+  "BG": {
+   "variation_eurostat_mm3": -107.8,
+   "flux_net_entsog_mm3": -107.9,
+   "rapport": 1.0,
+   "verdict": "concorde"
+  }
+ },
+ "recoupement_bilan": "7 concordent sur 9 mesurables",
+ "verdict_eurostat": "servable",
+ "verdict_agsi": "cle exigee"
+}

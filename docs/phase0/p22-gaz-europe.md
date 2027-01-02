@@ -66,6 +66,30 @@ une colonne de plus dans `energy_gas_storage`.
   (`HU-TSO-0001UGS-00020entry`) ; avec des virgules la route répond 404 « No result found ».
 - ENTSOG répond parfois 503 « Too many exports are running » : relancer, ne pas conclure.
 
+## R170 — servi par `macro_eurostat` (mesuré le 2027-01-02)
+
+`python -m scripts.measure_r170_gaz_eurostat --fetch`, puis sans option ; gel
+`docs/phase0/r170-gaz-eurostat.json`. Critères C1 à C5 écrits dans l'en-tête du script
+avant la lecture : **les cinq passent**.
+
+- **Pas de chaîne neuve** : le dépôt lit déjà Eurostat (R130 : table
+  `eurostat_observations`, job quotidien `eurostat`, seuil d'âge dans `/health` et le
+  surveillant, route `/macro/eurostat/{indicator}`, outil `macro_eurostat`). Le gaz y
+  entre comme cinquième indicateur, `gas_storage`. Aucun outil, route, table, job ni
+  module de plus ; rien de mêlé à `energy_gas_storage` (États-Unis).
+- C1 : l'appel réel (`stk_flow=STKCL_NAT`, `unit=MIO_M3`) rend six dimensions, toutes à
+  une valeur hors `geo` (41) et `time` (227 mois, axe de 2008-01 à 2026-11) : le parseur l'accepte
+  sans refus. 5 238 valeurs, 40 zones, 90 919 octets lus.
+- C2 : **22 pays de l'UE27 avec un stock**, 5 à 0 publié — CY, EE, LU, et aussi **IE**
+  (que la Phase 0 ne nommait pas), et SI, dont la série s'arrête à 0 en 2022-12. La
+  Grèce est `EL` chez Eurostat : un premier passage avec `GR` la disait absente.
+- C3 : dernière période 2026-11, 33 jours ; DE, LT, NL, SE à 2026-10. Seuil retenu
+  de la dernière période : 85 jours.
+- C4 : vue sans `geo` **8 417 octets** servis ; dix plus gros stocks plus l'agrégat
+  UE, historique entier : **156 353 octets** (76 % du plafond).
+- C5 : **licence confirmée sur la page Eurostat elle-même**, lue en 200 : « … is
+  authorised provided the source is acknowledged » (même phrase qu'à R130).
+
 ## Suite
 
 - **Ticket `arbitrage`** : faut-il demander une clé AGSI+ (gratuite, sur inscription) pour le

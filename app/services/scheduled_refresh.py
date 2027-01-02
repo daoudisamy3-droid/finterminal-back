@@ -1051,9 +1051,10 @@ JOBS: dict[str, Job] = {
         lock_key=_LOCK_BASE + 24,
         purpose=(
             "Inflation, chômage, PIB et production industrielle de toutes les "
-            "zones publiées par Eurostat (38 à 46 selon le jeu), quatre appels "
-            "filtrés de ~200 Ko : complément sur une fenêtre de révision, "
-            "écriture idempotente, aucune suppression."
+            "zones publiées par Eurostat (38 à 46 selon le jeu), puis les stocks "
+            "de gaz naturel par pays (R170, `nrg_stk_gasm`, 40 zones, 91 Ko) : "
+            "cinq appels filtrés de ~200 Ko au plus, complément sur une fenêtre "
+            "de révision, écriture idempotente, aucune suppression."
         ),
         notes=(
             (

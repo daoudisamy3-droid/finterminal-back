@@ -1844,7 +1844,7 @@ async def macro_eurostat(
         description="Première période de l'historique (AAAA-MM ou AAAA-Qn).",
     ),
 ) -> dict[str, Any]:
-    """Inflation, chômage, PIB ou production industrielle par pays, lus dans la base.
+    """Inflation, chômage, PIB, production industrielle ou stocks de gaz par pays, lus dans la base.
 
     Jamais d'appel à Eurostat à la requête : le job `eurostat` écrit chaque
     jour. Indicateur inconnu → 400. Aucune ligne → 200 `no_rows` ; base

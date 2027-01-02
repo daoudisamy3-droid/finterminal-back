@@ -145,8 +145,9 @@ def test_AUCUNE_des_huit_sources_n_est_encore_appelee_par_le_code() -> None:
     """
     # `cpc.ncep.noaa.gov` en est sorti avec R151, qui l'a branche AVEC son
     # limiteur propre : c'est le test suivant qui le tient desormais.
+    # `bulks-faostat.fao.org` en est sorti avec R154, AVEC `FAOSTAT_LIMITER` :
+    # tenu par `test_FAOSTAT_branchee_par_R154_l_est_avec_SON_limiteur`.
     hotes = [
-        "bulks-faostat.fao.org",
         "apps.fas.usda.gov",
         "api.fas.usda.gov",
         "statistics.amis-outlook.org",
@@ -202,6 +203,45 @@ def test_la_NOAA_branchee_par_R151_l_est_avec_SON_limiteur() -> None:
 
     defaut = climat_oni.ClimatOniClient(httpx.AsyncClient()).limiter
     assert defaut is climat_oni.NOAA_LIMITER and defaut is not BIS_LIMITER
+
+
+def test_FAOSTAT_branchee_par_R154_l_est_avec_SON_limiteur(tmp_path) -> None:
+    """Meme promesse pour FAOSTAT : un seul module nomme l'hote, et son client
+    attend `FAOSTAT_LIMITER` avant le HEAD comme avant le telechargement.
+    Mesure par un appel reel du client sur un transport simule.
+    """
+    import asyncio
+
+    import httpx
+
+    from app.services import faostat_production
+    from app.services.fao_food_prices import FAO_LIMITER
+
+    modules = sorted(
+        c.name for c in (RACINE / "app").rglob("*.py")
+        if "bulks-faostat.fao.org" in c.read_text(encoding="utf-8", errors="replace")
+    )
+    assert modules == ["faostat_production.py"]
+
+    class Compteur:
+        attentes = 0
+
+        async def acquire(self) -> None:
+            Compteur.attentes += 1
+
+    async def lire() -> None:
+        client = faostat_production.FaostatClient(
+            httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, content=b"zip"))),
+            limiter=Compteur(),
+        )
+        await client.head()
+        await client.download(tmp_path / "a.zip")
+
+    asyncio.run(lire())
+    assert Compteur.attentes == 2
+    # Par defaut, le limiteur PROPRE a FAOSTAT — pas celui de la FAO (R152) qui la precede.
+    defaut = faostat_production.FaostatClient(httpx.AsyncClient()).limiter
+    assert defaut is faostat_production.FAOSTAT_LIMITER and defaut is not FAO_LIMITER
 
 
 def test_le_nom_de_client_est_GENERIQUE_et_ne_porte_aucune_adresse() -> None:

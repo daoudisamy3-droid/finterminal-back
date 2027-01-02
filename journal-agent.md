@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~07:30 Paris — pilote local (Sonnet) : R161, CFTC élargi, code, PR back #1616
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Front écarté : `macro_climate_oni` rend encore `no_rows` (job `bis` de 07:20 UTC pas passé), les autres F attendent R119-3 ou le 2027-01-06. Donc R161.
+- **Mesuré** (Socrata depuis le pilote, critères écrits avant la lecture) : les douze codes sont au dernier rapport du jeu (2026-12-28), nom confirmé, 158 rapports sur trois ans, percentile rendu. Positionnement complet 14 299 o. Un écart de dates 12-14 → 12-16, celui du jeu entier (WTI aussi).
+- **Livré** : douze contrats de plus dans `cot_positioning` (21 au total), enum MCP et description, gel de test +2 052 lignes réelles, test `test_cftc_r161.py`, un test d'historique corrigé (cache partagé = tous les contrats du rapport). Aucun outil ni route de plus. CI verte (`pytest`, `etat`), à fusionner par le pilote.
+- **Suite** : vérifier `cftc_positioning(contracts=["ZC"])` au MCP après déploiement ; R162 (USGS) ou R163 (FAOSTAT) ; F201 à F203 dès que `macro_climate_oni` sert des points. Badge CFTC côté front : ligne F à ajouter.
+
 ## 2027-01-02 ~08:00 Paris — pilote local (Sonnet) : R160, la courbe des échéances, Phase 0, PR back #1615
 
 - **Entrée** : ni `PAUSE` ni verrou (la branche `verrou-agent` existait, arbre vide : le commit du verrou doit citer son parent), aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Dernière livrée R159 (back), donc front d'abord : `macro_climate_oni` rend encore `no_rows`, F201 à F203 attendent le job `bis` de 07:20 UTC. Prise : R160.

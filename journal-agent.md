@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~03:30 Paris — pilote local (Sonnet) : R155, la Banque d'Angleterre, Phase 0, PR back #1609
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Dernière livrée R154 (back) donc une ligne front d'abord : aucune prenable (`macro_bis_credit("JP")` sans dette publique, le `bis` de 07:20 UTC n'est pas passé ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). R85 et R119-3 demandent Railway : R155.
+- **Mesuré** (critères poussés avant d'ouvrir le classeur) : 27 533 690 octets, 109 feuilles, identique à R108 ; licence d'usage interne non commercial, l'OGL ne couvre que la Base de données de la Banque ; 16 colonnes utiles, 95 421 octets compacts ; **un seul prix de matière première, le pétrole 1861-2016** (0,23 % d'écart médian au Brent de la Banque mondiale de 1984 à 2016), le reste est de la quantité anglaise 1270-1870, aucun prix du blé ni de l'or.
+- **Trouvé en vérifiant** : le filtre par mots prenait un salaire et des exportations de coton pour des prix (corrigé, écrit dans le script) ; la série pétrole paraît en triple dans le classeur et diffère d'un centime en 2014.
+- **PR** : `#1609`, Phase 0 seule, 4 tests, `--check` vert. Fusion laissée au pilote.
+- **Suite** : R156 (USGS), puis R157 ; F201 à F203 dès que le MCP sert des lignes.
+
 ## 2027-01-02 ~02:55 Paris — pilote local (Sonnet) : la file complétée, R155 à R157, PR back #1608
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Aucune ligne `PRÊT` prenable : R85 et R119-3 demandent Railway ; F201 à F203 attendent le `bis` de 07:20 UTC (`macro_climate_oni` et `commodities_fao_food_prices` rendent `no_rows`, relus à 01:55 UTC) ; F194 et F197 à F199 le 06/01.

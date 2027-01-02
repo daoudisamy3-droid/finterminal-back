@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~02:55 Paris — pilote local (Sonnet) : la file complétée, R155 à R157, PR back #1608
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Aucune ligne `PRÊT` prenable : R85 et R119-3 demandent Railway ; F201 à F203 attendent le `bis` de 07:20 UTC (`macro_climate_oni` et `commodities_fao_food_prices` rendent `no_rows`, relus à 01:55 UTC) ; F194 et F197 à F199 le 06/01.
+- **Fait** : la file est complétée depuis le lot P22, dont la Banque d'Angleterre (quatrième source retenue par R108) n'avait aucune ligne. R155 (Banque d'Angleterre), R156 (USGS, métaux), R157 (catalogue des badges de S20, après R155 et R156), toutes en Phase 0. Lots 736 → 739, `--check` vert.
+- **CI** : `etat` vert, `pytest` sauté (docs seules). PR `#1608`, fusion laissée au pilote.
+- **Suite** : R155 ou R156 (Phase 0, aucun code dans `app/`) ; F201 à F203 dès que le MCP sert des lignes.
+
 ## 2027-01-02 ~02:30 Paris — pilote local (Opus) : R154, FAOSTAT servi avec ses drapeaux, PR back #1607
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R153 (back), donc une ligne front : aucune prenable (`macro_bis_credit("JP")` sans dette publique, `macro_climate_oni` en `no_rows` : le `bis` de 07:20 UTC n'est pas passé ; F193 attend R119-3 ; les autres le 06/01). R85 demande `railway run` : R154.

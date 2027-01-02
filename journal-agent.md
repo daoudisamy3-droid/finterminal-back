@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~16:50 Paris — pilote local (Sonnet 5.5) : F206, CFTC du platine, du blé et du maïs, front#372 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, tickets `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R170 (back), donc première ligne F `PRÊT` = F206.
+- **Fait** (`../depot-front`, front#372) : `CFTC_CONTRACT` reçoit `PL`, `ZW`, `ZC` ; les trois phrases périmées sortent de `CFTC_ABSENT` (le Brent garde la sienne) ; le blé dur d'hiver (`KE`) a son tableau à part, sous le blé, dit « jamais additionné ».
+- **Mesuré** : fixture produite par les vraies routes (`gen_cftc_platine_ble_mais_2027_01_02.py`), PL/ZW/KE/ZC : 166 rapports chacun, dernier rapport du 28/12/2026. Le `percentile_3y` n'est pas servi par la route d'historique : non lu.
+- **Vérifié** : build OK, 143 `check:*` sur 144 à 0, smoke 0 ; `check:unit` rouge sous charge (tests de pages voisines, un différent à chaque passe, verts seuls) ; CI front verte.
+- **Au réveil suivant** : fusion de front#372 par le pilote, puis PR back qui passe F206 à `LIVRÉ` (`front#372`) ; ensuite F207 (mêmes fichiers), ou R171 si l'alternance le veut.
+
 ## 2027-01-02 ~15:15 Paris — pilote local (Opus) : file complétée, F206 à F209 et R171-R172, PR back #1629
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1628 fusionnée), `#1626`, `#1586`, `#1516` sans réponse neuve. R85 et R119-3 demandent Railway ; F194-F205 attendent un job (relu au MCP à 14:12 UTC : gaz Eurostat FR, El Niño, USGS toujours `no_rows`).

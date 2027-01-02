@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~04:50 Paris — pilote local (Sonnet) : file complétée, R158 à R163, PR back #1612
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Aucune ligne `PRÊT` prenable : F201 à F203 attendent le job `bis` de 07:20 UTC, R85 et R119-3 demandent Railway, R120 à R123 dépendent de R119.
+- **Fait** : six lignes ajoutées dans l'ordre de la Phase 0 de R157 (table matière → industrie 30 cases, prix Yahoo absents 26, courbe des échéances 21, CFTC élargi 13, USGS servi 11, FAOSTAT élargi 7). `lots_total` 739 → 745. Rien dans `app/`.
+- **CI** de `#1612` : `etat` vert, `pytest` sauté (docs seuls) ; à fusionner par le pilote hors fenêtre des crons.
+- **Suite** : R158 (décision écrite, aucune source neuve) ; F201 à F203 dès que `macro_climate_oni`, `commodities_fao_food_prices` et `commodities_faostat_production` servent des points après 07:20 UTC.
+
 ## 2027-01-02 ~04:20 Paris — pilote local (Opus) : R157, le catalogue des badges, Phase 0, PR back #1611
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Dernière livrée R156 (back), donc le front d'abord : aucune ligne F prenable (ONI, FAO, FAOSTAT en `no_rows` à 03:01 UTC ; `macro_bis_credit("JP")` toujours sans dette publique). R85 et R119-3 demandent Railway : R157.

@@ -2420,6 +2420,14 @@ def register(server: FastMCP) -> None:
         (`published_at_unavailable_reason`). `data_age_days` donne l'âge. La
         donnée a donc entre 5 et 12 jours, et ça se lit dans le payload.
 
+        PROCHAIN RAPPORT (`next_release`, R169) : `date`, `time_et`,
+        `week_ending`, `holiday`. DÉDUITE, pas publiée (`origin: "rule"`) :
+        mercredi 10:30 ET, sauf les semaines que le calendrier de l'EIA liste
+        en exception (férié : jeudi 12:00 ET). `schedule` dit d'où vient la
+        liste (copie d'archive du 2026-12-19) ; au-delà de `covers_until`,
+        `date` vaut `null` (`schedule_not_transcribed`). Le gaz, lui, LIT la
+        sienne (`next_release_date` de `energy_gas_storage`).
+
         AUCUN SIGNAL. `portfolio_links` dit quelle ligne du portefeuille est
         adossée au WTI ou au Brent (EOG), rien de plus : un niveau de stocks
         n'est pas un avis sur un titre.

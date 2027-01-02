@@ -133,6 +133,13 @@ def today_local() -> date:
     return date.today()
 
 
+def now_utc() -> datetime:
+    """Instant de référence, pour ce qui dépend de l'HEURE et pas du jour :
+    le prochain rapport pétrole sort à 10:30 ET (R169). Une fonction, pour
+    être figée par un test, comme `today_local`."""
+    return datetime.now(timezone.utc)
+
+
 def _fred(request: Request) -> FredClient | None:
     return getattr(request.app.state, "fred", None)
 
@@ -1369,6 +1376,7 @@ async def energy_petroleum(request: Request) -> dict[str, Any]:
             **origin_fields,
             "data_age_days": (today - period_end).days,
             "release": eia_energy.PETROLEUM_RELEASE,
+            "next_release": eia_energy.next_petroleum_release(now_utc()),
             "blocks": blocks,
             "portfolio_links": eia_energy.portfolio_links(
                 eia_energy.PETROLEUM_YAHOO_SYMBOLS

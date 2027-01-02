@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~01:30 Paris — pilote local (Sonnet) : R153, FAOSTAT, Phase 0 du stockage, PR back #1606
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R152 (back), donc une ligne front : aucune prenable (F201 et F202 attendent le `bis` de 07:20 UTC, `macro_climate_oni` sert `no_rows` ; F193 attend R119-3 ; les autres le 06/01). Seule ligne back `PRÊT` prenable : R153 (R85 et R119-3 demandent Railway).
+- **Mesuré** (`python -m scripts.measure_p22_faostat`, critères et verdicts fixés avant) : l'archive a changé depuis R108 (4 288 090 lignes, 555 Mo, **2025** en dernière année). Panel des huit badges : 5 533 lignes, 118 936 octets compacts avec les drapeaux, lecture en flux 17 s. Verdict **« servable en table »**.
+- **Trouvé en comptant, rien de rouge** : le code 351 « China » est la somme de quatre zones (exacte à la tonne), la règle littérale donnait neuf pays au lieu de dix : corrigée, écrite dans le script, gardée par C5. Café centrafricain 310 000 t (10 000 t en 2017, drapeau « officiel ») laissé tel que la source le dit ; 2025 provisoire (244 valeurs imputées).
+- **Fait** : script, 4 tests, extrait figé, `docs/phase0/p22-faostat.md`, R154 ajoutée à la file (table, job, seuil d'âge, watchdog, outil avec drapeau). Aucune ligne dans `app/`.
+- **CI** : verte du premier coup (pytest et état), PR `clean`, fusion laissée au pilote. Verrou retiré.
+- **Suite** : R154 (back, `PRÊT`), ou une ligne front dès que le `bis` de 07:20 UTC aura servi le climat et l'alimentation (F201, F202).
+
 ## 2027-01-02 ~01:00 Paris — pilote local (Opus) : R152, l'indice FAO des prix alimentaires, PR back #1605
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R151 (back), donc une ligne front : aucune prenable à 23:10 UTC (F196 et F201 attendent le `bis` de 07:20 — `macro_bis_credit("JP")` sert encore `checked_on` 2027-01-01 sans dette publique ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). Donc R152.

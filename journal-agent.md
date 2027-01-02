@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~19:40 Paris — pilote local (Opus) : R172, Phase 0 des sociétés par métal, PR back #1633
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée F207 (front) → R172 (R85 et R119-3 demandent Railway).
+- **Fait** : critères C1 à C7 poussés avant lecture (`0a83f892`), panel = 10 premières capitalisations « Mining & Metals » (SCCO, NEM, FCX, NUE, STLD, ATI, RGLD, RS, CRS, CDE). Trois sources lues depuis le pilote : segments SEC (code du job `revenue_segments` rejoué sans écriture, l'outil rendant `not_in_dataset` hors liste suivie), Wikidata P452 par CIK, USGS MCS 2026.
+- **Mesuré** : segments déclarés 5/10 « utilisable », mais 3 métaux sur 8 (cuivre, zinc, aluminium) ; Wikidata 0 (libellés « mining », « iron and steel industry ») ; USGS 0 (compte les sociétés sans les nommer). Portée : 156 déposants SEC sur 8 451 lignes. Piège : « ati » dans « estimated », corrigé en mot entier et épinglé.
+- **File** : R172 `LIVRÉ`, R173 ajoutée `PRÊT` (même règle sur les 156 déposants SEC). Non fusionnée (pilote).
+- **Au réveil suivant** : alternance → première ligne `F…` prenable : F208 (indices Pink Sheet) ou F209 (date du prochain rapport pétrole).
+
 ## 2027-01-02 ~19:10 Paris — pilote local (Sonnet) : F207 passée à LIVRÉ côté file, PR back #1632 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve de Daoudi (`#1516` : seul son « oui » du 30/12, déjà appliqué).

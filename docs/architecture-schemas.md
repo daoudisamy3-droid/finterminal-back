@@ -12,7 +12,7 @@ flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
     terminal["FinTerminal back<br/>201 routes, 173 outils MCP"]
-    sources["Sources tierces<br/>37 hôtes cités dans le code"]
+    sources["Sources tierces<br/>38 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
     navigateur -->|HTTP + clé partagée| terminal
@@ -99,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>234 modules : calcul pur et un client par source"]
+    services["app/services/<br/>235 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -261,6 +261,7 @@ documents ou des pages de méthodologie.
 - `www.finanstilsynet.dk`
 - `www.imf.org`
 - `www.klp.no`
+- `www.msci.com`
 - `www.ohchr.org`
 - `www.sec.gov`
 - `www.w3.org`

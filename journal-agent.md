@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~10:20 Paris — pilote local (Opus) : R164, le détail des matières premières à 22 contrats, PR back #1621
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Aucune ligne F prenable (toutes attendent le 06/01 ou R119-3), R85 demande Railway ; prise : R164.
+- **Mesuré** (critères C1 à C5 poussés avant la lecture, séances de R159 et vrai classeur du Pink Sheet) : les cinq passent. Onze contrats continus servis (premier cours = R159), 70 810 octets au plus lourd. Cacao et coton : aucune lecture Yahoo, référence mensuelle seule.
+- **Décidé** : rien de R89-3c prêté aux onze (saisonnalité sans test, allers-retours « non qualifié ») ; Pink Sheet apparié pour 8 produits identiques (écart non mesuré), `not_paired` pour palladium, riz, bovins, porcs. Vue performance et cartes restent sur les neuf.
+- **Vérifié** : 4 990 tests locaux verts avant le test starlette propre au poste ; CI `#1621` verte (pytest, etat). À relire au MCP après déploiement (`ALI=F`, `CC=F`).
+- **Suite** : R165 à R167 (Phase 0), puis les lignes F dès le 06/01 ; une ligne F pour montrer les onze contrats à l'écran.
+
 ## 2027-01-02 ~09:20 Paris — pilote local (Sonnet) : la file complétée, R164 à R167, PR back #1620
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. R163 fusionnée (`#1619`). Aucune ligne prenable : les F attendent D312 ou le 06/01 (F193 aussi, R119-3), R85 et R119-3 demandent Railway.

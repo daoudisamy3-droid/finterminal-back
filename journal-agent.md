@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~19:10 Paris — pilote local (Sonnet) : F207 passée à LIVRÉ côté file, PR back #1632 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve de Daoudi (`#1516` : seul son « oui » du 30/12, déjà appliqué).
+- **Constat** : front#373 (F207) fusionnée à 17:56 UTC, mais la ligne F207 restait `PRÊT` : la PR back qui la ferme se fait après la fusion front, elle manquait.
+- **Fait** : `docs/chantiers.md` et `docs/etat-chantiers.json` (F207 `LIVRÉ`, `front#373`, `lots_livres` 707 → 708 par `format_etat_chantiers`, `--check` vert). Aucun code.
+- **Vérifié** : `test_etat_chantiers.py` et `test_file_veille_coherente.py` : 20 passés ; CI de #1632 : `etat` success, `pytest` sauté (docs seules). Non fusionnée (pilote).
+- **Au réveil suivant** : alternance, dernière livrée F207 (front) → première ligne back `PRÊT` : R172 (Phase 0, classification publiée des sociétés par métal), puis F208 / F209 côté front.
+
 ## 2027-01-02 ~19:45 Paris — pilote local (Opus) : F207, la fiche des treize contrats sans carte, front#373
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R171 (back, `#1631` fusionnée), donc F207.

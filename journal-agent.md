@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~18:15 Paris — pilote local (Opus) : R171, la courbe des échéances gardée chaque soir, PR back #1631 verte
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée F206 (front), donc première ligne back prenable = R171 (R85 et R119-3 demandent Railway).
+- **Service tranché sans ticket** : seconde étape de `valuation_multiples` (22:40 UTC lun-ven, 2 min au MCP le 01/01), aucun service neuf.
+- **Mesuré** (dry-run du pilote) : 340 symboles, 263 contrats cotés, les 21 matières, 5 743 clôtures sur 22 séances, 229 s. `5d` rend 0 ligne un samedi (CME) → `1mo` ; `get_history` : 603 s et clôture complétée depuis la cotation → barres brutes.
+- **Livré** : table `futures_curve_closes`, jeu `futures_curve` dans `/health` (5 j), route `/markets/commodities/{symbol}/curve`, outil `markets_commodity_curve` (175). F210 (écran) ajoutée à la file.
+- **Au réveil suivant** : #1631 à fusionner par le pilote ; relire au MCP après lundi 04/01 ≈ 22:49 UTC. Ligne front suivante : F207.
+
 ## 2027-01-02 ~16:50 Paris — pilote local (Sonnet 5.5) : F206, CFTC du platine, du blé et du maïs, front#372 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR back ouverte, tickets `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R170 (back), donc première ligne F `PRÊT` = F206.

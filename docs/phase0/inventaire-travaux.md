@@ -2,7 +2,7 @@
 
 Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAYS`, croisé avec le bloc `freshness` du MCP `health` lu le 2026-12-30T23:58:38Z (`docs/phase0/inventaire-travaux-health.json`). Rejouable : `.venv/Scripts/python -m scripts.measure_inventaire_travaux`. Lecture seule.
 
-**35 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
+**36 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
 
 ## Un jeu par ligne
 
@@ -20,6 +20,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 | `exclusions` | exclusions | 0 4 * * 6 | 7 j | 10 j | 52 ⚠ | failed 2026-12-26T04:02 | True | — |
 | `fails_to_deliver` | fails_to_deliver | 0 5 * * 3 | 7 j | 10 j | 0 | ok 2026-12-30T05:01 | True | — |
 | `fao_food_prices` | — | — | — | 3 j | — | — | — | seconde etape de `bis` (`scripts.refresh_fao_food_prices`) |
+| `faostat_production` | — | — | — | 3 j | — | — | — | seconde etape de `bis` (`scripts.refresh_faostat_production`) |
 | `financial_metrics` | quarterly_bulk | — | — | 120 j | 3 | — | — | manuel, sur le workstation, au moins tous les 60 j |
 | `foreign_reports` | foreign_reports | 0 5 * * 2 | 7 j | 10 j | 1 | ok 2026-12-29T05:02 | True | — |
 | `fund_close_check` | — | — | — | 4 j | no_rows | — | — | seconde etape de `fund_valuation` (`scripts.check_fund_closes`) |
@@ -56,6 +57,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 * `climat_oni` : absent du gel de `health` (R151, entre apres le gel ; seconde etape de bis), a relire au MCP apres deploiement
 * `eia_coal` : absent du gel de `health` (R149-5b, entre apres le gel ; seconde etape de worldbank_wdi), a relire au MCP apres deploiement
 * `fao_food_prices` : absent du gel de `health` (R152, entre apres le gel ; troisieme etape de bis), a relire au MCP apres deploiement
+* `faostat_production` : absent du gel de `health` (R154, entre apres le gel ; quatrieme etape de bis), a relire au MCP apres deploiement
 * `imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement
 * `source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement
 * `discovery_metrics_market_bvmf` : le passage attendu n'est PAS constate (dernier : 2026-12-29T21:33:53Z)

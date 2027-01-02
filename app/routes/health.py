@@ -192,6 +192,7 @@ from app.db.models import ImfFiscalSeries
 from app.db.models import EiaCoalSeries
 from app.db.models import ClimatOniSeries
 from app.db.models import FaoFoodPriceSeries
+from app.db.models import FaostatProductionFile
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -357,6 +358,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # jour de la VÉRIFICATION, jamais le dernier mois. Entré EN MÊME TEMPS que
     # ses tables et son étape.
     "fao_food_prices": FaoFoodPriceSeries.checked_on,
+    # FAOSTAT, production des huit cultures (R154) : quatrième étape de `bis`,
+    # le jour de la VÉRIFICATION de l'archive, jamais la dernière année.
+    # Entré EN MÊME TEMPS que ses tables et son étape.
+    "faostat_production": FaostatProductionFile.checked_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

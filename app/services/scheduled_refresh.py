@@ -1111,11 +1111,15 @@ JOBS: dict[str, Job] = {
         # peut pas priver le dépôt de la BRI ; l'inverse prive l'indice d'un
         # passage quotidien, et son âge le dit. TROIS depuis R152 : l'indice
         # des prix alimentaires de la FAO (une page et un CSV, < 120 Ko)
-        # ferme la marche, au même prix et avec la même règle.
+        # ferme la marche, au même prix et avec la même règle. QUATRE depuis
+        # R154 : le panel FAOSTAT de production, un `HEAD` par jour et les
+        # 34,5 Mo de l'archive seulement quand son `ETag` a changé (lecture
+        # en flux de 17 à 24 s, mesurée à R153 et R154).
         steps=(
             ("scripts.refresh_bis",),
             ("scripts.refresh_climat_oni",),
             ("scripts.refresh_fao_food_prices",),
+            ("scripts.refresh_faostat_production",),
         ),
         min_interval_days=1,
         where="railway",
@@ -1129,7 +1133,8 @@ JOBS: dict[str, Job] = {
             "`csv_col`, < 1,2 Mo en tout ; l'API SDMX répondait 503. Puis les "
             "deux indices El Niño de la NOAA, RONI (officiel) et ONI (R151, "
             "deux fichiers texte), et l'indice FAO des prix alimentaires "
-            "(R152, un CSV)."
+            "(R152, un CSV), et la production FAOSTAT des huit cultures "
+            "(R154, une archive relue seulement quand elle change)."
         ),
         notes=(
             "**Quotidien** : la cadence de publication du fichier n'est pas "
@@ -1151,6 +1156,12 @@ JOBS: dict[str, Job] = {
             "part dans `/health`, daté par le jour de la vérification. Sans "
             "clé. L'adresse du CSV se relève sur la page de l'indice ; une "
             "valeur révisée entre comme un millésime daté, l'ancienne reste.",
+            "**Quatrième étape, la production FAOSTAT** (R154, "
+            "`scripts.refresh_faostat_production`) : jeu `faostat_production` "
+            "à part dans `/health`, daté par le jour de la vérification. Sans "
+            "clé. Un `HEAD` par jour ; l'archive (34,5 Mo, republiée quelques "
+            "fois par an) n'est relue que si son `ETag` a changé, et le panel "
+            "(5 533 lignes) est alors remplacé en entier.",
         ),
     ),
     # --- Hebdomadaire, Banque mondiale WDI (R131, lot P24) -------------------

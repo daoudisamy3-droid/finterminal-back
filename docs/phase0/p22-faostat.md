@@ -87,3 +87,24 @@ de rafraîchissement (la cadence de la source reste à mesurer : le fichier a ch
 hebdomadaire est un départ), son seuil d'âge dans `/health` et son `cron-watchdog` (les
 trois ou rien, règle 3 de la doctrine), l'outil MCP en lecture. `CREATE TABLE`
 neuve, pas de `ALTER` : `create_all` la crée.
+
+## R154 : la cadence, mesurée le 2027-01-02, et ce qu'elle a tranché
+
+- **Un `HEAD` sur l'archive rend de quoi savoir si elle a changé** :
+  `ETag: "94d1f4a71a89953c8b4ecead42eed584-5"`, `Last-Modified: Thu, 31 Dec 2026
+  10:26:17 GMT`, `Content-Length: 34547548` (S3 derrière CloudFront).
+- **Le catalogue de la FAO** (`https://bulks-faostat.fao.org/production/datasets_E.json`,
+  108 513 octets) date le jeu `QCL` : `DateUpdate` 2026-12-31, `FileRows` 4 288 090,
+  ce que la lecture confirme. Il ne garde que la dernière date : l'historique des
+  publications ne se mesure pas d'un coup. Ce qu'on en sait : novembre 2026 (R108,
+  33,9 Mo, 2024 en dernière année), puis le 2026-12-31 (34,5 Mo, 2025).
+- **Décision** : ni job propre, ni passage hebdomadaire, mais une **quatrième étape
+  du job quotidien `bis`** qui fait un `HEAD` par jour et ne télécharge les 34,5 Mo
+  que si l'`ETag` a changé. Le prix d'un jour sans changement est une requête
+  sans corps ; une republication est vue le lendemain, pas la semaine suivante.
+  Aucun service Railway neuf.
+- **Le service rend exactement le panel gelé** : sur l'archive du 2026-12-31,
+  `parse_archive` rend les 5 533 lignes de `p22-faostat-panel.json`, zones, années,
+  valeurs et drapeaux identiques (`tests/test_faostat_production.py`, sur un
+  extrait réel de 147 Ko écrit par `python -m scripts.build_faostat_fixture`) ;
+  lecture en flux de l'archive entière en 24 s sur le poste.

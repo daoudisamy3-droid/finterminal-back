@@ -1386,6 +1386,11 @@ NOAA_RATE_BURST: int = 2
 # même prudence que la NOAA ; limiteur PROPRE, exigé par la garde de R108.
 FAO_RATE_LIMIT_PER_SEC: float = 1.0
 FAO_RATE_BURST: int = 2
+# FAOSTAT (R154) : un `HEAD` par jour sur l'archive, et le téléchargement
+# (34,5 Mo) seulement quand son `ETag` a changé ; quatrième étape de `bis`.
+# Autre hôte que la FAO de R152 (CloudFront), donc limiteur PROPRE.
+FAOSTAT_RATE_LIMIT_PER_SEC: float = 1.0
+FAOSTAT_RATE_BURST: int = 2
 
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
@@ -1569,6 +1574,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # (`fao_food_price_series.checked_on`), jamais par le dernier mois (un par
     # mois, publié le premier vendredi environ). Invariant 1 <= 1 < 3.
     "fao_food_prices": 3,
+    # FAOSTAT, production des huit cultures (R154) : QUATRIÈME étape du job
+    # QUOTIDIEN `bis`, datée par le jour de la VÉRIFICATION de l'archive
+    # (`faostat_production_file.checked_on`, un `HEAD` par jour), jamais par
+    # la dernière année (une par an). Invariant 1 <= 1 < 3.
+    "faostat_production": 3,
     # OFR (R128) : job QUOTIDIEN des jours ouvrés (`0 16 * * 1-5`). Le seuil
     # porte sur le jour de la LECTURE (`ofr_observations.checked_on`), pas sur
     # la donnée (FSI à deux jours ouvrés, Form PF à ~70 jours). Invariant :

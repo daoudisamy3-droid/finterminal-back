@@ -11,8 +11,8 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>200 routes, 172 outils MCP"]
-    sources["Sources tierces<br/>36 hôtes cités dans le code"]
+    terminal["FinTerminal back<br/>201 routes, 173 outils MCP"]
+    sources["Sources tierces<br/>37 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
     navigateur -->|HTTP + clé partagée| terminal
@@ -99,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>233 modules : calcul pur et un client par source"]
+    services["app/services/<br/>234 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -112,6 +112,7 @@ flowchart TB
         r_app_routes_exclusions["app.routes.exclusions<br/>3 routes"]
         r_app_routes_fails_to_deliver["app.routes.fails_to_deliver<br/>1 routes"]
         r_app_routes_fao_food_prices["app.routes.fao_food_prices<br/>1 routes"]
+        r_app_routes_faostat_production["app.routes.faostat_production<br/>1 routes"]
         r_app_routes_fund["app.routes.fund<br/>7 routes"]
         r_app_routes_goal["app.routes.goal<br/>1 routes"]
         r_app_routes_halal["app.routes.halal<br/>1 routes"]
@@ -141,7 +142,7 @@ flowchart TB
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>113 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>114 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -174,6 +175,8 @@ flowchart TB
         t_fails_to_deliver_files["fails_to_deliver_files"]
         t_fao_food_price["fao_food_price"]
         t_fao_food_price_series["fao_food_price_series"]
+        t_faostat_production["faostat_production"]
+        t_faostat_production_file["faostat_production_file"]
         t_financial_metrics["financial_metrics"]
         t_foreign_report_checks["foreign_report_checks"]
         t_foreign_reports["foreign_reports"]
@@ -229,6 +232,7 @@ documents ou des pages de méthodologie.
 - `api.stlouisfed.org`
 - `api.twelvedata.com`
 - `api.worldbank.org`
+- `bulks-faostat.fao.org`
 - `cdn.finra.org`
 - `data-api.ecb.europa.eu`
 - `data.bis.org`

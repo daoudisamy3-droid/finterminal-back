@@ -56,6 +56,8 @@ SECONDE_ETAPE: dict[str, tuple[str, str]] = {
     # R152 : TROISIÈME étape de `bis` ; le contrôle est le même (l'étape
     # figure dans le parent), le nom du dictionnaire date d'avant.
     "fao_food_prices": ("bis", "scripts.refresh_fao_food_prices"),
+    # R154 : QUATRIÈME étape de `bis`, même contrôle.
+    "faostat_production": ("bis", "scripts.refresh_faostat_production"),
 }
 # Saisie à la main par Daoudi, par construction : aucun cron n'a de sens.
 SAISIE_HUMAINE = {"transactions_entry"}
@@ -71,6 +73,7 @@ HORS_GEL = {
     "eia_coal": "R149-5b, entre apres le gel ; seconde etape de worldbank_wdi",
     "climat_oni": "R151, entre apres le gel ; seconde etape de bis",
     "fao_food_prices": "R152, entre apres le gel ; troisieme etape de bis",
+    "faostat_production": "R154, entre apres le gel ; quatrieme etape de bis",
 }
 
 

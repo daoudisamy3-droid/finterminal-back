@@ -734,9 +734,11 @@ async def commodity_detail_route(symbol: str, request: Request) -> dict[str, Any
     nomme a cote (`round_trips`, `non_positive_closes`, `no_trade_sessions`).
     Les neuf portent `reference_monthly_level`, le niveau moyen du mois publie
     par la Banque mondiale, sans rendement ni baisse, jamais raccorde a la
-    serie quotidienne.
+    serie quotidienne. R164 ajoute les douze contrats de R159 : onze servis
+    par le meme moteur, cacao et coton sans serie continue chez Yahoo (rien
+    n'y est lu, `no_continuous_series`), leur reference servie seule.
 
-    `symbol` s'ecrit `BZ=F`, `BZ` ou `BRENT`. Hors des neuf -> 422 AVANT tout
+    `symbol` s'ecrit `BZ=F`, `BZ` ou `BRENT`. Hors du panel -> 422 AVANT tout
     appel. `source` nomme ce qui a repondu : `yfinance` si la vue quotidienne
     est servie, `world_bank` si seule la reference l'est, `none` si rien.
     """
@@ -754,6 +756,8 @@ async def commodity_detail_route(symbol: str, request: Request) -> dict[str, Any
     worldbank = getattr(request.app.state, "worldbank", None)
 
     async def _daily() -> dict[str, Any]:
+        if normalised in commodity_detail.NO_CONTINUOUS:
+            return {}  # R159 : aucune série continue chez Yahoo, rien n'y est lu
         if yfsvc is None:
             return {"unavailable_reason": "yfinance_not_configured"}
         return await _etf_series(yfsvc, normalised, commodity_detail.HISTORY_PERIOD, now=_utcnow())

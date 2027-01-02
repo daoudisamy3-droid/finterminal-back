@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 709 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 710 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 762 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 02/01/2027 07:29 UTC", "valeur": 1 }
@@ -1153,7 +1153,7 @@
     { "ref": "F205", "type": "lot", "titre": "Front : Macro, les stocks de gaz de l'UE par pays (Eurostat), en millions de m³", "etat": "PRÊT", "pr": "", "note": "Les réserves de gaz de chaque pays d'Europe, avec le mois de chaque chiffre, « aucun stockage » pour les pays à zéro, jamais présentées comme un pourcentage de remplissage. Après le passage quotidien qui suit le déploiement de #1628." },
     { "ref": "F206", "type": "lot", "titre": "Front : Marchés › Matières premières, le positionnement des fonds (CFTC) pour le platine, le blé et le maïs", "etat": "LIVRÉ", "pr": "front#372", "note": "L'écran dit encore que ces trois contrats ne sont pas lus par le terminal, alors qu'ils le sont depuis le 2 janvier : on affiche leur positionnement et on retire la phrase fausse." },
     { "ref": "F207", "type": "lot", "titre": "Front : Marchés › Matières premières, la vue détaillée des treize contrats ajoutés", "etat": "LIVRÉ", "pr": "front#373", "note": "Gaz européen, palladium, aluminium, soja, riz, sucre, café, cacao, coton, huile de soja, bovins et porcs ont leur fiche, avec ce qui manque dit en clair (cacao et coton : pas de cours quotidien continu). Après F206." },
-    { "ref": "F208", "type": "lot", "titre": "Front : Marchés › Matières premières, les seize indices de prix de la Banque mondiale", "etat": "PRÊT", "pr": "", "note": "Énergie, alimentation, métaux, engrais… chaque famille de matières en un indice depuis 1960, base 2010 = 100 en dollars courants écrite en clair." },
+    { "ref": "F208", "type": "lot", "titre": "Front : Marchés › Matières premières, les seize indices de prix de la Banque mondiale", "etat": "LIVRÉ", "pr": "front#374", "note": "Énergie, alimentation, métaux, engrais… chaque famille de matières en un indice depuis 1960, base 2010 = 100 en dollars courants écrite en clair." },
     { "ref": "F209", "type": "lot", "titre": "Front : Macro › Énergie et matières, la date du prochain rapport pétrole", "etat": "PRÊT", "pr": "", "note": "La date du prochain rapport sur les stocks de pétrole américains, avec la mention « déduite de la règle de l'EIA », comme le gaz a déjà la sienne." },
     { "ref": "F210", "type": "lot", "titre": "Front : Marchés › Matières premières, la courbe des échéances", "etat": "PRÊT", "pr": "", "note": "Pour chaque matière, le prix de chaque échéance à une date, avec la date depuis laquelle FinTerminal garde la courbe. Prêt après la première capture du soir." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~05:15 Paris — pilote local (Opus) : R158, la table matière → industrie, PR back #1613
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Dernière livrée R157 (back), donc front d'abord : F201 et F202 toujours en `no_rows` à 03:50 UTC. Prise : R158.
+- **Mesuré** (critères commités avant les effectifs, `5e72c7c3`) : la colonne `industry` du screener est le classement propre de FinanceDatabase, pas GICS ; les libellés GICS exacts y sont des restes (« Metals & Mining » 49 lignes monde contre 8 451 pour « Mining & Metals », « Textiles, Apparel & Luxury Goods » 3, et 0 sans `mic="all"`). Décision D1 prise après lecture, dite. Les plages SIC nommant un métal (1010-1059) sont vides : RIO, FCX, SCCO sous 1000.
+- **Livré** : table citée de 61 lignes pour 25 badges (`app/services/matieres_industries.py`), sans route ni outil. 23 cases neuves sur 30 annoncées, minerai de fer perdu, 8 métaux sans ligne. Catalogue R157 rejoué : 113 servies, 177 jamais cherchées.
+- **CI** : premier passage rouge sur un seul test (`test_architecture_schemas`, schéma généré à relancer pour un module de `app/services/`), corrigé ; verte sur `3ced4f32`, PR `clean`, à fusionner par le pilote. Piège écrit dans la doctrine.
+- **Piège évité** : `screener` sans `mic` reste sur les places américaines même avec `country="all"` ; mes heures de lecture étaient écrites en heure de Paris, corrigées.
+- **Suite** : R159 (prix quotidiens Yahoo, Phase 0) ; F201 à F203 après 07:20 UTC ; lot `entreprises_metaux` à inscrire quand un classement par métal sera trouvé.
+
 ## 2027-01-02 ~04:50 Paris — pilote local (Sonnet) : file complétée, R158 à R163, PR back #1612
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Aucune ligne `PRÊT` prenable : F201 à F203 attendent le job `bis` de 07:20 UTC, R85 et R119-3 demandent Railway, R120 à R123 dépendent de R119.

@@ -122,6 +122,7 @@ from app.db.models import EiaCoalSeries
 from app.db.models import ClimatOniSeries
 from app.db.models import FaoFoodPriceSeries
 from app.db.models import FaostatProductionFile
+from app.db.models import UsgsMcsEdition
 from app.log_redaction import install_secret_redaction
 from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
@@ -184,6 +185,8 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "fao_food_prices": FaoFoodPriceSeries.checked_on,
     # R154 : quatrième étape de `bis`, le jour de la vérification de l'archive.
     "faostat_production": FaostatProductionFile.checked_on,
+    # R162 : troisième étape de `worldbank_wdi`, le jour de la vérification.
+    "usgs_minerals": UsgsMcsEdition.checked_on,
     "ofr_observations": OfrObservation.checked_on,
     # Secteurs France (P30 étape 2) : la séance capturée.
     "sector_constituent_snapshot": SectorConstituentSnapshot.session_date,

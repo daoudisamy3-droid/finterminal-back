@@ -1054,6 +1054,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # `bis`, entrée EN MÊME TEMPS que ses tables et son étape, datée par
         # `faostat_production_file.checked_on`, colonne qu'aucun autre jeu ne partage.
         "faostat_production",
+        # USGS, métaux par pays (R162) : TROISIÈME étape de `worldbank_wdi`,
+        # entrée EN MÊME TEMPS que ses tables et son étape, datée par
+        # `usgs_mcs_editions.checked_on`, colonne qu'aucun autre jeu ne partage.
+        "usgs_minerals",
         # Noyau OFR (R128) : entré EN MÊME TEMPS que sa table et son job, daté
         # par le jour de la LECTURE (`ofr_observations.checked_on`).
         "ofr_observations",

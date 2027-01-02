@@ -2,7 +2,7 @@
 
 Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAYS`, croisé avec le bloc `freshness` du MCP `health` lu le 2026-12-30T23:58:38Z (`docs/phase0/inventaire-travaux-health.json`). Rejouable : `.venv/Scripts/python -m scripts.measure_inventaire_travaux`. Lecture seule.
 
-**36 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
+**37 jeux surveillés, dont 26 avec un cron Railway.** Critère (règle 3 de la doctrine) : cadence ou décision écrite, seuil, surveillant → **0 trou(s)** à ce relevé.
 
 ## Un jeu par ligne
 
@@ -41,6 +41,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 | `treasury_fiscal` | treasury_fiscal | 30 10 * * * | 1 j | 7 j | 0 | ok 2026-12-30T10:33 | True | — |
 | `universe` | universe | 0 1 1 1,4,7,10 * | 92 j | 100 j | 150 ⚠ | ok 2026-12-28T19:23 | True | — |
 | `universe_b3_listed` | b3_universe | 0 2 1 * * | 31 j | 45 j | 29 | ok 2026-12-01T02:03 | True | — |
+| `usgs_minerals` | — | — | — | 10 j | — | — | — | seconde etape de `worldbank_wdi` (`scripts.refresh_usgs_minerals`) |
 | `valuation_multiples_capture` | valuation_multiples | 40 22 * * 1-5 | 3 j | 5 j | 0 | ok 2026-12-30T22:42 | True | — |
 | `worldbank_wdi` | worldbank_wdi | 30 4 * * 3 | 7 j | 10 j | 2 | skipped 2026-12-30T04:33 | True | — |
 | `yahoo_line_watch` | — | — | — | 3 j | 0 | — | — | seconde etape de `estimates` (`scripts.watch_yahoo_lines`) |
@@ -60,6 +61,7 @@ Dérivé de `app.services.scheduled_refresh` et de `config.FRESHNESS_MAX_AGE_DAY
 * `faostat_production` : absent du gel de `health` (R154, entre apres le gel ; quatrieme etape de bis), a relire au MCP apres deploiement
 * `imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement
 * `source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement
+* `usgs_minerals` : absent du gel de `health` (R162, entre apres le gel ; troisieme etape de worldbank_wdi), a relire au MCP apres deploiement
 * `discovery_metrics_market_bvmf` : le passage attendu n'est PAS constate (dernier : 2026-12-29T21:33:53Z)
 * `exclusions` : dernier passage en ECHEC (code 1, 2026-12-26T04:02:34Z), age 52 j pour un seuil de 10 j
 * `exclusions` : perime (52 j > 10 j)

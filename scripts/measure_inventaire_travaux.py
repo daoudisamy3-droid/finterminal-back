@@ -58,6 +58,8 @@ SECONDE_ETAPE: dict[str, tuple[str, str]] = {
     "fao_food_prices": ("bis", "scripts.refresh_fao_food_prices"),
     # R154 : QUATRIÈME étape de `bis`, même contrôle.
     "faostat_production": ("bis", "scripts.refresh_faostat_production"),
+    # R162 : TROISIÈME étape de `worldbank_wdi`, même contrôle.
+    "usgs_minerals": ("worldbank_wdi", "scripts.refresh_usgs_minerals"),
 }
 # Saisie à la main par Daoudi, par construction : aucun cron n'a de sens.
 SAISIE_HUMAINE = {"transactions_entry"}
@@ -74,6 +76,7 @@ HORS_GEL = {
     "climat_oni": "R151, entre apres le gel ; seconde etape de bis",
     "fao_food_prices": "R152, entre apres le gel ; troisieme etape de bis",
     "faostat_production": "R154, entre apres le gel ; quatrieme etape de bis",
+    "usgs_minerals": "R162, entre apres le gel ; troisieme etape de worldbank_wdi",
 }
 
 

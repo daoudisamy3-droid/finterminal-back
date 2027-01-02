@@ -219,7 +219,9 @@ def test_no_database_is_exit_3():
 
 def test_it_is_the_second_step_of_the_weekly_world_bank_job():
     j = JOBS["worldbank_wdi"]
-    assert j.steps == (("scripts.refresh_worldbank",), ("scripts.refresh_eia_coal",))
+    # Seconde, toujours : R162 ajoute les métaux de l'USGS en TROISIÈME, après
+    # le charbon, pour qu'un catalogue lent ne prive pas le charbon d'un passage.
+    assert j.steps[:2] == (("scripts.refresh_worldbank",), ("scripts.refresh_eia_coal",))
     widest = max_interval_between_runs(j.cron).days
     assert j.min_interval_days < widest < FRESHNESS_MAX_AGE_DAYS["eia_coal"]
 

@@ -11,8 +11,8 @@ existe sur Railway se lit sur `/api/v1/health`, jamais ici.
 flowchart LR
     navigateur["Navigateur<br/>(dépôt front, SPA)"]
     client_mcp["claude.ai ou CLI<br/>(outils MCP)"]
-    terminal["FinTerminal back<br/>201 routes, 173 outils MCP"]
-    sources["Sources tierces<br/>38 hôtes cités dans le code"]
+    terminal["FinTerminal back<br/>202 routes, 174 outils MCP"]
+    sources["Sources tierces<br/>39 hôtes cités dans le code"]
     base[("Postgres")]
     cache[("Redis")]
     navigateur -->|HTTP + clé partagée| terminal
@@ -99,7 +99,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    services["app/services/<br/>235 modules : calcul pur et un client par source"]
+    services["app/services/<br/>236 modules : calcul pur et un client par source"]
     subgraph routes["app/routes/ : routes par module"]
         r_app_main["app.main<br/>2 routes"]
         r_app_routes_agenda["app.routes.agenda<br/>1 routes"]
@@ -137,12 +137,13 @@ flowchart TB
         r_app_routes_tenk_sections["app.routes.tenk_sections<br/>1 routes"]
         r_app_routes_ticker["app.routes.ticker<br/>50 routes"]
         r_app_routes_treasury["app.routes.treasury<br/>1 routes"]
+        r_app_routes_usgs_minerals["app.routes.usgs_minerals<br/>1 routes"]
         r_app_routes_watchlist["app.routes.watchlist<br/>7 routes"]
     end
     subgraph mcp["Outils MCP : outils par module"]
         m_app_mcp_server["app.mcp_server<br/>1 outils"]
         m_app_mcp_tools_batch["app.mcp_tools_batch<br/>1 outils"]
-        m_app_mcp_tools_data["app.mcp_tools_data<br/>114 outils"]
+        m_app_mcp_tools_data["app.mcp_tools_data<br/>115 outils"]
         m_app_mcp_tools_ticker["app.mcp_tools_ticker<br/>57 outils"]
     end
     subgraph db["Postgres : tables"]
@@ -213,6 +214,8 @@ flowchart TB
         t_transactions["transactions"]
         t_treasury_fiscal_values["treasury_fiscal_values"]
         t_universe["universe"]
+        t_usgs_mcs_editions["usgs_mcs_editions"]
+        t_usgs_mcs_values["usgs_mcs_values"]
         t_valuation_multiples_capture["valuation_multiples_capture"]
         t_watchlist["watchlist"]
         t_worldbank_indicator_values["worldbank_indicator_values"]
@@ -263,6 +266,7 @@ documents ou des pages de méthodologie.
 - `www.klp.no`
 - `www.msci.com`
 - `www.ohchr.org`
+- `www.sciencebase.gov`
 - `www.sec.gov`
 - `www.w3.org`
 - `www.weather.gov`

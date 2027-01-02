@@ -1,0 +1,40 @@
+{
+ "fichier": "MCS2026_Commodities_Data.csv",
+ "sha256": "582a0aa231aea53d8a97dc8d1cd3dfa5f885cf3760353e3d029d7f0ae4fbaaf5",
+ "code_du_job": 0,
+ "cases": 526,
+ "cases_par_produit": {
+  "aluminium": 56,
+  "bauxite": 63,
+  "cuivre": 95,
+  "or": 45,
+  "minerai_de_fer": 114,
+  "lithium": 36,
+  "nickel": 33,
+  "argent": 48,
+  "zinc": 36
+ },
+ "sans_valeur_par_raison": {
+  "withheld_by_usgs": 4,
+  "none_reported": 27,
+  "lower_bound_only": 2,
+  "not_available": 3
+ },
+ "cases_a_zero": 0,
+ "world_total": 33,
+ "world_total_sous_rounded": 33,
+ "octets_reponse_complete": 52580,
+ "part_du_plafond_mcp": 0.257,
+ "octets_par_produit": {
+  "cuivre": 9573,
+  "aluminium": 5456,
+  "bauxite": 8467,
+  "nickel": 5511,
+  "zinc": 6928,
+  "minerai_de_fer": 12908,
+  "lithium": 6255,
+  "or": 6152,
+  "argent": 6434
+ },
+ "series_servies": 33
+}

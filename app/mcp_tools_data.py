@@ -4947,6 +4947,45 @@ def register_discovery(server: FastMCP) -> None:
             params["since"] = since
         return await relay_get("/api/v1/macro/commodities/faostat-production", params=params)
 
+    # --- USGS, production et réserves des métaux par pays (R162, lot P22) ----
+
+    @server.tool()
+    async def commodities_usgs_minerals(
+        commodity: Annotated[str | None, Field(max_length=100)] = None,
+    ) -> dict[str, Any]:
+        """Production et réserves des métaux PAR PAYS, USGS « Mineral Commodity Summaries », dernière édition. Un instantané, sans verdict.
+
+        LECTURE SEULE, depuis notre base (troisième étape du job hebdomadaire
+        `worldbank_wdi`), jamais à la requête. Domaine public (CC0).
+
+        `commodity` : clés séparées par des virgules parmi `cuivre`,
+        `aluminium`, `bauxite`, `nickel`, `zinc`, `minerai_de_fer`,
+        `lithium`, `or`, `argent` ; défaut : toutes.
+
+        **Un instantané, pas une série** : l'édition 2026 (publiée le
+        2026-02-06) porte la production 2024 et 2025 (2025 ESTIMÉE, note
+        « Estimated. ») et les réserves 2025. `edition` et `published_on`
+        datent chaque réponse. Par produit, `series` : une par statistique
+        (`Production`, `Reserves`, `Capacity`), détail (`Mine production`,
+        `Refinery production`…) et année, pays du plus grand au plus petit,
+        puis `aggregates` (`World total`, `Other countries`, jamais des pays).
+        L'aluminium n'a pas de réserves : ce sont celles de la `bauxite`.
+        Cuivre (mine / raffinerie) et minerai de fer (minerai / fer contenu)
+        portent deux productions, jamais à additionner ; l'unité est celle de
+        la série.
+
+        Une case non numérique sort `value: null` avec `absent_reason`
+        (`withheld_by_usgs` pour `W`, `not_available`, `none_reported` pour un
+        tiret, `lower_bound_only` avec `lower_bound` pour « > x ») et `raw` :
+        jamais 0. Table vide → `unavailable_reason: no_rows`. Âge :
+        `checked_on` (vérification hebdomadaire). Citer `attribution`.
+        Enveloppe `{source, data}` ; `source: "usgs"`.
+        """
+        params: dict[str, Any] = {}
+        if commodity is not None:
+            params["commodity"] = commodity
+        return await relay_get("/api/v1/macro/commodities/usgs-minerals", params=params)
+
     # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
 
     @server.tool()

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~08:40 Paris — pilote local (Opus) : D312, le service `cron-bis` figé, PR back #1618
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Dernière livrée R162 (back), donc front d'abord : attendu le passage `bis` de 07:20 UTC (parti à 07:22:51).
+- **Mesuré** (MCP, 07:26 UTC) : `bis.last_run.reason` « **1 étape(s) exécutée(s)** » alors que `main` en déclare 4 (texte calculé sur `len(job.steps)`) ; `macro_bis_credit(JP)` daté du jour mais sans dette publique (`#1593` non appliqué) ; ONI, FAO, FAOSTAT en `no_rows`. `cron-sector-markets` (même jour de création) a pris ses changements : le défaut est propre à `cron-bis`.
+- **Livré** : dette D312 `BLOQUÉ` avec le geste Railway (source `main`, redéploiement, trois vérifications MCP) ; F196, F201, F202, F203 passent `BLOQUÉ — attend D312`. CI verte (`etat`, `pytest` sauté, doc seule), à fusionner par le pilote.
+- **À surveiller** : `cron-worldbank-wdi` (3 étapes sur `main`) avant le 06/01 04:30 UTC, sinon F194, F197-F199, F204 attendront aussi.
+- **Suite** : R163 (FAOSTAT élargi, back) au prochain réveil ; les quatre écrans dès que D312 est levée.
+
 ## 2027-01-02 ~08:20 Paris — pilote local (Opus) : R162, les métaux USGS par pays, code, PR back #1617
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Dernière livrée R161 (back), donc front d'abord : `macro_climate_oni` rend encore `no_rows` et `macro_bis_credit(JP)` ne sert pas la dette publique (job `bis` de 07:20 UTC pas passé), les autres F attendent le 2027-01-06 ou R119-3. Prise : R162.

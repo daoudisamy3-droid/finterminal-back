@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 202 |
-| Outils MCP (`list_tools()`) | 174 |
-| Modules de `app/services/` | 236 |
+| Routes HTTP | 203 |
+| Outils MCP (`list_tools()`) | 175 |
+| Modules de `app/services/` | 237 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 73 |
-| Modules sans fiche de décision (`docs/*.md`) | 50 |
+| Tables (`app/db/models.py`) | 74 |
+| Modules sans fiche de décision (`docs/*.md`) | 52 |
 
 ## Routes HTTP
 
@@ -84,6 +84,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/world-bank/compare` | GET | `app.routes.macro` |
 | `/api/v1/macro/world-bank/country/{code}` | GET | `app.routes.macro` |
 | `/api/v1/markets/commodities-performance` | GET | `app.routes.discovery` |
+| `/api/v1/markets/commodities/{symbol}/curve` | GET | `app.routes.futures_curve` |
 | `/api/v1/markets/commodities/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/commodities` | GET | `app.routes.markets` |
 | `/api/v1/markets/esef-coverage` | GET | `app.routes.discovery` |
@@ -283,6 +284,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_world_bank_country` | `app.mcp_tools_data` |
 | `markets_commodities_performance` | `app.mcp_tools_data` |
 | `markets_commodities` | `app.mcp_tools_data` |
+| `markets_commodity_curve` | `app.mcp_tools_data` |
 | `markets_commodity_detail` | `app.mcp_tools_data` |
 | `markets_esef_coverage` | `app.mcp_tools_data` |
 | `markets_esef_filings` | `app.mcp_tools_data` |
@@ -499,6 +501,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_journal` |
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
+| `app.services.futures_curve` |
 | `app.services.fx` |
 | `app.services.fx_detail` |
 | `app.services.fx_sanity` |
@@ -716,6 +719,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `fund_proposal` | `FundProposal` |
 | `fund_refusal` | `FundRefusal` |
 | `fund_valuation` | `FundValuation` |
+| `futures_curve_closes` | `FuturesCurveClose` |
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |
 | `imf_fiscal_breaks` | `ImfFiscalBreak` |
@@ -761,6 +765,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.etats_petrole_gaz` | — |
 | `app.routes.fao_food_prices` | — |
 | `app.routes.faostat_production` | `docs/phase0/r163-faostat-elargi.md` |
+| `app.routes.futures_curve` | — |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
@@ -783,6 +788,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fao_food_prices` | `docs/phase0/fao-food-prices.md`, `docs/phase0/r108-offre-demande-physique.md` |
 | `app.services.faostat_production` | `docs/phase0/p22-faostat.md`, `docs/phase0/r163-faostat-elargi.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
+| `app.services.futures_curve` | `docs/phase0/p22-courbe-echeances.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |
 | `app.services.imf_fiscal` | `docs/phase0/etats-budget-dette.md`, `docs/phase0/etats-cofog.md`, `docs/phase0/etats-frontiere-estimation.md`, `docs/phase0/etats-reserves-or.md` |

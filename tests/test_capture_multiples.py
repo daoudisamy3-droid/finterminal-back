@@ -189,7 +189,9 @@ def test_the_job_is_planned_aged_and_watched():
     from scripts.scheduled_refresh import _SNAPSHOT_COLUMNS
 
     j = JOBS["valuation_multiples"]
-    assert j.scheduled and j.steps == (("scripts.refresh_capture_multiples",),)
+    # Première, toujours : R171 ajoute la courbe des échéances en SECONDE, pour
+    # qu'une panne de la courbe ne prive pas le dépôt de ses multiples.
+    assert j.scheduled and j.steps[0] == ("scripts.refresh_capture_multiples",)
     assert _FRESHNESS_SOURCES[j.dataset] is ValuationMultiplesCapture.capture_date
     assert _SNAPSHOT_COLUMNS[j.dataset] is ValuationMultiplesCapture.capture_date
     cadence = max_interval_between_runs(j.cron)

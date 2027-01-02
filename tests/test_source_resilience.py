@@ -1058,6 +1058,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # entrée EN MÊME TEMPS que ses tables et son étape, datée par
         # `usgs_mcs_editions.checked_on`, colonne qu'aucun autre jeu ne partage.
         "usgs_minerals",
+        # Courbe des échéances (R171) : SECONDE étape de `valuation_multiples`,
+        # entrée EN MÊME TEMPS que sa table et son étape, datée par
+        # `futures_curve_closes.captured_on`, colonne qu'aucun autre jeu ne partage.
+        "futures_curve",
         # Noyau OFR (R128) : entré EN MÊME TEMPS que sa table et son job, daté
         # par le jour de la LECTURE (`ofr_observations.checked_on`).
         "ofr_observations",

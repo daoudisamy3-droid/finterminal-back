@@ -9,6 +9,7 @@ from scripts.measure_inventaire_travaux import SECONDE_ETAPE, construire
 def test_le_critere_tient_sur_le_code_et_le_gel():
     m = construire()
     assert m["problemes"] == []
+    # 38 : `futures_curve` (R171), seconde étape de `valuation_multiples`, entrée après le gel.
     # 37 : `usgs_minerals` (R162), troisième étape de `worldbank_wdi`, entrée après le gel.
     # 36 : `faostat_production` (R154), quatrième étape de `bis`, entrée après le gel.
     # 35 : `fao_food_prices` (R152), troisième étape de `bis`, entrée après le gel.
@@ -17,7 +18,7 @@ def test_le_critere_tient_sur_le_code_et_le_gel():
     # le gel. 32 : `imf_fiscal` (R149-1), entré après le gel comme le suivant, avant la
     # création de son service cron. 31 : `source_call_hours` (D310-2a), écrit par le service API lui-même,
     # a sa décision écrite et n'est pas encore dans le gel de production.
-    assert m["nb_jeux"] == 37
+    assert m["nb_jeux"] == 38
 
 
 def test_un_jeu_hors_gel_est_nomme_et_sa_decision_ecrite():

@@ -72,6 +72,35 @@ se constitue jour après jour**, en gardant chaque jour le prix de chaque éché
 - les codes de mois qui cotent sont lus sur un jour, pas sur une année : une échéance
   nouvellement listée apparaîtra d'un relevé à l'autre.
 
+## R171 — la capture du soir, mesurée le 2027-01-02 depuis le pilote
+
+`python -m scripts.refresh_futures_curve --dry-run` (seconde étape du job
+`valuation_multiples`, 22:40 UTC du lundi au vendredi) :
+
+| mesure | valeur |
+|---|---|
+| symboles sondés (mois passé à +24 mois, codes de mois de C6) | 340 |
+| non cotés (réponse vide) | 77 |
+| en erreur | 1 (`BZZ26.NYM`, échu, `AttributeError` de yfinance) |
+| contrats avec une clôture | 263, **les 21 matières** |
+| clôtures lues | 5 743, sur 22 séances (2026-12-01 → 2026-12-31) |
+| durée | 229 s |
+
+Contrats cotés par matière : WTI 24, Brent 17, gaz naturel 24, cuivre 22, or 22,
+argent 18, blé 10, maïs 10, platine 10, TTF 3, palladium 9, aluminium 6, soja 15,
+riz 5, sucre 8, café 6, cacao 9, coton 9, huile de soja 15, bovins 10, porcs 10 —
+les comptes de R160 à une échéance près (le mois passé est sondé en plus).
+
+Deux pièges tranchés avant le code :
+
+- **la fenêtre `5d` rend 0 ligne** un samedi pour `CLH27.NYM`, `GCG27.CMX` et
+  `ZCH27.CBT` (`1mo` : 22 lignes jusqu'au 31/12, `mesures/r171_sonde.py`). Le
+  premier passage en `5d` n'avait lu que les quatre matières d'ICE US ;
+- **`YFinanceService.get_history` ne convient pas** : 603 s pour les 340
+  symboles, parce qu'il relit chacun en `5d`, `3mo`, `1y` et sa cotation, et il
+  complète une clôture absente depuis la cotation. La capture lit les barres
+  brutes, une requête à la fois, une demi-seconde d'intervalle.
+
 ## Ce que ça ouvre (R160-suite, pas ici)
 
 Un jeu `courbe_echeances` reconstruit chaque jour (table : matière, échéance, date, cours

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~04:20 Paris — pilote local (Opus) : R157, le catalogue des badges, Phase 0, PR back #1611
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Dernière livrée R156 (back), donc le front d'abord : aucune ligne F prenable (ONI, FAO, FAOSTAT en `no_rows` à 03:01 UTC ; `macro_bis_credit("JP")` toujours sans dette publique). R85 et R119-3 demandent Railway : R157.
+- **Mesuré** (critères poussés avant la première lecture au MCP, `3d2e5fe4`) : **39 badges** dans le tableau de S20, pas 28 ; 468 cases : 91 servies, 46 partielles, 27 branchées vides (job `bis`), 9 mesurées pas branchées, 38 écartées avec leur mesure, **199 jamais cherchées**, 58 sans objet. Courbe des échéances, publications, échanges : servis pour aucun badge. Palladium, lithium, porc : vides.
+- **Trouvé en vérifiant** : l'orge « servie » par une série arrêtée en 2020-08 ; le stock américain compté pour le Brent ; les mots-clés du graphique 12 écrits en vocabulaire Yahoo alors que le screener parle GICS / FF48. Dits dans la note, pas corrigés après coup.
+- **PR** : `#1611`, Phase 0 seule, 7 tests, `--check` vert. Fusion laissée au pilote.
+- **Suite** : plus aucune ligne back `PRÊT` prenable sans Railway : compléter la file avec les lots de R157 (correspondance matière → industrie, puis prix quotidiens Yahoo). F201 à F203 après 07:20 UTC.
+
 ## 2027-01-02 ~03:45 Paris — pilote local (Sonnet) : R156, l'USGS, Phase 0, PR back #1610
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Dernière livrée R155 (back) ; front : F201 à F203 attendent le job de 07:20 UTC, F194 à F199 attendent des jobs ou R119-3. R85 demande `railway run` : hors de portée ici. Prise : R156.

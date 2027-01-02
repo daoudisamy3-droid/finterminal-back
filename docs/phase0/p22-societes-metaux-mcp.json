@@ -1,0 +1,32 @@
+{
+  "lu_le": "2027-01-02T18:15Z",
+  "origine": "MCP FinTerminal, recopie champ par champ (reponses arrivees en ligne, pas de fichier)",
+  "panel": {
+    "requete": "screener(industry=\"Mining & Metals\", country=\"all\", mic=\"all\", sort=\"market_cap_usd\", limit=10)",
+    "total": 8451,
+    "snapshot_date": "2026-08-02",
+    "market_snapshot_date": "2027-01-01",
+    "lignes": [
+      {"symbol": "SCCO", "name": "Southern Copper Corporation", "country": "United States", "mic": "XNYS", "sic": 1000, "ff48": "Mines", "market_cap_usd": 124438633506.96811, "metrics_source": "sec_xbrl"},
+      {"symbol": "NEM", "name": "Newmont Corporation", "country": "United States", "mic": "XNYS", "sic": 1040, "ff48": "Gold", "market_cap_usd": 110102514779.38408, "metrics_source": "sec_xbrl"},
+      {"symbol": "FCX", "name": "Freeport-McMoRan, Inc.", "country": "United States", "mic": "XNYS", "sic": 1000, "ff48": "Mines", "market_cap_usd": 80786897619.4307, "metrics_source": "sec_xbrl"},
+      {"symbol": "NUE", "name": "Nucor Corporation", "country": "United States", "mic": "XNYS", "sic": 3312, "ff48": "Steel", "market_cap_usd": 61627956447.28005, "metrics_source": "sec_xbrl"},
+      {"symbol": "STLD", "name": "Steel Dynamics, Inc.", "country": "United States", "mic": "XNAS", "sic": 3312, "ff48": "Steel", "market_cap_usd": 31609257879.39601, "metrics_source": "sec_xbrl"},
+      {"symbol": "ATI", "name": "ATI Inc.", "country": "United States", "mic": "XNYS", "sic": 3317, "ff48": "Steel", "market_cap_usd": 29224969464.791214, "metrics_source": "sec_xbrl"},
+      {"symbol": "RGLD", "name": "Royal Gold, Inc.", "country": "United States", "mic": "XNAS", "sic": 6795, "ff48": "Fin", "market_cap_usd": 21429471198.963623, "metrics_source": "sec_xbrl"},
+      {"symbol": "RS", "name": "Reliance Steel & Aluminum Co.", "country": "United States", "mic": "XNYS", "sic": 5051, "ff48": "Whlsl", "market_cap_usd": 20733867286.57959, "metrics_source": "sec_xbrl"},
+      {"symbol": "CRS", "name": "Carpenter Technology Corporation", "country": "United States", "mic": "XNYS", "sic": 3312, "ff48": "Steel", "market_cap_usd": 15780705513.141695, "metrics_source": "sec_xbrl"},
+      {"symbol": "CDE", "name": "Coeur Mining, Inc.", "country": "United States", "mic": "XNYS", "sic": 1040, "ff48": "Gold", "market_cap_usd": 11823422893.889809, "metrics_source": "sec_xbrl"}
+    ]
+  },
+  "couverture": {
+    "industrie_total": 8451,
+    "avec_ratio_sec_ou_cvm": {"requete": "screener(industry=\"Mining & Metals\", country=\"all\", mic=\"all\", min_roa=-1e12, limit=1)", "total": 171, "rows_without_metrics_in_scope": 8265},
+    "avec_ratio_bvmf": {"requete": "screener(industry=\"Mining & Metals\", country=\"all\", mic=\"BVMF\", min_roa=-1e12, limit=1)", "total": 15, "note": "premiere ligne CBAV3.SA, metrics_source cvm_dfp"}
+  },
+  "segments_servis": {
+    "requete": "ticker_revenue_segments(\"SCCO\")",
+    "reponse": {"source": "none", "data": null, "unavailable_reason": "not_in_dataset", "sec_listed": true},
+    "detail": "Non lu : le jeu ne couvre que la watchlist et les positions ouvertes, relues chaque lundi a 05:00 UTC"
+  }
+}

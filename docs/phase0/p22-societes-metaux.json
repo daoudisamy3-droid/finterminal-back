@@ -1,0 +1,530 @@
+{
+  "societes": [
+    {
+      "symbol": "SCCO",
+      "name": "Southern Copper Corporation",
+      "sic": 1000,
+      "ff48": "Mines",
+      "cik": "0001001838",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Copper",
+          "Molybdenum",
+          "Other",
+          "Silver",
+          "Zinc",
+          "Mexican IMMSA Unit",
+          "Mexican Open-pit",
+          "Peruvian Operations"
+        ],
+        "metaux": {
+          "cuivre": [
+            "Copper"
+          ],
+          "zinc": [
+            "Zinc"
+          ]
+        }
+      },
+      "wikidata": {
+        "apparie": false,
+        "item": null,
+        "industries": [],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "southern copper",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [
+          "cuivre",
+          "zinc"
+        ],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont Corporation",
+      "sic": 1040,
+      "ff48": "Gold",
+      "cik": "0001164727",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Copper",
+          "Gold Dore",
+          "Lead",
+          "Sales from Concentrate and Other Production",
+          "Silver",
+          "Silver Streaming Agreement",
+          "Zinc",
+          "Gold",
+          "Ahafo",
+          "Ahafo North",
+          "Ahafo South",
+          "Akyem",
+          "Boddington",
+          "Brucejack",
+          "Cadia",
+          "Cerro Negro",
+          "CC&V",
+          "Éléonore",
+          "Lihir",
+          "Merian Gold Project",
+          "Musselwhite",
+          "NGM",
+          "Peñasquito",
+          "Porcupine",
+          "Red Chris",
+          "Tanami",
+          "Telfer",
+          "Yanacocha"
+        ],
+        "metaux": {
+          "cuivre": [
+            "Copper"
+          ],
+          "zinc": [
+            "Zinc"
+          ]
+        }
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q1785405",
+        "industries": [
+          "metal",
+          "mining"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "newmont",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [
+          "cuivre",
+          "zinc"
+        ],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan, Inc.",
+      "sic": 1000,
+      "ff48": "Mines",
+      "cik": "0000831259",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Atlantic Copper Smelting & Refining",
+          "Cerro Verde",
+          "Indonesia operations",
+          "Morenci",
+          "Rod & Refining"
+        ],
+        "metaux": {
+          "cuivre": [
+            "Atlantic Copper Smelting & Refining"
+          ]
+        }
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q1453620",
+        "industries": [
+          "mining"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "freeport-mcmoran",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [
+          "cuivre"
+        ],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "NUE",
+      "name": "Nucor Corporation",
+      "sic": 3312,
+      "ff48": "Steel",
+      "cik": "0000073309",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Raw Materials",
+          "Steel Mills",
+          "Steel Products"
+        ],
+        "metaux": {}
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q1645081",
+        "industries": [
+          "iron and steel industry"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "nucor",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "STLD",
+      "name": "Steel Dynamics, Inc.",
+      "sic": 3312,
+      "ff48": "Steel",
+      "cik": "0001022671",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Aluminum Operations",
+          "Metals Recycling Operations",
+          "Steel Fabrication Operations",
+          "Steel Operations",
+          "Other"
+        ],
+        "metaux": {
+          "aluminium": [
+            "Aluminum Operations"
+          ]
+        }
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q7605667",
+        "industries": [
+          "iron and steel industry"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "steel dynamics",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [
+          "aluminium"
+        ],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "ATI",
+      "name": "ATI Inc.",
+      "sic": 3317,
+      "ff48": "Steel",
+      "cik": "0001018963",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-28",
+        "membres": [
+          "AA&S",
+          "HPMC"
+        ],
+        "metaux": {}
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q1361648",
+        "industries": [],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "ati",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "RGLD",
+      "name": "Royal Gold, Inc.",
+      "sic": 6795,
+      "ff48": "Fin",
+      "cik": "0000085535",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Copper",
+          "Other",
+          "Silver",
+          "Gold",
+          "Royalty interest",
+          "Stream interest"
+        ],
+        "metaux": {
+          "cuivre": [
+            "Copper"
+          ]
+        }
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q7374224",
+        "industries": [
+          "mining"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "royal gold",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [
+          "cuivre"
+        ],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "RS",
+      "name": "Reliance Steel & Aluminum Co.",
+      "sic": 5051,
+      "ff48": "Whlsl",
+      "cik": "0000861884",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Metals Service Centers"
+        ],
+        "metaux": {}
+      },
+      "wikidata": {
+        "apparie": false,
+        "item": null,
+        "industries": [],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "reliance steel & aluminum",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "CRS",
+      "name": "Carpenter Technology Corporation",
+      "sic": 3312,
+      "ff48": "Steel",
+      "cik": "0000017843",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2026-06-30",
+        "membres": [
+          "Aerospace and Defense",
+          "Distribution",
+          "Energy",
+          "Industrial and Consumer",
+          "Medical",
+          "Transportation",
+          "Performance Engineered Products",
+          "Specialty Alloys Operations"
+        ],
+        "metaux": {}
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q5045738",
+        "industries": [
+          "iron and steel industry"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "carpenter technology",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    },
+    {
+      "symbol": "CDE",
+      "name": "Coeur Mining, Inc.",
+      "sic": 1040,
+      "ff48": "Gold",
+      "cik": "0000215466",
+      "segments": {
+        "erreur": null,
+        "covered": true,
+        "form": "10-K",
+        "exercice": "2025-12-31",
+        "membres": [
+          "Metal sales",
+          "Silver sales",
+          "Gold sales",
+          "Kensington",
+          "Las Chispas",
+          "Other Mining Properties",
+          "Palmarejo",
+          "Rochester",
+          "Silvertip",
+          "Wharf"
+        ],
+        "metaux": {}
+      },
+      "wikidata": {
+        "apparie": true,
+        "item": "http://www.wikidata.org/entity/Q386193",
+        "industries": [
+          "mining"
+        ],
+        "metaux": {}
+      },
+      "usgs": {
+        "nom_court": "coeur mining",
+        "metaux": []
+      },
+      "rangee": {
+        "segments_xbrl": [],
+        "wikidata": [],
+        "usgs": []
+      },
+      "C6_intersection": null
+    }
+  ],
+  "resume": {
+    "panel": [
+      "SCCO",
+      "NEM",
+      "FCX",
+      "NUE",
+      "STLD",
+      "ATI",
+      "RGLD",
+      "RS",
+      "CRS",
+      "CDE"
+    ],
+    "C1": {
+      "segments_xbrl": {
+        "acces": true,
+        "licence": "depots publics a la SEC, declares par la societe"
+      },
+      "wikidata": {
+        "acces": true,
+        "licence": {
+          "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+          "phrase": "All data in Wikidata has a CC0 license."
+        }
+      },
+      "usgs": {
+        "acces": true,
+        "licence": [
+          "Although this report is in the public domain, permission must be secured from the individual"
+        ],
+        "sha256": "595e6e66674236dea40125a03eb1ea6b347f331c0bcf3411a1e77eba53c0d391"
+      }
+    },
+    "C3": {
+      "segments_xbrl": {
+        "rangees_sur_10": 5,
+        "verdict": "utilisable"
+      },
+      "wikidata": {
+        "rangees_sur_10": 0,
+        "verdict": "ecartee"
+      },
+      "usgs": {
+        "rangees_sur_10": 0,
+        "verdict": "ecartee"
+      }
+    },
+    "C4_wikidata_apparies": 8,
+    "C4_wikidata_avec_P452": 7,
+    "C5": {
+      "industrie": 8451,
+      "deposants_sec_avec_ratio": 156,
+      "part_sec_pct": 1.8,
+      "usgs": "toutes en principe (recherche par le nom), mais le texte ne nomme que peu de societes"
+    },
+    "C6": {},
+    "par_metal": {
+      "cuivre": [
+        "FCX",
+        "NEM",
+        "RGLD",
+        "SCCO"
+      ],
+      "aluminium": [
+        "STLD"
+      ],
+      "zinc": [
+        "NEM",
+        "SCCO"
+      ],
+      "minerai_de_fer": [],
+      "nickel": [],
+      "lithium": [],
+      "platine": [],
+      "palladium": []
+    }
+  }
+}

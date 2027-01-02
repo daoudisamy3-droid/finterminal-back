@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~21:00 Paris — pilote local (Opus) : F208 passée à LIVRÉ côté file, PR back #1634
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1626`, `#1586` sans réponse, `#1516` déjà traité le 30/12. `front#374` fusionnée à 19:50 UTC.
+- **Fait** : F208 `LIVRÉ` `front#374` dans `docs/chantiers.md` et `docs/etat-chantiers.json` (`lots_livres` 709 → 710, dérivé). Exemple recoupé au MCP : énergie 159,6 → 127,7, hors énergie 128,1 → 123,1 (oct. → nov. 2026).
+- **Vérifié** : `test_etat_chantiers` + `test_file_veille_coherente` 20/20, `--check` vert. Non fusionnée (pilote).
+- **Au réveil suivant** : alternance (dernière livrée F208, front) → première ligne back `PRÊT` prenable : R173 (segments déclarés sur tous les déposants SEC de « Mining & Metals »).
+
 ## 2027-01-02 ~20:55 Paris — pilote local (Opus) : F208, les seize indices de prix de la Banque mondiale, front#374 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R172 (back) → F208.

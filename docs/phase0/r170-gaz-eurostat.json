@@ -1,0 +1,89 @@
+{
+  "read_on": "2027-01-02",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_gasm?format=JSON&lang=EN&stk_flow=STKCL_NAT&unit=MIO_M3",
+  "bytes_read": 90919,
+  "dimensions": {
+    "freq": 1,
+    "stk_flow": 1,
+    "siec": 1,
+    "unit": 1,
+    "geo": 41,
+    "time": 227
+  },
+  "parse_refusal": null,
+  "updated": "2026-12-21T23:00:00+0100",
+  "unit_label": "Million cubic metres",
+  "observations": 5238,
+  "zones": 40,
+  "eu27_with_stock": [
+    "AT",
+    "BE",
+    "BG",
+    "CZ",
+    "DE",
+    "DK",
+    "EL",
+    "ES",
+    "FI",
+    "FR",
+    "HR",
+    "HU",
+    "IT",
+    "LT",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SK"
+  ],
+  "eu27_zero_published": {
+    "CY": "2026-11",
+    "EE": "2026-11",
+    "IE": "2026-11",
+    "LU": "2026-11",
+    "SI": "2022-12"
+  },
+  "eu27_absent": [],
+  "newest_period": "2026-11",
+  "newest_period_age_days": 33,
+  "lagging_eu27": {
+    "DE": "2026-10",
+    "LT": "2026-10",
+    "NL": "2026-10",
+    "SE": "2026-10",
+    "SI": "2022-12"
+  },
+  "examples": {
+    "FR": [
+      "2026-11",
+      7368.445
+    ],
+    "IT": [
+      "2026-11",
+      15949.472
+    ],
+    "DE": [
+      "2026-10",
+      13636.0
+    ]
+  },
+  "status_flags": [
+    "e",
+    "p"
+  ],
+  "served_bytes_no_geo": 8417,
+  "served_bytes_ten_zones_full_history": 156353,
+  "ten_zones": "IT,DE,FR,NL,AT,HU,PL,SK,CZ,EU27_2020",
+  "licence_http": 200,
+  "licence_sentence_found": true,
+  "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+  }
+}

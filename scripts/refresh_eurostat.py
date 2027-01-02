@@ -6,7 +6,7 @@ Planifié (`eurostat` dans `app/services/scheduled_refresh.py`) et lançable à 
     python -m scripts.refresh_eurostat --full       # relit tout l'historique
     python -m scripts.refresh_eurostat --dry-run    # lit et parse, n'écrit rien
 
-Quatre appels par passage, un par indicateur, TOUJOURS filtrés (un appel sans
+Cinq appels par passage (le cinquième, les stocks de gaz, depuis R170), un par indicateur, TOUJOURS filtrés (un appel sans
 filtre pèse 311 Mo) et sans filtre de zone : toutes les zones publiées.
 
 - **Premier chargement** (aucune ligne pour le jeu, ou `--full`) : tout

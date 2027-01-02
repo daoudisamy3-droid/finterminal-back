@@ -32,7 +32,13 @@ FILES = {
     "unemployment": "une_rt_m.json",
     "gdp": "namq_10_gdp.json",
     "industrial_production": "sts_inpr_m.json",
+    # R170 : capturée le 2027-01-02, 251 valeurs (README des fixtures).
+    "gas_storage": "nrg_stk_gasm.json",
 }
+# Lignes écrites par un passage complet sur les fixtures : 75 + 70 + 28 + 70
+# jusqu'à R130, plus les 251 des stocks de gaz depuis R170 (le job lit TOUS les
+# indicateurs : un cinquième ajoute ses lignes, il ne change rien aux quatre).
+ALL_ROWS = 75 + 70 + 28 + 70 + 251
 
 
 def _raw(name: str) -> dict[str, Any]:
@@ -200,7 +206,7 @@ def test_first_load_takes_the_whole_history_then_completes_from_a_revision_windo
     fetch = _Fetch()
     assert _run(factory, fetch) == job.EXIT_OK
     assert all(since is None for _, since in fetch.calls)
-    assert _count(factory) == 75 + 70 + 28 + 70
+    assert _count(factory) == ALL_ROWS
 
     fetch2 = _Fetch()
     assert _run(factory, fetch2, today=date(2026, 12, 29)) == job.EXIT_OK
@@ -209,9 +215,11 @@ def test_first_load_takes_the_whole_history_then_completes_from_a_revision_windo
         "unemployment": "2023-10",
         "gdp": "2023-Q3",
         "industrial_production": "2023-10",
+        # La dernière période de l'ENSEMBLE (FR, IT : 2026-11), pas celle de DE.
+        "gas_storage": "2023-11",
     }
     # Idempotent : mêmes lignes, aucune en plus, aucune supprimée.
-    assert _count(factory) == 75 + 70 + 28 + 70
+    assert _count(factory) == ALL_ROWS
 
     async def read():
         async with factory() as s:
@@ -236,14 +244,14 @@ def test_first_load_takes_the_whole_history_then_completes_from_a_revision_windo
 def test_a_silent_source_writes_nothing_for_it_and_fails_the_job():
     _, factory = _engine_and_factory()
     assert _run(factory, _Fetch(broken={"gdp"})) == job.EXIT_FAILED
-    assert _count(factory) == 75 + 70 + 70
+    assert _count(factory) == ALL_ROWS - 28
 
 
 def test_a_frozen_dataset_is_written_but_turns_the_job_red():
     """`prc_hicp_manr` s'est arrêté à 2025-12 : un an plus tard, le job doit rougir."""
     _, factory = _engine_and_factory()
     assert _run(factory, _Fetch(), today=date(2027, 6, 1)) == job.EXIT_FAILED
-    assert _count(factory) == 75 + 70 + 28 + 70
+    assert _count(factory) == ALL_ROWS
 
 
 def test_dry_run_writes_nothing():
@@ -345,10 +353,74 @@ def test_full_history_of_ten_zones_stays_under_the_mcp_ceiling():
     assert len(json.dumps({"FR": [one] * 886 * 2})) < 204_800
 
 
-def test_the_mcp_tool_is_registered_with_its_four_indicators():
+def test_the_mcp_tool_is_registered_with_all_its_indicators():
     from app.mcp_server import build_server
 
     tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
     tool = tools["macro_eurostat"]
     enum = tool.inputSchema["properties"]["indicator"]["enum"]
     assert set(enum) == set(es.INDICATORS)
+
+
+# ---------------------------------------------------------------------------
+# Stocks de gaz naturel (R170, lot P22)
+# ---------------------------------------------------------------------------
+
+
+def test_gas_stocks_are_read_where_eurostat_put_them():
+    """Valeurs de la mesure du 2027-01-02 (`docs/phase0/r170-gaz-eurostat.json`)."""
+    gas = _parsed("gas_storage")
+    assert gas["unit"] == "MIO_M3" and gas["unit_label"] == "Million cubic metres"
+    assert gas["updated"] == "2026-12-21T23:00:00+0100"
+    assert _value(gas, "FR", "2026-11")["value"] == 7368.445
+    assert _value(gas, "FR", "2026-10")["value"] == 9662.959
+    assert _value(gas, "IT", "2026-11") == {
+        "geo": "IT", "geo_label": "Italy", "period": "2026-11",
+        "value": 15949.472, "status": "p",
+    }
+    # DE a un mois de retard : 2026-11 ABSENT, jamais reporté d'octobre.
+    assert _value(gas, "DE", "2026-10")["value"] == 13636.0
+    assert _value(gas, "DE", "2026-11") is None
+
+
+def test_a_published_zero_stays_a_zero_and_a_stopped_series_is_absent():
+    """CY n'a aucun stockage et le publie : 0, une mesure. SI publie 0 jusqu'à
+    2022-12 puis plus rien : absent, jamais un 0 prolongé."""
+    gas = _parsed("gas_storage")
+    cy = [o for o in gas["observations"] if o["geo"] == "CY"]
+    assert len(cy) == 50 and all(o["value"] == 0.0 for o in cy)
+    si = [o["period"] for o in gas["observations"] if o["geo"] == "SI"]
+    assert si == ["2022-10", "2022-11", "2022-12"]
+    assert _value(gas, "SI", "2023-01") is None
+
+
+def test_gas_storage_calls_the_national_closing_stock_in_cubic_metres():
+    params = es.build_params(es.INDICATORS["gas_storage"])
+    assert ("stk_flow", "STKCL_NAT") in params and ("unit", "MIO_M3") in params
+    # Une autre unité (TJ_GCV) ou un autre flux (ouverture) dans la réponse : refusé.
+    raw = _raw(FILES["gas_storage"])
+    raw["dimension"]["unit"]["category"]["index"] = {"TJ_GCV": 0}
+    assert es.parse_jsonstat(raw, es.INDICATORS["gas_storage"]) == (
+        None, "filter_not_applied:unit",
+    )
+
+
+def test_the_gas_route_serves_each_zone_at_its_own_last_month(client):
+    _run(client.factory, _Fetch())
+    body = client.get("/api/v1/macro/eurostat/gas_storage").json()
+    assert body["source"] == "eurostat" and body["attribution"] == "Source : Eurostat"
+    data = body["data"]
+    assert data["dataset"] == "nrg_stk_gasm" and data["unit"] == "MIO_M3"
+    assert data["last_period"] == "2026-11" and data["period_stale"] is False
+    zones = {z["geo"]: z for z in data["zones"]}
+    assert set(zones) == {"FR", "DE", "IT", "CY", "SI", "EU27_2020"}
+    assert (zones["DE"]["period"], zones["DE"]["value"]) == ("2026-10", 13636.0)
+    assert (zones["CY"]["period"], zones["CY"]["value"]) == ("2026-11", 0.0)
+    assert (zones["SI"]["period"], zones["SI"]["value"]) == ("2022-12", 0.0)
+    assert zones["IT"]["status_label"] == "provisional"
+    hist = client.get(
+        "/api/v1/macro/eurostat/gas_storage", params={"geo": "FR,GR", "start": "2026-01"}
+    ).json()["data"]
+    assert [p["period"] for p in hist["history"]["FR"]][-1] == "2026-11"
+    # La Grèce est `EL` chez Eurostat : `GR` est nommée, jamais servie à 0.
+    assert hist["unknown_geos"] == ["GR"]

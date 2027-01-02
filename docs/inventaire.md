@@ -778,7 +778,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.esef_filings` | `docs/phase0/filings-xbrl.md`, `docs/phase0/r91-esef-filings.md` |
 | `app.services.etats_petrole_gaz` | `docs/phase0/etats-petrole-gaz.md` |
 | `app.services.euro_curve_detail` | `docs/phase0/detail-serie-niveau-autres.md` |
-| `app.services.eurostat` | `docs/phase0/complexite-doublons.md` |
+| `app.services.eurostat` | `docs/phase0/complexite-doublons.md`, `docs/phase0/p22-gaz-europe.md` |
 | `app.services.eurostat_read` | — |
 | `app.services.fao_food_prices` | `docs/phase0/fao-food-prices.md`, `docs/phase0/r108-offre-demande-physique.md` |
 | `app.services.faostat_production` | `docs/phase0/p22-faostat.md`, `docs/phase0/r163-faostat-elargi.md` |

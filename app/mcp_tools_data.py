@@ -3092,17 +3092,27 @@ def register(server: FastMCP) -> None:
     # --- Eurostat par pays (lot P24, R130) ---------------------------------
     @server.tool()
     async def macro_eurostat(
-        indicator: Literal["inflation", "unemployment", "gdp", "industrial_production"],
+        indicator: Literal[
+            "inflation", "unemployment", "gdp", "industrial_production", "gas_storage"
+        ],
         geo: str | None = None,
         start: str | None = None,
     ) -> dict[str, Any]:
-        """Inflation, chômage, PIB ou production industrielle PAR PAYS (Eurostat).
+        """Inflation, chômage, PIB, production industrielle ou stocks de gaz PAR PAYS (Eurostat).
 
         `inflation` = IPCH glissement annuel (`prc_hicp_minr`, TOTAL, RCH_A) ;
         `unemployment` = chômage CVS en % de la population active
         (`une_rt_m`) ; `gdp` = PIB en volume, variation sur un an, CVS-CJO
         (`namq_10_gdp`, trimestriel) ; `industrial_production` = indice
-        2021=100 hors construction, CVS-CJO (`sts_inpr_m`).
+        2021=100 hors construction, CVS-CJO (`sts_inpr_m`) ; `gas_storage` =
+        stock de gaz naturel en FIN DE MOIS sur le territoire national, en
+        millions de m³ (`nrg_stk_gasm`, `STKCL_NAT`, `MIO_M3`, mensuel, ~3 semaines
+        de retard, DE/LT/NL/SE un mois de plus). Un stock
+        absolu, JAMAIS un taux de remplissage : le jeu ne publie aucune
+        capacité. Un 0 est publié (CY, EE, IE, LU : aucun stockage ; SI
+        s'arrête en 2022-12), pas une absence. Europe seulement : les stocks
+        américains (EIA, Bcf, hebdomadaires) sont `energy_gas_storage`, jamais
+        à additionner.
 
         LECTURE de la base, écrite chaque jour par le job `eurostat` : jamais
         d'appel à Eurostat. Sans `geo` : la dernière valeur de chaque zone

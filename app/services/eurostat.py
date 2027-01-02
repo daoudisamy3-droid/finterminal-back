@@ -1,4 +1,4 @@
-"""Client Eurostat — inflation, chômage, PIB et production industrielle par pays (lot P24, R130).
+"""Client Eurostat — inflation, chômage, PIB, production industrielle (lot P24, R130) et stocks de gaz (R170) par pays.
 
 Gratuit, sans clé, usage commercial autorisé « provided the source is
 acknowledged » : chaque réponse servie porte **« Source : Eurostat »**.
@@ -134,6 +134,19 @@ INDICATORS: dict[str, Indicator] = {
         frequency="M",
         label="Production industrielle hors construction (B-D), indice 2021=100, CVS-CJO",
         max_period_age_days=110,
+    ),
+    # Stocks de gaz naturel (R170, lot P22 ; Phase 0 `docs/phase0/p22-gaz-europe.md`).
+    # Un STOCK absolu en millions de m³, jamais un taux de remplissage : le jeu ne
+    # publie aucune capacité. Un 0 publié (CY, EE, LU : aucun stockage) reste un 0.
+    # Délai mesuré le 2027-01-02 : 2026-11 publié le 2026-12-21 (21 j), DE, LT,
+    # NL et SE un mois plus tard ; 21 j + 31 j de mois + un mois de marge.
+    "gas_storage": Indicator(
+        key="gas_storage",
+        dataset="nrg_stk_gasm",
+        filters=(("stk_flow", "STKCL_NAT"), ("unit", "MIO_M3")),
+        frequency="M",
+        label="Stock de gaz naturel en fin de mois, territoire national (millions de m³)",
+        max_period_age_days=85,
     ),
 }
 

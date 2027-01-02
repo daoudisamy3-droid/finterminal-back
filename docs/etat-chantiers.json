@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 702 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 703 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 752 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 02/01/2027 07:29 UTC", "valeur": 1 }
@@ -867,7 +867,7 @@
     { "ref": "R165", "type": "lot", "titre": "P22-15 — Pink Sheet, la feuille des indices : Phase 0", "etat": "LIVRÉ", "pr": "#1622", "note": "Le classeur de la Banque mondiale porte 16 indices de prix (total, énergie, agriculture, métaux, engrais…), mensuels depuis 1960, base 2010 = 100, sans doublon avec ce qui est servi. Rien à l'écran : ça alimente le lot R168." },
     { "ref": "R168", "type": "lot", "titre": "P22-15 — Pink Sheet, les 16 indices : code", "etat": "LIVRÉ", "pr": "#1623", "note": "Les 16 grands indices de prix de la Banque mondiale (énergie, céréales, métaux précieux, engrais…), mois par mois depuis 1960, avec leurs pondérations datées. Rien à l'écran pour l'instant." },
     { "ref": "R166", "type": "lot", "titre": "P22-16 — l'agenda des rapports hebdomadaires de l'EIA : Phase 0", "etat": "LIVRÉ", "pr": "#1624", "note": "Le gaz affiche déjà la date du prochain rapport, écrite par l'EIA ; le pétrole n'en a aucune. Mesuré : une règle de jours fériés retrouve les 12 exceptions pétrole mais rate 3 cas sur 12 au gaz. Rien à l'écran : ça alimente le lot R169." },
-    { "ref": "R169", "type": "lot", "titre": "P22-16 — l'agenda des rapports de l'EIA : code", "etat": "PRÊT", "pr": "", "note": "Servir la date du prochain rapport pétrole, étiquetée comme règle et non comme date publiée." },
+    { "ref": "R169", "type": "lot", "titre": "P22-16 — l'agenda des rapports de l'EIA : code", "etat": "LIVRÉ", "pr": "#1625", "note": "Le prochain rapport pétrole a sa date : mercredi 16 h 30 (Paris), ou jeudi 18 h les semaines à jour férié, selon le calendrier publié par l'EIA. Rien à l'écran : ça alimente le futur badge pétrole." },
     { "ref": "R167", "type": "lot", "titre": "P22-17 — stocks de gaz européens : quelle source gratuite répond : Phase 0", "etat": "PRÊT", "pr": "", "note": "Chercher une source gratuite du remplissage des stockages de gaz en Europe, sans clé ni compte." },
     { "ref": "R149-1", "type": "lot", "titre": "P25-1 — budget et dette des États servis (FMI)", "etat": "LIVRÉ", "pr": "#1589", "note": "Recettes, dépenses, soldes et dette des 40 plus grandes économies, lus chaque semaine au FMI ; chaque année dit si le chiffre est publié par l'État ou prévu par le FMI. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },
     { "ref": "R149-2", "type": "lot", "titre": "P25-2 — réserves de change et or des États", "etat": "LIVRÉ", "pr": "#1590", "note": "Or en tonnes et en valeur, part de l'or dans les réserves, depuis 1950, pour les 40 plus grandes économies ; la valeur de l'or recoupe le cours du marché à 1,4 % près. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~06:10 Paris — pilote local (Sonnet) : R159, les prix quotidiens Yahoo, Phase 0, PR back #1614
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (la #1613 de R158 était fusionnée), `#1586` sans réponse, `#1516` déjà traité. Dernière livrée R158 (back), donc front d'abord : F193 à F199 et F201 à F203 attendent tous le job `bis` de 07:20 UTC ou le `worldbank_wdi` du 2027-01-06, rien de prenable. Prise : R159.
+- **Mesuré** (critères dans l'en-tête du script, écrits avant la lecture) : 9 matières sur 12 servent cinq ans et plus, à jour, 0 ou 1 jour manqué sur 1 257. **Cacao et coton n'ont aucun historique continu** (`CC=F` 1 ligne, `CT=F` 0) ; leurs échéances datées servent (443 et 694 lignes). Les `=F` sont des futurs enchaînés (sauts ≥ 10 % : `HE=F` 15, `PA=F` 9), `TTF=F` est un contrat calendaire.
+- **Trouvé en lisant** : la recherche Yahoo rate 4 symboles qui servent (`TTF=F`, `ZS=F`, `GF=F`, `HE=F`) et trouve 2 qui ne servent pas : seule la lecture de l'historique tranche.
+- **Livré** : `scripts/measure_p22_contrats_yahoo.py`, `docs/phase0/p22-contrats-yahoo.{md,json}`, aucune ligne dans `app/`. CI verte (`pytest`, `etat`), à fusionner par le pilote.
+- **Suite** : R160 (courbe des échéances, partir de `CCH27.NYB` / `CTH27.NYB`) ; F201 à F203 après 07:20 UTC.
+
 ## 2027-01-02 ~05:15 Paris — pilote local (Opus) : R158, la table matière → industrie, PR back #1613
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Dernière livrée R157 (back), donc front d'abord : F201 et F202 toujours en `no_rows` à 03:50 UTC. Prise : R158.

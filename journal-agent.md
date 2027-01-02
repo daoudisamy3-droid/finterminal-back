@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~08:20 Paris — pilote local (Opus) : R162, les métaux USGS par pays, code, PR back #1617
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Dernière livrée R161 (back), donc front d'abord : `macro_climate_oni` rend encore `no_rows` et `macro_bis_credit(JP)` ne sert pas la dette publique (job `bis` de 07:20 UTC pas passé), les autres F attendent le 2027-01-06 ou R119-3. Prise : R162.
+- **Mesuré** (fichier entier de R156, hors réseau, `measure_r162_usgs_servi`) : 526 cases mondiales, 36 sans valeur toutes nommées, aucune à 0 ; 2 bornes basses du nickel (`>140,000,000`) que R156 classait en texte ; les 33 totaux mondiaux publiés sous un détail « rounded » seulement, repliés par la route ; 52 580 octets, 26 % du plafond MCP.
+- **Livré** : route `/macro/commodities/usgs-minerals`, outil `commodities_usgs_minerals` (174 outils), troisième étape de `worldbank_wdi` (aucun service Railway), tables neuves sans DDL, jeu `usgs_minerals` dans `/health`. 24 tests sur 161 lignes réelles. F204 (l'écran) ajoutée à la file.
+- **Suite** : vérifier `commodities_usgs_minerals(commodity="cuivre")` au MCP après le passage du 2027-01-06 ; F201 à F203 et F196 dès que le job `bis` a passé ; sinon R163 (FAOSTAT élargi).
+
 ## 2027-01-02 ~07:30 Paris — pilote local (Sonnet) : R161, CFTC élargi, code, PR back #1616
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Front écarté : `macro_climate_oni` rend encore `no_rows` (job `bis` de 07:20 UTC pas passé), les autres F attendent R119-3 ou le 2027-01-06. Donc R161.

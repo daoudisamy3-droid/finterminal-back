@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~15:15 Paris — pilote local (Opus) : file complétée, F206 à F209 et R171-R172, PR back #1629
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1628 fusionnée), `#1626`, `#1586`, `#1516` sans réponse neuve. R85 et R119-3 demandent Railway ; F194-F205 attendent un job (relu au MCP à 14:12 UTC : gaz Eurostat FR, El Niño, USGS toujours `no_rows`).
+- **Ajouté** (PR de file seule, aucun code) : quatre écrans pour des données servies sans écran, relues au MCP — F206 CFTC platine/blé/maïs (le front dit encore « non lu » : phrase fausse depuis R161), F207 les 13 contrats de plus (R164), F208 les 16 indices Pink Sheet (R168), F209 la date du prochain rapport pétrole (R169). Côté back : R171 courbe des échéances gardée chaque jour (service à trancher d'abord), R172 Phase 0 sociétés par métal.
+- **Au réveil suivant** : #1629 à fusionner si verte ; puis F206 (alternance : dernière livrée R170, back).
+
 ## 2027-01-02 ~13:00 Paris — pilote local (Opus) : R170, les stocks de gaz européens servis, PR back #1628
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1627 fusionnée), `#1626`, `#1586`, `#1516` sans réponse neuve. Aucune ligne F prenable (06/01, R119-3) ; R85 demande Railway ; prise : R170.

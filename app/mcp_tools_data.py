@@ -112,7 +112,10 @@ MacroGroup = Literal[
     "rates", "real_rates", "credit", "liquidity", "cycle", "stress",
     "commodities", "profits", "uncertainty", "uncertainty_topics"
 ]
-CotContract = Literal["ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG"]
+CotContract = Literal[
+    "ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG",
+    "ZW", "KE", "ZC", "ZS", "SB", "KC", "CC", "CT", "LE", "GF", "PL", "PA",
+]
 EuSeriesKey = Literal[
     "ECB_MAIN_RATE", "ECB_MRR", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP",
     "UNEMPLOYMENT_EUR",
@@ -2196,7 +2199,10 @@ def register(server: FastMCP) -> None:
 
         Contrats (liste explicite, codes CFTC mesurés) : ES (E-mini S&P 500),
         NQ (E-mini Nasdaq-100), ZN (T-Note 10 ans), 6E (EUR/USD), CL (WTI),
-        NG (gaz naturel), GC (or), SI (argent), HG (cuivre).
+        NG (gaz naturel), GC (or), SI (argent), HG (cuivre), puis ZW (blé
+        tendre), KE (blé dur d'hiver), ZC (maïs), ZS (soja), SB (sucre), KC
+        (café), CC (cacao), CT (coton), LE (bovins à viande), GF (bovins
+        d'engraissement), PL (platine), PA (palladium).
 
         UN RAPPORT PAR CONTRAT, nommé dans `report` et `category` :
         matières premières -> Disaggregated, `managed_money` ; financiers ->

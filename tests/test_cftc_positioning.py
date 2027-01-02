@@ -103,18 +103,25 @@ def rows_for(key: str) -> list[dict]:
 
 
 def test_the_contract_list_is_explicit_and_measured():
-    assert cot.CONTRACT_KEYS == ("ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG")
+    assert cot.CONTRACT_KEYS == (
+        "ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG",
+        "ZW", "KE", "ZC", "ZS", "SB", "KC", "CC", "CT", "LE", "GF", "PL", "PA",
+    )
     codes = {c.key: c.code for c in cot.CONTRACTS}
     assert codes == {
         "ES": "13874A", "NQ": "209742", "ZN": "043602", "6E": "099741",
         "CL": "067651", "NG": "023651", "GC": "088691", "SI": "084691",
         "HG": "085692",
+        # R161 : relus dans le jeu `72hh-3qpy` (docs/phase0/p22-cftc.json)
+        "ZW": "001602", "KE": "001612", "ZC": "002602", "ZS": "005602",
+        "SB": "080732", "KC": "083731", "CC": "073732", "CT": "033661",
+        "LE": "057642", "GF": "061641", "PL": "076651", "PA": "075651",
     }
 
 
 def test_commodities_use_disaggregated_and_financials_use_tff():
     for c in cot.CONTRACTS:
-        expected = cot.REPORT_DISAGGREGATED if c.key in {"CL", "NG", "GC", "SI", "HG"} else cot.REPORT_TFF
+        expected = cot.REPORT_DISAGGREGATED if c.key not in {"ES", "NQ", "ZN", "6E"} else cot.REPORT_TFF
         assert c.report == expected, c.key
     assert cot.REPORT_FIELDS[cot.REPORT_DISAGGREGATED]["category"] == "managed_money"
     assert cot.REPORT_FIELDS[cot.REPORT_TFF]["category"] == "leveraged_funds"

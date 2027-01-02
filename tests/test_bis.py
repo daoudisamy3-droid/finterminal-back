@@ -229,11 +229,13 @@ def test_the_job_is_declared_with_the_invariant_of_the_grid():
 
     j = JOBS["bis"]
     # R151 : les indices El Niño de la NOAA en SECONDE étape, après la BRI ;
-    # R152 : l'indice FAO des prix alimentaires en troisième, après la NOAA.
+    # R152 : l'indice FAO des prix alimentaires en troisième, après la NOAA ;
+    # R154 : la production FAOSTAT en quatrième, après la FAO.
     assert j.steps == (
         ("scripts.refresh_bis",),
         ("scripts.refresh_climat_oni",),
         ("scripts.refresh_fao_food_prices",),
+        ("scripts.refresh_faostat_production",),
     )
     assert j.min_interval_days <= 1 < config.FRESHNESS_MAX_AGE_DAYS["bis"]
 

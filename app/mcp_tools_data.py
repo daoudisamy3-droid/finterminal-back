@@ -4904,6 +4904,43 @@ def register_discovery(server: FastMCP) -> None:
             params["as_of"] = as_of
         return await relay_get("/api/v1/macro/commodities/fao-food-prices", params=params)
 
+    # --- FAOSTAT, production des huit cultures (R154, lot P22) ---------------
+
+    @server.tool()
+    async def commodities_faostat_production(
+        crop: Annotated[str | None, Field(max_length=80)] = None,
+        since: Annotated[int | None, Field(ge=1961, le=2100)] = None,
+    ) -> dict[str, Any]:
+        """Production agricole mondiale FAOSTAT des huit cultures des badges : dix premiers pays et monde, depuis 1961, drapeau par valeur. Sans verdict.
+
+        LECTURE SEULE, depuis notre base (quatrième étape du job quotidien
+        `bis`), jamais à la requête. Tonnes, une valeur par an.
+
+        `crop` : clés séparées par des virgules parmi `riz`, `ble`, `mais`,
+        `soja`, `cafe`, `cacao`, `sucre` (canne), `huile_de_palme` (fruit) ;
+        défaut : toutes (5 533 points, ~120 Ko). `since` (année) raccourcit
+        les `points` `[année, tonnes, drapeau]`, jamais le classement.
+
+        Par culture : `ranking` (les dix premiers pays de `ranking_year`, la
+        dernière année du fichier, souvent PROVISOIRE), `world`,
+        `ranking_flags` et `estimated_or_imputed` (valeurs `E`/`I` du
+        classement cette année-là), `zones`. Légende des drapeaux dans
+        `flags` (`A` officiel, `E` estimé, `I` imputé, `X` externe), lue dans
+        l'archive. La Chine composite (351) est écartée : « China, mainland ».
+
+        Une valeur vide à la source est absente, jamais zéro. Aucune lecture
+        causale, aucun verdict. Table vide → `unavailable_reason: no_rows`.
+        Âge : `checked_on` (vérification quotidienne de l'archive) et
+        `source_last_modified`. Citer `attribution`. Enveloppe
+        `{source, data}` ; `source: "faostat"`.
+        """
+        params: dict[str, Any] = {}
+        if crop is not None:
+            params["crop"] = crop
+        if since is not None:
+            params["since"] = since
+        return await relay_get("/api/v1/macro/commodities/faostat-production", params=params)
+
     # --- Banque mondiale, indicateurs par pays (WDI, R131 / lot P24) --------
 
     @server.tool()

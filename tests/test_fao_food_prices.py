@@ -230,8 +230,9 @@ def test_no_database_is_exit_3():
 
 def test_it_is_the_third_step_of_the_daily_bis_job_after_the_noaa():
     j = JOBS["bis"]
-    assert j.steps == (("scripts.refresh_bis",), ("scripts.refresh_climat_oni",),
-                       ("scripts.refresh_fao_food_prices",))
+    # R154 a ajouté FAOSTAT APRÈS elle : la FAO reste la troisième étape.
+    assert j.steps[:3] == (("scripts.refresh_bis",), ("scripts.refresh_climat_oni",),
+                           ("scripts.refresh_fao_food_prices",))
     widest = max_interval_between_runs(j.cron).days
     assert j.min_interval_days <= widest < FRESHNESS_MAX_AGE_DAYS["fao_food_prices"]
 

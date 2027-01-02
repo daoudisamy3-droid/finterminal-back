@@ -23,7 +23,7 @@ from typing import Any
 
 import httpx
 
-# Les 28 modules de `app/services/` qui construisent un client httpx sortant
+# Les 29 modules de `app/services/` qui construisent un client httpx sortant
 # (M1 de D310-0). `tests/test_source_calls.py` rougit si un module en construit
 # un sans figurer ici, ou sans le passer par `count_calls`.
 COUNTED_MODULES: tuple[str, ...] = (
@@ -38,6 +38,7 @@ COUNTED_MODULES: tuple[str, ...] = (
     "esef_client",
     "eurostat",
     "fao_food_prices",
+    "faostat_production",
     "finnhub",
     "finra",
     "fmp",

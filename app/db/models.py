@@ -3868,3 +3868,49 @@ class FaoFoodPrice(Base):
     month = Column(String, primary_key=True)  # `AAAA-MM`
     captured_on = Column(Date, primary_key=True)
     value = Column(Float, nullable=False)
+
+
+class FaostatProductionFile(Base):
+    """L'archive FAOSTAT « Production : cultures et élevage » telle que lue (R154).
+
+    Une ligne, `dataset = "QCL"`. Écrite par `scripts/refresh_faostat_production.py`,
+    quatrième étape du job `bis`. `checked_on` est la colonne que lit
+    `/health` : le JOUR DE LA VÉRIFICATION (un `HEAD` quotidien), jamais la
+    dernière année — la FAO republie l'archive quelques fois par an.
+    `etag` décide s'il faut retélécharger les 34,5 Mo (mesure du 2027-01-02).
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "faostat_production_file"
+
+    dataset = Column(String, primary_key=True)
+    url = Column(String, nullable=False)
+    etag = Column(String, nullable=True)
+    last_modified = Column(String, nullable=True)  # en-tête HTTP tel que servi
+    archive_bytes = Column(BigInteger, nullable=True)
+    rows_read = Column(Integer, nullable=False)
+    first_year = Column(Integer, nullable=False)
+    last_year = Column(Integer, nullable=False)
+    # JSON compact en texte : `{"A": "Official value", …}`, lu dans l'archive.
+    flags = Column(Text, nullable=False)
+    loaded_on = Column(Date, nullable=False)
+    checked_on = Column(Date, nullable=False)
+
+
+class FaostatProduction(Base):
+    """Une valeur du panel FAOSTAT : culture, zone, année, tonnes et drapeau (R154).
+
+    Le panel (huit cultures, dix premiers pays de la dernière année et le
+    monde) est REMPLACÉ en entier à chaque nouvelle archive : le classement
+    change avec elle. Une valeur vide à la source n'a pas de ligne (jamais 0).
+    """
+
+    __tablename__ = "faostat_production"
+
+    crop = Column(String, primary_key=True)  # clé servie : `riz`, `ble`, …
+    area_code = Column(Integer, primary_key=True)  # code FAOSTAT de la zone
+    year = Column(Integer, primary_key=True)
+    area = Column(String, nullable=False)
+    tonnes = Column(Float, nullable=False)
+    flag = Column(String, nullable=False)  # `A` | `E` | `I` | `X` …

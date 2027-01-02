@@ -1,0 +1,234 @@
+{
+ "url": "https://raw.githubusercontent.com/JerBouma/FinanceDatabase/main/scripts/categories.json",
+ "lu_le": "2027-01-02T03:58Z",
+ "sha256": "5d178603bf0433a4e990d21e0cfde8e09b5ddd04e7052f78e15b4bd814b69799",
+ "licence": "MIT (gh api repos/JerBouma/FinanceDatabase .license.spdx_id)",
+ "dernier_commit_main": "2027-01-01T18:08:11Z",
+ "citation_readme": "Equities are classified in this database's own three levels: 11 sectors, which are divided into industry groups and then industries. [...] All categorizations in the database are independently developed and can be freely modified.",
+ "categories": {
+  "Energy": {
+   "Energy Production & Services": [
+    "Oilfield Services & Equipment",
+    "Oil, Gas & Fuels"
+   ]
+  },
+  "Materials": {
+   "Basic Materials": [
+    "Chemicals",
+    "Building Materials",
+    "Packaging",
+    "Mining & Metals",
+    "Paper & Wood Products"
+   ]
+  },
+  "Industrials": {
+   "Industrial Goods": [
+    "Aerospace & Defense",
+    "Building Products",
+    "Construction & Engineering",
+    "Electrical Equipment",
+    "Conglomerates",
+    "Machinery",
+    "Industrial Distribution & Rental"
+   ],
+   "Business Services": [
+    "Commercial Services",
+    "Professional Services"
+   ],
+   "Transport & Logistics": [
+    "Freight & Logistics",
+    "Airlines",
+    "Shipping",
+    "Rail & Road Transport",
+    "Transport Infrastructure"
+   ]
+  },
+  "Consumer Discretionary": {
+   "Automotive": [
+    "Auto Parts",
+    "Automobiles"
+   ],
+   "Consumer Goods & Apparel": [
+    "Household Durables",
+    "Leisure Products",
+    "Apparel & Luxury Goods"
+   ],
+   "Leisure & Consumer Services": [
+    "Hospitality & Leisure",
+    "Consumer Services"
+   ],
+   "Retail": [
+    "Wholesale Distributors",
+    "General & Online Retail",
+    "Specialty Retail"
+   ]
+  },
+  "Consumer Staples": {
+   "Staples Retail": [
+    "Grocery & Drug Retail"
+   ],
+   "Food, Drinks & Tobacco": [
+    "Beverages",
+    "Food Products",
+    "Tobacco"
+   ],
+   "Household & Personal Care": [
+    "Household Products",
+    "Personal Care"
+   ]
+  },
+  "Health Care": {
+   "Health Care Equipment & Providers": [
+    "Medical Devices & Supplies",
+    "Health Care Providers",
+    "Health Care Technology"
+   ],
+   "Pharma, Biotech & Life Sciences": [
+    "Biotechnology",
+    "Pharmaceuticals",
+    "Life Science Tools"
+   ]
+  },
+  "Financials": {
+   "Banking": [
+    "Banks"
+   ],
+   "Investing, Lending & Payments": [
+    "Payments & Specialty Finance",
+    "Consumer Lending",
+    "Mortgage Finance",
+    "Capital Markets",
+    "Mortgage REITs"
+   ],
+   "Insurance": [
+    "Insurance"
+   ]
+  },
+  "Information Technology": {
+   "Software & IT Services": [
+    "IT Services",
+    "Software"
+   ],
+   "Hardware & Electronics": [
+    "Networking & Communications Equipment",
+    "Computers & Hardware",
+    "Electronic Components & Instruments"
+   ],
+   "Semiconductors": [
+    "Semiconductors & Chip Equipment"
+   ]
+  },
+  "Communication Services": {
+   "Telecommunications": [
+    "Fixed & Integrated Telecom",
+    "Wireless Telecom"
+   ],
+   "Media, Entertainment & Internet": [
+    "Media",
+    "Entertainment",
+    "Internet Media & Services"
+   ]
+  },
+  "Utilities": {
+   "Utilities": [
+    "Electric Utilities",
+    "Gas Utilities",
+    "Multi-Utilities",
+    "Water Utilities",
+    "Power Producers & Renewables"
+   ]
+  },
+  "Real Estate": {
+   "REITs": [
+    "Diversified REITs",
+    "Industrial REITs",
+    "Hotel REITs",
+    "Office REITs",
+    "Health Care REITs",
+    "Residential REITs",
+    "Retail REITs",
+    "Specialty REITs"
+   ],
+   "Real Estate Development & Services": [
+    "Real Estate Development & Services"
+   ]
+  }
+ },
+ "industries": [
+  "Aerospace & Defense",
+  "Airlines",
+  "Apparel & Luxury Goods",
+  "Auto Parts",
+  "Automobiles",
+  "Banks",
+  "Beverages",
+  "Biotechnology",
+  "Building Materials",
+  "Building Products",
+  "Capital Markets",
+  "Chemicals",
+  "Commercial Services",
+  "Computers & Hardware",
+  "Conglomerates",
+  "Construction & Engineering",
+  "Consumer Lending",
+  "Consumer Services",
+  "Diversified REITs",
+  "Electric Utilities",
+  "Electrical Equipment",
+  "Electronic Components & Instruments",
+  "Entertainment",
+  "Fixed & Integrated Telecom",
+  "Food Products",
+  "Freight & Logistics",
+  "Gas Utilities",
+  "General & Online Retail",
+  "Grocery & Drug Retail",
+  "Health Care Providers",
+  "Health Care REITs",
+  "Health Care Technology",
+  "Hospitality & Leisure",
+  "Hotel REITs",
+  "Household Durables",
+  "Household Products",
+  "IT Services",
+  "Industrial Distribution & Rental",
+  "Industrial REITs",
+  "Insurance",
+  "Internet Media & Services",
+  "Leisure Products",
+  "Life Science Tools",
+  "Machinery",
+  "Media",
+  "Medical Devices & Supplies",
+  "Mining & Metals",
+  "Mortgage Finance",
+  "Mortgage REITs",
+  "Multi-Utilities",
+  "Networking & Communications Equipment",
+  "Office REITs",
+  "Oil, Gas & Fuels",
+  "Oilfield Services & Equipment",
+  "Packaging",
+  "Paper & Wood Products",
+  "Payments & Specialty Finance",
+  "Personal Care",
+  "Pharmaceuticals",
+  "Power Producers & Renewables",
+  "Professional Services",
+  "Rail & Road Transport",
+  "Real Estate Development & Services",
+  "Residential REITs",
+  "Retail REITs",
+  "Semiconductors & Chip Equipment",
+  "Shipping",
+  "Software",
+  "Specialty REITs",
+  "Specialty Retail",
+  "Tobacco",
+  "Transport Infrastructure",
+  "Water Utilities",
+  "Wholesale Distributors",
+  "Wireless Telecom"
+ ]
+}

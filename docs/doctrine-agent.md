@@ -74,7 +74,10 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   de `app/services/`, un travail planifié ou une table de plus, et
   `python -m scripts.inventory` se relance dans la même PR, sinon
   `tests/test_inventory.py` est rouge. En cas de conflit sur ce fichier, on le
-  régénère, on ne le résout pas à la main.
+  régénère, on ne le résout pas à la main. **Un module de `app/services/` de
+  plus casse AUSSI `tests/test_architecture_schemas.py`** (mesuré le
+  2027-01-02 à R158, seul rouge de la CI sur 14 847 tests) : relancer
+  `python -m scripts.architecture_schemas` dans la même PR.
 - **Ne jamais exporter `FINTERMINAL_API_KEY` pendant `pytest`** : le contrôle
   d'accès s'active et chaque appel de test sort en 401. `conftest.py` neutralise
   `DATABASE_URL`, pas celle-là.

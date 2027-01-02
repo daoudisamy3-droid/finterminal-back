@@ -18,15 +18,15 @@ dans un commit **avant** la première lecture au MCP (`git log` de la branche). 
 
 | statut | cases | ce que ça veut dire |
 |---|---:|---|
-| servi | **91** | un outil présent sert ce badge, première date lue dans le payload |
+| servi | **113** | un outil présent sert ce badge, première date lue dans le payload |
 | partiel | **46** | servi, mais en mensuel là où S20 veut du quotidien, ou un stock sans consommation |
 | branché, vide | **27** | l'outil existe, la table est encore vide (El Niño, FAO, FAOSTAT : job `bis` de 07:20 UTC) |
 | mesuré, pas branché | **9** | une Phase 0 a montré la source servable (USGS R156, Banque d'Angleterre R155) |
 | écartée | **38** | la source a été mesurée et écartée, raison citée (USDA : clé ; AMIS : injoignable ; Jacks : 403 ; Grilli-Yang : site disparu) |
-| non mesuré | **199** | personne n'a cherché de source : **jamais « aucune source gratuite »** |
+| non mesuré | **177** | personne n'a cherché de source : **jamais « aucune source gratuite »** |
 | sans objet | 58 | — |
 
-**La moitié du catalogue applicable (199 cases sur 410) n'a jamais été cherchée.** Le spec
+**177 cases sur 410 applicables n'ont jamais été cherchées** (199 avant R158). Le spec
 demande « grisé avec sa raison » : pour ces cases la seule raison honnête est « pas encore
 cherché », pas « aucune source gratuite ».
 
@@ -39,39 +39,39 @@ mesuré · `-` sans objet. Colonnes : 1 très long terme, 2 prix récent, 3 éch
 
 ```
 badge                    1  2  3  4  5  6  7  8  9 10 11 12
-petrole_wti              m  S  .  p  .  .  S  S  S  S  .  .
-brent                    S  S  .  p  .  .  .  S  S  S  .  .
-gaz_us                   S  S  .  p  .  .  S  S  -  S  .  .
-gaz_europe               S  p  .  .  .  .  .  S  -  p  .  .
+petrole_wti              m  S  .  p  .  .  S  S  S  S  .  S
+brent                    S  S  .  p  .  .  .  S  S  S  .  S
+gaz_us                   S  S  .  p  .  .  S  S  -  S  .  S
+gaz_europe               S  p  .  .  .  .  .  S  -  p  .  S
 charbon                  S  p  .  .  .  .  .  S  -  p  .  S
 or                       S  S  .  .  m  .  S  S  S  S  .  S
-argent                   S  S  .  .  m  .  S  S  S  S  .  .
+argent                   S  S  .  .  m  .  S  S  S  S  .  S
 platine                  S  S  .  .  .  .  .  S  -  S  .  .
 palladium                x  .  .  .  .  .  .  .  -  .  .  .
 cuivre                   S  S  .  .  m  .  S  S  -  S  .  .
 aluminium                S  p  .  .  m  .  .  S  -  p  .  .
 nickel                   S  p  .  .  m  .  .  S  -  p  .  .
 zinc                     S  p  .  .  m  .  .  S  -  p  .  .
-minerai_de_fer           S  p  .  .  m  .  .  S  -  p  .  S
+minerai_de_fer           S  p  .  .  m  .  .  S  -  p  .  .
 lithium                  x  .  .  .  m  .  .  .  -  .  .  .
-ble                      S  S  .  x  v  x  .  S  v  S  .  .
-mais                     S  S  .  x  v  x  .  S  v  S  .  .
-riz                      S  p  .  x  v  x  .  S  v  p  .  .
-soja                     S  p  .  x  v  x  .  S  v  p  .  .
-orge                     S  p  .  x  .  x  .  S  v  p  .  .
-cafe                     S  p  .  x  v  x  .  S  v  p  .  .
-cacao                    S  p  .  x  v  x  .  S  v  p  .  .
-sucre                    S  p  .  x  v  x  .  S  v  p  .  .
-coton                    S  p  .  x  .  x  .  S  v  p  .  .
-huile_de_palme           S  p  .  x  v  x  .  S  v  p  .  .
-huile_de_soja            S  p  .  x  .  x  .  S  v  p  .  .
-huile_de_colza           x  p  .  x  .  x  .  S  v  p  .  .
-boeuf                    S  p  .  x  .  x  .  S  -  p  .  .
-porc                     x  .  .  x  .  x  .  .  -  .  .  .
-volaille                 S  p  .  x  .  x  .  S  -  p  .  .
-uree                     S  p  .  .  .  .  .  S  S  p  .  .
-phosphates               S  p  .  .  .  .  .  S  S  p  .  .
-potasse                  S  p  .  .  .  .  .  S  S  p  .  .
+ble                      S  S  .  x  v  x  .  S  v  S  .  S
+mais                     S  S  .  x  v  x  .  S  v  S  .  S
+riz                      S  p  .  x  v  x  .  S  v  p  .  S
+soja                     S  p  .  x  v  x  .  S  v  p  .  S
+orge                     S  p  .  x  .  x  .  S  v  p  .  S
+cafe                     S  p  .  x  v  x  .  S  v  p  .  S
+cacao                    S  p  .  x  v  x  .  S  v  p  .  S
+sucre                    S  p  .  x  v  x  .  S  v  p  .  S
+coton                    S  p  .  x  .  x  .  S  v  p  .  S
+huile_de_palme           S  p  .  x  v  x  .  S  v  p  .  S
+huile_de_soja            S  p  .  x  .  x  .  S  v  p  .  S
+huile_de_colza           x  p  .  x  .  x  .  S  v  p  .  S
+boeuf                    S  p  .  x  .  x  .  S  -  p  .  S
+porc                     x  .  .  x  .  x  .  .  -  .  .  S
+volaille                 S  p  .  x  .  x  .  S  -  p  .  S
+uree                     S  p  .  .  .  .  .  S  S  p  .  S
+phosphates               S  p  .  .  .  .  .  S  S  p  .  S
+potasse                  S  p  .  .  .  .  .  S  S  p  .  S
 indice_fao               .  v  -  -  -  -  -  v  -  v  .  -
 indices_banque_mondiale  .  .  -  -  -  -  -  .  -  .  .  -
 grilli_yang              x  x  -  -  -  -  -  x  -  x  .  -
@@ -108,7 +108,10 @@ avec l'outil qui la sert, est dans le gel des résultats.
   - les mots-clés du graphique 12 étaient écrits dans le vocabulaire de Yahoo (« Oil & Gas
     E&P », « Farm Products ») ; le screener parle GICS et Fama-French. Seuls or (FF48
     `Gold`), charbon (FF48 `Coal`) et minerai de fer (FF48 `Steel`) passent. Une table de
-    correspondance écrite est un lot à part, pas un ajustement de la mesure ;
+    correspondance écrite est un lot à part, pas un ajustement de la mesure. **Fait par R158**
+    (`docs/phase0/r158-matieres-industries.md`) : le graphique 12 lit désormais la table citée
+    de `app/services/matieres_industries.py`, 25 badges servis au lieu de 3, et le minerai de
+    fer **perd** sa case (« Steel Works Etc » ne nomme pas le minerai) ;
   - les liens de l'or passent par or / argent ; or / taux réel et or / dollar ne sont pas
     comptés, faute d'avoir lu leur date ce jour-là.
 
@@ -119,7 +122,7 @@ clé ; trois sont de simples extensions d'un jeu déjà lu.
 
 | rang | lot | cases | prix |
 |---:|---|---:|---|
-| 1 | **Table matière → industrie du screener** (Metals & Mining, FF48 Agric, Oil…) | 30 | une décision écrite, aucune source neuve |
+| 1 | ~~**Table matière → industrie du screener**~~ — **livré par R158** : 23 cases neuves sur les 30 annoncées, une perdue (fer) ; reste le lot `entreprises_metaux` (8 cases, classement à chercher) | 30 | une décision écrite, aucune source neuve |
 | 2 | **Prix quotidien des contrats Yahoo absents des neuf** (TTF, palladium, aluminium, soja, riz, sucre, café, cacao, coton, huile de soja, bœuf, porc — symboles à mesurer) | 26 | Phase 0 : que Yahoo les serve, sur quelle profondeur |
 | 3 | **Courbe des échéances** : plusieurs contrats cotés par matière | 21 | Phase 0 ; dépend du lot 2 pour 12 de ses cases |
 | 4 | **CFTC élargi** : contrats agricoles, platine, palladium | 13 | même jeu `72hh-3qpy` déjà lu, codes à relever |

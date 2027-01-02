@@ -1,0 +1,107 @@
+{
+  "url": "https://www.msci.com/documents/1296102/29559863/GICS_structure_and_definitions_effective_close_of_March_17_2023.xlsx",
+  "sha256": "344cc4d396aad99c8641f83cb8d20f67c2e9ecf3e427212d76908310574e6e59",
+  "octets": 65907,
+  "titre_du_document": "PRO FORMA GICS STRUCTURE -- EFFECTIVE CLOSE OF 17 MARCH 2023",
+  "feuille": "GICS structure eff March 2023",
+  "note": "seules les sous-industries citees par la table R158 sont recopiees",
+  "sous_industries": [
+    {
+      "code": "10102010",
+      "nom": "Integrated Oil & Gas",
+      "industrie": "Oil, Gas & Consumable Fuels",
+      "definition": "Integrated oil companies engaged in the exploration & production of oil and gas, as well as at least one other significant activity in either refining, marketing and transportation, or chemicals."
+    },
+    {
+      "code": "10102020",
+      "nom": "Oil & Gas Exploration & Production",
+      "industrie": "Oil, Gas & Consumable Fuels",
+      "definition": "Companies engaged in the exploration and production of oil and gas not classified elsewhere."
+    },
+    {
+      "code": "10102030",
+      "nom": "Oil & Gas Refining & Marketing",
+      "industrie": "Oil, Gas & Consumable Fuels",
+      "definition": "Companies engaged in the refining and marketing of oil, gas and/or refined products not classified in the Integrated Oil & Gas or Independent Power Producers & Energy Traders Sub-Industries."
+    },
+    {
+      "code": "10102050",
+      "nom": "Coal & Consumable Fuels",
+      "industrie": "Oil, Gas & Consumable Fuels",
+      "definition": "Companies primarily involved in the production and mining of coal, related products and other consumable fuels related to the generation of energy.  Excludes companies primarily producing gases classified in the Industrial Gases sub-industry and companies primarily mining for metallurgical (coking) coal used for steel production."
+    },
+    {
+      "code": "15101030",
+      "nom": "Fertilizers & Agricultural Chemicals",
+      "industrie": "Chemicals",
+      "definition": "Producers of fertilizers, pesticides, potash or other agriculture-related chemicals not classified elsewhere."
+    },
+    {
+      "code": "15104010",
+      "nom": "Aluminum",
+      "industrie": "Metals & Mining",
+      "definition": "Producers of aluminum and related products, including companies that mine or process bauxite and companies that recycle aluminum to produce finished or semi-finished products. Excludes companies that primarily produce aluminum building materials classified in the Building Products Sub-Industry."
+    },
+    {
+      "code": "15104020",
+      "nom": "Diversified Metals & Mining",
+      "industrie": "Metals & Mining",
+      "definition": "Companies engaged in the diversified production or extraction of metals and minerals not classified elsewhere. Including, but not limited to, nonferrous metal mining (except bauxite), salt and borate mining, phosphate rock mining, and diversified mining operations. Excludes iron ore mining, classified in the Steel Sub-Industry, bauxite mining, classified in the Aluminum Sub-Industry, and coal mining, classified in either the Steel or Coal & Consumable Fuels Sub-Industries."
+    },
+    {
+      "code": "15104025",
+      "nom": "Copper",
+      "industrie": "Metals & Mining",
+      "definition": "Companies involved primarily in copper ore mining."
+    },
+    {
+      "code": "15104030",
+      "nom": "Gold",
+      "industrie": "Metals & Mining",
+      "definition": "Producers of gold and related products, including companies that mine or process gold and the South African finance houses which primarily invest in, but do not operate, gold mines."
+    },
+    {
+      "code": "15104040",
+      "nom": "Precious Metals & Minerals",
+      "industrie": "Metals & Mining",
+      "definition": "Companies mining precious metals and minerals not classified in the Gold Sub-Industry. Includes companies primarily mining platinum."
+    },
+    {
+      "code": "15104045",
+      "nom": "Silver",
+      "industrie": "Metals & Mining",
+      "definition": "Companies primarily mining silver. Excludes companies classified in the Gold or Precious Metals & Minerals Sub-Industries."
+    },
+    {
+      "code": "15104050",
+      "nom": "Steel",
+      "industrie": "Metals & Mining",
+      "definition": "Producers of iron and steel and related products, including metallurgical (coking) coal mining used for steel production."
+    },
+    {
+      "code": "25203030",
+      "nom": "Textiles",
+      "industrie": "Textiles, Apparel & Luxury Goods",
+      "definition": "Manufacturers of textile and related products not classified in the Apparel, Accessories & Luxury Goods, Footwear or Home Furnishings Sub-Industries."
+    },
+    {
+      "code": "30202010",
+      "nom": "Agricultural Products & Services (New Name)",
+      "industrie": "Food Products",
+      "definition": "Producers of agricultural products. Includes crop growers, owners of plantations and companies that produce and process foods but do not package and market them. Excludes companies classified in the Forest Products Sub-Industry and those that package and market the food products classified in the Packaged Foods Sub-Industry."
+    },
+    {
+      "code": "30202030",
+      "nom": "Packaged Foods & Meats",
+      "industrie": "Food Products",
+      "definition": "Producers of packaged foods including dairy products, fruit juices, meats, poultry, fish and pet foods."
+    },
+    {
+      "code": "55102010",
+      "nom": "Gas Utilities",
+      "industrie": "Gas Utilities",
+      "definition": "Companies whose main charter is to distribute and transmit natural and manufactured gas. Excludes companies primarily involved in gas exploration or production classified in the Oil & Gas Exploration & Production Sub-Industry. Also excludes companies engaged in the storage and/or transportation of oil, gas, and/or refined products classified in the Oil & Gas Storage & Transportation Sub-Industry."
+    }
+  ],
+  "absentes": []
+}

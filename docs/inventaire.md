@@ -7,10 +7,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 201 |
 | Outils MCP (`list_tools()`) | 173 |
-| Modules de `app/services/` | 234 |
+| Modules de `app/services/` | 235 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
 | Tables (`app/db/models.py`) | 71 |
-| Modules sans fiche de décision (`docs/*.md`) | 47 |
+| Modules sans fiche de décision (`docs/*.md`) | 48 |
 
 ## Routes HTTP
 
@@ -529,6 +529,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.market_news` |
 | `app.services.market_session` |
 | `app.services.markets_enrichment` |
+| `app.services.matieres_industries` |
 | `app.services.mcp_call_log` |
 | `app.services.meeting_votes` |
 | `app.services.mirr` |
@@ -784,6 +785,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.instrument_reference` | `docs/phase0/r106-referentiel-hors-ligne.md` |
 | `app.services.isin_annotation` | — |
 | `app.services.macro_level_detail` | `docs/phase0/detail-serie-niveau-autres.md`, `docs/phase0/detail-serie-niveau.md` |
+| `app.services.matieres_industries` | `docs/phase0/p22-catalogue-badges.md`, `docs/phase0/r158-matieres-industries.md` |
 | `app.services.multiples_capture` | — |
 | `app.services.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
 | `app.services.ofr` | — |

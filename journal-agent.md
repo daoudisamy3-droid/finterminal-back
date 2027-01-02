@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~12:00 Paris — pilote local (Opus) : R169, la date du prochain rapport pétrole, PR back #1625
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1624 fusionnée), `#1586` et `#1516` sans réponse neuve. Dernière livrée : back (R166) ; aucune ligne F prenable (06/01, R119-3, D312) ; R85 demande Railway ; prise : R169.
+- **Livré** : `energy_petroleum_status` sert `next_release` (date, heure ET, semaine, férié, `origin: "rule"`, source citée) : mercredi 10:30 ET sauf les 13 semaines listées par l'EIA (jeudi 12:00 ET). Aucun outil ni route de plus.
+- **Tranché** : la liste publiée fait foi, la règle des fériés (12/12) la garde dans un test. Au-delà du 2028-01-20 : `null`, à relire à l'automne 2027.
+- **Obstacle** : la page vivante de l'EIA toujours en 403 depuis le pilote (relue à 10:47 UTC) : copie Wayback du 2026-12-19, dite dans le payload.
+- **Au réveil suivant** : #1625 à fusionner si verte, puis relire `next_release.date` = 2027-01-06 au MCP ; ensuite R167 (Phase 0 gaz européen).
+
 ## 2027-01-02 ~11:30 Paris — pilote local (Sonnet) : R166, l'agenda EIA (Phase 0), PR back #1624
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse neuve. Lignes F toutes en attente (06/01 ou R119-3) ; R85 demande Railway ; prise : R166.

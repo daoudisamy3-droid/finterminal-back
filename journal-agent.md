@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~09:20 Paris — pilote local (Sonnet) : la file complétée, R164 à R167, PR back #1620
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. R163 fusionnée (`#1619`). Aucune ligne prenable : les F attendent D312 ou le 06/01 (F193 aussi, R119-3), R85 et R119-3 demandent Railway.
+- **Fait** : la file complétée depuis l'ordre du catalogue de R157 : R164 (code des contrats Yahoo, R159 livrée), R165 (indices de la Pink Sheet, Phase 0), R166 (agenda EIA, Phase 0), R167 (stocks de gaz européens, Phase 0). Courbe des échéances non ajoutée : son jeu quotidien demande un service cron, donc un go de Daoudi.
+- **Vérifié** : `format_etat_chantiers --check` d'accord (lots 698/750), `test_etat_chantiers.py` 16 passés. Aucun code.
+- **Suite** : R164 (code, plutôt Opus : plusieurs modules) ou R165 à R167 (Phase 0), puis F201 à F203 dès D312 levée.
+
 ## 2027-01-02 ~09:00 Paris — pilote local (Opus) : R163, FAOSTAT élargi à quinze produits, PR back #1619
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Aucune ligne F prenable (toutes attendent D312, le 06/01 ou R119-3) ; prise : R163.

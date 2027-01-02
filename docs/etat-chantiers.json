@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 174 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 699 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 750 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 700 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 751 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 25 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 02/01/2027 07:29 UTC", "valeur": 1 }
   ],
@@ -864,7 +864,8 @@
     { "ref": "R162", "type": "lot", "titre": "P22-12 — USGS : production et réserves des métaux par pays, servies", "etat": "LIVRÉ", "pr": "#1617", "note": "Combien de cuivre, de fer, de lithium… chaque pays produit et garde sous terre, d'après l'institut géologique américain, servi avec la date de l'édition ; un chiffre non publié reste vide avec sa raison, jamais 0. Premiers chiffres mercredi 6 janvier ; l'écran viendra avec F204." },
     { "ref": "R163", "type": "lot", "titre": "P22-13 — FAOSTAT élargi : orge, coton, huiles de soja et de colza, élevage", "etat": "LIVRÉ", "pr": "#1619", "note": "Les pays qui produisent le plus d'orge, de coton, d'huile de soja et de colza, de bœuf, de porc et de poulet, depuis 1961, chaque chiffre avec sa fiabilité. Quinze produits suivis au lieu de huit. Rien à l'écran pour l'instant : arrive en base quand la tâche du matin sera réparée (D312), visible avec F203." },
     { "ref": "R164", "type": "lot", "titre": "P22-14 — prix quotidien des contrats Yahoo que le catalogue ne couvre pas : code", "etat": "LIVRÉ", "pr": "#1621", "note": "Le détail des matières premières couvre 22 produits au lieu de 9 (aluminium, palladium, sucre, café, soja, riz, bétail, porc, gaz européen), tout leur historique ; cacao et coton n'ont que le prix mensuel de la Banque mondiale, faute d'historique quotidien. Rien à l'écran avant une ligne F." },
-    { "ref": "R165", "type": "lot", "titre": "P22-15 — Pink Sheet, la feuille des indices : Phase 0", "etat": "PRÊT", "pr": "", "note": "Mesurer si les indices de prix de la Banque mondiale (énergie, agriculture, métaux, engrais) se servent, depuis quand, avant d'écrire une ligne de code." },
+    { "ref": "R165", "type": "lot", "titre": "P22-15 — Pink Sheet, la feuille des indices : Phase 0", "etat": "LIVRÉ", "pr": "#1622", "note": "Le classeur de la Banque mondiale porte 16 indices de prix (total, énergie, agriculture, métaux, engrais…), mensuels depuis 1960, base 2010 = 100, sans doublon avec ce qui est servi. Rien à l'écran : ça alimente le lot R168." },
+    { "ref": "R168", "type": "lot", "titre": "P22-15 — Pink Sheet, les 16 indices : code", "etat": "PRÊT", "pr": "", "note": "Servir les 16 indices de la Banque mondiale par les deux outils matières premières existants, avec une fenêtre bornée (438 Ko pour les seize en série complète)." },
     { "ref": "R166", "type": "lot", "titre": "P22-16 — l'agenda des rapports hebdomadaires de l'EIA : Phase 0", "etat": "PRÊT", "pr": "", "note": "Mesurer quelles dates de sortie des stocks de pétrole et de gaz sont déjà servies, et lesquelles manquent." },
     { "ref": "R167", "type": "lot", "titre": "P22-17 — stocks de gaz européens : quelle source gratuite répond : Phase 0", "etat": "PRÊT", "pr": "", "note": "Chercher une source gratuite du remplissage des stockages de gaz en Europe, sans clé ni compte." },
     { "ref": "R149-1", "type": "lot", "titre": "P25-1 — budget et dette des États servis (FMI)", "etat": "LIVRÉ", "pr": "#1589", "note": "Recettes, dépenses, soldes et dette des 40 plus grandes économies, lus chaque semaine au FMI ; chaque année dit si le chiffre est publié par l'État ou prévu par le FMI. Rien à l'écran ; la tâche hebdomadaire reste à créer sur Railway." },

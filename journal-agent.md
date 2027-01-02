@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~03:45 Paris — pilote local (Sonnet) : R156, l'USGS, Phase 0, PR back #1610
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Dernière livrée R155 (back) ; front : F201 à F203 attendent le job de 07:20 UTC, F194 à F199 attendent des jobs ou R119-3. R85 demande `railway run` : hors de portée ici. Prise : R156.
+- **Mesuré** (critères poussés avant d'ouvrir le jeu) : ScienceBase répond en 38 s (R108 y lisait 403, plus vrai pour le CSV) ; `MCS2026_Commodities_Data.csv` 3,2 Mo, CC0 écrit sur la fiche, publié le 2026-02-06. Sept métaux sur huit ont production et réserves par pays (9 à 17 pays) ; l'aluminium n'a que la production, ses réserves sont sous « Bauxite » (13 pays). Instantané : 2 années de production, 1 de réserves ; prix américains 2021-2025 seulement. 23 239 octets compacts.
+- **Trouvé en vérifiant** : la première version de la sonde appariait production et réserves par libellé et ne voyait aucun métal complet ; corrigé par métal, comme C3 l'écrivait.
+- **PR** : `#1610`, Phase 0 seule, 4 tests, `--check` vert. Fusion laissée au pilote.
+- **Suite** : R157 (catalogue des badges) est prenable.
+
 ## 2027-01-02 ~03:30 Paris — pilote local (Sonnet) : R155, la Banque d'Angleterre, Phase 0, PR back #1609
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` sans réponse neuve. Dernière livrée R154 (back) donc une ligne front d'abord : aucune prenable (`macro_bis_credit("JP")` sans dette publique, le `bis` de 07:20 UTC n'est pas passé ; F193 attend R119-3 ; F194, F197 à F199 le 06/01). R85 et R119-3 demandent Railway : R155.

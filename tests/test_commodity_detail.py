@@ -65,7 +65,7 @@ def _parsed() -> dict[str, Any]:
                   for y in range(first_year, 1963) for m in range(1, 13)]
         return {"key": key, "label": key.replace("_", " ").title(), "unit": unit, "points": points}
 
-    keys = {v["pink_key"]: "($/mt)" for v in D.PANEL.values()}
+    keys = {v["pink_key"]: "($/mt)" for v in D.PANEL.values() if v["pink_key"]}
     return {
         "updated_on": "December 02, 2026",
         "source_url": "https://example.invalid/CMO-Historical-Data-Monthly.xlsx",
@@ -76,23 +76,51 @@ def _parsed() -> dict[str, Any]:
 # --- Le panel -------------------------------------------------------------------
 
 
-def test_the_panel_is_the_nine_yahoo_contracts() -> None:
+def test_the_first_nine_are_the_yahoo_cards() -> None:
     """Épinglé à `YAHOO_COMMODITIES` : un contrat ajouté là doit casser ici, pas entrer en silence."""
     from app.services.yfinance_service import YFinanceService
 
-    assert set(D.PANEL) == set(YFinanceService.YAHOO_COMMODITIES.values())
+    assert set(D.FIRST_NINE) == set(YFinanceService.YAHOO_COMMODITIES.values())
 
 
-def test_the_nine_are_served_and_no_refusal_remains() -> None:
-    """R89-3c : les cinq refus de R89-3 tombent par la règle fixée avant lecture."""
-    assert set(D.SERVED) == set(D.PANEL)
+def _r159() -> dict[str, Any]:
+    root = Path(__file__).resolve().parents[1]
+    return json.loads((root / "docs/phase0/p22-contrats-yahoo.json").read_text("utf-8"))
+
+
+def test_the_others_are_exactly_the_contracts_r159_read() -> None:
+    """R164 : les symboles continus retenus par R159, les bovins d'engraissement lus à côté, cacao et coton."""
+    lus = {c["symbole"] for m in _r159()["matieres"] for c in m["candidats"]}
+    assert set(D.PANEL) - set(D.FIRST_NINE) == lus
+
+
+def test_every_contract_is_served_or_named_without_continuous_series() -> None:
+    """R89-3c : les cinq refus de R89-3 tombent ; R164 : cacao et coton sans série continue, nommés."""
+    assert set(D.SERVED) | set(D.NO_CONTINUOUS) == set(D.PANEL)
+    assert not set(D.SERVED) & set(D.NO_CONTINUOUS)
+    gel = {m["symbole_retenu"] for m in _r159()["matieres"] if m["symbole_retenu"]}
+    assert gel <= set(D.SERVED) and not gel & set(D.NO_CONTINUOUS)
     assert not hasattr(D, "REFUSED")
 
 
 def test_the_pink_sheet_pairing_is_the_one_fixed_before_reading() -> None:
     from scripts.measure_detail_matiere import PANEL as MESURE
 
-    assert {s: v["pink_key"] for s, v in D.PANEL.items()} == {s: k for s, (k, _) in MESURE.items()}
+    assert {s: D.PANEL[s]["pink_key"] for s in D.FIRST_NINE} == {s: k for s, (k, _) in MESURE.items()}
+
+
+def test_an_unpaired_contract_says_why_and_never_borrows_a_neighbour() -> None:
+    assert {s for s, v in D.PANEL.items() if v["pink_key"] is None} == set(D.NOT_PAIRED)
+    block = D.reference_block("LE=F", _parsed())
+    assert block["key"] is None and block["points"] == []
+    assert block["unavailable_reason"] == "not_paired" and "animal vivant" in block["not_paired"]
+
+
+def test_a_new_pairing_names_where_the_price_is_and_that_the_gap_is_not_measured() -> None:
+    nouveaux = [s for s in D.PANEL if s not in D.FIRST_NINE and D.PANEL[s]["pink_key"]]
+    for s in nouveaux:
+        assert "écart au contrat non mesuré" in D.reference_block(s, _parsed())["price"], s
+    assert "LME" in D.reference_block("ALI=F", _parsed())["price"]
 
 
 @pytest.mark.parametrize("ecrit, attendu", [
@@ -102,8 +130,9 @@ def test_a_symbol_is_read_in_its_usual_spellings(ecrit: str, attendu: str) -> No
     assert D.normalise(ecrit) == attendu
 
 
-def test_a_symbol_outside_the_nine_is_none() -> None:
-    assert D.normalise("KC=F") is None and D.normalise("") is None
+def test_a_symbol_outside_the_panel_is_none() -> None:
+    assert D.normalise("OJ=F") is None and D.normalise("") is None
+    assert D.normalise("ali") == "ALI=F" and D.normalise("TTF") == "TTF=F" and D.normalise("cocoa") == "CC=F"
 
 
 # --- Les allers-retours (R89-3c, E1 à E4) ------------------------------------------------
@@ -377,7 +406,7 @@ def test_both_silent_is_none_with_both_reasons(client) -> None:
 
 
 def test_a_contract_outside_the_nine_is_refused_before_any_read(client) -> None:
-    response = client.get("/api/v1/markets/commodities/KC=F")
+    response = client.get("/api/v1/markets/commodities/OJ=F")
     assert response.status_code == 422
     assert response.json()["detail"]["error"] == "unknown_commodity"
     assert response.json()["detail"]["valid_symbols"] == list(D.PANEL)
@@ -411,3 +440,62 @@ def test_the_mcp_description_names_the_basis_the_new_mentions_and_the_level_only
 def test_the_mcp_symbol_field_no_longer_announces_refusals() -> None:
     field = _tool().inputSchema["properties"]["symbol"]["description"]
     assert "refus" not in field
+
+
+# --- R164 : les douze contrats de R159 ------------------------------------------------------
+
+
+@pytest.mark.parametrize("symbol", ["CC=F", "CT=F"])
+def test_cocoa_and_cotton_read_nothing_from_yahoo_and_serve_the_reference_alone(client, symbol: str) -> None:
+    """R159 : aucune série continue ; une série fabriquée d'échéances enchaînées n'est pas servie."""
+    body = client.get(f"/api/v1/markets/commodities/{symbol.removesuffix('=F')}").json()
+    assert client.state["asked"] == []
+    assert body["source"] == "world_bank"
+    data = body["data"]
+    assert data["detail_unavailable_reason"] == "no_continuous_series"
+    assert "level" not in data and "round_trips" not in data
+    assert "échéances datées servent" in data["dated_contracts"]["measured"]
+    assert data["reference_monthly_level"]["unavailable_reason"] is None
+
+
+@pytest.mark.parametrize("symbol", ["TTF=F", "PA=F", "ALI=F", "ZS=F", "ZR=F", "SB=F", "KC=F",
+                                    "ZL=F", "LE=F", "GF=F", "HE=F"])
+def test_the_eleven_continuous_are_read_from_yahoo_and_served(client, symbol: str) -> None:
+    body = client.get(f"/api/v1/markets/commodities/{symbol}").json()
+    assert body["source"] == "yfinance" and client.state["asked"] == [symbol]
+    assert body["data"]["detail_unavailable_reason"] is None
+    assert body["data"]["no_trade_sessions"] is None
+
+
+def test_an_unpaired_contract_with_yahoo_silent_is_none_with_both_reasons(client) -> None:
+    client.state["yahoo_down"] = True
+    body = client.get("/api/v1/markets/commodities/HE=F").json()
+    assert body["source"] == "none"
+    assert body["reference_unavailable_reason"] == "not_paired"
+
+
+def test_the_jump_count_in_each_new_basis_is_the_one_r159_measured() -> None:
+    sauts = {c["symbole"]: len(c["sauts_10_pct_5_ans"]) for m in _r159()["matieres"] for c in m["candidats"]}
+    for s in set(D.SERVED) - set(D.FIRST_NINE):
+        assert f"Mesuré le 2027-01-02 : {sauts[s]} séance" in D.SERVED[s]["basis"], s
+        assert "sans raccord" in D.SERVED[s]["basis"]
+
+
+def test_a_round_trip_on_a_new_contract_is_named_unqualified_never_silent() -> None:
+    (event,) = _trips("HE=F", _with_jump("2019-06-12", 0.30, -0.22))
+    assert event["expiry"] is None and event["note"] == D.ROUND_TRIP_UNREAD
+
+
+def test_a_new_contract_does_not_borrow_the_seasonality_test_of_the_nine() -> None:
+    note = D.build("SB=F", _bars(), None, D.reference_block("SB=F", _parsed()))["seasonality"]["note"]
+    assert note == D.SEASONALITY_NOTE_UNTESTED and "neuf contrats" not in note
+
+
+def test_the_r164_measure_passed_on_the_real_series_under_the_cap() -> None:
+    """Gel de `python -m scripts.measure_r164_contrats_servis --freeze` : C1 à C5, au format servi."""
+    gel = json.loads(
+        (Path(__file__).resolve().parents[1] / "docs/phase0/r164-contrats-servis.json").read_text("utf-8")
+    )
+    assert gel["passe"] is True
+    assert {s["symbol"] for s in gel["symboles"]} == set(D.PANEL) - set(D.FIRST_NINE)
+    assert max(s.get("bytes", 0) for s in gel["symboles"]) <= gel["plafond_octets"] == 204_800

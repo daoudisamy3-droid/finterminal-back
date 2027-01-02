@@ -3512,42 +3512,63 @@ def register_discovery(server: FastMCP) -> None:
     @server.tool()
     async def markets_commodity_detail(
         symbol: Annotated[
-            Literal["BZ=F", "HG=F", "ZW=F", "ZC=F", "CL=F", "NG=F", "GC=F", "SI=F", "PL=F"],
+            Literal[
+                "BZ=F", "HG=F", "ZW=F", "ZC=F", "CL=F", "NG=F", "GC=F", "SI=F", "PL=F",
+                "TTF=F", "PA=F", "ALI=F", "ZS=F", "ZR=F", "SB=F", "KC=F", "CC=F", "CT=F",
+                "ZL=F", "LE=F", "GF=F", "HE=F",
+            ],
             Field(description=(
-                "Contrat de `markets_commodities` : or, argent, WTI, Brent, gaz, "
-                "cuivre, blé, maïs, platine. Vue quotidienne pour les neuf."
+                "Les neuf de `markets_commodities` (or, argent, WTI, Brent, gaz, "
+                "cuivre, blé, maïs, platine), plus gaz TTF, palladium, aluminium, "
+                "soja, riz, sucre, café, cacao, coton, huile de soja, bovins vivants "
+                "et d'engraissement, porcs. Cacao et coton : référence mensuelle seule."
             )),
         ],
     ) -> dict[str, Any]:
         """Une matière première : le contrat le plus proche sur tout son historique, et la référence mensuelle.
 
         Le pas suivant après `markets_commodities`. Même forme et même moteur
-        que `markets_index_detail`, servi pour les **neuf contrats** (depuis
-        2000 environ, Brent depuis 2007). Base servie : **contrat à terme le
+        que `markets_index_detail`, servi pour **vingt contrats** : les neuf des
+        cartes (depuis 2000 environ, Brent depuis 2007) et onze de plus
+        (gaz TTF depuis 2017, aluminium depuis 2014, palladium, soja, riz,
+        sucre, café, huile de soja, bovins, porcs depuis 1998-2001). **Cacao
+        (`CC=F`) et coton (`CT=F`) n'ont aucune série continue chez Yahoo**
+        (mesuré) : `detail_unavailable_reason: "no_continuous_series"`,
+        `dated_contracts` dit quelles échéances datées servent, et seule la
+        référence mensuelle est servie (`source: "world_bank"`). Base servie : **contrat à terme le
         plus proche, changements d'échéance sans raccord** — ni le prix
         comptant, ni le rendement d'un placement qui roule ses contrats. Blé et
         maïs : le contrat de **Chicago**, sous le prix à l'export de 9 à 11 %
         en médiane (mesuré). Gaz : 20 des 35 sauts au-delà de 15 % sont des
-        changements de contrat (mesuré, dit dans `basis`).
+        changements de contrat (mesuré, dit dans `basis`). Sur les onze
+        ajoutés, `basis` chiffre les séances de 10 % et plus sur cinq ans
+        (porcs 15, gaz TTF 79, nommé « Calendar » par Yahoo) : sans calendrier
+        des échéances, un changement de contrat ne se sépare pas d'un
+        mouvement de prix.
 
         Ce qui pèse sur la lecture est nommé, jamais coupé :
         `round_trips` liste chaque aller-retour au-delà de 15 % avec sa date et
         ses deux variations ; deux seulement portent `expiry`
-        (« fin d'échéance », règle CME citée : WTI 2008-09-22, gaz 2022-01-27).
+        (« fin d'échéance », règle CME citée : WTI 2008-09-22, gaz 2022-01-27) ;
+        ceux des onze ajoutés portent `note` « non qualifié ».
         `non_positive_closes` nomme la clôture négative du WTI (2020-04-20),
         que la pire baisse écarte. `no_trade_sessions` (or, argent, platine,
         sinon `null`) sert la part de séances sans échange par année : des
         cours de compensation, une information et pas un refus.
 
-        `reference_monthly_level`, pour les neuf : la moyenne mensuelle de la
-        Banque mondiale (Pink Sheet, depuis 1960 pour sept), avec unité et
-        millésime. **Un niveau seulement** : une moyenne lisse les variations
-        (mesuré), donc ni rendement ni baisse, et jamais raccordée à la série
-        quotidienne.
+        `reference_monthly_level` : la moyenne mensuelle de la Banque mondiale
+        (Pink Sheet, depuis 1960 pour la plupart), avec unité et millésime.
+        **Un niveau seulement** : une moyenne lisse les variations (mesuré),
+        donc ni rendement ni baisse, et jamais raccordée à la série
+        quotidienne. Pour les ajoutés, `price` dit le lieu du prix (LME pour
+        l'aluminium, indice Cotlook A pour le coton…), écart non mesuré ;
+        palladium, riz, bovins et porcs n'ont aucune série du même produit :
+        `unavailable_reason: "not_paired"` et `not_paired` dit pourquoi.
 
         `rolling_returns` sert une fin d'année par point plus le dernier mois
-        (`sampling`, `months_computed`). `seasonality` : deux contrats sur neuf
-        s'écartent du hasard au seuil de 5 % (gaz, maïs). Environ 75 Ko au plus
+        (`sampling`, `months_computed`). `seasonality` : deux contrats sur les
+        neuf des cartes s'écartent du hasard au seuil de 5 % (gaz, maïs) ;
+        aucun test sur les onze ajoutés, la note le dit. Environ 75 Ko au plus
         lourd (platine). AUCUNE PRÉVISION, AUCUN VERDICT : des nombres et leurs dates.
         """
         return await relay_get(f"/api/v1/markets/commodities/{symbol.removesuffix('=F')}")

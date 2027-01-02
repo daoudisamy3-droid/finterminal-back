@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 from app.exceptions import SourceUnavailableError
 from app.routes import discovery as routes
 from app.services import commodity_performance as CP
-from app.services.commodity_detail import PANEL, SERVED
+from app.services.commodity_detail import FIRST_NINE, PANEL, SERVED
 from app.services.sector_performance import minus_months
 
 FIXTURE = json.load(gzip.open(
@@ -64,14 +64,15 @@ def client(monkeypatch):
 
 def test_the_nine_are_grouped_once_each_in_the_tab_order() -> None:
     symbols = [s for _, _, group in CP.CATEGORIES for s in group]
-    assert sorted(symbols) == sorted(PANEL) == sorted(CP.KEYS)
+    # R164 : le détail sert vingt-deux contrats, cette vue reste sur les neuf cartes.
+    assert sorted(symbols) == sorted(FIRST_NINE) == sorted(CP.KEYS)
     assert [k for k, _, _ in CP.CATEGORIES] == ["precious", "energy", "industrial", "agriculture"]
 
 
 def test_the_route_reads_two_years_for_the_nine(client) -> None:
     body = client.get("/api/v1/markets/commodities-performance").json()
     assert body["source"] == "yfinance"
-    assert sorted(client.state["asked"]) == sorted((s, "2y") for s in PANEL)
+    assert sorted(client.state["asked"]) == sorted((s, "2y") for s in FIRST_NINE)
     assert body["data"]["served"] == body["data"]["total"] == 9
 
 

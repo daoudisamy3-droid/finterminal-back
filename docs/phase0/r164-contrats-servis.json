@@ -1,0 +1,216 @@
+{
+ "mesure_le": "2027-01-02",
+ "classeur": {
+  "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "updated_on": "December 02, 2026"
+ },
+ "plafond_octets": 204800,
+ "C1": {
+  "TTF=F": true,
+  "ALI=F": true,
+  "ZS=F": true,
+  "SB=F": true,
+  "KC=F": true,
+  "CC=F": true,
+  "CT=F": true,
+  "ZL=F": true
+ },
+ "symboles": [
+  {
+   "symbol": "TTF=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 38022,
+   "first_session": "2017-10-23",
+   "as_of": "2026-12-31",
+   "sessions": 2312,
+   "round_trips": [
+    [
+     "2021-01-12",
+     18.21,
+     -17.8
+    ],
+    [
+     "2022-02-24",
+     51.1,
+     -29.7
+    ]
+   ],
+   "reference_key": "natural_gas_europe",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "PA=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 56965,
+   "first_session": "1998-09-28",
+   "as_of": "2026-12-31",
+   "sessions": 6648,
+   "round_trips": [
+    [
+     "2000-02-22",
+     16.48,
+     -11.85
+    ]
+   ],
+   "reference_key": null,
+   "reference_n": 0,
+   "reference_unavailable_reason": "not_paired"
+  },
+  {
+   "symbol": "ALI=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 44917,
+   "first_session": "2014-05-06",
+   "as_of": "2026-12-31",
+   "sessions": 3147,
+   "round_trips": [],
+   "reference_key": "aluminum",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "ZS=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 69987,
+   "first_session": "2000-09-15",
+   "as_of": "2026-12-31",
+   "sessions": 6613,
+   "round_trips": [
+    [
+     "2008-09-12",
+     22.53,
+     -20.87
+    ]
+   ],
+   "reference_key": "soybeans",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "ZR=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 57137,
+   "first_session": "1999-09-14",
+   "as_of": "2026-12-31",
+   "sessions": 6843,
+   "round_trips": [],
+   "reference_key": null,
+   "reference_n": 0,
+   "reference_unavailable_reason": "not_paired"
+  },
+  {
+   "symbol": "SB=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 70189,
+   "first_session": "2000-03-01",
+   "as_of": "2026-12-31",
+   "sessions": 6732,
+   "round_trips": [
+    [
+     "2000-04-28",
+     -16.5,
+     26.55
+    ]
+   ],
+   "reference_key": "sugar_world",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "KC=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 70228,
+   "first_session": "2000-01-03",
+   "as_of": "2026-12-31",
+   "sessions": 6769,
+   "round_trips": [],
+   "reference_key": "coffee_arabica",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "CC=F",
+   "C4": true,
+   "reference_n": 803,
+   "reference_unit": "($/kg)"
+  },
+  {
+   "symbol": "CT=F",
+   "C4": true,
+   "reference_n": 803,
+   "reference_unit": "($/kg)"
+  },
+  {
+   "symbol": "ZL=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 70810,
+   "first_session": "2000-03-15",
+   "as_of": "2026-12-31",
+   "sessions": 6662,
+   "round_trips": [],
+   "reference_key": "soybean_oil",
+   "reference_n": 803,
+   "reference_unavailable_reason": null
+  },
+  {
+   "symbol": "LE=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 53785,
+   "first_session": "2001-03-01",
+   "as_of": "2026-12-31",
+   "sessions": 6476,
+   "round_trips": [],
+   "reference_key": null,
+   "reference_n": 0,
+   "reference_unavailable_reason": "not_paired"
+  },
+  {
+   "symbol": "GF=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 53669,
+   "first_session": "2001-04-03",
+   "as_of": "2026-12-31",
+   "sessions": 6446,
+   "round_trips": [],
+   "reference_key": null,
+   "reference_n": 0,
+   "reference_unavailable_reason": "not_paired"
+  },
+  {
+   "symbol": "HE=F",
+   "C2": true,
+   "C3": true,
+   "C5": true,
+   "bytes": 54699,
+   "first_session": "2000-12-15",
+   "as_of": "2026-12-31",
+   "sessions": 6544,
+   "round_trips": [],
+   "reference_key": null,
+   "reference_n": 0,
+   "reference_unavailable_reason": "not_paired"
+  }
+ ],
+ "passe": true
+}

@@ -1,6 +1,6 @@
 {
   "lu_le": "2026-12-30T23:58:38Z",
-  "nb_jeux": 36,
+  "nb_jeux": 37,
   "nb_travaux_planifies": 26,
   "lignes": [
     {
@@ -686,6 +686,24 @@
       "trous": []
     },
     {
+      "jeu": "usgs_minerals",
+      "travail": null,
+      "cron": null,
+      "ou": null,
+      "min_interval_days": null,
+      "ecart_max_jours": null,
+      "seuil_jours": 10,
+      "surveille_par_le_surveillant": true,
+      "decision_ecrite": "seconde etape de `worldbank_wdi` (`scripts.refresh_usgs_minerals`)",
+      "age_jours": null,
+      "perime": null,
+      "raison_absence": null,
+      "passage_attendu_constate": null,
+      "dernier_passage": null,
+      "declare_le": null,
+      "trous": []
+    },
+    {
       "jeu": "valuation_multiples_capture",
       "travail": "valuation_multiples",
       "cron": "40 22 * * 1-5",
@@ -778,6 +796,7 @@
     "`faostat_production` : absent du gel de `health` (R154, entre apres le gel ; quatrieme etape de bis), a relire au MCP apres deploiement",
     "`imf_fiscal` : absent du gel de `health` (R149-1, entre apres le gel ; son service cron reste a creer), a relire au MCP apres deploiement",
     "`source_call_hours` : absent du gel de `health` (D310-2a, entre apres le gel), a relire au MCP apres deploiement",
+    "`usgs_minerals` : absent du gel de `health` (R162, entre apres le gel ; troisieme etape de worldbank_wdi), a relire au MCP apres deploiement",
     "`discovery_metrics_market_bvmf` : le passage attendu n'est PAS constate (dernier : 2026-12-29T21:33:53Z)",
     "`exclusions` : dernier passage en ECHEC (code 1, 2026-12-26T04:02:34Z), age 52 j pour un seuil de 10 j",
     "`exclusions` : perime (52 j > 10 j)",

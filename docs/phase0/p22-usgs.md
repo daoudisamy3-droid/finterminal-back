@@ -81,3 +81,25 @@ une édition neuve est aussi une adresse neuve, à relever sur le catalogue comm
 - À arbitrer par R157 : faut-il un lot « USGS » (un jeu, huit métaux, ~23 Ko, un cron annuel),
   et faut-il lire les éditions anciennes par produit pour obtenir une série ?
 - Non touchés : les réserves d'or des banques centrales (R149-2, FMI).
+
+## R162 — le jeu servi, mesuré sur le fichier entier
+
+Rejouable, hors réseau : `python -m scripts.measure_r162_usgs_servi` (le fichier de R156,
+empreinte vérifiée contre `meta.json`, chargé par le VRAI job dans un SQLite, lu par la VRAIE
+route) → `docs/phase0/r162-usgs-servi.json`.
+
+- **526 cases mondiales** pour neuf produits (les huit de S20 et la bauxite, sous son nom de
+  minerai) ; aucune case en double sur (produit, pays, statistique, détail, année).
+- **36 cases sans valeur numérique, toutes nommées, aucune à 0** : 27 tirets
+  (`none_reported`), 4 `W` (`withheld_by_usgs`, lithium et bauxite des États-Unis), 3 `NA`,
+  et **2 bornes basses que R156 n'avait pas vues** : les réserves de nickel des « Other
+  countries » (`>9,100,000`) et du monde (`>140,000,000`). R156 les classait « texte » ;
+  R162 les sert `value: null`, `absent_reason: lower_bound_only`, borne dans `lower_bound`.
+- **Le total mondial n'est publié que sous un détail à part** (« Mine production: rounded »,
+  « …, rounded » pour le minerai de fer) : **33 `World total` sur 33**. La route le replie
+  dans sa série de base, marqué `rounded: true` ; la table garde le détail tel que publié.
+- L'aluminium porte aussi sa **capacité de fonderie** (`Capacity`, 28 cases), servie telle quelle.
+- **Taille servie : 52 580 octets** pour les neuf produits (JSON compact), **26 % du plafond
+  MCP** ; le plus lourd, le minerai de fer seul, 12 908 octets. 33 séries servies.
+- Cadence : troisième étape du job hebdomadaire `worldbank_wdi` (mercredi 04:30 UTC), aucun
+  service Railway neuf ; seuil d'âge 10 jours sur le jour de la vérification.

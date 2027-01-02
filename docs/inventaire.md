@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 201 |
-| Outils MCP (`list_tools()`) | 173 |
-| Modules de `app/services/` | 235 |
+| Routes HTTP | 202 |
+| Outils MCP (`list_tools()`) | 174 |
+| Modules de `app/services/` | 236 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 29 |
-| Tables (`app/db/models.py`) | 71 |
-| Modules sans fiche de décision (`docs/*.md`) | 48 |
+| Tables (`app/db/models.py`) | 73 |
+| Modules sans fiche de décision (`docs/*.md`) | 50 |
 
 ## Routes HTTP
 
@@ -42,6 +42,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/commodities/pink-sheet/definitions` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet/series` | GET | `app.routes.macro` |
 | `/api/v1/macro/commodities/pink-sheet` | GET | `app.routes.macro` |
+| `/api/v1/macro/commodities/usgs-minerals` | GET | `app.routes.usgs_minerals` |
 | `/api/v1/macro/energy/gas-storage` | GET | `app.routes.macro` |
 | `/api/v1/macro/energy/petroleum` | GET | `app.routes.macro` |
 | `/api/v1/macro/eu/curve/{variant}/{key}/detail` | GET | `app.routes.macro` |
@@ -230,6 +231,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `commodities_pink_sheet_definitions` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_series` | `app.mcp_tools_data` |
 | `commodities_pink_sheet` | `app.mcp_tools_data` |
+| `commodities_usgs_minerals` | `app.mcp_tools_data` |
 | `energy_gas_storage` | `app.mcp_tools_data` |
 | `energy_petroleum_status` | `app.mcp_tools_data` |
 | `exclusions_check` | `app.mcp_tools_data` |
@@ -611,6 +613,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.truncated_history` |
 | `app.services.twelvedata` |
 | `app.services.unit_labels` |
+| `app.services.usgs_minerals` |
 | `app.services.valuation` |
 | `app.services.var_backtest` |
 | `app.services.vix_structure` |
@@ -741,6 +744,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `transactions` | `Transaction` |
 | `treasury_fiscal_values` | `TreasuryFiscalValue` |
 | `universe` | `Universe` |
+| `usgs_mcs_editions` | `UsgsMcsEdition` |
+| `usgs_mcs_values` | `UsgsMcsValue` |
 | `valuation_multiples_capture` | `ValuationMultiplesCapture` |
 | `watchlist` | `WatchlistItem` |
 | `worldbank_indicator_values` | `WorldBankIndicatorValue` |
@@ -759,6 +764,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
+| `app.routes.usgs_minerals` | — |
 | `app.services.bis` | — |
 | `app.services.climat_oni` | `docs/phase0/climat-oni.md`, `docs/phase0/r108-offre-demande-physique.md` |
 | `app.services.close_verification` | `docs/phase0/controle-clotures.md`, `docs/phase0/ipv-cloture.md` |
@@ -795,6 +801,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sort_comparability` | `docs/phase0/global-screener.md` |
 | `app.services.source_calls` | `docs/phase0/d310-echecs-sources.md` |
 | `app.services.texte_libre` | — |
+| `app.services.usgs_minerals` | `docs/phase0/p22-usgs.md` |
 | `app.services.wdi` | `docs/phase0/etats-dette-detaillee-bm.md`, `docs/phase0/etats-reserves-bm.md`, `docs/phase0/etats-ressources-bm.md` |
 | `app.services.xbrl_pit` | `docs/phase0/r121-pit-companyfacts.md` |
 | `app.services.yahoo_line_watch` | `docs/phase0/surveillance-lignes-yahoo.md` |

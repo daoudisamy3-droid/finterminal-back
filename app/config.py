@@ -1564,6 +1564,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # Même seuil que sa première étape : une étape morte pendant que la
     # Banque mondiale tourne se voit dès que son âge diverge.
     "eia_coal": 10,
+    # USGS, production et réserves des métaux par pays (R162) : TROISIÈME
+    # étape de `worldbank_wdi`, datée par le jour de la VÉRIFICATION
+    # (`usgs_mcs_editions.checked_on`), jamais par l'édition — annuelle, la
+    # dernière publiée le 2026-02-06. Même seuil que les deux étapes d'avant.
+    "usgs_minerals": 10,
     # NOAA, indices El Niño RONI et ONI (R151) : SECONDE étape du job QUOTIDIEN
     # `bis`, datée par le jour de la VÉRIFICATION (`climat_oni_series.checked_on`),
     # jamais par la dernière saison (une par mois, « by the 5th »). Même seuil

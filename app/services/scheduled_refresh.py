@@ -1174,7 +1174,15 @@ JOBS: dict[str, Job] = {
         # Après elle et jamais avant : `run_steps` s'arrête au premier échec,
         # donc un refus de l'EIA ne peut pas priver le dépôt de la Banque
         # mondiale ; l'inverse prive le charbon d'un passage, et son âge le dit.
-        steps=(("scripts.refresh_worldbank",), ("scripts.refresh_eia_coal",)),
+        # TROIS depuis R162 : la production et les réserves des métaux de
+        # l'USGS (trois requêtes, la recherche du catalogue à 38 s mesurées),
+        # en dernier pour la même raison — un catalogue lent ou refusé ne
+        # prive ni la Banque mondiale ni le charbon.
+        steps=(
+            ("scripts.refresh_worldbank",),
+            ("scripts.refresh_eia_coal",),
+            ("scripts.refresh_usgs_minerals",),
+        ),
         min_interval_days=5,
         where="railway",
         cron="30 4 * * 3",
@@ -1189,7 +1197,9 @@ JOBS: dict[str, Job] = {
             "et QEDS, R149-4b) ; stockées en base (R131, R149-2b, R149-5a). Quinze appels, "
             "de ~1 s (annuels) à ~4 s (historique trimestriel, 3,7 Mo). Puis les "
             "réserves de charbon des États de l'EIA (R149-5b, fichier complet "
-            "`INTL`, 230 séries, un téléchargement)."
+            "`INTL`, 230 séries, un téléchargement). Puis la production et les "
+            "réserves des métaux par pays de l'USGS (R162, « Mineral Commodity "
+            "Summaries », dernière édition relevée au catalogue ScienceBase)."
         ),
         notes=(
             (
@@ -1212,6 +1222,13 @@ JOBS: dict[str, Job] = {
                 "`scripts.refresh_eia_coal`) : jeu `eia_coal` à part dans "
                 "`/health`, daté par le jour de la vérification. Sans clé : "
                 "l'API v2 en exige une, le fichier complet non."
+            ),
+            (
+                "**Troisième étape, les métaux de l'USGS** (R162, "
+                "`scripts.refresh_usgs_minerals`) : jeu `usgs_minerals` à part "
+                "dans `/health`, daté par le jour de la vérification. Une édition "
+                "par an, publiée en février : le passage hebdomadaire la voit au "
+                "plus sept jours après. Sans clé, domaine public (CC0)."
             ),
         ),
     ),

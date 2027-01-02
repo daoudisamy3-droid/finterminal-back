@@ -3914,3 +3914,57 @@ class FaostatProduction(Base):
     area = Column(String, nullable=False)
     tonnes = Column(Float, nullable=False)
     flag = Column(String, nullable=False)  # `A` | `E` | `I` | `X` …
+
+
+class UsgsMcsEdition(Base):
+    """Une édition des « Mineral Commodity Summaries » de l'USGS (R162, lot P22).
+
+    Écrite par `scripts/refresh_usgs_minerals.py`, troisième étape du job
+    `worldbank_wdi`, lue par `/api/v1/macro/commodities/usgs-minerals`.
+    `checked_on` est la colonne que lit `/health` : le JOUR DE LA
+    VÉRIFICATION, jamais l'édition (une par an, la 2026 publiée le 2026-02-06).
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "usgs_mcs_editions"
+
+    edition = Column(Integer, primary_key=True)  # 2026 pour `MCS2026_…`
+    item_id = Column(String, nullable=False)  # fiche ScienceBase
+    doi = Column(String, nullable=True)
+    published_on = Column(Date, nullable=True)  # date que la fiche se donne
+    rights = Column(Text, nullable=False)  # phrase de licence, recopiée
+    file_name = Column(String, nullable=False)
+    file_url = Column(String, nullable=False)
+    sha256 = Column(String, nullable=False)
+    file_bytes = Column(BigInteger, nullable=False)
+    rows_read = Column(Integer, nullable=False)
+    loaded_on = Column(Date, nullable=False)
+    checked_on = Column(Date, nullable=False)
+
+
+class UsgsMcsValue(Base):
+    """Une case mondiale d'une édition : produit, pays, statistique, année (R162).
+
+    Une édition ne remplace jamais une autre : la clé porte l'édition, la
+    production 2025 « estimée » de 2026 et sa révision de 2027 coexistent.
+    `value` est `null` pour une case non numérique, avec `absent_reason`
+    (`W` retenu, `NA`, tiret, borne basse `>…` dans `lower_bound`) : jamais 0.
+    """
+
+    __tablename__ = "usgs_mcs_values"
+
+    edition = Column(Integer, primary_key=True)
+    commodity = Column(String, primary_key=True)  # clé servie : `cuivre`, `or`…
+    country = Column(String, primary_key=True)  # nom USGS, agrégats compris
+    statistic = Column(String, primary_key=True)  # `Production`, `Reserves`, `Capacity`
+    detail = Column(String, primary_key=True)  # `Mine production`, `Reserves`…
+    year = Column(Integer, primary_key=True)
+    unit = Column(String, nullable=False)
+    raw = Column(String, nullable=False)  # la case telle que publiée
+    value = Column(Float, nullable=True)
+    absent_reason = Column(String, nullable=True)
+    lower_bound = Column(Float, nullable=True)
+    notes = Column(Text, nullable=True)
+    is_aggregate = Column(Boolean, nullable=False)
+    captured_on = Column(Date, nullable=False)

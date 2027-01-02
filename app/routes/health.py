@@ -193,6 +193,7 @@ from app.db.models import EiaCoalSeries
 from app.db.models import ClimatOniSeries
 from app.db.models import FaoFoodPriceSeries
 from app.db.models import FaostatProductionFile
+from app.db.models import UsgsMcsEdition
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
@@ -362,6 +363,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # le jour de la VÉRIFICATION de l'archive, jamais la dernière année.
     # Entré EN MÊME TEMPS que ses tables et son étape.
     "faostat_production": FaostatProductionFile.checked_on,
+    # USGS, métaux par pays (R162) : troisième étape de `worldbank_wdi`, le
+    # jour de la VÉRIFICATION de l'édition, jamais l'édition (annuelle).
+    # Entré EN MÊME TEMPS que ses tables et son étape.
+    "usgs_minerals": UsgsMcsEdition.checked_on,
     # Noyau OFR (R128) : le jour de la LECTURE (`checked_on`), jamais la date
     # de valeur — le FSI a deux jours ouvrés, le Form PF ~70 jours quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.

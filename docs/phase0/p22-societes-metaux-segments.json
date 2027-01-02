@@ -1,0 +1,620 @@
+{
+  "lu_le": "2027-01-02T18:11Z",
+  "origine": "SEC EDGAR (edgartools), code du job revenue_segments",
+  "titres": {
+    "SCCO": {
+      "cik": "0001001838",
+      "form": "10-K",
+      "filing_date": "2026-02-27",
+      "accession_no": "0001104659-26-021492",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "srt:ProductOrServiceAxis": "produit",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment",
+        "us-gaap:SubsegmentsConsolidationItemsAxis": "propre"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "scco:CopperMember",
+          "member_label": "Copper"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "scco:MolybdenumMember",
+          "member_label": "Molybdenum"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "scco:OtherMetalsMember",
+          "member_label": "Other"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "scco:SilverMember",
+          "member_label": "Silver"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "scco:ZincMember",
+          "member_label": "Zinc"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "scco:MexicanIMMSAUnitMember",
+          "member_label": "Mexican IMMSA Unit"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "scco:MexicanOpenPitMember",
+          "member_label": "Mexican Open-pit"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "scco:PeruvianOperationsMember",
+          "member_label": "Peruvian Operations"
+        }
+      ]
+    },
+    "NEM": {
+      "cik": "0001164727",
+      "form": "10-K",
+      "filing_date": "2026-02-19",
+      "accession_no": "0001164727-26-000010",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "srt:ProductOrServiceAxis": "produit",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment",
+        "us-gaap:StatementOperatingActivitiesSegmentAxis": "propre",
+        "us-gaap:SubsegmentsAxis": "propre"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:CopperMember",
+          "member_label": "Copper"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:GoldDoreMember",
+          "member_label": "Gold Dore"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:LeadMember",
+          "member_label": "Lead"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:SalesFromConcentrateAndOtherProductionMember",
+          "member_label": "Sales from Concentrate and Other Production"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:SilverMember",
+          "member_label": "Silver"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:SilverStreamingAgreementMember",
+          "member_label": "Silver Streaming Agreement"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "nem:ZincMember",
+          "member_label": "Zinc"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "us-gaap:GoldMember",
+          "member_label": "Gold"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:AhafoMember",
+          "member_label": "Ahafo"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:AhafoNorthMember",
+          "member_label": "Ahafo North"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:AhafoSouthMember",
+          "member_label": "Ahafo South"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:AkyemMember",
+          "member_label": "Akyem"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:BoddingtonMember",
+          "member_label": "Boddington"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:BrucejackMember",
+          "member_label": "Brucejack"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:CadiaMember",
+          "member_label": "Cadia"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:CerroNegroMember",
+          "member_label": "Cerro Negro"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:CrippleCreekAndVictorMineMember",
+          "member_label": "CC&V"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:EleonoreMember",
+          "member_label": "Éléonore"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:LihirMember",
+          "member_label": "Lihir"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:MerianGoldProjectMember",
+          "member_label": "Merian Gold Project"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:MusselwhiteMember",
+          "member_label": "Musselwhite"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:NevadaGoldMinesMember",
+          "member_label": "NGM"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:PenasquitoMember",
+          "member_label": "Peñasquito"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:PorcupineMember",
+          "member_label": "Porcupine"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:RedChrisMember",
+          "member_label": "Red Chris"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:TanamiMember",
+          "member_label": "Tanami"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:TelferMember",
+          "member_label": "Telfer"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nem:YanacochaMember",
+          "member_label": "Yanacocha"
+        }
+      ]
+    },
+    "FCX": {
+      "cik": "0000831259",
+      "form": "10-K",
+      "filing_date": "2026-02-13",
+      "accession_no": "0000831259-26-000012",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "srt:MajorCustomersAxis": "propre",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "fcx:AtlanticCopperSmeltingAndRefiningSegmentMember",
+          "member_label": "Atlantic Copper Smelting & Refining"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "fcx:CerroVerdeMember",
+          "member_label": "Cerro Verde"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "fcx:GrasbergSegmentMember",
+          "member_label": "Indonesia operations"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "fcx:MorenciMember",
+          "member_label": "Morenci"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "fcx:RodAndRefiningSegmentMember",
+          "member_label": "Rod & Refining"
+        }
+      ]
+    },
+    "NUE": {
+      "cik": "0000073309",
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "accession_no": "0001193125-26-071575",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nue:RawMaterialsMember",
+          "member_label": "Raw Materials"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nue:SteelMillsMember",
+          "member_label": "Steel Mills"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "nue:SteelProductsMember",
+          "member_label": "Steel Products"
+        }
+      ]
+    },
+    "STLD": {
+      "cik": "0001022671",
+      "form": "10-K",
+      "filing_date": "2026-02-27",
+      "accession_no": "0001104659-26-021395",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ConsolidatedEntitiesAxis": "propre",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "stld:AluminumOperationsMember",
+          "member_label": "Aluminum Operations"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "stld:MetalsRecyclingOperationsMember",
+          "member_label": "Metals Recycling Operations"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "stld:SteelFabricationOperationsMember",
+          "member_label": "Steel Fabrication Operations"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "stld:SteelOperationsMember",
+          "member_label": "Steel Operations"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "us-gaap:CorporateAndOtherMember",
+          "member_label": "Other"
+        }
+      ]
+    },
+    "ATI": {
+      "cik": "0001018963",
+      "form": "10-K",
+      "filing_date": "2026-02-20",
+      "accession_no": "0001628280-26-010140",
+      "covered": true,
+      "exercice": "2025-12-28",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "srt:MajorCustomersAxis": "propre",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:ContractWithCustomerSalesChannelAxis": "propre",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "ati:AdvancedAlloysSolutionsMember",
+          "member_label": "AA&S"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "ati:HighPerformanceMaterialsComponentsMember",
+          "member_label": "HPMC"
+        }
+      ]
+    },
+    "RGLD": {
+      "cik": "0000085535",
+      "form": "10-K",
+      "filing_date": "2026-02-19",
+      "accession_no": "0000085535-26-000008",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ProductOrServiceAxis": "produit",
+        "srt:RealEstateAndAccumulatedDepreciationDescriptionOfPropertyAxis": "propre",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "rgld:CopperMember",
+          "member_label": "Copper"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "rgld:OtherMetalsMember",
+          "member_label": "Other"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "rgld:SilverMember",
+          "member_label": "Silver"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "us-gaap:GoldMember",
+          "member_label": "Gold"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "rgld:RoyaltyInterestMember",
+          "member_label": "Royalty interest"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "rgld:StreamInterestMember",
+          "member_label": "Stream interest"
+        }
+      ]
+    },
+    "RS": {
+      "cik": "0000861884",
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "accession_no": "0001104659-26-020651",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "rs:MetalsServiceCentersSegmentMember",
+          "member_label": "Metals Service Centers"
+        }
+      ]
+    },
+    "CRS": {
+      "cik": "0000017843",
+      "form": "10-K",
+      "filing_date": "2026-08-12",
+      "accession_no": "0000017843-26-000034",
+      "covered": true,
+      "exercice": "2026-06-30",
+      "axes": {
+        "srt:ConsolidationItemsAxis": "propre",
+        "srt:ProductOrServiceAxis": "produit",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:AerospaceAndDefenseMarketsMember",
+          "member_label": "Aerospace and Defense"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:DistributionMarketMember",
+          "member_label": "Distribution"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:EnergyMarketMember",
+          "member_label": "Energy"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:IndustrialAndConsumerMarketsMember",
+          "member_label": "Industrial and Consumer"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:MedicalMarketMember",
+          "member_label": "Medical"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "crs:TransportationMarketMember",
+          "member_label": "Transportation"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "crs:PerformanceEngineeredProductsSegmentMember",
+          "member_label": "Performance Engineered Products"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "crs:SpecialtyAlloysOperationsSegmentMember",
+          "member_label": "Specialty Alloys Operations"
+        }
+      ]
+    },
+    "CDE": {
+      "cik": "0000215466",
+      "form": "10-K",
+      "filing_date": "2026-02-18",
+      "accession_no": "0000215466-26-000004",
+      "covered": true,
+      "exercice": "2025-12-31",
+      "axes": {
+        "srt:ProductOrServiceAxis": "produit",
+        "srt:StatementGeographicalAxis": "zone",
+        "us-gaap:StatementBusinessSegmentsAxis": "segment"
+      },
+      "membres_segment_produit": [
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "cde:ProductMetalMember",
+          "member_label": "Metal sales"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "cde:ProductSilverMember",
+          "member_label": "Silver sales"
+        },
+        {
+          "axis": "srt:ProductOrServiceAxis",
+          "classe": "produit",
+          "member": "us-gaap:GoldMember",
+          "member_label": "Gold sales"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:KensingtonMember",
+          "member_label": "Kensington"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:LasChispasMember",
+          "member_label": "Las Chispas"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:OtherMiningPropertiesMember",
+          "member_label": "Other Mining Properties"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:PalmarejoMember",
+          "member_label": "Palmarejo"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:RochesterMember",
+          "member_label": "Rochester"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:SilvertipMember",
+          "member_label": "Silvertip"
+        },
+        {
+          "axis": "us-gaap:StatementBusinessSegmentsAxis",
+          "classe": "segment",
+          "member": "cde:WharfMember",
+          "member_label": "Wharf"
+        }
+      ]
+    }
+  }
+}

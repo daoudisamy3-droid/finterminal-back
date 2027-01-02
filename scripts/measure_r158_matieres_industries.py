@@ -43,6 +43,21 @@ CRITERES (fixes AVANT la premiere lecture au MCP, jamais ajustes apres) :
   annoncees par le rang 1 de R157 ; l'ecart se dit.
 - C6 rien d'invente : un badge sans phrase publiee qui le nomme reste sans
   ligne, et son absence est listee avec les mots cherches.
+
+DECISION PRISE APRES LA LECTURE (D1), dite comme telle :
+
+- D1 un libelle GICS ne sert de filtre que s'il est AUSSI une industrie de la
+  liste publiee de FinanceDatabase (`scripts/categories.json`, figee dans
+  `docs/phase0/r158-financedatabase-categories.json`). Mesure qui l'impose :
+  la colonne `industry` vient de FinanceDatabase, qui declare son classement
+  « independently developed » ; 99 libelles servis, 75 dans sa liste publiee,
+  et les trois libelles GICS exacts hors de cette liste portent 49
+  (« Metals & Mining »), 22 (« Oil, Gas & Consumable Fuels ») et 3
+  (« Textiles, Apparel & Luxury Goods ») lignes dans le monde, contre 8 451 et
+  3 117 pour leurs jumeaux « Mining & Metals » et « Oil, Gas & Fuels ». C4 le
+  confirme : 0 a 2,9 % des societes des plages SIC du meme badge y sont. Un
+  libelle qui survit a un ancien classement n'est pas un filtre.
+  La regle tient a une liste PUBLIEE, pas a un seuil choisi sur le resultat.
 """
 
 from __future__ import annotations
@@ -57,6 +72,7 @@ RACINE = Path(__file__).resolve().parents[1]
 GEL_SIC = RACINE / "docs/phase0/sic-fama-french-gel.json"
 GEL_GICS = RACINE / "docs/phase0/r158-gics-gel.json"
 GEL_MCP = RACINE / "docs/phase0/r158-screener-mcp.json"
+GEL_FD = RACINE / "docs/phase0/r158-financedatabase-categories.json"
 RESULTATS = RACINE / "docs/phase0/r158-matieres-industries.json"
 
 GICS_URL = (
@@ -248,14 +264,38 @@ def _nomme(citation: str, badge: str) -> bool:
     return any(m in c for m in MOTS[badge])
 
 
-def mesurer(gel_sic: dict, gel_gics: dict, mcp: dict) -> dict:
+def precision(citation: str, badge: str) -> str:
+    """« nommee » si la phrase porte le PREMIER mot du badge (le nom de la
+    matiere), « famille » si elle ne porte qu'un mot de famille (crop, grain,
+    livestock...) : le front ne doit pas les presenter de la meme facon."""
+    return "nommee" if MOTS[badge][0] in citation.lower() else "famille"
+
+
+def gardee(x: dict) -> bool:
+    """C1 a C3, et D1 pour une ligne GICS."""
+    return x["C1"] and x["C2"] and x["C3"] and (x["type"] == "sic" or x["D1"])
+
+
+def mesurer(gel_sic: dict, gel_gics: dict, mcp: dict, gel_fd: dict) -> dict:
     plages = lignes_siccodes48(gel_sic)
+    industries_fd = set(gel_fd["industries"])
     defs = {d["code"]: d for d in gel_gics["sous_industries"]}
     servies = set(mcp["options"]["industry"])
     ff48_servies = {x["code"] for x in mcp["options"]["ff48_industries"]}
     sic_counts = {int(k): v for k, v in mcp["sic_counts"].items()}
+    sic_principaux = {int(k): v for k, v in mcp["sic_counts_hors_titres_secondaires"].items()}
     gics_totaux = mcp["gics_totaux"]
-    fidelite = mcp.get("libelle_par_plage", {})
+    ind_par_sic = {int(k): v for k, v in mcp["industrie_par_sic"].items()}
+
+    def industries_des_plages(cles: list[str]) -> dict[str, int]:
+        out: dict[str, int] = {}
+        for cle in cles:
+            a, b = SIC[cle]["plage"]
+            for code, par in ind_par_sic.items():
+                if a <= code <= b:
+                    for ind, n in par.items():
+                        out[ind] = out.get(ind, 0) + n
+        return out
 
     def ligne_sic(cle: str, badge: str) -> dict:
         s = SIC[cle]
@@ -265,10 +305,15 @@ def mesurer(gel_sic: dict, gel_gics: dict, mcp: dict) -> dict:
         c2 = source is not None and source[2] == s["citation"] and _nomme(s["citation"], badge)
         codes = {k: v for k, v in sic_counts.items() if a <= k <= b}
         n = sum(codes.values())
+        n_principaux = sum(v for k, v in sic_principaux.items() if a <= k <= b)
         return {"type": "sic", "cle": cle, "sic_min": a, "sic_max": b,
                 "ff48": source[3] if source else None, "citation": s["citation"],
-                "role": s["role"], "codes_presents": {str(k): v for k, v in sorted(codes.items())},
-                "societes": n, "C1": c1, "C2": c2, "C3": n > 0}
+                "role": s["role"], "precision": precision(s["citation"], badge),
+                "portee": "plage",
+                "codes_presents": {str(k): v for k, v in sorted(codes.items())},
+                "societes": n, "societes_hors_titres_secondaires": n_principaux,
+                "industries_servies": industries_des_plages([cle]),
+                "C1": c1, "C2": c2, "C3": n > 0}
 
     def ligne_gics(cle: str, badge: str) -> dict:
         g = GICS[cle]
@@ -276,23 +321,24 @@ def mesurer(gel_sic: dict, gel_gics: dict, mcp: dict) -> dict:
         c1 = g["industrie"] in servies and d is not None and d["industrie"] == g["industrie"]
         c2 = d is not None and g["citation"] in d["definition"] and _nomme(g["citation"], badge)
         n = gics_totaux.get(g["industrie"])
-        cles_sic = CORRESPONDANCES[badge]["sic"]
-        fid = [fidelite[k] for k in cles_sic if k in fidelite]
-        part = None
-        if fid:
-            tot = sum(x["lignes"] for x in fid)
-            avec = sum(x["par_industrie"].get(g["industrie"], 0) for x in fid)
-            part = round(100 * avec / tot, 1) if tot else None
+        par = industries_des_plages(CORRESPONDANCES[badge]["sic"])
+        tot = sum(par.values())
+        part = round(100 * par.get(g["industrie"], 0) / tot, 1) if tot else None
         return {"type": "gics", "cle": cle, "sous_industrie": g["code"],
                 "sous_industrie_nom": d["nom"] if d else None, "industrie": g["industrie"],
-                "citation": g["citation"], "role": g["role"], "societes": n,
-                "C1": c1, "C2": c2, "C3": bool(n), "C4_part_sic_du_badge_pct": part}
+                "citation": g["citation"], "role": g["role"],
+                "precision": precision(g["citation"], badge),
+                # le screener filtre l'INDUSTRIE : la sous-industrie citee n'y
+                # est pas filtrable, la ligne rend donc l'industrie entiere.
+                "portee": "industrie_entiere", "societes": n,
+                "C1": c1, "C2": c2, "C3": bool(n), "C4_part_sic_du_badge_pct": part,
+                "D1": g["industrie"] in industries_fd}
 
     badges = {}
     for badge in BADGES:
         c = CORRESPONDANCES[badge]
         lignes = [ligne_sic(k, badge) for k in c["sic"]] + [ligne_gics(k, badge) for k in c["gics"]]
-        gardees = [x for x in lignes if x["C1"] and x["C2"] and x["C3"]]
+        gardees = [x for x in lignes if gardee(x)]
         badges[badge] = {"lignes": lignes, "gardees": len(gardees),
                          "servi": bool(gardees),
                          "mots_cherches": MOTS[badge] if not gardees else None}
@@ -310,8 +356,12 @@ def mesurer(gel_sic: dict, gel_gics: dict, mcp: dict) -> dict:
             "sans_ligne": sorted(b for b, v in badges.items() if not v["servi"]),
             "lignes_ecartees": sorted(
                 f"{b}:{x['type']}:{x['cle']}" for b, v in badges.items()
-                for x in v["lignes"] if not (x["C1"] and x["C2"] and x["C3"])
+                for x in v["lignes"] if not gardee(x)
             ),
+            "servis_r157_perdus": sorted(b for b in avant if not badges[b]["servi"]),
+            "libelles_servis": len(mcp["options"]["industry"]),
+            "libelles_hors_liste_financedatabase": sorted(
+                set(mcp["options"]["industry"]) - industries_fd),
         },
     }
 
@@ -369,7 +419,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     if a.gics:
         return figer_gics(a.gics)
-    r = mesurer(_charger(GEL_SIC), _charger(GEL_GICS), _charger(GEL_MCP))
+    r = mesurer(_charger(GEL_SIC), _charger(GEL_GICS), _charger(GEL_MCP), _charger(GEL_FD))
     sys.stdout.write(json.dumps(r["resume"], ensure_ascii=True, indent=2) + "\n")
     if a.freeze:
         RESULTATS.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

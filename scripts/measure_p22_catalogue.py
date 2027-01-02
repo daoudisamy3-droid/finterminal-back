@@ -36,8 +36,13 @@ CRITERES (fixes AVANT la premiere lecture au MCP, jamais ajustes apres) :
     10 volatilite : au moins un an de points quotidiens ; mensuels seuls -> « partiel » ;
     11 publications : l'agenda servi porte un evenement dont le nom contient un
        mot de `PUBLICATIONS` pour ce badge ;
-    12 entreprises : une industrie servie par les options du screener contient
-       un mot de `INDUSTRIES` pour ce badge (les statuts halal sont deja servis).
+    12 entreprises : le badge a au moins une ligne dans la table citee de R158
+       (`app.services.matieres_industries`), chaque ligne verifiee peuplee sur le
+       servi (les statuts halal sont deja servis). CORRIGE par R158 : la regle de
+       R157 cherchait des mots du vocabulaire Yahoo (« oil & gas e&p », « farm
+       products ») dans les libelles du screener, qui parle FinanceDatabase et
+       Fama-French ; elle servait le minerai de fer par « Steel Works Etc », un
+       libelle qui ne nomme pas le minerai.
 - C4 « branche, vide » : l'outil existe mais repond `no_rows` le jour de la
   mesure (job pas encore passe) ; ce n'est ni servi ni absent.
 - C5 « mesure, pas branche » : une Phase 0 publiee dans `docs/phase0/` a montre
@@ -60,6 +65,8 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+
+from app.services.matieres_industries import correspondances
 
 ROOT = Path(__file__).resolve().parents[1]
 GEL = ROOT / "docs" / "phase0" / "p22-catalogue-mcp.json"
@@ -121,29 +128,6 @@ PUBLICATIONS: dict[str, list[str]] = {
     "el_nino": ["enso", "el nino", "noaa"],
 }
 
-# C3 (12) : mots qui relient une industrie du screener a un badge (casse ignoree).
-INDUSTRIES: dict[str, list[str]] = {
-    "petrole_wti": ["oil & gas e&p", "oil & gas integrated"],
-    "brent": ["oil & gas e&p", "oil & gas integrated"],
-    "gaz_us": ["oil & gas e&p"],
-    "gaz_europe": ["oil & gas e&p"],
-    "charbon": ["coal"],
-    "or": ["gold"],
-    "argent": ["silver"],
-    "platine": ["other precious metals"],
-    "palladium": ["other precious metals"],
-    "cuivre": ["copper"],
-    "aluminium": ["aluminum"],
-    "nickel": ["other industrial metals"],
-    "zinc": ["other industrial metals"],
-    "minerai_de_fer": ["steel", "other industrial metals"],
-    "lithium": ["other industrial metals", "specialty chemicals"],
-    **{b: ["farm products"] for b in ("ble", "mais", "riz", "soja", "orge", "cafe",
-                                      "cacao", "sucre", "coton", "huile_de_palme",
-                                      "huile_de_soja", "huile_de_colza", "boeuf",
-                                      "porc", "volaille")},
-    **{b: ["agricultural inputs"] for b in ("uree", "phosphates", "potasse")},
-}
 
 # ---------------------------------------------------------------------------
 # Ce qui suit est ecrit APRES la lecture au MCP : ce n'est pas un critere, c'est
@@ -173,8 +157,9 @@ FAOSTAT_CANDIDATS = {"orge", "coton", "huile_de_soja", "huile_de_colza", "boeuf"
 LOTS = {
     "quotidien_elargi": "Prix quotidien des contrats Yahoo absents des neuf (hypotheses : "
                         + ", ".join(f"{b} {s}" for b, s in QUOTIDIEN_CANDIDATS.items()) + ")",
-    "screener_correspondance": "Table de correspondance matiere -> industrie du screener "
-                               "(Metals & Mining, FF48 Agric, Oil...), decision ecrite, pas une source",
+    "entreprises_metaux": "Societes des metaux qu'aucun libelle SIC ni industrie servie ne "
+                          "nomme (cuivre, aluminium, zinc, fer, nickel, lithium, platine, "
+                          "palladium) : classement a chercher (R158)",
     "courbe_echeances": "Courbe des echeances : plusieurs contrats cotes par matiere, pour les neuf",
     "cftc_elargi": "CFTC : les contrats agricoles, le platine et le palladium (meme jeu 72hh-3qpy)",
     "usgs": "USGS : production et reserves par pays (instantane), metaux mesures par R156, engrais du meme fichier",
@@ -317,10 +302,12 @@ def cellule(gel: dict, badge: str, graphique: str) -> dict:
         if ev:
             statut, par = "servi", src["agenda"]["outil"]
     elif graphique == "entreprises":
-        mots = INDUSTRIES.get(badge, [])
-        ind = [i for i in src["screener"]["industries"] if any(m in i.lower() for m in mots)]
-        if ind:
-            statut, par = "servi", f"{src['screener']['outil']} ({ind[0]})"
+        lignes = correspondances(badge)
+        if lignes:
+            c = lignes[0]
+            filtre = (f"sic {c['sic_min']}-{c['sic_max']}" if c["filtre"] == "sic"
+                      else f"industry {c['industry']}")
+            statut, par = "servi", f"screener ({filtre}, table R158, {len(lignes)} ligne(s))"
     return {"statut": statut, "debut": debut, "par": par}
 
 
@@ -348,7 +335,7 @@ def lot_candidat(badge: str, graphique: str, statut: str) -> str | None:
     if graphique == "stocks" and badge == "gaz_europe":
         return "stocks_gaz_europe"
     if graphique == "entreprises":
-        return "screener_correspondance"
+        return "entreprises_metaux"
     return None
 
 

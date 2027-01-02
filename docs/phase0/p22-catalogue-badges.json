@@ -3,20 +3,15 @@
  "graphiques": 12,
  "cases": 468,
  "comptes": {
-  "servi": 91,
+  "servi": 113,
   "partiel": 46,
   "branche_vide": 27,
   "mesure_pas_branche": 9,
   "ecartee": 38,
-  "non_mesure": 199,
+  "non_mesure": 177,
   "sans_objet": 58
  },
  "ordre_des_lots": [
-  {
-   "lot": "screener_correspondance",
-   "cases": 30,
-   "libelle": "Table de correspondance matiere -> industrie du screener (Metals & Mining, FF48 Agric, Oil...), decision ecrite, pas une source"
-  },
   {
    "lot": "quotidien_elargi",
    "cases": 26,
@@ -36,6 +31,11 @@
    "lot": "usgs",
    "cases": 11,
    "libelle": "USGS : production et reserves par pays (instantane), metaux mesures par R156, engrais du meme fichier"
+  },
+  {
+   "lot": "entreprises_metaux",
+   "cases": 8,
+   "libelle": "Societes des metaux qu'aucun libelle SIC ni industrie servie ne nomme (cuivre, aluminium, zinc, fer, nickel, lithium, platine, palladium) : classement a chercher (R158)"
   },
   {
    "lot": "faostat_elargi",
@@ -132,10 +132,10 @@
     "lot": "agenda_eia"
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 1310-1319, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "brent": {
@@ -206,10 +206,10 @@
     "lot": "agenda_eia"
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 1310-1319, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "gaz_us": {
@@ -280,10 +280,10 @@
     "lot": "agenda_eia"
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 1310-1319, table R158, 5 ligne(s))",
+    "lot": null
    }
   },
   "gaz_europe": {
@@ -354,10 +354,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 1310-1319, table R158, 5 ligne(s))",
+    "lot": null
    }
   },
   "charbon": {
@@ -430,7 +430,7 @@
    "entreprises": {
     "statut": "servi",
     "debut": null,
-    "par": "screener_options (Coal Coal)",
+    "par": "screener (sic 1200-1299, table R158, 1 ligne(s))",
     "lot": null
    }
   },
@@ -504,7 +504,7 @@
    "entreprises": {
     "statut": "servi",
     "debut": null,
-    "par": "screener_options (Gold Precious Metals)",
+    "par": "screener (sic 1040-1049, table R158, 1 ligne(s))",
     "lot": null
    }
   },
@@ -576,10 +576,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 1040-1049, table R158, 1 ligne(s))",
+    "lot": null
    }
   },
   "platine": {
@@ -653,7 +653,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "palladium": {
@@ -727,7 +727,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "cuivre": {
@@ -801,7 +801,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "aluminium": {
@@ -875,7 +875,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "nickel": {
@@ -949,7 +949,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "zinc": {
@@ -1023,7 +1023,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "minerai_de_fer": {
@@ -1094,10 +1094,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "servi",
+    "statut": "non_mesure",
     "debut": null,
-    "par": "screener_options (Steel Steel Works Etc)",
-    "lot": null
+    "par": "",
+    "lot": "entreprises_metaux"
    }
   },
   "lithium": {
@@ -1171,7 +1171,7 @@
     "statut": "non_mesure",
     "debut": null,
     "par": "",
-    "lot": "screener_correspondance"
+    "lot": "entreprises_metaux"
    }
   },
   "ble": {
@@ -1242,10 +1242,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "mais": {
@@ -1316,10 +1316,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "riz": {
@@ -1390,10 +1390,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "soja": {
@@ -1464,10 +1464,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "orge": {
@@ -1538,10 +1538,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "cafe": {
@@ -1612,10 +1612,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "cacao": {
@@ -1686,10 +1686,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "sucre": {
@@ -1760,10 +1760,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "coton": {
@@ -1834,10 +1834,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "huile_de_palme": {
@@ -1908,10 +1908,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 100-199, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "huile_de_soja": {
@@ -1982,10 +1982,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 2070-2079, table R158, 1 ligne(s))",
+    "lot": null
    }
   },
   "huile_de_colza": {
@@ -2056,10 +2056,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 2070-2079, table R158, 1 ligne(s))",
+    "lot": null
    }
   },
   "boeuf": {
@@ -2130,10 +2130,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 200-299, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "porc": {
@@ -2204,10 +2204,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 200-299, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "volaille": {
@@ -2278,10 +2278,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 200-299, table R158, 3 ligne(s))",
+    "lot": null
    }
   },
   "uree": {
@@ -2352,10 +2352,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 2870-2879, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "phosphates": {
@@ -2426,10 +2426,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 2870-2879, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "potasse": {
@@ -2500,10 +2500,10 @@
     "lot": null
    },
    "entreprises": {
-    "statut": "non_mesure",
+    "statut": "servi",
     "debut": null,
-    "par": "",
-    "lot": "screener_correspondance"
+    "par": "screener (sic 2870-2879, table R158, 2 ligne(s))",
+    "lot": null
    }
   },
   "indice_fao": {

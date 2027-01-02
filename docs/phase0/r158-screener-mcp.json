@@ -1,0 +1,718 @@
+{
+ "lu_le": "2027-01-02T04:00Z/04:15Z",
+ "outils": "screener_options ; screener(industry=..., country='all', mic='all', limit=1) ; screener(ff48=..., country='all', mic='all', limit=200, Util en deux pages de 100)",
+ "options": {
+  "industry": [
+   "Aerospace & Defense",
+   "Airlines",
+   "Apparel & Luxury Goods",
+   "Auto Components",
+   "Auto Parts",
+   "Automobiles",
+   "Banks",
+   "Beverages",
+   "Biotechnology",
+   "Building Materials",
+   "Building Products",
+   "Capital Markets",
+   "Chemicals",
+   "Commercial Services",
+   "Commercial Services & Supplies",
+   "Communications Equipment",
+   "Computers & Hardware",
+   "Conglomerates",
+   "Construction & Engineering",
+   "Construction Materials",
+   "Consumer Finance",
+   "Consumer Lending",
+   "Consumer Services",
+   "Diversified Financial Services",
+   "Diversified REITs",
+   "Diversified Telecommunication Services",
+   "Electric Utilities",
+   "Electrical Equipment",
+   "Electronic Components & Instruments",
+   "Electronic Equipment, Instruments & Components",
+   "Energy Equipment & Services",
+   "Entertainment",
+   "Equity Real Estate Investment Trusts (REITs)",
+   "Fixed & Integrated Telecom",
+   "Food & Staples Retailing",
+   "Food Products",
+   "Freight & Logistics",
+   "Gas Utilities",
+   "General & Online Retail",
+   "Grocery & Drug Retail",
+   "Health Care Equipment & Supplies",
+   "Health Care Providers",
+   "Health Care Providers & Services",
+   "Health Care REITs",
+   "Health Care Technology",
+   "Hospitality & Leisure",
+   "Hotel REITs",
+   "Hotels, Restaurants & Leisure",
+   "Household Durables",
+   "Household Products",
+   "IT Services",
+   "Independent Power and Renewable Electricity Producers",
+   "Industrial Distribution & Rental",
+   "Industrial REITs",
+   "Insurance",
+   "Internet & Direct Marketing Retail",
+   "Internet Media & Services",
+   "Leisure Products",
+   "Life Science Tools",
+   "Machinery",
+   "Media",
+   "Medical Devices & Supplies",
+   "Metals & Mining",
+   "Mining & Metals",
+   "Mortgage Finance",
+   "Mortgage REITs",
+   "Mortgage Real Estate Investment Trusts (REITs)",
+   "Multi-Utilities",
+   "Networking & Communications Equipment",
+   "Office REITs",
+   "Oil, Gas & Consumable Fuels",
+   "Oil, Gas & Fuels",
+   "Oilfield Services & Equipment",
+   "Packaging",
+   "Paper & Wood Products",
+   "Payments & Specialty Finance",
+   "Personal Care",
+   "Pharmaceuticals",
+   "Power Producers & Renewables",
+   "Professional Services",
+   "Rail & Road Transport",
+   "Real Estate Development & Services",
+   "Real Estate Management & Development",
+   "Residential REITs",
+   "Retail REITs",
+   "Semiconductors & Chip Equipment",
+   "Semiconductors & Semiconductor Equipment",
+   "Shipping",
+   "Software",
+   "Specialty REITs",
+   "Specialty Retail",
+   "Technology Hardware, Storage & Peripherals",
+   "Textiles, Apparel & Luxury Goods",
+   "Tobacco",
+   "Transport Infrastructure",
+   "Transportation Infrastructure",
+   "Water Utilities",
+   "Wholesale Distributors",
+   "Wireless Telecom"
+  ],
+  "ff48_industries": [
+   {
+    "code": "Agric",
+    "count": 23
+   },
+   {
+    "code": "Food",
+    "count": 60
+   },
+   {
+    "code": "Soda",
+    "count": 11
+   },
+   {
+    "code": "Beer",
+    "count": 27
+   },
+   {
+    "code": "Smoke",
+    "count": 8
+   },
+   {
+    "code": "Toys",
+    "count": 27
+   },
+   {
+    "code": "Fun",
+    "count": 81
+   },
+   {
+    "code": "Books",
+    "count": 16
+   },
+   {
+    "code": "Hshld",
+    "count": 69
+   },
+   {
+    "code": "Clths",
+    "count": 43
+   },
+   {
+    "code": "Hlth",
+    "count": 96
+   },
+   {
+    "code": "MedEq",
+    "count": 205
+   },
+   {
+    "code": "Drugs",
+    "count": 764
+   },
+   {
+    "code": "Chems",
+    "count": 91
+   },
+   {
+    "code": "Rubbr",
+    "count": 14
+   },
+   {
+    "code": "Txtls",
+    "count": 9
+   },
+   {
+    "code": "BldMt",
+    "count": 60
+   },
+   {
+    "code": "Cnstr",
+    "count": 79
+   },
+   {
+    "code": "Steel",
+    "count": 49
+   },
+   {
+    "code": "FabPr",
+    "count": 15
+   },
+   {
+    "code": "Mach",
+    "count": 137
+   },
+   {
+    "code": "ElcEq",
+    "count": 84
+   },
+   {
+    "code": "Autos",
+    "count": 89
+   },
+   {
+    "code": "Aero",
+    "count": 43
+   },
+   {
+    "code": "Ships",
+    "count": 13
+   },
+   {
+    "code": "Guns",
+    "count": 15
+   },
+   {
+    "code": "Gold",
+    "count": 69
+   },
+   {
+    "code": "Mines",
+    "count": 83
+   },
+   {
+    "code": "Coal",
+    "count": 12
+   },
+   {
+    "code": "Oil",
+    "count": 144
+   },
+   {
+    "code": "Util",
+    "count": 177
+   },
+   {
+    "code": "Telcm",
+    "count": 121
+   },
+   {
+    "code": "PerSv",
+    "count": 79
+   },
+   {
+    "code": "BusSv",
+    "count": 769
+   },
+   {
+    "code": "Comps",
+    "count": 122
+   },
+   {
+    "code": "Chips",
+    "count": 190
+   },
+   {
+    "code": "LabEq",
+    "count": 73
+   },
+   {
+    "code": "Paper",
+    "count": 20
+   },
+   {
+    "code": "Boxes",
+    "count": 13
+   },
+   {
+    "code": "Trans",
+    "count": 187
+   },
+   {
+    "code": "Whlsl",
+    "count": 119
+   },
+   {
+    "code": "Rtail",
+    "count": 189
+   },
+   {
+    "code": "Meals",
+    "count": 87
+   },
+   {
+    "code": "Banks",
+    "count": 625
+   },
+   {
+    "code": "Insur",
+    "count": 183
+   },
+   {
+    "code": "RlEst",
+    "count": 84
+   },
+   {
+    "code": "Fin",
+    "count": 1214
+   }
+  ],
+  "snapshot_date": "2026-08-02",
+  "source": "financedatabase"
+ },
+ "gics_totaux": {
+  "Oil, Gas & Consumable Fuels": 22,
+  "Metals & Mining": 49,
+  "Chemicals": 3061,
+  "Food Products": 2662,
+  "Gas Utilities": 351,
+  "Textiles, Apparel & Luxury Goods": 3
+ },
+ "jumeaux_financedatabase": {
+  "Oil, Gas & Fuels": 3117,
+  "Mining & Metals": 8451
+ },
+ "totaux_places_us_par_defaut": {
+  "Oil, Gas & Consumable Fuels": 11,
+  "Metals & Mining": 8,
+  "Chemicals": 101,
+  "Food Products": 85,
+  "Gas Utilities": 14,
+  "Textiles, Apparel & Luxury Goods": 0,
+  "Mining & Metals": 181,
+  "Oil, Gas & Fuels": 211
+ },
+ "controle_ff48": {
+  "Oil": {
+   "lignes": 141,
+   "distinctes": 141,
+   "total_servi": 141,
+   "ff48_options": 144
+  },
+  "Gold": {
+   "lignes": 69,
+   "distinctes": 69,
+   "total_servi": 69,
+   "ff48_options": 69
+  },
+  "Mines": {
+   "lignes": 82,
+   "distinctes": 82,
+   "total_servi": 82,
+   "ff48_options": 83
+  },
+  "Food": {
+   "lignes": 59,
+   "distinctes": 59,
+   "total_servi": 59,
+   "ff48_options": 60
+  },
+  "Chems": {
+   "lignes": 86,
+   "distinctes": 86,
+   "total_servi": 86,
+   "ff48_options": 91
+  },
+  "Util": {
+   "lignes": 169,
+   "distinctes": 169,
+   "total_servi": 169,
+   "ff48_options": 177
+  },
+  "Coal": {
+   "lignes": 12,
+   "distinctes": 12,
+   "total_servi": 12,
+   "ff48_options": 12
+  },
+  "Agric": {
+   "lignes": 23,
+   "distinctes": 23,
+   "total_servi": 23,
+   "ff48_options": 23
+  },
+  "Txtls": {
+   "lignes": 7,
+   "distinctes": 7,
+   "total_servi": 7,
+   "ff48_options": 9
+  }
+ },
+ "sic_counts": {
+  "100": 14,
+  "200": 2,
+  "700": 7,
+  "1000": 46,
+  "1040": 69,
+  "1090": 13,
+  "1220": 7,
+  "1221": 5,
+  "1311": 87,
+  "1381": 12,
+  "1382": 2,
+  "1389": 21,
+  "1400": 23,
+  "2000": 20,
+  "2011": 3,
+  "2013": 3,
+  "2015": 2,
+  "2020": 1,
+  "2024": 1,
+  "2030": 4,
+  "2033": 4,
+  "2040": 6,
+  "2052": 1,
+  "2060": 4,
+  "2070": 5,
+  "2090": 5,
+  "2200": 2,
+  "2211": 2,
+  "2221": 1,
+  "2273": 2,
+  "2800": 15,
+  "2810": 12,
+  "2820": 1,
+  "2821": 11,
+  "2851": 3,
+  "2860": 23,
+  "2870": 11,
+  "2890": 8,
+  "2891": 2,
+  "2911": 17,
+  "2990": 2,
+  "4900": 1,
+  "4911": 78,
+  "4922": 20,
+  "4923": 6,
+  "4924": 15,
+  "4931": 29,
+  "4932": 6,
+  "4941": 14
+ },
+ "sic_counts_hors_titres_secondaires": {
+  "100": 13,
+  "200": 2,
+  "700": 5,
+  "1000": 42,
+  "1040": 67,
+  "1090": 11,
+  "1220": 4,
+  "1221": 5,
+  "1311": 85,
+  "1381": 11,
+  "1382": 2,
+  "1389": 20,
+  "1400": 23,
+  "2000": 19,
+  "2011": 3,
+  "2013": 3,
+  "2015": 2,
+  "2020": 1,
+  "2024": 1,
+  "2030": 4,
+  "2033": 3,
+  "2040": 5,
+  "2052": 1,
+  "2060": 4,
+  "2070": 4,
+  "2090": 5,
+  "2200": 2,
+  "2211": 2,
+  "2221": 1,
+  "2273": 2,
+  "2800": 15,
+  "2810": 11,
+  "2820": 1,
+  "2821": 9,
+  "2851": 3,
+  "2860": 21,
+  "2870": 11,
+  "2890": 8,
+  "2891": 2,
+  "2911": 17,
+  "2990": 2,
+  "4900": 1,
+  "4911": 58,
+  "4922": 20,
+  "4923": 6,
+  "4924": 13,
+  "4931": 23,
+  "4932": 5,
+  "4941": 13
+ },
+ "industrie_par_sic": {
+  "100": {
+   "Food Products": 11,
+   "Chemicals": 2,
+   "Construction Materials": 1
+  },
+  "200": {
+   "Food Products": 1,
+   "Construction & Engineering": 1
+  },
+  "700": {
+   "Electronic Equipment, Instruments & Components": 2,
+   "Food Products": 1,
+   "Electronic Components & Instruments": 1,
+   "Professional Services": 1,
+   "Grocery & Drug Retail": 1,
+   "Pharmaceuticals": 1
+  },
+  "1000": {
+   "Mining & Metals": 40,
+   "(aucune)": 4,
+   "Metals & Mining": 1,
+   "Oil, Gas & Fuels": 1
+  },
+  "1040": {
+   "Mining & Metals": 65,
+   "Metals & Mining": 2,
+   "(aucune)": 1,
+   "Oil, Gas & Fuels": 1
+  },
+  "1090": {
+   "Oil, Gas & Fuels": 7,
+   "Mining & Metals": 4,
+   "Metals & Mining": 2
+  },
+  "1220": {
+   "Mining & Metals": 4,
+   "(aucune)": 2,
+   "Oil, Gas & Fuels": 1
+  },
+  "1221": {
+   "Mining & Metals": 4,
+   "Oil, Gas & Fuels": 1
+  },
+  "1311": {
+   "Oil, Gas & Fuels": 79,
+   "Oilfield Services & Equipment": 3,
+   "Oil, Gas & Consumable Fuels": 2,
+   "Real Estate Development & Services": 1,
+   "(aucune)": 1,
+   "Chemicals": 1
+  },
+  "1381": {
+   "Oilfield Services & Equipment": 8,
+   "Oil, Gas & Fuels": 3,
+   "Oil, Gas & Consumable Fuels": 1
+  },
+  "1382": {
+   "Oilfield Services & Equipment": 1,
+   "Oil, Gas & Fuels": 1
+  },
+  "1389": {
+   "Oilfield Services & Equipment": 20,
+   "Energy Equipment & Services": 1
+  },
+  "1400": {
+   "Mining & Metals": 11,
+   "Building Materials": 5,
+   "Chemicals": 3,
+   "Oil, Gas & Fuels": 2,
+   "Multi-Utilities": 1,
+   "Oilfield Services & Equipment": 1
+  },
+  "2000": {
+   "Food Products": 19,
+   "Diversified Financial Services": 1
+  },
+  "2011": {
+   "Food Products": 3
+  },
+  "2013": {
+   "Food Products": 3
+  },
+  "2015": {
+   "Food Products": 2
+  },
+  "2020": {
+   "Food Products": 1
+  },
+  "2024": {
+   "Food Products": 1
+  },
+  "2030": {
+   "Food Products": 4
+  },
+  "2033": {
+   "Food Products": 4
+  },
+  "2040": {
+   "Food Products": 5,
+   "Food & Staples Retailing": 1
+  },
+  "2052": {
+   "Food Products": 1
+  },
+  "2060": {
+   "Food Products": 4
+  },
+  "2070": {
+   "Food Products": 4,
+   "(aucune)": 1
+  },
+  "2090": {
+   "Food Products": 3,
+   "Personal Care": 1,
+   "(aucune)": 1
+  },
+  "2200": {
+   "(aucune)": 1,
+   "Apparel & Luxury Goods": 1
+  },
+  "2211": {
+   "Apparel & Luxury Goods": 2
+  },
+  "2221": {
+   "Apparel & Luxury Goods": 1
+  },
+  "2273": {
+   "Household Durables": 1,
+   "Building Products": 1
+  },
+  "2800": {
+   "Chemicals": 13,
+   "Transport Infrastructure": 1,
+   "Mining & Metals": 1
+  },
+  "2810": {
+   "Chemicals": 7,
+   "Oil, Gas & Fuels": 2,
+   "(aucune)": 1,
+   "Diversified Financial Services": 1,
+   "Commercial Services": 1
+  },
+  "2820": {
+   "Chemicals": 1
+  },
+  "2821": {
+   "Chemicals": 8,
+   "Aerospace & Defense": 1,
+   "Construction & Engineering": 1,
+   "Electronic Components & Instruments": 1
+  },
+  "2851": {
+   "Chemicals": 3
+  },
+  "2860": {
+   "Chemicals": 12,
+   "Oil, Gas & Fuels": 2,
+   "Electric Utilities": 2,
+   "IT Services": 1,
+   "Biotechnology": 1,
+   "Commercial Services": 1,
+   "(aucune)": 1,
+   "Real Estate Development & Services": 1,
+   "Household Products": 1,
+   "Construction & Engineering": 1
+  },
+  "2870": {
+   "Chemicals": 9,
+   "Biotechnology": 2
+  },
+  "2890": {
+   "Chemicals": 6,
+   "Oilfield Services & Equipment": 1,
+   "Household Products": 1
+  },
+  "2891": {
+   "Building Products": 1,
+   "Chemicals": 1
+  },
+  "2911": {
+   "Oil, Gas & Fuels": 16,
+   "Conglomerates": 1
+  },
+  "2990": {
+   "Chemicals": 1,
+   "Specialty Retail": 1
+  },
+  "4900": {
+   "Multi-Utilities": 1
+  },
+  "4911": {
+   "Electric Utilities": 49,
+   "Power Producers & Renewables": 13,
+   "Multi-Utilities": 4,
+   "(aucune)": 4,
+   "Capital Markets": 2,
+   "Independent Power and Renewable Electricity Producers": 1,
+   "Real Estate Management & Development": 1,
+   "Mining & Metals": 1,
+   "Oil, Gas & Fuels": 1,
+   "Electrical Equipment": 1,
+   "Metals & Mining": 1
+  },
+  "4922": {
+   "Oil, Gas & Fuels": 16,
+   "Oilfield Services & Equipment": 3,
+   "Electric Utilities": 1
+  },
+  "4923": {
+   "Gas Utilities": 3,
+   "Oil, Gas & Fuels": 2,
+   "Construction & Engineering": 1
+  },
+  "4924": {
+   "Gas Utilities": 8,
+   "Oil, Gas & Fuels": 6,
+   "Electric Utilities": 1
+  },
+  "4931": {
+   "Electric Utilities": 23,
+   "Multi-Utilities": 4,
+   "Biotechnology": 1,
+   "Gas Utilities": 1
+  },
+  "4932": {
+   "Multi-Utilities": 3,
+   "Oil, Gas & Fuels": 2,
+   "Gas Utilities": 1
+  },
+  "4941": {
+   "Water Utilities": 14
+  }
+ },
+ "servis_par_r157": [
+  "charbon",
+  "or",
+  "minerai_de_fer"
+ ]
+}

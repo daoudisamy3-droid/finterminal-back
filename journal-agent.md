@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~02:30 Paris — pilote local (Opus) : R154, FAOSTAT servi avec ses drapeaux, PR back #1607
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R153 (back), donc une ligne front : aucune prenable (`macro_bis_credit("JP")` sans dette publique, `macro_climate_oni` en `no_rows` : le `bis` de 07:20 UTC n'est pas passé ; F193 attend R119-3 ; les autres le 06/01). R85 demande `railway run` : R154.
+- **Mesuré** : un `HEAD` sur l'archive rend `ETag`, `Last-Modified` (2026-12-31) et la taille ; le catalogue FAO date le jeu au 2026-12-31. D'où une **quatrième étape de `bis`** : un `HEAD` par jour, les 34,5 Mo seulement quand l'`ETag` change. Aucun service Railway neuf.
+- **Vérifié** : le service rend exactement le panel gelé de R153 (5 533 lignes, valeurs et drapeaux identiques, 24 s en flux).
+- **Fait** : tables neuves sans DDL, jeu `faostat_production` dans `/health`, limiteur propre, route et outil `commodities_faostat_production` (173, huit compteurs), 19 tests sur un extrait réel de l'archive. F203 ajoutée à la file.
+- **CI** : premier passage 1 rouge sur 14 816, la garde de R108 qui devait tomber au branchement de FAOSTAT : hôte sorti de la liste, test neuf du limiteur. Second passage **vert** (pytest et état), PR `clean`, fusion laissée au pilote. Verrou retiré.
+- **Suite** : après fusion et `bis` de 07:20 UTC, relire `commodities_faostat_production(crop="cacao")` (Côte d'Ivoire 2025 : 1 840 311 t, `A`) ; puis une ligne front (F196, F201, F202 ou F203).
+
 ## 2027-01-02 ~01:30 Paris — pilote local (Sonnet) : R153, FAOSTAT, Phase 0 du stockage, PR back #1606
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1516` et `#1586` sans réponse neuve. Dernière livrée R152 (back), donc une ligne front : aucune prenable (F201 et F202 attendent le `bis` de 07:20 UTC, `macro_climate_oni` sert `no_rows` ; F193 attend R119-3 ; les autres le 06/01). Seule ligne back `PRÊT` prenable : R153 (R85 et R119-3 demandent Railway).

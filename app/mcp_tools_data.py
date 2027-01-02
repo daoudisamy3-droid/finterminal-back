@@ -4815,6 +4815,22 @@ def register_discovery(server: FastMCP) -> None:
         de formule et non une absence assumée) et `cells_real_zero` — quatre
         cellules valent exactement zéro et sont CONSERVÉES.
 
+        **LES 16 INDICES DE PRIX (R168), À PART** : `index_catalogue` (clés
+        `index_…`, ordre de la grille) et `index_coverage`, lus dans la feuille
+        `Monthly Indices` du même classeur — total, énergie, hors énergie,
+        agriculture, boissons, alimentation, huiles et tourteaux, céréales,
+        autres aliments, matières premières agricoles, bois, autres matières,
+        engrais, métaux et minéraux, métaux de base, métaux précieux. 803 mois
+        depuis 1960M01, aucune case absente, **base 2010=100 en DOLLARS
+        COURANTS** (`base_text`, phrase recopiée de la feuille ; jamais corrigés
+        de l'inflation, pas d'équivalent en euros), **une décimale** sur tout
+        l'historique (7,6 en 1960 : un point d'écart y fait 13 %). Chaque
+        indice porte `header_level` et `parent_key`, transcrits de la grille :
+        `Energy` et `Precious Metals` y sont au premier rang, SANS parent, et
+        aucun n'en reçoit un par déduction. Libellés bruts gardés, astérisques
+        compris. Aucun indice ne double une série de prix (`natural_gas_index`
+        n'est pas l'indice énergie).
+
         Enveloppe `{source, data}` ; `source: "world_bank"`.
         """
         return await relay_get("/api/v1/macro/commodities/pink-sheet")
@@ -4845,6 +4861,16 @@ def register_discovery(server: FastMCP) -> None:
         `issuer_changed` sur le short interest FINRA : on nomme le signal, on
         ne tranche pas à la place de l'appelant.
 
+        `index_weights` (R168) : les pondérations des 16 indices, feuille
+        `Index Weights`, EN BLOC — indice de Laspeyres, parts fondées sur les
+        exportations des pays à revenu faible et intermédiaire de 2002-04,
+        tableau daté par la feuille elle-même (`dated`, « May 2, 2023 »), donc
+        PLUS ANCIEN que les prix. Trois colonnes de parts en pourcent, une part
+        absente de la grille à `null`. Ses libellés ne sont pas ceux des indices
+        (`Agricultural Raw Materials` contre `Raw Materials`) :
+        `joined_to_series` vaut `false` là aussi. La part du hors-énergie somme
+        à 100,046 dans le classeur (arrondis, dit sa note) : servie telle quelle.
+
         Enveloppe `{source, data}` ; `source: "world_bank"`.
         """
         return await relay_get("/api/v1/macro/commodities/pink-sheet/definitions")
@@ -4857,9 +4883,16 @@ def register_discovery(server: FastMCP) -> None:
         """Prix mensuels de matières premières depuis 1960, 8 séries au plus.
 
         LECTURE SEULE. `keys` : clés séparées par des virgules, prises dans
-        `commodities_pink_sheet` (ex. `crude_oil_brent,gold,copper`). Au-delà
-        de 8 séries, 422 avant tout appel. `months` borne la profondeur (défaut
-        120) et s'applique APRÈS le cache : changer la fenêtre ne recharge rien.
+        `commodities_pink_sheet` (ex. `crude_oil_brent,gold,copper`), y compris
+        les 16 indices `index_…` de son `index_catalogue` (ex.
+        `index_energy,index_grains`). Au-delà de 8 séries, 422 avant tout
+        appel. `months` borne la profondeur (défaut 120) et s'applique APRÈS le
+        cache : changer la fenêtre ne recharge rien.
+
+        **BORNE DE 3 300 POINTS SERVIS PAR APPEL** (R168), 422 nommé au-delà :
+        un point pèse environ 54 octets, quatre séries complètes de 803 mois
+        font 176 Ko et passent, cinq en feraient 220 Ko. Huit séries à 120 mois
+        (le défaut) passent toujours.
 
         **CES SÉRIES NE SE RACCORDENT PAS AUX SÉRIES QUOTIDIENNES DE FRED, et
         c'est mesuré.** Contre la moyenne mensuelle des cotations quotidiennes

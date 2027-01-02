@@ -1692,6 +1692,10 @@ async def pink_sheet_catalogue(request: Request) -> dict[str, Any]:
             "read_at": parsed["read_at"],
             "coverage": parsed["coverage"],
             "catalogue": pink_sheet.catalogue(parsed),
+            # R168 : les 16 indices de `Monthly Indices`, à part, dans l'ordre
+            # de la grille ; clés `index_…`, demandées sur la même route.
+            "index_coverage": parsed.get("index_coverage"),
+            "index_catalogue": pink_sheet.index_catalogue(parsed),
         },
     }
 
@@ -1728,6 +1732,9 @@ async def pink_sheet_definitions(request: Request) -> dict[str, Any]:
             "updated_on": parsed["updated_on"],
             "joined_to_series": False,
             **parsed["definitions"],
+            # R168 : les pondérations des indices, en bloc, datées par la
+            # feuille elle-même ; jamais rattachées à une série.
+            "index_weights": parsed.get("index_weights"),
         },
     }
 
@@ -1787,6 +1794,15 @@ async def pink_sheet_series(
     if parsed is None:
         return {"source": "none", "data": None, "unavailable_reason": reason}
     data = pink_sheet.select(parsed, demandees, months=months)
+    if data["points_served"] > pink_sheet.MAX_POINTS_PER_CALL:
+        # Compté sur ce qui SERAIT servi, pas sur `keys × months` : douze mois
+        # demandés sur une série qui n'en a que six ne pèsent que six points.
+        raise HTTPException(
+            422,
+            f"{data['points_served']} points demandés, {pink_sheet.MAX_POINTS_PER_CALL} au plus "
+            "par appel (environ 54 octets par point servi, plafond de transport 200 Ko) : "
+            "réduire months ou le nombre de clés.",
+        )
     return {
         "source": "world_bank",
         "data": {

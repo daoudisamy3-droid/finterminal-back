@@ -192,6 +192,41 @@ fenêtre ne recharge rien. Même règle que `years` sur `/fundamentals/long`.
 l'appel : demander huit séries dont une est mal orthographiée doit servir les
 sept autres.
 
+**R168 : la borne porte aussi sur les POINTS.** Huit clés à 1 200 mois
+passaient sans refus et pesaient **313 820 octets servis, 157 % du plafond**
+(mesuré au format compact sur huit prix complets). Un point servi pèse environ
+54 octets (803 points du Brent : 43 251 o). D'où `MAX_POINTS_PER_CALL = 3300`,
+compté sur ce qui SERAIT servi : quatre séries complètes font 176 270 o et
+passent, cinq feraient 220 179 o et sortent en 422 nommé. Huit séries à la
+fenêtre par défaut (960 points) passent toujours ; l'écran ne demande qu'une
+clé à la fois.
+
+## 8 bis. Les 16 indices et leurs pondérations (R168)
+
+Mesurés par R165 (`docs/phase0/p22-pink-indices.md`). La feuille
+`Monthly Indices` est lue **par son nom** et rangée dans un registre à part
+(`indices`), pour que les 71 prix, leur catalogue et l'écran ne bougent pas.
+Clés `index_` + la clé dérivée du libellé ; aucune ne double une clé de prix.
+Elles se demandent sur la même route `series`.
+
+- **La base est lue dans la feuille** (`base_text`, « …nominal US dollars,
+  2010=100… ») et l'unité `(2010=100)` en est tirée ; sans la phrase, l'unité
+  resterait vide plutôt que supposée.
+- **La hiérarchie est celle de la grille** : le rang est la ligne d'en-tête où
+  le nom est posé (quatre lignes), le parent est la colonne précédente la plus
+  proche un rang plus haut. `Energy`, `Non-energy` et `Precious Metals` sont au
+  rang 0 comme `Total Index`, donc **sans parent** : on ne les range pas sous
+  le total par connaissance du domaine.
+- Une colonne portant deux noms, ou une clé en double, est **écartée et
+  comptée** (`columns_ambiguous`), jamais départagée.
+- **Les pondérations** (`Index Weights`) sont servies en bloc par la route des
+  définitions (`index_weights`), avec la date que la feuille se donne
+  (« May 2, 2023 »), leurs trois colonnes de parts en pourcent et leurs notes
+  (Laspeyres, 2002-04). Leurs libellés ne sont pas ceux des indices : aucun
+  rattachement.
+- Un classeur sans ces feuilles sert les prix comme avant, avec
+  `unavailable_reason: sheet_missing` sur les deux blocs.
+
 ## 9. Budget de débit propre
 
 `WORLDBANK_LIMITER` — **2 req/s, rafale 4**, dans
@@ -222,9 +257,7 @@ dans « parité de pouvoir d'achat ».
 
 ## Ce qui n'est pas servi
 
-- **`Monthly Indices`** (1 362 × 81) et **`Index Weights`** (92 × 251) sont
-  présentes et lues, non servies : indices et pondérations sont une troisième
-  et une quatrième forme, pas mesurées série par série dans ce lot.
+- ~~`Monthly Indices` et `Index Weights`~~ : servies depuis R168 (§8 bis).
 - **Le classeur ANNUEL**, découvert par la même page : la profondeur mensuelle
   le contient.
 - **ETF sectoriels SPDR** et **portefeuilles de Kenneth French** : profondeur

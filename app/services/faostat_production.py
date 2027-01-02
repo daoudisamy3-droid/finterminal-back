@@ -1,17 +1,23 @@
-"""FAOSTAT — la production des huit cultures des badges, par pays, depuis 1961 (R154, lot P22).
+"""FAOSTAT — la production des quinze produits des badges, par pays, depuis 1961 (R154, R163, lot P22).
 
 Lu par la quatrième étape du job quotidien `bis`
-(`scripts/refresh_faostat_production.py`), jamais à la requête. Mesure :
-`docs/phase0/p22-faostat.md` (`python -m scripts.measure_p22_faostat`, R153).
+(`scripts/refresh_faostat_production.py`), jamais à la requête. Mesures :
+`docs/phase0/p22-faostat.md` (`python -m scripts.measure_p22_faostat`, R153)
+et `docs/phase0/r163-faostat-elargi.md` (`python -m scripts.measure_r163_faostat_elargi`).
 
 - **L'archive entière ne se stocke pas** : 34,5 Mo compressés, 4 288 090
   lignes au 2026-12-31. Elle se lit EN FLUX, ligne à ligne, et seul le panel
-  entre en base (5 533 lignes, 0,13 % du fichier, 118 936 octets compacts
-  avec les drapeaux, 58 % du plafond MCP).
-- **Le panel suit la règle écrite AVANT la mesure de R153**, recopiée ici à
-  l'identique (`tests/test_faostat_production.py` compare les deux) : les huit
-  cultures des badges de Matières premières, élément `Production` en tonnes,
-  les dix premiers pays de la DERNIÈRE année du fichier, plus `World`.
+  entre en base (10 218 lignes sur quinze produits, 0,24 % du fichier).
+- **Le panel suit les règles écrites AVANT les mesures**, recopiées ici
+  (`tests/test_faostat_production.py` compare) : les huit cultures de R153
+  (culture brute), puis les sept produits de R163 (le produit ÉCHANGÉ : fibre de
+  coton égrenée, huiles brutes, viandes ; jamais une culture déjà servie en
+  repli) ; élément `Production` en tonnes, les dix premiers pays de la
+  DERNIÈRE année DU PRODUIT, plus `World`.
+- **La dernière année est celle du produit, pas du fichier** (R163) : la fibre
+  de coton et les deux huiles s'arrêtent en 2024 quand le fichier va jusqu'en
+  2025 ; classées sur 2025, elles n'avaient aucun pays et le panel entier
+  levait. Pour les huit cultures de R153, c'est 2025 : leur panel est inchangé.
 - **La Chine (code 351) est écartée** : c'est la SOMME de la Chine
   continentale (41), de Hong Kong, de Macao et de Taïwan, exacte à la tonne
   (blé 2025 : 140 072 000 = 140 070 000 + 2 000). La garder comptait la Chine
@@ -63,6 +69,8 @@ COMPOSITES: dict[int, tuple[int, ...]] = {351: (41, 96, 128, 214)}
 
 #: Clé servie → (noms FAOSTAT acceptés, libellé). « Rice, paddy » est l'ancien
 #: nom du riz, « Rice » celui de l'archive du 2026-12-31 : les deux acceptés.
+#: Les sept de R163 n'ont qu'UN nom, celui que la règle ordonnée a retenu : un
+#: second nom ferait mêler deux produits (fibre et graine de coton) sous une clé.
 PANEL: dict[str, tuple[tuple[str, ...], str]] = {
     "riz": (("Rice", "Rice, paddy"), "Riz (paddy)"),
     "ble": (("Wheat",), "Blé"),
@@ -72,6 +80,13 @@ PANEL: dict[str, tuple[tuple[str, ...], str]] = {
     "cacao": (("Cocoa beans",), "Fèves de cacao"),
     "sucre": (("Sugar cane",), "Canne à sucre"),
     "huile_de_palme": (("Oil palm fruit",), "Fruit du palmier à huile"),
+    "orge": (("Barley",), "Orge"),
+    "coton": (("Cotton lint, ginned",), "Coton (fibre égrenée)"),
+    "huile_de_soja": (("Soya bean oil",), "Huile de soja"),
+    "huile_de_colza": (("Rapeseed or canola oil, crude",), "Huile de colza (brute)"),
+    "boeuf": (("Meat of cattle with the bone, fresh or chilled",), "Viande bovine (carcasse)"),
+    "porc": (("Meat of pig with the bone, fresh or chilled",), "Viande porcine (carcasse)"),
+    "volaille": (("Meat of chickens, fresh or chilled",), "Viande de poulet"),
 }
 _ITEMS = {name: crop for crop, (names, _) in PANEL.items() for name in names}
 ELEMENT = "Production"
@@ -182,13 +197,15 @@ def parse_archive(path: Path) -> Panel:
     rows: list[Row] = []
     for crop in PANEL:
         zones = kept[crop]
+        # L'année du PRODUIT (R163) : 2024 pour la fibre de coton et les huiles.
+        crop_last = max(year for series in zones.values() for year in series)
         countries = sorted(
             (code for code, series in zones.items()
-             if code < AGGREGATES_FROM and code not in COMPOSITES and last in series),
-            key=lambda code: -zones[code][last][0],
+             if code < AGGREGATES_FROM and code not in COMPOSITES and crop_last in series),
+            key=lambda code: -zones[code][crop_last][0],
         )[:TOP]
         if len(countries) < TOP or WORLD_CODE not in zones:
-            raise FaostatFormatError(f"{crop} : {len(countries)} pays en {last}, monde "
+            raise FaostatFormatError(f"{crop} : {len(countries)} pays en {crop_last}, monde "
                                      f"{'présent' if WORLD_CODE in zones else 'absent'}")
         for code in [*countries, WORLD_CODE]:
             rows.extend(Row(crop, code, areas[code], year, tonnes, flag)

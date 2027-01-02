@@ -760,7 +760,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.eia_coal` | — |
 | `app.routes.etats_petrole_gaz` | — |
 | `app.routes.fao_food_prices` | — |
-| `app.routes.faostat_production` | — |
+| `app.routes.faostat_production` | `docs/phase0/r163-faostat-elargi.md` |
 | `app.routes.imf_fiscal` | `docs/phase0/etats-cofog.md`, `docs/phase0/etats-reserves-or.md` |
 | `app.routes.macro_bis` | — |
 | `app.routes.offexchange_short_share` | `docs/phase0/indice-achats-hors-bourse.md` |
@@ -781,7 +781,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eurostat` | `docs/phase0/complexite-doublons.md` |
 | `app.services.eurostat_read` | — |
 | `app.services.fao_food_prices` | `docs/phase0/fao-food-prices.md`, `docs/phase0/r108-offre-demande-physique.md` |
-| `app.services.faostat_production` | `docs/phase0/p22-faostat.md` |
+| `app.services.faostat_production` | `docs/phase0/p22-faostat.md`, `docs/phase0/r163-faostat-elargi.md` |
 | `app.services.fraction_inputs` | `docs/phase0/d269-saisies-ambigues.md` |
 | `app.services.fx_detail` | `docs/phase0/detail-devise.md` |
 | `app.services.fx_sanity` | — |

@@ -1,10 +1,10 @@
-"""Extrait RÉEL de l'archive FAOSTAT pour les tests de R154 (aucune ligne écrite à la main).
+"""Extrait RÉEL de l'archive FAOSTAT pour les tests de R154 et R163 (aucune ligne écrite à la main).
 
     python -m scripts.measure_p22_faostat --fetch    # l'archive, une fois (mesures/, gitignoré)
     python -m scripts.build_faostat_fixture          # écrit tests/fixtures/faostat/
 
 Garde, dans l'ordre du fichier et sans rien modifier, les lignes de l'élément
-`Production` des huit cultures pour les zones du panel (dix pays et le monde),
+`Production` des quinze produits pour les zones du panel (dix pays et le monde),
 la Chine composite (351), et les onzième et douzième pays de chaque culture
 (pour que le classement se rejoue) ; plus les 40 premières lignes du fichier
 (autres produits et éléments, qui doivent être ignorés). La légende des
@@ -31,14 +31,17 @@ def _zones() -> set[int]:
     """Les zones du panel, plus 351, plus les 11e et 12e pays de chaque culture."""
     panel = f.parse_archive(ARCHIVE)
     keep = {r.area_code for r in panel.rows} | set(f.COMPOSITES)
-    last = panel.last_year
+    # La dernière année DE CHAQUE PRODUIT (R163 : 2024 pour la fibre de coton et les huiles).
+    last: dict[str, int] = {}
+    for r in panel.rows:
+        last[r.crop] = max(last.get(r.crop, r.year), r.year)
     with zipfile.ZipFile(ARCHIVE) as z:
         data, _ = f._members(z)
         by: dict[str, dict[int, float]] = {}
         with z.open(data) as raw:
             for line in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")):
                 crop = f._ITEMS.get(line["Item"])
-                if crop and line["Element"] == f.ELEMENT and line["Year"] == str(last) and line["Value"].strip():
+                if crop and line["Element"] == f.ELEMENT and line["Year"] == str(last[crop]) and line["Value"].strip():
                     code = int(line["Area Code"])
                     if code < f.AGGREGATES_FROM and code not in f.COMPOSITES:
                         by.setdefault(crop, {})[code] = float(line["Value"])

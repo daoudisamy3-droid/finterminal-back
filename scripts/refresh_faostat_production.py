@@ -1,4 +1,4 @@
-"""Charge le panel FAOSTAT de production des huit cultures en base (R154, lot P22).
+"""Charge le panel FAOSTAT de production des quinze produits en base (R154, R163, lot P22).
 
 Quatrième étape du job quotidien `bis` (`app/services/scheduled_refresh.py`),
 lançable à la main :
@@ -11,7 +11,8 @@ lançable à la main :
 changé.** L'archive pèse 34,5 Mo (2026-12-31) et la FAO la republie quelques
 fois par an (`DateUpdate` du catalogue de la FAO : 2026-12-31 ; R108 l'avait
 lue en novembre à 33,9 Mo). Son `ETag` est gardé en base : inchangé, seul le
-`checked_on` avance, et c'est lui que `/health` lit.
+`checked_on` avance, et c'est lui que `/health` lit. Exception : un panel
+stocké sous une autre liste de produits que `fs.PANEL` se recharge (R163).
 
 **Le panel est remplacé en entier, en une transaction** : le classement des dix
 premiers pays change avec la dernière année du fichier, donc un pays peut
@@ -52,9 +53,9 @@ EXIT_FAILED = 1
 EXIT_USAGE = 2
 EXIT_NO_DATABASE = 3
 
-#: 5 533 lignes mesurées le 2027-01-02 (R153) ; au-dessous de 5 000, le panel
-#: est tenu pour tronqué.
-MIN_PANEL_ROWS = 5000
+#: 10 218 lignes sur quinze produits, mesurées le 2027-01-02 (R163 ; 5 533 sur
+#: les huit de R153) ; au-dessous de 9 000, le panel est tenu pour tronqué.
+MIN_PANEL_ROWS = 9000
 _BATCH = 1000
 
 Head = Callable[[], Awaitable["fs.Head | Exception"]]
@@ -89,11 +90,12 @@ async def fetch_from_faostat(dest: Path) -> int | Exception:
         await client.close()
 
 
-async def _stored(session_factory: Any) -> tuple[FaostatProductionFile | None, int]:
+async def _stored(session_factory: Any) -> tuple[FaostatProductionFile | None, int, set[str]]:
     async with session_factory() as session:
         row = await session.get(FaostatProductionFile, fs.DATASET)
         n = (await session.execute(select(func.count()).select_from(FaostatProduction))).scalar_one()
-        return row, n
+        crops = set((await session.execute(select(FaostatProduction.crop).distinct())).scalars())
+        return row, n, crops
 
 
 async def _touch(session_factory: Any, today: date) -> None:
@@ -158,11 +160,14 @@ async def run(
         return EXIT_FAILED
     if session_factory is not None and not dry_run and not force:
         try:
-            stored, n = await _stored(session_factory)
+            stored, n, crops = await _stored(session_factory)
         except Exception as exc:  # noqa: BLE001
             logger.error("base indisponible ou schéma absent : %s", type(exc).__name__)
             return EXIT_NO_DATABASE
-        if stored is not None and n and h.etag is not None and stored.etag == h.etag:
+        # Un panel chargé sous une autre liste de produits (les huit de R154 avant
+        # R163) se recharge même à ETag égal : sinon les produits ajoutés
+        # attendraient la prochaine republication de la FAO, des mois.
+        if stored is not None and n and h.etag is not None and stored.etag == h.etag and crops == set(fs.PANEL):
             await _touch(session_factory, today)
             _write(f"FAOSTAT {today.isoformat()} | archive inchangée (ETag identique, "
                    f"Last-Modified {h.last_modified}), {n} lignes gardées, années {stored.first_year}-{stored.last_year}")

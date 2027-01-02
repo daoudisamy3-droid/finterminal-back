@@ -1,0 +1,1423 @@
+{
+ "mesure_le": "2027-01-02",
+ "lignes_lues": 4288090,
+ "secondes_lecture_flux": 27.5,
+ "annees": [
+  1961,
+  2025,
+  65
+ ],
+ "points_du_panel_quinze": 10218,
+ "badges_resolus": {
+  "orge": "Barley",
+  "coton": "Cotton lint, ginned",
+  "huile_de_soja": "Soya bean oil",
+  "huile_de_colza": "Rapeseed or canola oil, crude",
+  "boeuf": "Meat of cattle with the bone, fresh or chilled",
+  "porc": "Meat of pig with the bone, fresh or chilled",
+  "volaille": "Meat of chickens, fresh or chilled"
+ },
+ "badges_absents": [],
+ "noms_voisins_releves": {
+  "Barley": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Beer of barley, malted": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Cattle": {
+   "Stocks": [
+    "An"
+   ]
+  },
+  "Cattle and Buffaloes": {
+   "Stocks": [
+    "An"
+   ]
+  },
+  "Cattle fat, unrendered": {
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Chickens": {
+   "Stocks": [
+    "1000 An"
+   ]
+  },
+  "Cocoa beans": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Coffee, green": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Cotton lint, ginned": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Cotton seed": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Cottonseed oil": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Edible offal of cattle, fresh, chilled or frozen": {
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Edible offal of pigs, fresh, chilled or frozen": {
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Fat of pigs": {
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Grapes": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Maize (corn)": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Meat of cattle with the bone, fresh or chilled": {
+   "Yield/Carcass Weight": [
+    "kg/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Meat of chickens, fresh or chilled": {
+   "Yield/Carcass Weight": [
+    "g/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "1000 An"
+   ]
+  },
+  "Meat of pig with the bone, fresh or chilled": {
+   "Yield/Carcass Weight": [
+    "kg/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Meat of pigeons and other birds n.e.c., fresh, chilled or frozen": {
+   "Yield/Carcass Weight": [
+    "g/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "1000 An"
+   ]
+  },
+  "Meat, Poultry": {
+   "Yield/Carcass Weight": [
+    "g/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "1000 An"
+   ]
+  },
+  "Oil palm fruit": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Pig fat, rendered": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Pigeon peas, dry": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Pomelos and grapefruits": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Poultry Birds": {
+   "Stocks": [
+    "1000 An"
+   ]
+  },
+  "Rape or colza seed": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Rapeseed or canola oil, crude": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Raw hides and skins of cattle": {
+   "Yield/Carcass Weight": [
+    "kg/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Producing Animals/Slaughtered": [
+    "An"
+   ]
+  },
+  "Raw milk of cattle": {
+   "Yield/Carcass Weight": [
+    "kg/An"
+   ],
+   "Production": [
+    "t"
+   ],
+   "Milk Animals": [
+    "An"
+   ]
+  },
+  "Rice": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Seed cotton, unginned": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Soya bean oil": {
+   "Production": [
+    "t"
+   ]
+  },
+  "Soya beans": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Sugar cane": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  },
+  "Swine / pigs": {
+   "Stocks": [
+    "An"
+   ]
+  },
+  "Wheat": {
+   "Area harvested": [
+    "ha"
+   ],
+   "Yield": [
+    "kg/ha"
+   ],
+   "Production": [
+    "t"
+   ]
+  }
+ },
+ "volaille_part_du_poulet_monde_derniere_annee": 0.8827,
+ "produits": {
+  "riz": {
+   "nom_faostat": "Rice",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 715,
+   "valeurs_vides_dans_l_archive": 132,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 10
+   },
+   "classement": [
+    [
+     "India",
+     228141764,
+     "A"
+    ],
+    [
+     "China, mainland",
+     209040000,
+     "A"
+    ],
+    [
+     "Bangladesh",
+     62089947,
+     "A"
+    ],
+    [
+     "Indonesia",
+     60206844,
+     "A"
+    ],
+    [
+     "Viet Nam",
+     43351141,
+     "A"
+    ],
+    [
+     "Thailand",
+     35006697,
+     "A"
+    ],
+    [
+     "Myanmar",
+     26996975,
+     "A"
+    ],
+    [
+     "Philippines",
+     19670000,
+     "A"
+    ],
+    [
+     "Cambodia",
+     15091420,
+     "A"
+    ],
+    [
+     "Pakistan",
+     14996592,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 845724316,
+   "octets_servis_seul": 19159
+  },
+  "ble": {
+   "nom_faostat": "Wheat",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 653,
+   "valeurs_vides_dans_l_archive": 20,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 10
+   },
+   "classement": [
+    [
+     "China, mainland",
+     140070000,
+     "A"
+    ],
+    [
+     "India",
+     117944513,
+     "A"
+    ],
+    [
+     "Russian Federation",
+     91069993,
+     "A"
+    ],
+    [
+     "United States of America",
+     54010250,
+     "A"
+    ],
+    [
+     "Canada",
+     39954807,
+     "A"
+    ],
+    [
+     "Australia",
+     35985000,
+     "A"
+    ],
+    [
+     "France",
+     34263790,
+     "A"
+    ],
+    [
+     "Pakistan",
+     28389053,
+     "A"
+    ],
+    [
+     "Argentina",
+     27886449,
+     "A"
+    ],
+    [
+     "Ukraine",
+     23343890,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 844618070,
+   "octets_servis_seul": 17801
+  },
+  "mais": {
+   "nom_faostat": "Maize (corn)",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 684,
+   "valeurs_vides_dans_l_archive": 126,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 9,
+    "I": 1
+   },
+   "classement": [
+    [
+     "United States of America",
+     432341860,
+     "A"
+    ],
+    [
+     "China, mainland",
+     301240000,
+     "A"
+    ],
+    [
+     "Brazil",
+     141209998,
+     "A"
+    ],
+    [
+     "Argentina",
+     51690950,
+     "A"
+    ],
+    [
+     "India",
+     49109471,
+     "A"
+    ],
+    [
+     "Ukraine",
+     30881030,
+     "A"
+    ],
+    [
+     "Mexico",
+     24417384,
+     "A"
+    ],
+    [
+     "Nigeria",
+     19742914,
+     "I"
+    ],
+    [
+     "South Africa",
+     16650000,
+     "A"
+    ],
+    [
+     "Indonesia",
+     16159166,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 1339242764,
+   "octets_servis_seul": 18400
+  },
+  "soja": {
+   "nom_faostat": "Soya beans",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 653,
+   "valeurs_vides_dans_l_archive": 456,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 10
+   },
+   "classement": [
+    [
+     "Brazil",
+     165259014,
+     "A"
+    ],
+    [
+     "United States of America",
+     115988770,
+     "A"
+    ],
+    [
+     "Argentina",
+     51107836,
+     "A"
+    ],
+    [
+     "China, mainland",
+     20910000,
+     "A"
+    ],
+    [
+     "India",
+     12596466,
+     "A"
+    ],
+    [
+     "Paraguay",
+     10048046,
+     "A"
+    ],
+    [
+     "Russian Federation",
+     9032655,
+     "A"
+    ],
+    [
+     "Canada",
+     6917651,
+     "A"
+    ],
+    [
+     "Ukraine",
+     4981640,
+     "A"
+    ],
+    [
+     "Bolivia (Plurinational State of)",
+     3766842,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 417414806,
+   "octets_servis_seul": 17218
+  },
+  "cafe": {
+   "nom_faostat": "Coffee, green",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 683,
+   "valeurs_vides_dans_l_archive": 218,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 7,
+    "X": 1,
+    "I": 2
+   },
+   "classement": [
+    [
+     "Brazil",
+     3484354,
+     "A"
+    ],
+    [
+     "Viet Nam",
+     2116150,
+     "A"
+    ],
+    [
+     "Indonesia",
+     826407,
+     "A"
+    ],
+    [
+     "Colombia",
+     820665,
+     "A"
+    ],
+    [
+     "Ethiopia",
+     693600,
+     "X"
+    ],
+    [
+     "Uganda",
+     489000,
+     "I"
+    ],
+    [
+     "India",
+     403000,
+     "A"
+    ],
+    [
+     "Peru",
+     371192,
+     "A"
+    ],
+    [
+     "Honduras",
+     361627,
+     "A"
+    ],
+    [
+     "Central African Republic",
+     310000,
+     "I"
+    ]
+   ],
+   "monde_derniere_valeur": 11872697,
+   "octets_servis_seul": 16985
+  },
+  "cacao": {
+   "nom_faostat": "Cocoa beans",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 715,
+   "valeurs_vides_dans_l_archive": 132,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 6,
+    "I": 4
+   },
+   "classement": [
+    [
+     "Côte d'Ivoire",
+     1840311,
+     "A"
+    ],
+    [
+     "Ghana",
+     622333,
+     "I"
+    ],
+    [
+     "Indonesia",
+     507542,
+     "A"
+    ],
+    [
+     "Ecuador",
+     501244,
+     "A"
+    ],
+    [
+     "Nigeria",
+     459030,
+     "I"
+    ],
+    [
+     "Brazil",
+     314364,
+     "A"
+    ],
+    [
+     "Cameroon",
+     304911,
+     "I"
+    ],
+    [
+     "Peru",
+     176278,
+     "A"
+    ],
+    [
+     "Dominican Republic",
+     85708,
+     "A"
+    ],
+    [
+     "Guinea",
+     78333,
+     "I"
+    ]
+   ],
+   "monde_derniere_valeur": 5378064,
+   "octets_servis_seul": 17417
+  },
+  "sucre": {
+   "nom_faostat": "Sugar cane",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 715,
+   "valeurs_vides_dans_l_archive": 301,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 9,
+    "X": 1
+   },
+   "classement": [
+    [
+     "Brazil",
+     766116665,
+     "A"
+    ],
+    [
+     "India",
+     454610974,
+     "A"
+    ],
+    [
+     "China, mainland",
+     105103200,
+     "A"
+    ],
+    [
+     "Thailand",
+     92042832,
+     "A"
+    ],
+    [
+     "Pakistan",
+     89450094,
+     "A"
+    ],
+    [
+     "Mexico",
+     54327784,
+     "A"
+    ],
+    [
+     "Indonesia",
+     38000000,
+     "X"
+    ],
+    [
+     "Colombia",
+     34115301,
+     "A"
+    ],
+    [
+     "United States of America",
+     32078960,
+     "A"
+    ],
+    [
+     "Australia",
+     28766626,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 1985581420,
+   "octets_servis_seul": 19357
+  },
+  "huile_de_palme": {
+   "nom_faostat": "Oil palm fruit",
+   "nouveau": false,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 715,
+   "valeurs_vides_dans_l_archive": 40,
+   "drapeaux_du_classement_derniere_annee": {
+    "I": 6,
+    "A": 4
+   },
+   "classement": [
+    [
+     "Indonesia",
+     247081301,
+     "I"
+    ],
+    [
+     "Malaysia",
+     96661048,
+     "I"
+    ],
+    [
+     "Thailand",
+     21139840,
+     "A"
+    ],
+    [
+     "Nigeria",
+     11127955,
+     "I"
+    ],
+    [
+     "Colombia",
+     8725241,
+     "A"
+    ],
+    [
+     "Guatemala",
+     4510442,
+     "I"
+    ],
+    [
+     "Brazil",
+     3294373,
+     "A"
+    ],
+    [
+     "Papua New Guinea",
+     3273333,
+     "I"
+    ],
+    [
+     "Ecuador",
+     3018975,
+     "A"
+    ],
+    [
+     "Ghana",
+     2956517,
+     "I"
+    ]
+   ],
+   "monde_derniere_valeur": 422471321,
+   "octets_servis_seul": 18132
+  },
+  "orge": {
+   "nom_faostat": "Barley",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 653,
+   "valeurs_vides_dans_l_archive": 173,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 10
+   },
+   "classement": [
+    [
+     "Russian Federation",
+     19666152,
+     "A"
+    ],
+    [
+     "Australia",
+     16626000,
+     "A"
+    ],
+    [
+     "France",
+     11726520,
+     "A"
+    ],
+    [
+     "Germany",
+     11336600,
+     "A"
+    ],
+    [
+     "Canada",
+     9725199,
+     "A"
+    ],
+    [
+     "Spain",
+     9221420,
+     "A"
+    ],
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     6366541,
+     "A"
+    ],
+    [
+     "Türkiye",
+     6000000,
+     "A"
+    ],
+    [
+     "Ukraine",
+     5196510,
+     "A"
+    ],
+    [
+     "Argentina",
+     4823506,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 151844515,
+   "octets_servis_seul": 17413
+  },
+  "coton": {
+   "nom_faostat": "Cotton lint, ginned",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2024,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2024,
+   "points": 673,
+   "valeurs_vides_dans_l_archive": 163,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 8,
+    "I": 2
+   },
+   "classement": [
+    [
+     "China, mainland",
+     6160000,
+     "A"
+    ],
+    [
+     "Brazil",
+     5199400,
+     "A"
+    ],
+    [
+     "India",
+     5053111,
+     "A"
+    ],
+    [
+     "United States of America",
+     3138060,
+     "A"
+    ],
+    [
+     "Pakistan",
+     1204998,
+     "A"
+    ],
+    [
+     "Australia",
+     1091900,
+     "A"
+    ],
+    [
+     "Uzbekistan",
+     1065079,
+     "I"
+    ],
+    [
+     "Türkiye",
+     829910,
+     "A"
+    ],
+    [
+     "Argentina",
+     411647,
+     "I"
+    ],
+    [
+     "Mali",
+     262566,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 27081239,
+   "octets_servis_seul": 17219
+  },
+  "huile_de_soja": {
+   "nom_faostat": "Soya bean oil",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2024,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2024,
+   "points": 673,
+   "valeurs_vides_dans_l_archive": 249,
+   "drapeaux_du_classement_derniere_annee": {
+    "X": 4,
+    "A": 6
+   },
+   "classement": [
+    [
+     "China, mainland",
+     18109300,
+     "X"
+    ],
+    [
+     "United States of America",
+     13143000,
+     "A"
+    ],
+    [
+     "Argentina",
+     8399084,
+     "A"
+    ],
+    [
+     "Brazil",
+     6780593,
+     "A"
+    ],
+    [
+     "India",
+     2093000,
+     "A"
+    ],
+    [
+     "Russian Federation",
+     1100552,
+     "A"
+    ],
+    [
+     "Mexico",
+     1077694,
+     "A"
+    ],
+    [
+     "Germany",
+     645400,
+     "X"
+    ],
+    [
+     "Spain",
+     597600,
+     "X"
+    ],
+    [
+     "Thailand",
+     571400,
+     "X"
+    ]
+   ],
+   "monde_derniere_valeur": 60984874,
+   "octets_servis_seul": 17068
+  },
+  "huile_de_colza": {
+   "nom_faostat": "Rapeseed or canola oil, crude",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2024,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2024,
+   "points": 634,
+   "valeurs_vides_dans_l_archive": 175,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 5,
+    "X": 5
+   },
+   "classement": [
+    [
+     "Canada",
+     4838324,
+     "A"
+    ],
+    [
+     "China, mainland",
+     4497400,
+     "X"
+    ],
+    [
+     "Germany",
+     4296400,
+     "X"
+    ],
+    [
+     "India",
+     4113000,
+     "A"
+    ],
+    [
+     "France",
+     1893700,
+     "X"
+    ],
+    [
+     "Poland",
+     1571700,
+     "X"
+    ],
+    [
+     "Russian Federation",
+     1287461,
+     "A"
+    ],
+    [
+     "Japan",
+     911699,
+     "A"
+    ],
+    [
+     "United States of America",
+     821000,
+     "A"
+    ],
+    [
+     "Belgium",
+     707200,
+     "X"
+    ]
+   ],
+   "monde_derniere_valeur": 31417583,
+   "octets_servis_seul": 16251
+  },
+  "boeuf": {
+   "nom_faostat": "Meat of cattle with the bone, fresh or chilled",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 684,
+   "valeurs_vides_dans_l_archive": 40,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 7,
+    "I": 2,
+    "E": 1
+   },
+   "classement": [
+    [
+     "United States of America",
+     11838716,
+     "A"
+    ],
+    [
+     "Brazil",
+     10805971,
+     "I"
+    ],
+    [
+     "China, mainland",
+     7211250,
+     "E"
+    ],
+    [
+     "Argentina",
+     3143544,
+     "A"
+    ],
+    [
+     "Australia",
+     2891038,
+     "A"
+    ],
+    [
+     "Mexico",
+     2312015,
+     "A"
+    ],
+    [
+     "Russian Federation",
+     1603716,
+     "A"
+    ],
+    [
+     "Pakistan",
+     1475000,
+     "A"
+    ],
+    [
+     "Türkiye",
+     1313007,
+     "A"
+    ],
+    [
+     "Canada",
+     1269287,
+     "I"
+    ]
+   ],
+   "monde_derniere_valeur": 70755737,
+   "octets_servis_seul": 17780
+  },
+  "porc": {
+   "nom_faostat": "Meat of pig with the bone, fresh or chilled",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 684,
+   "valeurs_vides_dans_l_archive": 42,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 7,
+    "I": 2,
+    "X": 1
+   },
+   "classement": [
+    [
+     "China, mainland",
+     59380000,
+     "A"
+    ],
+    [
+     "United States of America",
+     12516201,
+     "A"
+    ],
+    [
+     "Brazil",
+     5429276,
+     "I"
+    ],
+    [
+     "Spain",
+     5251810,
+     "A"
+    ],
+    [
+     "Russian Federation",
+     4880722,
+     "A"
+    ],
+    [
+     "Germany",
+     4337930,
+     "A"
+    ],
+    [
+     "Viet Nam",
+     3935000,
+     "X"
+    ],
+    [
+     "Canada",
+     2261794,
+     "I"
+    ],
+    [
+     "Mexico",
+     2119588,
+     "A"
+    ],
+    [
+     "France",
+     2101520,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 128697121,
+   "octets_servis_seul": 17879
+  },
+  "volaille": {
+   "nom_faostat": "Meat of chickens, fresh or chilled",
+   "nouveau": true,
+   "derniere_annee_du_produit": 2025,
+   "pays": 10,
+   "pays_distincts": 10,
+   "composite_present": false,
+   "monde_present": true,
+   "monde_premiere_annee": 1961,
+   "monde_derniere_annee": 2025,
+   "points": 684,
+   "valeurs_vides_dans_l_archive": 5,
+   "drapeaux_du_classement_derniere_annee": {
+    "A": 6,
+    "X": 1,
+    "I": 3
+   },
+   "classement": [
+    [
+     "United States of America",
+     21773000,
+     "A"
+    ],
+    [
+     "China, mainland",
+     16500000,
+     "X"
+    ],
+    [
+     "Brazil",
+     14403828,
+     "I"
+    ],
+    [
+     "India",
+     5589519,
+     "I"
+    ],
+    [
+     "Russian Federation",
+     5158408,
+     "A"
+    ],
+    [
+     "Indonesia",
+     4507973,
+     "A"
+    ],
+    [
+     "Mexico",
+     4166296,
+     "A"
+    ],
+    [
+     "Iran (Islamic Republic of)",
+     3185240,
+     "I"
+    ],
+    [
+     "Türkiye",
+     2797007,
+     "A"
+    ],
+    [
+     "Pakistan",
+     2583000,
+     "A"
+    ]
+   ],
+   "monde_derniere_valeur": 136587226,
+   "octets_servis_seul": 17667
+  }
+ },
+ "octets_servis_defaut_quinze": 250220,
+ "octets_servis_defaut_huit_d_avant": 136706,
+ "plafond_mcp": 204800,
+ "C1_sept_badges_resolus": true,
+ "C2_dix_pays_et_monde": true,
+ "C3_chaque_produit_sous_200_ko": true,
+ "C4_defaut_quinze_sous_200_ko": false,
+ "C5_sans_composite_dix_pays_distincts": true,
+ "consequence_C4": "sans crop : refus 422 nomme (cles et poids), fixe d'avance"
+}

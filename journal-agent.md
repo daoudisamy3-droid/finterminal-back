@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~11:00 Paris — pilote local (Opus) : R168, les 16 indices de la Banque mondiale servis, PR back #1623
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Lignes F : toutes attendent le 06/01 ou D312 (`macro_climate_oni` toujours `no_rows` au MCP). R85 demande Railway ; prise : R168, première `PRÊT` prenable (avant R166).
+- **Livré** : les trois outils Pink Sheet servent les 16 indices (`index_…`, registre à part : 71 prix et écran inchangés), les pondérations en bloc datées du 2 mai 2023 par la feuille ; aucun outil ni route de plus (174).
+- **Trouvé** : huit séries à 1 200 mois passaient sans refus à 313 820 octets servis (157 % du plafond). Borne neuve de 3 300 points servis : 4 séries complètes = 176 270 o passent, 5 = 220 179 o refusées en 422 nommé.
+- **Vérifié** : 19 tests neufs écrits avant le code ; 4 992 verts en local (seul rouge : le test starlette du poste) ; CI `#1623` verte. À relire au MCP après déploiement (`index_coverage.series_named == 16`).
+- **Au réveil suivant** : R166 puis R167 (Phase 0) ; les lignes F dès le 06/01 ; une ligne F pour montrer les indices à l'écran reste à écrire.
+
 ## 2027-01-02 ~12:10 Paris — pilote local (Sonnet) : R165, les indices de la Banque mondiale, PR back #1622
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` sans réponse, `#1516` déjà traité. Aucune ligne F prenable, R85 demande Railway, R119-3 une opération Railway ; prise : R165 (alternance : R164 était back, mais aucune F prête).

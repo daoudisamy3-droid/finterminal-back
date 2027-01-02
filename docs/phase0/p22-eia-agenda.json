@@ -1,0 +1,311 @@
+{
+  "lu_le": "2027-01-02",
+  "a1_servi": {
+    "lu_le": "2027-01-02",
+    "energy_gas_storage": {
+      "period_end": "2026-12-25",
+      "released_date": "2026-12-31",
+      "released_time_et": "10:30 a.m.",
+      "next_release_date": "2027-01-07",
+      "published_at": "2026-12-31T14:34:13Z",
+      "data_age_days": 8,
+      "release": {
+        "weekday": "thursday",
+        "time_et": "10:30",
+        "frequency": "weekly",
+        "source": "ir.eia.gov/ngs/ngs.html"
+      }
+    },
+    "energy_petroleum_status": {
+      "period_end": "2026-12-25",
+      "origin": "eia_api_v2",
+      "published_at": null,
+      "published_at_unavailable_reason": "api_v2_serves_no_release_time",
+      "data_age_days": 8,
+      "release": {
+        "weekday": "wednesday",
+        "time_et": "10:30",
+        "frequency": "weekly",
+        "source": "eia.gov/petroleum/supply/weekly"
+      },
+      "released_date": "absent du payload",
+      "next_release_date": "absent du payload"
+    },
+    "macro_calendar_90j": {
+      "source": "fred",
+      "fenetre": [
+        "2027-01-02",
+        "2027-04-02"
+      ],
+      "suivis": [
+        "CPI",
+        "PPI",
+        "EMPLOYMENT",
+        "GDP",
+        "PCE",
+        "RETAIL_SALES",
+        "JOLTS",
+        "JOBLESS_CLAIMS",
+        "INDUSTRIAL_PRODUCTION",
+        "CONSUMER_SENTIMENT",
+        "HOUSING_STARTS"
+      ],
+      "cles_rendues": {
+        "JOBLESS_CLAIMS": 13,
+        "CONSUMER_SENTIMENT": 3
+      },
+      "lignes_rendues": 16,
+      "truncated": false,
+      "fred_rows_read": 2507,
+      "eia_parmi_les_suivis": false
+    }
+  },
+  "pages": {
+    "gaz": {
+      "url": "https://ir.eia.gov/ngs/schedule.html",
+      "http": 200,
+      "sha256": "88545eb83e8bd9acf97d50bc42506c1a0f80de2b182d1b2bf676fd9c298c191d",
+      "titre": "Weekly Natural Gas Storage Report Schedule",
+      "lignes": [
+        {
+          "date": "2025-01-03",
+          "maj": false,
+          "jour": "Friday",
+          "heure": "10:30 a.m.",
+          "motif": "New Year's Day"
+        },
+        {
+          "date": "2025-01-08",
+          "maj": true,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "National Day of Mourning"
+        },
+        {
+          "date": "2025-06-18",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Juneteenth National Independence Day"
+        },
+        {
+          "date": "2025-11-14",
+          "maj": false,
+          "jour": "Friday",
+          "heure": "10:30 a.m.",
+          "motif": "Veterans Day"
+        },
+        {
+          "date": "2025-11-26",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Thanksgiving Day"
+        },
+        {
+          "date": "2025-12-29",
+          "maj": true,
+          "jour": "Monday",
+          "heure": "12:00 p.m.",
+          "motif": "Christmas Day"
+        },
+        {
+          "date": "2025-12-31",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "New Year's Day"
+        },
+        {
+          "date": "2026-11-13",
+          "maj": false,
+          "jour": "Friday",
+          "heure": "10:30 a.m.",
+          "motif": "Veterans Day"
+        },
+        {
+          "date": "2026-11-25",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Thanksgiving Day"
+        },
+        {
+          "date": "2026-12-23",
+          "maj": true,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Christmas Eve and Christmas Day"
+        },
+        {
+          "date": "2027-11-10",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Veterans Day"
+        },
+        {
+          "date": "2027-11-24",
+          "maj": false,
+          "jour": "Wednesday",
+          "heure": "12:00 p.m.",
+          "motif": "Thanksgiving Day"
+        }
+      ]
+    },
+    "petrole": {
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "http_direct": 403,
+      "lue_via": "web.archive.org/web/2026id_/ (copie du 2026-12-19)",
+      "sha256_copie": "a24acb74780b88384340e529622b8453c27da7eb120c2db59b23ca63c4921ac1",
+      "titre": "Weekly Petroleum Status Report Schedule",
+      "lignes": [
+        {
+          "semaine_au": "2026-01-16",
+          "date": "2026-01-22",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Martin Luther King Jr. Day"
+        },
+        {
+          "semaine_au": "2026-02-13",
+          "date": "2026-02-19",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "President's Day"
+        },
+        {
+          "semaine_au": "2026-05-22",
+          "date": "2026-05-28",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Memorial Day"
+        },
+        {
+          "semaine_au": "2026-09-04",
+          "date": "2026-09-10",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Labor Day"
+        },
+        {
+          "semaine_au": "2026-10-09",
+          "date": "2026-10-15",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Columbus Day"
+        },
+        {
+          "semaine_au": "2026-11-06",
+          "date": "2026-11-12",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Veterans Day"
+        },
+        {
+          "semaine_au": "2027-01-15",
+          "date": "2027-01-21",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Martin Luther King Jr. Day"
+        },
+        {
+          "semaine_au": "2027-02-12",
+          "date": "2027-02-18",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "President's Day"
+        },
+        {
+          "semaine_au": "2027-05-28",
+          "date": "2027-06-03",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Memorial Day"
+        },
+        {
+          "semaine_au": "2027-07-02",
+          "date": "2027-07-08",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Independence Day"
+        },
+        {
+          "semaine_au": "2027-09-03",
+          "date": "2027-09-09",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Labor Day"
+        },
+        {
+          "semaine_au": "2027-10-08",
+          "date": "2027-10-14",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Columbus Day"
+        },
+        {
+          "semaine_au": "2028-01-14",
+          "date": "2028-01-20",
+          "jour": "Thursday",
+          "heure": "12:00 p.m.",
+          "motif": "Martin Luther King Jr. Day"
+        }
+      ]
+    }
+  },
+  "a3_gaz": {
+    "publiees": 12,
+    "predites_par_la_regle": 10,
+    "retrouvees": [
+      "2025-01-03",
+      "2025-06-18",
+      "2025-11-14",
+      "2025-11-26",
+      "2025-12-31",
+      "2026-11-13",
+      "2026-11-25",
+      "2027-11-10",
+      "2027-11-24"
+    ],
+    "inventees_par_la_regle": [
+      "2025-12-24"
+    ],
+    "non_prevues_par_la_regle": [
+      "2025-01-08",
+      "2025-12-29",
+      "2026-12-23"
+    ],
+    "note": "regle : jeudi 10h30 ET ; ferie le jeudi -> mercredi ; ferie mardi ou mercredi -> vendredi ; fenetre 2025-2027"
+  },
+  "a3_petrole": {
+    "publiees": 12,
+    "predites_par_la_regle": 12,
+    "retrouvees": [
+      "2026-01-22",
+      "2026-02-19",
+      "2026-05-28",
+      "2026-09-10",
+      "2026-10-15",
+      "2026-11-12",
+      "2027-01-21",
+      "2027-02-18",
+      "2027-06-03",
+      "2027-07-08",
+      "2027-09-09",
+      "2027-10-14"
+    ],
+    "inventees_par_la_regle": [],
+    "non_prevues_par_la_regle": [],
+    "note": "regle : mercredi 10h30 ET ; ferie lundi a mercredi -> jeudi ; fenetre 2026-2027"
+  },
+  "a4_horizon": {
+    "gaz_derniere_exception": "2027-11-24",
+    "gaz_lignes_mises_a_jour": [
+      "2025-01-08",
+      "2025-12-29",
+      "2026-12-23"
+    ],
+    "petrole_derniere_exception": "2028-01-20"
+  }
+}

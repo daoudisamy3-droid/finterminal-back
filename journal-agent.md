@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~13:00 Paris — pilote local (Opus) : R170, les stocks de gaz européens servis, PR back #1628
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1627 fusionnée), `#1626`, `#1586`, `#1516` sans réponse neuve. Aucune ligne F prenable (06/01, R119-3) ; R85 demande Railway ; prise : R170.
+- **Livré** : `macro_eurostat` sert `gas_storage` (Eurostat `nrg_stk_gasm`, fin de mois, Mm³) dans la chaîne existante de R130 : aucun outil, route, table, job ni module de plus (174).
+- **Mesuré** (C1-C5 avant lecture, tous passent) : 40 zones, 22 pays UE avec stock, 5 à 0 publié (dont IE, inconnu de la Phase 0 ; SI arrêtée en 2022-12) ; 8 Ko sans `geo`, 156 Ko pour dix zones. Licence lue sur la page Eurostat : le point ouvert de R167 est tranché. Piège : la Grèce est `EL`.
+- **Ajouté** : F205 (l'écran), après le premier passage du job suivant le déploiement.
+- **Au réveil suivant** : #1628 à fusionner si verte ; relire `macro_eurostat(gas_storage)` après 10:30 UTC (FR 2026-11 = 7 368,445).
+
 ## 2027-01-02 ~12:00 Paris — pilote local (Opus) : R169, la date du prochain rapport pétrole, PR back #1625
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (#1624 fusionnée), `#1586` et `#1516` sans réponse neuve. Dernière livrée : back (R166) ; aucune ligne F prenable (06/01, R119-3, D312) ; R85 demande Railway ; prise : R169.

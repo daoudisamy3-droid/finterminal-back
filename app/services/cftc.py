@@ -62,7 +62,7 @@ COT_CACHE_VERSION = "v1"
 # Profondeur lue : 3 ans de fenêtre de percentile, plus une marge de 60 jours
 # pour que la fenêtre soit pleine même quand le dernier rapport a une semaine.
 HISTORY_DAYS = cot.PERCENTILE_WINDOW_DAYS + 60
-# 9 contrats × ~165 rapports : sous 5 000 lignes par requête.
+# 17 contrats Disaggregated × ~165 rapports (R161) : 2 800 lignes, sous 5 000.
 _ROW_LIMIT = 5000
 
 

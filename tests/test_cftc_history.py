@@ -46,7 +46,10 @@ def test_the_history_shares_the_positioning_request_and_cache() -> None:
     cache = MemoryCache()
     replay = SocrataReplay()
     client = make_client(replay, cache=cache)
-    run(client.get_positioning(["CL", "NG", "GC", "SI", "HG"], today=TODAY))
+    # tous les contrats du rapport Disaggregated (17 depuis R161), pas une liste tapée
+    run(client.get_positioning(
+        [c.key for c in cot.CONTRACTS if c.report == cot.REPORT_DISAGGREGATED], today=TODAY
+    ))
     assert len(replay.requests) == 1
     hist = run(client.get_history("GC", today=TODAY))
     assert len(replay.requests) == 1  # aucun appel de plus

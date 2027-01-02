@@ -91,6 +91,22 @@ CONTRACTS: tuple[Contract, ...] = (
     Contract("GC", "088691", REPORT_DISAGGREGATED, "Or (COMEX)", "GC=F"),
     Contract("SI", "084691", REPORT_DISAGGREGATED, "Argent (COMEX)", "SI=F"),
     Contract("HG", "085692", REPORT_DISAGGREGATED, "Cuivre (COMEX)", "HG=F"),
+    # R161 : douze contrats du même jeu `72hh-3qpy`, codes et noms relus dans le
+    # dernier rapport (2026-12-28), 158 rapports chacun sur trois ans
+    # (`docs/phase0/p22-cftc.md`). Cacao et coton : `yahoo_symbol` n'est qu'un
+    # repère, Yahoo ne sert aucun historique continu pour eux (R159).
+    Contract("ZW", "001602", REPORT_DISAGGREGATED, "Blé tendre SRW (CBOT)", "ZW=F"),
+    Contract("KE", "001612", REPORT_DISAGGREGATED, "Blé dur d'hiver HRW (CBOT)", "KE=F"),
+    Contract("ZC", "002602", REPORT_DISAGGREGATED, "Maïs (CBOT)", "ZC=F"),
+    Contract("ZS", "005602", REPORT_DISAGGREGATED, "Soja (CBOT)", "ZS=F"),
+    Contract("SB", "080732", REPORT_DISAGGREGATED, "Sucre n° 11 (ICE US)", "SB=F"),
+    Contract("KC", "083731", REPORT_DISAGGREGATED, "Café C (ICE US)", "KC=F"),
+    Contract("CC", "073732", REPORT_DISAGGREGATED, "Cacao (ICE US)", "CC=F"),
+    Contract("CT", "033661", REPORT_DISAGGREGATED, "Coton n° 2 (ICE US)", "CT=F"),
+    Contract("LE", "057642", REPORT_DISAGGREGATED, "Bovins à viande (CME)", "LE=F"),
+    Contract("GF", "061641", REPORT_DISAGGREGATED, "Bovins d'engraissement (CME)", "GF=F"),
+    Contract("PL", "076651", REPORT_DISAGGREGATED, "Platine (NYMEX)", "PL=F"),
+    Contract("PA", "075651", REPORT_DISAGGREGATED, "Palladium (NYMEX)", "PA=F"),
 )
 CONTRACT_KEYS: tuple[str, ...] = tuple(c.key for c in CONTRACTS)
 

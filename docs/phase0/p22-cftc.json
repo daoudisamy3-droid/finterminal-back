@@ -1,0 +1,328 @@
+{
+  "source": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+  "dernier_rapport_du_jeu": "2026-12-28",
+  "lu_le": "2027-01-02",
+  "deja_servis": [
+    "ES",
+    "NQ",
+    "ZN",
+    "6E",
+    "CL",
+    "NG",
+    "GC",
+    "SI",
+    "HG"
+  ],
+  "hors_liste": [
+    {
+      "code": "007601",
+      "nom": "SOYBEAN OIL",
+      "raison": "huile de soja : R163 (FAOSTAT) la nomme, pas ce lot"
+    },
+    {
+      "code": "026603",
+      "nom": "SOYBEAN MEAL",
+      "raison": "tourteau de soja : aucune case du catalogue"
+    },
+    {
+      "code": "054642",
+      "nom": "LEAN HOGS",
+      "raison": "porc : aucune case CFTC au catalogue"
+    },
+    {
+      "code": "001626",
+      "nom": "WHEAT-HRSpring",
+      "raison": "MIAX, 68 537 contrats : pas de symbole Yahoo, hors liste"
+    }
+  ],
+  "contrats": [
+    {
+      "cle": "ZW",
+      "code": "001602",
+      "matiere": "ble tendre (Chicago)",
+      "yahoo": "ZW=F",
+      "nom_cftc": "WHEAT-SRW - CHICAGO BOARD OF TRADE",
+      "unites": "(CONTRACTS OF 5,000 BUSHELS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 555824,
+      "net_gerants_dernier": -78995,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "KE",
+      "code": "001612",
+      "matiere": "ble dur d'hiver (Kansas)",
+      "yahoo": "KE=F",
+      "nom_cftc": "WHEAT-HRW - CHICAGO BOARD OF TRADE",
+      "unites": "(CONTRACTS OF 5,000 BUSHELS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 298057,
+      "net_gerants_dernier": -49401,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "ZC",
+      "code": "002602",
+      "matiere": "mais",
+      "yahoo": "ZC=F",
+      "nom_cftc": "CORN - CHICAGO BOARD OF TRADE",
+      "unites": "(CONTRACTS OF 5,000 BUSHELS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 1856045,
+      "net_gerants_dernier": -249304,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "ZS",
+      "code": "005602",
+      "matiere": "soja",
+      "yahoo": "ZS=F",
+      "nom_cftc": "SOYBEANS - CHICAGO BOARD OF TRADE",
+      "unites": "(CONTRACTS OF 5,000 BUSHELS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 907287,
+      "net_gerants_dernier": 108365,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "SB",
+      "code": "080732",
+      "matiere": "sucre",
+      "yahoo": "SB=F",
+      "nom_cftc": "SUGAR NO. 11 - ICE FUTURES U.S.",
+      "unites": "(CONTRACTS OF 112,000 POUNDS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 1101819,
+      "net_gerants_dernier": 116659,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "KC",
+      "code": "083731",
+      "matiere": "cafe",
+      "yahoo": "KC=F",
+      "nom_cftc": "COFFEE C - ICE FUTURES U.S.",
+      "unites": "(CONTRACTS OF 37,500 POUNDS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 139288,
+      "net_gerants_dernier": 6610,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "CC",
+      "code": "073732",
+      "matiere": "cacao",
+      "yahoo": "CC=F",
+      "nom_cftc": "COCOA - ICE FUTURES U.S.",
+      "unites": "(CONTRACTS OF 10 METRIC TONS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 175220,
+      "net_gerants_dernier": -9393,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "CT",
+      "code": "033661",
+      "matiere": "coton",
+      "yahoo": "CT=F",
+      "nom_cftc": "COTTON NO. 2 - ICE FUTURES U.S.",
+      "unites": "(CONTRACTS OF 50,000 POUNDS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 360897,
+      "net_gerants_dernier": 82709,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "LE",
+      "code": "057642",
+      "matiere": "bovins a viande",
+      "yahoo": "LE=F",
+      "nom_cftc": "LIVE CATTLE - CHICAGO MERCANTILE EXCHANGE",
+      "unites": "(CONTRACTS OF 40,000 POUNDS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 291660,
+      "net_gerants_dernier": 34344,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "GF",
+      "code": "061641",
+      "matiere": "bovins d'engraissement",
+      "yahoo": "GF=F",
+      "nom_cftc": "FEEDER CATTLE - CHICAGO MERCANTILE EXCHANGE",
+      "unites": "(CONTRACTS OF 50,000 POUNDS)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 53355,
+      "net_gerants_dernier": 7392,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "PL",
+      "code": "076651",
+      "matiere": "platine",
+      "yahoo": "PL=F",
+      "nom_cftc": "PLATINUM - NEW YORK MERCANTILE EXCHANGE",
+      "unites": "(CONTRACTS OF 50 TROY OUNCES)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 86805,
+      "net_gerants_dernier": -9282,
+      "verdict": "servable, trous"
+    },
+    {
+      "cle": "PA",
+      "code": "075651",
+      "matiere": "palladium",
+      "yahoo": "PA=F",
+      "nom_cftc": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE",
+      "unites": "(CONTRACTS OF 100 TROY OUNCES)",
+      "premier_rapport": "2023-10-31",
+      "dernier_rapport": "2026-12-28",
+      "rapports_fenetre_3_ans": 158,
+      "rapports_lus": 167,
+      "trous": [
+        "2026-12-14 -> 2026-12-16"
+      ],
+      "c1_code_et_nom": true,
+      "c5_champs": {
+        "m_money_positions_long_all": true,
+        "m_money_positions_short_all": true,
+        "open_interest_all": true
+      },
+      "open_interest": 29120,
+      "net_gerants_dernier": -16573,
+      "verdict": "servable, trous"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """R163 (P22-13) : FAOSTAT elargi — orge, coton, huiles de soja et de colza, elevage.
 
     python -m scripts.measure_r163_faostat_elargi            # mesure, sans reseau
-    python -m scripts.measure_r163_faostat_elargi --freeze   # ecrit docs/phase0/r163-faostat-elargi.json
+    python -m scripts.measure_r163_faostat_elargi --freeze   # ecrit docs/phase0/r163-faostat-elargi{,-panel}.json
 
 Meme archive que R153/R154 (`mesures/faostat/…Normalized.zip`, telechargee par
 `python -m scripts.measure_p22_faostat --fetch`) : aucune source neuve.
@@ -45,6 +45,18 @@ CRITERES (fixes avant la mesure) :
 
 Sortie 0 si C1, C2, C3 et C5 tiennent (C4 decide du defaut, il ne fait pas
 echouer), 1 sinon, 3 si l'archive est absente.
+
+CORRECTION DE LA REGLE, faite APRES la premiere mesure et ecrite ici : la
+regle de R154 classe sur la derniere annee DU FICHIER (2025). Les trois
+produits transformes (fibre de coton egrenee, huile de soja, huile de colza)
+s'arretent en 2024 : aucun pays n'a de valeur 2025, donc zero pays classe (C2
+faux), et `parse_archive` aurait leve `FaostatFormatError` sur tout le panel, le
+job entier en echec. Le classement se fait desormais sur la derniere annee DU
+PRODUIT (la plus recente ou il a une valeur non vide, toutes zones), ce que la
+route faisait deja (`_crop_block` : `max(r.year for r in rows)`). Pour les huit
+cultures de R154, cette annee est 2025 : leur panel ne change pas (compare au
+gel de R153 par `tests/test_faostat_production.py`). La premiere sortie, avec
+la regle litterale, est gardee hors depot.
 """
 
 from __future__ import annotations
@@ -62,6 +74,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 ZIP = ROOT / "mesures" / "faostat" / "Production_Crops_Livestock_E_All_Data_Normalized.zip"
 FREEZE = ROOT / "docs" / "phase0" / "r163-faostat-elargi.json"
+PANEL_FREEZE = ROOT / "docs" / "phase0" / "r163-faostat-elargi-panel.json"
 PLAFOND_MCP = 200 * 1024
 TOP = 10
 WORLD_CODE = 5000
@@ -145,9 +158,14 @@ def resoudre(lu: dict) -> dict[str, str | None]:
     return sortie
 
 
+def derniere_annee(lu: dict, nom: str) -> int:
+    """La derniere annee du PRODUIT : la plus recente ou il a une valeur, toutes zones."""
+    return max(an for pts in lu["series"][nom].values() for an in pts)
+
+
 def lignes_panel(lu: dict, cle: str, nom: str) -> list[SimpleNamespace]:
-    """La regle de R154, appliquee a un nom : dix pays de la derniere annee, plus le monde."""
-    derniere = lu["annees"][-1]
+    """La regle de R154, sur la derniere annee du produit : dix pays, plus le monde."""
+    derniere = derniere_annee(lu, nom)
     s = lu["series"][nom]
     pays = sorted((c for c, pts in s.items()
                    if c < AGREGATS_A_PARTIR_DE and c not in COMPOSITES and derniere in pts),
@@ -190,9 +208,9 @@ def measure() -> int:
 
     lu = read()
     noms = resoudre(lu)
-    derniere = lu["annees"][-1]
     blocs: dict[str, dict] = {}
     par_produit: dict[str, dict] = {}
+    panel_nouveaux: dict[str, dict[str, list]] = {}
     for cle, nom in noms.items():
         if nom is None:
             continue
@@ -212,6 +230,7 @@ def measure() -> int:
             if neuve:
                 del route.fs.PANEL[cle]
         blocs[cle] = bloc
+        derniere = derniere_annee(lu, nom)
         drapeaux_derniere: dict[str, int] = {}
         for c in pays:
             f = lu["series"][nom][c][derniere][1]
@@ -219,6 +238,7 @@ def measure() -> int:
         par_produit[cle] = {
             "nom_faostat": nom,
             "nouveau": cle in NOUVEAUX,
+            "derniere_annee_du_produit": derniere,
             "pays": len(pays), "pays_distincts": len(set(pays)),
             "composite_present": any(c in COMPOSITES for c in codes),
             "monde_present": WORLD_CODE in codes,
@@ -231,6 +251,10 @@ def measure() -> int:
             "monde_derniere_valeur": round(monde[derniere][0]) if derniere in monde else None,
             "octets_servis_seul": compact(servi({cle: bloc})),
         }
+        if cle in NOUVEAUX:
+            panel_nouveaux[cle] = {}
+            for r in rows:
+                panel_nouveaux[cle].setdefault(r.area, []).append([r.year, round(r.tonnes, 1), r.flag])
     octets_defaut = compact(servi(blocs))
     octets_anciens = compact(servi({k: v for k, v in blocs.items() if k in ANCIENS}))
     nouveaux = {k: v for k, v in par_produit.items() if v["nouveau"]}
@@ -241,10 +265,12 @@ def measure() -> int:
     c5 = all(not v["composite_present"] and v["pays_distincts"] == v["pays"] for v in nouveaux.values())
     poultry = lu["series"].get("Meat, Poultry", {}).get(WORLD_CODE, {})
     poulet = lu["series"].get(noms["volaille"] or "", {}).get(WORLD_CODE, {})
+    derniere = lu["annees"][-1]
     sortie = {
         "mesure_le": date.today().isoformat(),
         "lignes_lues": lu["lignes"], "secondes_lecture_flux": lu["secondes"],
         "annees": [lu["annees"][0], derniere, len(lu["annees"])],
+        "points_du_panel_quinze": sum(v["points"] for v in par_produit.values()),
         "badges_resolus": {k: noms[k] for k in NOUVEAUX},
         "badges_absents": [k for k in NOUVEAUX if noms[k] is None],
         "noms_voisins_releves": {n: {e: sorted(u) for e, u in els.items()}
@@ -264,7 +290,10 @@ def measure() -> int:
     }
     sys.stdout.write(json.dumps(sortie, ensure_ascii=True, indent=1) + "\n")
     if "--freeze" in sys.argv:
+        # La mesure lisible, puis le panel des sept (compact) que les tests de R154 rejouent.
         FREEZE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        PANEL_FREEZE.write_text(json.dumps(panel_nouveaux, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                encoding="utf-8")
     return 0 if (c1 and c2 and c3 and c5) else 1
 
 

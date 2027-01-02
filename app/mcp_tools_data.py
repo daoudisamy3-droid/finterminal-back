@@ -4910,25 +4910,31 @@ def register_discovery(server: FastMCP) -> None:
             params["as_of"] = as_of
         return await relay_get("/api/v1/macro/commodities/fao-food-prices", params=params)
 
-    # --- FAOSTAT, production des huit cultures (R154, lot P22) ---------------
+    # --- FAOSTAT, production des quinze produits (R154, R163, lot P22) -------
 
     @server.tool()
     async def commodities_faostat_production(
-        crop: Annotated[str | None, Field(max_length=80)] = None,
+        crop: Annotated[str | None, Field(max_length=160)] = None,
         since: Annotated[int | None, Field(ge=1961, le=2100)] = None,
     ) -> dict[str, Any]:
-        """Production agricole mondiale FAOSTAT des huit cultures des badges : dix premiers pays et monde, depuis 1961, drapeau par valeur. Sans verdict.
+        """Production agricole mondiale FAOSTAT de quinze produits des badges (cultures, huiles, coton, viandes) : dix premiers pays et monde, depuis 1961, drapeau par valeur. Sans verdict.
 
         LECTURE SEULE, depuis notre base (quatrième étape du job quotidien
         `bis`), jamais à la requête. Tonnes, une valeur par an.
 
-        `crop` : clés séparées par des virgules parmi `riz`, `ble`, `mais`,
-        `soja`, `cafe`, `cacao`, `sucre` (canne), `huile_de_palme` (fruit) ;
-        défaut : toutes (5 533 points, ~120 Ko). `since` (année) raccourcit
-        les `points` `[année, tonnes, drapeau]`, jamais le classement.
+        `crop` OBLIGATOIRE, huit clés au plus, séparées par des virgules,
+        parmi `riz`, `ble`, `mais`, `soja`, `cafe`, `cacao`, `sucre` (canne),
+        `huile_de_palme` (fruit), `orge`, `coton` (fibre égrenée),
+        `huile_de_soja`, `huile_de_colza` (brute), `boeuf`, `porc`,
+        `volaille` (poulet) — viandes en poids de carcasse. Sans `crop` ou
+        au-delà de huit : 422 nommé (`crop_required`, `too_many_crops`) —
+        les quinze pèsent 250 Ko, au-dessus du plafond ; une clé ~17-19 Ko.
+        `since` (année) raccourcit les `points` `[année, tonnes, drapeau]`,
+        jamais le classement.
 
-        Par culture : `ranking` (les dix premiers pays de `ranking_year`, la
-        dernière année du fichier, souvent PROVISOIRE), `world`,
+        Par produit : `ranking` (les dix premiers pays de `ranking_year`, la
+        dernière année DU PRODUIT, souvent PROVISOIRE : 2025, mais 2024 pour
+        le coton et les deux huiles), `world`,
         `ranking_flags` et `estimated_or_imputed` (valeurs `E`/`I` du
         classement cette année-là), `zones`. Légende des drapeaux dans
         `flags` (`A` officiel, `E` estimé, `I` imputé, `X` externe), lue dans

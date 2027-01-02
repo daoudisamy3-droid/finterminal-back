@@ -1,0 +1,2952 @@
+{
+  "recupere_le": "2027-01-02T05:29Z",
+  "jour_de_reference": "2026-12-31",
+  "matieres": [
+    {
+      "matiere": "petrole WTI",
+      "racine": "CL",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 24,
+      "contrats_a_venir_a_jour": 24,
+      "mois_les_plus_lointains": "2029-01",
+      "profondeur_mediane_lignes": 2039,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 1,
+      "echus_disparus": 5,
+      "contrats": [
+        {
+          "symbole": "CLG27.NYM",
+          "mois": "2027-02",
+          "lignes": 2250,
+          "premier_cours": "2018-01-22",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLH27.NYM",
+          "mois": "2027-03",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLJ27.NYM",
+          "mois": "2027-04",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLK27.NYM",
+          "mois": "2027-05",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLM27.NYM",
+          "mois": "2027-06",
+          "lignes": 2040,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLN27.NYM",
+          "mois": "2027-07",
+          "lignes": 2040,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLQ27.NYM",
+          "mois": "2027-08",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLU27.NYM",
+          "mois": "2027-09",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLV27.NYM",
+          "mois": "2027-10",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLX27.NYM",
+          "mois": "2027-11",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLZ27.NYM",
+          "mois": "2027-12",
+          "lignes": 2040,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLF28.NYM",
+          "mois": "2028-01",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLG28.NYM",
+          "mois": "2028-02",
+          "lignes": 2039,
+          "premier_cours": "2018-11-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLH28.NYM",
+          "mois": "2028-03",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLJ28.NYM",
+          "mois": "2028-04",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLK28.NYM",
+          "mois": "2028-05",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLM28.NYM",
+          "mois": "2028-06",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLN28.NYM",
+          "mois": "2028-07",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLQ28.NYM",
+          "mois": "2028-08",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLU28.NYM",
+          "mois": "2028-09",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLV28.NYM",
+          "mois": "2028-10",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLX28.NYM",
+          "mois": "2028-11",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLZ28.NYM",
+          "mois": "2028-12",
+          "lignes": 1904,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CLF29.NYM",
+          "mois": "2029-01",
+          "lignes": 1903,
+          "premier_cours": "2019-06-10",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "CLN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CLQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CLU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CLV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CLX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CLZ26.NYM",
+          "mois": "2026-12",
+          "lignes": 2264,
+          "premier_cours": "2017-11-21",
+          "dernier_cours": "2026-11-20",
+          "a_jour": false,
+          "etat": "conserve"
+        }
+      ]
+    },
+    {
+      "matiere": "petrole Brent",
+      "racine": "BZ",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 17,
+      "contrats_a_venir_a_jour": 17,
+      "mois_les_plus_lointains": "2029-01",
+      "profondeur_mediane_lignes": 1801,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "BZG27.NYM",
+          "mois": "2027-02",
+          "lignes": 2052,
+          "premier_cours": "2018-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZH27.NYM",
+          "mois": "2027-03",
+          "lignes": 2052,
+          "premier_cours": "2018-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZJ27.NYM",
+          "mois": "2027-04",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZK27.NYM",
+          "mois": "2027-05",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZM27.NYM",
+          "mois": "2027-06",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZN27.NYM",
+          "mois": "2027-07",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZQ27.NYM",
+          "mois": "2027-08",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZU27.NYM",
+          "mois": "2027-09",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZV27.NYM",
+          "mois": "2027-10",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZX27.NYM",
+          "mois": "2027-11",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZZ27.NYM",
+          "mois": "2027-12",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZF28.NYM",
+          "mois": "2028-01",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZG28.NYM",
+          "mois": "2028-02",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZH28.NYM",
+          "mois": "2028-03",
+          "lignes": 1801,
+          "premier_cours": "2019-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZM28.NYM",
+          "mois": "2028-06",
+          "lignes": 1549,
+          "premier_cours": "2020-11-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZZ28.NYM",
+          "mois": "2028-12",
+          "lignes": 1549,
+          "premier_cours": "2020-11-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "BZF29.NYM",
+          "mois": "2029-01",
+          "lignes": 1549,
+          "premier_cours": "2020-11-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "BZN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "BZQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "BZU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "BZV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "BZX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "BZZ26.NYM",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "gaz naturel",
+      "racine": "NG",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 24,
+      "contrats_a_venir_a_jour": 24,
+      "mois_les_plus_lointains": "2029-01",
+      "profondeur_mediane_lignes": 2789,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "NGG27.NYM",
+          "mois": "2027-02",
+          "lignes": 3042,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGH27.NYM",
+          "mois": "2027-03",
+          "lignes": 3042,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGJ27.NYM",
+          "mois": "2027-04",
+          "lignes": 3042,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGK27.NYM",
+          "mois": "2027-05",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGM27.NYM",
+          "mois": "2027-06",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGN27.NYM",
+          "mois": "2027-07",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGQ27.NYM",
+          "mois": "2027-08",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGU27.NYM",
+          "mois": "2027-09",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGV27.NYM",
+          "mois": "2027-10",
+          "lignes": 3042,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGX27.NYM",
+          "mois": "2027-11",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGZ27.NYM",
+          "mois": "2027-12",
+          "lignes": 3041,
+          "premier_cours": "2014-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGF28.NYM",
+          "mois": "2028-01",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGG28.NYM",
+          "mois": "2028-02",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGH28.NYM",
+          "mois": "2028-03",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGJ28.NYM",
+          "mois": "2028-04",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGK28.NYM",
+          "mois": "2028-05",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGM28.NYM",
+          "mois": "2028-06",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGN28.NYM",
+          "mois": "2028-07",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGQ28.NYM",
+          "mois": "2028-08",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGU28.NYM",
+          "mois": "2028-09",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGV28.NYM",
+          "mois": "2028-10",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGX28.NYM",
+          "mois": "2028-11",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGZ28.NYM",
+          "mois": "2028-12",
+          "lignes": 2789,
+          "premier_cours": "2015-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "NGF29.NYM",
+          "mois": "2029-01",
+          "lignes": 2537,
+          "premier_cours": "2016-11-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "NGN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "NGQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "NGU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "NGV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "NGX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "NGZ26.NYM",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "cuivre",
+      "racine": "HG",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 22,
+      "contrats_a_venir_a_jour": 21,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 483,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "HGF27.CMX",
+          "mois": "2027-01",
+          "lignes": 483,
+          "premier_cours": "2025-01-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGG27.CMX",
+          "mois": "2027-02",
+          "lignes": 464,
+          "premier_cours": "2025-02-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGH27.CMX",
+          "mois": "2027-03",
+          "lignes": 1257,
+          "premier_cours": "2021-12-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGJ27.CMX",
+          "mois": "2027-04",
+          "lignes": 422,
+          "premier_cours": "2025-04-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGK27.CMX",
+          "mois": "2027-05",
+          "lignes": 1218,
+          "premier_cours": "2022-02-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGM27.CMX",
+          "mois": "2027-06",
+          "lignes": 381,
+          "premier_cours": "2025-06-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGN27.CMX",
+          "mois": "2027-07",
+          "lignes": 1175,
+          "premier_cours": "2022-04-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGQ27.CMX",
+          "mois": "2027-08",
+          "lignes": 338,
+          "premier_cours": "2025-08-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGU27.CMX",
+          "mois": "2027-09",
+          "lignes": 1133,
+          "premier_cours": "2022-06-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGV27.CMX",
+          "mois": "2027-10",
+          "lignes": 294,
+          "premier_cours": "2025-10-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGX27.CMX",
+          "mois": "2027-11",
+          "lignes": 275,
+          "premier_cours": "2025-11-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGZ27.CMX",
+          "mois": "2027-12",
+          "lignes": 1069,
+          "premier_cours": "2022-09-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGF28.CMX",
+          "mois": "2028-01",
+          "lignes": 233,
+          "premier_cours": "2026-01-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGG28.CMX",
+          "mois": "2028-02",
+          "lignes": 218,
+          "premier_cours": "2026-02-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGH28.CMX",
+          "mois": "2028-03",
+          "lignes": 1006,
+          "premier_cours": "2022-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGJ28.CMX",
+          "mois": "2028-04",
+          "lignes": 218,
+          "premier_cours": "2026-02-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGK28.CMX",
+          "mois": "2028-05",
+          "lignes": 967,
+          "premier_cours": "2023-02-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGM28.CMX",
+          "mois": "2028-06",
+          "lignes": 65,
+          "premier_cours": "2026-02-20",
+          "dernier_cours": "2026-05-22",
+          "a_jour": false
+        },
+        {
+          "symbole": "HGN28.CMX",
+          "mois": "2028-07",
+          "lignes": 925,
+          "premier_cours": "2023-04-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGQ28.CMX",
+          "mois": "2028-08",
+          "lignes": 218,
+          "premier_cours": "2026-02-20",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGU28.CMX",
+          "mois": "2028-09",
+          "lignes": 882,
+          "premier_cours": "2023-06-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HGZ28.CMX",
+          "mois": "2028-12",
+          "lignes": 819,
+          "premier_cours": "2023-09-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "HGN26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HGQ26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HGU26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HGV26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HGX26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HGZ26.CMX",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "or",
+      "racine": "GC",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 22,
+      "contrats_a_venir_a_jour": 22,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 371,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "GCF27.CMX",
+          "mois": "2027-01",
+          "lignes": 477,
+          "premier_cours": "2025-02-07",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCG27.CMX",
+          "mois": "2027-02",
+          "lignes": 464,
+          "premier_cours": "2025-02-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCH27.CMX",
+          "mois": "2027-03",
+          "lignes": 444,
+          "premier_cours": "2025-03-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCJ27.CMX",
+          "mois": "2027-04",
+          "lignes": 433,
+          "premier_cours": "2025-04-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCK27.CMX",
+          "mois": "2027-05",
+          "lignes": 433,
+          "premier_cours": "2025-04-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCM27.CMX",
+          "mois": "2027-06",
+          "lignes": 1385,
+          "premier_cours": "2021-06-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCN27.CMX",
+          "mois": "2027-07",
+          "lignes": 402,
+          "premier_cours": "2025-05-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCQ27.CMX",
+          "mois": "2027-08",
+          "lignes": 382,
+          "premier_cours": "2025-06-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCU27.CMX",
+          "mois": "2027-09",
+          "lignes": 360,
+          "premier_cours": "2025-07-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCV27.CMX",
+          "mois": "2027-10",
+          "lignes": 339,
+          "premier_cours": "2025-08-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCX27.CMX",
+          "mois": "2027-11",
+          "lignes": 318,
+          "premier_cours": "2025-09-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCZ27.CMX",
+          "mois": "2027-12",
+          "lignes": 1257,
+          "premier_cours": "2021-12-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCF28.CMX",
+          "mois": "2028-01",
+          "lignes": 276,
+          "premier_cours": "2025-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCG28.CMX",
+          "mois": "2028-02",
+          "lignes": 254,
+          "premier_cours": "2025-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCH28.CMX",
+          "mois": "2028-03",
+          "lignes": 234,
+          "premier_cours": "2026-01-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCJ28.CMX",
+          "mois": "2028-04",
+          "lignes": 215,
+          "premier_cours": "2026-02-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCK28.CMX",
+          "mois": "2028-05",
+          "lignes": 193,
+          "premier_cours": "2026-03-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCM28.CMX",
+          "mois": "2028-06",
+          "lignes": 1133,
+          "premier_cours": "2022-06-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCN28.CMX",
+          "mois": "2028-07",
+          "lignes": 152,
+          "premier_cours": "2026-05-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCQ28.CMX",
+          "mois": "2028-08",
+          "lignes": 131,
+          "premier_cours": "2026-06-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCV28.CMX",
+          "mois": "2028-10",
+          "lignes": 88,
+          "premier_cours": "2026-08-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "GCZ28.CMX",
+          "mois": "2028-12",
+          "lignes": 1006,
+          "premier_cours": "2022-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "GCN26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "GCQ26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "GCU26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "GCV26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "GCX26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "GCZ26.CMX",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "argent",
+      "racine": "SI",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 18,
+      "contrats_a_venir_a_jour": 18,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 428,
+      "codes_de_mois_qui_cotent": "FGHJKMNQUVXZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "SIF27.CMX",
+          "mois": "2027-01",
+          "lignes": 477,
+          "premier_cours": "2025-02-07",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIG27.CMX",
+          "mois": "2027-02",
+          "lignes": 465,
+          "premier_cours": "2025-02-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIH27.CMX",
+          "mois": "2027-03",
+          "lignes": 444,
+          "premier_cours": "2025-03-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIJ27.CMX",
+          "mois": "2027-04",
+          "lignes": 433,
+          "premier_cours": "2025-04-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIK27.CMX",
+          "mois": "2027-05",
+          "lignes": 433,
+          "premier_cours": "2025-04-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIM27.CMX",
+          "mois": "2027-06",
+          "lignes": 423,
+          "premier_cours": "2025-04-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIN27.CMX",
+          "mois": "2027-07",
+          "lignes": 1113,
+          "premier_cours": "2022-07-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIQ27.CMX",
+          "mois": "2027-08",
+          "lignes": 382,
+          "premier_cours": "2025-06-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIU27.CMX",
+          "mois": "2027-09",
+          "lignes": 360,
+          "premier_cours": "2025-07-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIV27.CMX",
+          "mois": "2027-10",
+          "lignes": 339,
+          "premier_cours": "2025-08-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIX27.CMX",
+          "mois": "2027-11",
+          "lignes": 318,
+          "premier_cours": "2025-09-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIZ27.CMX",
+          "mois": "2027-12",
+          "lignes": 1006,
+          "premier_cours": "2022-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIF28.CMX",
+          "mois": "2028-01",
+          "lignes": 276,
+          "premier_cours": "2025-11-25",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIG28.CMX",
+          "mois": "2028-02",
+          "lignes": 254,
+          "premier_cours": "2025-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIH28.CMX",
+          "mois": "2028-03",
+          "lignes": 234,
+          "premier_cours": "2026-01-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIK28.CMX",
+          "mois": "2028-05",
+          "lignes": 193,
+          "premier_cours": "2026-03-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIN28.CMX",
+          "mois": "2028-07",
+          "lignes": 862,
+          "premier_cours": "2023-07-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SIZ28.CMX",
+          "mois": "2028-12",
+          "lignes": 756,
+          "premier_cours": "2023-12-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "SIN26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SIQ26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SIU26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SIV26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SIX26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SIZ26.CMX",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "ble",
+      "racine": "ZW",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 10,
+      "contrats_a_venir_a_jour": 10,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 371,
+      "codes_de_mois_qui_cotent": "HKNUZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ZWH27.CBT",
+          "mois": "2027-03",
+          "lignes": 622,
+          "premier_cours": "2024-07-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWK27.CBT",
+          "mois": "2027-05",
+          "lignes": 622,
+          "premier_cours": "2024-07-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWN27.CBT",
+          "mois": "2027-07",
+          "lignes": 622,
+          "premier_cours": "2024-07-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWU27.CBT",
+          "mois": "2027-09",
+          "lignes": 371,
+          "premier_cours": "2025-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWZ27.CBT",
+          "mois": "2027-12",
+          "lignes": 371,
+          "premier_cours": "2025-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWH28.CBT",
+          "mois": "2028-03",
+          "lignes": 371,
+          "premier_cours": "2025-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWK28.CBT",
+          "mois": "2028-05",
+          "lignes": 371,
+          "premier_cours": "2025-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWN28.CBT",
+          "mois": "2028-07",
+          "lignes": 371,
+          "premier_cours": "2025-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWU28.CBT",
+          "mois": "2028-09",
+          "lignes": 120,
+          "premier_cours": "2026-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZWZ28.CBT",
+          "mois": "2028-12",
+          "lignes": 120,
+          "premier_cours": "2026-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ZWN26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZWQ26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZWU26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZWV26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZWX26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZWZ26.CBT",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "mais",
+      "racine": "ZC",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 10,
+      "contrats_a_venir_a_jour": 10,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 514,
+      "codes_de_mois_qui_cotent": "HKNUZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ZCH27.CBT",
+          "mois": "2027-03",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCK27.CBT",
+          "mois": "2027-05",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCN27.CBT",
+          "mois": "2027-07",
+          "lignes": 765,
+          "premier_cours": "2023-12-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCU27.CBT",
+          "mois": "2027-09",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCZ27.CBT",
+          "mois": "2027-12",
+          "lignes": 765,
+          "premier_cours": "2023-12-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCH28.CBT",
+          "mois": "2028-03",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCK28.CBT",
+          "mois": "2028-05",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCN28.CBT",
+          "mois": "2028-07",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCU28.CBT",
+          "mois": "2028-09",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZCZ28.CBT",
+          "mois": "2028-12",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ZCN26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZCQ26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZCU26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZCV26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZCX26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZCZ26.CBT",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "platine",
+      "racine": "PL",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 10,
+      "contrats_a_venir_a_jour": 10,
+      "mois_les_plus_lointains": "2029-01",
+      "profondeur_mediane_lignes": 453,
+      "codes_de_mois_qui_cotent": "FGJNV",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "PLF27.NYM",
+          "mois": "2027-01",
+          "lignes": 736,
+          "premier_cours": "2024-01-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLG27.NYM",
+          "mois": "2027-02",
+          "lignes": 24,
+          "premier_cours": "2026-11-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLJ27.NYM",
+          "mois": "2027-04",
+          "lignes": 674,
+          "premier_cours": "2024-04-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLN27.NYM",
+          "mois": "2027-07",
+          "lignes": 611,
+          "premier_cours": "2024-07-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLV27.NYM",
+          "mois": "2027-10",
+          "lignes": 546,
+          "premier_cours": "2024-10-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLF28.NYM",
+          "mois": "2028-01",
+          "lignes": 484,
+          "premier_cours": "2025-01-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLJ28.NYM",
+          "mois": "2028-04",
+          "lignes": 423,
+          "premier_cours": "2025-04-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLN28.NYM",
+          "mois": "2028-07",
+          "lignes": 360,
+          "premier_cours": "2025-07-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLV28.NYM",
+          "mois": "2028-10",
+          "lignes": 295,
+          "premier_cours": "2025-10-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PLF29.NYM",
+          "mois": "2029-01",
+          "lignes": 234,
+          "premier_cours": "2026-01-28",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "PLN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PLQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PLU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PLV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PLX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PLZ26.NYM",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "gaz TTF",
+      "racine": "TTF",
+      "verdict": "courbe courte",
+      "contrats_a_venir_cotes": 4,
+      "contrats_a_venir_a_jour": 4,
+      "mois_les_plus_lointains": "2027-05",
+      "profondeur_mediane_lignes": 1351,
+      "codes_de_mois_qui_cotent": "FGHK",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "TTFF27.NYM",
+          "mois": "2027-01",
+          "lignes": 1350,
+          "premier_cours": "2021-08-16",
+          "dernier_cours": "2026-12-30",
+          "a_jour": true
+        },
+        {
+          "symbole": "TTFG27.NYM",
+          "mois": "2027-02",
+          "lignes": 1351,
+          "premier_cours": "2021-08-16",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "TTFH27.NYM",
+          "mois": "2027-03",
+          "lignes": 1351,
+          "premier_cours": "2021-08-16",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "TTFK27.NYM",
+          "mois": "2027-05",
+          "lignes": 1351,
+          "premier_cours": "2021-08-16",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "TTFN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "TTFQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "TTFU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "TTFV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "TTFX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "TTFZ26.NYM",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "palladium",
+      "racine": "PA",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 9,
+      "contrats_a_venir_a_jour": 9,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 444,
+      "codes_de_mois_qui_cotent": "FGHMUZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "PAF27.NYM",
+          "mois": "2027-01",
+          "lignes": 44,
+          "premier_cours": "2026-10-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAG27.NYM",
+          "mois": "2027-02",
+          "lignes": 24,
+          "premier_cours": "2026-11-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAH27.NYM",
+          "mois": "2027-03",
+          "lignes": 696,
+          "premier_cours": "2024-03-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAM27.NYM",
+          "mois": "2027-06",
+          "lignes": 633,
+          "premier_cours": "2024-06-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAU27.NYM",
+          "mois": "2027-09",
+          "lignes": 569,
+          "premier_cours": "2024-09-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAZ27.NYM",
+          "mois": "2027-12",
+          "lignes": 505,
+          "premier_cours": "2024-12-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAH28.NYM",
+          "mois": "2028-03",
+          "lignes": 444,
+          "premier_cours": "2025-03-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAM28.NYM",
+          "mois": "2028-06",
+          "lignes": 382,
+          "premier_cours": "2025-06-26",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "PAZ28.NYM",
+          "mois": "2028-12",
+          "lignes": 254,
+          "premier_cours": "2025-12-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "PAN26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PAQ26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PAU26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PAV26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PAX26.NYM",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "PAZ26.NYM",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "aluminium",
+      "racine": "ALI",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 6,
+      "contrats_a_venir_a_jour": 6,
+      "mois_les_plus_lointains": "2027-06",
+      "profondeur_mediane_lignes": 1061,
+      "codes_de_mois_qui_cotent": "FGHJKM",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ALIF27.CMX",
+          "mois": "2027-01",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ALIG27.CMX",
+          "mois": "2027-02",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ALIH27.CMX",
+          "mois": "2027-03",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ALIJ27.CMX",
+          "mois": "2027-04",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ALIK27.CMX",
+          "mois": "2027-05",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ALIM27.CMX",
+          "mois": "2027-06",
+          "lignes": 1061,
+          "premier_cours": "2022-10-11",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ALIN26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ALIQ26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ALIU26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ALIV26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ALIX26.CMX",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ALIZ26.CMX",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "soja",
+      "racine": "ZS",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 15,
+      "contrats_a_venir_a_jour": 15,
+      "mois_les_plus_lointains": "2029-01",
+      "profondeur_mediane_lignes": 534,
+      "codes_de_mois_qui_cotent": "FHKNQUX",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ZSF27.CBT",
+          "mois": "2027-01",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSH27.CBT",
+          "mois": "2027-03",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSK27.CBT",
+          "mois": "2027-05",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSN27.CBT",
+          "mois": "2027-07",
+          "lignes": 786,
+          "premier_cours": "2023-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSQ27.CBT",
+          "mois": "2027-08",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSU27.CBT",
+          "mois": "2027-09",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSX27.CBT",
+          "mois": "2027-11",
+          "lignes": 786,
+          "premier_cours": "2023-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSF28.CBT",
+          "mois": "2028-01",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSH28.CBT",
+          "mois": "2028-03",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSK28.CBT",
+          "mois": "2028-05",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSN28.CBT",
+          "mois": "2028-07",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSQ28.CBT",
+          "mois": "2028-08",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSU28.CBT",
+          "mois": "2028-09",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSX28.CBT",
+          "mois": "2028-11",
+          "lignes": 534,
+          "premier_cours": "2024-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZSF29.CBT",
+          "mois": "2029-01",
+          "lignes": 32,
+          "premier_cours": "2026-11-16",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ZSN26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZSQ26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZSU26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZSV26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZSX26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZSZ26.CBT",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "riz",
+      "racine": "ZR",
+      "verdict": "courbe courte",
+      "contrats_a_venir_cotes": 5,
+      "contrats_a_venir_a_jour": 5,
+      "mois_les_plus_lointains": "2027-09",
+      "profondeur_mediane_lignes": 203,
+      "codes_de_mois_qui_cotent": "FHKNU",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ZRF27.CBT",
+          "mois": "2027-01",
+          "lignes": 283,
+          "premier_cours": "2025-11-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZRH27.CBT",
+          "mois": "2027-03",
+          "lignes": 243,
+          "premier_cours": "2026-01-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZRK27.CBT",
+          "mois": "2027-05",
+          "lignes": 203,
+          "premier_cours": "2026-03-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZRN27.CBT",
+          "mois": "2027-07",
+          "lignes": 160,
+          "premier_cours": "2026-05-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZRU27.CBT",
+          "mois": "2027-09",
+          "lignes": 120,
+          "premier_cours": "2026-07-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ZRN26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZRQ26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZRU26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZRV26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZRX26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZRZ26.CBT",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "sucre",
+      "racine": "SB",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 8,
+      "contrats_a_venir_a_jour": 8,
+      "mois_les_plus_lointains": "2028-10",
+      "profondeur_mediane_lignes": 493,
+      "codes_de_mois_qui_cotent": "HKNV",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "SBH27.NYB",
+          "mois": "2027-03",
+          "lignes": 695,
+          "premier_cours": "2024-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBK27.NYB",
+          "mois": "2027-05",
+          "lignes": 650,
+          "premier_cours": "2024-06-03",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBN27.NYB",
+          "mois": "2027-07",
+          "lignes": 610,
+          "premier_cours": "2024-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBV27.NYB",
+          "mois": "2027-10",
+          "lignes": 544,
+          "premier_cours": "2024-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBH28.NYB",
+          "mois": "2028-03",
+          "lignes": 443,
+          "premier_cours": "2025-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBK28.NYB",
+          "mois": "2028-05",
+          "lignes": 401,
+          "premier_cours": "2025-06-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBN28.NYB",
+          "mois": "2028-07",
+          "lignes": 357,
+          "premier_cours": "2025-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "SBV28.NYB",
+          "mois": "2028-10",
+          "lignes": 292,
+          "premier_cours": "2025-11-03",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "SBN26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SBQ26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SBU26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SBV26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SBX26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "SBZ26.NYB",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "cafe",
+      "racine": "KC",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 6,
+      "contrats_a_venir_a_jour": 6,
+      "mois_les_plus_lointains": "2028-03",
+      "profondeur_mediane_lignes": 588,
+      "codes_de_mois_qui_cotent": "HKNUZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "KCH27.NYB",
+          "mois": "2027-03",
+          "lignes": 694,
+          "premier_cours": "2024-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "KCK27.NYB",
+          "mois": "2027-05",
+          "lignes": 650,
+          "premier_cours": "2024-06-03",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "KCN27.NYB",
+          "mois": "2027-07",
+          "lignes": 610,
+          "premier_cours": "2024-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "KCU27.NYB",
+          "mois": "2027-09",
+          "lignes": 567,
+          "premier_cours": "2024-10-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "KCZ27.NYB",
+          "mois": "2027-12",
+          "lignes": 504,
+          "premier_cours": "2025-01-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "KCH28.NYB",
+          "mois": "2028-03",
+          "lignes": 442,
+          "premier_cours": "2025-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "KCN26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "KCQ26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "KCU26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "KCV26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "KCX26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "KCZ26.NYB",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "cacao",
+      "racine": "CC",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 9,
+      "contrats_a_venir_a_jour": 9,
+      "mois_les_plus_lointains": "2028-09",
+      "profondeur_mediane_lignes": 251,
+      "codes_de_mois_qui_cotent": "HKNUZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "CCH27.NYB",
+          "mois": "2027-03",
+          "lignes": 443,
+          "premier_cours": "2025-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCK27.NYB",
+          "mois": "2027-05",
+          "lignes": 400,
+          "premier_cours": "2025-06-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCN27.NYB",
+          "mois": "2027-07",
+          "lignes": 357,
+          "premier_cours": "2025-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCU27.NYB",
+          "mois": "2027-09",
+          "lignes": 315,
+          "premier_cours": "2025-10-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCZ27.NYB",
+          "mois": "2027-12",
+          "lignes": 251,
+          "premier_cours": "2026-01-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCH28.NYB",
+          "mois": "2028-03",
+          "lignes": 190,
+          "premier_cours": "2026-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCK28.NYB",
+          "mois": "2028-05",
+          "lignes": 149,
+          "premier_cours": "2026-06-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCN28.NYB",
+          "mois": "2028-07",
+          "lignes": 106,
+          "premier_cours": "2026-08-03",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CCU28.NYB",
+          "mois": "2028-09",
+          "lignes": 64,
+          "premier_cours": "2026-10-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "CCN26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CCQ26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CCU26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CCV26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CCX26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CCZ26.NYB",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "coton",
+      "racine": "CT",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 9,
+      "contrats_a_venir_a_jour": 9,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 504,
+      "codes_de_mois_qui_cotent": "HKNVZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "CTH27.NYB",
+          "mois": "2027-03",
+          "lignes": 694,
+          "premier_cours": "2024-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTK27.NYB",
+          "mois": "2027-05",
+          "lignes": 651,
+          "premier_cours": "2024-06-03",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTN27.NYB",
+          "mois": "2027-07",
+          "lignes": 609,
+          "premier_cours": "2024-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTV27.NYB",
+          "mois": "2027-10",
+          "lignes": 544,
+          "premier_cours": "2024-11-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTZ27.NYB",
+          "mois": "2027-12",
+          "lignes": 504,
+          "premier_cours": "2025-01-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTH28.NYB",
+          "mois": "2028-03",
+          "lignes": 444,
+          "premier_cours": "2025-04-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTK28.NYB",
+          "mois": "2028-05",
+          "lignes": 401,
+          "premier_cours": "2025-06-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTN28.NYB",
+          "mois": "2028-07",
+          "lignes": 357,
+          "premier_cours": "2025-08-01",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "CTZ28.NYB",
+          "mois": "2028-12",
+          "lignes": 251,
+          "premier_cours": "2026-01-02",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "CTN26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CTQ26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CTU26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CTV26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CTX26.NYB",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "CTZ26.NYB",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "huile de soja",
+      "racine": "ZL",
+      "verdict": "courbe longue",
+      "contrats_a_venir_cotes": 15,
+      "contrats_a_venir_a_jour": 15,
+      "mois_les_plus_lointains": "2028-12",
+      "profondeur_mediane_lignes": 514,
+      "codes_de_mois_qui_cotent": "FHKNQUVZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "ZLF27.CBT",
+          "mois": "2027-01",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLH27.CBT",
+          "mois": "2027-03",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLK27.CBT",
+          "mois": "2027-05",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLN27.CBT",
+          "mois": "2027-07",
+          "lignes": 765,
+          "premier_cours": "2023-12-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLQ27.CBT",
+          "mois": "2027-08",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLU27.CBT",
+          "mois": "2027-09",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLV27.CBT",
+          "mois": "2027-10",
+          "lignes": 765,
+          "premier_cours": "2023-12-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLZ27.CBT",
+          "mois": "2027-12",
+          "lignes": 765,
+          "premier_cours": "2023-12-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLF28.CBT",
+          "mois": "2028-01",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLH28.CBT",
+          "mois": "2028-03",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLK28.CBT",
+          "mois": "2028-05",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLN28.CBT",
+          "mois": "2028-07",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLQ28.CBT",
+          "mois": "2028-08",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLU28.CBT",
+          "mois": "2028-09",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "ZLZ28.CBT",
+          "mois": "2028-12",
+          "lignes": 514,
+          "premier_cours": "2024-12-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "ZLN26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZLQ26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZLU26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZLV26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZLX26.CBT",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "ZLZ26.CBT",
+          "etat": "disparu"
+        }
+      ]
+    },
+    {
+      "matiere": "boeuf",
+      "racine": "LE",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 9,
+      "contrats_a_venir_a_jour": 9,
+      "mois_les_plus_lointains": "2028-06",
+      "profondeur_mediane_lignes": 213,
+      "codes_de_mois_qui_cotent": "GJMQVZ",
+      "echus_conserves": 1,
+      "echus_disparus": 5,
+      "contrats": [
+        {
+          "symbole": "LEG27.CME",
+          "mois": "2027-02",
+          "lignes": 380,
+          "premier_cours": "2025-06-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEJ27.CME",
+          "mois": "2027-04",
+          "lignes": 337,
+          "premier_cours": "2025-08-29",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEM27.CME",
+          "mois": "2027-06",
+          "lignes": 293,
+          "premier_cours": "2025-10-31",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEQ27.CME",
+          "mois": "2027-08",
+          "lignes": 252,
+          "premier_cours": "2025-12-31",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEV27.CME",
+          "mois": "2027-10",
+          "lignes": 213,
+          "premier_cours": "2026-02-27",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEZ27.CME",
+          "mois": "2027-12",
+          "lignes": 170,
+          "premier_cours": "2026-04-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEG28.CME",
+          "mois": "2028-02",
+          "lignes": 129,
+          "premier_cours": "2026-06-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEJ28.CME",
+          "mois": "2028-04",
+          "lignes": 86,
+          "premier_cours": "2026-08-31",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "LEM28.CME",
+          "mois": "2028-06",
+          "lignes": 43,
+          "premier_cours": "2026-10-30",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "LEN26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "LEQ26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "LEU26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "LEV26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "LEX26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "LEZ26.CME",
+          "mois": "2026-12",
+          "lignes": 395,
+          "premier_cours": "2025-06-06",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true,
+          "etat": "conserve"
+        }
+      ]
+    },
+    {
+      "matiere": "porc",
+      "racine": "HE",
+      "verdict": "courbe",
+      "contrats_a_venir_cotes": 10,
+      "contrats_a_venir_a_jour": 10,
+      "mois_les_plus_lointains": "2028-04",
+      "profondeur_mediane_lignes": 201,
+      "codes_de_mois_qui_cotent": "GJKMNQVZ",
+      "echus_conserves": 0,
+      "echus_disparus": 6,
+      "contrats": [
+        {
+          "symbole": "HEG27.CME",
+          "mois": "2027-02",
+          "lignes": 348,
+          "premier_cours": "2025-08-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEJ27.CME",
+          "mois": "2027-04",
+          "lignes": 306,
+          "premier_cours": "2025-10-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEK27.CME",
+          "mois": "2027-05",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEM27.CME",
+          "mois": "2027-06",
+          "lignes": 264,
+          "premier_cours": "2025-12-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEN27.CME",
+          "mois": "2027-07",
+          "lignes": 222,
+          "premier_cours": "2026-02-13",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEQ27.CME",
+          "mois": "2027-08",
+          "lignes": 181,
+          "premier_cours": "2026-04-15",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEV27.CME",
+          "mois": "2027-10",
+          "lignes": 160,
+          "premier_cours": "2026-05-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEZ27.CME",
+          "mois": "2027-12",
+          "lignes": 140,
+          "premier_cours": "2026-06-12",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEG28.CME",
+          "mois": "2028-02",
+          "lignes": 97,
+          "premier_cours": "2026-08-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        },
+        {
+          "symbole": "HEJ28.CME",
+          "mois": "2028-04",
+          "lignes": 55,
+          "premier_cours": "2026-10-14",
+          "dernier_cours": "2026-12-31",
+          "a_jour": true
+        }
+      ],
+      "echus": [
+        {
+          "symbole": "HEN26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HEQ26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HEU26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HEV26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HEX26.CME",
+          "etat": "disparu"
+        },
+        {
+          "symbole": "HEZ26.CME",
+          "etat": "disparu"
+        }
+      ]
+    }
+  ]
+}

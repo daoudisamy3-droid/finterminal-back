@@ -1,0 +1,687 @@
+{
+ "classeur": "a-millennium-of-macroeconomic-data-for-the-uk.xlsx",
+ "octets": 27533690,
+ "sha256": "4c23dd392a498691eac92659aec283fb43f28118bd80511dc87fc595974195eb",
+ "feuilles": 109,
+ "proprietes": {
+  "titre": "A millennium of macroeconomic data",
+  "createur": "Thomas, Ryland",
+  "cree": "2017-03-02 18:02:36",
+  "modifie": "2024-09-26 15:36:31"
+ },
+ "texte_licence": [
+  {
+   "feuille": "Front page",
+   "texte": "A17. GDP(I) components 1855-2016 (provisionally updated for ESA10 revisions)"
+  },
+  {
+   "feuille": "Front page",
+   "texte": "Q1. Headline Quarterly series 1694-2016 (includes quarterly conversions of the monthly headline series)"
+  },
+  {
+   "feuille": "Front page",
+   "texte": "Updates, corrections and previous versions of the spreadsheet"
+  },
+  {
+   "feuille": "Front page",
+   "texte": "What's new in version 3.1 ?"
+  },
+  {
+   "feuille": "Front page",
+   "texte": "Previous version 2.3 of the spreadsheet"
+  }
+ ],
+ "colonnes": [
+  {
+   "feuille": "A1. Headline series",
+   "bloc": 1,
+   "colonne": 38,
+   "entete": "$ Oil prices | A35. Trade volumes | $ per barrel",
+   "unites": [
+    "$ Oil prices",
+    "A35. Trade volumes",
+    "$ per barrel"
+   ],
+   "premiere_annee": 1861,
+   "derniere_annee": 2016,
+   "annees": 156,
+   "trous": 0,
+   "points": 156,
+   "sous_annuelle": false,
+   "badges": [
+    "petrole"
+   ],
+   "octets_compact": 1945,
+   "nature": "prix"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 3,
+   "entete": "Table 3.06: Crop yields | Wheat | Crop Yield (bushels per acre)",
+   "unites": [
+    "Table 3.06: Crop yields",
+    "Crop Yield (bushels per acre)"
+   ],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 544,
+   "trous": 57,
+   "points": 544,
+   "sous_annuelle": false,
+   "badges": [
+    "ble"
+   ],
+   "octets_compact": 7840,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 7,
+   "entete": "Barley | Crop Yield (bushels per acre)",
+   "unites": [
+    "Crop Yield (bushels per acre)"
+   ],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 546,
+   "trous": 55,
+   "points": 546,
+   "sous_annuelle": false,
+   "badges": [
+    "orge"
+   ],
+   "octets_compact": 7995,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 16,
+   "entete": "Table 3.07: Total arable output | Wheat | million bushels",
+   "unites": [
+    "Table 3.07: Total arable output",
+    "million bushels"
+   ],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 544,
+   "trous": 57,
+   "points": 544,
+   "sous_annuelle": false,
+   "badges": [
+    "ble"
+   ],
+   "octets_compact": 8009,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 18,
+   "entete": "Barley | million bushels",
+   "unites": [
+    "million bushels"
+   ],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 546,
+   "trous": 55,
+   "points": 546,
+   "sous_annuelle": false,
+   "badges": [
+    "orge"
+   ],
+   "octets_compact": 8079,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 29,
+   "entete": "Beef | (m. lb)",
+   "unites": [],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 548,
+   "trous": 53,
+   "points": 548,
+   "sous_annuelle": false,
+   "badges": [
+    "boeuf"
+   ],
+   "octets_compact": 8189,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 32,
+   "entete": "Pork | (m. lb)",
+   "unites": [],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 548,
+   "trous": 53,
+   "points": 548,
+   "sous_annuelle": false,
+   "badges": [
+    "porc"
+   ],
+   "octets_compact": 8249,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A3. Eng. Agriculture 1270-1870",
+   "bloc": 1,
+   "colonne": 33,
+   "entete": "Wool | (m. lb)",
+   "unites": [],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 548,
+   "trous": 53,
+   "points": 548,
+   "sous_annuelle": false,
+   "badges": [
+    "laine"
+   ],
+   "octets_compact": 8151,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A4. Ind Production 1270-1870",
+   "bloc": 1,
+   "colonne": 1,
+   "entete": "A4. English and GB Industrial Production 1270-1870 | For a summary overview of the methodology and construction of this database, see: | Broadberry, Stephen, Bruce M.S. Campbell, Alexander Klein, Mark Overton and Bas van Leeuwen (2015), British Economic Growth, 1270-1870, Camb | http://www.cambridge.org/gb/academic/subjects/history/economic-history/british-economic-growth-12701870?format=PB | When using this data, please cite this source. | Notes: The data for Wool/Textiles in Table 4.02 in an earlier version of this spreadsheet have been corrected. | Table 4.02: Output of key industries | Tin | Broadberry, Stephen, Bruce M.S. Campbell, Alexander Klein, Mark Overton and Bas van Leeuwen (2015), British Economic Growth, 1270-1870, Camb | Notes: The data for Wool/Textiles in Table 4.02 in an earlier version of this spreadsheet have been corrected. | Table 4.02: Output of key industries",
+   "unites": [
+    "Table 4.02: Output of key industries",
+    "Table 4.02: Output of key industries"
+   ],
+   "premiere_annee": 1301,
+   "derniere_annee": 1870,
+   "annees": 569,
+   "trous": 1,
+   "points": 569,
+   "sous_annuelle": false,
+   "badges": [
+    "etain",
+    "laine"
+   ],
+   "octets_compact": 8475,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A4. Ind Production 1270-1870",
+   "bloc": 1,
+   "colonne": 2,
+   "entete": "Iron",
+   "unites": [],
+   "premiere_annee": 1490,
+   "derniere_annee": 1870,
+   "annees": 381,
+   "trous": 0,
+   "points": 381,
+   "sous_annuelle": false,
+   "badges": [
+    "fer"
+   ],
+   "octets_compact": 5939,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A4. Ind Production 1270-1870",
+   "bloc": 1,
+   "colonne": 3,
+   "entete": "Coal",
+   "unites": [],
+   "premiere_annee": 1508,
+   "derniere_annee": 1870,
+   "annees": 363,
+   "trous": 0,
+   "points": 363,
+   "sous_annuelle": false,
+   "badges": [
+    "charbon"
+   ],
+   "octets_compact": 5490,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A4. Ind Production 1270-1870",
+   "bloc": 1,
+   "colonne": 4,
+   "entete": "Wool/Textiles",
+   "unites": [],
+   "premiere_annee": 1270,
+   "derniere_annee": 1870,
+   "annees": 601,
+   "trous": 0,
+   "points": 601,
+   "sous_annuelle": false,
+   "badges": [
+    "laine"
+   ],
+   "octets_compact": 9144,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A13. GDP(E) contributions",
+   "bloc": 1,
+   "colonne": 14,
+   "entete": "Adjustments to trade data made in Feinstein and Pollard (1988) including adjusting for net exports of non-monetary gold (a)",
+   "unites": [],
+   "premiere_annee": 1871,
+   "derniere_annee": 1920,
+   "annees": 50,
+   "trous": 0,
+   "points": 50,
+   "sous_annuelle": false,
+   "badges": [
+    "or"
+   ],
+   "octets_compact": 664,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A15. Factor incomes by SIC ",
+   "bloc": 1,
+   "colonne": 8,
+   "entete": "Coal and other mining and quarrying | Gross operating surplus",
+   "unites": [],
+   "premiere_annee": 1920,
+   "derniere_annee": 1990,
+   "annees": 62,
+   "trous": 9,
+   "points": 62,
+   "sous_annuelle": false,
+   "badges": [
+    "charbon"
+   ],
+   "octets_compact": 652,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A15. Factor incomes by SIC ",
+   "bloc": 1,
+   "colonne": 13,
+   "entete": "Oil and natural gas extraction | Gross operating surplus",
+   "unites": [],
+   "premiere_annee": 1920,
+   "derniere_annee": 1990,
+   "annees": 62,
+   "trous": 9,
+   "points": 62,
+   "sous_annuelle": false,
+   "badges": [
+    "petrole",
+    "gaz"
+   ],
+   "octets_compact": 622,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A16. Industry GVA shares by SIC",
+   "bloc": 1,
+   "colonne": 4,
+   "entete": "o/w coal and other mining and quarrying",
+   "unites": [],
+   "premiere_annee": 1920,
+   "derniere_annee": 1990,
+   "annees": 62,
+   "trous": 9,
+   "points": 62,
+   "sous_annuelle": false,
+   "badges": [
+    "charbon"
+   ],
+   "octets_compact": 864,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A34a. Export volumes 1280-1700",
+   "bloc": 1,
+   "colonne": 1,
+   "entete": "A34a. English Export volumes 1280-1701 | English exports in the middle ages and up to the mid C17th were dominated by exports of woollens (75-90% of the total), so exports of wool a | Cloth exports incurred a specific duty per standard measure eg \"shortcloth\". Non-cloth exports including other types of woollen exports ('ne | The main gap in coverage is the late C17th where interpolation using other series is required to join on to the data starting in 1697. | Carus Wilson And Coleman (1963), Stone (1949) | English ports | Sacks of Wool | 000s | English exports in the middle ages and up to the mid C17th were dominated by exports of woollens (75-90% of the total), so exports of wool a | Cloth exports incurred a specific duty per standard measure eg \"shortcloth\". Non-cloth exports including other types of woollen exports ('ne",
+   "unites": [
+    "A34a. English Export volumes 1280-1701",
+    "English exports in the middle ages and up to the mid C17th were dominated by exports of woollens (75-90% of the total), so exports of wool a",
+    "Cloth exports incurred a specific duty per standard measure eg \"shortcloth\". Non-cloth exports including other types of woollen exports ('ne"
+   ],
+   "premiere_annee": 1280,
+   "derniere_annee": 1543,
+   "annees": 264,
+   "trous": 0,
+   "points": 264,
+   "sous_annuelle": false,
+   "badges": [
+    "laine"
+   ],
+   "octets_compact": 3053,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "A35. Trade volumes and prices",
+   "bloc": 1,
+   "colonne": 27,
+   "entete": "$ Oil price | $ per barrel; 1861-1944 US Average, 1945-1983 Arabian Light posted at Ras Tanura,1984-2009 Brent dated. Annual average | Source: BP Statistical Review of World Energy 2014 | $ Oil price",
+   "unites": [
+    "$ Oil price",
+    "$ per barrel; 1861-1944 US Average, 1945-1983 Arabian Light posted at Ras Tanura,1984-2009 Brent dated. Annual average",
+    "$ Oil price"
+   ],
+   "premiere_annee": 1861,
+   "derniere_annee": 2016,
+   "annees": 156,
+   "trous": 0,
+   "points": 156,
+   "sous_annuelle": false,
+   "badges": [
+    "petrole"
+   ],
+   "octets_compact": 1945,
+   "nature": "prix"
+  },
+  {
+   "feuille": "A36. Trade values and BOP",
+   "bloc": 1,
+   "colonne": 26,
+   "entete": "Current account deficit excluding gold and silver bullion flows prior to 1920, and excluding gold bullion flows prior to 1946 | £mn. Note Imlah's estimates in Mitchell (1988) are adjusted to remove bullion and specie flows. | £mn. Cuenca Esteban (2001) GB only 1772-1815, Mitchell (1988): 1816-1920, Sefton and Weale(1995): 1920-1948 and ONS 1948- (series code HBOP) | £mn. Cuenca Esteban (2001) GB only 1772-1815, Mitchell (1988): 1816-1920, Sefton and Weale(1995): 1920-1948 and ONS 1948- (series code HBOP)",
+   "unites": [
+    "£mn. Note Imlah's estimates in Mitchell (1988) are adjusted to remove bullion and specie flows.",
+    "£mn. Cuenca Esteban (2001) GB only 1772-1815, Mitchell (1988): 1816-1920, Sefton and Weale(1995): 1920-1948 and ONS 1948- (series code HBOP)",
+    "£mn. Cuenca Esteban (2001) GB only 1772-1815, Mitchell (1988): 1816-1920, Sefton and Weale(1995): 1920-1948 and ONS 1948- (series code HBOP)"
+   ],
+   "premiere_annee": 1772,
+   "derniere_annee": 2016,
+   "annees": 245,
+   "trous": 0,
+   "points": 245,
+   "sous_annuelle": false,
+   "badges": [
+    "or",
+    "argent"
+   ],
+   "octets_compact": 3007,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A36. Trade values and BOP",
+   "bloc": 1,
+   "colonne": 30,
+   "entete": "Net exports of non-monetary gold and silver | Feinstein and Pollard (1988)",
+   "unites": [],
+   "premiere_annee": 1830,
+   "derniere_annee": 1919,
+   "annees": 90,
+   "trous": 0,
+   "points": 90,
+   "sous_annuelle": false,
+   "badges": [
+    "or",
+    "argent"
+   ],
+   "octets_compact": 943,
+   "nature": "autre"
+  },
+  {
+   "feuille": "A47. Wages and prices",
+   "bloc": 1,
+   "colonne": 21,
+   "entete": "$ Oil price | Source: BP Statistical Review of World Energy 2014 | $ per barrel; 1861-1944 US Average, 1945-1983 Arabian Light posted at Ras Tanura,1984-2009 Brent dated. | $ Oil price",
+   "unites": [
+    "$ Oil price",
+    "$ per barrel; 1861-1944 US Average, 1945-1983 Arabian Light posted at Ras Tanura,1984-2009 Brent dated.",
+    "$ Oil price"
+   ],
+   "premiere_annee": 1861,
+   "derniere_annee": 2016,
+   "annees": 156,
+   "trous": 0,
+   "points": 156,
+   "sous_annuelle": false,
+   "badges": [
+    "petrole"
+   ],
+   "octets_compact": 1945,
+   "nature": "prix"
+  },
+  {
+   "feuille": "A47. Wages and prices",
+   "bloc": 1,
+   "colonne": 26,
+   "entete": "England | Coal miners' wages in England Clark (2014) | pence per day",
+   "unites": [
+    "pence per day"
+   ],
+   "premiere_annee": 1740,
+   "derniere_annee": 1869,
+   "annees": 130,
+   "trous": 0,
+   "points": 130,
+   "sous_annuelle": false,
+   "badges": [
+    "charbon"
+   ],
+   "octets_compact": 1803,
+   "nature": "autre"
+  },
+  {
+   "feuille": "M2. Monthly activity 1846+",
+   "bloc": 1,
+   "colonne": 6,
+   "entete": "EXPNCR | Real non-cotton exports, 1880 constant prices",
+   "unites": [
+    "Real non-cotton exports, 1880 constant prices"
+   ],
+   "premiere_annee": 1849,
+   "derniere_annee": 1914,
+   "annees": 66,
+   "trous": 0,
+   "points": 786,
+   "sous_annuelle": true,
+   "badges": [
+    "coton"
+   ],
+   "octets_compact": 924,
+   "nature": "autre"
+  },
+  {
+   "feuille": "M2. Monthly activity 1846+",
+   "bloc": 1,
+   "colonne": 7,
+   "entete": "COTRAR | Raw Cotton Consumption, average number of cotton bales consumed per week",
+   "unites": [
+    "Raw Cotton Consumption, average number of cotton bales consumed per week"
+   ],
+   "premiere_annee": 1850,
+   "derniere_annee": 1914,
+   "annees": 65,
+   "trous": 0,
+   "points": 775,
+   "sous_annuelle": true,
+   "badges": [
+    "coton"
+   ],
+   "octets_compact": 973,
+   "nature": "quantite"
+  },
+  {
+   "feuille": "M2. Monthly activity 1846+",
+   "bloc": 1,
+   "colonne": 8,
+   "entete": "COTEXR | Real cotton exports, 1880 constant prices",
+   "unites": [
+    "Real cotton exports, 1880 constant prices"
+   ],
+   "premiere_annee": 1846,
+   "derniere_annee": 1914,
+   "annees": 69,
+   "trous": 0,
+   "points": 823,
+   "sous_annuelle": true,
+   "badges": [
+    "coton"
+   ],
+   "octets_compact": 955,
+   "nature": "autre"
+  },
+  {
+   "feuille": "W2. Banking Department",
+   "bloc": 1,
+   "colonne": 7,
+   "entete": "Banking Department Balance Sheet | o/w | Gold and | Silver Coin",
+   "unites": [],
+   "premiere_annee": 1900,
+   "derniere_annee": 1995,
+   "annees": 96,
+   "trous": 0,
+   "points": 5009,
+   "sous_annuelle": true,
+   "badges": [
+    "or",
+    "argent"
+   ],
+   "octets_compact": 1277,
+   "nature": "autre"
+  }
+ ],
+ "verdict": {
+  "colonnes_utiles": 16,
+  "octets_compact_par_feuille": {
+   "A1. Headline series": 1945,
+   "A3. Eng. Agriculture 1270-1870": 56512,
+   "A4. Ind Production 1270-1870": 29048,
+   "A34a. Export volumes 1280-1700": 3053,
+   "A35. Trade volumes and prices": 1945,
+   "A47. Wages and prices": 1945,
+   "M2. Monthly activity 1846+": 973
+  },
+  "octets_compact_total": 95421,
+  "plafond_mcp": 204800,
+  "badges_avec_un_prix": [
+   "petrole"
+  ],
+  "badges_avec_une_quantite_seulement": [
+   "ble",
+   "boeuf",
+   "charbon",
+   "coton",
+   "etain",
+   "fer",
+   "laine",
+   "orge",
+   "porc"
+  ],
+  "serie_petrole_en_triple": {
+   "A35. Trade volumes and prices": {
+    "2014": [
+     98.93,
+     98.95
+    ]
+   },
+   "A47. Wages and prices": {}
+  },
+  "raccord_banque_mondiale": {
+   "crude_oil_brent": {
+    "annees_communes": 57,
+    "de": 1960,
+    "a": 2016,
+    "ecart_niveau_median_pct": 0.52,
+    "ecart_niveau_max_pct": 50.0,
+    "annees_ecart_niveau_sup_10_pct": 17,
+    "ecart_variation_median_pt": 0.52,
+    "ecart_variation_max_pt": 36.52,
+    "correlation_variations": 0.9953,
+    "annee_du_plus_grand_ecart_de_niveau": 1970,
+    "boe_et_banque_mondiale_cette_annee": [
+     1.8,
+     1.2
+    ]
+   },
+   "crude_oil_wti": {
+    "annees_communes": 35,
+    "de": 1982,
+    "a": 2016,
+    "ecart_niveau_median_pct": 6.06,
+    "ecart_niveau_max_pct": 18.59,
+    "annees_ecart_niveau_sup_10_pct": 4,
+    "ecart_variation_median_pt": 1.7,
+    "ecart_variation_max_pt": 20.28,
+    "correlation_variations": 0.9858,
+    "annee_du_plus_grand_ecart_de_niveau": 2012,
+    "boe_et_banque_mondiale_cette_annee": [
+     111.6697,
+     94.1667
+    ]
+   },
+   "crude_oil_dubai": {
+    "annees_communes": 57,
+    "de": 1960,
+    "a": 2016,
+    "ecart_niveau_median_pct": 8.71,
+    "ecart_niveau_max_pct": 50.0,
+    "annees_ecart_niveau_sup_10_pct": 26,
+    "ecart_variation_median_pt": 2.45,
+    "ecart_variation_max_pt": 36.52,
+    "correlation_variations": 0.9933,
+    "annee_du_plus_grand_ecart_de_niveau": 1970,
+    "boe_et_banque_mondiale_cette_annee": [
+     1.8,
+     1.2
+    ]
+   }
+  },
+  "raccord_banque_mondiale_depuis_1984": {
+   "crude_oil_brent": {
+    "annees_communes": 33,
+    "de": 1984,
+    "a": 2016,
+    "ecart_niveau_median_pct": 0.23,
+    "ecart_niveau_max_pct": 2.5,
+    "annees_ecart_niveau_sup_10_pct": 0,
+    "ecart_variation_median_pt": 0.27,
+    "ecart_variation_max_pt": 3.71,
+    "correlation_variations": 0.9996,
+    "annee_du_plus_grand_ecart_de_niveau": 1986,
+    "boe_et_banque_mondiale_cette_annee": [
+     14.43,
+     14.8
+    ]
+   },
+   "crude_oil_wti": {
+    "annees_communes": 33,
+    "de": 1984,
+    "a": 2016,
+    "ecart_niveau_median_pct": 6.13,
+    "ecart_niveau_max_pct": 18.59,
+    "annees_ecart_niveau_sup_10_pct": 4,
+    "ecart_variation_median_pt": 1.64,
+    "ecart_variation_max_pt": 20.28,
+    "correlation_variations": 0.9859,
+    "annee_du_plus_grand_ecart_de_niveau": 2012,
+    "boe_et_banque_mondiale_cette_annee": [
+     111.6697,
+     94.1667
+    ]
+   },
+   "crude_oil_dubai": {
+    "annees_communes": 33,
+    "de": 1984,
+    "a": 2016,
+    "ecart_niveau_median_pct": 6.04,
+    "ecart_niveau_max_pct": 20.56,
+    "annees_ecart_niveau_sup_10_pct": 9,
+    "ecart_variation_median_pt": 2.45,
+    "ecart_variation_max_pt": 7.54,
+    "correlation_variations": 0.9911,
+    "annee_du_plus_grand_ecart_de_niveau": 1991,
+    "boe_et_banque_mondiale_cette_annee": [
+     20.0034,
+     16.5917
+    ]
+   }
+  }
+ }
+}

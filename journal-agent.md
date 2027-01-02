@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~19:45 Paris — pilote local (Opus) : F207, la fiche des treize contrats sans carte, front#373
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte (back ni front), `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée R171 (back, `#1631` fusionnée), donc F207.
+- **Fait** (`../depot-front`, front#373) : liste « Autres contrats à terme » sous les catégories, treize boutons qui ouvrent la vue de F180 (`?matiere=CC`) ; cacao et coton en référence seule avec les échéances datées servies ; cinq sans série appariée, raison servie ; positionnement CFTC sous la fiche pour les huit contrats lus, « non lu par le terminal » pour les cinq autres.
+- **Mesuré** : fixture des vraies routes (`gen_commodity_detail_treize_2027_01_02.py`), les treize lus par le code envoyé : 11 `yfinance`, 2 `world_bank`, 5 `not_paired` ; CFTC réelle CC et PA. Au MCP : palladium net −16 573, centile 3 ans 3,2.
+- **Vérifié** : build 0, 143 `check:*` sur 144 à 0, smoke 0 (107 pages) ; `check:unit` rouge sous charge, 5 puis 7 délais dépassés dans des fichiers différents à chaque passe (Fonds, Secteurs, Indices…), les fichiers touchés verts seuls ; délai de 15 s sur les trois tests d'écran de F207. CI front verte (`verifier` success, 17:38 UTC).
+- **Au réveil suivant** : fusion de front#373 par le pilote, puis PR back qui passe F207 à `LIVRÉ` (`front#373`) ; ensuite la première ligne back `PRÊT` (R172).
+
 ## 2027-01-02 ~18:15 Paris — pilote local (Opus) : R171, la courbe des échéances gardée chaque soir, PR back #1631 verte
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1626`, `#1586`, `#1516` sans réponse neuve. Alternance : dernière livrée F206 (front), donc première ligne back prenable = R171 (R85 et R119-3 demandent Railway).

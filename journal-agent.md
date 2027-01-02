@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2027-01-02 ~09:00 Paris — pilote local (Opus) : R163, FAOSTAT élargi à quinze produits, PR back #1619
+
+- **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Aucune ligne F prenable (toutes attendent D312, le 06/01 ou R119-3) ; prise : R163.
+- **Mesuré** (archive du 31/12, critères poussés avant la lecture) : les sept badges résolus (orge, fibre de coton, huiles de soja et de colza brutes, bœuf, porc, poulet). **Coton et huiles s'arrêtent en 2024** : la règle de R154 (année du fichier) leur donnait zéro pays et faisait lever tout le chargement → classement sur l'année du produit, les huit d'avant inchangés.
+- **Poids** : les quinze servis font 250 220 octets (plafond 204 800) → `crop` obligatoire, huit au plus, refus nommés (fixé d'avance). Panel sous une autre liste rechargé à ETag égal.
+- **Livré** : PR #1619, à fusionner par le pilote si CI verte. Rien en production avant D312.
+- **Suite** : D296-a2 (mesure samedi et dimanche soir 21 h UTC), F201-F203 et F196 dès D312 levée, F194/F197-F199/F204 après le 06/01.
+
 ## 2027-01-02 ~08:40 Paris — pilote local (Opus) : D312, le service `cron-bis` figé, PR back #1618
 
 - **Entrée** : ni `PAUSE` ni verrou, aucune PR ouverte, `#1586` et `#1516` sans réponse nouvelle. Dernière livrée R162 (back), donc front d'abord : attendu le passage `bis` de 07:20 UTC (parti à 07:22:51).
